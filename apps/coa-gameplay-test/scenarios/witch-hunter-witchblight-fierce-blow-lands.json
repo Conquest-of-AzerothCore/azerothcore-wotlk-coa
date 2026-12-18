@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "name": "Witchblight does not make a creature's Fierce Blow miss",
+  "contract": [
+    "Witchblight (680494) makes the next damaging attack of the creature that carries it miss and then fades.",
+    "Fierce Blow (975011) carries SPELL_ATTR7_NO_ATTACK_MISS and was never missed in the Ascension combat logs,",
+    "also not through Witchblight (55 of 55 landed). A Diseased Young Wolf (299) under Witchblight queues Fierce",
+    "Blow on its next swing: the blow lands on the hero and Witchblight stays on the wolf. A Lightning Bolt (403)",
+    "the wolf casts afterwards is an ordinary damaging attack, which uses Witchblight up."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 10,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "wolf",
+      "owner": "hero",
+      "entry": 299,
+      "level": 10,
+      "health": 1000000,
+      "reaction": 2,
+      "distance": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 200000,
+      "maximum": 200000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "creature_attack",
+      "actor": "wolf",
+      "target": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the wolf swings at the hero",
+      "actor": "hero",
+      "metric": "melee_attacks_taken",
+      "target": "wolf",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "label": "Witchblight on the wolf",
+      "actor": "hero",
+      "target": "wolf",
+      "spell": 680494,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the wolf carries Witchblight",
+      "actor": "wolf",
+      "metric": "aura",
+      "spell": 680494,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "The wolf queues Fierce Blow on its next swing",
+      "actor": "wolf",
+      "target": "hero",
+      "spell": 975011,
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the wolf casts Fierce Blow",
+      "actor": "hero",
+      "metric": "spell_go_count",
+      "caster": "wolf",
+      "spell": 975011,
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Fierce Blow lands on the hero through Witchblight",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 975011,
+      "caster": "wolf",
+      "target": "hero",
+      "min": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Witchblight stays on the wolf",
+      "actor": "wolf",
+      "metric": "aura",
+      "spell": 680494,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "The wolf casts Lightning Bolt at the hero",
+      "actor": "wolf",
+      "target": "hero",
+      "spell": 403
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: an ordinary damaging attack uses Witchblight up",
+      "actor": "wolf",
+      "metric": "aura",
+      "spell": 680494,
+      "equals": 0,
+      "within_ms": 3000
+    }
+  ]
+}
