@@ -96,6 +96,10 @@ void LoginDatabaseConnection::DoPrepareStatements()
     PrepareStatement(LOGIN_UPD_EXPIRED_HWID_BANS,
         "UPDATE hwid_banned SET active = 0 WHERE active = 1 AND unbandate <> bandate AND unbandate <= UNIX_TIMESTAMP()", CONNECTION_ASYNC);
 
+    // Real ID friends invite lookup; the email parameter is upper-cased like the stored column.
+    PrepareStatement(LOGIN_SEL_REALID_BY_EMAIL, "SELECT id FROM account WHERE email = ?", CONNECTION_ASYNC);
+    PrepareStatement(LOGIN_SEL_REALID_BY_ID, "SELECT id FROM account WHERE id = ?", CONNECTION_ASYNC);
+
     // COUNT always returns a row: a failed read must not prove an ID absent.
     PrepareStatement(LOGIN_SEL_FRESH_CHECK_ACCOUNT_COUNT, "SELECT COUNT(*) FROM account WHERE id = ?", CONNECTION_SYNCH);
 
