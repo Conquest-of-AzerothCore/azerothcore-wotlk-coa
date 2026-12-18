@@ -2,6 +2,7 @@
  * Copyright (C) 2016+ AzerothCore <www.azerothcore.org>, released under GNU AGPL v3 license: https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
  */
 
+#include "AscensionSmartHeal.h"
 #include "CellImpl.h"
 #include "Containers.h"
 #include "GridNotifiers.h"
@@ -555,14 +556,10 @@ class spell_ascension_mystic_atonement_heal : public SpellScript
         else
             considerWithPet(caster);
 
-        allies.sort(Acore::HealthPctOrderPred());
         uint32 const count = std::max<uint32>(GetSpellInfo()->MaxAffectedTargets, 1);
+        AscensionSmartHeal::SelectUnits(allies, count, AscensionSmartHeal::TieBreak::Random, true);
         for (Unit* ally : allies)
-        {
-            if (targets.size() >= count)
-                break;
             targets.push_back(ally);
-        }
     }
 
     void Register() override

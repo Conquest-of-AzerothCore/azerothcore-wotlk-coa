@@ -304,18 +304,8 @@ class spell_ascension_seismic_wave : public SpellScript
         SetEffectValue(GetEffectValue() + int32(power * 0.3f));
     }
 
-    void HealPlayersOnly(std::list<WorldObject*>& targets)
-    {
-        targets.remove_if([](WorldObject* target)
-        {
-            return !target->IsPlayer();
-        });
-    }
-
     void Register() override
     {
-        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_ascension_seismic_wave::HealPlayersOnly, EFFECT_0,
-            TARGET_UNIT_DEST_AREA_ALLY);
         OnEffectLaunchTarget += SpellEffectFn(spell_ascension_seismic_wave::AddHealingPower, EFFECT_0, SPELL_EFFECT_HEAL);
     }
 };

@@ -105,13 +105,15 @@ def joining_allies(entry: dict) -> tuple[str, ...]:
 
 def heal_sum_spec(entry: dict) -> HealSumSpec:
     dummy = entry.get('dummy')
+    caster_health = entry.get('caster_health')
     spec = HealSumSpec(entry['spell'], entry['name'], entry['quote'],
                        tuple(reach_ally(raw) for raw in entry.get('allies', ())),
                        tuple(sum_creature(raw) for raw in entry.get('creatures', ())),
                        tuple(reach_cast(raw) for raw in entry['casts']),
                        tuple(sum_check(raw, entry['quote']) for raw in entry['checks']),
                        entry.get('gate_spell'), tuple(int(spell) for spell in entry.get('learn', ())),
-                       None, None if dummy is None else float(dummy),
+                       None if caster_health is None else tuple(caster_health),
+                       None if dummy is None else float(dummy),
                        tuple(phase_aura(raw) for raw in entry.get('phase_auras', ())),
                        tuple(reach_cast(raw) for raw in entry.get('setup_casts', ())), joining_allies(entry))
     validate(spec)
@@ -129,6 +131,9 @@ def validate(spec: HealSumSpec) -> None:
     if len(spec.allies) > MAXIMUM_RAID_ALLIES or len(spec.creatures) > MAXIMUM_CREATURES:
         raise ValueError(f'{spec.spell} {KIND} holds at most {MAXIMUM_RAID_ALLIES} allies and {MAXIMUM_CREATURES} '
                          f'creatures')
+    if spec.caster_health is not None and (len(spec.caster_health) != 2 or
+                                           not 0 < spec.caster_health[0] < spec.caster_health[1]):
+        raise ValueError(f'{spec.spell} {KIND} caster_health is [health, maximum] with the health below the maximum')
     for ally in spec.allies:
         if (ally.health is None) != (ally.maximum is None) or (ally.health is not None and
                                                                 not 0 < ally.health < ally.maximum):
@@ -231,6 +236,9 @@ def heal_sum_scenario(class_file: dict, spec: HealSumSpec) -> tuple[dict, list[E
     allies = [{**player_fixture(class_file), 'id': ally.id,
                **({'allow_regeneration': False} if ally.health is not None else {})} for ally in spec.allies]
     steps = base_steps(class_file)
+    if spec.caster_health is not None and (len(spec.caster_health) != 2 or
+                                           not 0 < spec.caster_health[0] < spec.caster_health[1]):
+        raise ValueError(f'{spec.spell} {KIND} caster_health is [health, maximum] with the health below the maximum')
     for ally in spec.allies:
         steps += position_steps(ally)
         if ally.grouped and ally.id not in spec.joins:
@@ -266,6 +274,8 @@ def heal_sum_scenario(class_file: dict, spec: HealSumSpec) -> tuple[dict, list[E
     gate += (f' {list(spec.joins)} stay out of the group in the control phase and join it before the treatment phase.'
              if spec.joins else '')
     gate += prepared_text(spec)
+    caster_fixture = {**player_fixture(class_file),
+                      **({'allow_regeneration': False} if spec.caster_health is not None else {})}
     scenario = {
         'schema': 1 if len(spec.allies) <= MAXIMUM_ALLIES else 2,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour heal sum',
@@ -274,7 +284,7 @@ def heal_sum_scenario(class_file: dict, spec: HealSumSpec) -> tuple[dict, list[E
                      f'unit are read at the start and the end of each phase window, and each check judges the '
                      f'window\'s increments summed over the units or paired between two units.{gate}'
                      f'{required_aura_text(records, spec)}'),
-        'players': [player_fixture(class_file)] + allies,
+        'players': [caster_fixture] + allies,
         'steps': steps}
     if spec.creatures or spec.dummy is not None:
         scenario['creatures'] = ([creature_fixture(creature) for creature in spec.creatures]

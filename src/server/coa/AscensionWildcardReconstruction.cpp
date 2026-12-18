@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "GameTime.h"
+#include "AscensionSmartHeal.h"
 #include "DBCStores.h"
 #include "CellImpl.h"
 #include "GridNotifiers.h"
@@ -243,7 +244,7 @@ std::list<Unit*> ReconstructionAllies(Unit* caster, Unit* center, float radius, 
         return !caster->IsValidAssistTarget(ally) || !caster->IsWithinLOSInMap(ally) ||
             (raidOnly && !caster->IsInRaidWith(ally));
     });
-    allies.sort([](Unit* a, Unit* b) { return a->GetHealthPct() < b->GetHealthPct(); });
+    AscensionSmartHeal::SelectUnits(allies, 0, AscensionSmartHeal::TieBreak::Random, true);
     return allies;
 }
 class aura_wildcard_atonement : public AuraScript

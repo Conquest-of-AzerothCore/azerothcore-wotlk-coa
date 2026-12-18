@@ -16,6 +16,7 @@
  */
 
 #include "AscensionBattlegroundCombat.h"
+#include "AscensionSmartHeal.h"
 #include "CellImpl.h"
 #include "GridNotifiers.h"
 #include "GridNotifiersImpl.h"
@@ -191,10 +192,7 @@ class spell_pri_circle_of_healing : public SpellScript
         uint32 const maxTargets = GetCaster()->HasAuraOrTwin(SPELL_PRIEST_GLYPH_OF_CIRCLE_OF_HEALING) ? 6 : 5; // Glyph of Circle of Healing
 
         if (targets.size() > maxTargets)
-        {
-            targets.sort(Acore::HealthPctOrderPred());
-            targets.resize(maxTargets);
-        }
+            AscensionSmartHeal::SelectTargets(targets, maxTargets);
     }
 
     void Register() override
@@ -256,10 +254,7 @@ class spell_pri_divine_hymn : public SpellScript
         uint32 const maxTargets = 3;
 
         if (targets.size() > maxTargets)
-        {
-            targets.sort(Acore::HealthPctOrderPred());
-            targets.resize(maxTargets);
-        }
+            AscensionSmartHeal::SelectTargets(targets, maxTargets);
     }
 
     void Register() override

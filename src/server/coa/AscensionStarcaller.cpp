@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionBattlegroundCombat.h"
+#include "AscensionSmartHeal.h"
 #include "AscensionStarcaller.h"
 #include "CellImpl.h"
 #include "GridNotifiers.h"
@@ -279,20 +280,10 @@ bool Consume(Player* player, Unit* target)
         {
             return !player->IsValidAssistTarget(ally) || (ally != player && !player->IsInRaidWith(ally));
         });
-        allies.sort([](Unit* a, Unit* b)
-        {
-            if (a->IsPlayer() != b->IsPlayer())
-                return a->IsPlayer();
-            return a->GetHealthPct() == b->GetHealthPct() ? a->GetGUID() < b->GetGUID()
-                                                         : a->GetHealthPct() < b->GetHealthPct();
-        });
         uint32 remaining = std::max(1u, heal->MaxAffectedTargets);
+        AscensionSmartHeal::SelectUnits(allies, remaining, AscensionSmartHeal::TieBreak::Deterministic, true);
         for (Unit* ally : allies)
-        {
             Cast(player, ally, 801401);
-            if (!--remaining)
-                break;
-        }
     }
     return true;
 }
