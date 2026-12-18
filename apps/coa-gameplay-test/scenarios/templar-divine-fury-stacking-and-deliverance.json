@@ -129,7 +129,7 @@
       "actor": "templar",
       "metric": "aura_stacks",
       "spell": 563270,
-      "min": 1,
+      "equals": 1,
       "within_ms": 2000
     },
     {
@@ -143,6 +143,33 @@
       "action": "wait",
       "label": "Global cooldown",
       "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "templar",
+      "spell": 563270,
+      "stacks": 4
+    },
+    {
+      "action": "assert",
+      "actor": "templar",
+      "metric": "aura_stacks",
+      "spell": 563270,
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "actor": "templar",
+      "metric": "aura",
+      "spell": 563269,
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "templar",
+      "metric": "spell_cast_count",
+      "spell": 801450,
+      "save_as": "zeal_before_df"
     },
     {
       "action": "cast",
@@ -163,6 +190,16 @@
     },
     {
       "action": "assert",
+      "label": "Divine Fury triggered 2 Zealotry casts (unconditional + 5-stack Oath: Vindication)",
+      "actor": "templar",
+      "metric": "spell_cast_count",
+      "spell": 801450,
+      "relative_to": "zeal_before_df",
+      "equals": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
       "label": "563269 is consumed",
       "actor": "templar",
       "metric": "aura",
@@ -171,11 +208,11 @@
     },
     {
       "action": "assert",
-      "label": "563270 survived Divine Fury and gained a stack from its Zealotry hit",
+      "label": "All 4 pre-cast 563270 stacks survived Divine Fury plus 2 from its Zealotry hits",
       "actor": "templar",
       "metric": "aura_stacks",
       "spell": 563270,
-      "min": 2,
+      "equals": 6,
       "within_ms": 2000
     },
     {

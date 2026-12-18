@@ -187,6 +187,15 @@
       "ms": 8000
     },
     {
+      "action": "assert",
+      "label": "Observed hasted swings in the 8 s window stay within 3-4",
+      "actor": "devoted",
+      "metric": "melee_damage_count",
+      "target": "dummy_devoted",
+      "min": 3,
+      "max": 4
+    },
+    {
       "action": "snapshot",
       "actor": "control",
       "metric": "cooldown_ms",
@@ -214,7 +223,7 @@
       "metric": "cooldown_ms",
       "spell": 803893,
       "relative_to": "consecration",
-      "min": -3500,
+      "min": -2500,
       "max": -900
     },
     {
@@ -224,6 +233,7 @@
       "metric": "cooldown_ms",
       "spell": 801461,
       "relative_to": "tenacity",
+      "min": -9500,
       "max": -5000
     },
     {
@@ -233,6 +243,7 @@
       "metric": "cooldown_ms",
       "spell": 805423,
       "relative_to": "fervor",
+      "min": -9500,
       "max": -5000
     },
     {

@@ -318,31 +318,41 @@
       "equals": 1500
     },
     {
-      "action": "wait",
-      "label": "Wait for at least 2 re-snapshotted ticks at 1500 ms interval",
-      "ms": 3600
-    },
-    {
       "action": "assert",
-      "label": "At least 2 refreshed ticks landed in 3.6 s",
+      "label": "No extra tick landed before measuring refreshed ticks",
       "actor": "agg",
       "metric": "spell_damage_count",
       "spell": 803880,
       "target": "d_agg",
       "periodic": true,
-      "relative_to": "ticks_before_refresh",
-      "min": 2
+      "critical": false,
+      "equals": 1
     },
     {
       "action": "assert",
-      "label": "Cumulative Blade of Faith damage reflects re-snapshotted Oaths (1 base + >=2 * ~5.625x)",
+      "label": "Exactly 2 refreshed ticks land within 3.6 s (1500 ms interval)",
+      "actor": "agg",
+      "metric": "spell_damage_count",
+      "spell": 803880,
+      "target": "d_agg",
+      "periodic": true,
+      "critical": false,
+      "relative_to": "ticks_before_refresh",
+      "equals": 2,
+      "within_ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "Refreshed damage over 2 ticks matches 2 * 2.5 (5 Lunge) * 2.25 (5 Condemn) = 11.25x base tick",
       "actor": "agg",
       "metric": "spell_damage_total",
       "spell": 803880,
       "target": "d_agg",
       "critical": false,
+      "relative_to": "base_tick",
       "ratio_to": "base_tick",
-      "min": 8.0
+      "min": 11.0,
+      "max": 11.5
     }
   ]
 }
