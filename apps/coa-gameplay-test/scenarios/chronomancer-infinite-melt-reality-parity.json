@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "name": "Chronomancer Infinite: Melt Reality caster-only and live-parity 0 ms ICD",
+  "contract": [
+    "Verifies Melt Reality (572835 -> 807570) caster-only ownership and 0 ms ICD in open world (map 0, shared instance 0, Chronomancer ADR 0049):",
+    "1) Caster-only Melt Reality: grouped ally Unmake (574345) ticks (>= 4 ticks) on a Melt Reality debuffed boss before Melt tick #1 produce 0 replication hits (807570 == 0), rejecting the previous cross-player replication bug via live grouped actor filtering, while the Chronomancer's own first Melt tick replicates 1 copy (~20%, [0.18, 0.21]) onto mr_bystander.",
+    "2) Live-parity 0 ms ICD on caster's own ticks: re-applied Melt Reality (572835) with overlapping caster Timerend (572578, 6 ticks), Unmake (574345, 7 ticks), and Melt Reality (1 tick) replicates 1:1 to nearby mr_bystander (14 new copies, 15 total) while leaving mr_boss at 0 hits."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    {
+      "id": "mr_caster", "race": 1, "class": 22, "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "mr_ally", "race": 1, "class": 22, "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    { "id": "mr_boss", "owner": "mr_caster", "entry": 36, "level": 60, "health": 5000000, "distance": 5, "stationary": true },
+    { "id": "mr_bystander", "owner": "mr_caster", "entry": 36, "level": 60, "health": 5000000, "distance": 8, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawns settle", "ms": 3000 },
+    { "action": "group", "actor": "mr_caster", "target": "mr_ally" },
+
+    { "action": "learn", "actor": "mr_caster", "spell": 572835 },
+    { "action": "learn", "actor": "mr_caster", "spell": 572578 },
+    { "action": "learn", "actor": "mr_caster", "spell": 574345 },
+    { "action": "set_aura", "actor": "mr_caster", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "mr_caster", "spell": 984954, "stacks": 1, "effect": 0, "amount": -1000 },
+
+    { "action": "learn", "actor": "mr_ally", "spell": 574345 },
+    { "action": "set_aura", "actor": "mr_ally", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "mr_ally", "spell": 984954, "stacks": 1, "effect": 0, "amount": -1000 },
+
+    { "action": "cast", "label": "Chronomancer applies Melt Reality on mr_boss", "actor": "mr_caster", "spell": 572835, "target": "mr_boss", "ignore_gcd": true },
+    {
+      "action": "assert", "label": "SETUP: Melt Reality applied to mr_boss",
+      "actor": "mr_boss", "metric": "aura", "spell": 572835, "caster": "mr_caster", "equals": 1, "within_ms": 3500
+    },
+    { "action": "cast", "label": "Ally casts Unmake on Melt-Reality-debuffed mr_boss before first Melt tick", "actor": "mr_ally", "spell": 574345, "target": "mr_boss", "ignore_gcd": true },
+    {
+      "action": "assert", "label": "SETUP: ally Unmake landed >= 4 periodic ticks before first Melt tick",
+      "actor": "mr_ally", "metric": "spell_damage_count", "spell": 574345, "target": "mr_boss", "periodic": true, "min": 4, "within_ms": 4000
+    },
+    { "action": "wait", "ms": 150 },
+    {
+      "action": "assert", "label": "SETUP: Melt Reality tick #1 has not fired yet",
+      "actor": "mr_caster", "metric": "spell_damage_count", "spell": 572835, "target": "mr_boss", "periodic": true, "equals": 0
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: ally periodic ticks trigger 0 Melt Reality replications",
+      "actor": "mr_caster", "metric": "spell_damage_count", "spell": 807570, "target": "mr_bystander", "equals": 0
+    },
+    {
+      "action": "assert", "label": "SETUP: wait for Chronomancer's first Melt tick on mr_boss",
+      "actor": "mr_caster", "metric": "spell_damage_count", "spell": 572835, "target": "mr_boss", "periodic": true, "equals": 1, "within_ms": 3500
+    },
+    {
+      "action": "set_aura", "label": "Remove Melt Reality cleanly after tick #1",
+      "actor": "mr_caster", "target": "mr_boss", "caster": "mr_caster", "spell": 572835, "stacks": 0
+    },
+    { "action": "wait", "ms": 400 },
+    { "action": "snapshot", "actor": "mr_caster", "metric": "spell_damage_total", "spell": 572835, "target": "mr_boss", "periodic": true, "save_as": "melt_tick1" },
+    {
+      "action": "assert", "label": "SETUP: 1 copy landed on mr_bystander from caster Melt tick #1",
+      "actor": "mr_caster", "metric": "spell_damage_count", "spell": 807570, "target": "mr_bystander", "equals": 1, "within_ms": 1500
+    },
+    { "action": "snapshot", "actor": "mr_caster", "metric": "spell_damage_total", "spell": 807570, "target": "mr_bystander", "save_as": "copy_after_single" },
+    {
+      "action": "assert", "label": "SETUP: single Melt copy is 20% ([0.18, 0.21]) of caster Melt tick #1",
+      "actor": "mr_caster", "metric": "spell_damage_total", "spell": 807570, "target": "mr_bystander", "ratio_to": "melt_tick1", "min": 0.18, "max": 0.21
+    },
+
+    { "action": "reset_cooldown", "actor": "mr_caster", "spell": 572835 },
+    { "action": "cast", "label": "Re-apply Melt Reality for 0 ms ICD simultaneous own-ticks test", "actor": "mr_caster", "spell": 572835, "target": "mr_boss", "ignore_gcd": true },
+    {
+      "action": "assert", "label": "SETUP: Melt Reality re-applied",
+      "actor": "mr_boss", "metric": "aura", "spell": 572835, "caster": "mr_caster", "equals": 1, "within_ms": 3500
+    },
+    { "action": "cast", "label": "Cast Timerend on mr_boss", "actor": "mr_caster", "spell": 572578, "target": "mr_boss", "ignore_gcd": true },
+    { "action": "wait", "ms": 1700 },
+    { "action": "cast", "label": "Cast Unmake on mr_boss so Unmake + Timerend + Melt ticks overlap (< 100 ms)", "actor": "mr_caster", "spell": 574345, "target": "mr_boss", "ignore_gcd": true },
+    {
+      "action": "assert", "label": "SETUP: all 7 Unmake ticks landed",
+      "actor": "mr_caster", "metric": "spell_damage_count", "spell": 574345, "target": "mr_boss", "periodic": true, "equals": 7, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "SETUP: Timerend finished its 6 ticks",
+      "actor": "mr_caster", "metric": "spell_damage_count", "spell": 572578, "target": "mr_boss", "periodic": true, "equals": 6, "within_ms": 2500
+    },
+    { "action": "set_aura", "actor": "mr_caster", "target": "mr_boss", "caster": "mr_caster", "spell": 572835, "stacks": 0 },
+    { "action": "wait", "ms": 400 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: 0 ms ICD replicates overlapping caster ticks beyond single copy",
+      "actor": "mr_caster", "metric": "spell_damage_total", "spell": 807570, "target": "mr_bystander", "relative_to": "copy_after_single", "min": 1
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: exact 14 new Melt Reality copies (15 total) for 14 overlapping caster ticks",
+      "actor": "mr_caster", "metric": "spell_damage_count", "spell": 807570, "target": "mr_bystander", "equals": 15
+    },
+    {
+      "action": "assert", "label": "Melt Reality copies never strike the Melt target mr_boss",
+      "actor": "mr_caster", "metric": "spell_damage_count", "spell": 807570, "target": "mr_boss", "equals": 0
+    }
+  ]
+}
