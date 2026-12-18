@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "name": "The fill_bags fixture keeps the bags full after the next player updates",
+  "contract": [
+    "AscensionCompatPlayerScript queues every newly stored item and, on the player's next update, EquipNewItems swaps it into an empty equipment slot it can be equipped in.",
+    "fill_bags filled the bags with armor the character could use, so freshly created characters with empty equipment slots put some of it on and the bags had one or two free slots again by the next step. item-scaling-roll-mail-full-bags, lfg-last-member-claims-roll-with-full-bags, personal-bank-split-withdraw-7018 and wildcard-scroll-rewards failed on that.",
+    "Expected: fill_bags fills with armor the character cannot use first, so the bags are still full after several player updates."
+  ],
+  "timeout_ms": 60000,
+  "location": { "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6 },
+  "players": [
+    { "id": "warrior", "race": 1, "class": 1, "level": 20 },
+    { "id": "hero", "race": 1, "class": 12, "level": 30 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "fill_bags", "actor": "warrior" },
+    { "action": "fill_bags", "actor": "hero" },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: the level 20 warrior's bags stay full", "actor": "warrior",
+      "metric": "free_inventory_slots", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: the level 30 character's bags stay full", "actor": "hero",
+      "metric": "free_inventory_slots", "equals": 0 }
+  ]
+}

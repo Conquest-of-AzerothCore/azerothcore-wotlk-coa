@@ -11042,19 +11042,27 @@ private:
         {
             uint32 const target = step.get<uint32>("slots", 0);
             uint32 filled = 0;
-            for (auto const& stored : *sObjectMgr->GetItemTemplateStore())
+            auto fillWithArmor = [&](bool allowUsable)
             {
-                if (player->GetFreeInventorySpace() <= target)
-                    break;
+                for (auto const& stored : *sObjectMgr->GetItemTemplateStore())
+                {
+                    if (player->GetFreeInventorySpace() <= target)
+                        return;
 
-                ItemTemplate const& proto = stored.second;
-                if (proto.Class != ITEM_CLASS_ARMOR || proto.GetMaxStackSize() > 1 ||
-                    proto.MaxCount > 0 || proto.ItemLevel < 1 || player->GetItemCount(stored.first))
-                    continue;
+                    ItemTemplate const& proto = stored.second;
+                    if (proto.Class != ITEM_CLASS_ARMOR || proto.GetMaxStackSize() > 1 ||
+                        proto.MaxCount > 0 || proto.ItemLevel < 1 || player->GetItemCount(stored.first))
+                        continue;
 
-                if (player->AddItem(stored.first, 1))
-                    ++filled;
-            }
+                    if (!allowUsable && player->CanUseItem(&proto) == EQUIP_ERR_OK)
+                        continue;
+
+                    if (player->AddItem(stored.first, 1))
+                        ++filled;
+                }
+            };
+            fillWithArmor(false);
+            fillWithArmor(true);
             Require(player->GetFreeInventorySpace() <= target,
                 "The bags could not be filled for the full inventory fixture");
             LOG_DEBUG("coa", "gameplay test filled {} bag slots for {}",

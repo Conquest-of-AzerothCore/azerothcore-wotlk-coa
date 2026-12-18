@@ -218,7 +218,8 @@
     },
     {
       "action": "fill_bags",
-      "actor": "full"
+      "actor": "full",
+      "slots": 1
     },
     {
       "action": "add_item",
