@@ -16,8 +16,8 @@ INSERT INTO `ethereal_bazaar_set_cache` (`cache_item`, `member_item`, `idx`, `co
 -- carries Spell.dbc ProcFlags 0 and lacked a spell_proc row, matching sibling 823710/823714/823716 rows.
 DELETE FROM `spell_proc` WHERE `SpellId` = 823722;
 INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
-  `SpellFamilyMask2`, `ProcFlags`, `SpellTypeMask`, `SpellPhaseMask`, `HitMask`, `AttributesMask`,
-  `DisableEffectsMask`, `ProcsPerMinute`, `Chance`, `Cooldown`, `Charges`) VALUES
+    `SpellFamilyMask2`, `ProcFlags`, `SpellTypeMask`, `SpellPhaseMask`, `HitMask`, `AttributesMask`,
+    `DisableEffectsMask`, `ProcsPerMinute`, `Chance`, `Cooldown`, `Charges`) VALUES
 (823722, 0, 0, 0, 0, 0, 69632, 1, 2, 0, 0, 0, 0, 0, 0, 0);
 
 -- #14773: Bloodforged Fiery Retributer (6019968) proc payload 909160 (Fire Strike) tooltip advertises
