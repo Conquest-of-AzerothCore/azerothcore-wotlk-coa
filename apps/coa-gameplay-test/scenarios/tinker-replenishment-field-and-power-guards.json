@@ -3,8 +3,8 @@
   "name": "Tinker Replenishment Field 560765 drops its 50-Energy tick and Beacon/Battery respect CanReceivePowerFromSpell",
   "contract": [
     "Part 1: Beacon Replenishment 560765 has Spell.dbc Effect[0..1] SPELL_AURA_PERIODIC_ENERGIZE for +50 Energy / +5 RP",
-    "every 2500 ms. ApplyReplenishmentFieldAura converts it to SPELL_AURA_DUMMY with Amplitude 0 so refreshing 560765",
-    "before its 2400 ms duration expires cannot tick +50 Energy onto an Energy ally.",
+    "every 2500 ms. ApplyReplenishmentFieldAura converts it to SPELL_AURA_DUMMY with Amplitude 0 so keeping 560765",
+    "active past its 2500 ms DBC periodic interval cannot tick +50 Energy onto an Energy ally.",
     "Part 2: Replenishment Beacon 500360 and Battery Recharge Station 506051 guard non-Mana energizes with",
     "Unit::CanReceivePowerFromSpell, so a grouped pure-Mana Witch Doctor (class 13) gains Mana (561267)",
     "and 0 Rage, Energy, or Runic Power (0 560751 / 570715)."
@@ -69,20 +69,16 @@
     },
     {
       "action": "wait",
-      "ms": 1500
+      "label": "Wait past 2500 ms DBC periodic amplitude without resetting timer",
+      "ms": 3000
     },
     {
-      "action": "cast",
-      "label": "Refresh 560765 before 2400 ms expiry (kept periodic timer across refresh in unfixed build)",
-      "actor": "tinker",
+      "action": "assert",
+      "label": "SETUP: 560765 field aura remained active across full 2500 ms interval",
+      "actor": "energy_ally",
+      "metric": "aura",
       "spell": 560765,
-      "target": "energy_ally",
-      "triggered": true
-    },
-    {
-      "action": "wait",
-      "label": "Wait past 2500 ms DBC periodic amplitude",
-      "ms": 1800
+      "equals": 1
     },
     {
       "action": "assert",

@@ -123,6 +123,16 @@
     },
     {
       "action": "assert",
+      "label": "SETUP: Holy spell 41394 landed on caster",
+      "actor": "caster",
+      "caster": "striker",
+      "target": "caster",
+      "metric": "spell_damage_total",
+      "spell": 41394,
+      "min": 1
+    },
+    {
+      "action": "assert",
       "label": "DISCRIMINATING: Holy spell hit grants 0 804099 procs",
       "actor": "caster",
       "metric": "spell_energize_count",
@@ -172,6 +182,16 @@
     {
       "action": "wait",
       "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: second physical hit 32247 landed on caster inside ICD",
+      "actor": "caster",
+      "caster": "striker",
+      "target": "caster",
+      "metric": "spell_damage_count",
+      "spell": 32247,
+      "equals": 2
     },
     {
       "action": "assert",
