@@ -5581,6 +5581,20 @@ private:
             std::memcpy(&aura, found->second[1].data() + CasterAuraSpellOffset, sizeof(aura));
             return double(aura);
         }
+        if (metric == "client_spell_field")
+        {
+            constexpr uint32 NumericFieldsBeforeName = 136;
+            uint32 const field = step.get<uint32>("field");
+            Require(field < NumericFieldsBeforeName, "client_spell_field reads fields 0..135");
+            std::size_t const offset = field * sizeof(uint32);
+            auto const& rows = _actors.at(step.get<std::string>("actor")).clientSpellRows;
+            auto const found = rows.find(spell);
+            if (found == rows.end() || found->second[1].size() < offset + sizeof(uint32))
+                return -1.0;
+            uint32 value = 0;
+            std::memcpy(&value, found->second[1].data() + offset, sizeof(value));
+            return double(value);
+        }
         if (metric == "client_spell_rank_for")
         {
             auto const& ranks = _actors.at(step.get<std::string>("actor")).clientSpellRank;

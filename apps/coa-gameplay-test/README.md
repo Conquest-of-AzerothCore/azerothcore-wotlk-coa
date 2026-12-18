@@ -1191,6 +1191,8 @@ button. `client_placing_supersedes_for` counts the superseded notices adding tha
 such a spell on an empty button. `client_spell_rank_for` returns that number for the last row sent, or -1.
 `client_spell_caster_aura_for` returns the CasterAuraSpell of the last `SMSG_PATCH_SPELL` row sent for `spell`, or -1
 when none was sent; the client refuses a cast without that aura before the request reaches the server.
+`client_spell_field` returns Spell.dbc field `field` (0 to 135, the numeric fields before the name) of that last
+row, or -1 when none was sent.
 `client_removals_keeping_buttons_for` counts its removed notices ending in a zero byte, which Extensions.dll
 answers without clearing the spell's action buttons. `client_spell_row_restored` returns 1 when the last two
 `SMSG_PATCH_SPELL` rows for `spell` are the same row, first with `SPELL_ATTR0_DO_NOT_DISPLAY` and then without.

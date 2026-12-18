@@ -2451,8 +2451,8 @@ def judge_minion_cooldown(parts: list[ProcPart]) -> Verdict:
     aura = expectation.spell_id
     base = Verdict(expectation.label, 'alert', None, None, None, None, '', first_entry['key'], expectation.spell_id,
                    expectation.rank_id, expectation.check)
-    expected = model['expected_delta_ms']
-    band = MINION_COOLDOWN_BAND * expected
+    base_expected = model['expected_delta_ms']
+    baseline_band = MINION_COOLDOWN_BAND * base_expected
     windows = {'baseline': [], 'measured': []}
     without_aura, unmeasured = [], []
     for _, run, part in parts:
@@ -2483,14 +2483,21 @@ def judge_minion_cooldown(parts: list[ProcPart]) -> Verdict:
     baseline = per_event(windows['baseline'])
     if baseline is None:
         return replace(base, status='unmeasured', explanation=f'no minion event in the baseline windows ({notes})')
-    if baseline[0] > band or baseline[1] < -band:
-        return replace(base, measured=baseline[1], expected=0.0, low=-band, high=band,
+    if baseline[0] > baseline_band or baseline[1] < -baseline_band:
+        return replace(base, measured=baseline[1], expected=0.0, low=-baseline_band, high=baseline_band,
                        explanation=f'{baseline[0]:g} to {baseline[1]:g} ms of cooldown per minion event over '
                                    f'{baseline[2]:g} events without the passive ({notes})')
     measured = per_event(windows['measured'])
     if measured is None:
         status = 'alert' if unmeasured and not without_aura else 'unmeasured'
         return replace(base, status=status, explanation=f'no minion event with the passive learned ({notes})')
+    if (proc_chance := model.get('proc_chance')) is not None:
+        expected = base_expected * float(proc_chance)
+        band = (MINION_COOLDOWN_BAND * expected
+                + 3.29 * base_expected * math.sqrt(float(proc_chance) * (1.0 - float(proc_chance)) / measured[2]))
+    else:
+        expected = base_expected
+        band = baseline_band
     low, high = expected - band, expected + band
     judged = replace(base, measured=measured[1], expected=expected, low=low, high=high)
     counts = (f'{measured[0]:g} to {measured[1]:g} ms of cooldown per {model["trial_metric"]} event over '
@@ -2500,6 +2507,10 @@ def judge_minion_cooldown(parts: list[ProcPart]) -> Verdict:
         return replace(judged, status='insufficient_trials',
                        explanation=f'{counts}; {len(windows["measured"])} windows, fewer than the '
                                    f'{model["minimum_trials"]} the check needs ({notes})')
+    if proc_chance is not None and (measured[2] < model['minimum_trials'] or low <= FLOAT_EPSILON):
+        return replace(judged, status='insufficient_trials',
+                       explanation=f'{counts}; {measured[2]:g} events too sparse to test a '
+                                   f'{float(proc_chance):g} proc chance ({notes})')
     status = 'ok' if measured[0] <= high + FLOAT_EPSILON and measured[1] >= low - FLOAT_EPSILON else 'alert'
     return replace(judged, status=status, explanation=f'{counts}; {expectation.rule} ({notes})')
 

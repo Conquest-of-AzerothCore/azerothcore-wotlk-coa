@@ -145,8 +145,7 @@ public:
                 return;
             }
 
-            if (queued && (IsCreditedFinalEncounter(encounters, queued, type, creditEntry) ||
-                    !HasOwnFinalEncounter(encounters, queued)))
+            if (FinishesAscensionLfgDungeon(encounters, queued, dungeonCompleted, type, creditEntry))
             {
                 lfg::LFGDungeonData const* selected = sLFGMgr->GetLFGDungeon(queued);
                 if (selected && selected->map == completed->map)
@@ -159,6 +158,13 @@ public:
         }
     }
 };
+}
+
+bool FinishesAscensionLfgDungeon(std::list<DungeonEncounter const*> const* encounters, uint32 queued, uint32 completed,
+    EncounterCreditType type, uint32 creditEntry)
+{
+    return queued && completed && (queued == completed ||
+        IsCreditedFinalEncounter(encounters, queued, type, creditEntry) || !HasOwnFinalEncounter(encounters, queued));
 }
 
 void SendAscensionLfgObjectiveDungeon(Player* player)

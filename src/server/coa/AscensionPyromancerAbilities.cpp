@@ -1,7 +1,9 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionBattlegroundCombat.h"
+#include "AscensionClientSpellPatches.h"
 #include "AscensionPyromancer.h"
 #include "AscensionPyromancerData.h"
+#include "DBCStores.h"
 #include "MotionMaster.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -399,6 +401,24 @@ class pyromancer_dragon_leap_arc : public GlobalScript
     }
 };
 
+class pyromancer_conjure_campfire_duration : public GlobalScript
+{
+  public:
+    pyromancer_conjure_campfire_duration()
+        : GlobalScript("pyromancer_conjure_campfire_duration", {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR})
+    {
+    }
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (!info || info->Id != ConjureCampfire)
+            return;
+        info->DurationEntry = sSpellDurationStore.LookupEntry(ConjureCampfireDurationEntry);
+        info->RecoveryTime = ConjureCampfireCooldownMs;
+        info->_requireCooldownInfo = true;
+        Ascension::ClientSpellPatches::Instance().Register(info->Id);
+    }
+};
+
 class spell_ascension_pyromancer_resource : public SpellScript
 {
     PrepareSpellScript(spell_ascension_pyromancer_resource);
@@ -577,6 +597,7 @@ void AddSC_AscensionPyromancerAbilities()
 {
     new pyromancer_spells();
     new pyromancer_dragon_leap_arc();
+    new pyromancer_conjure_campfire_duration();
     RegisterSpellScript(spell_ascension_pyromancer_resource);
     RegisterSpellScript(spell_ascension_pyromancer_ability);
     RegisterSpellScript(spell_ascension_pyromancer_pillar_of_flame);

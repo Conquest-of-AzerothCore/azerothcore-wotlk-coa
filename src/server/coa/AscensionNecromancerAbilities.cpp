@@ -17,26 +17,24 @@
 
 namespace AscensionNecromancer
 {
-void CorpseExplosion(Player* player, Unit* center)
+void CorpseExplosion(Player* player, Unit* center, uint32 spell)
 {
     std::list<Creature*> corpses;
     center->GetDeadCreatureListInGrid(corpses, 15.0f, true);
+    int32 const amount = std::max(1, Amount(spell ? spell : KnownRank(player, 533236), 0, player));
     for (Creature* corpse : corpses)
         if (corpse->getDeathState() == DeathState::Corpse && corpse->GetDisplayId() == corpse->GetNativeDisplayId() &&
             corpse->GetCreatureType() != CREATURE_TYPE_MECHANICAL &&
             corpse->GetCreatureType() != CREATURE_TYPE_ELEMENTAL && center->InSamePhase(corpse) &&
             center->IsWithinLOSInMap(corpse))
         {
-            auto targets = Nearby(corpse, 10.0f);
             corpse->SendPlaySpellVisual(10290);
             corpse->SendPlaySpellVisual(220);
             bool halved = roll_chance_i(50);
             corpse->SetDisplayId(halved ? 25539 : 25538);
             if (halved)
                 corpse->SetObjectScale(corpse->GetObjectScale() * 0.5f);
-            for (Unit* target : targets)
-                if (player->IsValidAttackTarget(target))
-                    Copy(player, target, 533240, std::max(1, Amount(KnownRank(player, 533236), 0, player)));
+            player->CastCustomSpell(533240, SPELLVALUE_BASE_POINT0, amount, corpse, true);
         }
 }
 }
@@ -368,8 +366,12 @@ class necromancer_casts : public AllSpellScript
                     Cast(player, target, 500443);
             }
         }
-        if ((Command(info) || (info->HasEffect(SPELL_EFFECT_SUMMON) && !Raised(info))) && player->HasAura(805674))
-            BuffArmy(player, 805786, true);
+        if ((Command(info) ||
+             (info->SpellFamilyName == 29 &&
+              ((info->HasEffect(SPELL_EFFECT_SUMMON) && !Raised(info)) || Named(info, 805040) ||
+               Named(info, 504315)))) &&
+            player->HasAura(805674))
+            Cast(player, player, 805786);
         if (id == 805029)
         {
             if (player->HasAura(805427))
@@ -408,7 +410,7 @@ class spell_ascension_necromancer_ability : public SpellScript
         if (id == 801938 || id == 803781)
             Virulency(player, target);
         if (Named(GetSpellInfo(), 533236))
-            CorpseExplosion(player, player);
+            CorpseExplosion(player, player, id);
         if (Family(GetSpellInfo(), 2, 67108864))
         {
             SpellInfo const* sacrificeHeal = sSpellMgr->GetSpellInfo(805031);
