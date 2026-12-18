@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionWitchDoctorCompletion.h"
+#include "ObjectAccessor.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
@@ -526,10 +527,11 @@ class witch_doctor_update : public UnitScript
         if (!player || player != unit)
             return;
         if (player->HasAura(VolleyRequirement))
-            player->m_Events.AddEventAtOffset([player]()
+            player->m_Events.AddEventAtOffset([guid = player->GetGUID()]()
             {
-                if (!player->HasAura(VolleyReady))
-                    player->RemoveAurasDueToSpell(VolleyRequirement);
+                if (Player* target = ObjectAccessor::FindPlayer(guid))
+                    if (!target->HasAura(VolleyReady))
+                        target->RemoveAurasDueToSpell(VolleyRequirement);
             }, 1ms);
         if (mode != AURA_REMOVE_BY_DEATH && player->IsInWorld() && !State(player).deferReplacementSync)
             SyncReplacements(player);
