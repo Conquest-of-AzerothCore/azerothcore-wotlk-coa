@@ -61,6 +61,13 @@ namespace RealId
         return !PresencePrivacy::RealIdHidden(viewer.team == target.team, target.highRisk, target.mercenary);
     }
 
+    bool UpdateOfflineName(Presence const& leaving, Viewer const* onlineFriend)
+    {
+        if (onlineFriend)
+            return Visible(*onlineFriend, leaving);
+        return !leaving.gm && !leaving.mercenary && !leaving.highRisk;
+    }
+
     std::optional<Result> WhisperBlock(bool senderCanSpeak, Presence const& sender, Viewer const& senderView,
                                        Presence const* receiver, Viewer const& receiverView)
     {

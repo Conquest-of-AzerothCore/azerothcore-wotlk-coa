@@ -127,5 +127,21 @@ int main()
         assert(WhisperBlock(true, riskyH, vH, &normalA, vA) == WHISPER_SENDER_HIDDEN);
         assert(WhisperBlock(true, normalA, vA, &normalH, vH) == std::nullopt);
     }
+    {
+        Presence leaving{9, "Alt", 1, 1, 80, 1, 0,0, false, false, false};
+        Viewer sameTeam{0, false}, otherTeam{1, false};
+        assert(UpdateOfflineName(leaving, &otherTeam));
+        assert(UpdateOfflineName(leaving, nullptr));
+        leaving.highRisk = true;
+        assert(!UpdateOfflineName(leaving, &otherTeam));
+        assert(UpdateOfflineName(leaving, &sameTeam));
+        assert(!UpdateOfflineName(leaving, nullptr));
+        leaving.highRisk = false; leaving.mercenary = true;
+        assert(!UpdateOfflineName(leaving, &sameTeam));
+        assert(!UpdateOfflineName(leaving, nullptr));
+        leaving.mercenary = false; leaving.gm = true;
+        assert(!UpdateOfflineName(leaving, &sameTeam));
+        assert(!UpdateOfflineName(leaving, nullptr));
+    }
     return 0;
 }

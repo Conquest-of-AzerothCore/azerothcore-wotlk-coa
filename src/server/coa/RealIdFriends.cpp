@@ -293,29 +293,33 @@ void RealIdFriends::OnLogout(Player* player)
     RealIdAccount* me = Cached(account);
     if (me && !me->friends.empty())
     {
-        std::string const name = player->GetName();
-        for (CharacterDatabaseStatements const index : {CHAR_UPD_REALID_CHAR_LO, CHAR_UPD_REALID_CHAR_HI})
-        {
-            CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(index);
-            stmt->SetData(0, name);
-            stmt->SetData(1, account);
-            CharacterDatabase.DirectExecute(stmt);
-        }
-
+        RealId::Presence const leaving = Snapshot(player);
         for (auto const& [presenceId, friendship] : me->friends)
         {
             RealIdAccount* other = Cached(friendship.other);
+            Player* otherPlayer = other ? PlayerOf(friendship.other) : nullptr;
+            std::optional<RealId::Viewer> const otherView =
+                otherPlayer ? std::optional<RealId::Viewer>(ViewerOf(otherPlayer)) : std::nullopt;
+            if (!RealId::UpdateOfflineName(leaving, otherView ? &*otherView : nullptr))
+                continue;
+
+            CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(
+                friendship.isAccountLo ? CHAR_UPD_REALID_CHAR_LO : CHAR_UPD_REALID_CHAR_HI);
+            stmt->SetData(0, leaving.name);
+            stmt->SetData(1, presenceId);
+            CharacterDatabase.DirectExecute(stmt);
+
             if (!other)
                 continue;
             auto side = other->friends.find(presenceId);
             if (side == other->friends.end())
                 continue;
-            side->second.friendOfflineName = name;
+            side->second.friendOfflineName = leaving.name;
             Player* viewerPlayer = Listener(friendship.other);
             if (!viewerPlayer)
                 continue;
-            RealId::FriendRecord const record = RealId::BuildRecord(presenceId, side->second.note, name, nullptr,
-                ViewerOf(viewerPlayer));
+            RealId::FriendRecord const record = RealId::BuildRecord(presenceId, side->second.note, leaving.name,
+                nullptr, ViewerOf(viewerPlayer));
             if (std::optional<RealId::Bytes> bytes = Tracker.Diff(friendship.other, record))
                 Send(viewerPlayer, RealId::SMSG_FRIEND_UPDATE, *bytes);
         }
@@ -383,7 +387,6 @@ void RealIdFriends::ResolveInvite(uint32 senderAccount, std::string senderChar, 
     if (!Enabled())
         return;
     utf8truncate(note, RealId::NoteMaxChars);
-    PurgeExpiredInvites();
 
     for (uint32 const receiver : accounts)
     {
@@ -409,6 +412,13 @@ void RealIdFriends::ResolveInvite(uint32 senderAccount, std::string senderChar, 
         PreparedQueryResult pending = CharacterDatabase.Query(count);
         if (!pending || pending->Fetch()[0].Get<uint64>() >= RealId::PendingIncomingLimit)
             continue;
+
+        CharacterDatabasePreparedStatement* expired =
+            CharacterDatabase.GetPreparedStatement(CHAR_DEL_REALID_EXPIRED_INVITE_PAIR);
+        expired->SetData(0, senderAccount);
+        expired->SetData(1, receiver);
+        expired->SetData(2, InviteCutoff());
+        CharacterDatabase.DirectExecute(expired);
 
         CharacterDatabasePreparedStatement* insert = CharacterDatabase.GetPreparedStatement(CHAR_INS_REALID_INVITE);
         insert->SetData(0, senderAccount);
@@ -444,11 +454,16 @@ void RealIdFriends::HandleRespond(Player* player, uint32 inviteId, bool accept)
     RealIdInvite const invite = it->second;
     me.invites.erase(it);
 
+    CharacterDatabasePreparedStatement* exists = CharacterDatabase.GetPreparedStatement(CHAR_SEL_REALID_INVITE_EXISTS);
+    exists->SetData(0, inviteId);
+    exists->SetData(1, account);
+    bool const stillPending = bool(CharacterDatabase.Query(exists));
+
     CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_REALID_INVITE);
     stmt->SetData(0, inviteId);
     CharacterDatabase.DirectExecute(stmt);
 
-    if (accept && invite.created > InviteCutoff())
+    if (accept && stillPending && invite.created > InviteCutoff())
         Befriend(player, account, me, invite);
     Send(player, RealId::SMSG_INVITE_REMOVED, RealId::EncodeU32(inviteId));
 }

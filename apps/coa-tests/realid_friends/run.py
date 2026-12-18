@@ -16,21 +16,20 @@ core_cpp = (S / 'src/server/coa/RealIdCore.cpp').read_text(encoding='utf-8')
 assert 'PresencePrivacy::RealIdHidden' in core_cpp, 'RealIdCore.cpp must call PresencePrivacy::RealIdHidden'
 
 friends_cpp = S / 'src/server/coa/RealIdFriends.cpp'
-if friends_cpp.exists():
-    text = friends_cpp.read_text(encoding='utf-8')
-    definition = re.search(r'^\S[^\n;]*RealIdFriends::ResolveInvite\(', text, re.M)
-    assert definition, 'RealIdFriends.cpp must define RealIdFriends::ResolveInvite'
-    open_brace = text.index('{', definition.end())
-    depth, end = 0, open_brace
-    while end < len(text):
-        depth += (text[end] == '{') - (text[end] == '}')
-        if depth == 0:
-            break
-        end += 1
-    assert depth == 0 and end < len(text), 'RealIdFriends::ResolveInvite body braces never balance'
-    resolve_body = text[open_brace:end + 1]
-    for forbidden in ('SendResult', 'SMSG_RESULT', 'PlayerOf(senderAccount)', 'Listener(senderAccount)'):
-        assert forbidden not in resolve_body, f'ResolveInvite must not reply to the sender ({forbidden})'
+text = friends_cpp.read_text(encoding='utf-8')
+definition = re.search(r'^\S[^\n;]*RealIdFriends::ResolveInvite\(', text, re.M)
+assert definition, 'RealIdFriends.cpp must define RealIdFriends::ResolveInvite'
+open_brace = text.index('{', definition.end())
+depth, end = 0, open_brace
+while end < len(text):
+    depth += (text[end] == '{') - (text[end] == '}')
+    if depth == 0:
+        break
+    end += 1
+assert depth == 0 and end < len(text), 'RealIdFriends::ResolveInvite body braces never balance'
+resolve_body = text[open_brace:end + 1]
+for forbidden in ('SendResult', 'SMSG_RESULT', 'PlayerOf(senderAccount)', 'Listener(senderAccount)'):
+    assert forbidden not in resolve_body, f'ResolveInvite must not reply to the sender ({forbidden})'
 
 code = '#include <cstdint>\n#include <cassert>\n#include <string>\n#include <vector>\n#include <optional>\n#include <map>\n#include <deque>\n'
 code += 'using uint32 = std::uint32_t;\n'

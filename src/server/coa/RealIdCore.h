@@ -48,6 +48,7 @@ namespace RealId
     struct InviteRecord { std::uint32_t inviteId; std::string displayName, note; std::uint32_t sentTime; };
 
     bool Visible(Viewer const& viewer, Presence const& target);
+    bool UpdateOfflineName(Presence const& leaving, Viewer const* onlineFriend);
     FriendRecord BuildRecord(std::uint32_t presenceId, std::string const& note, std::string const& offlineName,
                              Presence const* target, Viewer const& viewer);
 

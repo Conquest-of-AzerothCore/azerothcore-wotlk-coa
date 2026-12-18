@@ -30,7 +30,11 @@ The auth DB is only read (invite target lookup). Deleting an account deletes its
 - `presenceId` is `realid_friend.id`. It is stable per friendship and is the only handle the client uses.
 - Clients never receive another player's account id (only their own, in `SMSG_FEATURE`).
 - `displayName` is the current character name when the friend is online and visible. Otherwise it is the stored
-  offline name: the character that sent or accepted the request, replaced at logout by the last logged-out character.
+  offline name, kept per side of the friendship: the character that sent or accepted the request. At logout it is
+  replaced by the logging-out character only for friends that character was not hidden from
+  (`RealId::UpdateOfflineName`): an online friend gets it if `Visible(friendViewer, presence)`; an offline friend gets
+  it only if the character is not a GM, not in Mercenary mode and not in a high-risk zone. Otherwise the stored name is
+  kept, so a hidden session leaves no trace (no packet, no new name, no logout time).
 - Invite rows (`displayName` in an Invite) show the character that sent the invite.
 
 ## Privacy rule
@@ -48,7 +52,7 @@ One rule, in one place: `PresencePrivacy::RealIdHidden(sameTeam, highRisk, merce
 ### Hidden is indistinguishable from offline
 
 A friend whose presence is not visible to the viewer produces exactly the same `FriendRecord`, and therefore the
-same bytes, as an offline friend: `online = 0`, `displayName` is the last-logout name stored for the friend, and no
+same bytes, as an offline friend: `online = 0`, `displayName` is the offline name stored for the friend, and no
 character data is sent. The record does not depend on the hidden target's current character, zone, level or
 name. Whispers to a hidden friend answer `WHISPER_OFFLINE`, the same as for an offline friend.
 
