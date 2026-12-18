@@ -13,10 +13,11 @@
 #include "GlobalScript.h"
 #include "Group.h"
 #include "Item.h"
-#include "LFGMgr.h"
 #include "ItemScript.h"
+#include "LFGMgr.h"
 #include "Log.h"
 #include "LootMgr.h"
+#include "Mail.h"
 #include "Map.h"
 #include "ObjectMgr.h"
 #include "Player.h"
@@ -176,6 +177,30 @@ namespace
         return group && group->isLFGGroup();
     }
 
+    void GrantOrMail(Player* player, uint32 itemId, uint32 count)
+    {
+        ItemPosCountVec dest;
+        if (player->CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, itemId, count) == EQUIP_ERR_OK)
+        {
+            if (Item* item = player->StoreNewItem(dest, itemId, true))
+            {
+                player->SendNewItem(item, count, true, false);
+                return;
+            }
+        }
+
+        Item* item = Item::CreateItem(itemId, count, player);
+        if (!item)
+            return;
+
+        CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
+        item->SaveToDB(trans);
+        MailDraft("Dungeon Reward", "Your bags were full, so your dungeon reward was sent by mail.")
+            .AddItem(item)
+            .SendMailTo(trans, MailReceiver(player), MailSender(player));
+        CharacterDatabase.CommitTransaction(trans);
+    }
+
     bool QueuedRandomDungeon(Player const* player)
     {
         if (!InDungeonFinderGroup(player))
@@ -310,9 +335,9 @@ public:
         {
             CoAEconomyLog::GainScope scope(player, CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::DungeonBoss));
             if (reward != DungeonSpoils || !InDungeonFinderGroup(player))
-                player->AddItem(reward, 1);
+                GrantOrMail(player, reward, 1);
             if (mythicSpoils && !QueuedRandomDungeon(player))
-                player->AddItem(DungeonSpoilsMythic, 1);
+                GrantOrMail(player, DungeonSpoilsMythic, 1);
         });
     }
 
@@ -357,7 +382,7 @@ public:
         boss->GetMap()->DoForAllPlayers([](Player* player)
         {
             CoAEconomyLog::GainScope scope(player, CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::DungeonBoss));
-            player->AddItem(MarkOfTriumph, 1);
+            GrantOrMail(player, MarkOfTriumph, 1);
         });
     }
 };

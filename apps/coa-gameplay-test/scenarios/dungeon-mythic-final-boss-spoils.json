@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Mythic final boss gives Dungeon Spoils (Mythic) outside the random Dungeon Finder",
-  "contract": "The boss that completes a Mythic vanilla dungeon outside Mythic+ gives every player in the instance a Mark of Triumph and Dungeon Spoils (Mythic) (1027965). A group queued for a random dungeon gets the spoils from the Dungeon Finder reward quest instead (lfg-random-classic-mythic-spoils), so only that group goes without them here. A player who walked in and a group queued for Deadmines Mythic (2696) itself both get them when Edwin VanCleef is credited.",
+  "contract": "The boss that completes a Mythic vanilla dungeon outside Mythic+ gives every player in the instance a Mark of Triumph and Dungeon Spoils (Mythic) (1027965). A group queued for a random dungeon gets the spoils from the Dungeon Finder reward quest instead (lfg-random-classic-mythic-spoils), so only that group goes without them here. A player who walked in and a group queued for Deadmines Mythic (2696) itself both get them when Edwin VanCleef is credited. A player whose bags are full gets both by mail instead of losing them.",
   "timeout_ms": 120000,
   "location": {
     "map": 0,
@@ -24,6 +24,12 @@
     },
     {
       "id": "member",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "full",
       "race": 1,
       "class": 1,
       "level": 60
@@ -181,6 +187,76 @@
       "metric": "item_count",
       "item": 1414502,
       "equals": 1
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "full",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "full",
+      "map": 36,
+      "x": -16.4,
+      "y": -383.07,
+      "z": 61.78
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player with full bags is in the Deadmines on Mythic",
+      "actor": "full",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "fill_bags",
+      "actor": "full"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the bags are full",
+      "actor": "full",
+      "metric": "free_inventory_slots",
+      "equals": 0
+    },
+    {
+      "action": "encounter_credit",
+      "label": "Edwin VanCleef is credited in the full-bags player's instance",
+      "actor": "full",
+      "entry": 639
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Dungeon Spoils (Mythic) that do not fit are mailed",
+      "actor": "full",
+      "metric": "mail_has_item",
+      "item": 1027965,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the completion Mark of Triumph that does not fit is mailed",
+      "actor": "full",
+      "metric": "mail_has_item",
+      "item": 1414502,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "nothing landed in the full bags",
+      "actor": "full",
+      "metric": "item_count",
+      "item": 1027965,
+      "equals": 0
     }
   ]
 }
