@@ -103,8 +103,8 @@ Offline/hidden Record: `u32 presenceId, str displayName, str note, u8 0` and not
 | Code | Name | Meaning |
 |---|---|---|
 | 0 | INVITE_SENT | returned for every well-formed target, whether or not it exists, is self, or is already a friend |
-| 1 | INVALID_TARGET | malformed `target` only (neither an email nor all digits) |
-| 2 | THROTTLED | more than 10 invites in the last hour |
+| 1 | INVALID_TARGET | target is empty, contains '@'-less non-digits, or is all digits but not 1–10 digits with value 1..4294967295 |
+| 2 | THROTTLED | more than 10 well-formed invites in the rolling hour (every well-formed invite counts, whatever its outcome) |
 | 3 | FRIEND_LIMIT | the sender's own friend list is already at 100 |
 | 4 | WHISPER_OFFLINE | target offline or hidden (indistinguishable) |
 | 5 | WHISPER_SENDER_HIDDEN | sender is hidden from the target and may not whisper |
@@ -112,9 +112,8 @@ Offline/hidden Record: `u32 presenceId, str displayName, str note, u8 0` and not
 
 ## Invite rules
 
-- Target parsing: contains `@` -> email; all digits -> account id; anything else -> `INVALID_TARGET`. An empty
-  target, or an all-digit target that is 0 or exceeds u32 (more than 10 digits or > 4294967295), is also
-  `INVALID_TARGET`.
+- Target parsing: contains `@` -> email; otherwise 1-10 ASCII digits AND value 1..4294967295 -> account id;
+  anything else (empty, other non-digits, 11+ chars, 0, or overflow) -> `INVALID_TARGET`.
 - Email targets are normalised with `Utf8ToUpperOnlyLatin` and matched against `account.email`; every matching
   account gets an invite.
 - The sender always gets `INVITE_SENT` for a well-formed target. Nothing about the target (existence, self, already
