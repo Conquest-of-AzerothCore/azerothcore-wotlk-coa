@@ -61,6 +61,21 @@ namespace RealId
     Bytes EncodeInviteAdded(InviteRecord const&);
     Bytes EncodeWhisper(std::uint32_t presenceId, bool outgoingInform, std::string const& text);
     Bytes EncodeResult(Result);
+
+    // Remembers what each viewer was last told about each friend, so a change the viewer may not see
+    // (hidden target) produces no packet. World thread only. Unknown (viewer, friend) always sends.
+    class PresenceTracker
+    {
+    public:
+        // nullopt = unchanged. When bytes are returned, `current` is stored as the new last-sent state.
+        std::optional<Bytes> Diff(std::uint32_t viewerAccount, FriendRecord const& current);
+        void Seed(std::uint32_t viewerAccount, FriendRecord const& sent);
+        void ForgetViewer(std::uint32_t viewerAccount);
+        void ForgetFriend(std::uint32_t viewerAccount, std::uint32_t presenceId);
+
+    private:
+        std::map<std::pair<std::uint32_t, std::uint32_t>, FriendRecord> _sent;
+    };
 }
 
 #endif

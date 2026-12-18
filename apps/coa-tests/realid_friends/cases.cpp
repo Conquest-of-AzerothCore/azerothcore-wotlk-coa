@@ -57,5 +57,24 @@ int main()
     assert(word(lb, i) == 1);
     assert(word(lb, i) == 9 && string(lb, i) == "Jaina" && string(lb, i) == "inote" && word(lb, i) == 1700000000);
     assert(i == lb.size());
+
+    // Presence diffing: per (viewer, friend), a hidden change must not leak.
+    PresenceTracker t;
+    t.Seed(1, offline);
+    assert(!t.Diff(1, hidden));                          // hidden == offline: nothing to send
+    assert(t.Diff(1, shown) == EncodeFriendUpdate(shown));
+    assert(!t.Diff(1, shown));                           // unchanged
+    assert(t.Diff(1, offline) == EncodeFriendUpdate(offline));
+    assert(t.Diff(1, shown).has_value());
+    assert(t.Diff(2, offline).has_value());              // unknown viewer: always send
+    t.ForgetViewer(1);
+    assert(t.Diff(1, offline) == EncodeFriendUpdate(offline));  // unknown again
+    assert(!t.Diff(1, offline));
+    t.ForgetFriend(1, 42);
+    assert(t.Diff(1, offline).has_value());
+    FriendRecord other = offline; other.presenceId = 43;
+    assert(t.Diff(1, other).has_value() && !t.Diff(1, other));  // keyed by presenceId
+    t.ForgetFriend(1, 43);
+    assert(!t.Diff(1, offline) && t.Diff(1, other).has_value());
     return 0;
 }

@@ -135,4 +135,29 @@ namespace RealId
     {
         return Bytes{std::uint8_t(r)};
     }
+
+    std::optional<Bytes> PresenceTracker::Diff(std::uint32_t viewerAccount, FriendRecord const& current)
+    {
+        auto const key = std::make_pair(viewerAccount, current.presenceId);
+        auto it = _sent.find(key);
+        if (it != _sent.end() && it->second == current)
+            return std::nullopt;
+        _sent.insert_or_assign(key, current);
+        return EncodeFriendUpdate(current);
+    }
+
+    void PresenceTracker::Seed(std::uint32_t viewerAccount, FriendRecord const& sent)
+    {
+        _sent.insert_or_assign(std::make_pair(viewerAccount, sent.presenceId), sent);
+    }
+
+    void PresenceTracker::ForgetViewer(std::uint32_t viewerAccount)
+    {
+        _sent.erase(_sent.lower_bound({viewerAccount, 0}), _sent.upper_bound({viewerAccount, UINT32_MAX}));
+    }
+
+    void PresenceTracker::ForgetFriend(std::uint32_t viewerAccount, std::uint32_t presenceId)
+    {
+        _sent.erase({viewerAccount, presenceId});
+    }
 }
