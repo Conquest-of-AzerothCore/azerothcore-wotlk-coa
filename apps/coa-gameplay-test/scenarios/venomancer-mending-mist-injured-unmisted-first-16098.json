@@ -3,9 +3,9 @@
   "name": "Venomancer Mending Mist heals the injured and spreads to unmisted allies first (#16098)",
   "contract": [
     "#16098: Mending Mist 502957 (rank 8) applies its HoT to 'up to $i allies within $a1 yds' (MaxTargets 8, 30 yd,",
-    "players only) and after ~1.5 s its burst 803545 heals up to 8 allies in the same radius. The core filled both caps",
-    "at random. Expected (PR author ruling of #5184/#15195, players then lowest health then GUID): the HoT goes first to",
-    "allies without the caster's Mending Mist, then to the lowest health; the burst goes to the lowest health.",
+    "players only) and after ~1.5 s its burst 803545 heals up to 8 allies in the same radius. Global smart healing",
+    "(ADR 1710, #16282) orders both by injured players first, lowest health ratio first; the #16098 script on the HoT",
+    "ranks additionally puts allies without the caster's Mending Mist first.",
     "The harness allows 8 players, so a SPELLMOD_MAX_TARGETS (34) -50% mutant on 502957 and 803545 halves both caps to",
     "4. Fixture: a Venomancer and warriors w1-w7 in one raid within 6 yd; w1-w4 at 100, 300, 500 and 700 health, the",
     "rest full. First cast: w1-w4 carry the HoT and get the burst, w5-w7 get neither (random: 1 in 70). Second cast:",

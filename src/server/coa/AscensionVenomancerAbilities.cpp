@@ -489,34 +489,29 @@ class spell_ascension_venomancer_mending_mist_targets : public SpellScript
     void Prioritize(std::list<WorldObject*>& targets)
     {
         Unit* caster = GetCaster();
-        uint32 cap = GetSpellValue()->MaxAffectedTargets;
-        if (!cap)
+        if (!GetSpellValue()->MaxAffectedTargets)
             return;
-        cap += caster->GetTotalAuraModifierByAffectMask(SPELL_AURA_MOD_MAX_AFFECTED_TARGETS, GetSpellInfo());
+        int32 const adjusted = int32(GetSpellValue()->MaxAffectedTargets) +
+            caster->GetTotalAuraModifierByAffectMask(SPELL_AURA_MOD_MAX_AFFECTED_TARGETS, GetSpellInfo());
+        uint32 cap = adjusted > 0 ? uint32(adjusted) : 0u;
         if (Player* modOwner = caster->GetSpellModOwner())
             modOwner->ApplySpellMod(GetSpellInfo()->Id, SPELLMOD_MAX_TARGETS, cap);
-        bool const hot = Named(GetSpellInfo(),800899);
         ObjectGuid const casterGuid = caster->GetGUID();
-        auto misted = [&](WorldObject* object)
+        std::list<WorldObject*> misted;
+        targets.remove_if([&](WorldObject* object)
         {
             Unit* unit = object->ToUnit();
-            return hot && unit && unit->GetAuraOfRankedSpell(800899,casterGuid);
-        };
-        auto health = [](WorldObject* object)
-        {
-            Unit* unit = object->ToUnit();
-            return unit ? unit->GetHealthPct() : 100.0f;
-        };
-        targets.sort([&](WorldObject* a, WorldObject* b)
-        {
-            if (misted(a) != misted(b))
-                return !misted(a);
-            if (health(a) != health(b))
-                return health(a) < health(b);
-            return a->GetGUID() < b->GetGUID();
+            if (!unit || !unit->GetAuraOfRankedSpell(800899,casterGuid))
+                return false;
+            misted.push_back(object);
+            return true;
         });
-        if (targets.size() > cap)
-            targets.resize(cap);
+        AscensionSmartHeal::SelectTargets(targets, cap);
+        if (targets.size() < cap)
+        {
+            AscensionSmartHeal::SelectTargets(misted, cap - uint32(targets.size()));
+            targets.splice(targets.end(), misted);
+        }
     }
     void Register() override
     {
