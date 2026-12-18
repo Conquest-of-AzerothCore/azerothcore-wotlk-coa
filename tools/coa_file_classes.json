@@ -503,6 +503,10 @@
     "src/server/coa/CoAWinterVeilGreenchBoss.cpp": "Winter Veil world boss The Abominable Greench; no class mechanics",
     "src/server/coa/CoAWinterVeilGreenchEvent.cpp": "Winter Veil world boss The Abominable Greench; no class mechanics",
     "src/server/coa/CoAWinterVeilGreenchRewards.cpp": "Winter Veil world boss The Abominable Greench; no class mechanics",
-    "src/server/coa/CoAWinterVeilGreenchSleigh.cpp": "Winter Veil world boss The Abominable Greench; no class mechanics"
+    "src/server/coa/CoAWinterVeilGreenchSleigh.cpp": "Winter Veil world boss The Abominable Greench; no class mechanics",
+    "src/server/coa/RealIdCore.cpp": "Real ID account friends: storage, presence and whispers; no class mechanics",
+    "src/server/coa/RealIdCore.h": "Real ID account friends: storage, presence and whispers; no class mechanics",
+    "src/server/coa/RealIdFriends.cpp": "Real ID account friends: storage, presence and whispers; no class mechanics",
+    "src/server/coa/RealIdFriends.h": "Real ID account friends: storage, presence and whispers; no class mechanics"
   }
 }

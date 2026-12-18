@@ -5271,6 +5271,13 @@ Cluster.IsCrossrealm=0
 # Ignore lists remain character-specific. Restart required; default disabled.
 Social.AccountWideFriends = 0
 
+# Social.RealIdFriends
+# Account-level "Real ID" friends: invite by email or account id, presence and whispers follow the
+# friend's current character. Protocol: docs/coa/realid-friends.md.
+# Requires the Real ID client support (Coa64 / Extensions.dll); default 0.
+# Restart required.
+Social.RealIdFriends = 0
+
 #
 #    CoA.Mythic.ExtraAbilities.Enable
 #        Description: Extra Mythic boss abilities for classic dungeons. Needs the matching client Spell.dbc patch.

@@ -1067,6 +1067,35 @@ void CharacterDatabaseConnection::DoPrepareStatements()
         "AND o.deleteinfos_name IS NULL AND t.deleteinfos_name IS NULL "
         "UNION ALL SELECT 0,0,'','',0,0 ORDER BY owner_guid,original_guid,flags", CONNECTION_SYNCH);
 
+    // Real ID friends (src/server/coa/RealIdFriends.cpp)
+    PrepareStatement(CHAR_SEL_REALID_FRIENDS,
+        "SELECT id, account_lo, account_hi, note_lo, note_hi, char_lo, char_hi FROM realid_friend "
+        "WHERE account_lo = ? OR account_hi = ?", CONNECTION_SYNCH);
+    PrepareStatement(CHAR_INS_REALID_FRIEND,
+        "INSERT INTO realid_friend (account_lo, account_hi, char_lo, char_hi, created) VALUES (?, ?, ?, ?, ?)",
+        CONNECTION_SYNCH);
+    PrepareStatement(CHAR_DEL_REALID_FRIEND, "DELETE FROM realid_friend WHERE id = ?", CONNECTION_SYNCH);
+    PrepareStatement(CHAR_UPD_REALID_NOTE_LO, "UPDATE realid_friend SET note_lo = ? WHERE id = ?", CONNECTION_SYNCH);
+    PrepareStatement(CHAR_UPD_REALID_NOTE_HI, "UPDATE realid_friend SET note_hi = ? WHERE id = ?", CONNECTION_SYNCH);
+    PrepareStatement(CHAR_UPD_REALID_CHAR_LO, "UPDATE realid_friend SET char_lo = ? WHERE account_lo = ?",
+        CONNECTION_SYNCH);
+    PrepareStatement(CHAR_UPD_REALID_CHAR_HI, "UPDATE realid_friend SET char_hi = ? WHERE account_hi = ?",
+        CONNECTION_SYNCH);
+    PrepareStatement(CHAR_DEL_REALID_FRIENDS_BY_ACCOUNT,
+        "DELETE FROM realid_friend WHERE account_lo = ? OR account_hi = ?", CONNECTION_ASYNC);
+    PrepareStatement(CHAR_SEL_REALID_INVITES,
+        "SELECT id, sender, sender_char, note, created FROM realid_invite WHERE receiver = ? AND created > ?",
+        CONNECTION_SYNCH);
+    PrepareStatement(CHAR_INS_REALID_INVITE,
+        "INSERT IGNORE INTO realid_invite (sender, receiver, sender_char, note, created) VALUES (?, ?, ?, ?, ?)",
+        CONNECTION_SYNCH);
+    PrepareStatement(CHAR_DEL_REALID_INVITE, "DELETE FROM realid_invite WHERE id = ?", CONNECTION_SYNCH);
+    PrepareStatement(CHAR_DEL_REALID_EXPIRED_INVITES, "DELETE FROM realid_invite WHERE created <= ?", CONNECTION_SYNCH);
+    PrepareStatement(CHAR_SEL_REALID_PENDING_INVITE_COUNT,
+        "SELECT COUNT(*) FROM realid_invite WHERE receiver = ? AND created > ?", CONNECTION_SYNCH);
+    PrepareStatement(CHAR_DEL_REALID_INVITES_BY_ACCOUNT,
+        "DELETE FROM realid_invite WHERE sender = ? OR receiver = ?", CONNECTION_ASYNC);
+
     PrepareStatement(CHAR_INS_PLAYER_ANTICHEAT_ALERT, "INSERT INTO player_anticheat_alert (account, guid, name, reason, details, size) VALUES (?, ?, ?, ?, ?, ?)", CONNECTION_ASYNC);
     PrepareStatement(CHAR_SEL_CALLBOARD_PVP_VICTIMS,
         "SELECT killer_guid, victim_key FROM character_callboard_pvp_victims WHERE reset_time = ?", CONNECTION_SYNCH);

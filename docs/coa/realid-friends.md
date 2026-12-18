@@ -11,6 +11,20 @@ Server-side account-level friends ("Real ID"). This document is the protocol sou
 When disabled: `CMSG_HELLO` is answered with `SMSG_FEATURE(enabled=0, ownAccountId=0)` only (no `SMSG_LIST`), and
 every other `CMSG_*` below is ignored.
 
+It requires the Real ID client support (Coa64 / Extensions.dll). Pushes (`SMSG_FRIEND_UPDATE`, `SMSG_FRIEND_REMOVED`,
+`SMSG_INVITE_ADDED`, incoming `SMSG_WHISPER`) only go to sessions that sent `CMSG_HELLO`; a whisper to a friend whose
+client has not sent it answers `WHISPER_OFFLINE`.
+
+## Storage
+
+Characters DB (per realm), `data/sql/updates/pending_db_characters/rev_20261218_realid_friends.sql`:
+
+- `realid_friend`: one row per friendship, `account_lo < account_hi`. `note_lo`/`char_lo` belong to `account_lo`:
+  its note about the friend and its offline display name (shown to `account_hi`), and vice versa.
+- `realid_invite`: one row per pending invite, unique per (sender, receiver); `sender_char` is the invite's display name.
+
+The auth DB is only read (invite target lookup). Deleting an account deletes its rows from both tables.
+
 ## Identity and display
 
 - `presenceId` is `realid_friend.id`. It is stable per friendship and is the only handle the client uses.
