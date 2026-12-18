@@ -4451,7 +4451,7 @@ namespace
             return;
         state.first = Now() + 20000;
         Player* target = RandomDamageDealer(boss);
-        if (!target || IsHealer(target) || !CastAura(boss, target, SpellEmeraldNightmare, 60000))
+        if (!target || IsTank(boss, target) || IsHealer(target) || !CastAura(boss, target, SpellEmeraldNightmare, 60000))
             return;
         boss->TextEmote(target->GetName()
             + " is trapped in the Emerald Nightmare! Heal them to 90% health to wake them!", target, true);

@@ -5,8 +5,10 @@
 #include "Creature.h"
 #include "DatabaseEnv.h"
 #include "DungeonLoot.h"
+#include "Group.h"
 #include "MiscScript.h"
 #include "Item.h"
+#include "ObjectAccessor.h"
 #include "ItemEnchantmentMgr.h"
 #include "Log.h"
 #include "LootMgr.h"
@@ -192,6 +194,24 @@ namespace
         }
     }
 
+    bool CountedAsUnlooted(Loot const& loot, LootItem const& item)
+    {
+        ItemTemplate const* proto = sObjectMgr->GetItemTemplate(item.itemid);
+        if (item.needs_quest || !item.conditions.empty() || !proto || proto->HasFlag(ITEM_FLAG_MULTI_DROP))
+            return false;
+        Player* owner = ObjectAccessor::FindPlayer(loot.lootOwnerGUID);
+        if (!owner)
+            return false;
+        if (Group* group = owner->GetGroup())
+        {
+            for (GroupReference* ref = group->GetFirstMember(); ref; ref = ref->next())
+                if (Player* member = ref->GetSource(); member && item.AllowedForPlayer(member, loot.sourceWorldObjectGUID))
+                    return true;
+            return false;
+        }
+        return item.AllowedForPlayer(owner, loot.sourceWorldObjectGUID);
+    }
+
     void RemoveBossGear(Loot& loot, size_t keep)
     {
         std::vector<LootItem> kept;
@@ -200,8 +220,7 @@ namespace
         {
             if (i != keep && IsBossGear(loot.items[i]))
             {
-                ItemTemplate const* proto = sObjectMgr->GetItemTemplate(loot.items[i].itemid);
-                if (loot.items[i].conditions.empty() && !proto->HasFlag(ITEM_FLAG_MULTI_DROP) && loot.unlootedCount)
+                if (CountedAsUnlooted(loot, loot.items[i]) && loot.unlootedCount)
                     --loot.unlootedCount;
                 continue;
             }
