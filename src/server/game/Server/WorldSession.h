@@ -580,6 +580,8 @@ public:
     // Returns true if the message contains no hyperlinks
     // May kick player on false depending on world config (handler should abort)
     bool DisallowHyperlinksAndMaybeKick(std::string_view str);
+    // Text checks of a non-addon chat message (newline cut, control characters, hyperlinks); false = drop it
+    bool ValidateChatMessage(std::string& msg);
 
     void QueuePacket(WorldPacket* new_packet);
 
