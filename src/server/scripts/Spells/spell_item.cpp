@@ -16,6 +16,7 @@
  */
 
 #include "AreaDefines.h"
+#include "AscensionSmartHeal.h"
 #include "Battleground.h"
 #include "ObjectMgr.h"
 #include "Pet.h"
@@ -1878,11 +1879,7 @@ class spell_item_echoes_of_light : public SpellScript
         if (targets.size() < 2)
             return;
 
-        targets.sort(Acore::HealthPctOrderPred());
-
-        WorldObject* target = targets.front();
-        targets.clear();
-        targets.push_back(target);
+        AscensionSmartHeal::SelectTargets(targets, 1);
     }
 
     void Register() override

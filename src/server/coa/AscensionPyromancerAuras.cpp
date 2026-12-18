@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionPyromancer.h"
 #include "AscensionPyromancerData.h"
+#include "AscensionSmartHeal.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
@@ -97,9 +98,10 @@ class aura_ascension_pyromancer_lifecycle : public AuraScript
     void HealArea(Player* player, uint32 id)
     {
         SpellInfo const* info = sSpellMgr->GetSpellInfo(id);
-        uint32 count = info->MaxAffectedTargets;
-        float radius = info->Effects[0].CalcRadius(player);
-        for (Unit* ally : Allies(player, GetTarget(), radius > 0 ? radius : 10, count))
+        uint32 count = info ? info->MaxAffectedTargets : 0;
+        float radius = info ? info->Effects[0].CalcRadius(player) : 10.0f;
+        for (Unit* ally : AscensionSmartHeal::CollectRaidAllies(player, GetTarget(), radius > 0 ? radius : 10,
+                 count, false, info))
             Cast(player, ally, id);
     }
     void Reborn()

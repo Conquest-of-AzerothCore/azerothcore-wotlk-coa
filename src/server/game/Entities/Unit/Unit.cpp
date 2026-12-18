@@ -23,6 +23,7 @@
 #include "ArenaSpectator.h"
 #include "AscensionBattlegroundCombat.h"
 #include "AscensionResilientConstitution.h"
+#include "AscensionSmartHeal.h"
 #include "AscensionTankStances.h"
 #include "Battlefield.h"
 #include "BattlefieldMgr.h"
@@ -15821,7 +15822,7 @@ bool Unit::HandleAuraRaidProcFromChargeWithValue(AuraEffect* triggeredByAura)
 
                 if (!nearMembers.empty())
                 {
-                    nearMembers.sort(Acore::HealthPctOrderPred());
+                    AscensionSmartHeal::SelectUnits(nearMembers, 1, AscensionSmartHeal::TieBreak::Random, true);
                     if (Unit* target = nearMembers.front())
                     {
                         CastSpell(target, 41637 /*Dummy visual effect triggered by main spell cast*/, true);
