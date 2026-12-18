@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "name": "Thornheart 3-piece procs on damaging spells (#13361)",
+  "contract": [
+    "Thornheart 3-piece proc dummy 823722 ('Casting damaging spells has a chance to unleash Mythical Rot 823752') carries",
+    "Spell.dbc ProcFlags 0 and lacked a spell_proc row, so SpellMgr::LoadSpellProcs skipped it. Adding the matching",
+    "spell_proc row (ProcFlags 69632, SpellTypeMask 1, SpellPhaseMask 2) causes 823722 to load its 25% ProcChance and",
+    "proc on landed direct magic spells (Frostbolt 116) while never proccing on melee auto attacks."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 8,
+      "level": 80,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 4
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "label": "Proc dummy 823722",
+      "actor": "caster",
+      "spell": 823722,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: proc dummy 823722 is applied",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823722,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 823722 loads the record's 25% chance",
+      "actor": "caster",
+      "metric": "spell_proc_chance",
+      "spell": 823722,
+      "equals": 25
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 823722 loads no internal cooldown",
+      "actor": "caster",
+      "metric": "spell_proc_cooldown_ms",
+      "spell": 823722,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: landed direct magic spell (Frostbolt 116) procs 823722 at 25%",
+      "actor": "caster",
+      "metric": "aura_proc_rate",
+      "spell": 823722,
+      "target": "dummy",
+      "trigger_spell": 116,
+      "type_mask": 65536,
+      "phase_mask": 2,
+      "spell_type_mask": 1,
+      "hit_mask": 1,
+      "min": 23.5,
+      "max": 26.5
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: landed melee auto attack procs 823722 at 0%",
+      "actor": "caster",
+      "metric": "aura_proc_rate",
+      "spell": 823722,
+      "target": "dummy",
+      "type_mask": 4,
+      "phase_mask": 2,
+      "spell_type_mask": 1,
+      "hit_mask": 1,
+      "equals": 0
+    }
+  ]
+}
