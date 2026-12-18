@@ -33,12 +33,15 @@ class ReservedIdTests(unittest.TestCase):
                              '(9999872),(9999876)'), [])
 
     def test_only_whole_integers_count(self):
-        self.assertEqual(ids("-0.9594482, 11024.9584012, 9584000.5, 'f9584012a', x9584000, id_9423100"), [])
+        self.assertEqual(ids("-0.9594482, 11024.9584012, 9584000.5, 'f9584012a', x9584000, id_9423100, "
+                             "x9584000U, 0x9584000UL, 9584000UL_value"), [])
         self.assertEqual(ids('WHERE `guid` BETWEEN 9999873 AND 9999875; -- 9423500'), [9999873, 9999875, 9423500])
 
     def test_findings_name_the_path_and_line(self):
-        self.assertEqual(reserved_ids([('a.cpp', 7, 'SPELL = 9590000,')]),
-                         [{'path': 'a.cpp', 'line': 7, 'id': 9590000}])
+        for suffix in ('', 'u', 'U', 'l', 'L', 'ULL', 'llu'):
+            with self.subTest(suffix=suffix):
+                self.assertEqual(reserved_ids([('a.cpp', 7, f'SPELL = 9590000{suffix},')]),
+                                 [{'path': 'a.cpp', 'line': 7, 'id': 9590000}])
 
 
 class AddedLinesTests(unittest.TestCase):
