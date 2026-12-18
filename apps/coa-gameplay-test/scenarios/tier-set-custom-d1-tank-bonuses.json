@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "name": "Tenacity, Courage and Bravery 3-piece and 6-piece tank bonuses proc and fixate",
+  "contract": [
+    "Custom D1 tank sets Tenacity (823778/823779), Courage (823736/823737) and Bravery (823734/823735) share the",
+    "Imposing Presence 3-piece (first hit marks with 823706 and applies -15% damage done 823693 for 4 sec, with no",
+    "reapply on subsequent hits) and Fixating Presence 6-piece (attacking an idle creature applies Mythical Scarring",
+    "823757 and Fixate 823759). A Mage tests Frostbolt 116 and melee attacks with and without each bonus aura."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "m",
+      "race": 1,
+      "class": 8,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "ctrl3",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 8,
+      "stationary": true
+    },
+    {
+      "id": "ten3",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 10,
+      "stationary": true
+    },
+    {
+      "id": "cou3",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 12,
+      "stationary": true
+    },
+    {
+      "id": "bra3",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 14,
+      "stationary": true
+    },
+    {
+      "id": "ctrl6",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "ten6",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "cou6",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "bra6",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 2,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let spawn AI settle", "ms": 4000},
+    {"action": "learn", "actor": "m", "spell": 116},
+    {"action": "set_power", "actor": "m", "power": 0, "value": 2000},
+    {"action": "cast", "label": "Hit the control dummy without a 3-piece bonus", "actor": "m", "spell": 116, "target": "ctrl3"},
+    {"action": "assert", "label": "SETUP: the control dummy was hit", "actor": "m", "metric": "spell_damage_count", "spell": 116, "target": "ctrl3", "equals": 1, "within_ms": 6000},
+    {"action": "assert", "label": "CONTROL: no damage reduction without the bonus", "actor": "ctrl3", "metric": "aura", "spell": 823693, "equals": 0},
+    {"action": "assert", "label": "CONTROL: no Imposing Presence mark without the bonus", "actor": "ctrl3", "metric": "aura", "spell": 823706, "equals": 0},
+    {"action": "set_aura", "label": "Tenacity 3-piece bonus", "actor": "m", "spell": 823778, "stacks": 1},
+    {"action": "wait", "label": "Global cooldown", "ms": 1600},
+    {"action": "cast", "label": "First hit on the Tenacity dummy", "actor": "m", "spell": 116, "target": "ten3"},
+    {"action": "assert", "label": "DISCRIMINATING: Tenacity marks its first target", "actor": "ten3", "metric": "aura", "spell": 823706, "equals": 1, "within_ms": 6000},
+    {"action": "assert", "label": "DISCRIMINATING: Tenacity reduces its damage done", "actor": "ten3", "metric": "aura", "spell": 823693, "equals": 1},
+    {"action": "wait", "label": "Let the 4 s damage reduction expire", "ms": 4500},
+    {"action": "assert", "label": "SETUP: the damage reduction expired", "actor": "ten3", "metric": "aura", "spell": 823693, "equals": 0},
+    {"action": "cast", "label": "Second hit on the marked Tenacity dummy", "actor": "m", "spell": 116, "target": "ten3"},
+    {"action": "assert", "label": "SETUP: the second hit landed", "actor": "m", "metric": "spell_damage_count", "spell": 116, "target": "ten3", "equals": 2, "within_ms": 6000},
+    {"action": "assert", "label": "DISCRIMINATING: a later hit does not reapply Imposing Presence", "actor": "ten3", "metric": "aura", "spell": 823693, "equals": 0},
+    {"action": "set_aura", "label": "Clear Tenacity 3-piece bonus", "actor": "m", "spell": 823778, "stacks": 0},
+    {"action": "set_aura", "label": "Courage 3-piece bonus", "actor": "m", "spell": 823736, "stacks": 1},
+    {"action": "wait", "label": "Global cooldown", "ms": 1600},
+    {"action": "cast", "label": "First hit on the Courage dummy", "actor": "m", "spell": 116, "target": "cou3"},
+    {"action": "assert", "label": "DISCRIMINATING: Courage marks its first target", "actor": "cou3", "metric": "aura", "spell": 823706, "equals": 1, "within_ms": 6000},
+    {"action": "assert", "label": "DISCRIMINATING: Courage reduces its damage done", "actor": "cou3", "metric": "aura", "spell": 823693, "equals": 1},
+    {"action": "set_aura", "label": "Clear Courage 3-piece bonus", "actor": "m", "spell": 823736, "stacks": 0},
+    {"action": "set_aura", "label": "Bravery 3-piece bonus", "actor": "m", "spell": 823734, "stacks": 1},
+    {"action": "wait", "label": "Global cooldown", "ms": 1600},
+    {"action": "cast", "label": "First hit on the Bravery dummy", "actor": "m", "spell": 116, "target": "bra3"},
+    {"action": "assert", "label": "DISCRIMINATING: Bravery marks its first target", "actor": "bra3", "metric": "aura", "spell": 823706, "equals": 1, "within_ms": 6000},
+    {"action": "assert", "label": "DISCRIMINATING: Bravery reduces its damage done", "actor": "bra3", "metric": "aura", "spell": 823693, "equals": 1},
+    {"action": "set_aura", "label": "Clear Bravery 3-piece bonus", "actor": "m", "spell": 823734, "stacks": 0},
+    {"action": "assert", "label": "SETUP: the 6-piece control dummy is idle", "actor": "ctrl6", "metric": "combat", "equals": 0},
+    {"action": "attack", "label": "Melee the idle 6-piece control dummy without a bonus", "actor": "m", "target": "ctrl6"},
+    {"action": "assert", "label": "SETUP: the 6-piece control dummy entered combat", "actor": "ctrl6", "metric": "combat", "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "CONTROL: no Mythical Scarring without a 6-piece bonus", "actor": "ctrl6", "metric": "aura", "spell": 823757, "equals": 0},
+    {"action": "stop_attack", "actor": "m"},
+    {"action": "set_aura", "label": "Tenacity 6-piece bonus", "actor": "m", "spell": 823779, "stacks": 1},
+    {"action": "assert", "label": "SETUP: the Tenacity 6-piece dummy is idle", "actor": "ten6", "metric": "combat", "equals": 0},
+    {"action": "attack", "label": "Melee the idle Tenacity dummy", "actor": "m", "target": "ten6"},
+    {"action": "assert", "label": "DISCRIMINATING: Tenacity applies Mythical Scarring", "actor": "ten6", "metric": "aura", "spell": 823757, "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "DISCRIMINATING: Tenacity fixates the mob", "actor": "ten6", "metric": "aura", "spell": 823759, "equals": 1},
+    {"action": "stop_attack", "actor": "m"},
+    {"action": "set_aura", "label": "Clear Tenacity 6-piece bonus", "actor": "m", "spell": 823779, "stacks": 0},
+    {"action": "set_aura", "label": "Courage 6-piece bonus", "actor": "m", "spell": 823737, "stacks": 1},
+    {"action": "assert", "label": "SETUP: the Courage 6-piece dummy is idle", "actor": "cou6", "metric": "combat", "equals": 0},
+    {"action": "attack", "label": "Melee the idle Courage dummy", "actor": "m", "target": "cou6"},
+    {"action": "assert", "label": "DISCRIMINATING: Courage applies Mythical Scarring", "actor": "cou6", "metric": "aura", "spell": 823757, "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "DISCRIMINATING: Courage fixates the mob", "actor": "cou6", "metric": "aura", "spell": 823759, "equals": 1},
+    {"action": "stop_attack", "actor": "m"},
+    {"action": "set_aura", "label": "Clear Courage 6-piece bonus", "actor": "m", "spell": 823737, "stacks": 0},
+    {"action": "set_aura", "label": "Bravery 6-piece bonus", "actor": "m", "spell": 823735, "stacks": 1},
+    {"action": "assert", "label": "SETUP: the Bravery 6-piece dummy is idle", "actor": "bra6", "metric": "combat", "equals": 0},
+    {"action": "attack", "label": "Melee the idle Bravery dummy", "actor": "m", "target": "bra6"},
+    {"action": "assert", "label": "DISCRIMINATING: Bravery applies Mythical Scarring", "actor": "bra6", "metric": "aura", "spell": 823757, "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "DISCRIMINATING: Bravery fixates the mob", "actor": "bra6", "metric": "aura", "spell": 823759, "equals": 1},
+    {"action": "stop_attack", "actor": "m"},
+    {"action": "set_aura", "label": "Clear Bravery 6-piece bonus", "actor": "m", "spell": 823735, "stacks": 0}
+  ]
+}
