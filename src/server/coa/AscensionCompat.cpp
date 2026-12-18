@@ -12918,6 +12918,21 @@ class spell_ascension_local_mount : public SpellScript
         return 0;
     }
 
+    SpellCastResult CheckRidingSkill()
+    {
+        Player const* player = GetCaster()->ToPlayer();
+        if (!player)
+            return SPELL_CAST_OK;
+
+        if (player->GetBaseSkillValue(SKILL_RIDING) < RIDING_SKILL_NOVICE)
+        {
+            SetCustomCastResultMessage(SPELL_CUSTOM_ERROR_CANT_USE_THAT_MOUNT);
+            return SPELL_FAILED_CUSTOM_ERROR;
+        }
+
+        return SPELL_CAST_OK;
+    }
+
     void HandleMount(SpellEffIndex effIndex)
     {
         PreventHitDefaultEffect(effIndex);
@@ -12950,6 +12965,7 @@ class spell_ascension_local_mount : public SpellScript
 
     void Register() override
     {
+        OnCheckCast += SpellCheckCastFn(spell_ascension_local_mount::CheckRidingSkill);
         OnEffectHitTarget += SpellEffectFn(spell_ascension_local_mount::HandleMount, EFFECT_2, SPELL_EFFECT_SCRIPT_EFFECT);
     }
 };
