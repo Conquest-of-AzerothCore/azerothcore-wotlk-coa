@@ -8,7 +8,6 @@
 #include <string>
 #include <vector>
 
-// Real ID friends: pure types, privacy rule and wire encoding. Protocol: docs/coa/realid-friends.md
 namespace RealId
 {
     enum Opcode : std::uint16_t
@@ -49,12 +48,9 @@ namespace RealId
     struct InviteRecord { std::uint32_t inviteId; std::string displayName, note; std::uint32_t sentTime; };
 
     bool Visible(Viewer const& viewer, Presence const& target);
-    // target == nullptr means offline; a target the viewer may not see yields the identical offline record.
     FriendRecord BuildRecord(std::uint32_t presenceId, std::string const& note, std::string const& offlineName,
                              Presence const* target, Viewer const& viewer);
 
-    // sender = whisperer presence, receiver = target presence (nullptr if offline).
-    // nullopt = deliverable, else the Result to send the sender. Offline and hidden are indistinguishable.
     std::optional<Result> WhisperBlock(bool senderCanSpeak, Presence const& sender, Viewer const& senderView,
                                        Presence const* receiver, Viewer const& receiverView);
 
@@ -62,17 +58,14 @@ namespace RealId
     Bytes EncodeFeature(bool enabled, std::uint32_t ownAccountId);
     Bytes EncodeList(std::vector<FriendRecord> const&, std::vector<InviteRecord> const&);
     Bytes EncodeFriendUpdate(FriendRecord const&);
-    Bytes EncodeU32(std::uint32_t);  // FRIEND_REMOVED / INVITE_REMOVED payload
+    Bytes EncodeU32(std::uint32_t);
     Bytes EncodeInviteAdded(InviteRecord const&);
     Bytes EncodeWhisper(std::uint32_t presenceId, bool outgoingInform, std::string const& text);
     Bytes EncodeResult(Result);
 
-    // Remembers what each viewer was last told about each friend, so a change the viewer may not see
-    // (hidden target) produces no packet. World thread only. Unknown (viewer, friend) always sends.
     class PresenceTracker
     {
     public:
-        // nullopt = unchanged. When bytes are returned, `current` is stored as the new last-sent state.
         std::optional<Bytes> Diff(std::uint32_t viewerAccount, FriendRecord const& current);
         void Seed(std::uint32_t viewerAccount, FriendRecord const& sent);
         void ForgetViewer(std::uint32_t viewerAccount);
@@ -83,11 +76,8 @@ namespace RealId
     };
 
     struct InviteTarget { bool byEmail; std::string email; std::uint32_t accountId; };
-    // Trims spaces. A target containing '@' is an email (kept as typed; the glue upper-cases). Otherwise it must be
-    // 1-10 ASCII digits with a value in 1..UINT32_MAX (an account id). Anything else -> nullopt (INVALID_TARGET).
     std::optional<InviteTarget> ParseTarget(std::string const& raw);
 
-    // Rolling one-hour window per sender account. Only an allowed attempt is recorded. World thread only.
     class InviteThrottle
     {
     public:
@@ -97,7 +87,6 @@ namespace RealId
         std::map<std::uint32_t, std::deque<std::uint32_t>> m_sent;
     };
 
-    // Decides what the sender sees, before any lookup. Lookup outcomes never reach the sender.
     Result SenderResult(std::optional<InviteTarget> const& target, bool throttleAllowed, std::uint32_t senderFriendCount);
 }
 

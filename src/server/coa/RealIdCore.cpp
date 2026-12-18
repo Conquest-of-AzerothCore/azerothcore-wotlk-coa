@@ -19,7 +19,6 @@ namespace RealId
                 out.push_back(std::uint8_t(v >> (i * 8)));
         }
 
-        // u32 length, then raw bytes, no terminator
         void PutString(Bytes& out, std::string const& s)
         {
             PutU32(out, std::uint32_t(s.size()));
