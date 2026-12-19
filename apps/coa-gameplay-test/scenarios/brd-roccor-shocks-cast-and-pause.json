@@ -5,7 +5,8 @@
     "Lord Roccor (9025) cast Earth Shock and Flame Shock instantly (triggered SAI rows 9000/9010), and the next swing could land at once:",
     "tanks were killed by shock plus swing. On every difficulty both shocks now take 2 s to cast (no spell edit: a",
     "ModifySpellCastTime script for his shocks; the SAI rows keep ignoring mana and cooldowns but no longer cast directly), his swing timer is at least 2 s after each shock, Earth Shock deals",
-    "20% less and Flame Shock 15% less (coa_dungeon_creature_damage rows for 9025)."
+    "20% less and Flame Shock 15% less (coa_dungeon_creature_damage rows for 9025). SpellDifficulty 290 turns the SAI's",
+    "Earth Shock 383148 into 13728 on Normal and 155797 on Heroic."
   ],
   "timeout_ms": 240000,
   "location": {
@@ -127,7 +128,7 @@
       "label": "Normal: Lord Roccor casts Earth Shock with a cast bar of about 2 s",
       "actor": "roccor0",
       "metric": "cast_remaining_ms",
-      "spell": 383148,
+      "spell": 13728,
       "min": 1000,
       "within_ms": 15000
     },
@@ -136,7 +137,7 @@
       "label": "CONTROL: Normal: the Earth Shock cast completes",
       "actor": "roccor0",
       "metric": "spell_cast_count",
-      "spell": 383148,
+      "spell": 13728,
       "min": 1,
       "within_ms": 3000
     },
@@ -149,21 +150,23 @@
     },
     {
       "action": "assert",
-      "label": "Normal: Earth Shock from Lord Roccor deals 20% less (hook factor on 1000)",
+      "label": "Normal: Earth Shock from Lord Roccor deals 20% less than before (1000 becomes 968)",
       "actor": "tank0",
       "metric": "script_spell_damage_taken",
-      "spell": 383148,
+      "spell": 13728,
       "target": "roccor0",
-      "min": 0
+      "min": 965,
+      "max": 971
     },
     {
       "action": "assert",
-      "label": "Normal: Flame Shock from Lord Roccor deals 15% less (hook factor on 1000)",
+      "label": "Normal: Flame Shock from Lord Roccor deals 15% less than before (1000 becomes 850)",
       "actor": "tank0",
       "metric": "script_spell_damage_taken",
       "spell": 13729,
       "target": "roccor0",
-      "min": 0
+      "min": 847,
+      "max": 853
     },
     {
       "action": "ascension_dungeon_difficulty_packet",
@@ -272,21 +275,23 @@
     },
     {
       "action": "assert",
-      "label": "Heroic: Earth Shock from Lord Roccor deals 20% less (hook factor on 1000)",
+      "label": "Heroic: Earth Shock from Lord Roccor deals 20% less than before (1000 becomes 2927)",
       "actor": "tank1",
       "metric": "script_spell_damage_taken",
       "spell": 155797,
       "target": "roccor1",
-      "min": 0
+      "min": 2924,
+      "max": 2930
     },
     {
       "action": "assert",
-      "label": "Heroic: Flame Shock from Lord Roccor deals 15% less (hook factor on 1000)",
+      "label": "Heroic: Flame Shock from Lord Roccor deals 15% less than before (1000 becomes 3266)",
       "actor": "tank1",
       "metric": "script_spell_damage_taken",
       "spell": 13729,
       "target": "roccor1",
-      "min": 0
+      "min": 3263,
+      "max": 3269
     },
     {
       "action": "ascension_dungeon_difficulty_packet",
@@ -395,21 +400,23 @@
     },
     {
       "action": "assert",
-      "label": "Mythic: Earth Shock from Lord Roccor deals 20% less (hook factor on 1000)",
+      "label": "Mythic: Earth Shock from Lord Roccor deals 20% less than before (1000 becomes 2927)",
       "actor": "tank2",
       "metric": "script_spell_damage_taken",
       "spell": 383148,
       "target": "roccor2",
-      "min": 0
+      "min": 2924,
+      "max": 2930
     },
     {
       "action": "assert",
-      "label": "Mythic: Flame Shock from Lord Roccor deals 15% less (hook factor on 1000)",
+      "label": "Mythic: Flame Shock from Lord Roccor deals 15% less than before (1000 becomes 4246)",
       "actor": "tank2",
       "metric": "script_spell_damage_taken",
       "spell": 13729,
       "target": "roccor2",
-      "min": 0
+      "min": 4243,
+      "max": 4249
     }
   ]
 }
