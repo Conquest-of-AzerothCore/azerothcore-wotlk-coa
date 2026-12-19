@@ -282,6 +282,21 @@ void StackWithoutRefresh(Player* player, uint32 id)
     else
         Cast(player, player, id);
 }
+void StackDuality(Player* player, uint32 schoolMask)
+{
+    if (!player || !player->HasAura(806116))
+        return;
+    if (player->HasAura(Sunset) && (schoolMask & SPELL_SCHOOL_MASK_HOLY))
+    {
+        player->RemoveAurasDueToSpell(807077);
+        Cast(player, player, 807061);
+    }
+    else if (player->HasAura(Sunrise) && (schoolMask & SPELL_SCHOOL_MASK_FIRE))
+    {
+        player->RemoveAurasDueToSpell(807061);
+        Cast(player, player, 807077);
+    }
+}
 bool Resource(Player* player, uint32 id, int32 delta)
 {
     if (!player || player->getClass() != CLASS_SUN_CLERIC || id != SolarPower)
@@ -301,6 +316,8 @@ bool Resource(Player* player, uint32 id, int32 delta)
 void ActivateDawn(Player* player)
 {
     Resource(player, SolarPower, -20);
+    player->RemoveAurasDueToSpell(Sunrise);
+    player->RemoveAurasDueToSpell(Sunset);
     Cast(player, player, Dawn);
     if (Aura* aura = player->GetAura(Dawn))
         aura->SetCharges(aura->CalcMaxCharges());

@@ -198,7 +198,13 @@ class aura_ascension_sun_cleric_event : public AuraScript
             }
             uint32 amount = damage ? damage : healing;
             if (id == 803489)
-                Copy(player, target, damage ? 803490 : 803816, CalculatePct(amount, Amount(id,1) * (fulfillment ? 2 : 1)));
+            {
+                uint32 const copied = CalculatePct(amount, Amount(id, 1) * (fulfillment ? 2 : 1));
+                bool const live = copied && target && target->IsAlive();
+                Copy(player, target, damage ? 803490 : 803816, copied);
+                if (damage && live)
+                    StackDuality(player, SPELL_SCHOOL_MASK_HOLY | SPELL_SCHOOL_MASK_FIRE);
+            }
             bool const bounced = tickGuard && tickGuard->GetScriptValue(803491);
             if (id == 803491 && !bounced)
             {
@@ -302,16 +308,7 @@ class aura_ascension_sun_cleric_event : public AuraScript
             case 300355: Cast(player,player,301342); break;
             case 560492: Cast(player,event.GetActor(),560493); break;
             case 806116:
-                if (player->HasAura(Sunset) && info->SchoolMask & SPELL_SCHOOL_MASK_HOLY)
-                {
-                    player->RemoveAurasDueToSpell(807077);
-                    Cast(player,player,807061);
-                }
-                else if (player->HasAura(Sunrise) && info->SchoolMask & SPELL_SCHOOL_MASK_FIRE)
-                {
-                    player->RemoveAurasDueToSpell(807061);
-                    Cast(player,player,807077);
-                }
+                StackDuality(player, info->SchoolMask);
                 break;
             case 704563: Cast(player,target,704564); break;
             case 681252: Reduce(player,800612,std::abs(Amount(681263))); break;

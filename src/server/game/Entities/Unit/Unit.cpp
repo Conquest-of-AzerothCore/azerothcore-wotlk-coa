@@ -10701,7 +10701,13 @@ float Unit::SpellDoneCritChance(Unit const* /*victim*/, SpellInfo const* spellPr
                 // For other schools
                 else if (IsPlayer())
                 {
-                    crit_chance = GetFloatValue(static_cast<uint16>(PLAYER_SPELL_CRIT_PERCENTAGE1) + GetFirstSchoolInMask(schoolMask));
+                    SpellSchools firstSchool = GetFirstSchoolInMask(schoolMask);
+                    crit_chance = GetFloatValue(static_cast<uint16>(PLAYER_SPELL_CRIT_PERCENTAGE1) + firstSchool);
+                    if (schoolMask & ~(1u << firstSchool))
+                        crit_chance += GetTotalAuraModifierByMiscMask(
+                            SPELL_AURA_MOD_SPELL_CRIT_CHANCE_SCHOOL, schoolMask) -
+                            GetTotalAuraModifierByMiscMask(
+                            SPELL_AURA_MOD_SPELL_CRIT_CHANCE_SCHOOL, 1u << firstSchool);
 
                     // register aura mod, this is needed for Arcane Potency
                     if (Spell* spell = ToPlayer()->m_spellModTakingSpell)
