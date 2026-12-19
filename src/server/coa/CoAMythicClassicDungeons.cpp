@@ -4440,7 +4440,7 @@ namespace
         if (!Due(state.first) || state.marked || !Ready(boss, state))
             return;
         state.first = Now() + 20000;
-        Player* target = RandomNonTank(boss);
+        Player* target = RandomDamageDealer(boss);
         if (!target || !CastAura(boss, target, SpellEmeraldNightmare, 60000))
             return;
         boss->TextEmote(target->GetName()
