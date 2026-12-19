@@ -22,6 +22,7 @@ struct TemplarState
     uint64 sequence = 0;
     uint32 zealotry = 0;
     uint32 argent = 0;
+    uint32 mendingWardStacks = 0;
     bool event = false;
     bool oath = false;
     SpellModifier* breakerDamageMod = nullptr;
@@ -56,6 +57,7 @@ void GrantOath(Player* player, uint32 oath);
 void SyncOaths(Player* player);
 void ClearOaths(Player* player);
 bool IsBreakerDamageAura(uint32 spellId);
+int32 OathHolyCleaveBreakerBonus(Player* player);
 void SyncBreakerDamageMods(Player* player, AuraEffect const* overrideEff = nullptr, int32 overrideAmount = 0);
 void ClearBreakerDamageMods(Player* player);
 void Delay(Player* player, uint32 amount);

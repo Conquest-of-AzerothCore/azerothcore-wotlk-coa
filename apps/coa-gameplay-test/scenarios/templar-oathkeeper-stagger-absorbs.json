@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "name": "Oathkeeper stagger ticks are absorbable periodic damage and break Staffguard",
+  "contract": "Oathkeeper 803237 keeps native SPELL_AURA_PERIODIC_DAMAGE, routes each tick through Unit::CalcAbsorbResist and Unit::DealDamageMods, and sends SMSG_PERIODICAURALOG via SendPeriodicAuraLog (ADR 1712). Level 60 striker casts Light of the Naaru 41394 (1100 Holy) into Keeping the Oath 92109 to create 440 staggered debt (55/tick for 8 ticks). Arm 1 applies Staffguard 706583 after 41394 lands so only 803237 ticks can hit it: periodic absorb total on 803237 must be positive, Staffguard breaks, and Armor of Faith 804930 fires 801546 on the striker. Arm 2 applies Tome of Light 805422 after 41394 lands (100% max health shield >> 440): all 440 stagger damage is absorbed in periodic logs with 0 health lost and 0 damage dealt.",
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "templar", "race": 1, "class": 19, "level": 60, "allow_regeneration": false }
+  ],
+  "creatures": [
+    { "id": "striker", "owner": "templar", "entry": 36, "level": 60, "health": 1000000, "distance": 3.0, "stationary": true, "spell_hit_bonus": 100 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "set_aura", "actor": "templar", "spell": 92109, "stacks": 1 },
+    { "action": "learn", "actor": "templar", "spell": 804930 },
+    { "action": "set_health", "actor": "templar", "value": 20000, "maximum": 20000 },
+
+    { "action": "cast", "actor": "striker", "spell": 41394, "target": "templar" },
+    { "action": "wait", "label": "Let the strike land and seed 440 Oathkeeper debt", "ms": 300 },
+    { "action": "assert", "label": "SETUP: Oathkeeper debt is active", "actor": "templar", "metric": "aura", "spell": 803237, "equals": 1 },
+    { "action": "set_aura", "actor": "templar", "spell": 706583, "stacks": 1 },
+    { "action": "snapshot", "actor": "templar", "metric": "spell_absorb_total", "spell": 803237, "periodic": true, "target": "templar", "save_as": "arm1_abs" },
+    { "action": "snapshot", "actor": "templar", "metric": "spell_log_count", "spell": 803237, "periodic": true, "target": "templar", "save_as": "arm1_logs" },
+    { "action": "snapshot", "actor": "templar", "metric": "spell_damage_count", "spell": 801546, "target": "striker", "save_as": "arm1_aof" },
+    { "action": "wait", "label": "Let 4 ticks of 55 stagger exhaust Staffguard", "ms": 4500 },
+    { "action": "assert", "label": "DISCRIMINATING: Oathkeeper periodic logs record ticks", "actor": "templar", "metric": "spell_log_count", "spell": 803237, "periodic": true, "target": "templar", "relative_to": "arm1_logs", "min": 3 },
+    { "action": "assert", "label": "DISCRIMINATING: Staffguard absorbed Oathkeeper periodic ticks", "actor": "templar", "metric": "spell_absorb_total", "spell": 803237, "periodic": true, "target": "templar", "relative_to": "arm1_abs", "min": 100 },
+    { "action": "assert", "label": "DISCRIMINATING: Oathkeeper ticks broke Staffguard", "actor": "templar", "metric": "aura", "spell": 706583, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: Staffguard broken by stagger triggers Armor of Faith", "actor": "templar", "metric": "spell_damage_count", "spell": 801546, "target": "striker", "relative_to": "arm1_aof", "min": 1 },
+    { "action": "wait", "label": "Let Arm 1 debt expire completely", "ms": 4500 },
+    { "action": "assert", "label": "SETUP: Arm 1 debt expired", "actor": "templar", "metric": "aura", "spell": 803237, "equals": 0 },
+
+    { "action": "set_health", "actor": "templar", "value": 20000, "maximum": 20000 },
+    { "action": "cast", "actor": "striker", "spell": 41394, "target": "templar" },
+    { "action": "wait", "label": "Let Arm 2 strike seed 440 Oathkeeper debt", "ms": 300 },
+    { "action": "assert", "label": "SETUP: Arm 2 Oathkeeper debt is active", "actor": "templar", "metric": "aura", "spell": 803237, "equals": 1 },
+    { "action": "set_aura", "actor": "templar", "spell": 805422, "stacks": 1 },
+    { "action": "snapshot", "actor": "templar", "metric": "health", "save_as": "arm2_hp" },
+    { "action": "snapshot", "actor": "templar", "metric": "spell_absorb_total", "spell": 803237, "periodic": true, "target": "templar", "save_as": "arm2_abs" },
+    { "action": "snapshot", "actor": "templar", "metric": "spell_damage_total", "spell": 803237, "target": "templar", "save_as": "arm2_dmg" },
+    { "action": "wait", "label": "Let all 8 stagger ticks drain into Tome of Light", "ms": 8500 },
+    { "action": "assert", "label": "Arm 2 debt expired", "actor": "templar", "metric": "aura", "spell": 803237, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: Tome of Light absorbed all 440 periodic stagger damage", "actor": "templar", "metric": "spell_absorb_total", "spell": 803237, "periodic": true, "target": "templar", "relative_to": "arm2_abs", "min": 440, "max": 440 },
+    { "action": "assert", "label": "DISCRIMINATING: no unabsorbed Oathkeeper damage landed", "actor": "templar", "metric": "spell_damage_total", "spell": 803237, "target": "templar", "relative_to": "arm2_dmg", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: health stayed unchanged under Tome of Light", "actor": "templar", "metric": "health", "relative_to": "arm2_hp", "equals": 0 }
+  ]
+}

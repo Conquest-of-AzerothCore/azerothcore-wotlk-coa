@@ -137,8 +137,7 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 803237)
     {
-        info->Effects[0].ApplyAuraName = SPELL_AURA_PERIODIC_DUMMY;
-        info->Effects[0].BasePoints = -1;
+        info->Effects[0].BasePoints = 0;
         info->Attributes |= SPELL_ATTR0_AURA_IS_DEBUFF;
     }
     if (id == 801482)
@@ -409,6 +408,9 @@ class templar_scaling : public UnitScript
         }
         if (info->Id == 803160 && index == 0)
             value = float(Amount(player->HasAura(803844) ? 803844 : 803159, 0, player));
+        uint32 const mendingStacks = (info->Id == 806352 && index == 0) ? State(player).mendingWardStacks : 0;
+        if (mendingStacks)
+            value = float(Amount(806353, EFFECT_0, player));
         for (auto const& row : TemplarCoefficients)
             if (row.spell == info->Id && row.effect == index)
             {
@@ -422,7 +424,11 @@ class templar_scaling : public UnitScript
                 value = std::clamp(value, 0.0f, float(INT32_MAX / 2));
             }
         if (info->Id == 806352 && index == 0)
+        {
             value += .25f * player->GetUInt32Value(PLAYER_FIELD_COMBAT_RATING_1 + CR_PARRY);
+            if (mendingStacks)
+                value = std::clamp(value * float(mendingStacks), 0.0f, float(INT32_MAX / 2));
+        }
     }
     void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const* info) override
     {
