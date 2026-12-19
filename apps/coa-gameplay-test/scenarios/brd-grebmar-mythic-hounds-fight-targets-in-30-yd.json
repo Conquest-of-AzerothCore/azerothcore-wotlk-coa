@@ -5,7 +5,7 @@
     "Mythic Houndmaster Grebmar (9319) sent his bloodhounds (Bloodhound's Scent 9985126) at any two non-tanks within",
     "100 yd, in combat or not. Now he picks only players in combat with him and within 30 yd of him. Over three hound",
     "waves the player in the fight next to him is picked; one in the fight 90 yd away and one next to him who never",
-    "joined the fight are not."
+    "joined the fight are not. Needs CoA.Mythic.ExtraAbilities.Enable = 1."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -202,10 +202,22 @@
       "action": "teleport",
       "label": "far leaves to about 90 yd, still in the fight",
       "actor": "far",
+      "keep_combat": true,
       "map": 230,
       "x": 538.788,
       "y": -198.644,
       "z": -56.1377
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: far is in the fight after leaving",
+      "actor": "far",
+      "metric": "combat",
+      "equals": 1
     },
     {
       "action": "teleport",
