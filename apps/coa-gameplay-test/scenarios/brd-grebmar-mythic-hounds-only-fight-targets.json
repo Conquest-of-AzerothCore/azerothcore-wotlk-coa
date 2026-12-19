@@ -2,11 +2,12 @@
   "schema": 1,
   "name": "Blackrock Depths: Grebmar's hounds only go for players in the fight",
   "contract": [
-    "Mythic Houndmaster Grebmar (9319) sent his bloodhounds (Bloodhound's Scent 9985126) at any two non-tanks within",
-    "100 yd, in combat or not. Now he picks only players in combat with him and within 30 yd of him. Over three hound",
-    "waves he sends them at the players in the fight (tank or near, whoever is not his victim) and never at one about 19 yd away (outside his 10 yd Demoralizing Shout) who never joined the fight. The",
-    "30 yd limit for a player in the fight is checked in game: a player who leaves 90 yd away keeps Grebmar's threat",
-    "here and he follows past his 40 yd leash. Needs CoA.Mythic.ExtraAbilities.Enable = 1."
+    "Mythic Houndmaster Grebmar (9319) sent his bloodhounds (Bloodhound's Scent 9985126) at any two non-tanks",
+    "within 100 yd, in combat or not. Now he picks only players in combat with him and within 30 yd of him. Over",
+    "three hound waves he sends them at the players in the fight (tank or near, whoever is not his victim) and",
+    "never at one about 19 yd away (outside his 10 yd Demoralizing Shout) who never joined the fight. The 30 yd",
+    "limit for a player in the fight is checked in game: a player who leaves 90 yd away keeps Grebmar's threat here",
+    "and he follows past his 40 yd leash. Needs CoA.Mythic.ExtraAbilities.Enable = 1."
   ],
   "timeout_ms": 150000,
   "location": {
