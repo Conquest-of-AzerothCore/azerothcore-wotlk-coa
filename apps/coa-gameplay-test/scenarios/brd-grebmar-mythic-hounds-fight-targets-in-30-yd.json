@@ -229,6 +229,14 @@
       "equals": 1
     },
     {
+      "action": "assert",
+      "label": "CONTROL: Grebmar keeps the tank as his victim after far leaves",
+      "actor": "grebmar",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1
+    },
+    {
       "action": "teleport",
       "label": "idle walks up next to Grebmar without joining the fight",
       "actor": "idle",
