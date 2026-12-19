@@ -1,0 +1,56 @@
+-- Classic recipes of Azuregos' vanilla table (34002 three rolls, 34003 one roll), kept to the recipes and with the
+-- chance each has per kill there, for every world boss.
+DELETE FROM `reference_loot_template` WHERE `Entry` = 978100;
+INSERT INTO `reference_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `QuestRequired`, `LootMode`, `GroupId`,
+    `MinCount`, `MaxCount`, `Comment`) VALUES
+(978100, 7976, 0, 3.8105, 0, 3, 0, 1, 1, 'Plans: Mithril Shield Spike'),
+(978100, 7991, 0, 3.8105, 0, 3, 0, 1, 1, 'Plans: Mithril Scale Shoulders'),
+(978100, 8028, 0, 3.8105, 0, 3, 0, 1, 1, 'Plans: Runed Mithril Hammer'),
+(978100, 9297, 0, 0.9048, 0, 3, 0, 1, 1, 'Recipe: Elixir of Dream Vision'),
+(978100, 10605, 0, 3.8105, 0, 3, 0, 1, 1, 'Schematic: Spellpower Goggles Xtreme'),
+(978100, 10608, 0, 3.8105, 0, 3, 0, 1, 1, 'Schematic: Sniper Scope'),
+(978100, 11224, 0, 0.9048, 0, 3, 0, 1, 1, 'Formula: Enchant Shield - Frost Resistance'),
+(978100, 11226, 0, 0.9048, 0, 3, 0, 1, 1, 'Formula: Enchant Gloves - Riding Skill'),
+(978100, 12682, 0, 0.9048, 0, 3, 0, 1, 1, 'Plans: Thorium Armor'),
+(978100, 12683, 0, 0.9048, 0, 3, 0, 1, 1, 'Plans: Thorium Belt'),
+(978100, 12684, 0, 0.9048, 0, 3, 0, 1, 1, 'Plans: Thorium Bracers'),
+(978100, 12685, 0, 0.9048, 0, 3, 0, 1, 1, 'Plans: Radiant Belt'),
+(978100, 12689, 0, 0.9048, 0, 3, 0, 1, 1, 'Plans: Radiant Breastplate'),
+(978100, 12698, 0, 3.8105, 0, 3, 0, 1, 1, 'Plans: Dawnbringer Shoulders'),
+(978100, 12702, 0, 0.9048, 0, 3, 0, 1, 1, 'Plans: Radiant Circlet'),
+(978100, 12711, 0, 3.8105, 0, 3, 0, 1, 1, 'Plans: Whitesoul Helm'),
+(978100, 12717, 0, 3.8105, 0, 3, 0, 1, 1, 'Plans: Lionheart Helm'),
+(978100, 12720, 0, 3.8105, 0, 3, 0, 1, 1, 'Plans: Stronghold Gauntlets'),
+(978100, 12728, 0, 3.8105, 0, 3, 0, 1, 1, 'Plans: Invulnerable Mail'),
+(978100, 13486, 0, 0.9048, 0, 3, 0, 1, 1, 'Recipe: Transmute Undeath to Water'),
+(978100, 13487, 0, 0.9048, 0, 3, 0, 1, 1, 'Recipe: Transmute Water to Undeath'),
+(978100, 13488, 0, 0.9048, 0, 3, 0, 1, 1, 'Recipe: Transmute Life to Earth'),
+(978100, 13489, 0, 0.9048, 0, 3, 0, 1, 1, 'Recipe: Transmute Earth to Life'),
+(978100, 14501, 0, 3.8105, 0, 3, 0, 1, 1, 'Pattern: Mooncloth Vest'),
+(978100, 14509, 0, 3.8105, 0, 3, 0, 1, 1, 'Pattern: Mooncloth Circlet'),
+(978100, 14511, 0, 3.8105, 0, 3, 0, 1, 1, 'Pattern: Gloves of Spell Mastery'),
+(978100, 16044, 0, 0.9048, 0, 3, 0, 1, 1, 'Schematic: Lifelike Mechanical Toad'),
+(978100, 16055, 0, 0.9048, 0, 3, 0, 1, 1, 'Schematic: Arcane Bomb'),
+(978100, 16253, 0, 0.9048, 0, 3, 0, 1, 1, 'Formula: Enchant Chest - Greater Stats'),
+(978100, 17413, 0, 3.8105, 0, 3, 0, 1, 1, 'Codex: Prayer of Fortitude'),
+(978100, 17414, 0, 3.8105, 0, 3, 0, 1, 1, 'Codex: Prayer of Fortitude II'),
+(978100, 17682, 0, 3.8105, 0, 3, 0, 1, 1, 'Book: Gift of the Wild'),
+(978100, 17683, 0, 3.8105, 0, 3, 0, 1, 1, 'Book: Gift of the Wild II'),
+(978100, 18600, 0, 3.8105, 0, 3, 0, 1, 1, 'Tome of Arcane Brilliance'),
+(978100, 22388, 0, 3.8105, 0, 3, 0, 1, 1, 'Plans: Titanic Leggings'),
+(978100, 22389, 0, 3.8105, 0, 3, 0, 1, 1, 'Plans: Sageblade'),
+(978100, 22390, 0, 3.8105, 0, 3, 0, 1, 1, 'Plans: Persuader'),
+(978100, 22393, 0, 3.8105, 0, 3, 0, 1, 1, 'Codex: Prayer of Shadow Protection'),
+(978100, 22890, 0, 3.8105, 0, 3, 0, 1, 1, 'Tome of Frost Ward V');
+
+DELETE FROM `creature_loot_template` WHERE `Entry` IN (6109, 64601, 64600, 64605, 978080, 67532, 64627)
+    AND `Item` = 978100;
+INSERT INTO `creature_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `QuestRequired`, `LootMode`, `GroupId`,
+    `MinCount`, `MaxCount`, `Comment`) VALUES
+(6109, 978100, 978100, 100, 0, 3, 0, 1, 1, 'Azuregos - classic recipes'),
+(64601, 978100, 978100, 100, 0, 3, 0, 1, 1, 'Azuregos - classic recipes'),
+(64600, 978100, 978100, 100, 0, 3, 0, 1, 1, 'Setis - classic recipes'),
+(64605, 978100, 978100, 100, 0, 3, 0, 1, 1, 'The Will of Soggoth - classic recipes'),
+(978080, 978100, 978100, 100, 0, 3, 0, 1, 1, 'Kaldros Depthbreaker - classic recipes'),
+(67532, 978100, 978100, 100, 0, 3, 0, 1, 1, 'Atal''zul, the Soulreaver - classic recipes'),
+(64627, 978100, 978100, 100, 0, 3, 0, 1, 1, 'Snowgrave - classic recipes');
