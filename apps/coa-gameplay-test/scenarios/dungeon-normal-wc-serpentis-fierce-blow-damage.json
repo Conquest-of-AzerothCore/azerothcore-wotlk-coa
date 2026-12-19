@@ -98,21 +98,21 @@
     },
     {
       "action": "assert",
-      "label": "Fierce Blow now follows the Heroic / 1.66 * 0.85 Normal softening for a high-health target",
+      "label": "Fierce Blow takes no Normal-dungeon spell factor",
       "actor": "tank",
       "metric": "script_spell_damage_taken",
       "spell": 975011,
       "target": "serpentis",
-      "equals": 512
+      "equals": 1000
     },
     {
       "action": "assert",
-      "label": "Fierce Blow is additionally capped at 40% of a low-health target's maximum health",
+      "label": "Fierce Blow takes no 40% health cap: it hits like a swing",
       "actor": "healer",
       "metric": "script_spell_damage_taken",
       "spell": 975011,
       "target": "serpentis",
-      "equals": 400
+      "equals": 1000
     }
   ]
 }
