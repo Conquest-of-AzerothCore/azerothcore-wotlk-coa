@@ -40,8 +40,8 @@ Align Animation Necromancer with live Ascension behavior (`"ouais go, ou se cale
 
 ## Decision
 
-- `src/server/coa/AscensionNecromancer.h` & `src/server/coa/AscensionNecromancerEvents.cpp`:
-  - Add `PlagueHordeCast` tracking in `NecromancerState` and `ConsumePlagueHordeRoll()` (keyed on `(actor, procSpell, spellId)` with a `500 ms` `getMSTimeDiff` window) so `Plague Horde` (`802986`) rolls at most once per minion spell cast while still rolling on every melee swing (`procSpell == nullptr`).
+- `src/server/coa/AscensionNecromancerEvents.cpp`:
+  - Gate `Plague Horde` (`802986`) on `Spell::TryMarkScriptEventHandled(PLAGUE_HORDE_ROLL_EVENT)` (bit `15` of per-cast `Spell::m_scriptEventMask`) so each minion spell cast rolls at most once across all targets while melee swings (`procSpell == nullptr`) still roll per hit.
   - Scope `Study of Death` (`704721`)'s `+1000 ms` bonus to procs whose `actor` is an Abomination (`50068`) or Decaying Colossus (`50115`), instead of adding `1000 * Count(player, {50068, 50115})` to every minion's proc.
 - `src/server/coa/AscensionNecromancerSummons.cpp`:
   - Add `SpellPowerWeight(entry, cost)` for `805015` `EFFECT_1` inheritance (`0.0f` for Tombstone `542064` and Champions `500482/500483/500484`; `0.55f` Greater Zombie `503032`; `1.0f` Lesser Zombie `503030`, Zombie `503031`, Skeletal Archer `50076`; `1.45f` Greater Skeletal Warrior `51065`; `1.5f` Bone Wraith `50309`; `1.9f` Tomb King `50320`, Lich/Risen `51275`; `2.15f` Plaguefather `50385`, Frost Wyrm `50177`; `max(1, cost)` default preserving Ghoul `50073`, Abomination `50068`, Decaying Colossus `50115`, Crypt Fiend `50067`, Skeletal Mage `50075/50323`, Banshee `500650`).

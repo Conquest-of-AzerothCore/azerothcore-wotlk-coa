@@ -10,12 +10,12 @@
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
-#include "Timer.h"
 #include <algorithm>
 
 namespace
 {
 using namespace AscensionNecromancer;
+constexpr uint8 PLAGUE_HORDE_ROLL_EVENT = 15;
 bool Derived(SpellInfo const* info)
 {
     if (!info)
@@ -44,21 +44,6 @@ void Soulfreeze(Player* player, Unit* target, SpellInfo const* info, Spell const
                   (cast && cast->GetScriptValue(801747)) || (dot && dot->GetScriptValue(801747));
     if (frozen && Chance(player, 572023))
         Cast(player, target, 801724);
-}
-bool ConsumePlagueHordeRoll(Player* player, Unit const* actor, SpellInfo const* info, Spell const* procSpell)
-{
-    if (!procSpell || !info)
-        return true;
-    uint32 const now = getMSTime();
-    auto& casts = State(player).plagueHordeCasts;
-    casts.erase(std::remove_if(casts.begin(), casts.end(),
-                               [now](PlagueHordeCast const& entry) { return getMSTimeDiff(entry.at, now) >= 500u; }),
-                casts.end());
-    for (PlagueHordeCast const& entry : casts)
-        if (entry.actor == actor->GetGUID() && entry.spell == procSpell && entry.spellId == info->Id)
-            return false;
-    casts.push_back({actor->GetGUID(), procSpell, info->Id, now});
-    return true;
 }
 void LeechArmy(Player* player, uint32 damage, int32 percent)
 {
@@ -202,7 +187,9 @@ class aura_ascension_necromancer_event : public AuraScript
                 Cast(actor, target, 707284);
             if (!passiveMinionPulse && Chance(player, player->HasAura(707882) ? 707882 : 707001))
                 Cast(actor, target, 707002);
-            if (!passiveMinionPulse && ConsumePlagueHordeRoll(player, actor, info, event.GetProcSpell()) && MinionChance(player, actor, 802986))
+            bool const plagueHordeRoll = !passiveMinionPulse &&
+                (!event.GetProcSpell() || event.GetProcSpell()->TryMarkScriptEventHandled(PLAGUE_HORDE_ROLL_EVENT));
+            if (!passiveMinionPulse && plagueHordeRoll && MinionChance(player, actor, 802986))
             {
                 Cast(actor, actor, 807653);
                 Cast(actor, actor, 807765);
