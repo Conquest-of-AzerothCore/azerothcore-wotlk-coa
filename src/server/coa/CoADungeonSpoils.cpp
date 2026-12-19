@@ -42,7 +42,6 @@ namespace
     constexpr uint32 DungeonSpoilsMythic = 1027965;
     constexpr std::array<uint32, 10> BattlegroundSpoils = { 1175636, 1175637, 1175638, 1175639, 1175640,
         1675636, 1675637, 1675638, 1675639, 1675640 };
-    constexpr std::array<uint32, 4> BloodGodCaches = { 1400023, 1400039, 2400039, 2500039 };
     constexpr std::array<uint32, 2> TreasuresOfAzeroth = { 1615011, 978059 };
     constexpr uint32 TreasuresHeroicPool = 978059;
     constexpr uint32 SpoilsLevelWindow = 3;
@@ -341,8 +340,7 @@ private:
     static bool IsSpoilsBag(uint32 entry)
     {
         return entry == DungeonSpoils || entry == DungeonSpoilsHeroic || entry == DungeonSpoilsMythic ||
-            IsBattlegroundSpoils(entry) || std::ranges::find(BloodGodCaches, entry) != BloodGodCaches.end() ||
-            IsTreasuresOfAzeroth(entry);
+            IsBattlegroundSpoils(entry) || IsTreasuresOfAzeroth(entry);
     }
 
     static bool IsTreasuresOfAzeroth(uint32 entry)
