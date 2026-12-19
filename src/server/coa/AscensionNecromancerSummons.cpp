@@ -25,6 +25,7 @@
 #include <algorithm>
 #include <cmath>
 #include <optional>
+#include <vector>
 
 namespace AscensionNecromancer
 {
@@ -281,9 +282,18 @@ float HealthPerStamina(uint32 entry)
 {
     return entry == 50073 ? 5.0f : 10.0f;
 }
+float DamageWeight(uint32 entry, uint8 cost)
+{
+    return entry == 50115 ? 4.5f : float(std::max<uint8>(1, cost));
+}
+float AttackTimeModPct(float speed)
+{
+    return speed <= 1.0f ? (1.0f / speed - 1.0f) * 100.0f : -(speed - 1.0f) * 100.0f;
+}
 void Scale(Player* player, Creature* minion, uint8 cost, float& inheritedSpeed)
 {
     float weight = float(std::max<uint8>(1, cost));
+    float damageWeight = DamageWeight(minion->GetEntry(), cost);
     float healthFraction = minion->GetHealthPct() / 100.0f;
     float manaFraction =
         minion->GetMaxPower(POWER_MANA) ? float(minion->GetPower(POWER_MANA)) / minion->GetMaxPower(POWER_MANA) : 1.0f;
@@ -306,15 +316,15 @@ void Scale(Player* player, Creature* minion, uint8 cost, float& inheritedSpeed)
     minion->SetStatFlatModifier(UNIT_MOD_MANA, BASE_VALUE, player->GetLevel() * 30.0f + intellect * 5 * weight);
     minion->UpdateMaxPower(POWER_MANA);
     minion->SetPower(POWER_MANA, int32(manaFraction * minion->GetMaxPower(POWER_MANA)));
-    float ap = (intellect + std::max(0.0f, spellPower)) * 0.4f * weight;
+    float ap = (intellect + std::max(0.0f, spellPower)) * 0.4f * damageWeight;
     if (AuraEffect* inherited = minion->GetAuraEffect(805015, EFFECT_1))
         inherited->ChangeAmount(int32((intellect + std::max(0.0f, spellPower)) * 0.2f * weight));
     minion->SetStatFlatModifier(UNIT_MOD_ATTACK_POWER, BASE_VALUE, ap);
     minion->SetStatFlatModifier(UNIT_MOD_ATTACK_POWER_RANGED, BASE_VALUE, ap);
-    minion->SetBaseWeaponDamage(BASE_ATTACK, MINDAMAGE, player->GetLevel() * weight);
-    minion->SetBaseWeaponDamage(BASE_ATTACK, MAXDAMAGE, player->GetLevel() * weight * 1.5f);
-    minion->SetBaseWeaponDamage(RANGED_ATTACK, MINDAMAGE, player->GetLevel() * weight);
-    minion->SetBaseWeaponDamage(RANGED_ATTACK, MAXDAMAGE, player->GetLevel() * weight * 1.5f);
+    minion->SetBaseWeaponDamage(BASE_ATTACK, MINDAMAGE, player->GetLevel() * damageWeight);
+    minion->SetBaseWeaponDamage(BASE_ATTACK, MAXDAMAGE, player->GetLevel() * damageWeight * 1.5f);
+    minion->SetBaseWeaponDamage(RANGED_ATTACK, MINDAMAGE, player->GetLevel() * damageWeight);
+    minion->SetBaseWeaponDamage(RANGED_ATTACK, MAXDAMAGE, player->GetLevel() * damageWeight * 1.5f);
     minion->UpdateAttackPowerAndDamage();
     minion->UpdateAttackPowerAndDamage(true);
     for (uint8 school = 0; school < MAX_SPELL_SCHOOL; ++school)
@@ -330,10 +340,23 @@ void Scale(Player* player, Creature* minion, uint8 cost, float& inheritedSpeed)
                                     minion->GetTotalAuraModifier(SPELL_AURA_MOD_CRIT_PCT) +
                                     minion->GetTotalAuraModifier(SPELL_AURA_MOD_SPELL_CRIT_CHANCE);
     float speed = std::max(0.1f, player->GetFloatValue(UNIT_MOD_CAST_SPEED));
-    minion->SetFloatValue(UNIT_MOD_CAST_SPEED, minion->GetFloatValue(UNIT_MOD_CAST_SPEED) * speed / inheritedSpeed);
-    inheritedSpeed = speed;
-    minion->SetAttackTime(BASE_ATTACK, uint32(2000 * speed));
-    minion->SetAttackTime(RANGED_ATTACK, uint32(2000 * speed));
+    if (speed != inheritedSpeed)
+    {
+        minion->SetFloatValue(UNIT_MOD_CAST_SPEED, minion->GetFloatValue(UNIT_MOD_CAST_SPEED) * speed / inheritedSpeed);
+        if (inheritedSpeed != 1.0f)
+        {
+            float oldMod = AttackTimeModPct(inheritedSpeed);
+            minion->ApplyAttackTimePercentMod(BASE_ATTACK, oldMod, false);
+            minion->ApplyAttackTimePercentMod(RANGED_ATTACK, oldMod, false);
+        }
+        if (speed != 1.0f)
+        {
+            float newMod = AttackTimeModPct(speed);
+            minion->ApplyAttackTimePercentMod(BASE_ATTACK, newMod, true);
+            minion->ApplyAttackTimePercentMod(RANGED_ATTACK, newMod, true);
+        }
+        inheritedSpeed = speed;
+    }
 }
 
 bool Summon(Player* player, uint32 spell, Unit* target, Position const& position, int32 duration)
@@ -1125,6 +1148,22 @@ class spell_ascension_necromancer_command_area : public SpellScript
         targets.push_back(focus);
     }
 
+    void ScaleAreaSplit()
+    {
+        uint32 const id = GetSpellInfo()->Id;
+        if (id != 505229 && id != 801411)
+            return;
+        size_t const count = GetSpell()->GetUniqueTargetInfo()->size();
+        int32 const damage = GetHitDamage();
+        if (!count || damage <= 0)
+            return;
+        float const targets = static_cast<float>(count);
+        float factor = (id == 505229 ? 2.0f : 1.0f) * (0.5f + 0.5f / targets);
+        if (count > 10)
+            factor *= 10.0f / targets;
+        SetHitDamage(static_cast<int32>(std::lround(static_cast<float>(damage) * factor)));
+    }
+
     void Reach0(std::list<WorldObject*>& targets) { Reach(targets, EFFECT_0); }
     void Reach1(std::list<WorldObject*>& targets) { Reach(targets, EFFECT_1); }
     void Reach2(std::list<WorldObject*>& targets) { Reach(targets, EFFECT_2); }
@@ -1153,6 +1192,8 @@ class spell_ascension_necromancer_command_area : public SpellScript
                     break;
             }
         }
+        if (m_scriptSpellId == 505229 || m_scriptSpellId == 801411)
+            OnHit += SpellHitFn(spell_ascension_necromancer_command_area::ScaleAreaSplit);
     }
 };
 
