@@ -19,6 +19,7 @@
 #define _LFGQUEUE_H
 
 #include "LFG.h"
+#include <functional>
 
 namespace lfg
 {
@@ -69,7 +70,7 @@ namespace lfg
     /**
         Stores all data related to queue
     */
-    class LFGQueue
+    class AC_GAME_API LFGQueue
     {
     public:
         // Add/Remove from queue
@@ -90,6 +91,14 @@ namespace lfg
 
         // Find new group
         uint8 FindGroups();
+
+        // Two-stage proposal dungeon selection: uniform by dungeon (map, difficulty), then uniform across wings
+        [[nodiscard]] static uint32 SelectProposalDungeon(LfgDungeonSet const& dungeons);
+        [[nodiscard]] static uint32 SelectProposalDungeon(LfgDungeonSet const& dungeons,
+            std::function<uint64(uint32)> const& groupKey,
+            std::function<uint32(uint32)> const& randomIndex);
+        [[nodiscard]] static uint64 DungeonGroupKey(uint16 mapId, uint8 difficulty);
+        [[nodiscard]] static uint64 UnknownDungeonGroupKey(uint32 dungeonId);
 
     private:
         void SetQueueUpdateData(std::string const& strGuids, LfgRolesMap const& proposalRoles);
