@@ -1509,7 +1509,7 @@
         ]
       },
       {
-        "claim": "plus the spell power coefficient 0.765222",
+        "claim": "plus the spell power coefficient 1.0 (ADR 0046; DBC tooltip reads 0.765222)",
         "labels": [
           "554406 behaviour_metric_delta damage_sp"
         ]
@@ -7318,7 +7318,7 @@
         ]
       },
       {
-        "claim": "$spfi*1.03734",
+        "claim": "spell power coefficient 2.0 (ADR 0046; DBC tooltip reads $spfi*1.03734)",
         "labels": [
           "807372 behaviour_metric_delta damage_sp"
         ]
@@ -7339,7 +7339,7 @@
         ]
       },
       {
-        "claim": "but dealing less damage with each enemy struck",
+        "claim": "equal 10-target AoE cap without per-target decay (ADR 0046; DBC tooltip reads 'but dealing less damage with each enemy struck')",
         "labels": [
           "807372 behaviour_metric_delta second_enemy",
           "807372 behaviour_metric_delta second_enemy_primary"
