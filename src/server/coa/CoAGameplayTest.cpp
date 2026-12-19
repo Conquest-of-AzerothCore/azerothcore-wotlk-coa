@@ -738,14 +738,23 @@ public:
             uint32 const entry = row.get<uint32>("entry");
             uint32 const item = row.get<uint32>("item");
             Require(sObjectMgr->GetItemTemplate(item), "Unknown loot row item");
+            Require(!WorldDatabase.Query("SELECT 1 FROM `creature_loot_template` WHERE `Entry` = {} AND `Item` = {}",
+                entry, item), "The loot row already exists");
             _rows.emplace_back(entry, item);
-            WorldDatabase.DirectExecute("DELETE FROM `creature_loot_template` WHERE `Entry` = {} AND `Item` = {}",
-                entry, item);
-            WorldDatabase.DirectExecute("INSERT INTO `creature_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `QuestRequired`, "
-                "`LootMode`, `GroupId`, `MinCount`, `MaxCount`) VALUES ({}, {}, 0, 100, 0, 1, 0, 1, 1)",
-                entry, item);
         }
-        Reload();
+        for (auto const& [entry, item] : _rows)
+            WorldDatabase.DirectExecute("INSERT INTO `creature_loot_template` (`Entry`, `Item`, `Reference`, "
+                "`Chance`, `QuestRequired`, `LootMode`, `GroupId`, `MinCount`, `MaxCount`) "
+                "VALUES ({}, {}, 0, 100, 0, 1, 0, 1, 1)", entry, item);
+        try
+        {
+            Reload();
+        }
+        catch (...)
+        {
+            Remove();
+            throw;
+        }
     }
 
     CreatureLootRows(CreatureLootRows const&) = delete;
@@ -753,13 +762,25 @@ public:
 
     ~CreatureLootRows()
     {
-        for (auto const& [entry, item] : _rows)
-            WorldDatabase.DirectExecute("DELETE FROM `creature_loot_template` WHERE `Entry` = {} AND `Item` = {}",
-                entry, item);
-        Reload();
+        Remove();
+        try
+        {
+            Reload();
+        }
+        catch (std::exception const& error)
+        {
+            LOG_ERROR("coa.gameplay_test", "Could not restore creature loot: {}", error.what());
+        }
     }
 
 private:
+    void Remove()
+    {
+        for (auto const& [entry, item] : _rows)
+            WorldDatabase.DirectExecute("DELETE FROM `creature_loot_template` WHERE `Entry` = {} AND `Item` = {}",
+                entry, item);
+    }
+
     static void Reload()
     {
         std::string output;

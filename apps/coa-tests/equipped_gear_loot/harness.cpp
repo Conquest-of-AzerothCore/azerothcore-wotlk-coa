@@ -258,6 +258,11 @@ Player* FindPlayer(uint64 guid)
 }
 }
 
+namespace AscensionWorldBossLoot
+{
+inline bool Blocks(ObjectGuid, ItemTemplate const*) { return false; }
+}
+
 struct LootStoreItem
 {
     uint32 itemid;
