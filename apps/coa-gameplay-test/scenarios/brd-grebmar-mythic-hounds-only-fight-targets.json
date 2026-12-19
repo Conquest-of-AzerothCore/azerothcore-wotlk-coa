@@ -4,7 +4,7 @@
   "contract": [
     "Mythic Houndmaster Grebmar (9319) sent his bloodhounds (Bloodhound's Scent 9985126) at any two non-tanks within",
     "100 yd, in combat or not. Now he picks only players in combat with him and within 30 yd of him. Over three hound",
-    "waves the player in the fight next to him is picked and one next to him who never joined the fight is not. The",
+    "waves the player in the fight next to him is picked and one about 19 yd away (outside his 10 yd Demoralizing Shout) who never joined the fight is not. The",
     "30 yd limit for a player in the fight is checked in game: a player who leaves 90 yd away keeps Grebmar's threat",
     "here and he follows past his 40 yd leash. Needs CoA.Mythic.ExtraAbilities.Enable = 1."
   ],
@@ -165,12 +165,12 @@
     },
     {
       "action": "teleport",
-      "label": "idle walks up next to Grebmar without joining the fight",
+      "label": "idle stands about 19 yd from Grebmar, outside his 10 yd shout, without joining the fight",
       "actor": "idle",
       "map": 230,
-      "x": 621.465,
-      "y": -234.968,
-      "z": -82.9242
+      "x": 618.15,
+      "y": -216.26,
+      "z": -83.44
     },
     {
       "action": "wait",
