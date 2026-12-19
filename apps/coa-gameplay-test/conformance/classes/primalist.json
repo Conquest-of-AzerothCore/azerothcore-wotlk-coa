@@ -16084,7 +16084,7 @@
     },
     {
       "spell": 520745,
-      "name": "Earthquake (base 4-tick Nature damage with tooltip AP term)",
+      "name": "Earthquake (base 4-tick Nature damage only, 0 AP / 0 SP)",
       "kind": "metric_delta",
       "variant": "damage_base",
       "label_suffix": "damage_base",
@@ -16134,17 +16134,17 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 1320,
-      "after_at_least": 1300,
-      "after_at_most": 1340,
+      "expected": 1258,
+      "after_at_least": 1240,
+      "after_at_most": 1280,
       "wait_ms": 11800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 520745 e0 (SPELL_EFFECT_PERSISTENT_AREA_AURA, aura 3 PERIODIC_DAMAGE, bp=366, ds=0, ppl=1.2, lvl 56..66, dur=9000, amp=3000, AttributesEx5 0x200 EXTRA_INITIAL_PERIOD -> 4 ticks; AscensionPrimalistEarthquake.cpp:13-33). At level 60 base roll = 366 + floor(4*1.2) = 370 (or 371); tooltip formula ${$m1+0+$spn*0.3+$AP*.15} with reference AP=126 adds +18.9 -> 388.9 per tick * 0.85 (class tuning aura 887019, AscensionClassTuning.h:40) = 330.6 * 4 = 1322 [1300, 1340]. Without AP scaling (no spell_bonus_data row for 520412/520745), 370 * 0.85 * 4 = 1258 -> alerts cleanly. Reference search 2026-11-27: coa-history (186 indexed logs) has 16,964 SPELL_PERIODIC_DAMAGE events and 3,277 casts of 520745 Earthquake across 17 logs (plus 441 ticks of R1 520412 across 4 logs); ~/CoaServer/reference/snapshots/ (coabuildhub/spells_master_index.json, extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Ascension live parity (Primalist ADR 0031, owner ruling A2, supersedes Primalist ADR 0004 for 520412): spell_bonus_data 520412 explicitly sets 0 SP and 0 AP. At level 60 base roll 370 * 0.85 (887019) * 4 ticks = 1258 [1240, 1280]."
     },
     {
       "spell": 520745,
-      "name": "Earthquake (Nature SP scaling +0.3*SP per tick at +20000 SP)",
+      "name": "Earthquake (0 SP scaling at +20000 SP, base 4-tick Nature damage only)",
       "kind": "metric_delta",
       "variant": "damage_sp",
       "label_suffix": "damage_sp",
@@ -16198,17 +16198,17 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 21722,
-      "after_at_least": 21600,
-      "after_at_most": 21850,
+      "expected": 1258,
+      "after_at_least": 1240,
+      "after_at_most": 1280,
       "wait_ms": 11800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip formula ${$m1+0+$spn*0.3+$AP*.15} at +20000 SP and AP=126 predicts (370 + 6000 + 18.9) * 0.85 (887019) * 4 ticks = 21722 [21600, 21850]. Server has no spell_bonus_data row for 520412/520745 and BonusMultiplier=0 (Unit.cpp:9953-9997), so Nature SP scaling is expected to alert if 0. Reference search 2026-11-27: coa-history (186 indexed logs) has 16,964 SPELL_PERIODIC_DAMAGE events and 3,277 casts of 520745 Earthquake across 17 logs (plus 441 ticks of R1 520412 across 4 logs); ~/CoaServer/reference/snapshots/ (coabuildhub/spells_master_index.json, extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Ascension live parity (Primalist ADR 0031, owner ruling A2, supersedes Primalist ADR 0004 for 520412): spell_bonus_data 520412 explicitly sets dot_bonus = 0, so +20000 SP leaves 4-tick damage at 370 * 0.85 * 4 = 1258 [1240, 1280]."
     },
     {
       "spell": 520745,
-      "name": "Earthquake (AP scaling +0.15*AP per tick at +20000 AP)",
+      "name": "Earthquake (0 AP scaling at +20000 AP, base 4-tick Nature damage only)",
       "kind": "metric_delta",
       "variant": "damage_ap",
       "label_suffix": "damage_ap",
@@ -16259,13 +16259,13 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 11522,
-      "after_at_least": 11400,
-      "after_at_most": 11650,
+      "expected": 1258,
+      "after_at_least": 1240,
+      "after_at_most": 1280,
       "wait_ms": 11800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip formula ${$m1+0+$spn*0.3+$AP*.15} at +20000 AP (total 20126) predicts (370 + 3018.9) * 0.85 (887019) * 4 ticks = 11522 [11400, 11650]. Server has no spell_bonus_data row for 520412/520745 (Unit.cpp:9953-9971), so AP scaling is expected to alert if 0. Reference search 2026-11-27: coa-history (186 indexed logs) has 16,964 SPELL_PERIODIC_DAMAGE events and 3,277 casts of 520745 Earthquake across 17 logs (plus 441 ticks of R1 520412 across 4 logs); ~/CoaServer/reference/snapshots/ (coabuildhub/spells_master_index.json, extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Ascension live parity (Primalist ADR 0031, owner ruling A2, supersedes Primalist ADR 0004 for 520412): spell_bonus_data 520412 explicitly sets ap_dot_bonus = 0, so +20000 AP leaves 4-tick damage at 370 * 0.85 * 4 = 1258 [1240, 1280]."
     },
     {
       "spell": 520745,
@@ -17273,13 +17273,13 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 329,
-      "after_at_least": 327,
-      "after_at_most": 333,
+      "expected": 314,
+      "after_at_least": 312,
+      "after_at_most": 317,
       "wait_ms": 2500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Control arm for 302590 e1 (+20% Earthquake damage taken): 1 initial tick of 520745 Earthquake without 560510/302590 deals (370 + int(0.15 x 126 attack power) = 18) * 0.85 (887019) = 329.8 -> 329 [327, 333] (spell_bonus_data 520412 ap_dot 0.15, spell power 0; the no-coefficient 314 is outside); paired with earthquake_amp (+20% -> 394 [390, 399]). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Ascension live parity (Primalist ADR 0031, owner ruling A2): control arm for 302590 e1 (+20% Earthquake damage taken) with spell_bonus_data 520412 set to 0 SP and 0 AP. 1 initial tick of 520745 Earthquake without 560510/302590 deals 370 * 0.85 (887019) = 314.5 -> 314 [312, 317]; paired with earthquake_amp (+20% -> 376 [372, 381])."
     },
     {
       "spell": 560510,
@@ -17360,13 +17360,13 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 394,
-      "after_at_least": 390,
-      "after_at_most": 399,
+      "expected": 376,
+      "after_at_least": 372,
+      "after_at_most": 381,
       "wait_ms": 2500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 302590 e1 aura 271 bp=19+ds=1 = +20% damage taken from caster's Earthquake (mask [0,0,268435456], dur 5000 ms). Setup Seismic Tremor 681114 with forced_roll 560510 explodes 302590 at ~3100 ms; Earthquake 520745 cast at 3600 ms lands its initial tick at 5600 ms (inside [3100, 8100] ms), dealing 329 * 1.20 = 394.8 -> 394 [390, 399] (control tick 329 includes the 520412 ap_dot 0.15 term at 126 attack power; excludes 0% 329, 2x 460, and +-10% of +20%: 388 and 402). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Ascension live parity (Primalist ADR 0031, owner ruling A2): Spell.dbc 302590 e1 aura 271 bp=19+ds=1 = +20% damage taken from caster's Earthquake (mask [0,0,268435456], dur 5000 ms). With spell_bonus_data 520412 set to 0 SP and 0 AP, 1 initial tick deals 314 * 1.20 = 376.8 -> 376 [372, 381]."
     },
     {
       "spell": 560510,
@@ -25473,7 +25473,7 @@
     },
     {
       "spell": 504222,
-      "name": "Ancient of War (Hammer of Life heal effectiveness +30%)",
+      "name": "Ancient of War (Hammer of Life heal effectiveness +30 flat, 20% -> 50%)",
       "kind": "metric_delta",
       "variant": "hammer_heal_boost",
       "label_suffix": "hammer_heal_boost",
@@ -25528,17 +25528,17 @@
         "increments": true
       },
       "before_expected": 0.195,
-      "expected": 0.2535,
-      "expected_ratio": 1.3,
+      "expected": 0.4875,
+      "expected_ratio": 2.5,
       "tolerance": 0.01,
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "$s2 = 30 (Spell.dbc 504222 Effect[1] rewritten from ADD_FLAT_MODIFIER to ADD_PCT_MODIFIER at AscensionPrimalistAncientWar.cpp:24-26, MiscValue 3 SPELLMOD_EFFECT1, BasePoints 29 + DieSides 1 = +30%, ClassMask [0, 0x200000, 0] matching Hammer of Life 803973 Effect[0] BasePoints 19 + 1 = 20%; SpellAuraEffects.cpp:969-972 recalculates 803973 Effect[0] 20% -> 26%; AscensionPrimalistSecondary.cpp:197 casts 806073 heal for floor(damage * amount / 100)). Rylak's Bite 706494 at +20000 AP (33143 no crit, 823764 no resist) yields 806073 heal / 706494 damage >= 0.195 (~0.20, integer floor) before 504222 and ~0.26 after real cast of 504222 (ratio 1.30 +- 0.01, strictly excluding 1.00, 1.27, 1.33, and 1.60). Paired with hammer_dmg_boost. Reference search 2026-11-27: see duration."
+      "observe_source": "Ascension live parity (Primalist ADR 0031, owner ruling A1): Spell.dbc 504222 Effect[1] keeps its native SPELL_AURA_ADD_FLAT_MODIFIER (+30 on SPELLMOD_EFFECT1, ClassMask [0, 0x200000, 0]), raising Hammer of Life 803973 Effect[0] heal share from 20% to 50% during Ancient of War (ratio 2.50 +- 0.01). Paired with hammer_dmg_boost."
     },
     {
       "spell": 504222,
-      "name": "Ancient of War (Hammer of Life damage effectiveness +30%)",
+      "name": "Ancient of War (Hammer of Life damage effectiveness unchanged at 30%)",
       "kind": "metric_delta",
       "variant": "hammer_dmg_boost",
       "label_suffix": "hammer_dmg_boost",
@@ -25584,14 +25584,14 @@
         },
         "increments": true
       },
-      "before_expected": 0.195,
-      "expected": 0.2535,
-      "expected_ratio": 1.3,
+      "before_expected": 0.295,
+      "expected": 0.295,
+      "expected_ratio": 1.0,
       "tolerance": 0.01,
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Companion Hammer of Life damage 807651 arm for Ancient of War 504222 (+30% effectiveness on 803973 Effect[0], 20% -> 26%; AscensionPrimalistSecondary.cpp:197-204). Rylak's Bite 706494 at +20000 AP (33143 no crit, 823764 no resist; 807651 carries SPELL_ATTR3_IGNORE_CASTER_MODIFIERS so 887019 does not double-scale it) yields 807651 damage / 706494 damage >= 0.195 (~0.20, integer floor) before 504222 and ~0.26 after real cast of 504222 (ratio 1.30 +- 0.01, excluding 1.00 and 1.60). Paired with hammer_heal_boost. Reference search 2026-11-27: see duration."
+      "observe_source": "Ascension live parity (Primalist ADR 0031, owner ruling A1): Hammer of Life 803973 Effect[2] (30%) drives 807651 damage and is unaffected by Ancient of War 504222 Effect[1] (SPELLMOD_EFFECT1), so the 807651 / 706494 ratio stays 0.30 before and during Ancient of War (ratio 1.00 +- 0.01). Paired with hammer_heal_boost."
     },
     {
       "spell": 504222,
@@ -26837,7 +26837,7 @@
     },
     {
       "spell": 803973,
-      "name": "Hammer of Life (damages nearby enemy for 20% of melee damage dealt)",
+      "name": "Hammer of Life (damages nearby enemy for 30% of melee damage dealt)",
       "kind": "metric_delta",
       "variant": "dmg_share_20",
       "label_suffix": "dmg_share_20",
@@ -26876,12 +26876,12 @@
         "increments": true
       },
       "before_expected": 0,
-      "expected": 0.2,
+      "expected": 0.3,
       "tolerance": 0.005,
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "$s1 = 20 (AscensionPrimalistSecondary.cpp:197-216 uses Effect[0]'s 20% for both 806073 heal and 807651 damage and suppresses Effect[2]'s 30% default proc; 807651 carries CANT_CRIT and IGNORE_CASTER_MODIFIERS, skipping 887019 double-scaling). Rylak's Bite 706494 at +20000 AP (33143 no crit, 823764 no resist): ratio 807651 damage / 706494 damage reads 0 before learn and 0.20 +- 0.005 after real learn (strictly excluding 0, 0.18, 0.22, 0.30, and 0.40). Paired with heal_share_20. Reference search 2026-11-27: see heal_cap_ability."
+      "observe_source": "Ascension live parity (Primalist ADR 0031, owner ruling A1): Hammer of Life 803973 Effect[0] (20%) drives 806073 heal while Effect[2] (30%) drives 807651 damage (AscensionPrimalistSecondary.cpp aura_ascension_hammer_of_life::Proc), with a 100 ms spell_proc ICD. Rylak's Bite 706494 at +20000 AP (33143 no crit, 823764 no resist): ratio 807651 damage / 706494 damage reads 0 before learn and 0.30 +- 0.005 after real learn."
     },
     {
       "spell": 805105,
@@ -43194,7 +43194,7 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 50,
+      "expected": 30,
       "tolerance": 3,
       "wait_ms": 200,
       "expire_ms": 500,
@@ -43232,11 +43232,11 @@
           }
         ]
       },
-      "observe_source": "500692 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL (amplitude 500 ms) triggers 500693 (SchoolMask 1 Physical, DmgClass 2 MELEE, Effect[0] BasePoints 0 + DieSides 1 = 1, RealPointsPerLevel 0, radius 4 yd; rev_20260917_73_primalist_boulder_dash_coefficients.sql sets spell_bonus_data direct_bonus=1.0, ap_bonus=0.5). Anti-crit: Blessed Resilience 33143 (-1000% attacker weapon+spell crit) on dummy (never 984954, whose e0 grants +101% weapon crit on DmgClass MELEE). At level-60 reference stats (AP 126, SP 0), raw = 1 + 0 + 126*0.5 = 64; after Primalist class tuning 887019 (-15%, 0.85x) and dummy 36 armor (fixed 528 -> 528/(528+5500) = 0.912409x kept): 64 * 0.85 * 0.912409 = 49.64 (expected 50, tol 3 -> [47, 53]). Reference search 2026-11-27: see no_attack."
+      "observe_source": "Ascension live parity (Primalist ADR 0031, owner ruling A2, supersedes Primalist ADR 0003 for 500693): spell_bonus_data 500693 sets 0 SP and 0.30 AP, and Boulder Dash is capped at 6 targets. At level-60 reference stats (AP 126, SP 0), raw = 1 + 126 * 0.3 = 38.8; after 887019 (0.85x) and dummy 36 armor (0.912409x): 38.8 * 0.85 * 0.912409 = 30.09 (expected 30, tol 3)."
     },
     {
       "spell": 500692,
-      "name": "Boulder Dash (500693 Physical damage scales with +2000 AP at 0.5x)",
+      "name": "Boulder Dash (500693 Physical damage scales with +2000 AP at 0.3x)",
       "kind": "metric_delta",
       "variant": "damage_ap",
       "label_suffix": "damage_ap",
@@ -43262,7 +43262,7 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 823,
+      "expected": 495,
       "tolerance": 8,
       "wait_ms": 200,
       "expire_ms": 500,
@@ -43300,11 +43300,11 @@
           }
         ]
       },
-      "observe_source": "Same as damage_base with +2000 AP (total AP 2126, SP 0; spell_bonus_data ap_bonus=0.5). Raw = 1 + 2126*0.5 = 1064; after 887019 (0.85x) and dummy 36 armor (fixed 528 -> 0.912409x kept): 1064 * 0.85 * 0.912409 = 825.18 (expected 823, tol 8 -> [815, 831], excluding 0x AP ~50 and 2x AP ~1596). Anti-crit: 33143 on dummy. Reference search 2026-11-27: see no_attack."
+      "observe_source": "Ascension live parity (Primalist ADR 0031, owner ruling A2, supersedes Primalist ADR 0003 for 500693): same as damage_base with +2000 AP (total AP 2126, SP 0, ap_bonus = 0.3). Raw = 1 + 2126 * 0.3 = 638.8; after 887019 (0.85x) and dummy 36 armor (0.912409x): 638.8 * 0.85 * 0.912409 = 495.42 (expected 495, tol 8)."
     },
     {
       "spell": 500692,
-      "name": "Boulder Dash (500693 Physical damage under real +861 Magic SP aura 1175473)",
+      "name": "Boulder Dash (500693 Physical damage ignores +861 Magic SP aura 1175473)",
       "kind": "metric_delta",
       "variant": "damage_sp_magic_aura",
       "label_suffix": "damage_sp_magic_aura",
@@ -43335,8 +43335,8 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 715,
-      "tolerance": 8,
+      "expected": 30,
+      "tolerance": 3,
       "wait_ms": 200,
       "expire_ms": 500,
       "void_on_cast_failure": true,
@@ -43373,7 +43373,7 @@
           }
         ]
       },
-      "observe_source": "Tooltip promises +$SP*1 on Physical spell 500693 (rev_20260917_73_primalist_boulder_dash_coefficients.sql direct_bonus=1.0). Under real Magic SP aura 1175473 (+861 Magic SP, MiscValue 126) and AP 126, tooltip raw = 1 + 63 + 861 = 925; after 887019 (0.85x) and dummy 36 armor (fixed 528 -> 0.912409x kept): 925 * 0.85 * 0.912409 = 717.35 (expected 715, tol 8 -> [707, 723]). Expected SERVER DEFECT ALERT: 500693 has SchoolMask 1 Physical and DmgClass 2 MELEE, and Unit.cpp:9907-9919 only remaps Physical->Nature SP for DmgClass MAGIC + a hardcoded list that omits 500693, so real Magic SP contributes 0 (~50 measured). Anti-crit: 33143 on dummy. Reference search 2026-11-27: see no_attack."
+      "observe_source": "Ascension live parity (Primalist ADR 0031, owner ruling A2, supersedes Primalist ADR 0003 for 500693): 500693 is removed from UsesPrimalistNatureSpellPower and spell_bonus_data sets direct_bonus = 0, so +861 Magic SP adds 0 damage; raw = 1 + 126 * 0.3 = 38.8 -> 30.09 (expected 30, tol 3)."
     },
     {
       "spell": 500692,
