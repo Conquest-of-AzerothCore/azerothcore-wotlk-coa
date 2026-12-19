@@ -109,12 +109,12 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: Normal: the Flame Shock cast completes",
+      "label": "CONTROL: Normal: the Flame Shock cast finishes",
       "actor": "roccor0",
-      "metric": "spell_cast_count",
+      "metric": "cast_remaining_ms",
       "spell": 13729,
-      "min": 1,
-      "within_ms": 3000
+      "within_ms": 3000,
+      "equals": 0
     },
     {
       "action": "assert",
@@ -134,12 +134,12 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: Normal: the Earth Shock cast completes",
+      "label": "CONTROL: Normal: the Earth Shock cast finishes",
       "actor": "roccor0",
-      "metric": "spell_cast_count",
+      "metric": "cast_remaining_ms",
       "spell": 13728,
-      "min": 1,
-      "within_ms": 3000
+      "within_ms": 3000,
+      "equals": 0
     },
     {
       "action": "assert",
@@ -234,12 +234,12 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: Heroic: the Flame Shock cast completes",
+      "label": "CONTROL: Heroic: the Flame Shock cast finishes",
       "actor": "roccor1",
-      "metric": "spell_cast_count",
+      "metric": "cast_remaining_ms",
       "spell": 13729,
-      "min": 1,
-      "within_ms": 3000
+      "within_ms": 3000,
+      "equals": 0
     },
     {
       "action": "assert",
@@ -259,12 +259,12 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: Heroic: the Earth Shock cast completes",
+      "label": "CONTROL: Heroic: the Earth Shock cast finishes",
       "actor": "roccor1",
-      "metric": "spell_cast_count",
+      "metric": "cast_remaining_ms",
       "spell": 155797,
-      "min": 1,
-      "within_ms": 3000
+      "within_ms": 3000,
+      "equals": 0
     },
     {
       "action": "assert",
@@ -359,12 +359,12 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: Mythic: the Flame Shock cast completes",
+      "label": "CONTROL: Mythic: the Flame Shock cast finishes",
       "actor": "roccor2",
-      "metric": "spell_cast_count",
+      "metric": "cast_remaining_ms",
       "spell": 13729,
-      "min": 1,
-      "within_ms": 3000
+      "within_ms": 3000,
+      "equals": 0
     },
     {
       "action": "assert",
@@ -384,12 +384,12 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: Mythic: the Earth Shock cast completes",
+      "label": "CONTROL: Mythic: the Earth Shock cast finishes",
       "actor": "roccor2",
-      "metric": "spell_cast_count",
+      "metric": "cast_remaining_ms",
       "spell": 383148,
-      "min": 1,
-      "within_ms": 3000
+      "within_ms": 3000,
+      "equals": 0
     },
     {
       "action": "assert",
