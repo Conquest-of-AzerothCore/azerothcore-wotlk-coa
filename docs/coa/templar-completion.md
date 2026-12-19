@@ -24,8 +24,14 @@ the Scourgebane identity for Eonar. These temporary bonuses do not join the main
 Completed player casts of Lunge, Cleave, Condemn and Vindication/Divine Fury grant the corresponding
 Oath. The chain (`704576`) caps at ten stacks and keeps its fixed duration window (15-second base, +5 s
 from Deep Meditation `300522`, +20% from Oath Flow `705283`, and +3 s per Titanstrike `806521`/`806834`/`806835`
-cast below 35% health); subsequent Follow Up grants preserve `Oath Chain`'s remaining duration and keep held Oaths aligned via `SyncOaths` ([ADR 1537](../adr/1537-templar-oath-chain-fixed-duration-without-grant-refresh.md), superseding the refresh-on-grant clause of [ADR 1536](../adr/1536-templar-oath-breaker-additive-modifiers-and-independent-oath-stacking.md)).
-Every Oath kind stacks independently up to its own `Spell.dbc` `StackAmount` (10 for Lunge, Cleave,
+cast below 35% health); for Zealot and Crusader (without `Keeping the Oath`), subsequent Follow Up grants
+preserve `Oath Chain`'s remaining duration and keep held Oaths aligned via `SyncOaths` ([ADR 1537](../adr/1537-templar-oath-chain-fixed-duration-without-grant-refresh.md), superseding the refresh-on-grant clause of [ADR 1536](../adr/1536-templar-oath-breaker-additive-modifiers-and-independent-oath-stacking.md)).
+For Oathkeeper (under `Keeping the Oath` `92109`/`803149`), grants 1 through 10 refresh `Oath Chain` to
+at least its max duration and sync held Oaths; once `Oath Chain` reaches 10 combined stacks, `GrantOath`
+stops granting further Oaths and stops refreshing `Oath Chain` until it expires
+([ADR 1714](../adr/1714-templar-oathkeeper-oath-chain-refresh-and-ten-stack-cap.md), owner ruling of
+2026-12-19).
+Without `Keeping the Oath`, every Oath kind stacks independently up to its own `Spell.dbc` `StackAmount` (10 for Lunge, Cleave,
 Condemn and Retribution; 11 for Vindication) even when total combined Oaths exceed ten (#4152). The earlier
 one-kind limit, raised to two by legacy passive 707755, is gone: no player can acquire 707755, so everyone
 was capped at one kind and Condemn removed Lunge's Oath. The current texts treat Oaths as a set — Breakers
@@ -162,6 +168,12 @@ the game disagree, the ruling governs the server data, scripts, conformance clas
   `SendPeriodicAuraLog`; Disciplined Blows (`680397`) and Binding Scripture (`801457`) trigger on landed healing
   including pure overheals (`#15584`), while Untainted (`705298`) stays effective-heal-only; Mending Ward
   (`806353` -> `806352`) consumes all stacks into one combined heal using `806353` `EFFECT_0`'s base (`395`).
+- Owner ruling of 2026-12-19
+  ([ADR 1714](../adr/1714-templar-oathkeeper-oath-chain-refresh-and-ten-stack-cap.md)): intentional divergence
+  from Ascension live parity for Oathkeeper only (under `Keeping the Oath` `92109`/`803149`). `Oath Chain`
+  (`704576`) refreshes to `std::max(remaining, chain->GetMaxDuration())` on Oath grants 1 through 10 combined
+  and locks at 10 stacks without granting further Oaths or refreshing its timer until expiry. Zealot and
+  Crusader retain ADR 1536 and ADR 1537 unchanged.
 - Owner ruling of 2026-11-11 ([ADR 0130](../adr/0130-a-scourgebane-strike-never-triggers-scourgebane.md)), replacing
   the eight-strike chain cap of 2026-11-10: a Scourgebane strike never triggers Scourgebane again; the chance is 20%
   per direct-damage event, weapon hits and direct-damage abilities alike, and a strike never chains

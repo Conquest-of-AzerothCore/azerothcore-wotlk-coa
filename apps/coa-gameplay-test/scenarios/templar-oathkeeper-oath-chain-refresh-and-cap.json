@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "name": "Templar Oathkeeper refreshes Oath Chain up to 10 combined stacks then locks until expiry",
+  "contract": [
+    "Under Keeping the Oath (92109 / 803149), Oath generators refresh Oath Chain (704576) duration to its max duration (20000 ms with Deep Meditation 300522) and sync all held Oaths while building stacks 1 through 10 combined across Oath types.",
+    "Once Oath Chain reaches 10 stacks, subsequent Oath generator casts neither grant additional Oaths nor refresh Oath Chain's remaining timer until it expires; Reckoning (572741) still preserves all held Oaths under Keeping the Oath.",
+    "Expected: initial Lunge starts 704576 at 1 stack (18000-20000 ms); Condemn after 6000 ms refreshes 704576 to 2 stacks and 18000-20000 ms synced with 804904/804922; Holy Cleave as the 10th combined stack (5 Lunge + 4 Condemn + 1 Cleave) refreshes 704576 one last time to 18000-20000 ms; later Lunge and Holy Cleave casts at 10 stacks add no stacks and do not refresh 704576; Reckoning preserves all 10 stacks; all auras expire on the locked 20000 ms timer."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "oathkeeper",
+      "race": 1,
+      "class": 19,
+      "level": 80,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "oathkeeper",
+      "entry": 36,
+      "health": 10000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "oathkeeper", "spell": 92109 },
+    { "action": "learn", "actor": "oathkeeper", "spell": 300522 },
+    { "action": "learn", "actor": "oathkeeper", "spell": 570233 },
+    { "action": "learn", "actor": "oathkeeper", "spell": 567541 },
+    { "action": "learn", "actor": "oathkeeper", "spell": 801445 },
+    { "action": "learn", "actor": "oathkeeper", "spell": 572741 },
+    { "action": "add_item", "actor": "oathkeeper", "item": 2495 },
+    { "action": "equip", "actor": "oathkeeper", "item": 2495, "slot": 15 },
+    { "action": "assert", "label": "SETUP: Keeping the Oath is active", "actor": "oathkeeper", "metric": "aura", "spell": 92109, "equals": 1 },
+    { "action": "assert", "label": "SETUP: Deep Meditation is active", "actor": "oathkeeper", "metric": "aura", "spell": 300522, "equals": 1 },
+
+    { "action": "set_power", "actor": "oathkeeper", "power": 3, "value": 100 },
+    { "action": "assert", "actor": "oathkeeper", "metric": "global_cooldown_ms", "spell": 570233, "equals": 0, "within_ms": 2000 },
+    { "action": "cast", "actor": "oathkeeper", "spell": 570233, "target": "dummy" },
+    { "action": "assert", "label": "Initial Lunge starts Oath Chain at 1 stack", "actor": "oathkeeper", "metric": "aura_stacks", "spell": 704576, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "Initial Lunge grants Oath: Righteous Lunge", "actor": "oathkeeper", "metric": "aura_stacks", "spell": 804904, "equals": 1 },
+    { "action": "assert", "label": "Initial grant starts Oath Chain at 20 s max duration with Deep Meditation", "actor": "oathkeeper", "metric": "aura_duration_ms", "spell": 704576, "min": 18000, "max": 20000 },
+
+    { "action": "wait", "label": "Let Oath Chain tick down before second generator", "ms": 6000 },
+    { "action": "assert", "label": "Oath Chain ticked down below 15.5 s", "actor": "oathkeeper", "metric": "aura_duration_ms", "spell": 704576, "min": 11000, "max": 15500 },
+    { "action": "set_power", "actor": "oathkeeper", "power": 3, "value": 100 },
+    { "action": "assert", "actor": "oathkeeper", "metric": "global_cooldown_ms", "spell": 567541, "equals": 0, "within_ms": 2000 },
+    { "action": "cast", "actor": "oathkeeper", "spell": 567541, "target": "dummy" },
+    { "action": "assert", "label": "Second generator advances Oath Chain to 2 stacks", "actor": "oathkeeper", "metric": "aura_stacks", "spell": 704576, "equals": 2, "within_ms": 2000 },
+    { "action": "assert", "label": "Condemn grants Oath: Condemn", "actor": "oathkeeper", "metric": "aura_stacks", "spell": 804922, "equals": 1 },
+    { "action": "assert", "label": "Second generator refreshes Oath Chain to 20 s under Keeping the Oath", "actor": "oathkeeper", "metric": "aura_duration_ms", "spell": 704576, "min": 18000, "max": 20000 },
+    { "action": "snapshot", "actor": "oathkeeper", "metric": "aura_duration_ms", "spell": 704576, "save_as": "chain_refreshed" },
+    { "action": "assert", "label": "Oath: Righteous Lunge syncs to refreshed Oath Chain", "actor": "oathkeeper", "metric": "aura_duration_ms", "spell": 804904, "relative_to": "chain_refreshed", "min": -300, "max": 300 },
+    { "action": "assert", "label": "Oath: Condemn syncs to refreshed Oath Chain", "actor": "oathkeeper", "metric": "aura_duration_ms", "spell": 804922, "relative_to": "chain_refreshed", "min": -300, "max": 300 },
+
+    { "action": "set_aura", "actor": "oathkeeper", "spell": 704576, "stacks": 9 },
+    { "action": "set_aura", "actor": "oathkeeper", "spell": 804904, "stacks": 5 },
+    { "action": "set_aura", "actor": "oathkeeper", "spell": 804922, "stacks": 4 },
+    { "action": "wait", "label": "Let 9-stack Oath Chain tick down before 10th grant", "ms": 6000 },
+    { "action": "assert", "label": "9-stack Oath Chain ticked down before 10th grant", "actor": "oathkeeper", "metric": "aura_duration_ms", "spell": 704576, "min": 10000, "max": 15500 },
+    { "action": "set_power", "actor": "oathkeeper", "power": 3, "value": 100 },
+    { "action": "assert", "actor": "oathkeeper", "metric": "global_cooldown_ms", "spell": 801445, "equals": 0, "within_ms": 2000 },
+    { "action": "cast", "actor": "oathkeeper", "spell": 801445, "target": "dummy" },
+    { "action": "assert", "label": "10th grant raises Oath Chain to 10 stacks", "actor": "oathkeeper", "metric": "aura_stacks", "spell": 704576, "equals": 10, "within_ms": 2000 },
+    { "action": "assert", "label": "10th grant applies Oath: Holy Cleave", "actor": "oathkeeper", "metric": "aura_stacks", "spell": 804903, "equals": 1 },
+    { "action": "assert", "label": "Oath: Righteous Lunge stays at 5 stacks", "actor": "oathkeeper", "metric": "aura_stacks", "spell": 804904, "equals": 5 },
+    { "action": "assert", "label": "Oath: Condemn stays at 4 stacks", "actor": "oathkeeper", "metric": "aura_stacks", "spell": 804922, "equals": 4 },
+    { "action": "assert", "label": "10th grant refreshes Oath Chain one last time to 20 s", "actor": "oathkeeper", "metric": "aura_duration_ms", "spell": 704576, "min": 18000, "max": 20000 },
+    { "action": "snapshot", "actor": "oathkeeper", "metric": "aura_duration_ms", "spell": 704576, "save_as": "chain_at_10" },
+    { "action": "assert", "label": "804904 syncs to 10th-stack Oath Chain", "actor": "oathkeeper", "metric": "aura_duration_ms", "spell": 804904, "relative_to": "chain_at_10", "min": -300, "max": 300 },
+    { "action": "assert", "label": "804922 syncs to 10th-stack Oath Chain", "actor": "oathkeeper", "metric": "aura_duration_ms", "spell": 804922, "relative_to": "chain_at_10", "min": -300, "max": 300 },
+    { "action": "assert", "label": "804903 syncs to 10th-stack Oath Chain", "actor": "oathkeeper", "metric": "aura_duration_ms", "spell": 804903, "relative_to": "chain_at_10", "min": -300, "max": 300 },
+
+    { "action": "wait", "label": "Advance into the locked 20 s timer at 10 stacks", "ms": 6000 },
+    { "action": "set_power", "actor": "oathkeeper", "power": 3, "value": 100 },
+    { "action": "assert", "actor": "oathkeeper", "metric": "global_cooldown_ms", "spell": 570233, "equals": 0, "within_ms": 2000 },
+    { "action": "cast", "actor": "oathkeeper", "spell": 570233, "target": "dummy" },
+    { "action": "assert", "actor": "oathkeeper", "metric": "global_cooldown_ms", "spell": 801445, "equals": 0, "within_ms": 2000 },
+    { "action": "wait", "ms": 300 },
+    { "action": "set_power", "actor": "oathkeeper", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "oathkeeper", "spell": 801445, "target": "dummy" },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "Oath Chain stays locked at 10 stacks", "actor": "oathkeeper", "metric": "aura_stacks", "spell": 704576, "equals": 10 },
+    { "action": "assert", "label": "804904 does not gain stacks while locked at 10", "actor": "oathkeeper", "metric": "aura_stacks", "spell": 804904, "equals": 5 },
+    { "action": "assert", "label": "804922 does not gain stacks while locked at 10", "actor": "oathkeeper", "metric": "aura_stacks", "spell": 804922, "equals": 4 },
+    { "action": "assert", "label": "804903 does not gain stacks while locked at 10", "actor": "oathkeeper", "metric": "aura_stacks", "spell": 804903, "equals": 1 },
+    { "action": "assert", "label": "Oath Chain did not refresh at 10 stacks", "actor": "oathkeeper", "metric": "aura_duration_ms", "spell": 704576, "min": 8000, "max": 15000 },
+
+    { "action": "set_power", "actor": "oathkeeper", "power": 3, "value": 100 },
+    { "action": "assert", "actor": "oathkeeper", "metric": "global_cooldown_ms", "spell": 572741, "equals": 0, "within_ms": 2000 },
+    { "action": "cast", "actor": "oathkeeper", "spell": 572741, "target": "dummy" },
+    { "action": "assert", "label": "Reckoning keeps Oath Chain at 10 stacks under Keeping the Oath", "actor": "oathkeeper", "metric": "aura_stacks", "spell": 704576, "equals": 10, "within_ms": 2000 },
+    { "action": "assert", "label": "Reckoning keeps 804904 at 5 stacks", "actor": "oathkeeper", "metric": "aura_stacks", "spell": 804904, "equals": 5 },
+    { "action": "assert", "label": "Reckoning keeps 804922 at 4 stacks", "actor": "oathkeeper", "metric": "aura_stacks", "spell": 804922, "equals": 4 },
+    { "action": "assert", "label": "Reckoning keeps 804903 at 1 stack", "actor": "oathkeeper", "metric": "aura_stacks", "spell": 804903, "equals": 1 },
+
+    { "action": "wait", "label": "Expire the locked 20 s timer started by the 10th grant", "ms": 15000 },
+    { "action": "assert", "label": "Oath Chain expires on the locked 20 s timer", "actor": "oathkeeper", "metric": "aura", "spell": 704576, "equals": 0, "within_ms": 2000 },
+    { "action": "assert", "label": "804904 expires with Oath Chain", "actor": "oathkeeper", "metric": "aura", "spell": 804904, "equals": 0 },
+    { "action": "assert", "label": "804922 expires with Oath Chain", "actor": "oathkeeper", "metric": "aura", "spell": 804922, "equals": 0 },
+    { "action": "assert", "label": "804903 expires with Oath Chain", "actor": "oathkeeper", "metric": "aura", "spell": 804903, "equals": 0 }
+  ]
+}
