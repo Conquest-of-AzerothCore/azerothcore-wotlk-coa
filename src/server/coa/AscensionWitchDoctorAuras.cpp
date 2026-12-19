@@ -449,12 +449,7 @@ class aura_ascension_witch_doctor_lifecycle : public AuraScript
         if (GetTargetApplication()->GetRemoveMode() == AURA_REMOVE_BY_EXPIRE)
         {
             if (Family(GetSpellInfo(), 0, 33554432) && player->HasAura(Godslayer))
-            {
                 Cast(player, GetTarget(), GlaiveExplosion);
-                for (Unit* enemy : Nearby(GetTarget(), Radius(GlaiveExplosion)))
-                    if (enemy != GetTarget() && player->IsValidAttackTarget(enemy))
-                        Cast(player, enemy, GlaiveExplosion);
-            }
             if (id == Avatar && player->HasAura(Residual))
                 Cast(player, player, LesserAvatar);
         }
