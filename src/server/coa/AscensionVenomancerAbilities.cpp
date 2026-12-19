@@ -374,15 +374,18 @@ class spell_ascension_venomancer_ability : public SpellScript
             if (player->HasAura(706956))
                 count += Amount(706956,1);
             Position const* pos = GetExplTargetDest();
+            bool spawned = false;
             for (Unit* enemy : Nearby(player,80))
                 if (pos && enemy->GetExactDist(pos) <= Radius(id) && player->IsValidAttackTarget(enemy))
                 {
                     Cast(player,enemy,Highest(player,804982));
                     Cast(player,enemy,Highest(player,804983));
+                    Mushroom(player,*enemy);
+                    spawned = true;
                     if (count && !--count)
                         break;
                 }
-            if (pos)
+            if (pos && !spawned)
                 Mushroom(player,*pos);
         }
         if (id == 681056)
@@ -411,9 +414,13 @@ class spell_ascension_venomancer_ability : public SpellScript
         uint32 id = GetSpellInfo()->Id;
         Unit* target = GetExplTargetUnit();
         Summon(player,target,id,GetExplTargetDest());
-        if (id == 504344 && target && player->HasAura(804989))
-            for (uint32 n = 0; n < 3; ++n)
-                Mushroom(player,target->GetNearPosition(float(n),n * 2.0943951f));
+        if (id == 504344 && target && player->IsValidAttackTarget(target))
+        {
+            Cast(player,target,503929);
+            if (player->HasAura(804989))
+                for (uint32 n = 0; n < 3; ++n)
+                    Mushroom(player,target->GetNearPosition(float(n),n * 2.0943951f));
+        }
     }
     void After()
     {
