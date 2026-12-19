@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "name": "Every CoA class can use the Dire Maul Athenaeum class books, take their quests and use the reward seals",
+  "name": "Every class can use the Dire Maul Athenaeum class books, take their quests and use the reward seals",
   "contract": [
-    "Request: on Ascension's Conquest of Azeroth every class could use the Athenaeum books 18356-18364, turn them in for quests 7498-7506 and use the Seal of Eldre'Thalas rewards 18465-18473 (AscensionDB item cache, 2026-09-04: each book and seal carries its stock class, bit 512 and every custom class bit). The repository kept the stock single-class masks on the items and quests, and item 18361 was limited to the Hunter family and Witch Doctor.",
-    "Expected: level 60 Necromancer, Barbarian, Witch Doctor and Ranger characters pass the native item and quest class checks for all nine books, quests and seals. A Hunter keeps its own book and quest and stays excluded from the Rogue book 18356, quest 7498 and seal 18465, so the stock class restrictions still hold."
+    "Request: every class can use the Athenaeum books 18356-18364 and take quests 7498-7506 (Pitho, 2026-12-19). The Seal of Eldre'Thalas rewards 18465-18473 keep the Ascension masks from the AscensionDB item cache (2026-09-04): their stock class, bit 512 and every custom class. The repository had stock single-class masks on the books, seals and quests, and item 18361 was limited to the Hunter family and Witch Doctor.",
+    "Expected: level 60 Necromancer, Barbarian, Witch Doctor, Ranger and Hunter characters pass the native item and quest class checks for all nine books and quests, and the custom classes can use all nine seals. The Hunter can use its own seal 18473 and stays excluded from the Rogue seal 18465, so the seal masks still hold."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -51,7 +51,103 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: the Hunter can use The Greatest Race of Hunters",
+      "label": "CONTROL: the Hunter cannot use the Rogue reward Engraved Seal of Eldre'Thalas (18465)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18465,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Hunter can use the Hunter reward Fighter's Seal of Eldre'Thalas (18473)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18473,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can use Garona: A Study on Stealth and Treachery (18356)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18356,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can take quest 7498",
+      "actor": "hunter",
+      "metric": "quest_takeable",
+      "quest": 7498,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can use Codex of Defense (18357)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18357,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can take quest 7499",
+      "actor": "hunter",
+      "metric": "quest_takeable",
+      "quest": 7499,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can use The Arcanist's Cookbook (18358)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18358,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can take quest 7500",
+      "actor": "hunter",
+      "metric": "quest_takeable",
+      "quest": 7500,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can use The Light and How to Swing It (18359)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18359,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can take quest 7501",
+      "actor": "hunter",
+      "metric": "quest_takeable",
+      "quest": 7501,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can use Harnessing Shadows (18360)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18360,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can take quest 7502",
+      "actor": "hunter",
+      "metric": "quest_takeable",
+      "quest": 7502,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can use The Greatest Race of Hunters (18361)",
       "actor": "hunter",
       "metric": "item_usable",
       "item": 18361,
@@ -59,7 +155,7 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: the Hunter can take quest 7503",
+      "label": "The Hunter can take quest 7503",
       "actor": "hunter",
       "metric": "quest_takeable",
       "quest": 7503,
@@ -67,27 +163,51 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: the Hunter cannot use the Rogue book",
+      "label": "The Hunter can use Holy Bologna (18362)",
       "actor": "hunter",
       "metric": "item_usable",
-      "item": 18356,
-      "equals": 0
+      "item": 18362,
+      "equals": 1
     },
     {
       "action": "assert",
-      "label": "CONTROL: the Hunter cannot take the Rogue book's quest 7498",
+      "label": "The Hunter can take quest 7504",
       "actor": "hunter",
       "metric": "quest_takeable",
-      "quest": 7498,
-      "equals": 0
+      "quest": 7504,
+      "equals": 1
     },
     {
       "action": "assert",
-      "label": "CONTROL: the Hunter cannot use the Rogue reward Engraved Seal of Eldre'Thalas (18465)",
+      "label": "The Hunter can use Frost Shock and You (18363)",
       "actor": "hunter",
       "metric": "item_usable",
-      "item": 18465,
-      "equals": 0
+      "item": 18363,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can take quest 7505",
+      "actor": "hunter",
+      "metric": "quest_takeable",
+      "quest": 7505,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can use The Emerald Dream (18364)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18364,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can take quest 7506",
+      "actor": "hunter",
+      "metric": "quest_takeable",
+      "quest": 7506,
+      "equals": 1
     },
     {
       "action": "assert",
