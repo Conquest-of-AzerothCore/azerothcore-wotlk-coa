@@ -20,7 +20,7 @@ struct StarcallerState
     uint64 clock = 0, sequence = 0;
     double spentPercent = 0;
     uint32 secondMoon = 0, cascade = 0;
-    bool event = false, refreshing = false;
+    bool event = false, refreshing = false, mandate = false;
     uint32 chargeAura = 0;
     bool chargeReady = false;
     uint64 stagger = 0;
@@ -29,6 +29,7 @@ Player* Owner(Unit const* unit);
 StarcallerState& State(Player* player);
 bool Named(SpellInfo const* info, uint32 root);
 bool Any(SpellInfo const* info, std::initializer_list<uint32> roots);
+bool IsStarfireShot(SpellInfo const* info);
 bool Lunar(SpellInfo const* info, Player* player);
 bool Derived(SpellInfo const* info);
 bool Burning(Unit const* unit);

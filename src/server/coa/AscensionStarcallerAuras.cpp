@@ -39,6 +39,8 @@ class aura_ascension_starcaller_lifecycle : public AuraScript
         }
         if (id == 680705)
             GetAura()->SetScriptValue(680705, 0);
+        if (id == 680213)
+            _ticks = 0;
         if (id == 560634)
             if (Player* ally = GetTarget()->ToPlayer())
                 for (Powers power : {POWER_MANA, POWER_RAGE, POWER_ENERGY, POWER_FOCUS, POWER_RUNIC_POWER})
