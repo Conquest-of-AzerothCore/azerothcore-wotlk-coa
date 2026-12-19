@@ -190,15 +190,13 @@
       "target": "mythic"
     },
     {
-      "action": "wait",
-      "ms": 2500
-    },
-    {
-      "action": "cast",
+      "action": "assert",
+      "label": "CONTROL: Tsu'zee strikes with her own Sinister Strike (SAI, 1.65-2.15 s into the fight)",
       "actor": "tsuzee",
+      "metric": "spell_cast_count",
       "spell": 2100169,
-      "target": "mythic",
-      "triggered": true
+      "min": 1,
+      "within_ms": 6000
     },
     {
       "action": "assert",
