@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: Ascended Shade of Jin'do's Seeking Shadow Bolts hit at their Ascended value",
+  "contract": [
+    "Round-17 tester: Seeking Shadow Bolts do almost no damage (200 DPS on Ascended) though they should wipe a raid",
+    "that leaves the shades alive. On Ascended the bolt is 2118554 (SpellDifficulty 2358): 1326-1576 Shadow on",
+    "every player every 4 s for each shade. The Ascended log of 2026-08-02 shows the same: a median gap of 4.09 s",
+    "between bolts on one player from one shade, and a median of 759 taken after resists and absorbs (raw median",
+    "1106). A game master skips the volley, so an Ascended leader summons a shade beside a grouped raider, and",
+    "the test removes its invisibility (24307), without which its combat log reaches no one. Within 13 s the",
+    "raider takes at least three bolts, the Ascended spell and not the Normal one, and the largest reaches 1326",
+    "less a partial resist."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "security": 3
+    },
+    {
+      "id": "raider",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "raider",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "group",
+      "label": "Both heroes share one Zul'Gurub instance",
+      "actor": "hero",
+      "target": "raider"
+    },
+    {
+      "action": "raid_difficulty_packet",
+      "actor": "hero",
+      "value": 3
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let both transfers finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the raider is on Ascended",
+      "actor": "raider",
+      "metric": "map_difficulty",
+      "equals": 3
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 14986,
+      "as": "shade",
+      "distance": 6
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_aura",
+      "label": "Show the shade, so its combat log reaches the raider",
+      "actor": "hero",
+      "target": "shade",
+      "spell": 24307,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade fights",
+      "actor": "shade",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Ascended bolt hits the raider every 4 s",
+      "actor": "raider",
+      "metric": "spell_damage_count",
+      "caster": "shade",
+      "spell": 2118554,
+      "target": "raider",
+      "min": 3,
+      "within_ms": 13000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Normal bolt lands",
+      "actor": "raider",
+      "metric": "spell_damage_count",
+      "caster": "shade",
+      "spell": 2118551,
+      "target": "raider",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "Largest bolt",
+      "actor": "raider",
+      "metric": "spell_damage_max",
+      "caster": "shade",
+      "spell": 2118554,
+      "target": "raider",
+      "save_as": "largest_bolt"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a bolt reaches the Ascended 1326 less a partial resist",
+      "actor": "raider",
+      "metric": "spell_damage_max",
+      "caster": "shade",
+      "spell": 2118554,
+      "target": "raider",
+      "min": 1000
+    }
+  ]
+}
