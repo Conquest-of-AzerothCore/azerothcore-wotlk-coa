@@ -43,6 +43,7 @@ constexpr uint32 SPELL_DECIMATE = 500523;
 constexpr uint32 SPELL_WRAITHBLADE = 805258;
 constexpr uint32 SPELL_GHOST_FORM = 561083;
 constexpr std::array<uint32, 3> BattlegroundFlagAuras = {23333, 23335, 34976};
+constexpr std::array<uint32, 4> GhastlyScreechRanks = {806146, 807719, 807720, 807721};
 
 class reaper_spell_contracts : public GlobalScript
 {
@@ -54,6 +55,13 @@ public:
     {
         if (!info || info->SpellFamilyName != 36)
             return;
+
+        if (std::find(GhastlyScreechRanks.begin(), GhastlyScreechRanks.end(), info->Id) != GhastlyScreechRanks.end() &&
+            info->Mechanic == MECHANIC_SILENCE &&
+            info->Effects[EFFECT_0].Effect == SPELL_EFFECT_INTERRUPT_CAST &&
+            info->Effects[EFFECT_0].Mechanic == MECHANIC_INTERRUPT &&
+            info->Effects[EFFECT_1].Mechanic == MECHANIC_SILENCE)
+            info->Mechanic = MECHANIC_NONE;
 
         if (sSpellMgr->GetFirstSpellInChain(info->Id) == SPELL_WRAITHBLADE)
             info->AscensionIgnoreAbsorbAndResistance = true;

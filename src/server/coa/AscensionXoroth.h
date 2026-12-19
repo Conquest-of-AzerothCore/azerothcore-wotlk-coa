@@ -35,6 +35,7 @@ struct XorothState
     uint64 mawDeferredDamage = 0;
     uint32 fire = 0;
     uint32 blood = 0;
+    uint32 chainwhipRecovery = 0;
     uint32 mawTickSpell = 0;
     uint8 impInitMask = 0;
     uint8 bellowsResult = 0;
@@ -42,6 +43,7 @@ struct XorothState
     bool event = false;
     bool refreshing = false;
     bool curseShield = false;
+    bool chainwhipRefunded = false;
     bool mawDeferredDetonate = false;
 };
 Player* Owner(Unit const* unit);
