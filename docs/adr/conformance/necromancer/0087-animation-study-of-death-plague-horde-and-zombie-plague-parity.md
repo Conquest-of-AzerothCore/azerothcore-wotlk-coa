@@ -59,4 +59,4 @@ Align Animation Necromancer with live Ascension behavior (`"ouais go, ou se cale
 - `Study of Death` (`704721`) no longer creates a self-sustaining infinite `Unholy Frenzy` / `Greater Zombie` loop when an Abomination or Decaying Colossus is active.
 - `Plague Horde` (`802986`) procs once per AoE minion cast at 10% instead of multiplying by pack size.
 - `Zombie Plague` (`504022`) scales per minion via `805015` without double-applying full owner spell power or `Icecrown Scriptures` (`300234` / `301325`).
-- `Command: Abomination` (`504868 -> 504022 + 505223`) remains unchanged (covered by `necromancer-abomination-command-scaling-10393.json` and `necromancer-abomination-command-8199.json`).
+- `Command: Abomination` (`504868 -> 504022 + 505223`) keeps its command execution path and one-time `Expel Plague` (`505223`) flat addition unchanged (covered by `necromancer-abomination-command-scaling-10393.json` and `necromancer-abomination-command-8199.json`), while its underlying minion-cast `Zombie Plague` (`504022`) now reads the Abomination's inherited `805015` spell power (`0.6x` of owner Intellect + SP) like every other minion's `504022` cast.

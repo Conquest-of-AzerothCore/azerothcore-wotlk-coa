@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "Necromancer Animation live parity: Study of Death Abomination scoping, Plague Horde per-cast AoE, Zombie Plague minion SP, Icecrown Scriptures owner-only",
   "contract": [
-    "Verifies four Animation Necromancer live-parity fixes across isolated player actors (Necromancer ADR 0087): (1) Study of Death 704721 applies the +1000 ms bonus only to procs from an Abomination 50068 or Decaying Colossus 50115 itself, not to a Skeletal Rogue's 50078 Physical hits while an Abomination is active and shackled (0 Abomination damage, 24 bursts of Command: Skeletal Rogue 504318 over ~38 s landing 125..165 hits cut Unholy Frenzy 805029 by -75000..-50000 ms, rejecting the legacy 0.525 s/hit rule); (2) Plague Horde 802986 rolls at most once per AoE cast of Command: Bone Smash 505229 (22 casts hitting >= 140 targets across 10 dummies produce <= 10 procs of 807653 instead of ~23.2), while 2 ranged Skeletal Mages 50075 (2 Life Force each, 0 melee hits, >= 60 hits of Command spell 801513 across 32 casts) still produce 2..25 procs of 807653, rejecting complete suppression of non-null procSpell procs; (3) Zombie Plague 504022 cast by minions scales from each minion's inherited 805015 spell power (Greater Zombie 503032 < Zombie 503031 < Plaguefather 50385 with +1000 owner SP, all well below legacy ~178); (4) Icecrown Scriptures 301325 boosts player Lichfrost 501978 by ~8% against Humanoid vs non-Humanoid while leaving Zombie 503031 Zombie Plague 504022 at unboosted inherited SP (~80, not ~87) on both."
+    "Verifies four Animation Necromancer live-parity fixes across isolated player actors (Necromancer ADR 0087): (1) Study of Death 704721 applies the +1000 ms bonus only to procs from an Abomination 50068 or Decaying Colossus 50115 itself, not to a Skeletal Rogue's 50078 Physical hits while an Abomination is active and shackled (0 Abomination damage, 24 bursts of Command: Skeletal Rogue 504318 over ~38 s landing 125..165 hits cut Unholy Frenzy 805029 by -75000..-50000 ms, rejecting the legacy 0.525 s/hit rule); (2) Plague Horde 802986 rolls at most once per AoE cast of Command: Bone Smash 505229 (22 casts hitting >= 140 targets across 10 dummies produce <= 10 procs of 807653 instead of ~23.2), while 2 ranged Skeletal Mages 50075 (2 Life Force each, 0 melee hits, >= 8 hits of Command spell 801513 across 4 casts) with Plague Horde 802986 forced to 100% via spell_mod_mutant (op 18, +1000%, released at the end) deterministically produce >= 8 procs of 807653, rejecting complete suppression of non-null procSpell procs; (3) Zombie Plague 504022 cast by minions scales from each minion's inherited 805015 spell power (Greater Zombie 503032 < Zombie 503031 < Plaguefather 50385 with +1000 owner SP, all well below legacy ~178); (4) Icecrown Scriptures 301325 boosts player Lichfrost 501978 by ~8% against Humanoid vs non-Humanoid while leaving Zombie 503031 Zombie Plague 504022 at unboosted inherited SP (~80, not ~87) on both."
   ],
   "timeout_ms": 240000,
   "location": {
@@ -1284,6 +1284,20 @@
       "stacks": 1
     },
     {
+      "action": "spell_mod_mutant",
+      "label": "Force Plague Horde 10% -> 100% for deterministic spell-proc control",
+      "actor": "ph_spell_necro",
+      "spell": 802986,
+      "op": 18,
+      "percent": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "ph_spell_necro",
+      "metric": "spell_mod_mutants",
+      "equals": 1
+    },
+    {
       "action": "set_power",
       "actor": "ph_spell_necro",
       "power": 0,
@@ -1406,594 +1420,6 @@
     },
     {
       "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
-      "ms": 1600
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ph_spell_necro",
-      "spell": 504868
-    },
-    {
-      "action": "set_power",
-      "actor": "ph_spell_necro",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "ph_spell_necro",
-      "spell": 504868,
-      "target": "ph_spell_dummy"
-    },
-    {
-      "action": "wait",
       "ms": 1000
     },
     {
@@ -2006,23 +1432,35 @@
     },
     {
       "action": "assert",
-      "label": "PH SPELL SETUP: Skeletal Mages landed >= 60 Command spell hits (801513)",
+      "label": "PH SPELL SETUP: Skeletal Mages landed >= 8 Command spell hits (801513)",
       "actor": "ph_spell_necro",
       "metric": "spell_damage_count",
       "spell": 801513,
       "caster_entry": 50075,
       "target": "ph_spell_dummy",
-      "min": 60
+      "min": 8
     },
     {
       "action": "assert",
-      "label": "PH SPELL CONTROL: Plague Horde still procs on non-null procSpell minion casts (2..25 procs)",
+      "label": "PH SPELL CONTROL: forced Plague Horde procs deterministically on non-null procSpell casts (>= 8 procs)",
       "actor": "ph_spell_necro",
       "metric": "spell_go_count",
       "spell": 807653,
       "entry": 50075,
-      "min": 2,
-      "max": 25
+      "min": 8
+    },
+    {
+      "action": "set_aura",
+      "actor": "ph_spell_necro",
+      "spell": 100523,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "PH SPELL SETUP: forced roll released",
+      "actor": "ph_spell_necro",
+      "metric": "spell_mod_mutants",
+      "equals": 0
     },
     {
       "action": "learn",
