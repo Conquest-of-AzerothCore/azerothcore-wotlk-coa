@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "4d01a062a1f9c3bd5c11b966af9cecccf0d48f312b735d3361ee6531fab28eb0",
+        "manifest.json": "00d653c4f410e4093be773dc2b49605f3cb29be1484982968dde6fec346b431f",
         "scenarios/conformance-felsworn-behaviour-300465-duration-ratio-root.json": "f47122b7fc5b78d3f903bd4ccede38e6b135386aa11bee65a55f3d044a2da1fe",
         "scenarios/conformance-felsworn-behaviour-300465-duration-ratio-snare.json": "f702be5ab522551c483178a21f6bf77b84b3b7ce9c7773561e949b5b7d41b13e",
         "scenarios/conformance-felsworn-behaviour-300466-hit-ratio-damage-part-1.json": "4c96d094042cc2986848cd053d2286c274d5be3e2303fec6e2a0d5b27168e75d",
@@ -2330,8 +2330,9 @@
         "scenarios/conformance-felsworn-behaviour-800206-metric-delta-moving-channel-whirlwind-moved.json": "88f7af51147a48b5f9b1b9b19b54485a6df549d74a63e947334e40cd08144fff",
         "scenarios/conformance-felsworn-behaviour-800206-metric-delta-moving-channel-whirlwind-still.json": "d9e51b2892505821b40c73dcb785c44ef9fc9b6ece6c915b5b7e6b5cd022b989",
         "scenarios/conformance-felsworn-behaviour-800206-metric-delta-moving-channel.json": "6878ed3d08ea48c94c534c4a306f2845736721bf03048ce619d4ae0ccbfcc5f3",
+        "scenarios/conformance-felsworn-behaviour-800206-metric-delta-multi-target-falloff.json": "63bd11690c30f4dab88ec12da611b27a9700de8c67cb6473626d26574402066d",
         "scenarios/conformance-felsworn-behaviour-800206-metric-delta-ranged-haste.json": "dddc87c29b8afd7ff6be31e1c9513e3418d7d5af35706ddf30caacb790d636f3",
-        "scenarios/conformance-felsworn-behaviour-800206-metric-delta-target-order.json": "d57f08eac20613175c2a825a98d03bb4af2449fe28ed260b42fe9bc3a22d8264",
+        "scenarios/conformance-felsworn-behaviour-800206-metric-delta-single-target.json": "63fe57c3e6c568fe24ecb54749f56945821c4fa312c9a4d10a4c88d80f86b3b6",
         "scenarios/conformance-felsworn-behaviour-800209-metric-delta-felfury.json": "bc8a98ec5eb31bc051efcc92c1b5844b0b46873cd7ebfd2bc0453107bd47971a",
         "scenarios/conformance-felsworn-behaviour-800209-metric-delta-gone.json": "7a04a6ed1f4b0424cf862ac2b98f29705f6dfe529d6d10fe3a91345cf0118684",
         "scenarios/conformance-felsworn-behaviour-800209-metric-delta-held.json": "b21d9f182c0f0cf0a91fdb695b6b2137891d070289de2d8d51ebf2d79136a8f2",

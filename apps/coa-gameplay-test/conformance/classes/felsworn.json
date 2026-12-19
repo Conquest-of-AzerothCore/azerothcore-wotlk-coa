@@ -26992,34 +26992,25 @@
     },
     {
       "spell": 800206,
-      "name": "Carve (end slash: each further target struck takes less damage, 9 targets)",
+      "name": "Carve (end slash: single target baseline, N = 1)",
       "kind": "metric_delta",
-      "variant": "target_order",
-      "label_suffix": "target_order",
+      "variant": "single_target",
+      "label_suffix": "single_target",
       "quote": "dealing less damage with each target struck.",
       "trigger_spell": 800206,
       "target": "dummy",
       "cast_power": 100,
       "cast_in_before": false,
-      "metric": "spell_damage_count",
+      "metric": "spell_damage_total",
       "fields": {
         "spell": 803715,
-        "target": "dummy"
+        "target": "dummy",
+        "critical": false
       },
-      "area_dummies": [
-        3.5,
-        4.0,
-        4.5,
-        5.0,
-        5.5,
-        6.0,
-        6.5,
-        7.0
-      ],
-      "area_sum": true,
       "before_expected": 0,
-      "expected": 18,
-      "tolerance": 0,
+      "expected": 726,
+      "after_at_least": 640,
+      "after_at_most": 820,
       "wait_ms": 3000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
@@ -27035,15 +27026,85 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
         ]
       ],
-      "target_order": {
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "Felsworn ADR 0036 (owner ruling 2026-12-19, superseding O-37 / ADR 0031 for Carve 800206/803715 only). SpellCustomAttr.dbc marks 803715 and 807422 with f4 = 0x80000000; live Ascension combat logs (2026-08-10, 2026-08-11, 2026-08-20, 2026-08-25) show uniform damage across all struck targets scaled by (0.5 + 0.5 / N) with a 10 / N soft cap above 10 targets and no 25-target break. With the Tyrant weapon set (item 2529 both hands, reference_stats AP 312), a full channel (10 steps) on N = 1 dummy (16255 set to -100 to suppress melee crits) deals 1.00x channel damage (~726 total across both hands; band [640..820], disjoint from N = 9 [340..470])."
+    },
+    {
+      "spell": 800206,
+      "name": "Carve (end slash: less damage per target on 9 targets, N = 9)",
+      "kind": "metric_delta",
+      "variant": "multi_target_falloff",
+      "label_suffix": "multi_target_falloff",
+      "quote": "dealing less damage with each target struck.",
+      "trigger_spell": 800206,
+      "target": "dummy",
+      "cast_power": 100,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
         "spell": 803715,
-        "events": 2,
-        "centre": "caster",
-        "casts": 8
+        "target": "dummy",
+        "critical": false
       },
-      "observe_source": "Carve 800206 Description (server DBC set): 'Upon ending the channel, slash in front of you, dealing increased Weapon Damage with both weapons based on how long you channel, dealing less damage with each target struck.' Direction only (no figure). One real Carve at the dummy (3 yd) with eight more dummies at 3.5 to 7.0 yd in front of the caster; the channel runs out (3000 ms wait against DurationIndex 66, 2500 ms). The plain judge counts the end slash 803715 on the 9 targets, both weapons each (before: no cast, 0; after: 18). target_order (mentor D-101) repeats the full channel 8 times and reads per cast each target's 803715 damage without critical, resisted or blocked hits (both hands) and every position: targets are ranked by measured distance from the caster (the order key; chosen because the server strikes the enemies in front nearest first, AscensionFelswornAuras.cpp:228-246), and the mean per rank must fall strictly over the 9 ranks. Sizing: the weapon roll makes one cast too noisy for adjacent ranks (the first run read 681 at rank 1 and 689 at rank 2 in one cast), hence the mean of 8 casts: a uniform model over the observed per-target spread gives no non-falling mean in 200,000 trials of 8 casts (1.6e-4 with 4); no critical hit in 144 reads of the first run. The 0.2 floor of the server factor (max(0.2, 1 - 0.1 x rank), AscensionFelswornAuras.cpp:237) binds only from the 10th target struck, outside the 9 judged targets; Carve has no target cap (the loop stops at 25, AscensionFelswornAuras.cpp:248), so the slash stays at the floor from the 10th enemy; owner ruling Felsworn O-37 (2026-11-24, question N-12, Felsworn ADR 0031) keeps the floor. Felfury 800058 x6 and 803468 are precondition fixtures. Reference search 2026-11-24: coa-history spell 803715 (Carve end slash): 1086 SPELL_DAMAGE events by players in 5 logs (188 crits, 37 to 1630), no channel length or target rank in the log lines; spell 801312: 0 events (live Fel Fireball logs under 501286-501288 carry no Hellfire Carver marker); bindmysoul snapshot and earlier searches (fw-ea5) found nothing beyond the tooltips."
+      "area_dummies": [
+        3.5,
+        4.0,
+        4.5,
+        5.0,
+        5.5,
+        6.0,
+        6.5,
+        7.0
+      ],
+      "before_expected": 0,
+      "expected": 403,
+      "after_at_least": 340,
+      "after_at_most": 470,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          800058,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          803468,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "Felsworn ADR 0036 (owner ruling 2026-12-19, superseding O-37 / ADR 0031 for Carve 800206/803715 only). Eight additional dummies stand at 3.5 to 7.0 yd in front of the caster (N = 9 targets inside the 8 yd 180-degree cone); area_sum is omitted so only the primary dummy's non-critical 803715 total is read. Uniform (0.5 + 0.5 / 9) = 0.5556x scales the single-target ~726 baseline down to ~403 (band [340..470], disjoint from N = 1 [640..820] and from the old rank-0 primary ~726)."
     },
     {
       "spell": 800206,

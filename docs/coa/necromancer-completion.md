@@ -32,11 +32,12 @@ Necromancy's exact official stat formula was not recovered. The local policy use
   Champions; other minions use 0.54, 0.94 or 1.38 by Life Force cost and 1 when free. These values come from live
   combat logs and a live owner-Stamina A/B test; the Champions' value is a lower bound.
 * Mana: `30 × owner level + 5 × owner Intellect × weight`, then native power modifiers.
-* Attack Power: `0.40 × (owner Intellect + max(Frost SP, Shadow SP)) × weight`.
+* Attack Power: `0.40 × (owner Intellect + max(Frost SP, Shadow SP)) × damageWeight` (`4.5` for the Decaying Colossus, `weight` otherwise); base weapon damage uses the same `damageWeight`.
 * Generic spell power: `0.20 × (owner Intellect + max(Frost SP, Shadow SP)) × weight`.
 * Armor/resistances: 35%/40% of the owner values; native armor/resistance buffs remain active.
 * Hit chance, spell/melee critical chance and cast speed inherit the owner's values. Hit also reduces
-  dodge/parry chance for minion attacks. Native minion haste remains a separate multiplier.
+  dodge/parry chance for minion attacks. Attack speed inherits owner cast speed via `ApplyAttackTimePercentMod`
+  so `GetAttackTime()` remains `2000` and melee/weapon-damage rolls do not shrink under owner spell haste. Native minion haste remains a separate multiplier.
 
 Refreshes preserve health and mana fractions. Scoped native Guardian stat paths prevent its ordinary
 Strength formula from replacing supplied AP or adding Stamina to health twice. Named command coefficients
@@ -47,6 +48,8 @@ attack orders during another cast/channel. Individual commands select the approp
 the current general Command spells dispatch the army. Crypt Fiends use the recovered two-target Frost
 barbs. Legacy Banshee commands distinguish mana destruction from damage equal to mana destroyed.
 Rogue strikes occur after a leap; Colossus attacks wait three seconds and recheck control/Pacify.
+Command: Bone Smash (`505229`) scales by `2.0 × (0.5 + 0.5 / N)` with a `10 / N` AoE soft cap above 10 targets,
+and Bone Wraith's Bonestorm (`801411`) scales by `(0.5 + 0.5 / N)` using its post-cap target count (up to 5).
 
 The exact autonomous rotation was not recovered: special ranged attacks use a three-second cadence,
 ordinary minions retain melee attacks, and idle Assault minions acquire nearby enemies. The local Banshee
