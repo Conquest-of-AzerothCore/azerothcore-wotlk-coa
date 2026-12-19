@@ -36,10 +36,18 @@ struct DiseaseSnapshot
     std::array<int32, 3> timers;
     std::array<int32, 3> amplitudes;
 };
+struct PlagueHordeCast
+{
+    ObjectGuid actor;
+    Spell const* spell;
+    uint32 spellId;
+    uint32 at;
+};
 struct NecromancerState
 {
     std::vector<MinionRecord> minions;
     std::vector<DiseaseSnapshot> diseases;
+    std::vector<PlagueHordeCast> plagueHordeCasts;
     EventMap events;
     EventMap cooldowns;
     ObjectGuid focus;

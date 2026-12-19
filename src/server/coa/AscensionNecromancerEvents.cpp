@@ -10,6 +10,7 @@
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
+#include "Timer.h"
 #include <algorithm>
 
 namespace
@@ -43,6 +44,21 @@ void Soulfreeze(Player* player, Unit* target, SpellInfo const* info, Spell const
                   (cast && cast->GetScriptValue(801747)) || (dot && dot->GetScriptValue(801747));
     if (frozen && Chance(player, 572023))
         Cast(player, target, 801724);
+}
+bool ConsumePlagueHordeRoll(Player* player, Unit const* actor, SpellInfo const* info, Spell const* procSpell)
+{
+    if (!procSpell || !info)
+        return true;
+    uint32 const now = getMSTime();
+    auto& casts = State(player).plagueHordeCasts;
+    casts.erase(std::remove_if(casts.begin(), casts.end(),
+                               [now](PlagueHordeCast const& entry) { return getMSTimeDiff(entry.at, now) >= 500u; }),
+                casts.end());
+    for (PlagueHordeCast const& entry : casts)
+        if (entry.actor == actor->GetGUID() && entry.spell == procSpell && entry.spellId == info->Id)
+            return false;
+    casts.push_back({actor->GetGUID(), procSpell, info->Id, now});
+    return true;
 }
 void LeechArmy(Player* player, uint32 damage, int32 percent)
 {
@@ -186,7 +202,7 @@ class aura_ascension_necromancer_event : public AuraScript
                 Cast(actor, target, 707284);
             if (!passiveMinionPulse && Chance(player, player->HasAura(707882) ? 707882 : 707001))
                 Cast(actor, target, 707002);
-            if (!passiveMinionPulse && MinionChance(player, actor, 802986))
+            if (!passiveMinionPulse && ConsumePlagueHordeRoll(player, actor, info, event.GetProcSpell()) && MinionChance(player, actor, 802986))
             {
                 Cast(actor, actor, 807653);
                 Cast(actor, actor, 807765);
@@ -198,7 +214,10 @@ class aura_ascension_necromancer_event : public AuraScript
                 (!info || (info->SchoolMask & (SPELL_SCHOOL_MASK_NORMAL | SPELL_SCHOOL_MASK_FROST))))
                 if (SpellInfo const* study = sSpellMgr->GetSpellInfo(302597);
                     study && roll_chance_i(study->ProcChance))
-                    Reduce(player, 805029, std::abs(Amount(302597)) + 1000 * Count(player, {50068, 50115}));
+                {
+                    uint32 const bonus = (actor->GetEntry() == 50068 || actor->GetEntry() == 50115) ? 1000u : 0u;
+                    Reduce(player, 805029, std::abs(Amount(302597)) + bonus);
+                }
             if (Aura* diabolical = target->GetAura(707133, player->GetGUID()))
             {
                 Copy(actor, target, 570050, uint64(damage) * std::max(0, Amount(707133)) / 100);
