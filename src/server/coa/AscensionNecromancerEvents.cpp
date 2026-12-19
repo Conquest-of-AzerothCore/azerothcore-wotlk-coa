@@ -15,6 +15,7 @@
 namespace
 {
 using namespace AscensionNecromancer;
+constexpr uint8 PLAGUE_HORDE_ROLL_EVENT = 15;
 bool Derived(SpellInfo const* info)
 {
     if (!info)
@@ -186,7 +187,9 @@ class aura_ascension_necromancer_event : public AuraScript
                 Cast(actor, target, 707284);
             if (!passiveMinionPulse && Chance(player, player->HasAura(707882) ? 707882 : 707001))
                 Cast(actor, target, 707002);
-            if (!passiveMinionPulse && MinionChance(player, actor, 802986))
+            bool const plagueHordeRoll = !passiveMinionPulse &&
+                (!event.GetProcSpell() || event.GetProcSpell()->TryMarkScriptEventHandled(PLAGUE_HORDE_ROLL_EVENT));
+            if (!passiveMinionPulse && plagueHordeRoll && MinionChance(player, actor, 802986))
             {
                 Cast(actor, actor, 807653);
                 Cast(actor, actor, 807765);
@@ -198,7 +201,10 @@ class aura_ascension_necromancer_event : public AuraScript
                 (!info || (info->SchoolMask & (SPELL_SCHOOL_MASK_NORMAL | SPELL_SCHOOL_MASK_FROST))))
                 if (SpellInfo const* study = sSpellMgr->GetSpellInfo(302597);
                     study && roll_chance_i(study->ProcChance))
-                    Reduce(player, 805029, std::abs(Amount(302597)) + 1000 * Count(player, {50068, 50115}));
+                {
+                    uint32 const bonus = (actor->GetEntry() == 50068 || actor->GetEntry() == 50115) ? 1000u : 0u;
+                    Reduce(player, 805029, std::abs(Amount(302597)) + bonus);
+                }
             if (Aura* diabolical = target->GetAura(707133, player->GetGUID()))
             {
                 Copy(actor, target, 570050, uint64(damage) * std::max(0, Amount(707133)) / 100);
