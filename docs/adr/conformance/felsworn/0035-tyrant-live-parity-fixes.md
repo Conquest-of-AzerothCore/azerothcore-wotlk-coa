@@ -105,8 +105,9 @@ unsplit contrary to the tooltip and live logs).
 
 - **Tier 1**: The only shared engine edit is a spell-ID-guarded sort rule for `807727` inside
   `AbsorbAuraOrderPred::operator()` in `SpellAuraEffects.h`. All other edits are scoped to Felsworn files
-  (`src/server/coa/AscensionFelsworn*.cpp`). Therefore `conformance.py rerun --short --class 14` validates the change
-  along with the targeted Felsworn gameplay scenarios.
+  (`src/server/coa/AscensionFelsworn*.cpp`). Therefore
+  `conformance.py rerun --short --class 14 --records <clone>/records.json` validates the change along with the
+  targeted Felsworn gameplay scenarios.
 
 ## Consequences
 

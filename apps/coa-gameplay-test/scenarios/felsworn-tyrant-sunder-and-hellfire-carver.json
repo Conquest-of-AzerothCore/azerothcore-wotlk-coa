@@ -3,7 +3,7 @@
   "name": "Tyrant Felsworn Sunder melee coverage/DoT and Hellfire Carver no falloff (ADR 0035)",
   "contract": [
     "Sunder 705121 fires 712399 at 2.2, 6.2, and 10.2 yd splitting damage across struck targets (without double-applying the WotLK 10/N cap above 10 targets) so on 13 dummies (Waves 1/2/3 hitting 7/13/13) d0 takes [84, 96] and d7 takes 2 hits in [44, 50], and casts one 556503 ground patch at 6.2 yd with 10 yd radius (RadiusIndex 13) and MaxAffectedTargets = 0 so d0..d7 (including d7 at 14 yd, 7.8 yd from center) each receive exactly 4 DoT ticks over 12 s.",
-    "Hellfire Carver 707444 makes a full-Carve Fel Fireball 801312 strike primary + 6 nearby enemies with no per-target damage falloff (farthest extra / primary >= 0.90)."
+    "Hellfire Carver 707444 makes a full-Carve Fel Fireball 801312 strike primary + 6 nearby enemies with no per-target damage falloff (each extra / primary in [0.90, 1.10])."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -72,11 +72,11 @@
     { "action": "snapshot", "actor": "caster", "metric": "spell_damage_total", "spell": 801312, "target": "d0", "save_as": "ff_primary" },
     { "action": "assert", "actor": "caster", "metric": "spell_damage_count", "spell": 801312, "target": "d0", "equals": 1 },
     { "action": "assert", "actor": "caster", "metric": "spell_damage_count", "spell": 801312, "target": "d6", "equals": 1 },
-    { "action": "assert", "label": "Hellfire Carver hits d1 without falloff", "actor": "caster", "metric": "spell_damage_total", "spell": 801312, "target": "d1", "ratio_to": "ff_primary", "min": 0.90 },
-    { "action": "assert", "label": "Hellfire Carver hits d2 without falloff", "actor": "caster", "metric": "spell_damage_total", "spell": 801312, "target": "d2", "ratio_to": "ff_primary", "min": 0.90 },
-    { "action": "assert", "label": "Hellfire Carver hits d3 without falloff", "actor": "caster", "metric": "spell_damage_total", "spell": 801312, "target": "d3", "ratio_to": "ff_primary", "min": 0.90 },
-    { "action": "assert", "label": "Hellfire Carver hits d4 without falloff", "actor": "caster", "metric": "spell_damage_total", "spell": 801312, "target": "d4", "ratio_to": "ff_primary", "min": 0.90 },
-    { "action": "assert", "label": "Hellfire Carver hits d5 without falloff", "actor": "caster", "metric": "spell_damage_total", "spell": 801312, "target": "d5", "ratio_to": "ff_primary", "min": 0.90 },
-    { "action": "assert", "label": "Hellfire Carver hits d6 (7th target) without falloff", "actor": "caster", "metric": "spell_damage_total", "spell": 801312, "target": "d6", "ratio_to": "ff_primary", "min": 0.90 }
+    { "action": "assert", "label": "Hellfire Carver hits d1 without falloff", "actor": "caster", "metric": "spell_damage_total", "spell": 801312, "target": "d1", "ratio_to": "ff_primary", "min": 0.90, "max": 1.10 },
+    { "action": "assert", "label": "Hellfire Carver hits d2 without falloff", "actor": "caster", "metric": "spell_damage_total", "spell": 801312, "target": "d2", "ratio_to": "ff_primary", "min": 0.90, "max": 1.10 },
+    { "action": "assert", "label": "Hellfire Carver hits d3 without falloff", "actor": "caster", "metric": "spell_damage_total", "spell": 801312, "target": "d3", "ratio_to": "ff_primary", "min": 0.90, "max": 1.10 },
+    { "action": "assert", "label": "Hellfire Carver hits d4 without falloff", "actor": "caster", "metric": "spell_damage_total", "spell": 801312, "target": "d4", "ratio_to": "ff_primary", "min": 0.90, "max": 1.10 },
+    { "action": "assert", "label": "Hellfire Carver hits d5 without falloff", "actor": "caster", "metric": "spell_damage_total", "spell": 801312, "target": "d5", "ratio_to": "ff_primary", "min": 0.90, "max": 1.10 },
+    { "action": "assert", "label": "Hellfire Carver hits d6 (7th target) without falloff", "actor": "caster", "metric": "spell_damage_total", "spell": 801312, "target": "d6", "ratio_to": "ff_primary", "min": 0.90, "max": 1.10 }
   ]
 }
