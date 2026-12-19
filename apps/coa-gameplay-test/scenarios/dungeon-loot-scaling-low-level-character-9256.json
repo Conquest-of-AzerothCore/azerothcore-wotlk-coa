@@ -9,7 +9,8 @@
     "Voone 9237 drops Flightblade Throwing Axe 28972 (item level 57, required level 55, 5 stamina, 8 attack power) at",
     "100%. ItemLadder::ClientKey(16) = 16 + 2 = 18 (AscensionItemLadder.cpp), so a level-16 looter's drop key is 18;",
     "ItemStat.dbc's row for item 28972 at level 18 (parsed directly: RequiredLevel field, stat type 7 (stamina) and",
-    "38 (attack power)) carries required level 17, 1 stamina and 1 attack power. Native item scaling",
+    "38 (attack power)) carries 1 stamina, 1 attack power and required level 17, which the ladder caps at the key's",
+    "base level 16 (ItemLadder::ClientBaseForKey(18), #15510). Native item scaling",
     "(CoA.ItemScaling.Native, default on) must assign that level-18 ladder row to the looted axe instead of leaving",
     "it at its authored item level 57 / required level 55, which a level-16 character could not equip."
   ],
@@ -57,11 +58,11 @@
     },
     {
       "action": "assert",
-      "label": "The axe requires the row's level 17 instead of 55",
+      "label": "The axe requires the key's base level 16 instead of 55",
       "actor": "looter",
       "metric": "carried_item_required_level",
       "item": 28972,
-      "equals": 17
+      "equals": 16
     },
     {
       "action": "assert",

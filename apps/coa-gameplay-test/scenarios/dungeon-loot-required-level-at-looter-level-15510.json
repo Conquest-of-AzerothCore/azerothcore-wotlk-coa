@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "name": "Dungeon Finder loot never requires more than the looter's own level (#15510)",
+  "contract": [
+    "#15510: a level-25 character won Rhahk'Zor's Hammer 5187 in a Dungeon Finder Deadmines run and could not equip",
+    "it because the scaled copy required level 26. Deadmines (map 36) is LFGDungeons.dbc id 6. Rhahk'Zor 644 drops",
+    "the hammer from loot group 1 at 95% (Rockslicer 872 takes the other 5%), so start_group_loot seeds the hammer on",
+    "the boss corpse and a Need Before Greed roll hands it to the looter, as a Dungeon Finder group loots. The group",
+    "forms in the open world and both members then enter the Deadmines entrance (areatrigger 78), so they share one",
+    "instance; the looter rolls Greed, which every member may roll whatever its weapon skills, and the mate passes.",
+    "ItemLadder::ClientKey(25) = 25 + 3 = 28 (AscensionItemLadder.cpp), so the looter's drop key is 28, and",
+    "ItemLadder::ClientBaseForKey(28) = 25. ItemStat.dbc's row for item 5187 at key 28 carries required level 26, one",
+    "above that base. The ladder now caps the required level of rows up to key 60 at the key's base level, so the",
+    "hammer must require level 25, the looter's own level, instead of 26."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6 },
+  "players": [
+    { "id": "looter", "race": 1, "class": 12, "level": 25 },
+    { "id": "mate", "race": 1, "class": 12, "level": 25 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI settle", "ms": 3000 },
+    { "action": "group", "actor": "looter", "target": "mate", "loot_method": 3 },
+    { "action": "lfg_dungeon", "label": "The group is a Dungeon Finder group assigned the Deadmines", "actor": "looter",
+      "dungeon": 6 },
+    { "action": "teleport", "actor": "looter", "map": 36, "x": -16.4, "y": -383.07, "z": 61.78, "o": 1.86,
+      "ignore_access": true },
+    { "action": "teleport", "actor": "mate", "map": 36, "x": -16.4, "y": -383.07, "z": 61.78, "o": 1.86,
+      "ignore_access": true },
+    { "action": "assert", "label": "The looter enters the Deadmines", "actor": "looter", "metric": "map_id",
+      "equals": 36, "within_ms": 15000 },
+    { "action": "assert", "label": "The mate enters the Deadmines", "actor": "mate", "metric": "map_id", "equals": 36,
+      "within_ms": 15000 },
+    { "action": "summon", "actor": "looter", "as": "rhahkzor", "entry": 644, "distance": 3 },
+    { "action": "attack_nearby", "actor": "looter", "entry": 644, "radius": 10, "kill": true },
+    { "action": "assert", "label": "Rhahk'Zor dies", "actor": "rhahkzor", "metric": "alive", "equals": 0,
+      "within_ms": 3000 },
+    { "action": "start_group_loot", "actor": "looter", "target": "rhahkzor", "item": 5187 },
+    { "action": "wait", "ms": 500 },
+    { "action": "loot_roll", "label": "The looter rolls Greed", "actor": "looter", "item": 5187, "vote": 2 },
+    { "action": "loot_roll", "label": "The mate passes", "actor": "mate", "item": 5187, "vote": 0 },
+    {
+      "action": "assert",
+      "label": "The looter wins Rhahk'Zor's Hammer",
+      "actor": "looter",
+      "metric": "item_count",
+      "item": 5187,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The hammer scales to the client key 28 for the looter's level 25",
+      "actor": "looter",
+      "metric": "carried_item_scaling_level",
+      "item": 5187,
+      "equals": 28,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the hammer requires the looter's level 25 instead of the row's 26",
+      "actor": "looter",
+      "metric": "carried_item_required_level",
+      "item": 5187,
+      "equals": 25
+    }
+  ]
+}
