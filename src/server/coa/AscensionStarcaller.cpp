@@ -71,10 +71,14 @@ bool Any(SpellInfo const* info, std::initializer_list<uint32> roots)
             return true;
     return false;
 }
+bool IsStarfireShot(SpellInfo const* info)
+{
+    return Named(info, 801978) || (info && info->Id == 802682);
+}
 bool Lunar(SpellInfo const* info, Player* player)
 {
     return Any(info, {575030, 575039, 800370, 574328}) || (Named(info, 680220) && player->HasAura(92134)) ||
-           (Named(info, 801978) && player->HasAura(500205));
+           (IsStarfireShot(info) && player->HasAura(500205));
 }
 bool Derived(SpellInfo const* info)
 {
@@ -306,12 +310,13 @@ void Aspect(Player* player, Unit* target, uint32 damage, bool forced)
                 ? AscensionBattlegroundCombat::ScaledOutput(
                     player, target, player->GetMaxPower(POWER_MANA) / 100, nullptr, false)
                 : 0;
-            uint32 value = damage + manaBonus;
+            uint32 percent = uint32(std::max(0, Amount(id, 0, player)));
+            uint32 value = uint32(uint64(damage) * percent / 100) + manaBonus;
             for (uint32 i = 0; i < 3; ++i)
                 Copy(player, target, 801129, value);
         }
         else if (id == 805356)
-            Copy(player, target, 805357, damage / 4);
+            Copy(player, target, 805357, uint32(uint64(damage) * uint32(std::max(0, Amount(id, 0, player))) / 100));
         else if (id == 801123)
         {
             if (!player->HasAura(300772))

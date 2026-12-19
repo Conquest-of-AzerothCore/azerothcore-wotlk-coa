@@ -268,7 +268,7 @@ void ApplyContracts(SpellInfo* info)
         info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
         info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
     }
-    if (Named(info, 801978))
+    if (Any(info, {801978, 520590}))
         info->TargetAuraSpell = 0;
     if (Any(info, {801978, 801125, 800496}))
         info->AscensionFlatAfterWeaponPercent = true;
