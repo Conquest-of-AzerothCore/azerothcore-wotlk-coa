@@ -183,7 +183,8 @@
       "actor": "tank",
       "entry": 9319,
       "as": "grebmar",
-      "distance": 3
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "encounter_start",
