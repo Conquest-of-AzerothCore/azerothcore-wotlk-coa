@@ -6540,7 +6540,10 @@ namespace
         if (!Due(state.first) || !Ready(boss, state))
             return;
         state.first = Now() + 20000;
-        std::vector<Player*> picks = NonTanks(boss, 2);
+        std::vector<Player*> picks;
+        for (Player* player : NonTanks(boss, 40))
+            if (picks.size() < 2 && boss->IsInCombatWith(player) && boss->IsWithinDistInMap(player, 30.0f))
+                picks.push_back(player);
         if (picks.empty())
             return;
         if (picks.size() == 1)

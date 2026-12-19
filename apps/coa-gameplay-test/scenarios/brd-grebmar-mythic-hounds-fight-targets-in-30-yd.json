@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "name": "Blackrock Depths: Grebmar's hounds only go for players in the fight within 30 yd",
+  "contract": [
+    "Mythic Houndmaster Grebmar (9319) sent his bloodhounds (Bloodhound's Scent 9985126) at any two non-tanks within",
+    "100 yd, in combat or not. Now he picks only players in combat with him and within 30 yd of him. Over three hound",
+    "waves the player in the fight next to him is picked; one in the fight 90 yd away and one next to him who never",
+    "joined the fight are not."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "near",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "far",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "idle",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "near"
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "far"
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "idle"
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "label": "tank enters Blackrock Depths",
+      "actor": "tank",
+      "map": 230,
+      "x": 621.465,
+      "y": -234.968,
+      "z": -82.9242
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank is in Blackrock Depths",
+      "actor": "tank",
+      "metric": "map_id",
+      "equals": 230,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Depths on Mythic",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "teleport",
+      "label": "near enters Blackrock Depths",
+      "actor": "near",
+      "map": 230,
+      "x": 621.465,
+      "y": -234.968,
+      "z": -82.9242
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: near is in Blackrock Depths",
+      "actor": "near",
+      "metric": "map_id",
+      "equals": 230,
+      "within_ms": 10000
+    },
+    {
+      "action": "teleport",
+      "label": "far enters Blackrock Depths",
+      "actor": "far",
+      "map": 230,
+      "x": 621.465,
+      "y": -234.968,
+      "z": -82.9242
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: far is in Blackrock Depths",
+      "actor": "far",
+      "metric": "map_id",
+      "equals": 230,
+      "within_ms": 10000
+    },
+    {
+      "action": "teleport",
+      "label": "idle waits about 90 yd away",
+      "actor": "idle",
+      "map": 230,
+      "x": 538.788,
+      "y": -198.644,
+      "z": -56.1377
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: idle is in Blackrock Depths",
+      "actor": "idle",
+      "metric": "map_id",
+      "equals": 230,
+      "within_ms": 10000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "near",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "far",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "idle",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 9319,
+      "as": "grebmar",
+      "distance": 3
+    },
+    {
+      "action": "creature_attack",
+      "actor": "grebmar",
+      "target": "far"
+    },
+    {
+      "action": "creature_attack",
+      "actor": "grebmar",
+      "target": "near"
+    },
+    {
+      "action": "creature_attack",
+      "actor": "grebmar",
+      "target": "tank"
+    },
+    {
+      "action": "teleport",
+      "label": "far leaves to about 90 yd, still in the fight",
+      "actor": "far",
+      "map": 230,
+      "x": 538.788,
+      "y": -198.644,
+      "z": -56.1377
+    },
+    {
+      "action": "teleport",
+      "label": "idle walks up next to Grebmar without joining the fight",
+      "actor": "idle",
+      "map": 230,
+      "x": 621.465,
+      "y": -234.968,
+      "z": -82.9242
+    },
+    {
+      "action": "wait",
+      "label": "Three hound waves (8 s, 28 s, 48 s)",
+      "ms": 52000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: far is still in combat",
+      "actor": "far",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: idle never joined the fight",
+      "actor": "idle",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The hounds go for the player in the fight within 30 yd",
+      "actor": "near",
+      "metric": "aura_apply_count",
+      "spell": 9985126,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "No hound goes for a player more than 30 yd away",
+      "actor": "far",
+      "metric": "aura_apply_count",
+      "spell": 9985126,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No hound goes for a player outside the fight",
+      "actor": "idle",
+      "metric": "aura_apply_count",
+      "spell": 9985126,
+      "equals": 0
+    }
+  ]
+}
