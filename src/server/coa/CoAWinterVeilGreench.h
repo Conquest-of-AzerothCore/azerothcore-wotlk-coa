@@ -6,6 +6,7 @@
 #include "Define.h"
 #include "ObjectGuid.h"
 #include <list>
+#include <mutex>
 #include <sstream>
 #include <string>
 #include <unordered_map>
@@ -291,9 +292,36 @@ struct ActiveBoss
     uint32 mapId = 0;
 };
 
-inline ActiveBoss& Active()
+class ActiveBossRecord
 {
-    static ActiveBoss active;
+public:
+    ActiveBoss Get() const
+    {
+        std::lock_guard<std::mutex> lock(_mutex);
+        return _boss;
+    }
+
+    void Set(ActiveBoss boss)
+    {
+        std::lock_guard<std::mutex> lock(_mutex);
+        _boss = boss;
+    }
+
+    void ClearIf(ObjectGuid guid)
+    {
+        std::lock_guard<std::mutex> lock(_mutex);
+        if (_boss.guid == guid)
+            _boss = ActiveBoss();
+    }
+
+private:
+    mutable std::mutex _mutex;
+    ActiveBoss _boss;
+};
+
+inline ActiveBossRecord& Active()
+{
+    static ActiveBossRecord active;
     return active;
 }
 

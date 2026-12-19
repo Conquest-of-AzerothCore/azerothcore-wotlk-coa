@@ -483,7 +483,7 @@ public:
             return;
         if (healer->GetZoneId() != CoAGreench::WinterspringZone)
             return;
-        ActiveBoss const active = Active();
+        ActiveBoss const active = Active().Get();
         if (!active.guid || healer->GetMapId() != active.mapId)
             return;
         Creature* boss = healer->GetMap()->GetCreature(active.guid);

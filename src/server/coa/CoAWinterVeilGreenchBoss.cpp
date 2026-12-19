@@ -132,15 +132,14 @@ struct boss_winter_veil_greench : public ScriptedAI
     ~boss_winter_veil_greench() override
     {
         EndCombatLog(false);
-        if (Active().guid == me->GetGUID())
-            Active() = ActiveBoss();
+        Active().ClearIf(me->GetGUID());
     }
 
     void InitializeAI() override
     {
         _settings = LoadSettings();
         ApplyMaxHealth(_settings.baseHealth, true);
-        Active() = ActiveBoss{ me->GetGUID(), me->GetMapId() };
+        Active().Set(ActiveBoss{ me->GetGUID(), me->GetMapId() });
         ScriptedAI::InitializeAI();
     }
 

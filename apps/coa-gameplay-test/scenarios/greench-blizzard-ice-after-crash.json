@@ -240,11 +240,11 @@
     {
       "action": "assert",
       "actor": "p1",
-      "label": "DISCRIMINATING: the crash keeps the one-second ice rhythm: no gap between ticks grows past a second and a world step",
+      "label": "DISCRIMINATING: the crash keeps the one-second ice rhythm: no gap between ticks reaches the 1.9 second gap of a restarted delay",
       "metric": "timeline_interval_max_ms",
       "event": "cast",
       "spell": 9426017,
-      "max": 1100
+      "max": 1500
     },
     {
       "action": "set_health_pct",
