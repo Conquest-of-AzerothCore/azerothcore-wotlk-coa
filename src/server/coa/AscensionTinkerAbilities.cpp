@@ -84,7 +84,9 @@ void ApplyShotSummonTriggers(Player* player, Unit* target)
             uint32 const cap = synergy->CalcMaxAuraStacks(player);
             state.synergyStacks = state.synergyExpireTime <= now ? 1 :
                 uint8(std::min<uint32>(cap,state.synergyStacks + 1));
-            state.synergyExpireTime = now + uint64(std::max(0,synergy->GetDuration()));
+            int32 duration = synergy->GetDuration();
+            player->ApplySpellMod(707278, SPELLMOD_DURATION, duration);
+            state.synergyExpireTime = now + uint64(std::max(0,duration));
             for (Creature* device : Devices(player))
                 Cast(player,device,707278);
         }
@@ -168,7 +170,8 @@ public:
                 chance += std::max(0.0f,player->GetFloatValue(PLAYER_RANGED_CRIT_PERCENTAGE) - 5.0f);
             else if (info->Id == 801982 || info->Id == 802477)
                 chance += std::max(0.0f,
-                    player->GetFloatValue(static_cast<uint16>(PLAYER_SPELL_CRIT_PERCENTAGE1) + SPELL_SCHOOL_FIRE) - 5.0f);
+                    player->GetFloatValue(static_cast<uint16>(PLAYER_SPELL_CRIT_PERCENTAGE1)
+                        + SPELL_SCHOOL_FIRE) - 5.0f);
         }
     }
     void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* info, bool) override
@@ -283,8 +286,12 @@ public:
         if (id == 504594)
         {
             if (SpellInfo const* gearGrind = sSpellMgr->GetSpellInfo(505161))
+            {
+                int32 duration = gearGrind->GetDuration();
+                player->ApplySpellMod(505161, SPELLMOD_DURATION, duration);
                 State(player).gearGrindExpireTime = uint64(GameTime::GetGameTimeMS().count()) +
-                    uint64(std::max(0,gearGrind->GetDuration()));
+                    uint64(std::max(0,duration));
+            }
             for (Creature* device : Devices(player))
                 Cast(player,device,505161);
         }

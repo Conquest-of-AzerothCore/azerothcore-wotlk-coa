@@ -10957,24 +10957,6 @@ float Unit::SpellTakenCritChance(Unit const* caster, SpellInfo const* spellProto
                     (GetCreatureTypeMask() & CREATURE_TYPEMASK_DEMON_OR_UNDEAD) &&
                     GetTotalAuraModifier(SPELL_AURA_MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE) > -100)
                     return 100.0f;
-                // Tinker guaranteed-crit ranged/melee spells (Air Strike 801745, Rocket Launcher 500220 w/ 707244 + 500232,
-                // Spanner Smash 805351 vs Mechanical) must not lose 3% to boss defense skill.
-                auto const isGuaranteedRocket = [this, caster]() -> bool
-                {
-                    Player const* modOwner = caster ? caster->GetSpellModOwner() : nullptr;
-                    return modOwner && modOwner->HasAura(707244) &&
-                        GetAuraOfRankedSpell(500232, modOwner->GetGUID()) != nullptr;
-                };
-                int32 const attackCritTakenMod = GetTotalAuraModifier(attackType == RANGED_ATTACK ?
-                    SPELL_AURA_MOD_ATTACKER_RANGED_CRIT_CHANCE : SPELL_AURA_MOD_ATTACKER_MELEE_CRIT_CHANCE);
-                if (spellProto->SpellFamilyName == 34 && doneChance >= 100.0f &&
-                    (spellProto->Id == 801745 || (spellProto->Id == 500220 && isGuaranteedRocket()) ||
-                     (sSpellMgr->GetFirstSpellInChain(spellProto->Id) == 805351 &&
-                      GetCreatureType() == CREATURE_TYPE_MECHANICAL)) &&
-                    GetTotalAuraModifier(SPELL_AURA_MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE) > -100 &&
-                    attackCritTakenMod > -100)
-                    return 100.0f;
-
                 // flat aura mods
                 if (attackType == RANGED_ATTACK)
                     crit_chance += GetTotalAuraModifier(SPELL_AURA_MOD_ATTACKER_RANGED_CRIT_CHANCE);
@@ -10990,13 +10972,31 @@ float Unit::SpellTakenCritChance(Unit const* caster, SpellInfo const* spellProto
                 else
                     Unit::ApplyResilience(this, &crit_chance, nullptr, false, CR_CRIT_TAKEN_RANGED);
 
+                // Tinker guaranteed-crit spells (Air Strike 801745, Rocket Launcher 500220 w/ 707244 + 500232,
+                // Spanner Smash 805351 vs Mechanical) skip creature defense-skill crit suppression.
+                bool const skipTinkerCreatureDefensePenalty = !IsPlayer() && spellProto->SpellFamilyName == 34 &&
+                    doneChance >= 100.0f &&
+                    (spellProto->Id == 801745 ||
+                     (spellProto->Id == 500220 && caster && [&]() -> bool
+                     {
+                         Player const* modOwner = caster->GetSpellModOwner();
+                         return modOwner && modOwner->HasAura(707244) &&
+                             GetAuraOfRankedSpell(500232, modOwner->GetGUID()) != nullptr;
+                     }()) ||
+                     (sSpellMgr->GetFirstSpellInChain(spellProto->Id) == 805351 &&
+                      GetCreatureType() == CREATURE_TYPE_MECHANICAL));
+
                 // Apply crit chance from defence skill
-                if (caster && !IsPlayer() && IsClassicPlusCombat(caster, this))
-                    crit_chance += ClassicPlusCombat::CreatureVictimCritModifier(
-                        int32(caster->GetWeaponSkillValue(attackType, this)),
-                        int32(caster->GetMaxSkillValueForLevel(this)), int32(GetDefenseSkillValue(caster)));
-                else if (caster)
-                    crit_chance += (int32(caster->GetMaxSkillValueForLevel(this)) - int32(GetDefenseSkillValue(caster))) * 0.04f;
+                if (caster && !skipTinkerCreatureDefensePenalty)
+                {
+                    if (!IsPlayer() && IsClassicPlusCombat(caster, this))
+                        crit_chance += ClassicPlusCombat::CreatureVictimCritModifier(
+                            int32(caster->GetWeaponSkillValue(attackType, this)),
+                            int32(caster->GetMaxSkillValueForLevel(this)), int32(GetDefenseSkillValue(caster)));
+                    else
+                        crit_chance += (int32(caster->GetMaxSkillValueForLevel(this)) -
+                            int32(GetDefenseSkillValue(caster))) * 0.04f;
+                }
 
                 break;
             }
