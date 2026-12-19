@@ -232,6 +232,8 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 706692)
         info->Effects[1].Effect = 0;
+    if (id == 706696)
+        info->Effects[1].ApplyAuraName = SPELL_AURA_DUMMY;
     if (id == 705792)
     {
         info->Effects[0].Effect = 0;
@@ -363,9 +365,11 @@ public:
                     value *= float(.0267291844060354 + .0048541098014737 * level + .0001859597762293 * level * level);
                 }
                 auto school = row.school ? SpellSchoolMask(row.school) : info->GetSchoolMask();
+                bool const petAp = info->Id == 807385 && caster && caster != player && caster->IsCreature() &&
+                    Permanent(caster->GetEntry());
                 AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
                 value += row.sp * std::max(0,terms.SpellPower(school)) +
-                    row.ap * terms.AttackPower(BASE_ATTACK) +
+                    row.ap * (petAp ? caster->GetTotalAttackPowerValue(BASE_ATTACK) : terms.AttackPower(BASE_ATTACK)) +
                     row.rap * terms.AttackPower(RANGED_ATTACK) +
                     row.healing * std::max(0,terms.HealingPower(info->GetSchoolMask()));
             }
@@ -389,9 +393,16 @@ public:
             if ((info->SpellFamilyFlags & flag96(65536,0,0)) || info->Id == 500601)
                 AddPct(damage,Amount(707290,2));
         }
-        if (caster == player && (info->GetSchoolMask() & SPELL_SCHOOL_MASK_FIRE))
+        if ((caster == player || Owned(player,caster)) && (info->GetSchoolMask() & SPELL_SCHOOL_MASK_FIRE))
             if (Aura* aura = target->GetAura(Napalm,player->GetGUID()))
                 AddPct(damage,Amount(Napalm) * aura->GetStackAmount());
+        if (info->Id == 706696 && caster && caster != player && Owned(player,caster))
+            if (Aura* aura = target->GetAura(706696,caster->GetGUID()))
+            {
+                if (aura->GetScriptValue(706696))
+                    AddPct(damage,Amount(706696,1));
+                aura->SetScriptValue(706696,1);
+            }
         if (player->HasAura(707256) && (Shot(info) || info->Id == 500601))
             if (Aura* aura = target->GetAura(Napalm,player->GetGUID()))
                 AddPct(damage,Amount(707256) * aura->GetStackAmount());

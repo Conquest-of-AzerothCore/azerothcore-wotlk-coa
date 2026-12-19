@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Tinker Mechanics live parity: Scale(), Scrapmaw Flamethrower AP, Gatling Gun triggers, summon buff propagation, and pet crit inheritance",
+  "contract": [
+    "Verifies Mechanics Tinker parity fixes documented in Tinker ADR 0017 against Ascension live logs:",
+    "1. Scale() sets permanent pet AP = owner RAP + max(Fire/Nature/Arcane SP) and weapon damage = level * 1.3..1.9.",
+    "2. Scrapmaw Flamethrower (807385) scales with 0.12 * Scrapmaw BASE_ATTACK AP and increases under Junker (+5%/+10% pet AP).",
+    "3. Gatling Gun (500213 / 500577) cast start and ticks grant Junker (705787), Machine Synergy (707278), Master Technician (578323), and Mechanical Arm (681002) without double-granting Scrapper (92141) Scrap.",
+    "4. Machine Synergy (707278) and Gear Grind (505161) propagate remaining stacks and duration to newly summoned temporary devices (Spider Bomb 226012).",
+    "5. Permanent Tinker pets inherit owner ranged crit chance for melee swings."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "mech",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "ranged_attack_power": 1000,
+      "spell_power": 500,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "mech_crit",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "ranged_crit_rating": 100000,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy_mech",
+      "owner": "mech",
+      "entry": 36,
+      "level": 60,
+      "distance": 20,
+      "health": 10000000
+    },
+    {
+      "id": "enemy_crit_mech",
+      "owner": "mech_crit",
+      "entry": 36,
+      "level": 60,
+      "distance": 5,
+      "health": 10000000
+    }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "learn", "actor": "mech", "spell": 500242 },
+    { "action": "learn", "actor": "mech", "spell": 500239 },
+    { "action": "learn", "actor": "mech", "spell": 801384 },
+    { "action": "learn", "actor": "mech", "spell": 500213 },
+    { "action": "learn", "actor": "mech", "spell": 705786 },
+    { "action": "learn", "actor": "mech", "spell": 707277 },
+    { "action": "learn", "actor": "mech", "spell": 520022 },
+    { "action": "learn", "actor": "mech", "spell": 681003 },
+    { "action": "learn", "actor": "mech", "spell": 92141 },
+    { "action": "learn", "actor": "mech", "spell": 504594 },
+    { "action": "learn", "actor": "mech", "spell": 500535 },
+    { "action": "set_aura", "actor": "mech", "spell": 823764, "stacks": 1 },
+
+    { "action": "cast", "actor": "mech", "spell": 500242 },
+    { "action": "assert", "label": "SETUP: Scrapmaw summoned", "actor": "mech", "metric": "pet_entry", "equals": 50048, "within_ms": 9000 },
+    { "action": "cast", "actor": "mech", "spell": 500239 },
+    { "action": "assert", "label": "SETUP: Sentry Turret stands", "actor": "mech", "metric": "owned_creature_count", "entry": 50046, "equals": 1, "within_ms": 5000 },
+
+    { "action": "wait", "ms": 2000 },
+    { "action": "snapshot", "save_as": "scrap_ap0", "actor": "mech", "metric": "pet_attack_power" },
+    { "action": "snapshot", "save_as": "ft0", "actor": "mech", "metric": "spell_effect_value", "spell": 807385, "effect": 0, "pet": true },
+    { "action": "assert", "label": "Scale() gives Scrapmaw AP = owner RAP + max SP (>= 1700)", "actor": "mech", "metric": "pet_attack_power", "min": 1700, "max": 1850 },
+    { "action": "assert", "label": "Scale() raises Scrapmaw min weapon damage (UNIT_FIELD_MINDAMAGE) to ~404 vs old ~368", "actor": "mech", "metric": "owned_creature_weapon_damage_min", "entry": 50048, "min": 395, "max": 425 },
+    { "action": "assert", "label": "Scrapmaw Flamethrower 807385 includes 0.12 * pet AP (~277 at L60 with ~1736 AP)", "actor": "mech", "metric": "spell_effect_value", "spell": 807385, "effect": 0, "pet": true, "min": 265, "max": 295 },
+
+    { "action": "set_aura", "actor": "mech", "spell": 801816, "stacks": 50 },
+    { "action": "cast", "actor": "mech", "spell": 801384 },
+    { "action": "assert", "label": "SETUP: Mechsuit active", "actor": "mech", "metric": "aura", "spell": 801384, "equals": 1, "within_ms": 3000 },
+    { "action": "snapshot", "save_as": "scrap_before_gg", "actor": "mech", "metric": "aura_stacks", "spell": 801816 },
+    { "action": "cast", "actor": "mech", "spell": 500213, "target": "enemy_mech" },
+    { "action": "assert", "label": "Scrapper 92141 does not grant +3 bonus Scrap on Gatling Gun start", "actor": "mech", "metric": "aura_stacks", "spell": 801816, "relative_to": "scrap_before_gg", "max": 1 },
+    { "action": "assert", "label": "Gatling Gun start + ticks grant >= 2 stacks of Junker 705787 to Scrapmaw", "actor": "mech", "metric": "pet_aura_stacks", "spell": 705787, "min": 2, "within_ms": 3000 },
+    { "action": "assert", "label": "Junker stacks raise Scrapmaw AP by +10% (2 stacks)", "actor": "mech", "metric": "pet_attack_power", "ratio_to": "scrap_ap0", "min": 1.09, "max": 1.16 },
+    { "action": "assert", "label": "Scrapmaw Flamethrower 807385 increases with pet AP under Junker", "actor": "mech", "metric": "spell_effect_value", "spell": 807385, "effect": 0, "pet": true, "relative_to": "ft0", "min": 18 },
+    { "action": "assert", "label": "Gatling Gun grants Machine Synergy 707278 to Sentry Turret", "actor": "mech", "metric": "owned_creature_count", "entry": 50046, "spell": 707278, "equals": 1 },
+    { "action": "assert", "label": "Gatling Gun grants Master Technician 578323 to Sentry Turret", "actor": "mech", "metric": "owned_creature_count", "entry": 50046, "spell": 578323, "equals": 1 },
+    { "action": "assert", "label": "Gatling Gun start + ticks grant >= 2 stacks of Mechanical Arm 681002", "actor": "mech", "metric": "aura_stacks", "spell": 681002, "min": 2 },
+
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_aura", "actor": "mech", "spell": 681245, "stacks": 1 },
+    { "action": "cast", "actor": "mech", "spell": 504594, "target": "enemy_mech" },
+    { "action": "wait", "ms": 1600 },
+    { "action": "cast", "actor": "mech", "spell": 500535, "target": "enemy_mech" },
+    { "action": "assert", "label": "Machine Synergy 707278 propagates to newly summoned Spider Bomb", "actor": "mech", "metric": "owned_creature_count", "entry": 226012, "spell": 707278, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Gear Grind 505161 propagates to newly summoned Spider Bomb", "actor": "mech", "metric": "owned_creature_count", "entry": 226012, "spell": 505161, "equals": 1 },
+
+    { "action": "learn", "actor": "mech_crit", "spell": 803437 },
+    { "action": "cast", "actor": "mech_crit", "spell": 803437 },
+    { "action": "assert", "label": "SETUP: Rusthound summoned", "actor": "mech_crit", "metric": "pet_entry", "equals": 60672, "within_ms": 9000 },
+    { "action": "assert", "label": "Permanent Tinker pet inherits owner ranged crit chance for melee swings", "actor": "mech_crit", "metric": "owned_creature_crit_chance", "entry": 60672, "target": "enemy_crit_mech", "min": 90 }
+  ]
+}

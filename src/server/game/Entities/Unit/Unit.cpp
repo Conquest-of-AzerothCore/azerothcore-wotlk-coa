@@ -4755,6 +4755,10 @@ float Unit::GetUnitCriticalChance(WeaponAttackType attackType, Unit const* victi
         crit += GetTotalAuraModifier(SPELL_AURA_MOD_WEAPON_CRIT_PERCENT);
         crit += GetTotalAuraModifier(SPELL_AURA_MOD_CRIT_PCT);
         crit += GetTotalAuraModifierByMiscMask(SPELL_AURA_ASCENSION_MOD_CRIT_CHANCE, SPELL_SCHOOL_MASK_NORMAL);
+        if (IsPet())
+            if (Unit const* owner = GetOwner())
+                if (Player const* player = owner->ToPlayer(); player && player->getClass() == CLASS_TINKER)
+                    crit += std::max(0.0f, player->GetFloatValue(PLAYER_RANGED_CRIT_PERCENTAGE) - 5.0f);
     }
 
     // flat aura mods
@@ -10952,6 +10956,23 @@ float Unit::SpellTakenCritChance(Unit const* caster, SpellInfo const* spellProto
                 if (spellProto->SpellFamilyName == 28 && (spellProto->SpellFamilyFlags[1] & 0x00100000) &&
                     (GetCreatureTypeMask() & CREATURE_TYPEMASK_DEMON_OR_UNDEAD) &&
                     GetTotalAuraModifier(SPELL_AURA_MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE) > -100)
+                    return 100.0f;
+                // Tinker guaranteed-crit ranged/melee spells (Air Strike 801745, Rocket Launcher 500220 w/ 707244 + 500232,
+                // Spanner Smash 805351 vs Mechanical) must not lose 3% to boss defense skill.
+                auto const isGuaranteedRocket = [this, caster]() -> bool
+                {
+                    Player const* modOwner = caster ? caster->GetSpellModOwner() : nullptr;
+                    return modOwner && modOwner->HasAura(707244) &&
+                        GetAuraOfRankedSpell(500232, modOwner->GetGUID()) != nullptr;
+                };
+                int32 const attackCritTakenMod = GetTotalAuraModifier(attackType == RANGED_ATTACK ?
+                    SPELL_AURA_MOD_ATTACKER_RANGED_CRIT_CHANCE : SPELL_AURA_MOD_ATTACKER_MELEE_CRIT_CHANCE);
+                if (spellProto->SpellFamilyName == 34 && doneChance >= 100.0f &&
+                    (spellProto->Id == 801745 || (spellProto->Id == 500220 && isGuaranteedRocket()) ||
+                     (sSpellMgr->GetFirstSpellInChain(spellProto->Id) == 805351 &&
+                      GetCreatureType() == CREATURE_TYPE_MECHANICAL)) &&
+                    GetTotalAuraModifier(SPELL_AURA_MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE) > -100 &&
+                    attackCritTakenMod > -100)
                     return 100.0f;
 
                 // flat aura mods
