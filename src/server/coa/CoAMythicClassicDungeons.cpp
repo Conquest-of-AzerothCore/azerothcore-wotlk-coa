@@ -1,5 +1,7 @@
 #include "AllCreatureScript.h"
 #include "AllSpellScript.h"
+#include "AscensionBossControlRolesPolicy.h"
+#include "AscensionSpecialization.h"
 #include "Chat.h"
 #include "ChatCommand.h"
 #include "CoAMythicExtras.h"
@@ -845,6 +847,15 @@ namespace
     bool IsTank(Creature* boss, Player* player)
     {
         return player == boss->GetVictim() || (sLFGMgr->GetRoles(player->GetGUID()) & lfg::PLAYER_ROLE_TANK);
+    }
+
+    bool IsHealer(Player* player)
+    {
+        if ((sLFGMgr->GetRoles(player->GetGUID()) & lfg::PLAYER_ROLE_HEALER) || player->HasHealSpec())
+            return true;
+        uint32 const specialization = GetAscensionActiveSpecialization(player);
+        return std::find(BossControlRoles::HealerSpecializations.begin(), BossControlRoles::HealerSpecializations.end(),
+            specialization) != BossControlRoles::HealerSpecializations.end();
     }
 
     Player* RandomOf(std::vector<Player*> const& players)
@@ -2527,8 +2538,7 @@ namespace
         std::vector<Player*> picks;
         for (Player* player : PlayersNear(boss))
             if (!IsTank(boss, player)
-                && ((sLFGMgr->GetRoles(player->GetGUID()) & lfg::PLAYER_ROLE_HEALER)
-                || boss->GetExactDist2d(player) >= 10.0f))
+                && (IsHealer(player) || boss->GetExactDist2d(player) >= 10.0f))
                 picks.push_back(player);
         return picks.empty() ? RandomNonTank(boss) : RandomOf(picks);
     }
@@ -3523,7 +3533,7 @@ namespace
     {
         std::vector<Player*> picks;
         for (Player* player : PlayersNear(boss))
-            if (!IsTank(boss, player) && !(sLFGMgr->GetRoles(player->GetGUID()) & lfg::PLAYER_ROLE_HEALER))
+            if (!IsTank(boss, player) && !IsHealer(player))
                 picks.push_back(player);
         return picks.empty() ? RandomNonTank(boss) : RandomOf(picks);
     }
@@ -4238,7 +4248,7 @@ namespace
     {
         std::vector<Player*> picks;
         for (Player* player : PlayersNear(boss))
-            if (sLFGMgr->GetRoles(player->GetGUID()) & lfg::PLAYER_ROLE_HEALER)
+            if (IsHealer(player))
                 picks.push_back(player);
         if (!picks.empty())
             return RandomOf(picks);
@@ -4450,7 +4460,7 @@ namespace
             return;
         state.first = Now() + 20000;
         Player* target = RandomDamageDealer(boss);
-        if (!target || !CastAura(boss, target, SpellEmeraldNightmare, 60000))
+        if (!target || IsTank(boss, target) || IsHealer(target) || !CastAura(boss, target, SpellEmeraldNightmare, 60000))
             return;
         boss->TextEmote(target->GetName()
             + " is trapped in the Emerald Nightmare! Heal them to 90% health to wake them!", target, true);
