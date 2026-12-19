@@ -166,10 +166,15 @@ class witch_doctor_casts : public AllSpellScript
         }
         if (playerCast && Family(info, 0, 4) && hit.damage > 0 && spell->GetUniqueTargetInfo()->size() > 10)
         {
-            int32 uncapped = std::max(0, player->CalculateSpellDamage(target, info, EFFECT_0));
-            uncapped = int32(player->SpellDamageBonusDone(target, info, uint32(uncapped), SPELL_DIRECT_DAMAGE,
-                                                            EFFECT_0));
-            uncapped = int32(target->SpellDamageBonusTaken(player, info, uint32(uncapped), SPELL_DIRECT_DAMAGE));
+            int32 uncapped = 0;
+            {
+                AscensionBattlegroundCombat::StatTermScope const statTerms(
+                    player, spell->GetOriginalCaster(), target, info, EFFECT_0);
+                uncapped = std::max(0, player->CalculateSpellDamage(target, info, EFFECT_0));
+                uncapped = int32(player->SpellDamageBonusDone(target, info, uint32(uncapped), SPELL_DIRECT_DAMAGE,
+                                                              EFFECT_0));
+                uncapped = int32(target->SpellDamageBonusTaken(player, info, uint32(uncapped), SPELL_DIRECT_DAMAGE));
+            }
             uncapped = int32(target->CalculateAOEDamageReduction(uint32(uncapped), info->SchoolMask, false));
             hit.damage = uncapped;
         }
