@@ -965,6 +965,7 @@ talking to its flight master does, so a scenario can request a route through it.
 `stabled_pet_count` counts a player's stabled pets, `pet_rows` counts their saved pets in `character_pet`
 (only those saved in `character_pet.slot` `slot` when given)
 and `stable_result` is the code of the last `SMSG_STABLE_RESULT` they received (0 before any).
+`permanent_instance_bind` is 1 while the player has a permanent bind (a lockout) to map `id` on `difficulty` (default 0).
 `instance_binds_listed` decodes the player's last `SMSG_QUERY_INSTANCE_BINDS_RESULT` (0x06FE): the number of
 binds it lists, only those on map `id` when given, or -1 when it carries another result than `_OK`.
 `loot_count` and `loot_entry` accept `quality` to select only unlooted items of that exact quality in the open
