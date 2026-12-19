@@ -409,9 +409,19 @@ class aura_ascension_venomancer_target_cap : public AuraScript
             reserve = 1;
         return aura->GetApplicationMap().size() + reserve < cap;
     }
+    void Periodic(AuraEffect const*)
+    {
+        Unit* caster = GetCaster();
+        Unit* target = GetTarget();
+        if (GetId() == 652702 && caster && caster->IsCreature() && caster->GetEntry() == 45896 &&
+            target && !caster->CanSeeOrDetect(target))
+            PreventDefaultAction();
+    }
     void Register() override
     {
         DoCheckAreaTarget += AuraCheckAreaTargetFn(aura_ascension_venomancer_target_cap::Check);
+        OnEffectPeriodic += AuraEffectPeriodicFn(aura_ascension_venomancer_target_cap::Periodic,
+            EFFECT_ALL, SPELL_AURA_ANY);
     }
 };
 uint32 constexpr Lethargic = 801013;

@@ -62,7 +62,9 @@ Implement the seven server fixes in `src/server/coa/` plus one pending `spell_sc
   `807153` / `Named(804983)` Effect 2; update `aura_ascension_venomancer_target_cap::Check` (`DoCheckAreaTarget`) to
   enforce `MaxAffectedTargets = 5` before `_CreateAuraApplication` (avoiding 500 ms apply/remove churn and phantom
   `SPELL_AURA_REMOVED` logs) while reserving one slot for a creature caster's eligible, in-range primary victim on
-  `Cloud of Rot` (`652702`).
+  `Cloud of Rot` (`652702`), and `aura_ascension_venomancer_target_cap::Periodic` (`OnEffectPeriodic`) calls
+  `PreventDefaultAction()` on `652702` when the Fungarian cannot `CanSeeOrDetect(target)` so an undetectable target
+  cannot take a periodic tick before `UpdateAI` clears the application.
 - `data/sql/updates/pending_db_world/rev_20261219_01_venomancer_cloud_of_rot_target_cap.sql`: bind `652702` to
   `aura_ascension_venomancer_target_cap` in `spell_script_names`.
 - `AscensionVenomancerContracts.cpp`: for `Named(800882)`, add `SpellClassMask[0] |= 16` and normalize
