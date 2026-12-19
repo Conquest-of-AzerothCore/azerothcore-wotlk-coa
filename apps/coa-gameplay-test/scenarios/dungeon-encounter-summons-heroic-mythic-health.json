@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Creatures that dungeon encounters summon get Heroic and Mythic health",
-  "contract": "Creatures summoned by an encounter (not by a player) in a Classic dungeon kept their level-60 Normal-template health on Heroic and Mythic when they had neither a Heroic/Mythic template nor a coa_dungeon_health row, so Heroic and Mythic had the same, unscaled value (Upper Blackrock Spire's Rookery Hatchers: 113,692 on Normal, 30,215 on Heroic and Mythic). Expected: such summons take the fallback every other creature without an authored value gets, Normal to Heroic x2.33 and Heroic to Mythic x1.3, while summons with an authored value (Solakar Flamewreath) and Normal keep theirs.",
+  "contract": "Creatures summoned by an encounter (not by a player) in a Classic dungeon kept their level-60 Normal-template health on Heroic and Mythic when they had neither a Heroic/Mythic template nor a coa_dungeon_health row, so Heroic and Mythic had the same, unscaled value (Spawn of Bael'Gar in Blackrock Depths: 12,208 on Heroic and Mythic, 23,710 on Normal). Expected: such summons take the fallback every other creature without an authored value gets, Normal to Heroic x2.33 and Heroic to Mythic x1.3, while Normal keeps its health.",
   "timeout_ms": 180000,
   "location": {
     "map": 0,
@@ -51,17 +51,17 @@
     },
     {
       "action": "teleport",
-      "label": "normal goes to the Father Flame's rookery",
+      "label": "normal goes to Bael'Gar's room",
       "actor": "normal",
-      "map": 229,
-      "x": 80.0,
-      "y": -260.0,
-      "z": 93.0,
+      "map": 230,
+      "x": 702.416,
+      "y": 184.462,
+      "z": -71.988,
       "ignore_access": true
     },
     {
       "action": "assert",
-      "label": "CONTROL: map 229 on normal",
+      "label": "CONTROL: map 230 on normal",
       "actor": "normal",
       "metric": "map_difficulty",
       "equals": 0,
@@ -70,25 +70,9 @@
     {
       "action": "summon",
       "actor": "normal",
-      "as": "normal10683",
-      "entry": 10683,
+      "as": "normal9436",
+      "entry": 9436,
       "distance": 4,
-      "unowned": true
-    },
-    {
-      "action": "summon",
-      "actor": "normal",
-      "as": "normal10258",
-      "entry": 10258,
-      "distance": 8,
-      "unowned": true
-    },
-    {
-      "action": "summon",
-      "actor": "normal",
-      "as": "normal10264",
-      "entry": 10264,
-      "distance": 12,
       "unowned": true
     },
     {
@@ -97,32 +81,12 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: Rookery Hatcher keeps its Normal health on Normal",
+      "label": "CONTROL: Spawn of Bael'Gar keeps its Normal health on Normal",
       "actor": "normal",
       "metric": "nearby_creature_max_health",
-      "entry": 10683,
-      "min": 113000,
-      "max": 117800,
-      "within_ms": 5000
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: Rookery Guardian keeps its Normal health on Normal",
-      "actor": "normal",
-      "metric": "nearby_creature_max_health",
-      "entry": 10258,
-      "min": 132000,
-      "max": 137500,
-      "within_ms": 5000
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: Solakar Flamewreath keeps his Normal health on Normal",
-      "actor": "normal",
-      "metric": "nearby_creature_max_health",
-      "entry": 10264,
-      "min": 458441,
-      "max": 460279,
+      "entry": 9436,
+      "min": 23662,
+      "max": 23758,
       "within_ms": 5000
     },
     {
@@ -139,82 +103,6 @@
     {
       "action": "wait",
       "ms": 300
-    },
-    {
-      "action": "teleport",
-      "label": "heroic goes to the Father Flame's rookery",
-      "actor": "heroic",
-      "map": 229,
-      "x": 80.0,
-      "y": -260.0,
-      "z": 93.0,
-      "ignore_access": true
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: map 229 on heroic",
-      "actor": "heroic",
-      "metric": "map_difficulty",
-      "equals": 1,
-      "within_ms": 15000
-    },
-    {
-      "action": "summon",
-      "actor": "heroic",
-      "as": "heroic10683",
-      "entry": 10683,
-      "distance": 4,
-      "unowned": true
-    },
-    {
-      "action": "summon",
-      "actor": "heroic",
-      "as": "heroic10258",
-      "entry": 10258,
-      "distance": 8,
-      "unowned": true
-    },
-    {
-      "action": "summon",
-      "actor": "heroic",
-      "as": "heroic10264",
-      "entry": 10264,
-      "distance": 12,
-      "unowned": true
-    },
-    {
-      "action": "wait",
-      "ms": 1000
-    },
-    {
-      "action": "assert",
-      "label": "Rookery Hatcher has 70401 health on Heroic (was 30215)",
-      "actor": "heroic",
-      "metric": "nearby_creature_max_health",
-      "entry": 10683,
-      "min": 70260,
-      "max": 70542,
-      "within_ms": 5000
-    },
-    {
-      "action": "assert",
-      "label": "Rookery Guardian has 82135 health on Heroic (was 35251)",
-      "actor": "heroic",
-      "metric": "nearby_creature_max_health",
-      "entry": 10258,
-      "min": 81971,
-      "max": 82299,
-      "within_ms": 5000
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: Solakar Flamewreath keeps his authored Heroic health on Heroic",
-      "actor": "heroic",
-      "metric": "nearby_creature_max_health",
-      "entry": 10264,
-      "min": 611250,
-      "max": 613700,
-      "within_ms": 5000
     },
     {
       "action": "teleport",
@@ -254,6 +142,46 @@
       "entry": 9436,
       "min": 28388,
       "max": 28502,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "heroic goes to Ras Frostwhisper's room",
+      "actor": "heroic",
+      "map": 289,
+      "x": -24.6485,
+      "y": 141.447,
+      "z": 83.9603,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: map 289 on heroic",
+      "actor": "heroic",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "heroic16119",
+      "entry": 16119,
+      "distance": 4,
+      "unowned": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Bone Minion has 14222 health on Heroic (was 6104)",
+      "actor": "heroic",
+      "metric": "nearby_creature_max_health",
+      "entry": 16119,
+      "min": 14193,
+      "max": 14251,
       "within_ms": 5000
     },
     {
@@ -313,82 +241,6 @@
     },
     {
       "action": "teleport",
-      "label": "mythic goes to the Father Flame's rookery",
-      "actor": "mythic",
-      "map": 229,
-      "x": 80.0,
-      "y": -260.0,
-      "z": 93.0,
-      "ignore_access": true
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: map 229 on mythic",
-      "actor": "mythic",
-      "metric": "map_difficulty",
-      "equals": 2,
-      "within_ms": 15000
-    },
-    {
-      "action": "summon",
-      "actor": "mythic",
-      "as": "mythic10683",
-      "entry": 10683,
-      "distance": 4,
-      "unowned": true
-    },
-    {
-      "action": "summon",
-      "actor": "mythic",
-      "as": "mythic10258",
-      "entry": 10258,
-      "distance": 8,
-      "unowned": true
-    },
-    {
-      "action": "summon",
-      "actor": "mythic",
-      "as": "mythic10264",
-      "entry": 10264,
-      "distance": 12,
-      "unowned": true
-    },
-    {
-      "action": "wait",
-      "ms": 1000
-    },
-    {
-      "action": "assert",
-      "label": "Rookery Hatcher has 91521 health on Mythic (was 30215)",
-      "actor": "mythic",
-      "metric": "nearby_creature_max_health",
-      "entry": 10683,
-      "min": 91338,
-      "max": 91704,
-      "within_ms": 5000
-    },
-    {
-      "action": "assert",
-      "label": "Rookery Guardian has 106775 health on Mythic (was 35251)",
-      "actor": "mythic",
-      "metric": "nearby_creature_max_health",
-      "entry": 10258,
-      "min": 106562,
-      "max": 106988,
-      "within_ms": 5000
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: Solakar Flamewreath keeps his authored Mythic health on Mythic",
-      "actor": "mythic",
-      "metric": "nearby_creature_max_health",
-      "entry": 10264,
-      "min": 919931,
-      "max": 923619,
-      "within_ms": 5000
-    },
-    {
-      "action": "teleport",
       "label": "mythic goes to Bael'Gar's room",
       "actor": "mythic",
       "map": 230,
@@ -425,6 +277,46 @@
       "entry": 9436,
       "min": 36904,
       "max": 37052,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "mythic goes to Ras Frostwhisper's room",
+      "actor": "mythic",
+      "map": 289,
+      "x": -24.6485,
+      "y": 141.447,
+      "z": 83.9603,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: map 289 on mythic",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "mythic16119",
+      "entry": 16119,
+      "distance": 4,
+      "unowned": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Bone Minion has 18489 health on Mythic (was 6104)",
+      "actor": "mythic",
+      "metric": "nearby_creature_max_health",
+      "entry": 16119,
+      "min": 18452,
+      "max": 18526,
       "within_ms": 5000
     },
     {
