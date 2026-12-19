@@ -305,23 +305,65 @@ class witch_doctor_casts : public AllSpellScript
             }
         }
         Player* player = Owner(caster);
-        if (!player || player != caster || spell->IsTriggered())
+        if (!player)
             return;
         uint32 id = info->Id;
+        if (caster != player)
+        {
+            if (caster->IsCreature() && caster->GetEntry() == NpcMimic && player->IsAlive() &&
+                (IsArrow(info) || Family(info, 1, 4) || id == Volley) &&
+                player->HasAura(VolleyTalent) && roll_chance_i(30))
+                Cast(player, player, VolleyReady);
+            return;
+        }
+        if (spell->IsTriggered())
+            return;
+        struct DeferReplacementSync
+        {
+            DoctorState& state;
+            bool previous;
+            bool active = true;
+            explicit DeferReplacementSync(DoctorState& s) : state(s), previous(s.deferReplacementSync)
+            {
+                state.deferReplacementSync = true;
+            }
+            void Release()
+            {
+                if (active)
+                {
+                    state.deferReplacementSync = previous;
+                    active = false;
+                }
+            }
+            ~DeferReplacementSync()
+            {
+                Release();
+            }
+        };
+        DeferReplacementSync deferSync(State(player));
+        auto consume = [spell, player](uint32 buff, bool eligible)
+        {
+            if (eligible && spell->GetScriptValue(buff))
+                player->RemoveAurasDueToSpell(buff);
+        };
+        if (id == Volley && spell->GetScriptValue(VolleyReady))
+            player->RemoveAurasDueToSpell(VolleyRequirement);
+        consume(VolleyReady, id == Volley);
         uint8 count = uint8(spell->GetScriptValue(Spirit));
         Unit* target = spell->m_targets.GetUnitTarget();
         if (Family(info, 1, 4) || id == Volley)
         {
             GainSpirit(player);
-            if (Family(info, 1, 4) && id != Volley && player->HasAura(LoaEcho) && target && roll_chance_i(count * 5))
-                Cast(player, target, id);
+            if (Family(info, 1, 4) && id != Volley && player->HasAura(LoaEcho) && target && target->IsAlive() &&
+                roll_chance_i(count * 5) && player->CastSpell(target, id, true) == SPELL_CAST_OK &&
+                player->IsAlive() && player->HasAura(VolleyTalent) && roll_chance_i(30))
+                Cast(player, player, VolleyReady);
             if (id == Volley)
                 Reduce(player, Glaive, std::abs(Amount(VolleyCooldown)));
         }
         if (IsArrow(info) && player->HasAura(SpiritHunting) && roll_chance_i(count * 15))
             GainSpirit(player);
-        if ((IsArrow(info) || (Family(info, 1, 4) && id != Volley)) && player->HasAura(VolleyTalent) &&
-            roll_chance_i(30))
+        if ((IsArrow(info) || Family(info, 1, 4) || id == Volley) && player->HasAura(VolleyTalent) && roll_chance_i(30))
             Cast(player, player, VolleyReady);
         if (Family(info, 1, 262144) && player->HasAura(HexfireAdept))
             Cast(player, player, HexfireReady);
@@ -370,11 +412,6 @@ class witch_doctor_casts : public AllSpellScript
         if (IsBeam(info) && player->HasAura(Wave))
             for (Unit* ally : Allies(player, player, 40.0f, 10))
                 Cast(player, ally, Replenishment);
-        auto consume = [spell, player](uint32 buff, bool eligible)
-        {
-            if (eligible && spell->GetScriptValue(buff))
-                player->RemoveAurasDueToSpell(buff);
-        };
         consume(MojoFree, true);
         consume(PriceReady, Family(info, 0, 33554432));
         if (Family(info, 0, 33554432) && spell->GetScriptValue(PriceReady))
@@ -382,13 +419,13 @@ class witch_doctor_casts : public AllSpellScript
         consume(DambalaReady, Family(info, 0, 4));
         consume(TrueSpiritReady, Family(info, 0, 33554432 | 536870912));
         consume(OverflowBuff, IsJuju(info));
-        consume(VolleyReady, id == Volley);
         consume(UmbralReady, id == Umbral);
         consume(HexfireReady, id == HexfireWrath);
         for (uint32 mojo : {MojoThistle, MojoFish, MojoShrooms})
             consume(mojo, IsPotion(info) || IsSplash(info));
         if (target)
             Mirror(player, target, id);
+        deferSync.Release();
         SyncReplacements(player);
     }
 };

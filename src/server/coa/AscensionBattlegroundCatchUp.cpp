@@ -316,7 +316,8 @@ struct ClassTuningLift final : DataMap::Base
 bool IsClassTuningSpell(uint32 spellId)
 {
     return (spellId >= AscensionClassTuning::Entries.front().SpellId &&
-        spellId <= AscensionClassTuning::Entries.back().SpellId) || AscensionClassTuning::IsPvpTuningSpell(spellId);
+        spellId <= AscensionClassTuning::Entries.back().SpellId) || AscensionClassTuning::IsPvpTuningSpell(spellId) ||
+        AscensionClassTuning::FindSummonEntry(spellId) != nullptr;
 }
 
 bool FollowsLiftLevel(uint8 playerClass, SpellInfo const* info, uint8 index)
@@ -325,6 +326,8 @@ bool FollowsLiftLevel(uint8 playerClass, SpellInfo const* info, uint8 index)
         return false;
 
     AscensionClassTuning::Entry const* entry = AscensionClassTuning::FindEntry(info->Id);
+    if (!entry)
+        entry = AscensionClassTuning::FindSummonEntry(info->Id);
     if (!entry || entry->ClassId != playerClass)
         return false;
 
@@ -384,6 +387,18 @@ void RefreshClassTuningAuras(Player* player)
                         if (AuraEffect* effect = aura->GetEffect(index))
                             effect->RecalculateAmount(player);
     }
+
+    for (AscensionClassTuning::Entry const& entry : AscensionClassTuning::SummonEntries)
+    {
+        if (entry.ClassId != playerClass)
+            continue;
+
+        if (Aura* aura = player->GetAura(entry.SpellId))
+            for (uint8 index = 0; index < MAX_SPELL_EFFECTS; ++index)
+                if (FollowsLiftLevel(playerClass, aura->GetSpellInfo(), index))
+                    if (AuraEffect* effect = aura->GetEffect(index))
+                        effect->RecalculateAmount(player);
+    }
 }
 
 uint32 ClassTuningLiftEffectCount()
@@ -394,6 +409,10 @@ uint32 ClassTuningLiftEffectCount()
             if (SpellInfo const* info = sSpellMgr->GetSpellInfo(spellId))
                 for (uint8 index = 0; index < MAX_SPELL_EFFECTS; ++index)
                     count += FollowsLiftLevel(entry.ClassId, info, index);
+    for (AscensionClassTuning::Entry const& entry : AscensionClassTuning::SummonEntries)
+        if (SpellInfo const* info = sSpellMgr->GetSpellInfo(entry.SpellId))
+            for (uint8 index = 0; index < MAX_SPELL_EFFECTS; ++index)
+                count += FollowsLiftLevel(entry.ClassId, info, index);
     return count;
 }
 

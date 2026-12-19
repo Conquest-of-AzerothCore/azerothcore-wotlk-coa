@@ -41,6 +41,8 @@ namespace
     constexpr uint32 SpellKrastinovGhoulishPotion = 92624;
     constexpr uint32 SpellNoxxionToxicVolley = 2100914;
     constexpr uint32 NoxxionToxicVolleyStacks = 3;
+    constexpr uint32 SpellMassiveFireNovaFirst = 2102516;
+    constexpr uint32 SpellMassiveFireNovaLast = 2102519;
 
     constexpr uint32 SpellTorrent = 2102687;
 
@@ -561,6 +563,8 @@ public:
             info->Effects[EFFECT_1].DieSides = 0;
         if (info->Id == SpellNoxxionToxicVolley)
             info->StackAmount = NoxxionToxicVolleyStacks;
+        if (info->Id >= SpellMassiveFireNovaFirst && info->Id <= SpellMassiveFireNovaLast)
+            info->PreventionType = SPELL_PREVENTION_TYPE_NONE;
         if (auto const radius = _radius.find(info->Id); radius != _radius.end())
             if (SpellRadiusEntry const* entry = sSpellRadiusStore.LookupEntry(radius->second))
                 for (SpellEffectInfo& effect : info->Effects)

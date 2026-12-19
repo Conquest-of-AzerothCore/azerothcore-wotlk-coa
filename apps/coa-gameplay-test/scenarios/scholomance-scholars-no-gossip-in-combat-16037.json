@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "name": "Vectus, Marduk Blackpool and the students lose their gossip in combat (#16037)",
+  "contract": "#16037: Vectus (10432), Marduk Blackpool (10433) and the Scholomance Students (10475) keep the gossip flag of their gossip menus during their fight, so right-clicking them opened a gossip window instead of attacking. Their SmartAI now removes the gossip flag on aggro; Vectus and Marduk restore it on evade. A Student's own script makes it hostile on aggro and never neutral again, so it gets the flag back only on respawn. Expected: once each is in combat with the player, the npc flags the client receives carry no gossip; after the player dies and Vectus and Marduk evade, they carry it again.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "bait",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "bait",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "summon",
+      "actor": "bait",
+      "entry": 10432,
+      "as": "vectus",
+      "distance": 5
+    },
+    {
+      "action": "summon",
+      "actor": "bait",
+      "entry": 10433,
+      "as": "marduk",
+      "distance": 5
+    },
+    {
+      "action": "summon",
+      "actor": "bait",
+      "entry": 10475,
+      "as": "student",
+      "distance": 5
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Vectus offers gossip out of combat",
+      "actor": "bait",
+      "metric": "nearby_creature_sent_gossip",
+      "entry": 10432,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Marduk offers gossip out of combat",
+      "actor": "bait",
+      "metric": "nearby_creature_sent_gossip",
+      "entry": 10433,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the student offers gossip out of combat",
+      "actor": "bait",
+      "metric": "nearby_creature_sent_gossip",
+      "entry": 10475,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "creature_attack",
+      "actor": "vectus",
+      "target": "bait"
+    },
+    {
+      "action": "creature_attack",
+      "actor": "marduk",
+      "target": "bait"
+    },
+    {
+      "action": "creature_attack",
+      "actor": "student",
+      "target": "bait"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Vectus is in combat",
+      "actor": "vectus",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Marduk is in combat",
+      "actor": "marduk",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the student is in combat",
+      "actor": "student",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Vectus offers no gossip in combat",
+      "actor": "bait",
+      "metric": "nearby_creature_sent_gossip",
+      "entry": 10432,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Marduk offers no gossip in combat",
+      "actor": "bait",
+      "metric": "nearby_creature_sent_gossip",
+      "entry": 10433,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the student offers no gossip in combat",
+      "actor": "bait",
+      "metric": "nearby_creature_sent_gossip",
+      "entry": 10475,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "die",
+      "actor": "bait"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Vectus leaves combat",
+      "actor": "vectus",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Marduk leaves combat",
+      "actor": "marduk",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "Vectus offers gossip again after evading",
+      "actor": "bait",
+      "metric": "nearby_creature_sent_gossip",
+      "entry": 10432,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Marduk offers gossip again after evading",
+      "actor": "bait",
+      "metric": "nearby_creature_sent_gossip",
+      "entry": 10433,
+      "equals": 1,
+      "within_ms": 5000
+    }
+  ]
+}

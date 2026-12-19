@@ -1,0 +1,574 @@
+{
+  "schema": 1,
+  "name": "Mythic Maleki the Pallid drops an epic every kill (#16180)",
+  "contract": "#16180: Mythic Maleki the Pallid (210438) chose his one gear item from a group of four item level 62 greens (Darkbind Fingers 221211, 221226, 221239, 221254) and his Mythic epics, so 4 kills in 9 gave a green. The greens are removed; his gear group holds only his item level 64 epics. Expected: every kill drops one epic and no green. Ten kills: a table that still had the greens passes all of them with probability (5/9)^10, about 0.3%.",
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 329,
+      "x": 3660.48,
+      "y": -3505.01,
+      "z": 137.699
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Stratholme on Mythic",
+      "actor": "p",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 10438,
+      "as": "maleki1",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Mythic Maleki template",
+      "actor": "p",
+      "metric": "nearby_creature_template",
+      "entry": 10438,
+      "equals": 210438
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 10438,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Maleki 1 dies",
+      "actor": "maleki1",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "maleki1"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 1 drops no green item",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "kill 1 drops one of his Mythic epics",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 10438,
+      "as": "maleki2",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 10438,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Maleki 2 dies",
+      "actor": "maleki2",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "maleki2"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 2 drops no green item",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "kill 2 drops one of his Mythic epics",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 10438,
+      "as": "maleki3",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 10438,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Maleki 3 dies",
+      "actor": "maleki3",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "maleki3"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 3 drops no green item",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "kill 3 drops one of his Mythic epics",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 10438,
+      "as": "maleki4",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 10438,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Maleki 4 dies",
+      "actor": "maleki4",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "maleki4"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 4 drops no green item",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "kill 4 drops one of his Mythic epics",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 10438,
+      "as": "maleki5",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 10438,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Maleki 5 dies",
+      "actor": "maleki5",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "maleki5"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 5 drops no green item",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "kill 5 drops one of his Mythic epics",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 10438,
+      "as": "maleki6",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 10438,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Maleki 6 dies",
+      "actor": "maleki6",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "maleki6"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 6 drops no green item",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "kill 6 drops one of his Mythic epics",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 10438,
+      "as": "maleki7",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 10438,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Maleki 7 dies",
+      "actor": "maleki7",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "maleki7"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 7 drops no green item",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "kill 7 drops one of his Mythic epics",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 10438,
+      "as": "maleki8",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 10438,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Maleki 8 dies",
+      "actor": "maleki8",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "maleki8"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 8 drops no green item",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "kill 8 drops one of his Mythic epics",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 10438,
+      "as": "maleki9",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 10438,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Maleki 9 dies",
+      "actor": "maleki9",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "maleki9"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 9 drops no green item",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "kill 9 drops one of his Mythic epics",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 10438,
+      "as": "maleki10",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 10438,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Maleki 10 dies",
+      "actor": "maleki10",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "maleki10"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 10 drops no green item",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "kill 10 drops one of his Mythic epics",
+      "actor": "p",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}

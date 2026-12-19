@@ -6,6 +6,7 @@
 #include "AscensionSpecLoot.h"
 #include "CoADungeonTuning.h"
 #include "CoAEconomyLog.h"
+#include "Config.h"
 #include "Containers.h"
 #include "Creature.h"
 #include "DatabaseEnv.h"
@@ -29,6 +30,7 @@
 #include <array>
 #include <iterator>
 #include <limits>
+#include <unordered_map>
 #include <unordered_set>
 #include <vector>
 
@@ -46,6 +48,13 @@ namespace
     constexpr uint32 SpoilsLevelWindow = 3;
 
     std::unordered_set<uint32> MarkBosses;
+    std::unordered_map<uint32, uint32> MarkBossPartners;
+    uint32 MarkGainRate = 1;
+
+    void LoadMarkGainRate()
+    {
+        MarkGainRate = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("MythicPlus.MarkOfTriumph.GainRate", 1));
+    }
 
     bool GivesMarkOfTriumph(Map const* map)
     {
@@ -197,15 +206,30 @@ namespace
             }
         }
 
-        Item* item = Item::CreateItem(itemId, count, player);
-        if (!item)
+        ItemTemplate const* proto = sObjectMgr->GetItemTemplate(itemId);
+        if (!proto)
             return;
+        uint32 const stackSize = std::max<uint32>(1, proto->GetMaxStackSize());
 
         CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
-        item->SaveToDB(trans);
-        MailDraft("Dungeon Reward", "Your bags were full, so your dungeon reward was sent by mail.")
-            .AddItem(item)
-            .SendMailTo(trans, MailReceiver(player), MailSender(player));
+        while (count)
+        {
+            MailDraft draft("Dungeon Reward", "Your bags were full, so your dungeon reward was sent by mail.");
+            for (uint32 stacks = 0; count && stacks < MAX_MAIL_ITEMS; ++stacks)
+            {
+                uint32 const stack = std::min(count, stackSize);
+                Item* item = Item::CreateItem(itemId, stack, player);
+                if (!item)
+                {
+                    count = 0;
+                    break;
+                }
+                item->SaveToDB(trans);
+                draft.AddItem(item);
+                count -= stack;
+            }
+            draft.SendMailTo(trans, MailReceiver(player), MailSender(player));
+        }
         CharacterDatabase.CommitTransaction(trans);
     }
 
@@ -361,7 +385,7 @@ public:
         {
             CoAEconomyLog::GainScope scope(player, CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::DungeonBoss));
             if (reward != DungeonSpoils || !InDungeonFinderGroup(player))
-                GrantOrMail(player, reward, 1);
+                GrantOrMail(player, reward, reward == MarkOfTriumph ? MarkGainRate : 1);
             if (mythicSpoils && !QueuedRandomDungeon(player))
                 GrantOrMail(player, DungeonSpoilsMythic, 1);
         });
@@ -379,10 +403,17 @@ private:
 class CoADungeonBossMarkLoad final : public WorldScript
 {
 public:
-    CoADungeonBossMarkLoad() : WorldScript("CoADungeonBossMarkLoad", { WORLDHOOK_ON_STARTUP }) { }
+    CoADungeonBossMarkLoad()
+        : WorldScript("CoADungeonBossMarkLoad", { WORLDHOOK_ON_STARTUP, WORLDHOOK_ON_AFTER_CONFIG_LOAD }) { }
+
+    void OnAfterConfigLoad(bool) override
+    {
+        LoadMarkGainRate();
+    }
 
     void OnStartup() override
     {
+        LoadMarkGainRate();
         MarkBosses.clear();
         if (QueryResult result = WorldDatabase.Query("SELECT entry FROM coa_dungeon_mark_bosses"))
         {
@@ -392,6 +423,15 @@ public:
             } while (result->NextRow());
         }
         LOG_INFO("server.loading", ">> Loaded {} CoA dungeon bosses that give a Mark of Triumph on Heroic and Mythic", MarkBosses.size());
+        MarkBossPartners.clear();
+        if (QueryResult result = WorldDatabase.Query("SELECT entry, partner FROM coa_dungeon_mark_boss_pairs"))
+        {
+            do
+            {
+                Field* fields = result->Fetch();
+                MarkBossPartners[fields[0].Get<uint32>()] = fields[1].Get<uint32>();
+            } while (result->NextRow());
+        }
     }
 };
 
@@ -405,11 +445,20 @@ public:
         Creature const* boss = unit ? unit->ToCreature() : nullptr;
         if (!boss || !MarkBosses.count(boss->GetEntry()) || !GivesMarkOfTriumph(boss->GetMap()))
             return;
+        if (PartnerStillAlive(boss))
+            return;
         boss->GetMap()->DoForAllPlayers([](Player* player)
         {
             CoAEconomyLog::GainScope scope(player, CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::DungeonBoss));
-            GrantOrMail(player, MarkOfTriumph, 1);
+            GrantOrMail(player, MarkOfTriumph, MarkGainRate);
         });
+    }
+
+private:
+    static bool PartnerStillAlive(Creature const* boss)
+    {
+        auto const partner = MarkBossPartners.find(boss->GetEntry());
+        return partner != MarkBossPartners.end() && boss->FindNearestCreature(partner->second, 200.0f, true);
     }
 };
 

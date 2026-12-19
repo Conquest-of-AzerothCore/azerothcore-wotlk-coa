@@ -1556,7 +1556,16 @@ namespace
             return SpellTorrent;
         if (entry == NpcDoan)
             return SpellDetonation;
+        if (entry == NpcTaragaman)
+            return SpellMassiveFireNovaMythic;
         return 0;
+    }
+
+    bool CastingGuarded(Creature* boss)
+    {
+        if (boss->GetEntry() == NpcTaragaman && Casting(boss, SpellMassiveFireNova))
+            return true;
+        return Casting(boss, GuardedSpell(boss->GetEntry()));
     }
 
     void Guard(Creature* boss, BossState& state, bool active)
@@ -8404,18 +8413,14 @@ namespace
         Begin(boss, state, SpellConsumingHunger, nullptr, 3000, true, false, [](Creature* boss, BossState& state, Unit*)
         {
             AddZone(boss, state, SpellHungerPool, boss->GetPosition(), 5.0f, 3600000, 718);
-            state.step = 0;
-            Channel(boss, state, SpellHungerChannel, 0, nullptr, 10000, 250, false,
-                [](Creature* boss, BossState& state, Unit*)
+            Channel(boss, state, SpellHungerChannel, 0, nullptr, 10000, 1000, false,
+                [](Creature* boss, BossState&, Unit*)
             {
                 std::vector<Player*> players = PlayersNear(boss, 80.0f);
-                bool const pulse = ++state.step % 4 == 0;
-                if (pulse)
-                    SendCastGo(boss, SpellHungerDrain, nullptr, AsUnits(players));
+                SendCastGo(boss, SpellHungerDrain, nullptr, AsUnits(players));
                 for (Player* player : players)
                 {
-                    if (pulse)
-                        Hit(boss, player, SpellHungerDrain, 762, SPELL_SCHOOL_MASK_SHADOW);
+                    Hit(boss, player, SpellHungerDrain, 762, SPELL_SCHOOL_MASK_SHADOW);
                     Drag(player, boss->GetPosition(), 4.0f);
                 }
                 return true;
@@ -10711,7 +10716,7 @@ public:
                 ai->SetCurrentRangeMode(false);
         }
         BossState& state = it->second;
-        Guard(creature, state, Casting(creature, GuardedSpell(entry)));
+        Guard(creature, state, CastingGuarded(creature));
         RunCast(creature, state);
         switch (entry)
         {
