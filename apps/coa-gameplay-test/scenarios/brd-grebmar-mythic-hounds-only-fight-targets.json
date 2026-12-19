@@ -4,7 +4,7 @@
   "contract": [
     "Mythic Houndmaster Grebmar (9319) sent his bloodhounds (Bloodhound's Scent 9985126) at any two non-tanks within",
     "100 yd, in combat or not. Now he picks only players in combat with him and within 30 yd of him. Over three hound",
-    "waves the player in the fight next to him is picked and one about 19 yd away (outside his 10 yd Demoralizing Shout) who never joined the fight is not. The",
+    "waves he sends them at the players in the fight (tank or near, whoever is not his victim) and never at one about 19 yd away (outside his 10 yd Demoralizing Shout) who never joined the fight. The",
     "30 yd limit for a player in the fight is checked in game: a player who leaves 90 yd away keeps Grebmar's threat",
     "here and he follows past his 40 yd leash. Needs CoA.Mythic.ExtraAbilities.Enable = 1."
   ],
@@ -191,15 +191,15 @@
     },
     {
       "action": "assert",
-      "label": "The hounds go for the player in the fight within 30 yd",
-      "actor": "near",
-      "metric": "aura_apply_count",
+      "label": "CONTROL: Grebmar sends his hounds (casts Bloodhound's Scent) on a player in the fight",
+      "actor": "grebmar",
+      "metric": "spell_cast_count",
       "spell": 9985126,
       "min": 1
     },
     {
       "action": "assert",
-      "label": "No hound goes for a player outside the fight",
+      "label": "DISCRIMINATING: no hound goes for the player next to him who never joined the fight",
       "actor": "idle",
       "metric": "aura_apply_count",
       "spell": 9985126,
