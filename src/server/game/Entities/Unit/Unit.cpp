@@ -148,8 +148,6 @@ static bool UsesPrimalistNatureSpellPower(SpellInfo const* spellProto, uint8 eff
     {
         case 520468: // Judgement of The Three Hammers
             return effIndex == EFFECT_0 && direct;
-        case 500693: // Boulder Dash
-            return effIndex == EFFECT_0 && direct && melee;
         case 806186: // Mountain Fury
             return effIndex == EFFECT_1 && direct && melee;
         case 302590: // Crag

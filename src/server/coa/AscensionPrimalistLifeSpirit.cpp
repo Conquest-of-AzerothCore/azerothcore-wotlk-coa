@@ -40,6 +40,21 @@ bool IsLiveLifeSpirit(Creature* creature, ObjectGuid ownerGuid)
         creature->GetEntry() == SpiritOfLife && creature->GetOwnerGUID() == ownerGuid;
 }
 
+class primalist_life_spirit_metadata : public GlobalScript
+{
+public:
+    primalist_life_spirit_metadata() : GlobalScript("primalist_life_spirit_metadata",
+        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR})
+    {
+    }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (info && info->Id == LesserSpiritCharge && info->SpellFamilyName == 37)
+            info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
+    }
+};
+
 class primalist_life_spirit_lifecycle : public PlayerScript
 {
 public:
@@ -232,6 +247,7 @@ class spell_ascension_lesser_spirit_charge : public SpellScript
 
 void AddSC_AscensionPrimalistLifeSpirit()
 {
+    new primalist_life_spirit_metadata();
     new primalist_life_spirit_scaling();
     new primalist_life_spirit_lifecycle();
     RegisterSpellScript(spell_ascension_primordial_spirit);

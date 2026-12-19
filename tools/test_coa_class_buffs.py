@@ -37,6 +37,8 @@ STRONGEST_RULE_MIGRATION = 'rev_20261216_15288_coa_class_buff_categories_stronge
 STRONGEST_RULE_GROUPS = {1039, 1040, 1041, 1042, 1043, 1044, 1116, 2110001, 2110002, 2110003, 2110004, 2110005, 2110006,
                          2110012, 2113001, 2113004, 2113005, 2113008, 2113009, 2113013, 2113014}
 ALWAYS_ON_AURA_CATEGORIES = {2113002, 2113003, 2113006, 2113007, 2113010, 2113011, 2113012, 2113015}
+SAME_EFFECT_AURA_MIGRATION = 'rev_20261219_02_coa_class_buff_healing_taken_same_effect.sql'
+SAME_EFFECT_AURA_GROUPS = {2113011}
 ONE_PER_CASTER_MIGRATION = 'rev_20261216_15288_coa_class_buff_one_per_caster_families.sql'
 ONE_PER_CASTER_GROUPS = {1135, 1136, 1138, 1154, 1160, 1171, 1210, 103955}
 
@@ -375,6 +377,15 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(model.EXCLUSIVE_STRONGEST, after.rules[2113001])
         self.assertEqual(model.EXCLUSIVE, after.rules[2113002])
 
+    def test_apply_plan_uses_same_effect_for_healing_taken_auras(self):
+        healing = aura('SPELL_AURA_MOD_HEALING_PCT')
+        crit = aura('SPELL_AURA_MOD_CRIT_PCT')
+        buffs = [persistent_buff(10, 20, crit), persistent_buff(11, 21, crit),
+                 persistent_buff(12, 22, healing), persistent_buff(13, 23, healing)]
+        after = model.apply_plan(self.existing(), self.plan(buffs))
+        self.assertEqual(model.EXCLUSIVE, after.rules[2113001])
+        self.assertEqual(model.EXCLUSIVE_SAME_EFFECT, after.rules[2113002])
+
     def test_apply_plan_adds_members_and_rules(self):
         buffs = [buff(10, 19, aura('SPELL_AURA_MOD_RESISTANCE', 4)), buff(11, 22, aura('SPELL_AURA_MOD_RESISTANCE', 4)),
                  buff(40, 33, aura('SPELL_AURA_MOD_STAT', 3))]
@@ -591,6 +602,15 @@ class PendingFileTests(unittest.TestCase):
         self.assertEqual({model.EXCLUSIVE_STRONGEST}, set(rules.values()))
         self.assertEqual(STRONGEST_RULE_GROUPS, set(rules))
         self.assertEqual(set(), set(rules) & ALWAYS_ON_AURA_CATEGORIES)
+
+    def test_same_effect_aura_migration_sets_rule_three_and_sorts_last(self):
+        pending = model.ROOT / 'data' / 'sql' / 'updates' / 'pending_db_world'
+        path = pending / SAME_EFFECT_AURA_MIGRATION
+        rows = re.findall(r'^\((\d+), (\d+), ', path.read_text(encoding='utf-8'), re.MULTILINE)
+        rules = {int(group): int(rule) for group, rule in rows}
+        self.assertEqual({model.EXCLUSIVE_SAME_EFFECT}, set(rules.values()))
+        self.assertEqual(SAME_EFFECT_AURA_GROUPS, set(rules))
+        self.assertEqual([], model.files_after_migration(pending, SAME_EFFECT_AURA_MIGRATION, SAME_EFFECT_AURA_GROUPS))
 
     def test_one_per_caster_subgroups_hang_under_their_rule_two_groups_only(self):
         pending = model.ROOT / 'data' / 'sql' / 'updates' / 'pending_db_world'

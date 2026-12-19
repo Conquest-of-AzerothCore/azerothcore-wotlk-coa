@@ -222,14 +222,25 @@ class aura_ascension_hammer_of_life : public AuraScript
     void Proc(AuraEffect const* effect, ProcEventInfo& event)
     {
         PreventDefaultAction();
-        uint64 amount = uint64(event.GetDamageInfo()->GetDamage()) * std::clamp(effect->GetAmount(), 0, 100) / 100;
-        if (!amount)
+        uint64 const baseDamage = uint64(event.GetDamageInfo()->GetDamage());
+        uint64 const healAmount = baseDamage * std::clamp(effect->GetAmount(), 0, 100) / 100;
+        AuraEffect const* damageEffect = GetAura()->GetEffect(EFFECT_2);
+        int32 const damagePercent = damageEffect ? std::clamp(damageEffect->GetAmount(), 0, 100) : 0;
+        uint64 const damageAmount = baseDamage * damagePercent / 100;
+        if (!healAmount && !damageAmount)
             return;
-        int32 value = int32(std::min<uint64>(amount, std::numeric_limits<int32>::max()));
-        GetTarget()->CastCustomSpell(SPELL_HAMMER_OF_LIFE_HEAL, SPELLVALUE_BASE_POINT0, value, GetTarget(),
-            TriggerCastFlags(TRIGGERED_FULL_MASK & ~TRIGGERED_DISALLOW_PROC_EVENTS));
-        GetTarget()->CastCustomSpell(SPELL_HAMMER_OF_LIFE_DAMAGE, SPELLVALUE_BASE_POINT0, value, GetTarget(),
-            TRIGGERED_FULL_MASK);
+        if (healAmount)
+        {
+            int32 const healValue = int32(std::min<uint64>(healAmount, std::numeric_limits<int32>::max()));
+            GetTarget()->CastCustomSpell(SPELL_HAMMER_OF_LIFE_HEAL, SPELLVALUE_BASE_POINT0, healValue, GetTarget(),
+                TriggerCastFlags(TRIGGERED_FULL_MASK & ~TRIGGERED_DISALLOW_PROC_EVENTS));
+        }
+        if (damageAmount)
+        {
+            int32 const damageValue = int32(std::min<uint64>(damageAmount, std::numeric_limits<int32>::max()));
+            GetTarget()->CastCustomSpell(SPELL_HAMMER_OF_LIFE_DAMAGE, SPELLVALUE_BASE_POINT0, damageValue, GetTarget(),
+                TRIGGERED_FULL_MASK);
+        }
     }
 
     void IgnoreSecondTrigger(AuraEffect const*, ProcEventInfo&)
