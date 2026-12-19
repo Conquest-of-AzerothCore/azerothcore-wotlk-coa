@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Missing CoA summons and Primalist pets wear Avoidance without touching plain temporary summons",
-  "contract": "Player-owned guardians, pets, totems, puppets, and non-minipet combat minions receive Avoidance by default (32233 Pet Avoidance for non-hunter summons, 65220 Avoidance for HUNTER_PETs) while preserving the five live-verified overrides and never double-stacking. Previously, AscensionSummonAvoidance.cpp only covered a 51-entry allowlist, leaving Necromancer summons (e.g. Skeletal Rogue 50078, Bone Wraith 50309) and Witch Doctor wards (Healing Ward 50104, Shadow Effigy 50119) at 0% AoE DR, and 65220's SpellLevel 60 left sub-60 Primalist pets (and 22 custom families without skill line 270) unprotected. Negative control: a plain fixture TempSummon dummy spawned via player->SummonCreature receives neither 32233 nor 65220. Overlapping casts tame a level-19 beast (tamed at owner level - 5 = 55) and a level-60 beast (tamed at 60) via Harness Animal Spirit 574301; both must wear 65220 and not 32233.",
+  "contract": "Player-owned guardians, pets, totems, puppets, and non-minipet combat minions receive Avoidance by default (32233 Pet Avoidance for non-hunter summons, 65220 Avoidance for HUNTER_PETs) while preserving the five live-verified overrides and never double-stacking. Previously, AscensionSummonAvoidance.cpp only covered a 51-entry allowlist, leaving Necromancer summons (e.g. Skeletal Rogue 50078, Bone Wraith 50309) and Witch Doctor wards (Healing Ward 50104, Shadow Effigy 50119) at 0% AoE DR, and 65220's SpellLevel 60 left sub-60 Primalist pets (and 22 custom families without skill line 270) unprotected. Negative control: a plain fixture TempSummon dummy spawned via player->SummonCreature receives neither 32233 nor 65220. Overlapping casts tame a level-19 beast (tamed at owner level - 5 = 55) and a level-60 beast (tamed at 60) via Harness Animal Spirit 574301; both must wear 65220, not 32233, and keep single application (owned_creature_aura_type_count == 1 for aura types 310 SPELL_AURA_MOD_CREATURE_AOE_DAMAGE_AVOIDANCE and 229 SPELL_AURA_MOD_AOE_DAMAGE_AVOIDANCE).",
   "timeout_ms": 120000,
   "players": [
     { "id": "necro", "race": 1, "class": 23, "level": 60 },
@@ -86,6 +86,14 @@
       "metric": "owned_creature_count", "entry": 1188, "spell": 32233, "equals": 0, "within_ms": 1000
     },
     {
+      "action": "assert", "label": "CONTRACT: sub-60 Primalist pet has one creature AoE avoidance aura effect", "actor": "primalist_low",
+      "metric": "owned_creature_aura_type_count", "entry": 1188, "aura_type": 310, "equals": 1, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: sub-60 Primalist pet has one AoE avoidance aura effect", "actor": "primalist_low",
+      "metric": "owned_creature_aura_type_count", "entry": 1188, "aura_type": 229, "equals": 1, "within_ms": 1000
+    },
+    {
       "action": "assert", "label": "SETUP: level-60 Primalist beast is tamed", "actor": "primalist_max",
       "metric": "pet_entry", "equals": 1188, "within_ms": 25000
     },
@@ -96,6 +104,14 @@
     {
       "action": "assert", "label": "CONTRACT: level-60 Primalist pet does not double-stack Pet Avoidance 32233", "actor": "primalist_max",
       "metric": "owned_creature_count", "entry": 1188, "spell": 32233, "equals": 0, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: level-60 Primalist pet has one creature AoE avoidance aura effect", "actor": "primalist_max",
+      "metric": "owned_creature_aura_type_count", "entry": 1188, "aura_type": 310, "equals": 1, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: level-60 Primalist pet has one AoE avoidance aura effect", "actor": "primalist_max",
+      "metric": "owned_creature_aura_type_count", "entry": 1188, "aura_type": 229, "equals": 1, "within_ms": 1000
     }
   ]
 }

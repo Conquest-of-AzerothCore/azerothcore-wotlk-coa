@@ -5,9 +5,11 @@
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SpellAuraDefines.h"
+#include "SpellAuras.h"
 #include "TemporarySummon.h"
 #include <algorithm>
 #include <array>
+#include <vector>
 
 namespace
 {
@@ -91,7 +93,7 @@ void ApplyGuardianAvoidance(Guardian* guardian)
     if (HasAvoidanceAura(guardian))
         return;
 
-    uint32 const spell = guardian->IsHunterPet() ? SPELL_HUNTER_PET_AVOIDANCE : SPELL_PET_AVOIDANCE;
+    uint32 const spell = guardian->IsHunterPet() ? uint32(SPELL_HUNTER_PET_AVOIDANCE) : uint32(SPELL_PET_AVOIDANCE);
     guardian->AddAura(spell, guardian);
 }
 
@@ -116,6 +118,28 @@ void ApplyNonGuardianAvoidance(Creature* creature)
         return;
 
     creature->AddAura(SPELL_PET_AVOIDANCE, creature);
+}
+
+void DeduplicateAvoidanceAuras(Unit* unit, Aura* applied)
+{
+    if (!unit || !applied)
+        return;
+
+    uint32 const appliedId = applied->GetId();
+    if (appliedId != SPELL_PET_AVOIDANCE && appliedId != SPELL_HUNTER_PET_AVOIDANCE)
+        return;
+
+    std::vector<Aura*> duplicates;
+    for (uint32 spellId : { uint32(SPELL_PET_AVOIDANCE), uint32(SPELL_HUNTER_PET_AVOIDANCE) })
+    {
+        auto const range = unit->GetOwnedAuras().equal_range(spellId);
+        for (auto itr = range.first; itr != range.second; ++itr)
+            if (itr->second != applied)
+                duplicates.push_back(itr->second);
+    }
+
+    for (Aura* duplicate : duplicates)
+        duplicate->Remove();
 }
 }
 
@@ -154,9 +178,22 @@ public:
     }
 };
 
+class ascension_summon_avoidance_dedup : public UnitScript
+{
+public:
+    ascension_summon_avoidance_dedup() : UnitScript("ascension_summon_avoidance_dedup", true,
+        {UNITHOOK_ON_AURA_APPLY}) { }
+
+    void OnAuraApply(Unit* unit, Aura* aura) override
+    {
+        DeduplicateAvoidanceAuras(unit, aura);
+    }
+};
+
 void AddSC_AscensionSummonAvoidance()
 {
     new ascension_summon_avoidance();
     new ascension_summon_avoidance_unguarded();
     new ascension_summon_avoidance_pet();
+    new ascension_summon_avoidance_dedup();
 }
