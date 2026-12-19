@@ -18,10 +18,10 @@ LASER_BEAM = 807291
 ZIGGI = 500481
 BUILD_ZIGGI = 524840
 LEVEL = 60
-PET_AP = 121.0
+PET_AP = 236.0
 PET_ATTACK_MS = 2000
-PET_WEAPON_MIN = 137.28572082519531
-MODEL_MEAN = (137 + 197) / 2 + 24
+PET_WEAPON_MIN = 189.71429443359375
+MODEL_MEAN = (189 + 261) / 2 + 24
 HITS = 25
 
 
@@ -56,12 +56,12 @@ class CreatureWeaponModelTests(unittest.TestCase):
                 reads['weapon_min']: weapon_min}
 
     def test_the_creature_range_follows_the_server_formula(self):
-        creature = CreatureWeapon(ZIGGI, 1.0, 1.5, 0.4, 0.4, PET_ATTACK_MS)
+        creature = CreatureWeapon(ZIGGI, 1.3, 1.9, 1.0, 0.0, PET_ATTACK_MS)
         low, high = creature_weapon_range(creature, LEVEL, PET_AP)
         self.assertAlmostEqual(low, PET_WEAPON_MIN, places=4)
-        self.assertAlmostEqual(high, (90 + PET_AP / 14) * 2, places=4)
+        self.assertAlmostEqual(high, (114 + PET_AP / 14) * 2, places=4)
 
-    def test_the_reference_model_takes_the_device_attack_power_from_rap_and_intellect(self):
+    def test_the_reference_model_takes_the_device_attack_power_from_rap(self):
         _, hit = self.generated(pet_charge())
         self.assertEqual(hit.model['reference']['mean'], MODEL_MEAN)
         self.assertIn('creature 500481 weapon', hit.displayed)
@@ -149,7 +149,7 @@ class CreatureWeaponScenarioTests(unittest.TestCase):
                 behaviour_scenario(self.tinker, entry)
 
     def test_a_creature_weapon_outside_a_normalized_value_hit_is_unmodelled(self):
-        creature = CreatureWeapon(ZIGGI, 1.0, 1.5, 0.4, 0.4, PET_ATTACK_MS)
+        creature = CreatureWeapon(ZIGGI, 1.3, 1.9, 1.0, 0.0, PET_ATTACK_MS)
         with self.assertRaises(Unmodelled):
             reference_script_hit_model(self.tinker, LASER_BEAM, 805459, 805459, 1, creature=creature,
                                        known_auras=False)
