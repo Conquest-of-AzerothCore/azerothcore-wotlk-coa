@@ -406,7 +406,10 @@ Optional
 `two_side: {"trade": true, "mail": false}` sets `AllowTwoSide.Trade` and `AllowTwoSide.Interaction.Mail` for that
 case (an omitted field is disabled) and is likewise run exclusively. Its optional `group` sets
 `AllowTwoSide.Interaction.Group` and `auction` sets `AllowTwoSide.Interaction.Auction`; each keeps the configured
-value when omitted. A summoned auctioneer has no spawn row, so an auction listing at one needs `auction: true`. Optional `chat_log: true`
+value when omitted. A summoned auctioneer has no spawn row, so an auction listing at one needs `auction: true`. Optional `class_model: "hero"` (`coa`, `wcr` or `hero`) stands in for `CoA.ClassModel` in the world boss relic
+rule for that case and is likewise run exclusively. Optional `creature_loot_rows: [{"entry": 64600, "item": 1550}]` adds each row to `creature_loot_template` at 100 %
+in the case's isolated world database, reloads the table, and removes the rows when the case ends; it is likewise run
+exclusively. Optional `chat_log: true`
 turns `CoA.ChatLog.Enable` on for that case and back to the configured state when it ends, and is likewise run
 exclusively; with it, `chat_log_max_pending` (1-1000000) sets `CoA.ChatLog.MaxPendingRows` for the case. Optional `battleground_kill_xp: true` turns `Battleground.GiveXPForKills` on for that case in the same
 way, and is likewise run exclusively. Optional `high_risk_materials_guaranteed: true` guarantees the

@@ -695,7 +695,8 @@ def validate(scenario, clock=REAL_CLOCK):
     keys(scenario, {'schema', 'name', 'players', 'steps'},
          {'schema', 'name', 'players', 'creatures', 'steps', 'timeout_ms', 'location', 'contract', 'hour',
           'creature_scaling', 'ptr_character_copy', 'ptr_character_copy_interruption', 'vanity_ownership',
-          'two_side', 'quest_log_size', 'max_player_level', 'lfg_mail_item_on_full_inventory',
+          'two_side', 'class_model', 'creature_loot_rows',
+          'quest_log_size', 'max_player_level', 'lfg_mail_item_on_full_inventory',
           'chat_log', 'chat_log_max_pending',
           'battleground_kill_xp', 'battleground_rank_catch_up', 'battleground_class_tuning_follow_lift',
           'battleground_stat_term_parity', 'class_tuning_overrides', 'economy_log', 'dungeon_difficulty',
@@ -741,6 +742,13 @@ def validate(scenario, clock=REAL_CLOCK):
             require(isinstance(key, str) and key.startswith('ClassTuning.'),
                     'class_tuning_overrides keys must start with ClassTuning.')
             require(isinstance(value, str), f'class_tuning_overrides.{key} must be string')
+    rows = scenario.get('creature_loot_rows', [])
+    require(isinstance(rows, list), 'creature_loot_rows must be a list')
+    for row in rows:
+        keys(row, {'entry', 'item'}, {'entry', 'item'}, 'creature_loot_rows')
+        number(row['entry'], 'creature_loot_rows.entry', 1, 2**32 - 1, True)
+        number(row['item'], 'creature_loot_rows.item', 1, 2**32 - 1, True)
+    require(scenario.get('class_model', 'coa') in {'coa', 'wcr', 'hero'}, 'class_model must be coa, wcr or hero')
     require(type(scenario.get('battleground_stat_term_parity', False)) is bool,
             'battleground_stat_term_parity must be boolean')
     require(type(scenario.get('economy_log', False)) is bool, 'economy_log must be boolean')
