@@ -1582,9 +1582,16 @@ bool SpellInfo::IsAffectedBySpellMod(SpellModifier const* mod) const
     bool const bwonsamdisEdgeSplash = Id == 802712 && mod->spellId == 712435 && mod->op == SPELLMOD_DAMAGE &&
         mod->type == SPELLMOD_PCT;
 
+    // Pyroclasm's copied DoT ignores caster damage modifiers so consumed burns are not
+    // double-dipped, but Ember spender crit talents (Pyromaniac, Arsonist) still apply
+    // when Lighting the Fuse enables its periodic critical strikes.
+    bool const pyroclasmCritMods = Id == 520826 && SpellFamilyName == 30 &&
+        ((mod->spellId == 500166 && mod->op == SPELLMOD_CRITICAL_CHANCE && mod->type == SPELLMOD_FLAT) ||
+         (mod->spellId == 301286 && mod->op == SPELLMOD_CRIT_DAMAGE_BONUS && mod->type == SPELLMOD_PCT));
+
     // xinef: dont check duration mod
     if (mod->op != SPELLMOD_DURATION && !bandageGunTargets && !windSurgeTargets &&
-        !bloodFueledAbsorb && !bwonsamdisEdgeSplash)
+        !bloodFueledAbsorb && !bwonsamdisEdgeSplash && !pyroclasmCritMods)
         if (!IsAffectedBySpellMods())
             return false;
 

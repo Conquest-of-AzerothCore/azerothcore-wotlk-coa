@@ -523,25 +523,32 @@ void Accumulate(Player* player, Unit* target, uint32 id, uint32 total)
         aura->SetScriptValue(PoolTotalKey(id), total);
     }
 }
-void AspectChain(Player* player, Unit* target, uint32 copy, uint32 damage, uint32 remaining)
+void AspectCopy(Player* player, Unit* target, uint32 copy, uint32 damage, uint64 chainId)
 {
     uint32 const next = CalculatePct(damage, Amount(504750));
     if (!next || !target || !target->IsAlive())
         return;
     auto& state = State(player);
     bool const previousEvent = state.event;
-    uint32 const previousRemaining = state.aspectRemaining;
+    uint64 const previousChain = state.aspectChain;
     state.event = true;
-    state.aspectRemaining = remaining;
+    state.aspectChain = chainId;
     Copy(player, target, copy, next);
-    state.aspectRemaining = previousRemaining;
+    state.aspectChain = previousChain;
     state.event = previousEvent;
 }
 void Aspect(Player* player, Unit* target, uint32 copy, uint32 damage, bool guaranteed)
 {
     if (!damage || !target || !target->IsAlive() || (!guaranteed && !Chance(player, 504750)))
         return;
-    AspectChain(player, target, copy, damage, 3);
+    if (!CalculatePct(damage, Amount(504750)))
+        return;
+    auto& state = State(player);
+    while (state.aspectPools.size() >= 64)
+        state.aspectPools.erase(state.aspectPools.begin());
+    uint64 const chainId = ++state.sequence;
+    state.aspectPools[chainId] = AspectPool{3, 1};
+    AspectCopy(player, target, copy, damage, chainId);
 }
 void Refresh(Player* player)
 {

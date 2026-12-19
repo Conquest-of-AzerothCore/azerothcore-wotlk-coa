@@ -48,13 +48,20 @@ struct SpreadEffect
     std::array<uint64, 4> values{};
     std::array<Part, MAX_SPELL_EFFECTS> parts{};
 };
+struct AspectPool
+{
+    uint8 remaining = 0;
+    uint8 inFlight = 0;
+};
 struct PyromancerState
 {
     EventMap timers;
     TaskScheduler scheduler;
     ObjectGuid phoenix, pyre;
     uint64 sequence = 0;
-    uint32 aspectRemaining = 0, earth = 0, ignis = 0;
+    uint64 aspectChain = 0;
+    std::map<uint64, AspectPool> aspectPools;
+    uint32 earth = 0, ignis = 0;
     uint32 surgeMs = 0;
     float surgeRate = 0.0f;
     UnitMoveType surgeMove = MOVE_RUN;
@@ -96,7 +103,7 @@ void SpreadFieryPassion(Player* player, Unit* source);
 void Accumulate(Player* player, Unit* target, uint32 id, uint32 total);
 uint32 Remaining(Aura const* aura);
 uint32 FullDamage(Aura const* aura);
-void AspectChain(Player* player, Unit* target, uint32 copy, uint32 damage, uint32 remaining);
+void AspectCopy(Player* player, Unit* target, uint32 copy, uint32 damage, uint64 chainId);
 void Aspect(Player* player, Unit* target, uint32 copy, uint32 damage, bool guaranteed = false);
 void Summon(Player* player, uint32 entry, uint32 propertiesId, Position const& position, uint32 duration,
             uint32 spellId);
