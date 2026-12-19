@@ -1,0 +1,415 @@
+{
+  "schema": 1,
+  "name": "Blackrock Depths: Lord Roccor's shocks have a 2 s cast, pause his swings for 2 s and hit softer",
+  "contract": [
+    "Lord Roccor (9025) cast Earth Shock and Flame Shock instantly from his kit, and the next swing could land at once:",
+    "tanks were killed by shock plus swing. On every difficulty both shocks now take 2 s to cast (no spell edit: a",
+    "ModifySpellCastTime script for his shocks), his swing timer is at least 2 s after each shock, Earth Shock deals",
+    "20% less and Flame Shock 15% less (coa_dungeon_creature_damage rows for 9025)."
+  ],
+  "timeout_ms": 240000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank0",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "tank1",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "tank2",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank0",
+      "value": 0
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "label": "tank0 enters Blackrock Depths",
+      "actor": "tank0",
+      "map": 230,
+      "x": 538.788,
+      "y": -198.644,
+      "z": -56.1377
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank0 is in Blackrock Depths",
+      "actor": "tank0",
+      "metric": "map_id",
+      "equals": 230,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Depths on Normal",
+      "actor": "tank0",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "tank0",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "summon",
+      "actor": "tank0",
+      "entry": 9025,
+      "as": "roccor0",
+      "distance": 3
+    },
+    {
+      "action": "creature_attack",
+      "actor": "roccor0",
+      "target": "tank0"
+    },
+    {
+      "action": "assert",
+      "label": "Normal: Lord Roccor casts Flame Shock with a cast bar of about 2 s",
+      "actor": "roccor0",
+      "metric": "cast_remaining_ms",
+      "spell": 13729,
+      "min": 1000,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Normal: the Flame Shock cast completes",
+      "actor": "roccor0",
+      "metric": "spell_cast_count",
+      "spell": 13729,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Normal: no auto attack for about 2 s after Flame Shock",
+      "actor": "roccor0",
+      "metric": "attack_timer_ms",
+      "min": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Normal: Lord Roccor casts Earth Shock with a cast bar of about 2 s",
+      "actor": "roccor0",
+      "metric": "cast_remaining_ms",
+      "spell": 383148,
+      "min": 1000,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Normal: the Earth Shock cast completes",
+      "actor": "roccor0",
+      "metric": "spell_cast_count",
+      "spell": 383148,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Normal: no auto attack for about 2 s after Earth Shock",
+      "actor": "roccor0",
+      "metric": "attack_timer_ms",
+      "min": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Normal: Earth Shock from Lord Roccor deals 20% less (hook factor on 1000)",
+      "actor": "tank0",
+      "metric": "script_spell_damage_taken",
+      "spell": 383148,
+      "target": "roccor0",
+      "min": 0
+    },
+    {
+      "action": "assert",
+      "label": "Normal: Flame Shock from Lord Roccor deals 15% less (hook factor on 1000)",
+      "actor": "tank0",
+      "metric": "script_spell_damage_taken",
+      "spell": 13729,
+      "target": "roccor0",
+      "min": 0
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank1",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "label": "tank1 enters Blackrock Depths",
+      "actor": "tank1",
+      "map": 230,
+      "x": 538.788,
+      "y": -198.644,
+      "z": -56.1377
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank1 is in Blackrock Depths",
+      "actor": "tank1",
+      "metric": "map_id",
+      "equals": 230,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Depths on Heroic",
+      "actor": "tank1",
+      "metric": "map_difficulty",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "tank1",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "summon",
+      "actor": "tank1",
+      "entry": 9025,
+      "as": "roccor1",
+      "distance": 3
+    },
+    {
+      "action": "creature_attack",
+      "actor": "roccor1",
+      "target": "tank1"
+    },
+    {
+      "action": "assert",
+      "label": "Heroic: Lord Roccor casts Flame Shock with a cast bar of about 2 s",
+      "actor": "roccor1",
+      "metric": "cast_remaining_ms",
+      "spell": 13729,
+      "min": 1000,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Heroic: the Flame Shock cast completes",
+      "actor": "roccor1",
+      "metric": "spell_cast_count",
+      "spell": 13729,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Heroic: no auto attack for about 2 s after Flame Shock",
+      "actor": "roccor1",
+      "metric": "attack_timer_ms",
+      "min": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Heroic: Lord Roccor casts Earth Shock with a cast bar of about 2 s",
+      "actor": "roccor1",
+      "metric": "cast_remaining_ms",
+      "spell": 155797,
+      "min": 1000,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Heroic: the Earth Shock cast completes",
+      "actor": "roccor1",
+      "metric": "spell_cast_count",
+      "spell": 155797,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Heroic: no auto attack for about 2 s after Earth Shock",
+      "actor": "roccor1",
+      "metric": "attack_timer_ms",
+      "min": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Heroic: Earth Shock from Lord Roccor deals 20% less (hook factor on 1000)",
+      "actor": "tank1",
+      "metric": "script_spell_damage_taken",
+      "spell": 155797,
+      "target": "roccor1",
+      "min": 0
+    },
+    {
+      "action": "assert",
+      "label": "Heroic: Flame Shock from Lord Roccor deals 15% less (hook factor on 1000)",
+      "actor": "tank1",
+      "metric": "script_spell_damage_taken",
+      "spell": 13729,
+      "target": "roccor1",
+      "min": 0
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank2",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "label": "tank2 enters Blackrock Depths",
+      "actor": "tank2",
+      "map": 230,
+      "x": 538.788,
+      "y": -198.644,
+      "z": -56.1377
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank2 is in Blackrock Depths",
+      "actor": "tank2",
+      "metric": "map_id",
+      "equals": 230,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Depths on Mythic",
+      "actor": "tank2",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "tank2",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "summon",
+      "actor": "tank2",
+      "entry": 9025,
+      "as": "roccor2",
+      "distance": 3
+    },
+    {
+      "action": "creature_attack",
+      "actor": "roccor2",
+      "target": "tank2"
+    },
+    {
+      "action": "assert",
+      "label": "Mythic: Lord Roccor casts Flame Shock with a cast bar of about 2 s",
+      "actor": "roccor2",
+      "metric": "cast_remaining_ms",
+      "spell": 13729,
+      "min": 1000,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic: the Flame Shock cast completes",
+      "actor": "roccor2",
+      "metric": "spell_cast_count",
+      "spell": 13729,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Mythic: no auto attack for about 2 s after Flame Shock",
+      "actor": "roccor2",
+      "metric": "attack_timer_ms",
+      "min": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Mythic: Lord Roccor casts Earth Shock with a cast bar of about 2 s",
+      "actor": "roccor2",
+      "metric": "cast_remaining_ms",
+      "spell": 383148,
+      "min": 1000,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic: the Earth Shock cast completes",
+      "actor": "roccor2",
+      "metric": "spell_cast_count",
+      "spell": 383148,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Mythic: no auto attack for about 2 s after Earth Shock",
+      "actor": "roccor2",
+      "metric": "attack_timer_ms",
+      "min": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Mythic: Earth Shock from Lord Roccor deals 20% less (hook factor on 1000)",
+      "actor": "tank2",
+      "metric": "script_spell_damage_taken",
+      "spell": 383148,
+      "target": "roccor2",
+      "min": 0
+    },
+    {
+      "action": "assert",
+      "label": "Mythic: Flame Shock from Lord Roccor deals 15% less (hook factor on 1000)",
+      "actor": "tank2",
+      "metric": "script_spell_damage_taken",
+      "spell": 13729,
+      "target": "roccor2",
+      "min": 0
+    }
+  ]
+}

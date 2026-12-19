@@ -525,6 +525,7 @@ void AddSC_CoAWinterVeilGreenchAdds();
 void AddSC_CoAWinterVeilGreenchSleigh();
 void AddSC_CoAWinterVeilGreenchRewards();
 void AddSC_AscensionClassTuningConfig();
+void AddSC_CoABlackrockDepthsRoccor();
 
 void AddSC_XPHotspots();
 
@@ -1052,4 +1053,5 @@ void AddCoAScripts()
     AddSC_CoAWinterVeilGreenchSleigh();
     AddSC_CoAWinterVeilGreenchRewards();
     AddSC_AscensionClassTuningConfig();
+    AddSC_CoABlackrockDepthsRoccor();
 }

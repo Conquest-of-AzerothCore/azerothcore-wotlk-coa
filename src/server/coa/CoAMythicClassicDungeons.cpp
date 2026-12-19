@@ -1165,6 +1165,7 @@ namespace
         std::vector<std::pair<ObjectGuid, float>> rends;
         std::vector<ObjectGuid> afflicted;
         uint32 afflictNext = 0;
+        uint32 hurtAt = 0;
         Position chargeFrom;
 
         uint32 castEnd = 0;
@@ -6473,25 +6474,36 @@ namespace
 
     void UpdateRoccor(Creature* boss, BossState& state)
     {
-        if (!state.first)
-            state.first = state.start + 10000;
-        if (!Due(state.first) || !Ready(boss, state))
+        float const health = boss->GetHealthPct();
+        bool const due = (!state.once && health <= 66.0f) || (!state.twice && health <= 33.0f);
+        if (!due || !boss->IsInCombat() || !state.hurtAt || Now() > state.hurtAt + 1000 || !Ready(boss, state))
             return;
-        state.first = Now() + 19000;
-        SendCastGo(boss, SpellCrystallineSpires, nullptr, {});
-        for (float side : { -1.0f, 1.0f })
-        {
-            Position const pos = OnGround(boss, boss->GetFirstCollisionPosition(5.0f, side * float(M_PI) / 2.0f));
-            TempSummon* crystal = SummonObject(boss, state, NpcMagmaCrystal, pos, 24000);
-            if (!crystal)
-                continue;
-            Prepare(boss, crystal);
-            Pin(crystal);
-            MinionState& minion = Minions[KeyOf(crystal)];
-            minion.castAt = Now() + 300;
-            minion.endAt = Now() + 10300;
-        }
+        if (PlayersNear(boss, 20.0f).size() < 4)
+            return;
+        if (!state.once)
+            state.once = true;
+        else
+            state.twice = true;
         boss->TextEmote("Lord Roccor raises unstable magma crystals! Destroy them before they explode!", nullptr, true);
+        Begin(boss, state, SpellCrystallineSpires, nullptr, 2000, true, false,
+            [](Creature* boss, BossState& state, Unit*)
+        {
+            if (!boss->IsAlive() || !boss->IsInCombat())
+                return;
+            SendCastGo(boss, SpellCrystallineSpires, nullptr, {});
+            for (float side : { -1.0f, 1.0f })
+            {
+                Position const pos = OnGround(boss, boss->GetFirstCollisionPosition(5.0f, side * float(M_PI) / 2.0f));
+                TempSummon* crystal = SummonObject(boss, state, NpcMagmaCrystal, pos, 24000);
+                if (!crystal)
+                    continue;
+                Prepare(boss, crystal);
+                Pin(crystal);
+                MinionState& minion = Minions[KeyOf(crystal)];
+                minion.castAt = Now() + 300;
+                minion.endAt = Now() + 10300;
+            }
+        });
     }
 
     void UpdateMagmaCrystal(Creature* crystal, MinionState& minion)
@@ -11081,6 +11093,9 @@ public:
         if (attacker && victim && damage && attacker->IsPlayer() && victim->GetEntry() == NpcKreeg
             && victim->ToCreature() && IsMythicClassic(victim))
             BrewProc(victim->ToCreature(), attacker->ToPlayer());
+        if (victim && damage && victim->GetEntry() == NpcRoccor && victim->ToCreature() && IsMythicClassic(victim))
+            if (BossState* state = StateOf(victim))
+                state->hurtAt = Now();
     }
 
     void ModifyPeriodicDamageAurasTick(Unit* target, Unit* attacker, uint32& damage,
