@@ -2,7 +2,8 @@
   "schema": 1,
   "name": "Weapon engravings proc like weapon enchantments; two of one element share a no-hand roll (#15349)",
   "contract": [
-    "Owner rulings, 2026-12-15 and 2026-12-19: weapon engravings are treated like weapon enchantments. A main-hand",
+    "Owner ruling of 2026-12-15 (Runemaster ADR 0009) and the proposed ruling of 2026-12-19 (Runemaster ADR",
+    "0012, pending owner review): weapon engravings are treated like weapon enchantments. A main-hand",
     "hit can trigger only the main-hand engraving, an off-hand hit only the off-hand one. Damage from no hand",
     "(Primordial Blast 502824, Runeblade 707146): two engravings of different elements each roll their own chance",
     "and can both trigger from one event (Fire 30 + Ice 40: 18% Fire only, 28% Ice only, 12% both, 42% none); two",
@@ -16,7 +17,7 @@
     "at least 6.0 standard deviations (worst case 42%: SD 0.247, p < 1e-9 per assertion). 'both' of one element and",
     "an excluded hand read exactly 0. Zenith 712325 (+100 SPELLMOD_CHANCE_OF_SUCCESS on family 38 mask0",
     "0x40000000, set by the harness) forces both different-element rolls: both = 100 and first = none = 0 are",
-    "deterministic. Before the 2026-12-19 ruling every pair of engravings drew one hand per no-hand event."
+    "deterministic. Before the proposed 2026-12-19 ruling every pair of engravings drew one hand per no-hand event."
   ],
   "timeout_ms": 180000,
   "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},

@@ -20,7 +20,7 @@ numbers ([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder
 | [0011](0011-only-the-transformed-button-casts-runic-obliteration.md) | Only the transformed button casts Runic Obliteration; a Primordial Blast request casts the top rank | accepted (owner rulings of 2026-12-15 and 2026-12-16, option B2; supersedes the #6381 cast redirect and the #15393 server-only redirect for `805742`) |
 | [0012](0012-different-engravings-roll-independently-on-spells.md) | Two engravings of different elements roll independently on damage from no hand | proposed (ruling of 2026-12-19 from the CoA live game, for owner review; supersedes the ADR 0009 draw for different elements) |
 | [0013](0013-unleashed-frost-glyph-scales-with-spell-power.md) | Unleashed Frost Glyph scales with 0.25 spell power | proposed (live combat logs reported 2026-12-19, for owner review; an exception to the tooltip) |
-| [0014](0014-glyphic-ruin-consumes-glyphs-on-cast.md) | Glyphic Ruin consumes the Glyphs when its cast completes | proposed (in-game report of 2026-12-19, for owner review) |
+| [0014](0014-glyphic-ruin-consumes-glyphs-on-cast.md) | Glyphic Ruin unleashes the Glyphs when its cast completes | proposed (in-game report and live combat logs reported 2026-12-19, for owner review) |
 
 ## Count of record
 
