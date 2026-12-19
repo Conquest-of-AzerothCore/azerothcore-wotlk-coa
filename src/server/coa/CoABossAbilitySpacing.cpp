@@ -23,8 +23,9 @@ namespace
         std::initializer_list<uint32> spells;
     };
 
-    std::array<SpacedBoss, 6> const SpacedBosses =
+    std::array<SpacedBoss, 7> const SpacedBosses =
     { {
+        { 11467, { 2100169, 975011 } },
         { 11501, { 15708, 2100005, 975011 } },
         { 14321, { 2100195, 975011, 15580, 2100005, 2100004 } },
         { 14322, { 975011, 15577 } },
