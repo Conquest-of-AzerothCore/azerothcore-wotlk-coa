@@ -3018,9 +3018,9 @@
       "variant": "damage_sp",
       "label_suffix": "damage_sp",
       "quote": "Blast an enemy with burning light, dealing ${$m1+0+$spfi*0.765222} Fire damage.",
-      "expected": 16012.9,
-      "after_at_least": 15973,
-      "after_at_most": 16053,
+      "expected": 20708.5,
+      "after_at_least": 20669,
+      "after_at_most": 20748,
       "player_spell_power": {
         "amount": 20000,
         "hit_arm": true
@@ -3051,7 +3051,7 @@
           "caster"
         ]
       ],
-      "observe_source": "Contrast arm of damage_base in the same pair: the spell power coefficient 0.765222 ($spfi) x 20000 = 15304.44 added to [669, 748] gives [15973.44, 16052.44]; the entry reads one real cast at 20000 spell power on the dummy (same fixtures), which excludes a coefficient 10% off (+-1530). Owner ruling O-15 (2026-11-22, Sun Cleric ADR 0026): the tooltip coefficient 0.765222 applies to all eight ranks (500146, 502366 to 502371, 554406); SunClericCoefficients carried 1.0 (measured 20672 and 20745 at 20000 spell power, pair 20261122-012804 / -012843, build 33138890), which reads [20669, 20748] and is excluded."
+      "observe_source": "Contrast arm of damage_base in the same pair: Sun Cleric ADR 0046 (2026-12-19, superseding ADR 0026 / O-15 for Dawnsear) restores Ascension live coefficient 1.0 across all eight Dawnsear ranks (500146, 502366 to 502371, 554406). At 20000 spell power: [669, 748] + 20000 = [20669, 20748]; the former 0.765222 reads [15973, 16053]."
     },
     {
       "spell": 504070,
@@ -3060,7 +3060,7 @@
       "variant": "dawnsear",
       "label_suffix": "dawnsear",
       "quote": "Increases the spell damage bonus of Dawnsear by $s1%",
-      "expected": 1.1831,
+      "expected": 1.1868,
       "observe_spell": 554406,
       "control": {
         "auras": [
@@ -3085,7 +3085,7 @@
       "fixture": {
         "spell_power": 10000
       },
-      "expected_source": "$s1 = 20 (504070 Effect[0] aura 107 on Dawnsear). Dawnsear 554406 Description: ${$m1+0+$spfi*0.765222}; $m1 = 668 + 1 .. 668 + 80 (EffectBasePoints 668, EffectDieSides 80): mean (669 + 748) / 2 = 708.5. With a spell power fixture of 10000 the coefficient part is 10000 x 0.765222 = 7652.22 and the bonus scales that part by 1.2: (708.5 + 7652.22 x 1.2) / (708.5 + 7652.22) = 1.1831. Control: Grace not learned. 823764 removes the dummy's magic resistance as in the Templar entries.",
+      "expected_source": "$s1 = 20 (504070 Effect[0] aura 107 on Dawnsear). Sun Cleric ADR 0046 restores Dawnsear's 1.0 SP coefficient (mean base 708.5). At 10000 spell power: (708.5 + 10000 x 1.2) / (708.5 + 10000) = 1.1868. Control: Grace not learned. 823764 removes the dummy's magic resistance.",
       "cast_power": 1000,
       "critical": false
     },
@@ -3096,7 +3096,7 @@
       "variant": "sunflare",
       "label_suffix": "sunflare",
       "quote": "and Sunflare by $s2%.",
-      "expected": 2.7621,
+      "expected": 1.1297,
       "observe_spell": 502396,
       "control": {
         "auras": [
@@ -3121,7 +3121,7 @@
       "fixture": {
         "spell_power": 10000
       },
-      "expected_source": "$s2 = 10 (504070 Effect[1] aura 107 SPELLMOD op 24 on Sunflare, EffectBasePoints 9). Sunflare 502396 Effect[0]: EffectBasePoints 553, EffectDieSides 28, BaseLevel 60 (no per-level term at 60): m1 = 554..581, mean 567.5. Owner ruling Q-sc-ex-2 / Sun Cleric ADR 0045 removed Sunflare's hidden 0.25 SP baseline coefficient (matching its tooltip 'dealing ${$m1+0} to ${$M1+0} Holy damage'), so at SP = 10000 the control hit is 567.5 and Grace 504070 Effect[1] adds +10% SP (+1000): (567.5 + 1000) / 567.5 = 2.7621. Control: Grace not learned. 823764 removes the dummy's magic resistance.",
+      "expected_source": "$s2 = 10 (504070 Effect[1] aura 107 SPELLMOD op 24 on Sunflare, EffectBasePoints 9). Sunflare 502396 base m1 = 554..581 (mean 567.5). Sun Cleric ADR 0046 (superseding ADR 0045 / Q-sc-ex-2) restores Sunflare's live 2.5/3.5 (0.71428571) SP coefficient, so at SP = 10000 the control hit is 567.5 + 7142.86 = 7710.36 and Grace 504070 Effect[1] adds +10% SP (+1000): 8710.36 / 7710.36 = 1.1297. Control: Grace not learned. 823764 removes resistance.",
       "cast_power": 1000,
       "critical": false
     },
@@ -3132,9 +3132,9 @@
       "variant": "dawnsear_damage_sp",
       "label_suffix": "dawnsear_damage_sp",
       "quote": "Increases the spell damage bonus of Dawnsear by $s1%",
-      "expected": 19073.8,
-      "after_at_least": 19034,
-      "after_at_most": 19114,
+      "expected": 24708.5,
+      "after_at_least": 24669,
+      "after_at_most": 24748,
       "player_spell_power": {
         "amount": 20000,
         "hit_arm": true
@@ -3165,7 +3165,7 @@
           "caster"
         ]
       ],
-      "observe_source": "$s1 = 20 (504070 Effect[0] EffectBasePoints 19 + 1). Grace is learned with the trigger spell; Dawnsear 554406 is cast once at the dummy at 20000 spell power (823764 no resist, 984954 no critical strike, both phases). sun_cleric_devotion_scaling (AscensionSunClericDevotion.cpp) adds $s1% of Dawnsear's own SunClericCoefficients sp term, so the spell power part is 20000 x 0.765222 x 1.2 = 18365.33 and the hit reads 669..748 + 18365.33 = [19034.33, 19113.33]. Control: Dawnsear damage_sp at the same 20000 spell power without Grace, [15973, 16053]. The coefficient 1.0 that O-15 replaced would read [24669, 24748]; Grace adding 20% of the spell power instead of 20% of the coefficient term would read [19973, 20053]. Owner ruling O-15, Sun Cleric ADR 0026.",
+      "observe_source": "$s1 = 20 (504070 Effect[0] EffectBasePoints 19 + 1). Grace is learned with the trigger spell; Dawnsear 554406 is cast once at the dummy at 20000 spell power (823764 no resist, 984954 no critical strike, both phases). sun_cleric_devotion_scaling adds $s1% of Dawnsear's 1.0 SP term (ADR 0046): 669..748 + 20000 x 1.2 = [24669, 24748]. Control: Dawnsear damage_sp without Grace ([20669, 20748]).",
       "learn": [
         504070
       ]
@@ -5012,10 +5012,10 @@
       "before_expected": 0,
       "wait_ms": 3500,
       "expire_ms": 500,
-      "expected": 11282.5,
-      "after_at_least": 11249,
-      "after_at_most": 11315,
-      "observe_source": "807372 Rapture (rank 4 of 806477, the maximum rank at level 60): Effect[0] SCHOOL_DAMAGE, BasePoints 854 + 1, DieSides 65, RealPointsPerLevel 10.85 x (60 - BaseLevel 58) = 21.7, truncated to 21 (SpellInfo.cpp:497), and the roll adds irand(1, 65) (SpellInfo.cpp:509-511): 854 + 21 + 1..65 = 876..940; targets DEST_TARGET_ENEMY / UNIT_DEST_AREA_ENEMY, radius index 8; EffectDamageMultiplier[0] 0.85; Attributes bit 0x20000000 (SPELL_ATTR0_NO_IMMUNITIES, 'piercing all immunities'); fire (SchoolMask 4), 20% mana, 20000 ms cooldown. Fixture 823764 ('beeg spellpen') keeps the dummy's resistance out of the hit and 984954 keeps a critical strike out, both in both phases. The first phase casts nothing (control); the second casts Rapture at the dummy. As damage at +10000 spell power (player fixture, both phases): + 1.03734 x 10000 = 10373.4, so 876..940 + 10373.4 = 11249.4..11313.4, read as 11249..11315 (after_at_least 11249, after_at_most 11315); the contrast that proves the $spfi*1.03734 term. Control: no cast, 0. Reference search 2026-11-20: bindmysoul Rapture text reads '111 + 200% fire SP Fire damage' against the DBC tooltip's $spfi*1.03734 (the snapshot is a fan export of live tuning, fetched 2026-07-22); coa-history spell 807372: 24 SPELL_DAMAGE events in 1 log, 3478..11780, no spell power in the log; see the fix note in the report.",
+      "expected": 20908.5,
+      "after_at_least": 20876,
+      "after_at_most": 20941,
+      "observe_source": "807372 Rapture (rank 4 of 806477, level 60): BasePoints 854 + 1, DieSides 65, RealPointsPerLevel 10.85 x 2 = 21 -> 876..940 at SP 0. Sun Cleric ADR 0046 (2026-12-19, superseding ADR 0003 / O-5) restores Ascension live SP coefficient 2.0: at +10000 spell power, 876..940 + 20000 = [20876, 20940], read as [20876, 20941].",
       "player_spell_power": 10000
     },
     {
@@ -5061,7 +5061,7 @@
     },
     {
       "spell": 807372,
-      "name": "Rapture (enemy struck second, less damage)",
+      "name": "Rapture (enemy struck second, equal damage without 0.85^k decay)",
       "kind": "metric_delta",
       "variant": "second_enemy_primary",
       "label_suffix": "second_enemy_primary",
@@ -5092,10 +5092,10 @@
       "before_expected": 0,
       "wait_ms": 3500,
       "expire_ms": 500,
-      "expected": 772.4,
-      "after_at_least": 745,
-      "after_at_most": 800,
-      "observe_source": "807372 Rapture (rank 4 of 806477, the maximum rank at level 60): Effect[0] SCHOOL_DAMAGE, BasePoints 854 + 1, DieSides 65, RealPointsPerLevel 10.85 x (60 - BaseLevel 58) = 21.7, truncated to 21 (SpellInfo.cpp:497), and the roll adds irand(1, 65) (SpellInfo.cpp:509-511): 854 + 21 + 1..65 = 876..940; targets DEST_TARGET_ENEMY / UNIT_DEST_AREA_ENEMY, radius index 8; EffectDamageMultiplier[0] 0.85; Attributes bit 0x20000000 (SPELL_ATTR0_NO_IMMUNITIES, 'piercing all immunities'); fire (SchoolMask 4), 20% mana, 20000 ms cooldown. Fixture 823764 ('beeg spellpen') keeps the dummy's resistance out of the hit and 984954 keeps a critical strike out, both in both phases. The first phase casts nothing (control); the second casts Rapture at the dummy. The same cast as second_enemy, read on the target dummy (struck second): 0.85 x (876..940) = 744.6..799, entry bounds 745..800; the full roll would be at least 876, so a reading of 1.0 fails. Control: no cast, 0. Reference search 2026-11-20: bindmysoul Rapture text reads '111 + 200% fire SP Fire damage' against the DBC tooltip's $spfi*1.03734 (the snapshot is a fan export of live tuning, fetched 2026-07-22); coa-history spell 807372: 24 SPELL_DAMAGE events in 1 log, 3478..11780, no spell power in the log; see the fix note in the report.",
+      "expected": 908.5,
+      "after_at_least": 876,
+      "after_at_most": 941,
+      "observe_source": "Sun Cleric ADR 0046 (2026-12-19): live Ascension logs (Suture N=1..30, Martels N=4) show equal Rapture hits within the standard 10-target WotLK AoE cap and no 0.85^hitIndex decay. The enemy struck second takes the full roll 876..940 (read as [876, 941]).",
       "area_dummies": [
         4.0
       ]
@@ -21855,6 +21855,14 @@
           [
             823764,
             1
+          ],
+          [
+            500512,
+            0
+          ],
+          [
+            500596,
+            0
           ]
         ],
         "casts": [
@@ -21870,6 +21878,14 @@
           [
             823764,
             1
+          ],
+          [
+            500512,
+            0
+          ],
+          [
+            500596,
+            0
           ]
         ],
         "casts": [
@@ -21884,7 +21900,7 @@
       "fixture": {
         "spell_power": 10000
       },
-      "observe_source": "500477 Sunrise Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 2 (Holy), BasePoints 19 + 1 = 20 ($s1). Real path (AscensionSunClericAbilities.cpp SpendDawn): Dawn 807440 (harness precondition fixture) is spent by a Holy spell cast, which grants Sunrise when 92135 is known. Both arms set Dawn and cast Sunflare 502396 (Holy) before every Horusath Blast 500154 (Holy, read); only the treatment arm has 92135 learned, so only it holds Sunrise. Control arm: the same casts without 92135, no Sunrise. Resistance fixture 823764 on the caster in both arms: Effect[0] aura MOD_TARGET_RESISTANCE -9999 MiscValue 126, Effect[1] ADD_PCT_MODIFIER MiscValue 3 +100% with class mask 0x20000000 in word 5 (DBC read); it sits in both arms, so it cancels in the ratio. Reference search 2026-11-22: coa-history spell 92135 has 0 casts (passive); nothing found beyond the tooltip and Spell.dbc."
+      "observe_source": "500477 Sunrise Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 2 (Holy), BasePoints 19 + 1 = 20 ($s1). Real path (AscensionSunClericAbilities.cpp SpendDawn): Dawn 807440 (harness precondition fixture) is spent by a Holy spell cast, which grants Sunrise when 92135 is known. Both arms set Dawn and cast Sunflare 502396 (Holy) before every Horusath Blast 500154 (Holy, read); only the treatment arm has 92135 learned, so only it holds Sunrise. Control arm: the same casts without 92135, no Sunrise. Resistance fixture 823764 on the caster in both arms: Effect[0] aura MOD_TARGET_RESISTANCE -9999 MiscValue 126, Effect[1] ADD_PCT_MODIFIER MiscValue 3 +100% with class mask 0x20000000 in word 5 (DBC read); it sits in both arms, so it cancels in the ratio. Reference search 2026-11-22: coa-history spell 92135 has 0 casts (passive); nothing found beyond the tooltip and Spell.dbc. Both arms clear lockouts 500512 and 500596 before each trial so stance refresh is not blocked across the 20-trial loop."
     },
     {
       "spell": 92135,
@@ -21905,6 +21921,14 @@
           [
             823764,
             1
+          ],
+          [
+            500512,
+            0
+          ],
+          [
+            500596,
+            0
           ]
         ],
         "casts": [
@@ -21920,6 +21944,14 @@
           [
             823764,
             1
+          ],
+          [
+            500512,
+            0
+          ],
+          [
+            500596,
+            0
           ]
         ],
         "casts": [
@@ -21934,7 +21966,7 @@
       "fixture": {
         "spell_power": 10000
       },
-      "observe_source": "500511 Sunset Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 4 (Fire), BasePoints 9 + 1 = 10 ($s2). Real path (AscensionSunClericAbilities.cpp SpendDawn): Dawn 807440 (harness precondition fixture) is spent by a Holy spell cast, which grants Sunset when 92135 is known. Both arms set Dawn and cast Dawnsear 554406 (Fire) before every Dawnsear 500146 (Fire, read); only the treatment arm has 92135 learned, so only it holds Sunset. Control arm: the same casts without 92135, no Sunset. Resistance fixture 823764 on the caster in both arms: Effect[0] aura MOD_TARGET_RESISTANCE -9999 MiscValue 126, Effect[1] ADD_PCT_MODIFIER MiscValue 3 +100% with class mask 0x20000000 in word 5 (DBC read); it sits in both arms, so it cancels in the ratio. Reference search 2026-11-22: coa-history spell 92135 has 0 casts (passive); nothing found beyond the tooltip and Spell.dbc."
+      "observe_source": "500511 Sunset Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 4 (Fire), BasePoints 9 + 1 = 10 ($s2). Real path (AscensionSunClericAbilities.cpp SpendDawn): Dawn 807440 (harness precondition fixture) is spent by a Holy spell cast, which grants Sunset when 92135 is known. Both arms set Dawn and cast Dawnsear 554406 (Fire) before every Dawnsear 500146 (Fire, read); only the treatment arm has 92135 learned, so only it holds Sunset. Control arm: the same casts without 92135, no Sunset. Resistance fixture 823764 on the caster in both arms: Effect[0] aura MOD_TARGET_RESISTANCE -9999 MiscValue 126, Effect[1] ADD_PCT_MODIFIER MiscValue 3 +100% with class mask 0x20000000 in word 5 (DBC read); it sits in both arms, so it cancels in the ratio. Reference search 2026-11-22: coa-history spell 92135 has 0 casts (passive); nothing found beyond the tooltip and Spell.dbc. Both arms clear lockouts 500512 and 500596 before each trial so stance refresh is not blocked across the 20-trial loop."
     },
     {
       "spell": 92135,
@@ -21949,6 +21981,18 @@
         [
           807440,
           1,
+          "caster",
+          "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
           "caster",
           "caster"
         ]
@@ -21982,6 +22026,18 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
+          "caster",
+          "caster"
         ]
       ],
       "metric": "spell_done_crit_chance",
@@ -22013,6 +22069,18 @@
         [
           807440,
           1,
+          "caster",
+          "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
           "caster",
           "caster"
         ]
@@ -22057,6 +22125,18 @@
         [
           807440,
           1,
+          "caster",
+          "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
           "caster",
           "caster"
         ]
@@ -22518,71 +22598,61 @@
     },
     {
       "spell": 300723,
-      "name": "Struck by the Sun (Holy damage +30%)",
+      "name": "Struck by the Sun (Holy spell power from 30% of Intellect)",
       "kind": "metric_delta",
       "variant": "holy_damage",
       "label_suffix": "holy_damage",
       "quote": "Increases your Holy and Fire spell damage by $s3%",
-      "trigger_spell": 806980,
+      "trigger_spell": 804247,
       "gate_spell": 300723,
-      "target": "dummy",
-      "cast_power": 1363,
-      "cast_in_before": false,
+      "target": "caster",
+      "metric": "spell_power",
+      "fields": {
+        "school": 1
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
       "phase_auras": [
         [
-          823764,
+          48100,
           1,
           "caster",
           "caster"
         ]
       ],
-      "metric": "spell_damage_total",
-      "fields": {
-        "spell": 806980,
-        "target": "dummy",
-        "critical": false
-      },
-      "before_expected": 0,
-      "wait_ms": 1500,
-      "expire_ms": 500,
-      "expected": 697,
-      "after_at_least": 689,
-      "after_at_most": 705,
-      "observe_source": "300723 Effect[2] is rewritten at load to aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, 30 (the $s3), MiscValue Holy|Fire (AscensionSunClericContracts.cpp:185-186), reading 3 of the three readings below. Justicar's Wrath 806980 (Holy) is read as its existing damage entry reads it (unmodified 531..541 at the reference stats, dummy Holy resistance removed by 823764). The hit is read after a real learn of 300723: 531..541 x 1.30 = 690..703, inside [689, 705], which lies within the 2-point band (28% to 32%: 680..714) and excludes +25% (664..676) and +35% (717..730). HELD, uncertain expectation sent to the mentor: the value has three readings and no source picks one. (1) Tooltip text with ruling G-13 ('spell damage' names the spell power stat): spell power x 1.30, which adds 0 at the reference spell power 0 and +3000 at a 10000 spell power fixture (Justicar's Wrath 806980, spell power coefficient 0.55: +1650 on 6036, +27%). (2) DBC 300723 Effect[2] aura 174 SPELL_AURA_MOD_SPELL_DAMAGE_OF_STAT_PERCENT, BasePoints 29 (+1 = 30), MiscValue 6 (Holy|Fire), MiscValueB 3 (Intellect): 30% of the reference Intellect 119 = 35.7 spell power (x 0.55 = +19.6 on the 536 hit, +3.7%). (3) Server rewrite at load: AscensionSunClericContracts.cpp:185-186 replaces Effect[2] with aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, 30, Holy|Fire (commit e36bc50aad, which gives no source): 536 x 1.30 = 696.8 (+160.8, +30%). This arm measures reading 3 only, so it shows what the server does, not what the tooltip or the DBC say. Reference search 2026-11-22 (guide section 4): bindmysoul, coabuildhub and ascension-data carry the same tooltip text and none states a damage percent or a share of Intellect; nothing found for the value. Residual failure probability of a correct server per pair: not quantified. A crit roll reads 0 under fields critical false and alerts (a false alert, never a false pass); the caster's Holy crit chance at the reference stats is not read, and adding the spell crit fixture 984954 made the read 0 in both runs of the first fix pair (cause not investigated), so it is not used. spell_hit_rating is 10000 in the class ratings; the hit 515..523 plus 17 attack power, x 1.30, lies in 690..703 by arithmetic, inside [689, 705]. The claim is held, so no status 1 rests on this figure."
+      "observe_source": "Sun Cleric ADR 0046 (2026-12-19, superseding owner ruling O-19): 300723 Effect[2] uses native Spell.dbc aura 174 SPELL_AURA_MOD_SPELL_DAMAGE_OF_STAT_PERCENT (MiscValue 6 Holy|Fire, MiscValueB 3 Intellect, BasePoints 29 + 1 = 30%). With Intellect fixture 48100 (167 Int, matching hit_rating), Holy spell power rises from 0 to int32(CalculatePct(167, 30)) = 50 (tolerance 1)."
     },
     {
       "spell": 300723,
-      "name": "Struck by the Sun (control: the same Holy hit without 300723)",
+      "name": "Struck by the Sun (control: Nature spell power unchanged)",
       "kind": "metric_delta",
       "variant": "holy_damage_control",
       "label_suffix": "holy_damage_control",
       "quote": "Increases your Holy and Fire spell damage by $s3%",
-      "trigger_spell": 806980,
-      "gate_spell": 704582,
-      "target": "dummy",
-      "cast_power": 1363,
-      "cast_in_before": false,
+      "trigger_spell": 804247,
+      "gate_spell": 300723,
+      "target": "caster",
+      "metric": "spell_power",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
       "phase_auras": [
         [
-          823764,
+          48100,
           1,
           "caster",
           "caster"
         ]
       ],
-      "metric": "spell_damage_total",
-      "fields": {
-        "spell": 806980,
-        "target": "dummy",
-        "critical": false
-      },
-      "before_expected": 0,
-      "wait_ms": 1500,
-      "expire_ms": 500,
-      "expected": 536,
-      "after_at_least": 531,
-      "after_at_most": 541,
-      "observe_source": "300723 Effect[2] is rewritten at load to aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, 30 (the $s3), MiscValue Holy|Fire (AscensionSunClericContracts.cpp:185-186), reading 3 of the three readings below. Justicar's Wrath 806980 (Holy) is read as its existing damage entry reads it (unmodified 531..541 at the reference stats, dummy Holy resistance removed by 823764). Control: the same hit with 704582 learned instead of 300723 reads 531..541. HELD, uncertain expectation sent to the mentor: the value has three readings and no source picks one. (1) Tooltip text with ruling G-13 ('spell damage' names the spell power stat): spell power x 1.30, which adds 0 at the reference spell power 0 and +3000 at a 10000 spell power fixture (Justicar's Wrath 806980, spell power coefficient 0.55: +1650 on 6036, +27%). (2) DBC 300723 Effect[2] aura 174 SPELL_AURA_MOD_SPELL_DAMAGE_OF_STAT_PERCENT, BasePoints 29 (+1 = 30), MiscValue 6 (Holy|Fire), MiscValueB 3 (Intellect): 30% of the reference Intellect 119 = 35.7 spell power (x 0.55 = +19.6 on the 536 hit, +3.7%). (3) Server rewrite at load: AscensionSunClericContracts.cpp:185-186 replaces Effect[2] with aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, 30, Holy|Fire (commit e36bc50aad, which gives no source): 536 x 1.30 = 696.8 (+160.8, +30%). This arm measures reading 3 only, so it shows what the server does, not what the tooltip or the DBC say. Reference search 2026-11-22 (guide section 4): bindmysoul, coabuildhub and ascension-data carry the same tooltip text and none states a damage percent or a share of Intellect; nothing found for the value. The same fixtures as holy_damage; control arm, same unquantified crit residual (a crit alerts), 531..541 by arithmetic."
+      "observe_source": "Control of 300723 holy_damage / fire_damage: Nature spell power (school 3) is outside MiscValue 6 (Holy|Fire) and remains 0 with 300723 learned and Intellect fixture 48100 active (ADR 0046)."
     },
     {
       "spell": 704932,
@@ -22771,39 +22841,32 @@
     },
     {
       "spell": 300723,
-      "name": "Struck by the Sun (Fire damage +30%)",
-      "kind": "hit_ratio",
+      "name": "Struck by the Sun (Fire spell power from 30% of Intellect)",
+      "kind": "metric_delta",
       "variant": "fire_damage",
       "label_suffix": "fire_damage",
       "quote": "Increases your Holy and Fire spell damage by $s3%",
-      "expected": 1.3,
-      "observe_spell": 500146,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
+      "trigger_spell": 804247,
+      "gate_spell": 300723,
+      "target": "caster",
+      "metric": "spell_power",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          48100,
+          1,
+          "caster",
+          "caster"
         ]
-      },
-      "treatment": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ],
-        "learn": [
-          300723
-        ]
-      },
-      "critical": false,
-      "trials": 40,
-      "cast_power": 1363,
-      "fixture": {
-        "spell_power": 10000
-      },
-      "expected_source": "Reading 3: 300723 Effect[2] is rewritten at load to aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, 30 (the $s3), MiscValue Holy|Fire (AscensionSunClericContracts.cpp:185-186). Dawnsear 500146 (Fire, SchoolMask 4) is cast at the dummy 40 times without and 40 times with 300723 learned, non-critical hits at 10000 spell power, the dummy's magic resistance removed by 823764 in both arms (precondition fixture, as the Flames of the Father entry): the mean ratio is 1.30 within the 2-point band (G-19), the control arm being the casts without the passive. A first design that read one cumulative total over both phases read 2.30 (10099 then 23230): the second read included the first hit, a fault of the design, not of the server. HELD, uncertain expectation sent to the mentor: the value has three readings and no source picks one. (1) Tooltip text with ruling G-13 ('spell damage' names the spell power stat): spell power x 1.30, which adds 0 at the reference spell power 0 and +3000 at a 10000 spell power fixture (Justicar's Wrath 806980, spell power coefficient 0.55: +1650 on 6036, +27%). (2) DBC 300723 Effect[2] aura 174 SPELL_AURA_MOD_SPELL_DAMAGE_OF_STAT_PERCENT, BasePoints 29 (+1 = 30), MiscValue 6 (Holy|Fire), MiscValueB 3 (Intellect): 30% of the reference Intellect 119 = 35.7 spell power (x 0.55 = +19.6 on the 536 hit, +3.7%). (3) Server rewrite at load: AscensionSunClericContracts.cpp:185-186 replaces Effect[2] with aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, 30, Holy|Fire (commit e36bc50aad, which gives no source): 536 x 1.30 = 696.8 (+160.8, +30%). This arm measures reading 3 only, so it shows what the server does, not what the tooltip or the DBC say. Reference search 2026-11-22 (guide section 4): bindmysoul, coabuildhub and ascension-data carry the same tooltip text and none states a damage percent or a share of Intellect; nothing found for the value. Residual failure probability of a correct server per pair: below 1e-9 (the 99% interval of the measured ratio is +29.94..+30.02 on 40 non-critical trials per arm, 0.04 points wide against the band of 2, so the band lies 50 interval half-widths away; normal approximation)."
+      ],
+      "observe_source": "Sun Cleric ADR 0046 (2026-12-19, superseding owner ruling O-19): native 300723 Effect[2] aura 174 raises Fire spell power (school 2) from 0 to int32(CalculatePct(167, 30)) = 50 with Intellect fixture 48100 (tolerance 1)."
     },
     {
       "spell": 707517,
@@ -24087,11 +24150,11 @@
         "spell": 807078,
         "target": "dummy"
       },
-      "expected": 992.8,
-      "after_at_least": 990,
-      "after_at_most": 996,
+      "expected": 1839.9,
+      "after_at_least": 1836,
+      "after_at_most": 1844,
       "wait_ms": 4000,
-      "observe_source": "806116 Duality of Light Effect[0] aura 42 PROC_TRIGGER_SPELL 807061 (Twin Flames, DurationIndex 8 = 15000 ms, StackAmount 10, Effect[0] aura 354 BasePoints 7 + 1 = 8, EffectTriggerSpell 807078); 807077 Sun Power is its Fire twin (trigger 807215). The class handler AscensionSunClericEvents.cpp:272-282 casts 807061 on a damage event of the caster in Sunset when the school is Holy, and 807077 in Sunrise when it is Fire, and AscensionSunClericEvents.cpp:261-263 makes the next Rapture 806477 / Horusath Blast 500154 strike again for Amount x stacks percent of its damage. Sunset 500511 and Sunrise 500477 are precondition fixtures (set_aura, the claim's subject is the grant); 984954 and 823764 are the damage fixtures of the Rapture entries. One Horusath Blast 572801 in Sunset (setup cast, treatment phase only) gives one Twin Flames stack, then Rapture 807372 hits the dummy: the strike 807078 is expected at 8% x 1 stack of the Rapture damage. At 10000 spell power Rapture reads ${$m1+$spfi*1.03734} = 876.7..940.7 + 10373.4 = 11250.1..11314.1 (damage_sp entry of Rapture), and in Sunset it is done at +10% (Sunset 500511 Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 4 (Fire) BasePoints 9 + 1 = +10% (its text: Fire Damage by $s2%)): 12375.1..12445.5, so 8% is 990.0..995.6, read as 990..996: 7% (866.3..871.2) and 9% (1113.8..1120.1) are excluded. Control: the phase before the strike, passive learned, no setup cast and no stack, same Rapture, reads 0 strike damage. The minimum Rapture roll truncates to 989 at integer damage (CalculatePct), so a read of 989 is a lead on rounding, not a failure of the 8%. Reference search 2026-11-22: coa-history spells 806116, 807061, 807077, 807078 and 807215: 0 events in 186 logs (the talent family never appears in the recorded logs); nothing else found beyond the tooltip and the DBC."
+      "observe_source": "806116 Duality of Light: Twin Flames 807061 (1 stack from Horusath Blast 572801 in Sunset) strikes again for 8% of Rapture 807372 damage (Sun Cleric ADR 0046: Rapture SP 2.0). At 10000 spell power and Sunset +10% Fire: (876..940 + 20000) x 1.10 = 22963.6..23034.0, so 8% is 1837.1..1842.7, read as [1836, 1844]."
     },
     {
       "spell": 806116,
@@ -25303,6 +25366,18 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
+          "caster",
+          "caster"
         ]
       ],
       "metric": "aura",
@@ -25331,6 +25406,18 @@
         [
           823764,
           1,
+          "caster",
+          "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
           "caster",
           "caster"
         ]
@@ -25365,6 +25452,18 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
+          "caster",
+          "caster"
         ]
       ],
       "metric": "aura",
@@ -25393,6 +25492,18 @@
         [
           823764,
           1,
+          "caster",
+          "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
           "caster",
           "caster"
         ]
@@ -25430,6 +25541,18 @@
         [
           807440,
           1,
+          "caster",
+          "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
           "caster",
           "caster"
         ]
@@ -32030,6 +32153,18 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
+          "caster",
+          "caster"
         ]
       ],
       "metric": "aura",
@@ -32069,6 +32204,18 @@
         [
           807440,
           1,
+          "caster",
+          "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
           "caster",
           "caster"
         ]
@@ -41078,6 +41225,18 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
+          "caster",
+          "caster"
         ]
       ],
       "metric": "cast_speed_multiplier",
@@ -41129,6 +41288,18 @@
         [
           92135,
           1,
+          "caster",
+          "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
           "caster",
           "caster"
         ]
@@ -41789,6 +41960,18 @@
           20,
           "caster",
           "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
+          "caster",
+          "caster"
         ]
       ],
       "metric": "aura",
@@ -41844,6 +42027,18 @@
           20,
           "caster",
           "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
+          "caster",
+          "caster"
         ]
       ],
       "metric": "aura",
@@ -41896,6 +42091,18 @@
         [
           500149,
           20,
+          "caster",
+          "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
           "caster",
           "caster"
         ]
@@ -42971,6 +43178,18 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
+          "caster",
+          "caster"
         ]
       ],
       "cast_power": 1363,
@@ -43041,6 +43260,18 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
+          "caster",
+          "caster"
         ]
       ],
       "cast_power": 1363,
@@ -43099,6 +43330,18 @@
         [
           92135,
           1,
+          "caster",
+          "caster"
+        ],
+        [
+          500512,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          500596,
+          0,
           "caster",
           "caster"
         ]
@@ -47760,7 +48003,7 @@
     },
     {
       "spell": 502396,
-      "name": "Sunflare (0% SP scaling: still 554..581 Holy damage at +2000 spell power)",
+      "name": "Sunflare (2.5/3.5 SP scaling at +2000 spell power)",
       "kind": "metric_delta",
       "variant": "damage_sp2000",
       "label_suffix": "damage_sp2000",
@@ -47793,13 +48036,13 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 567.5,
-      "after_at_least": 554,
-      "after_at_most": 581,
+      "expected": 1996.1,
+      "after_at_least": 1982,
+      "after_at_most": 2010,
       "wait_ms": 3000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Owner ruling Q-sc-ex-2 (remove_sp) / Sun Cleric ADR 0045: Sunflare 502396 has 0% baseline SP scaling (matching its tooltip 'dealing ${$m1+0} to ${$M1+0} Holy damage'). Casting at +2000 SP (recorded by hit_arm; 823764 no resist, 984954 no crit) still reads [554, 581] with zero SP gain (the removed 0.25 SP coefficient would read [1054, 1081])."
+      "observe_source": "Sun Cleric ADR 0046 (2026-12-19, superseding ADR 0045 / Q-sc-ex-2): Sunflare 502396 uses Ascension live 2.5/3.5 (0.71428571) SP scaling. At +2000 SP (823764 no resist, 984954 no crit): 554..581 + 2000 x 0.71428571 = 1982.6..2009.6, read as [1982, 2010]."
     },
     {
       "spell": 502455,
@@ -50694,14 +50937,14 @@
         "spell": 554406,
         "target": "dummy"
       },
-      "before_expected": 10000,
-      "expected": 21500,
+      "before_expected": 20669,
+      "expected": 44523.3,
       "expected_ratio": 2.15,
       "tolerance": 0.02,
       "wait_ms": 5000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 806118 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER BasePoints 14 + DieSides 1 = +15% ($s1). Single non-critical, unresisted (823764, 984954) Dawnsear 554406 (Fire) cast at +20000 SP on dummy before Dawnfall vs after one real cast of 806118 on dummy (no stacking): cumulative ratio 1 + 1.15 = 2.15 +- 0.02."
+      "observe_source": "Spell.dbc 806118 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER BasePoints 14 + DieSides 1 = +15% ($s1). Single non-critical, unresisted (823764, 984954) Dawnsear 554406 (SP 1.0, ADR 0046) cast at +20000 SP on dummy before Dawnfall (roll [20669, 20748], floor 20669) vs after one real cast of 806118 on dummy: cumulative ratio 1 + 1.15 = 2.15 +- 0.02."
     },
     {
       "spell": 806118,

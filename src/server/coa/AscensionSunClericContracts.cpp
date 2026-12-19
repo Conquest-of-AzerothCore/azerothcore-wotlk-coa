@@ -28,7 +28,7 @@ void ApplyContracts(SpellInfo* info)
         info->AttributesEx &= ~SPELL_ATTR1_NO_THREAT;
     if (id == 803493)
         info->Effects[EFFECT_0].ChainTarget = 0;
-    if (id == 805639 || id == 807447 || id == 570034 || id == 804252 || id == 680701)
+    if (id == 805639 || id == 807447 || id == 570034 || id == 804252 || id == 680701 || Named(info, 500146))
         info->AttributesEx3 |= SPELL_ATTR3_NOT_A_PROC;
     if (id == ValianceExtraAttack)
         info->ExcludeTargetAuraSpell = 0;
@@ -206,8 +206,6 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 805816)
         dummy(0);
-    if (id == 300723)
-        aura(2, SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, 30, SPELL_SCHOOL_MASK_HOLY | SPELL_SCHOOL_MASK_FIRE, TARGET_UNIT_CASTER);
     if (id == 707776)
     {
         aura(0, SPELL_AURA_MOD_SHIELD_BLOCKVALUE, 0, 0, TARGET_UNIT_CASTER);
