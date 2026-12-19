@@ -286,6 +286,35 @@ float DamageWeight(uint32 entry, uint8 cost)
 {
     return entry == 50115 ? 4.5f : float(std::max<uint8>(1, cost));
 }
+float SpellPowerWeight(uint32 entry, uint8 cost)
+{
+    switch (entry)
+    {
+    case 542064:
+    case 500482:
+    case 500483:
+    case 500484:
+        return 0.0f;
+    case 503032:
+        return 0.55f;
+    case 503030:
+    case 503031:
+    case 50076:
+        return 1.0f;
+    case 51065:
+        return 1.45f;
+    case 50309:
+        return 1.5f;
+    case 50320:
+    case 51275:
+        return 1.9f;
+    case 50385:
+    case 50177:
+        return 2.15f;
+    default:
+        return float(std::max<uint8>(1, cost));
+    }
+}
 float AttackTimeModPct(float speed)
 {
     return speed <= 1.0f ? (1.0f / speed - 1.0f) * 100.0f : -(speed - 1.0f) * 100.0f;
@@ -318,7 +347,8 @@ void Scale(Player* player, Creature* minion, uint8 cost, float& inheritedSpeed)
     minion->SetPower(POWER_MANA, int32(manaFraction * minion->GetMaxPower(POWER_MANA)));
     float ap = (intellect + std::max(0.0f, spellPower)) * 0.4f * damageWeight;
     if (AuraEffect* inherited = minion->GetAuraEffect(805015, EFFECT_1))
-        inherited->ChangeAmount(int32((intellect + std::max(0.0f, spellPower)) * 0.2f * weight));
+        inherited->ChangeAmount(
+            int32((intellect + std::max(0.0f, spellPower)) * 0.2f * SpellPowerWeight(minion->GetEntry(), cost)));
     minion->SetStatFlatModifier(UNIT_MOD_ATTACK_POWER, BASE_VALUE, ap);
     minion->SetStatFlatModifier(UNIT_MOD_ATTACK_POWER_RANGED, BASE_VALUE, ap);
     minion->SetBaseWeaponDamage(BASE_ATTACK, MINDAMAGE, player->GetLevel() * damageWeight);
