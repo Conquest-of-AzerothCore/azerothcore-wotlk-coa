@@ -333,9 +333,13 @@ void SyncBlazeHealingReduction(Player* player, Unit* target, Aura const* blaze)
 }
 namespace
 {
-std::array<uint32, 3> SpreadValueKeys(uint32 id)
+uint32 PoolTotalKey(uint32 id)
 {
-    return {704856u, id, id + 1};
+    return id + 2;
+}
+std::array<uint32, 4> SpreadValueKeys(uint32 id)
+{
+    return {704856u, id, id + 1, PoolTotalKey(id)};
 }
 SpreadEffect Snapshot(Aura const* aura)
 {
@@ -487,6 +491,17 @@ uint32 Remaining(Aura const* aura)
     uint32 ticks = 1 + (aura->GetDuration() - effect->GetPeriodicTimer()) / effect->GetAmplitude();
     return uint32(std::min<uint64>(INT32_MAX, uint64(std::max(0, effect->GetAmount())) * ticks));
 }
+uint32 FullDamage(Aura const* aura)
+{
+    AuraEffect const* effect = aura ? aura->GetEffect(0) : nullptr;
+    if (!effect || !effect->GetAmplitude())
+        return 0;
+    if (Any(aura->GetSpellInfo(), {680962, 807403, 520826}) && aura->GetEffect(EFFECT_2))
+        return uint32(std::min<uint64>(INT32_MAX,
+            std::max<uint64>(aura->GetScriptValue(PoolTotalKey(aura->GetId())), Remaining(aura))));
+    return uint32(std::min<uint64>(INT32_MAX,
+        uint64(std::max(0, effect->GetAmount())) * uint64(std::max(0, effect->GetTotalTicks()))));
+}
 void Accumulate(Player* player, Unit* target, uint32 id, uint32 total)
 {
     if (!total || !target)
@@ -505,6 +520,7 @@ void Accumulate(Player* player, Unit* target, uint32 id, uint32 total)
         }
         aura->SetScriptValue(id, total);
         aura->SetScriptValue(id + 1, ticks);
+        aura->SetScriptValue(PoolTotalKey(id), total);
     }
 }
 void AspectChain(Player* player, Unit* target, uint32 copy, uint32 damage, uint32 remaining)

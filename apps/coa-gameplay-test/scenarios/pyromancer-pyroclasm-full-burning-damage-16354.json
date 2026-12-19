@@ -1,0 +1,713 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Pyroclasm doubles the full damage of the Burning effects it consumes (#16354)",
+  "contract": [
+    "#16354: Pyroclasm 520019 reads \"Create a pyroclasm instantly consuming your Burning effects on a target to",
+    "deal the two times total periodic damage plus an additional ${$PL*35} to ${$PL*35+$PL*2} over $520826d\". The",
+    "server doubled only the damage the consumed effects had left. A live Ragnaros log (2026-08-31, five full",
+    "Pyroclasms) fits their full damage instead: a Scorched with one tick left still counted at its whole pool",
+    "(about 44,000 against 39,500 full and 15,700 remaining). Each consumed effect now counts its per-tick amount",
+    "times the ticks of its current maximum duration at its current tick rate (AuraEffect::GetTotalTicks), so",
+    "Stoke and Sulfuron extensions and Sulfuron Harbinger's shorter duration and faster ticks all count; a",
+    "Scorched pool counts at its last refill. Three level 60 Pyromancers, each with a dummy 36, every consumed",
+    "effect set to 1000 per tick, crits off on every measured cast (Cruelty 705109 at -100). 'plain': Infernus",
+    "706874 (DurationIndex 85, 18 s, 3 s ticks, 6 ticks) consumed after 4 ticks: full 6000, so 520826 deals",
+    "2 x 6000 + 60 x (35..37) = 14100..14220; the remaining-damage rule gave 6100..6220. 'stoke': Stoke 704856",
+    "and a cast Ignite rank 11 502029 (21 s, 3 s ticks) that may crit through Volcanic Flames 804607",
+    "(SPELL_AURA_ABILITY_PERIODIC_CRIT), with Cruelty at +100 until four critical ticks have added the 12 s cap",
+    "(33 s, 11 ticks): full 11000,",
+    "24100..24220; ignoring the extension gives 16100..16220. 'harb': Sulfuron Harbinger 807146 (and its",
+    "807147) on a cast Blaze 572160: 15 s x 0.75 = 11250 ms, 3 s x 0.8 = 2400 ms ticks, one Sulfur Fumes",
+    "detonation by Flare Bolt 502018 adds 1000 ms (12250 ms), and Blaze ticks on application (AttributesEx5",
+    "0x200): 12250 / 2400 = 5, plus 1 = 6 ticks, full 6000, 14100..14220; without the extension or the faster",
+    "ticks it is 5 ticks (12100..12220), without the shorter duration 7 (16100..16220). 520826 ignores caster",
+    "modifiers and pierces resistances, so each total is exact (lane F23)."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "plain",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "stoke",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "harb",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "plain_dummy",
+      "owner": "plain",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "stoke_dummy",
+      "owner": "stoke",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "harb_dummy",
+      "owner": "harb",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 520019
+    },
+    {
+      "action": "learn",
+      "actor": "stoke",
+      "spell": 520019
+    },
+    {
+      "action": "learn",
+      "actor": "harb",
+      "spell": 520019
+    },
+    {
+      "action": "learn",
+      "actor": "stoke",
+      "spell": 704856
+    },
+    {
+      "action": "learn",
+      "actor": "stoke",
+      "spell": 502029
+    },
+    {
+      "action": "learn",
+      "actor": "harb",
+      "spell": 572160
+    },
+    {
+      "action": "learn",
+      "actor": "harb",
+      "spell": 502018
+    },
+    {
+      "action": "learn",
+      "actor": "harb",
+      "spell": 807146
+    },
+    {
+      "action": "set_aura",
+      "label": "No Heat",
+      "actor": "plain",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "No Flamecasting",
+      "actor": "plain",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "No Heat",
+      "actor": "stoke",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "No Flamecasting",
+      "actor": "stoke",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "No Heat",
+      "actor": "harb",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "No Flamecasting",
+      "actor": "harb",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "harb: spell penetration so Blaze and Flare Bolt land",
+      "actor": "harb",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "stoke: spell penetration so Ignite lands",
+      "actor": "stoke",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "plain: Cruelty 705109 at -100 removes critical hits",
+      "actor": "plain",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "actor": "harb",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "harb: Cruelty 705109 at -100 removes critical hits",
+      "actor": "harb",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "stoke: Volcanic Flames lets Ignite ticks crit",
+      "actor": "stoke",
+      "spell": 804607,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "stoke",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "stoke: Cruelty 705109 at +100 makes every Ignite tick critical",
+      "actor": "stoke",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP harb: Sulfuron Harbinger brings its faster ticks 807147",
+      "actor": "harb",
+      "metric": "aura",
+      "spell": 807147,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "harb: one Ember for Blaze",
+      "actor": "harb",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "harb: Blaze",
+      "actor": "harb",
+      "spell": 572160,
+      "target": "harb_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP harb: Blaze burns the dummy",
+      "actor": "harb_dummy",
+      "metric": "aura",
+      "spell": 572160,
+      "caster": "harb",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP harb: Sulfuron Harbinger shortens Blaze to 11250 ms",
+      "actor": "harb_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "harb",
+      "min": 9500,
+      "max": 11250
+    },
+    {
+      "action": "set_aura",
+      "label": "harb: Blaze ticks for 1000",
+      "actor": "harb",
+      "spell": 572160,
+      "stacks": 1,
+      "target": "harb_dummy",
+      "caster": "harb",
+      "effect": 0,
+      "amount": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "plain: Infernus on the dummy, 1000 per tick",
+      "actor": "plain",
+      "spell": 706874,
+      "stacks": 1,
+      "target": "plain_dummy",
+      "caster": "plain",
+      "effect": 0,
+      "amount": 1000
+    },
+    {
+      "action": "cast",
+      "label": "stoke: Ignite",
+      "actor": "stoke",
+      "spell": 502029,
+      "target": "stoke_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "stoke: the cast of Ignite succeeded",
+      "actor": "stoke",
+      "metric": "cast_failure",
+      "spell": 502029,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP stoke: Ignite burns the dummy",
+      "actor": "stoke_dummy",
+      "metric": "aura",
+      "spell": 502029,
+      "caster": "stoke",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "stoke: Ignite ticks for 1000",
+      "actor": "stoke",
+      "spell": 502029,
+      "stacks": 1,
+      "target": "stoke_dummy",
+      "caster": "stoke",
+      "effect": 0,
+      "amount": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "label": "harb: one stack of Sulfur Fumes on the dummy",
+      "actor": "harb",
+      "spell": 807224,
+      "stacks": 1,
+      "target": "harb_dummy",
+      "caster": "harb"
+    },
+    {
+      "action": "set_aura",
+      "label": "No Heat",
+      "actor": "harb",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "No Flamecasting",
+      "actor": "harb",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "label": "harb: Flare Bolt detonates the Fumes",
+      "actor": "harb",
+      "spell": 502018,
+      "target": "harb_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "harb: the cast of 502018 succeeded",
+      "actor": "harb",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP harb: Flare Bolt hit",
+      "actor": "harb",
+      "metric": "spell_damage_count",
+      "spell": 502018,
+      "target": "harb_dummy",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Let the detonation resolve",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP harb: one Sulfuron Blast, which extends Blaze by 1000 ms",
+      "actor": "harb",
+      "metric": "spell_damage_count",
+      "spell": 801687,
+      "target": "harb_dummy",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let most of Blaze run",
+      "ms": 4500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP harb: Blaze is still burning, well past half its duration",
+      "actor": "harb_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "harb",
+      "min": 500,
+      "max": 6000
+    },
+    {
+      "action": "set_aura",
+      "label": "harb: one Ember for Pyroclasm",
+      "actor": "harb",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "No Heat",
+      "actor": "harb",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "No Flamecasting",
+      "actor": "harb",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "harb",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "harb: Pyroclasm",
+      "actor": "harb",
+      "spell": 520019,
+      "target": "harb_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "harb: Pyroclasm was cast",
+      "actor": "harb",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "harb: Pyroclasm applies 520826",
+      "actor": "harb_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "harb",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "harb: Pyroclasm consumed Blaze",
+      "actor": "harb_dummy",
+      "metric": "aura",
+      "spell": 572160,
+      "caster": "harb",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP stoke: four critical Ignite ticks reach the 12 s Stoke cap",
+      "actor": "stoke",
+      "metric": "spell_damage_count",
+      "spell": 502029,
+      "target": "stoke_dummy",
+      "periodic": true,
+      "critical": true,
+      "min": 4,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP stoke: Stoke extended Ignite to 33 s (about 20 s left after 12 s)",
+      "actor": "stoke_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 502029,
+      "caster": "stoke",
+      "min": 19000,
+      "max": 21100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP plain: Infernus has two of its six ticks left",
+      "actor": "plain_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 706874,
+      "caster": "plain",
+      "min": 3001,
+      "max": 6000
+    },
+    {
+      "action": "set_aura",
+      "actor": "stoke",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "stoke: Cruelty 705109 back at -100 so Pyroclasm does not crit",
+      "actor": "stoke",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "plain: one Ember for Pyroclasm",
+      "actor": "plain",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "No Heat",
+      "actor": "plain",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "No Flamecasting",
+      "actor": "plain",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "plain",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "plain: Pyroclasm",
+      "actor": "plain",
+      "spell": 520019,
+      "target": "plain_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "plain: Pyroclasm was cast",
+      "actor": "plain",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "plain: Pyroclasm applies 520826",
+      "actor": "plain_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "plain",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "set_aura",
+      "label": "stoke: one Ember for Pyroclasm",
+      "actor": "stoke",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "No Heat",
+      "actor": "stoke",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "No Flamecasting",
+      "actor": "stoke",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "stoke",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "stoke: Pyroclasm",
+      "actor": "stoke",
+      "spell": 520019,
+      "target": "stoke_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "stoke: Pyroclasm was cast",
+      "actor": "stoke",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "stoke: Pyroclasm applies 520826",
+      "actor": "stoke_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "stoke",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "plain: Pyroclasm consumed Infernus",
+      "actor": "plain_dummy",
+      "metric": "aura",
+      "spell": 706874,
+      "caster": "plain",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "stoke: Pyroclasm consumed Ignite",
+      "actor": "stoke_dummy",
+      "metric": "aura",
+      "spell": 502029,
+      "caster": "stoke",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let 520826 run its 10 s",
+      "ms": 10500
+    },
+    {
+      "action": "assert",
+      "label": "harb: 520826 ticked 5 times",
+      "actor": "harb",
+      "metric": "spell_damage_count",
+      "spell": 520826,
+      "target": "harb_dummy",
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING harb: twice the full 6 Blaze ticks under Harbinger and one Fumes extension (14100..14220)",
+      "actor": "harb",
+      "metric": "spell_damage_total",
+      "spell": 520826,
+      "target": "harb_dummy",
+      "min": 14100,
+      "max": 14220
+    },
+    {
+      "action": "assert",
+      "label": "plain: 520826 ticked 5 times",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 520826,
+      "target": "plain_dummy",
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING plain: twice the full 6 Infernus ticks, not the 2 left (14100..14220)",
+      "actor": "plain",
+      "metric": "spell_damage_total",
+      "spell": 520826,
+      "target": "plain_dummy",
+      "min": 14100,
+      "max": 14220
+    },
+    {
+      "action": "assert",
+      "label": "stoke: 520826 ticked 5 times",
+      "actor": "stoke",
+      "metric": "spell_damage_count",
+      "spell": 520826,
+      "target": "stoke_dummy",
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING stoke: twice the full 11 Ignite ticks Stoke extended (24100..24220)",
+      "actor": "stoke",
+      "metric": "spell_damage_total",
+      "spell": 520826,
+      "target": "stoke_dummy",
+      "min": 24100,
+      "max": 24220
+    }
+  ]
+}
