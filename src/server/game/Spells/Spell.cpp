@@ -4975,6 +4975,23 @@ void Spell::SendSpellStart()
     if (m_spellInfo->RuneCostID && m_spellInfo->PowerType == POWER_RUNE)
         castFlags |= CAST_FLAG_NO_GCD; // not needed, but Blizzard sends it
 
+    uint32 schoolImmunityMask = 0;
+    uint32 mechanicImmunityMask = 0;
+    if (!m_caster->IsPlayer())
+    {
+        for (auto const& [school, spellId] : m_caster->m_spellImmune[IMMUNITY_SCHOOL])
+            schoolImmunityMask |= (school & SPELL_SCHOOL_MASK_ALL);
+        for (auto const& [mechanic, spellId] : m_caster->m_spellImmune[IMMUNITY_MECHANIC])
+            if (mechanic > MECHANIC_NONE && mechanic < 32)
+                mechanicImmunityMask |= uint32(1) << mechanic;
+        if (m_caster->m_spellImmune[IMMUNITY_EFFECT].count(SPELL_EFFECT_INTERRUPT_CAST))
+            mechanicImmunityMask |= uint32(1) << MECHANIC_INTERRUPT;
+        if (m_caster->m_spellImmune[IMMUNITY_STATE].count(SPELL_AURA_MOD_SILENCE))
+            mechanicImmunityMask |= uint32(1) << MECHANIC_SILENCE;
+        if (schoolImmunityMask || mechanicImmunityMask)
+            castFlags |= CAST_FLAG_IMMUNITY;
+    }
+
     PackedGuid realCasterGUID = m_caster->GetPackGUID();
     if (TempSummon const* tempSummon = m_caster->ToTempSummon())
     {
@@ -5006,6 +5023,12 @@ void Spell::SendSpellStart()
 
     if (castFlags & CAST_FLAG_PROJECTILE)
         WriteAmmoToPacket(&data);
+
+    if (castFlags & CAST_FLAG_IMMUNITY)
+    {
+        data << uint32(schoolImmunityMask);
+        data << uint32(mechanicImmunityMask);
+    }
 
     if (castFlags & CAST_FLAG_UNKNOWN_23)
     {
