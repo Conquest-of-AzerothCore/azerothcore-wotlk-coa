@@ -43,11 +43,19 @@ Explode description: fifteen percent more damage per such effect; the passive's 
 field is not its damage rule. Accelerants, Dragon's Bane and Flames of Execution use their exact
 spell/health conditions. Execution adds no undescribed duration bonus.
 
-Aspect of Time copies forty-five percent of actual damage, with at most four extra hits. Each
-next copy uses the preceding hit's actual result. Lifebringer heals from those results. Copied
+Aspect of Time copies forty-five percent of actual damage, with a shared pool of three
+secondary procs (at most four extra hits, matching Ascension Live's four-aura DBC layout;
+Pyromancer ADR 0058). Each secondary copy uses forty-five percent of the triggering copy's
+actual result. Lifebringer heals from those results. Copied
 results receive no second coefficient, critical roll, armor, resilience or damage/healing-taken
 multiplier. Immunity and new absorption still apply unless the active spell explicitly pierces
 them. Dragon's Wrath and Pyroclasm pierce absorb/resistance; Ignis also ignores immunity.
+Lava Shard transfers Fire spell critical chance so it does not sit at Physical school zero.
+Pillar of Flame sums both effects on the primary target into a single hit (Pyromancer ADR 0057).
+Agonizing Burns and Aspect of Eternity haste Blaze ticks without shortening its duration.
+Flames of the Firelord grants five-second Eruption without clipping a longer active Eruption.
+Pyroclasm's periodic effect drops the forced no-crit override so Lighting the Fuse enables its
+critical strikes, and Pyromaniac shares the unified Ember spender mask (plus Pyroclasm).
 
 Blaze's next-cast critical chance/critical-bonus snapshots use its existing saved dummy slots,
 so consuming the granting buff does not remove the DoT's bonus. Scorched and Soothing Flames
