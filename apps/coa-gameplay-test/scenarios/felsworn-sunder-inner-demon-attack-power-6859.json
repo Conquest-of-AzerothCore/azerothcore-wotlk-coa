@@ -26,7 +26,7 @@
     { "action": "set_aura", "actor": "enemy", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "enemy", "enabled": true },
     { "action": "set_health", "actor": "enemy", "value": 100000, "maximum": 100000 },
-    { "action": "teleport", "actor": "enemy", "map": 0, "x": -9599.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "enemy", "map": 0, "x": -9607.06, "y": -288.949, "z": 57.3053, "o": 0 },
     { "action": "learn", "actor": "p", "spell": 705121 },
     { "action": "learn", "actor": "p", "spell": 804216 },
     { "action": "set_power", "actor": "p", "power": 3, "value": 100 },
