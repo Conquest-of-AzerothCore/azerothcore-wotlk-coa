@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "name": "Upper Blackrock Spire Mythic boss auto-attacks",
+  "contract": "On Mythic, Upper Blackrock Spire's melee bosses hit for 4,000 - 4,400 per auto-attack before armor and the caster Lord Valthalak for 3,400 - 3,900. Gyth, who has no Mythic template, gets a Mythic-only melee multiplier while his breath spells keep their damage.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "m",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "m",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_phase",
+      "actor": "m",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "label": "m goes to Pyroguard Emberseer's hall",
+      "actor": "m",
+      "map": 229,
+      "x": 144.4,
+      "y": -258.0,
+      "z": 96.4,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Spire on Mythic",
+      "actor": "m",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "summon",
+      "actor": "m",
+      "entry": 10429,
+      "as": "b10429",
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "assert",
+      "label": "Warchief Rend Blackhand hits for 4000 - 4400 on Mythic before armor (was 5589)",
+      "actor": "m",
+      "metric": "script_melee_hit_taken",
+      "target": "b10429",
+      "min": 4000,
+      "max": 4400
+    },
+    {
+      "action": "summon",
+      "actor": "m",
+      "entry": 10430,
+      "as": "b10430",
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "assert",
+      "label": "The Beast hits for 4000 - 4400 on Mythic before armor (was 5698)",
+      "actor": "m",
+      "metric": "script_melee_hit_taken",
+      "target": "b10430",
+      "min": 4000,
+      "max": 4400
+    },
+    {
+      "action": "summon",
+      "actor": "m",
+      "entry": 9816,
+      "as": "b9816",
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "assert",
+      "label": "Pyroguard Emberseer hits for 4000 - 4400 on Mythic before armor (was 5387)",
+      "actor": "m",
+      "metric": "script_melee_hit_taken",
+      "target": "b9816",
+      "min": 4000,
+      "max": 4400
+    },
+    {
+      "action": "summon",
+      "actor": "m",
+      "entry": 10264,
+      "as": "b10264",
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "assert",
+      "label": "Solakar Flamewreath hits for 4000 - 4400 on Mythic before armor (was 787)",
+      "actor": "m",
+      "metric": "script_melee_hit_taken",
+      "target": "b10264",
+      "min": 4000,
+      "max": 4400
+    },
+    {
+      "action": "summon",
+      "actor": "m",
+      "entry": 10509,
+      "as": "b10509",
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "assert",
+      "label": "Jed Runewatcher hits for 4000 - 4400 on Mythic before armor (was 4060)",
+      "actor": "m",
+      "metric": "script_melee_hit_taken",
+      "target": "b10509",
+      "min": 4000,
+      "max": 4400
+    },
+    {
+      "action": "summon",
+      "actor": "m",
+      "entry": 10899,
+      "as": "b10899",
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "assert",
+      "label": "Goraluk Anvilcrack hits for 4000 - 4400 on Mythic before armor (was 5582)",
+      "actor": "m",
+      "metric": "script_melee_hit_taken",
+      "target": "b10899",
+      "min": 4000,
+      "max": 4400
+    },
+    {
+      "action": "summon",
+      "actor": "m",
+      "entry": 10363,
+      "as": "b10363",
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "assert",
+      "label": "General Drakkisath hits for 4000 - 4400 on Mythic before armor (was 6193)",
+      "actor": "m",
+      "metric": "script_melee_hit_taken",
+      "target": "b10363",
+      "min": 4000,
+      "max": 4400
+    },
+    {
+      "action": "summon",
+      "actor": "m",
+      "entry": 10339,
+      "as": "b10339",
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "assert",
+      "label": "Gyth hits for 4000 - 4400 on Mythic before armor (was 626)",
+      "actor": "m",
+      "metric": "script_melee_hit_taken",
+      "target": "b10339",
+      "min": 4000,
+      "max": 4400
+    },
+    {
+      "action": "summon",
+      "actor": "m",
+      "entry": 16042,
+      "as": "b16042",
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "assert",
+      "label": "Lord Valthalak hits for 3400 - 3900 on Mythic before armor (was 214)",
+      "actor": "m",
+      "metric": "script_melee_hit_taken",
+      "target": "b16042",
+      "min": 3400,
+      "max": 3900
+    },
+    {
+      "action": "assert",
+      "label": "Gyth's Flame Breath keeps its damage on Mythic",
+      "actor": "m",
+      "metric": "script_spell_damage_taken",
+      "target": "b10339",
+      "spell": 16390,
+      "min": 995,
+      "max": 1005
+    }
+  ]
+}
