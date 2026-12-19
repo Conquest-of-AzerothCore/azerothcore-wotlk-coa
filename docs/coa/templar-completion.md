@@ -104,8 +104,10 @@ Choices behind the 2026-09-17 audit fixes, where the shutdown tooltip names more
 - Norgannon's Wrath's blast takes Chastise's family bit ("scales with modifiers to Chastise"), debuffs every enemy
   it hits and ignores absorbs and resistances (tooltip, and the client SpellCustomAttr bit shared with Dragon's
   Wrath). A missed primary hit roll still cancels the blast.
-- Devotion of Khaz'goroth refunds 0.5 sec on every Libram rank (tooltip and 2025-08-04 changelog) instead of its
-  helper's per-spell values. Aggramar's Rage's crit is a Holy-school crit chance aura (tooltip "Holy critical
+- Devotion of Khaz'goroth refunds 0.5 sec on Libram of Consecration (`560097` `EFFECT_0`) and 2.0 sec on Libram of
+  Fervor, Grace, Zeal and Tenacity (`560097` `EFFECT_1`) per owner ruling of 2026-12-18 (live logs override the
+  tooltip; [ADR 1711](../adr/1711-templar-zealot-live-parity-procs-divine-fury-heavens-finest-devotion.md),
+  superseding the 2026-09-17 0.5 sec uniform choice). Aggramar's Rage's crit is a Holy-school crit chance aura (tooltip "Holy critical
   strike chance", owner ruling of 2026-11-10), so every Holy ability gains it, melee or magic, and Physical abilities
   such as Blade of Faith do not; the 2026-01-07 changelog's extra Chastise damage has no shutdown data and is not
   implemented.
@@ -134,6 +136,15 @@ the game disagree, the ruling governs the server data, scripts, conformance clas
   Agility + Stamina.
 - Heaven's Finest hits do not refresh The Finest of Heaven ("Additional applications do not refresh the
   duration.").
+- Owner rulings and live-log parity of 2026-12-18
+  ([ADR 1711](../adr/1711-templar-zealot-live-parity-procs-divine-fury-heavens-finest-devotion.md)): Oath: Vindication
+  (`805332`) also rolls Zealotry on periodic ticks of Condemn and Blade of Faith within melee range; Divine Fury's
+  `563270` continues stacking while `563269` is active and casting `500689` removes only `563269`; Deliverance
+  (`704116`) copies `500689` crits; Heaven's Finest (`805390`) refreshes its 12 s duration while `806517` stays
+  non-refreshing; landed zero-direct-damage casts of Condemn and Blade of Faith trigger `806516` and (for Condemn)
+  `804932`, while Libram procs remain direct-damage-only; Blessing of Aggramar (`300502`) refreshes and re-snapshots
+  owned Blade of Faith auras in-place (timers, amounts, periodic crit and tick rate) before Oaths clear; Unbroken
+  Creed (`807648`) continues to consume stacks on Oath Breaker and Divine Fury casts.
 - Owner ruling of 2026-11-11 ([ADR 0130](../adr/0130-a-scourgebane-strike-never-triggers-scourgebane.md)), replacing
   the eight-strike chain cap of 2026-11-10: a Scourgebane strike never triggers Scourgebane again; the chance is 20%
   per direct-damage event, weapon hits and direct-damage abilities alike, and a strike never chains

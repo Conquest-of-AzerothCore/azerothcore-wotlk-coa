@@ -62,6 +62,7 @@ void Delay(Player* player, uint32 amount);
 void ReduceDebt(Player* player, uint32 percent, bool oneTick = false);
 void Zealotry(Player* player, Unit* target, bool repeat = false);
 void SpreadCondemn(Player* player, Unit* target);
+void GrantBladeOfFaithPeriodicCrit(Unit* target, Aura* aura);
 bool DivineSteed(Unit const* unit);
 void ApplyContracts(SpellInfo* info);
 bool CancelsStockPointsPerLevel(uint32 spellId, uint8 effIndex);

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Devotion of Khaz'goroth: raid haste aura and auto attacks shorten every Libram cooldown (#1157)",
-  "contract": "Devotion of Khaz'goroth 560096 grants party and raid members 10% melee and ranged haste (567572) and makes auto attack damage reduce the cooldown of every Libram spell by 0.5 sec.",
+  "name": "Devotion of Khaz'goroth: raid haste aura and auto attacks shorten Libram cooldowns (#1157)",
+  "contract": "Devotion of Khaz'goroth 560096 grants party and raid members 10% melee and ranged haste (567572) and makes auto attack damage reduce the cooldown of Libram of Consecration by 0.5 sec (560097 EFFECT_0) and Libram of Fervor, Grace, Zeal and Tenacity by 2.0 sec (560097 EFFECT_1), per owner ruling of 2026-12-18 (ADR 1711).",
   "timeout_ms": 90000,
   "players": [
     {
@@ -85,6 +85,11 @@
     },
     {
       "action": "learn",
+      "actor": "control",
+      "spell": 805423
+    },
+    {
+      "action": "learn",
       "actor": "devoted",
       "spell": 803893
     },
@@ -92,6 +97,11 @@
       "action": "learn",
       "actor": "devoted",
       "spell": 801461
+    },
+    {
+      "action": "learn",
+      "actor": "devoted",
+      "spell": 805423
     },
     {
       "action": "learn",
@@ -149,6 +159,20 @@
       "spell": 801461
     },
     {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 805423
+    },
+    {
+      "action": "cast",
+      "actor": "devoted",
+      "spell": 805423
+    },
+    {
       "action": "attack",
       "actor": "control",
       "target": "dummy_control"
@@ -161,6 +185,15 @@
     {
       "action": "wait",
       "ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "Observed hasted swings in the 8 s window stay within 3-4",
+      "actor": "devoted",
+      "metric": "melee_damage_count",
+      "target": "dummy_devoted",
+      "min": 3,
+      "max": 4
     },
     {
       "action": "snapshot",
@@ -177,22 +210,41 @@
       "spell": 801461
     },
     {
+      "action": "snapshot",
+      "actor": "control",
+      "metric": "cooldown_ms",
+      "save_as": "fervor",
+      "spell": 805423
+    },
+    {
       "action": "assert",
-      "label": "Auto attacks shortened Libram of Consecration (rank 5)",
+      "label": "Auto attacks shortened Libram of Consecration (rank 5) by 0.5 s per swing",
       "actor": "devoted",
       "metric": "cooldown_ms",
       "spell": 803893,
       "relative_to": "consecration",
+      "min": -2500,
       "max": -900
     },
     {
       "action": "assert",
-      "label": "Auto attacks shortened Libram of Tenacity",
+      "label": "Auto attacks shortened Libram of Tenacity by 2.0 s per swing",
       "actor": "devoted",
       "metric": "cooldown_ms",
       "spell": 801461,
       "relative_to": "tenacity",
-      "max": -900
+      "min": -9500,
+      "max": -5000
+    },
+    {
+      "action": "assert",
+      "label": "Auto attacks shortened Libram of Fervor by 2.0 s per swing",
+      "actor": "devoted",
+      "metric": "cooldown_ms",
+      "spell": 805423,
+      "relative_to": "fervor",
+      "min": -9500,
+      "max": -5000
     },
     {
       "action": "unlearn",

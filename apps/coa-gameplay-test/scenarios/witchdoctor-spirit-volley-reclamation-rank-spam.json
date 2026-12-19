@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Witch Doctor: Spirit Volley swaps only the highest known Reclamation rank",
-  "contract": "Spirit Volley Ready (505158) makes AscensionWitchDoctor::SyncReplacements retarget the Reclamation action-bar slot to Spirit Volley (504582); casting Spirit Volley consumes the buff and the slot reverts to Reclamation. Reclamation ranks are registered in spell_ranks (806288 chain) and are mana spells, so every learned rank stays active in the spellbook. Only the highest known rank sits on the action bar, so gaining the buff and casting Spirit Volley each send exactly one SMSG_SUPERCEDED_SPELL packet (rendered by the client as a learned-spell notice) regardless of how many lower Reclamation ranks remain known, and lower ranks are never retargeted.",
+  "contract": "Spirit Volley Ready (505158) makes AscensionWitchDoctor::SyncReplacements retarget the Reclamation action-bar slot to Spirit Volley (504582); casting Spirit Volley consumes the buff and the slot reverts to Reclamation. Reclamation ranks are registered in spell_ranks (806288 chain) and are mana spells, so every learned rank stays active in the spellbook. Only the highest known rank sits on the action bar, so gaining the buff and casting Spirit Volley each send exactly one SMSG_SUPERCEDED_SPELL packet (rendered by the client as a learned-spell notice) regardless of how many lower Reclamation ranks remain known; lower ranks stay untouched in the client spellbook while carrying a server-only cast promotion to the highest known rank.",
   "timeout_ms": 90000,
   "players": [
     {
@@ -51,8 +51,8 @@
       "relative_to": "packets_before_ready", "equals": 1
     },
     {
-      "action": "assert", "label": "Lower Reclamation ranks are left untouched",
-      "actor": "caster", "metric": "temporary_spell_replacement", "spell": 806288, "equals": 806288
+      "action": "assert", "label": "Lower Reclamation ranks stay untouched in the client spellbook",
+      "actor": "caster", "metric": "client_knows_spell", "spell": 806288, "equals": 1
     },
     {
       "action": "snapshot", "actor": "caster", "metric": "spellbook_superseded_packets",

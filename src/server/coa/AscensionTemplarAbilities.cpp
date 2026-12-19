@@ -13,6 +13,7 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <utility>
 
 namespace
 {
@@ -197,16 +198,21 @@ class templar_casts : public AllSpellScript
             SyncOaths(player);
         if (Breaker(info))
         {
-            if (player->HasAura(300502) && spell->GetScriptValue(704576) >= 10)
+            if (player->HasAura(300502) && !Named(info, 803872) && spell->GetScriptValue(704576) >= 10)
+            {
+                std::vector<std::pair<Unit*, Aura*>> blades;
                 for (Unit* enemy : Nearby(player, 40.0f))
                     for (auto const& pair : enemy->GetAppliedAuras())
                         if (Aura* aura = pair.second->GetBase();
                             Named(aura->GetSpellInfo(), 803872) && aura->GetCasterGUID() == player->GetGUID())
-                        {
-                            aura->SetDuration(aura->GetMaxDuration());
-                            if (AuraEffect* dot = aura->GetEffect(EFFECT_0))
-                                dot->ResetTicks();
-                        }
+                            blades.emplace_back(enemy, aura);
+                for (auto [enemy, aura] : blades)
+                {
+                    aura->RefreshTimers(false);
+                    aura->RecalculateAmountOfEffects();
+                    GrantBladeOfFaithPeriodicCrit(enemy, aura);
+                }
+            }
             if (!player->HasAura(92109) && !player->HasAura(803149) && !Named(info, 805409))
                 ClearOaths(player);
             if (Named(info, 501562))
@@ -276,7 +282,6 @@ class templar_casts : public AllSpellScript
         if (info->Id == 500689)
         {
             State(player).zealotry = 0;
-            player->RemoveAurasDueToSpell(563270);
             player->RemoveAurasDueToSpell(563269);
         }
         if (Named(info, 804929) || info->Id == 807035)
@@ -320,7 +325,7 @@ class templar_casts : public AllSpellScript
             return;
         if (info->Id == 801450)
         {
-            if (player->HasAura(504107) && !player->HasAura(563269))
+            if (player->HasAura(504107))
                 Cast(player, player, 563270);
             if (player->HasAura(504561))
                 Cast(player, player, 504809);
@@ -420,8 +425,13 @@ class spell_ascension_templar_ability : public SpellScript
     void Devotion(SpellEffIndex effect)
     {
         PreventHitDefaultEffect(effect);
-        if (Player* player = Owner(GetCaster()); player && effect == EFFECT_0)
-            ReduceLibrams(player, std::abs(GetEffectValue()));
+        Player* player = Owner(GetCaster());
+        if (!player || effect != EFFECT_0)
+            return;
+        Reduce(player, 801441, std::abs(GetEffectValue()));
+        int32 const otherReduction = std::abs(Amount(560097, EFFECT_1, player));
+        for (uint32 sid : {801461u, 801463u, 801466u, 805423u})
+            Reduce(player, sid, otherReduction);
     }
     void Absolve()
     {

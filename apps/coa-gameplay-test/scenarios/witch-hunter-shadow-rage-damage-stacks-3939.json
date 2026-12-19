@@ -677,6 +677,7 @@
       "actor": "hunter",
       "metric": "spell_damage_count",
       "spell": 567570,
+      "pet": true,
       "target": "one",
       "min": 1,
       "label": "Actual Shadow Rage procs occurred against one",
@@ -687,6 +688,7 @@
       "actor": "hunter",
       "metric": "spell_damage_count",
       "spell": 567570,
+      "pet": true,
       "target": "one",
       "save_as": "one_stack_procs",
       "critical": false
@@ -696,6 +698,7 @@
       "actor": "hunter",
       "metric": "spell_damage_total",
       "spell": 567570,
+      "pet": true,
       "target": "one",
       "save_as": "one_stack_damage",
       "critical": false
@@ -1361,6 +1364,7 @@
       "actor": "hunter",
       "metric": "spell_damage_count",
       "spell": 567570,
+      "pet": true,
       "target": "five",
       "min": 1,
       "label": "Actual Shadow Rage procs occurred against five",
@@ -1371,6 +1375,7 @@
       "actor": "hunter",
       "metric": "spell_damage_count",
       "spell": 567570,
+      "pet": true,
       "target": "five",
       "save_as": "five_stack_procs",
       "critical": false
@@ -1380,6 +1385,7 @@
       "actor": "hunter",
       "metric": "spell_damage_total",
       "spell": 567570,
+      "pet": true,
       "target": "five",
       "save_as": "five_stack_damage",
       "critical": false

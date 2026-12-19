@@ -19,11 +19,8 @@
 
 namespace
 {
-constexpr std::array<uint32, 35> ProcFromProcsClearedAuras =
+constexpr std::array<uint32, 23> ProcFromProcsClearedAuras =
 {
-    303052, 312855, 316855, 320855,
-    201007, 312227, 316227, 320227,
-    304075, 313109, 317109, 321109,
     201174, 312475, 316475, 320475,
     201168, 312464, 316464, 320464,
     304222, 313414, 317414, 321414,
