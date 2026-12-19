@@ -53,7 +53,9 @@ Blaze's next-cast critical chance/critical-bonus snapshots use its existing save
 so consuming the granting buff does not remove the DoT's bonus. Scorched and Soothing Flames
 accumulate thirty percent of qualifying actual damage/effective healing. Their integer remainder
 and remaining tick count are stored in saved dummy amounts. Pyroclasm consumes only owned
-Burning effects, doubles their remaining non-critical damage budget and adds level-scaled
+Burning effects, doubles their full non-critical damage (every tick of the current maximum
+duration and tick rate, so Stoke and Sulfuron extensions count; a Scorched pool counts at its
+last refill), as a 2026-08-31 live Ragnaros log shows (#16354), and adds level-scaled
 35–37 damage before its new DoT. This new DoT receives PvP mitigation once. Scorched keeps the
 installed six-second duration; a later archived twelve-second balance change is not imported.
 

@@ -545,12 +545,12 @@ class spell_ascension_pyromancer_ability : public SpellScript
                 if (aura->GetCasterGUID() == player->GetGUID() && auraInfo->SpellFamilyName == 30 &&
                     auraInfo->HasAura(SPELL_AURA_PERIODIC_DAMAGE))
                 {
-                    uint64 remaining = Remaining(aura);
-                    if (remaining && (auraInfo->AscensionInheritsResolvedAmount ||
+                    uint64 full = FullDamage(aura);
+                    if (full && (auraInfo->AscensionInheritsResolvedAmount ||
                         (auraInfo->AscensionBattlegroundCatchUpSkip & BG_CATCH_UP_SKIP_DAMAGE) != 0))
-                        remaining = uint64(std::max<long long>(0, std::llround(double(remaining) *
+                        full = uint64(std::max<long long>(0, std::llround(double(full) *
                             double(AscensionBattlegroundCombat::UnscaledFactor(player, target, pyroclasm, false)))));
-                    total += remaining;
+                    total += full;
                     consumed.push_back(aura->GetId());
                 }
             }
