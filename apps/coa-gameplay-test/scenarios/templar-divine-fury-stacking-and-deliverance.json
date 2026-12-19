@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "name": "Divine Fury keeps stacking while ready and triggers Deliverance on crits",
+  "contract": [
+    "Divine Fury 504107 keeps stacking 563270 while 563269 is active, and casting Divine Fury 500689 removes only 563269, retaining accumulated 563270 stacks (ADR 1711).",
+    "Deliverance 704116 copies 50% of Divine Fury 500689 critical strike damage as 801456 (ADR 1711)."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "templar",
+      "race": 1,
+      "class": 19,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "melee_crit_rating": 10000,
+      "spell_crit_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "templar",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 4000
+    },
+    {
+      "action": "learn",
+      "actor": "templar",
+      "spell": 201
+    },
+    {
+      "action": "learn",
+      "actor": "templar",
+      "spell": 674
+    },
+    {
+      "action": "add_item",
+      "actor": "templar",
+      "item": 2027,
+      "count": 2
+    },
+    {
+      "action": "equip",
+      "actor": "templar",
+      "item": 2027,
+      "slot": 15
+    },
+    {
+      "action": "equip",
+      "actor": "templar",
+      "item": 2027,
+      "slot": 16
+    },
+    {
+      "action": "learn",
+      "actor": "templar",
+      "spell": 801446
+    },
+    {
+      "action": "learn",
+      "actor": "templar",
+      "spell": 504107
+    },
+    {
+      "action": "learn",
+      "actor": "templar",
+      "spell": 704116
+    },
+    {
+      "action": "learn",
+      "actor": "templar",
+      "spell": 801445
+    },
+    {
+      "action": "set_aura",
+      "actor": "templar",
+      "spell": 563269,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "templar",
+      "metric": "temporary_spell_replacement",
+      "spell": 801446,
+      "equals": 500689,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "templar",
+      "spell": 704576,
+      "stacks": 5
+    },
+    {
+      "action": "set_aura",
+      "actor": "templar",
+      "spell": 805332,
+      "stacks": 5
+    },
+    {
+      "action": "set_power",
+      "actor": "templar",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "templar",
+      "spell": 801445,
+      "target": "dummy",
+      "label": "Holy Cleave triggers Zealotry while 563269 is active"
+    },
+    {
+      "action": "assert",
+      "actor": "templar",
+      "metric": "aura_stacks",
+      "spell": 563270,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "templar",
+      "metric": "aura",
+      "spell": 563269,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "templar",
+      "spell": 563270,
+      "stacks": 4
+    },
+    {
+      "action": "assert",
+      "actor": "templar",
+      "metric": "aura_stacks",
+      "spell": 563270,
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "actor": "templar",
+      "metric": "aura",
+      "spell": 563269,
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "templar",
+      "metric": "spell_cast_count",
+      "spell": 801450,
+      "save_as": "zeal_before_df"
+    },
+    {
+      "action": "cast",
+      "actor": "templar",
+      "spell": 500689,
+      "target": "dummy",
+      "label": "Cast Divine Fury while 563270 has accumulated stacks"
+    },
+    {
+      "action": "assert",
+      "actor": "templar",
+      "metric": "spell_damage_count",
+      "spell": 500689,
+      "target": "dummy",
+      "critical": true,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Divine Fury triggered 2 Zealotry casts (unconditional + 5-stack Oath: Vindication)",
+      "actor": "templar",
+      "metric": "spell_cast_count",
+      "spell": 801450,
+      "relative_to": "zeal_before_df",
+      "equals": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "563269 is consumed",
+      "actor": "templar",
+      "metric": "aura",
+      "spell": 563269,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "All 4 pre-cast 563270 stacks survived Divine Fury plus 2 from its Zealotry hits",
+      "actor": "templar",
+      "metric": "aura_stacks",
+      "spell": 563270,
+      "equals": 6,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Deliverance triggered on Divine Fury crit",
+      "actor": "templar",
+      "metric": "spell_damage_count",
+      "spell": 801456,
+      "target": "dummy",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "templar",
+      "metric": "spell_damage_total",
+      "spell": 500689,
+      "target": "dummy",
+      "save_as": "df_dmg"
+    },
+    {
+      "action": "assert",
+      "label": "Deliverance copies 50% of Divine Fury crit damage",
+      "actor": "templar",
+      "metric": "spell_damage_total",
+      "spell": 801456,
+      "target": "dummy",
+      "ratio_to": "df_dmg",
+      "min": 0.48,
+      "max": 0.52
+    }
+  ]
+}

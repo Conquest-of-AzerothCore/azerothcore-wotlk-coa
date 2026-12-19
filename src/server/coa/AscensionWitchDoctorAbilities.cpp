@@ -152,26 +152,45 @@ class witch_doctor_casts : public AllSpellScript
         if (target && spell->GetSpellInfo()->Id == MarionetteExplosion && target->HasAura(MarionetteExplosion))
             hit.effectMask &= ~(1 << EFFECT_1);
         Player* player = Owner(spell->GetCaster());
-        if (!player || player != spell->GetCaster() || !target)
+        if (!player || !target)
             return;
         SpellInfo const* info = spell->GetSpellInfo();
-        if (IsJuju(info) && player->HasAura(Strings))
-            if (Aura* threads = target->GetAura(Threads, player->GetGUID()))
-                threads->SetScriptValue(Strings, 1);
-        if (info->Id == Shock && !target->IsPlayer() && hit.missCondition == SPELL_MISS_NONE)
-            Cast(player, target, ShockInterrupt);
+        bool const playerCast = player == spell->GetCaster();
+        if (playerCast)
+        {
+            if (IsJuju(info) && player->HasAura(Strings))
+                if (Aura* threads = target->GetAura(Threads, player->GetGUID()))
+                    threads->SetScriptValue(Strings, 1);
+            if (info->Id == Shock && !target->IsPlayer() && hit.missCondition == SPELL_MISS_NONE)
+                Cast(player, target, ShockInterrupt);
+        }
+        if (playerCast && Family(info, 0, 4) && hit.damage > 0 && spell->GetUniqueTargetInfo()->size() > 10)
+        {
+            int32 uncapped = 0;
+            {
+                AscensionBattlegroundCombat::StatTermScope const statTerms(
+                    player, spell->GetOriginalCaster(), target, info, EFFECT_0);
+                uncapped = std::max(0, player->CalculateSpellDamage(target, info, EFFECT_0));
+                uncapped = int32(player->SpellDamageBonusDone(target, info, uint32(uncapped), SPELL_DIRECT_DAMAGE,
+                                                              EFFECT_0));
+                uncapped = int32(target->SpellDamageBonusTaken(player, info, uint32(uncapped), SPELL_DIRECT_DAMAGE));
+            }
+            uncapped = int32(target->CalculateAOEDamageReduction(uint32(uncapped), info->SchoolMask, false));
+            hit.damage = uncapped;
+        }
         float factor = 1.0f;
-        if (OwnedHex(player, target) && (IsJuju(info) || Family(info, 1, 32768 | 262144)))
+        if (playerCast && OwnedHex(player, target) && (IsJuju(info) || Family(info, 1, 32768 | 262144)))
         {
             int32 percent = player->HasAura(RitualTwo)   ? Amount(RitualTwo)
                             : player->HasAura(RitualOne) ? Amount(RitualOne)
                                                          : 0;
             factor *= 1.0f + float(percent) / 100;
         }
-        if ((Family(info, 0, 4) || info->Id == ShadowflareHit) && player->HasAura(DarkEffigy) &&
+        if (playerCast && (Family(info, 0, 4) || info->Id == ShadowflareHit) && player->HasAura(DarkEffigy) &&
             target->HasAura(Threads, player->GetGUID()))
             factor *= 1.5f;
-        if (info->Id == Volley && player->HasAura(Gift))
+        if (info->Id == Volley && player->HasAura(Gift) &&
+            (playerCast || spell->GetCaster()->GetEntry() == NpcMimic))
             factor *= 1.0f + Spirits(player) * 0.02f;
         hit.damage = int32(hit.damage * factor);
         hit.damageBeforeTakenMods = int32(hit.damageBeforeTakenMods * factor);
@@ -305,23 +324,65 @@ class witch_doctor_casts : public AllSpellScript
             }
         }
         Player* player = Owner(caster);
-        if (!player || player != caster || spell->IsTriggered())
+        if (!player)
             return;
         uint32 id = info->Id;
+        if (caster != player)
+        {
+            if (caster->IsCreature() && caster->GetEntry() == NpcMimic && player->IsAlive() &&
+                (IsArrow(info) || Family(info, 1, 4) || id == Volley) &&
+                player->HasAura(VolleyTalent) && roll_chance_i(30))
+                Cast(player, player, VolleyReady);
+            return;
+        }
+        if (spell->IsTriggered())
+            return;
+        struct DeferReplacementSync
+        {
+            DoctorState& state;
+            bool previous;
+            bool active = true;
+            explicit DeferReplacementSync(DoctorState& s) : state(s), previous(s.deferReplacementSync)
+            {
+                state.deferReplacementSync = true;
+            }
+            void Release()
+            {
+                if (active)
+                {
+                    state.deferReplacementSync = previous;
+                    active = false;
+                }
+            }
+            ~DeferReplacementSync()
+            {
+                Release();
+            }
+        };
+        DeferReplacementSync deferSync(State(player));
+        auto consume = [spell, player](uint32 buff, bool eligible)
+        {
+            if (eligible && spell->GetScriptValue(buff))
+                player->RemoveAurasDueToSpell(buff);
+        };
+        if (id == Volley && spell->GetScriptValue(VolleyReady))
+            player->RemoveAurasDueToSpell(VolleyRequirement);
+        consume(VolleyReady, id == Volley);
         uint8 count = uint8(spell->GetScriptValue(Spirit));
         Unit* target = spell->m_targets.GetUnitTarget();
         if (Family(info, 1, 4) || id == Volley)
         {
             GainSpirit(player);
-            if (Family(info, 1, 4) && id != Volley && player->HasAura(LoaEcho) && target && roll_chance_i(count * 5))
-                Cast(player, target, id);
+            if (Family(info, 1, 4) && id != Volley && player->HasAura(LoaEcho) && target && target->IsAlive() &&
+                roll_chance_i(count * 5) && player->CastSpell(target, id, true) == SPELL_CAST_OK &&
+                player->IsAlive() && player->HasAura(VolleyTalent) && roll_chance_i(30))
+                Cast(player, player, VolleyReady);
             if (id == Volley)
                 Reduce(player, Glaive, std::abs(Amount(VolleyCooldown)));
         }
         if (IsArrow(info) && player->HasAura(SpiritHunting) && roll_chance_i(count * 15))
             GainSpirit(player);
-        if ((IsArrow(info) || (Family(info, 1, 4) && id != Volley)) && player->HasAura(VolleyTalent) &&
-            roll_chance_i(30))
+        if ((IsArrow(info) || Family(info, 1, 4) || id == Volley) && player->HasAura(VolleyTalent) && roll_chance_i(30))
             Cast(player, player, VolleyReady);
         if (Family(info, 1, 262144) && player->HasAura(HexfireAdept))
             Cast(player, player, HexfireReady);
@@ -370,11 +431,6 @@ class witch_doctor_casts : public AllSpellScript
         if (IsBeam(info) && player->HasAura(Wave))
             for (Unit* ally : Allies(player, player, 40.0f, 10))
                 Cast(player, ally, Replenishment);
-        auto consume = [spell, player](uint32 buff, bool eligible)
-        {
-            if (eligible && spell->GetScriptValue(buff))
-                player->RemoveAurasDueToSpell(buff);
-        };
         consume(MojoFree, true);
         consume(PriceReady, Family(info, 0, 33554432));
         if (Family(info, 0, 33554432) && spell->GetScriptValue(PriceReady))
@@ -382,13 +438,13 @@ class witch_doctor_casts : public AllSpellScript
         consume(DambalaReady, Family(info, 0, 4));
         consume(TrueSpiritReady, Family(info, 0, 33554432 | 536870912));
         consume(OverflowBuff, IsJuju(info));
-        consume(VolleyReady, id == Volley);
         consume(UmbralReady, id == Umbral);
         consume(HexfireReady, id == HexfireWrath);
         for (uint32 mojo : {MojoThistle, MojoFish, MojoShrooms})
             consume(mojo, IsPotion(info) || IsSplash(info));
         if (target)
             Mirror(player, target, id);
+        deferSync.Release();
         SyncReplacements(player);
     }
 };
@@ -432,6 +488,24 @@ class spell_ascension_witch_doctor_dark_incantation : public SpellScript
     uint32 _hitCount = 0;
 };
 
+class spell_ascension_witch_doctor_spirit_volley : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_witch_doctor_spirit_volley);
+
+    void FilterPrimaryTarget(std::list<WorldObject*>& targets)
+    {
+        if (Unit* victim = GetExplTargetUnit())
+            targets.remove(victim);
+    }
+
+    void Register() override
+    {
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(
+            spell_ascension_witch_doctor_spirit_volley::FilterPrimaryTarget,
+            EFFECT_0, TARGET_UNIT_DEST_AREA_ENEMY);
+    }
+};
+
 class witch_doctor_spell_contracts : public GlobalScript
 {
   public:
@@ -456,5 +530,6 @@ void AddAscensionWitchDoctorAbilityScripts()
 {
     new witch_doctor_casts();
     RegisterSpellScript(spell_ascension_witch_doctor_dark_incantation);
+    RegisterSpellScript(spell_ascension_witch_doctor_spirit_volley);
     new witch_doctor_spell_contracts();
 }

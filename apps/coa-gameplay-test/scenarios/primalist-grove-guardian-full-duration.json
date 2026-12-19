@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Primalist Grove Guardian survives full 20 seconds beyond 20 yd with untargetable friendly unit inside",
+  "contract": "Verifies Primalist ADR 0031 for Grove Guardian (503721 -> 505208 ally / 504824 enemy): even with a friendly untargetable NPC (164502, UNIT_FLAG_NOT_SELECTABLE) inside the 15 yd zone and the caster moving 30 yd away (past old RangeIndex 3 = 20 yd), both DynObjAuras survive past tick 1 (+5s) through the full 20 seconds, dispelling the ally and rooting the enemy on periodic pulses.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 80,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 31,
+      "level": 80,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "enemy",
+      "race": 5,
+      "class": 8,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "untargetable_friend",
+      "owner": "primalist",
+      "entry": 164502,
+      "faction": 35,
+      "level": 80,
+      "dx": 1.0,
+      "dy": 0.0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "set_aura", "label": "War Mode", "actor": "primalist", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "primalist", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "primalist", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "primalist", "enabled": true },
+    { "action": "set_aura", "label": "War Mode", "actor": "ally", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "ally", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "ally", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "ally", "enabled": true },
+    { "action": "set_aura", "label": "War Mode", "actor": "enemy", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "enemy", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "enemy", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "enemy", "enabled": true },
+    { "action": "group", "actor": "primalist", "target": "ally" },
+    { "action": "learn", "actor": "primalist", "spell": 503721 },
+    { "action": "set_health", "actor": "ally", "maximum": 100000, "value": 1000 },
+    { "action": "set_health", "actor": "enemy", "maximum": 100000, "value": 50000 },
+    { "action": "set_aura", "actor": "ally", "spell": 2818, "stacks": 1 },
+    { "action": "set_aura", "actor": "ally", "spell": 55078, "stacks": 1 },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 503721,
+      "destination": { "x": -9617.06, "y": -288.949, "z": 57.3053 }
+    },
+    { "action": "wait", "ms": 100 },
+    { "action": "assert", "actor": "primalist", "metric": "dynamic_object", "spell": 505208, "equals": 1 },
+    { "action": "assert", "actor": "primalist", "metric": "dynamic_object", "spell": 504824, "equals": 1 },
+    { "action": "assert", "actor": "ally", "metric": "aura_stacks", "spell": 505208, "equals": 1 },
+    { "action": "assert", "actor": "enemy", "metric": "aura_stacks", "spell": 504824, "equals": 1 },
+    {
+      "action": "teleport",
+      "label": "Move caster 30 yd away beyond old RangeIndex 3 (20 yd)",
+      "actor": "primalist",
+      "map": 0,
+      "x": -9647.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    { "action": "assert", "label": "Ally dispel fires beyond 20 yd", "actor": "ally", "metric": "aura_stacks", "spell": 2818, "equals": 0, "within_ms": 6000 },
+    { "action": "assert", "actor": "ally", "metric": "aura_stacks", "spell": 55078, "equals": 0 },
+    { "action": "assert", "label": "Enemy root fires beyond 20 yd", "actor": "enemy", "metric": "aura_stacks", "spell": 504825, "equals": 1 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: 505208 ally DynObj survives past tick 1 (+5s)", "actor": "primalist", "metric": "dynamic_object", "spell": 505208, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: 504824 enemy DynObj survives past tick 1 (+5s)", "actor": "primalist", "metric": "dynamic_object", "spell": 504824, "equals": 1 },
+    { "action": "wait", "ms": 10000 },
+    { "action": "assert", "label": "DISCRIMINATING: 505208 ally DynObj still alive past +16s", "actor": "primalist", "metric": "dynamic_object", "spell": 505208, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: 504824 enemy DynObj still alive past +16s", "actor": "primalist", "metric": "dynamic_object", "spell": 504824, "equals": 1 },
+    { "action": "assert", "actor": "primalist", "metric": "spell_heal_count", "spell": 505208, "target": "ally", "min": 3 },
+    { "action": "assert", "actor": "primalist", "metric": "spell_damage_count", "spell": 504824, "target": "enemy", "min": 3 },
+    { "action": "wait", "ms": 5000 },
+    { "action": "assert", "actor": "primalist", "metric": "dynamic_object", "spell": 505208, "equals": 0 },
+    { "action": "assert", "actor": "primalist", "metric": "dynamic_object", "spell": 504824, "equals": 0 }
+  ]
+}

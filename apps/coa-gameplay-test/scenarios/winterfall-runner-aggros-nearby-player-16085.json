@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "name": "Winterfall Runner attacks a nearby player (#16085)",
+  "contract": "Winterfall Runner 10916 carried CREATURE_FLAG_EXTRA_CIVILIAN (flags_extra 0x2), and Creature::CanStartAttack returns false for every civilian, so the hostile runners never aggroed players who walked up to them. The update clears that bit, as upstream azerothcore#27658 did. The fixture uses the runner's own Winterfall faction 82 and level 57, with an aggressive reaction so native line-of-sight aggro runs, and stands 8 yards from a level 60 player who never attacks it. Discriminating metric: the runner's combat state and its current victim, which stay zero while it is a civilian.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "player",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "runner",
+      "owner": "player",
+      "entry": 10916,
+      "distance": 8,
+      "faction": 82,
+      "level": 57,
+      "reaction": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Give native MoveInLineOfSight several passes to notice the player",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the player and the runner are hostile",
+      "actor": "runner",
+      "metric": "can_attack",
+      "target": "player",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the runner engaged the player on its own",
+      "actor": "runner",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the player is the runner's victim",
+      "actor": "runner",
+      "metric": "victim",
+      "target": "player",
+      "equals": 1
+    }
+  ]
+}

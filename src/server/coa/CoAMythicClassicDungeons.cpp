@@ -1,5 +1,7 @@
 #include "AllCreatureScript.h"
 #include "AllSpellScript.h"
+#include "AscensionBossControlRolesPolicy.h"
+#include "AscensionSpecialization.h"
 #include "Chat.h"
 #include "ChatCommand.h"
 #include "CoAMythicExtras.h"
@@ -847,6 +849,15 @@ namespace
         return player == boss->GetVictim() || (sLFGMgr->GetRoles(player->GetGUID()) & lfg::PLAYER_ROLE_TANK);
     }
 
+    bool IsHealer(Player* player)
+    {
+        if ((sLFGMgr->GetRoles(player->GetGUID()) & lfg::PLAYER_ROLE_HEALER) || player->HasHealSpec())
+            return true;
+        uint32 const specialization = GetAscensionActiveSpecialization(player);
+        return std::find(BossControlRoles::HealerSpecializations.begin(), BossControlRoles::HealerSpecializations.end(),
+            specialization) != BossControlRoles::HealerSpecializations.end();
+    }
+
     Player* RandomOf(std::vector<Player*> const& players)
     {
         return players.empty() ? nullptr : players[urand(0, players.size() - 1)];
@@ -1546,7 +1557,16 @@ namespace
             return SpellTorrent;
         if (entry == NpcDoan)
             return SpellDetonation;
+        if (entry == NpcTaragaman)
+            return SpellMassiveFireNovaMythic;
         return 0;
+    }
+
+    bool CastingGuarded(Creature* boss)
+    {
+        if (boss->GetEntry() == NpcTaragaman && Casting(boss, SpellMassiveFireNova))
+            return true;
+        return Casting(boss, GuardedSpell(boss->GetEntry()));
     }
 
     void Guard(Creature* boss, BossState& state, bool active)
@@ -2519,8 +2539,7 @@ namespace
         std::vector<Player*> picks;
         for (Player* player : PlayersNear(boss))
             if (!IsTank(boss, player)
-                && ((sLFGMgr->GetRoles(player->GetGUID()) & lfg::PLAYER_ROLE_HEALER)
-                || boss->GetExactDist2d(player) >= 10.0f))
+                && (IsHealer(player) || boss->GetExactDist2d(player) >= 10.0f))
                 picks.push_back(player);
         return picks.empty() ? RandomNonTank(boss) : RandomOf(picks);
     }
@@ -3515,7 +3534,7 @@ namespace
     {
         std::vector<Player*> picks;
         for (Player* player : PlayersNear(boss))
-            if (!IsTank(boss, player) && !(sLFGMgr->GetRoles(player->GetGUID()) & lfg::PLAYER_ROLE_HEALER))
+            if (!IsTank(boss, player) && !IsHealer(player))
                 picks.push_back(player);
         return picks.empty() ? RandomNonTank(boss) : RandomOf(picks);
     }
@@ -4230,7 +4249,7 @@ namespace
     {
         std::vector<Player*> picks;
         for (Player* player : PlayersNear(boss))
-            if (sLFGMgr->GetRoles(player->GetGUID()) & lfg::PLAYER_ROLE_HEALER)
+            if (IsHealer(player))
                 picks.push_back(player);
         if (!picks.empty())
             return RandomOf(picks);
@@ -4441,8 +4460,8 @@ namespace
         if (!Due(state.first) || state.marked || !Ready(boss, state))
             return;
         state.first = Now() + 20000;
-        Player* target = RandomNonTank(boss);
-        if (!target || !CastAura(boss, target, SpellEmeraldNightmare, 60000))
+        Player* target = RandomDamageDealer(boss);
+        if (!target || IsTank(boss, target) || IsHealer(target) || !CastAura(boss, target, SpellEmeraldNightmare, 60000))
             return;
         boss->TextEmote(target->GetName()
             + " is trapped in the Emerald Nightmare! Heal them to 90% health to wake them!", target, true);
@@ -8406,18 +8425,14 @@ namespace
         Begin(boss, state, SpellConsumingHunger, nullptr, 3000, true, false, [](Creature* boss, BossState& state, Unit*)
         {
             AddZone(boss, state, SpellHungerPool, boss->GetPosition(), 5.0f, 3600000, 718);
-            state.step = 0;
-            Channel(boss, state, SpellHungerChannel, 0, nullptr, 10000, 250, false,
-                [](Creature* boss, BossState& state, Unit*)
+            Channel(boss, state, SpellHungerChannel, 0, nullptr, 10000, 1000, false,
+                [](Creature* boss, BossState&, Unit*)
             {
                 std::vector<Player*> players = PlayersNear(boss, 80.0f);
-                bool const pulse = ++state.step % 4 == 0;
-                if (pulse)
-                    SendCastGo(boss, SpellHungerDrain, nullptr, AsUnits(players));
+                SendCastGo(boss, SpellHungerDrain, nullptr, AsUnits(players));
                 for (Player* player : players)
                 {
-                    if (pulse)
-                        Hit(boss, player, SpellHungerDrain, 762, SPELL_SCHOOL_MASK_SHADOW);
+                    Hit(boss, player, SpellHungerDrain, 762, SPELL_SCHOOL_MASK_SHADOW);
                     Drag(player, boss->GetPosition(), 4.0f);
                 }
                 return true;
@@ -10713,7 +10728,7 @@ public:
                 ai->SetCurrentRangeMode(false);
         }
         BossState& state = it->second;
-        Guard(creature, state, Casting(creature, GuardedSpell(entry)));
+        Guard(creature, state, CastingGuarded(creature));
         RunCast(creature, state);
         switch (entry)
         {

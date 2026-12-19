@@ -13784,11 +13784,23 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "metric": "spell_damage_total",
       "fields": {
-        "caster_entry": 45896,
         "spell": 503929,
         "critical": false
       },
@@ -13797,19 +13809,18 @@
       "same_arm_ratio": {
         "metric": "spell_damage_count",
         "fields": {
-          "caster_entry": 45896,
           "spell": 503929,
           "critical": false
         },
         "ratio": 223.16,
         "tolerance": 11.2,
         "least": 1,
-        "source": "Fungarian strike 503929 base 225 + 1, scaled per the tooltip $<scalingbp> to 223.16 at reference stats (data check 504344 effect_value 503929e0 #0, SP 0, 5 percent band), per non-critical strike"
+        "source": "Fungal Assailant strike 503929 base 225 + 1, scaled per the tooltip $<scalingbp> to 223.16 at reference stats (data check 504344 effect_value 503929e0 #0, SP 0, 5 percent band), per non-critical player-sourced strike (Venomancer ADR 0036)"
       },
       "wait_ms": 5000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Fungarian 45896 casts Fungal Assailant strike 503929 on its target every attack time in melee range (AscensionVenomancerSummons.cpp:236), Effect[0] SCHOOL_DAMAGE BasePoints 225, DieSides 1, DmgClass 1 MAGIC, coefficient 0.65 spell power (AscensionVenomancerData.h:104); the data check 504344 effect_value 503929e0 #0 reads 223.16 at the measured stats. The tooltip states the non-critical strike, and a creature with a player owner rolls spell crits (Unit.cpp:10394-10395, base 5 percent; a crit adds damage / 2, Unit.cpp:10762: measured 780 = 223 + 223 + 334 over 3 strikes, rootcause c9 G1), so the reads keep only non-critical strikes: spell_damage_total divided by spell_damage_count of 503929 cast by creature 45896, critical false, over the hits within 5000 ms is the mean non-critical strike, judged in the larger of 5 percent and 2 points (at least one non-critical strike); target resistance -9999 is a caster fixture. Reference search 2026-12-01 (coa-history spell, 186 logs): 503929: 6 SPELL_DAMAGE events (171 to 905, mean 624) and 3 misses in 3 logs, live spell power unknown; ~/CoaServer/reference snapshots carry the tooltip text only; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Fungal Assailant 504344 deals one player-sourced strike 503929 on cast (AscensionVenomancerAbilities.cpp SkipSummon, Venomancer ADR 0036), matching Ascension live logs where 503929 is cast once by the player while Fungarian 45896 attacks with melee swings and maintains Cloud of Rot 652702. Effect[0] SCHOOL_DAMAGE BasePoints 225, DieSides 1, DmgClass 1 MAGIC, coefficient 0.65 spell power (AscensionVenomancerData.h); the data check 504344 effect_value 503929e0 #0 reads 223.16 at the measured stats. No-resist aura 823764 and no-crit aura 16255 at -100% are caster precondition fixtures so the single non-critical strike reads 223.16 within the 5 percent band (tolerance 11.2). Reference logs (coa-history, May-Aug 2026): live Rot Venomancer casts 504344 in logs 99, 111, 177, 200, 225, 226, 240 and 269, emitting one player-sourced 503929 hit per cast; /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 681057,
@@ -35566,14 +35577,14 @@
     },
     {
       "spell": 707224,
-      "name": "Venoxis Rage (a Mycosis enrage raises the Fungarian strike by 30%)",
+      "name": "Venoxis Rage (a Mycosis enrage raises the Fungarian Cloud of Rot by 30%)",
       "kind": "hit_ratio",
       "variant": "fungarian_damage_bonus",
       "label_suffix": "fungarian_damage_bonus",
       "quote": "increasing its damage and attack speed by $805431s1%",
       "metric": "spell_damage_total",
       "expected": 1.3,
-      "observe_spell": 503929,
+      "observe_spell": 652702,
       "caster_entry": 45896,
       "cast_spell": 804986,
       "cast_power": 1500,
@@ -35609,8 +35620,8 @@
       "trials": 2,
       "parts": 4,
       "void_on_cast_failure": true,
-      "expected_source": "Venoxis Rage 805431 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 127 (all schools) BasePoints 29 + 1 = +30% ($805431s1, Spell.dbc): the mean non-critical Fungarian strike 503929 with the enrage over without is 1.3 (band: the larger of 5% of it and 2 points, 1.28 to 1.32).",
-      "observe_source": "Venoxis Rage 707224 (AscensionVenomancerEvents.cpp:106: a damage event of the owner from Mycosis 804986 casts 805431 on every owned Fungarian 45896). Each arm: a real Fungal Assailant 504344 (summons one Fungarian 45896 at the dummy, 20000 ms) and a real Mycosis 804986 (2500 ms cast) as warmup, then per trial a real Mycosis and 1000 ms: Mycosis ends every 5100 ms, so a treatment strike always falls inside the 6000 ms enrage of the previous Mycosis (805431 DurationIndex 32), drain included (4100 + 1000 + 3000 = 8100 < 2500 + 6000). The control arm casts the same Mycosis without 707224 (no enrage); the treatment arm learns 707224. Spell hit rating 10000 (class ratings) makes every Mycosis land. The read is the mean non-critical 503929 strike of the caster's owned creature 45896 at the dummy; the Fungarian of the control dies before the treatment's first read (20000 ms), and extra trials past its life add no strike. The no-resist aura 823764 on the caster in both arms. No harness aura touches the Fungarian (the subject 805431 comes from the real Mycosis). Reference search 2026-12-01: coa-history spell 805431: 8 aura applications in 3 logs; 503929: 6 SPELL_DAMAGE events in 3 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "expected_source": "Venoxis Rage 805431 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 127 (all schools) BasePoints 29 + 1 = +30% ($805431s1, Spell.dbc): the mean non-critical Fungarian Cloud of Rot 652702 tick with the enrage over without is 1.3 (565 to 734, ratio 1.299; band: the larger of 5% of it and 2 points, 1.28 to 1.32; Venomancer ADR 0036).",
+      "observe_source": "Venoxis Rage 707224 (AscensionVenomancerEvents.cpp: a damage event of the owner from Mycosis 804986 casts 805431 on every owned Fungarian 45896). Per Venomancer ADR 0036, Fungarian 45896 maintains Cloud of Rot 652702 (2000 ms periodic Nature tick, 565 at level 60 SP 0) and refreshes its AuraEffect periodic mods and amount when 805431 toggles (AscensionVenomancerSummons.cpp). Each arm: a real Fungal Assailant 504344 (summons one Fungarian 45896 at the dummy, 20000 ms) and a real Mycosis 804986 (2500 ms cast) as warmup, then per trial a real Mycosis and 1000 ms: Mycosis ends every 5100 ms, so a treatment tick always falls inside the 6000 ms enrage of the previous Mycosis (805431 DurationIndex 32). The control arm casts the same Mycosis without 707224 (no enrage, 565); the treatment arm learns 707224 (enraged, 734). Spell hit rating 10000 (class ratings) makes every Mycosis land. The read is the mean non-critical 652702 tick of the caster's owned creature 45896 at the dummy. The no-resist aura 823764 is on the caster in both arms. Reference logs (coa-history, May-Aug 2026): live Rot Venomancer Cloud of Rot 652702 ticks at 565 unbuffed and 734 under Venoxis Rage (593 with Lethargy, 770 with both) in logs 99, 111, 177, 200, 225, 226, 240 and 269; /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 504543,
@@ -36138,25 +36149,25 @@
       "metric": "spell_damage_total",
       "fields": {
         "caster_entry": 45896,
-        "spell": 503929,
+        "spell": 652702,
         "critical": false
       },
       "ratio_to_metric": {
         "metric": "spell_damage_count",
         "fields": {
           "caster_entry": 45896,
-          "spell": 503929,
+          "spell": 652702,
           "critical": false
         }
       },
-      "before_expected": 223,
-      "expected": 289.9,
+      "before_expected": 565,
+      "expected": 734.5,
       "expected_ratio": 1.3,
       "tolerance": 0.01,
       "wait_ms": 8000,
       "expire_ms": 19000,
       "void_on_cast_failure": true,
-      "observe_source": "Spider Lord 704264 Effect[0] BasePoints 29 + DieSides 1 = 30 ($s1, Spell.dbc; turned into a dummy aura by AscensionVenomancerContracts.cpp:84-85, which leaves data check 704264 effect_value e0 #1 not_measured). No separate buff aura is applied to the summon: AscensionVenomancerContracts.cpp:435-437 (ModifySpellEffectBaseValue) adds +30% (AddPct(value, Amount(704264))) to spells cast by any owned summon in State(player).summons while the caster has 704264, Beetle Form 803183 and Locust Swarm 560247, and AscensionVenomancerSummons.cpp:188-197 scales melee summons' weapon damage by 1 + 30/100. A Fungarian 45896 (Fungal Assailant 504344 at the dummy, 20000 ms) casts 503929 (fixed BasePoints 225 + DieSides 1 = 226, scaled by <scalingbp> to 223.16 -> integer hit 223 at level 60 SP 0) every 2000 ms before 704264 and every 1538.46 ms after. In each phase 504344 is cast in setup_casts (setup_wait_ms 1800, mana refilled), then phase_since snapshots spell_damage_total and spell_damage_count (caster_entry 45896, spell 503929, critical false) right before Locust Swarm 560247 (10000 ms duration; CasterAuraSpell 803183 set before Rage via form_before_power, no-resist 823764 precondition fixture) is cast for real; wait_ms 8000 stays inside the 10 s Swarm window and 1800 + 8000 < 20000 ms Fungarian lifetime, while expire_ms 19000 lets both the control Fungarian and Swarm expire before the treatment phase. Expected per-hit damage: integer floor 223 before (control: Locust Swarm alone adds none) and 289.9 after (223 x 1.30), expected_ratio 1.30 +- 0.01 ([1.29, 1.31], narrower than the G-19 2-point band [1.28, 1.32], excluding 1.0 no-effect and 1.60/1.69 double-effect while allowing integer truncation). Residual all-crit failure probability at the summon's 5% base spell crit (4 control strikes, 5 treatment strikes): 2 * (0.05^4 + 0.05^5) = 1.31e-5 per pair (0.00131% <= 0.1%). Reference search 2026-12-02 (coa-history, 186 logs): 704264 0 events (passive), 560247 1765 SPELL_CAST_SUCCESS / 7405 SPELL_AURA_APPLIED in 70 logs, 503929 6 SPELL_DAMAGE in 3 logs; /srv/coa/server-data/dbc Spell.dbc governs. Scope note: Fungarian 45896 attacks solely via spell 503929, so this entry proves the summon spell-damage branch (AscensionVenomancerContracts.cpp:435-437); the separate melee SetBaseWeaponDamage branch for Scarabs/Spiderlings (AscensionVenomancerSummons.cpp:193-196) is not covered here (owned_creature_weapon_damage_min is not mapped in coverage.py and melee swings carry a 1.5x random weapon range with crits/glancing)."
+      "observe_source": "Spider Lord 704264 Effect[0] BasePoints 29 + DieSides 1 = 30 ($s1, Spell.dbc; turned into a dummy aura by AscensionVenomancerContracts.cpp, which leaves data check 704264 effect_value e0 #1 not_measured). No separate buff aura is applied to the summon: AscensionVenomancerContracts.cpp (ModifySpellEffectBaseValue for direct summon spells, and OnAfterAuraEffectCalculateAmount for Cloud of Rot 652702) adds +30% (AddPct(value, Amount(704264))) while the caster has 704264, Beetle Form 803183 and Locust Swarm 560247, and AscensionVenomancerSummons.cpp scales melee summons' weapon damage by 1 + 30/100 and recalculates Cloud of Rot 652702 when Locust Swarm toggles (Venomancer ADR 0036). A Fungarian 45896 (Fungal Assailant 504344 at the dummy, 20000 ms) maintains Cloud of Rot 652702 (level-60 SP 0 tick 565 every 2000 ms). In each phase 504344 is cast in setup_casts (setup_wait_ms 1800, mana refilled), then phase_since snapshots spell_damage_total and spell_damage_count (caster_entry 45896, spell 652702, critical false) right before Locust Swarm 560247 (10000 ms duration; CasterAuraSpell 803183 set before Rage via form_before_power, no-resist 823764 precondition fixture) is cast for real; wait_ms 8000 stays inside the 10 s Swarm window and 1800 + 8000 < 20000 ms Fungarian lifetime, while expire_ms 19000 lets both the control Fungarian and Swarm expire before the treatment phase. Expected per-tick damage: 565 before (control: Locust Swarm alone adds none) and 734.5 after (565 x 1.30; integer tick 734, ratio 1.2991), expected_ratio 1.30 +- 0.01 ([1.29, 1.31], excluding 1.0 no-effect and 1.60/1.69 double-effect while allowing integer truncation). Reference logs (coa-history, May-Aug 2026): live Rot Venomancer Cloud of Rot 652702 ticks at 565 unbuffed in logs 99, 111, 177, 200, 225, 226, 240 and 269; /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 805931,

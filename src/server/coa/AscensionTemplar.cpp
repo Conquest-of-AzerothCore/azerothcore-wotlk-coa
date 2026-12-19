@@ -192,6 +192,7 @@ bool IsBreakerDamageAura(uint32 spellId)
 {
     switch (spellId)
     {
+        case 804903:
         case 804904:
         case 804922:
         case 804924:
@@ -201,6 +202,14 @@ bool IsBreakerDamageAura(uint32 spellId)
         default:
             return false;
     }
+}
+int32 OathHolyCleaveBreakerBonus(Player* player)
+{
+    Aura const* cleave = player ? player->GetAura(804903) : nullptr;
+    SpellInfo const* bonus = cleave ? sSpellMgr->GetSpellInfo(805136) : nullptr;
+    if (!bonus)
+        return 0;
+    return std::max(0, bonus->Effects[EFFECT_0].CalcValue(player)) * int32(cleave->GetStackAmount());
 }
 void ClearBreakerDamageMods(Player* player)
 {
@@ -244,6 +253,12 @@ void SyncBreakerDamageMods(Player* player, AuraEffect const* overrideEff, int32 
                 oathSum += effectAmount(aura, EFFECT_0);
             oathSum += effectAmount(aura, EFFECT_2);
         }
+    if (Aura* cleave = player->GetAura(804903))
+    {
+        if (!breakerOwner)
+            breakerOwner = cleave;
+        oathSum += OathHolyCleaveBreakerBonus(player);
+    }
     Aura* upheavalAura = player->GetAura(807764);
     int32 upheavalSum = effectAmount(upheavalAura, EFFECT_0);
     Aura* upheavalOwner = upheavalAura ? upheavalAura : breakerOwner;

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "name": "Ring of Life (804705) and Fortified Body (300515) coexist under spell_group 2113011 rule 3",
+  "contract": "Verifies ADR 1713: moving spell_group 2113011 (healing_taken_pct) from stack_rule 1 (EXCLUSIVE) to stack_rule 3 (EXCLUSIVE_SAME_EFFECT) lets Ring of Life (804705) and Templar Fortified Body (300515) coexist on Primalist, Templar and grouped ally, preserving Primalist -10% Magic damage taken and Templar +6% max Health while healing received stays +6% (not +12%).",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 80,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "templar",
+      "race": 1,
+      "class": 19,
+      "level": 80,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 31,
+      "level": 80,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "enemy",
+      "race": 5,
+      "class": 31,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    { "action": "group", "actor": "primalist", "target": "templar" },
+    { "action": "group", "actor": "primalist", "target": "ally" },
+    { "action": "teleport", "actor": "templar", "map": 0, "x": -9615.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "ally", "map": 0, "x": -9614.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "enemy", "map": 0, "x": -9612.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "learn", "actor": "ally", "spell": 560179 },
+    { "action": "set_aura", "actor": "ally", "spell": 82888, "stacks": 1 },
+    { "action": "set_health", "actor": "ally", "value": 1000 },
+    { "action": "snapshot", "actor": "templar", "metric": "max_health", "save_as": "templar_base_hp" },
+    { "action": "snapshot", "actor": "primalist", "metric": "spell_damage_taken", "spell": 803140, "target": "enemy", "save_as": "primalist_base_magic_taken" },
+    { "action": "snapshot", "actor": "ally", "metric": "spell_heal_total", "spell": 560179, "target": "ally", "save_as": "ally_heal_base_before" },
+    { "action": "cast", "actor": "ally", "spell": 560179 },
+    { "action": "wait", "ms": 200 },
+    { "action": "snapshot", "actor": "ally", "metric": "spell_heal_total", "spell": 560179, "target": "ally", "relative_to": "ally_heal_base_before", "save_as": "ally_heal_base" },
+    { "action": "wait", "ms": 1600 },
+
+    { "action": "learn", "actor": "primalist", "spell": 804705 },
+    { "action": "learn", "actor": "templar", "spell": 300515 },
+    { "action": "wait", "ms": 1000 },
+
+    { "action": "assert", "label": "DISCRIMINATING: Primalist keeps Ring of Life 804705", "actor": "primalist", "metric": "aura", "spell": 804705, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: Primalist also receives Fortified Body 300515", "actor": "primalist", "metric": "aura", "spell": 300515, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: Templar keeps Fortified Body 300515", "actor": "templar", "metric": "aura", "spell": 300515, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: Templar also receives Ring of Life 804705", "actor": "templar", "metric": "aura", "spell": 804705, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: Grouped ally keeps both 804705 and 300515", "actor": "ally", "metric": "aura", "spell": 804705, "equals": 1 },
+    { "action": "assert", "actor": "ally", "metric": "aura", "spell": 300515, "equals": 1 },
+    { "action": "assert", "label": "Primalist keeps personal -10% Magic damage taken", "actor": "primalist", "metric": "spell_damage_taken", "spell": 803140, "target": "enemy", "ratio_to": "primalist_base_magic_taken", "min": 0.895, "max": 0.905 },
+    { "action": "assert", "label": "Templar keeps personal +6% max Health", "actor": "templar", "metric": "max_health", "ratio_to": "templar_base_hp", "min": 1.055, "max": 1.065 },
+
+    { "action": "set_health", "actor": "ally", "value": 1000 },
+    { "action": "snapshot", "actor": "ally", "metric": "spell_heal_total", "spell": 560179, "target": "ally", "save_as": "ally_heal_both_before" },
+    { "action": "cast", "actor": "ally", "spell": 560179 },
+    { "action": "wait", "ms": 200 },
+    { "action": "assert", "label": "DISCRIMINATING: Healing received stays +6% (not +12%) with both auras active", "actor": "ally", "metric": "spell_heal_total", "spell": 560179, "target": "ally", "relative_to": "ally_heal_both_before", "ratio_to": "ally_heal_base", "min": 1.05, "max": 1.07 }
+  ]
+}

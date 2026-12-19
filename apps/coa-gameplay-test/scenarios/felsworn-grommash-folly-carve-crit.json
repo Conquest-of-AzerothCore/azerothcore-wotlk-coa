@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "name": "Grommash's Folly raises Carve critical strikes by 5% per channel step while Inner Demon is active",
+  "name": "Grommash's Folly raises Carve critical strikes by 5% per step up to +60% regardless of Inner Demon",
   "contract": [
-    "Grommash's Folly 805236: 'critical strikes with Carve deal $807427s1% increased damage, increasing up to 60% with each strike based on how long you channel.' 807427 Effect[0] is 5 per stack.",
-    "Owner ruling O-21/O-23 (Felsworn ADR 0011): +5% of the whole critical hit per Carve 800206 channel step, capped at 10 steps (+50%), only while Inner Demon 804216 is active; 60% stays unreachable.",
+    "Grommash's Folly 805236: 'critical strikes with Carve deal $807427s1% increased damage, increasing up to 60% with each strike based on how long you channel.' 807427 has StackAmount 12 and Effect[0] = 5% per stack (12 * 5% = 60%).",
+    "Felsworn ADR 0035 (supersedes ADR 0011): August 2026 Ascension live logs (Halyaxx fight 2780) show 807427 applied outside Inner Demon 804216 (22:26:35.986). Stacks scale as min(StackAmount, steps * StackAmount / 10), yielding +5% at 1 step and +60% at 10 steps with or without Inner Demon.",
     "One level 60 Felsworn with forced melee crits, attack power 20000 and one passive dummy in front. Each block channels Carve 8 times and sums the critical Carve strikes 803715 on the dummy. Control arms run before Grommash's Folly is learned, the talent arms after, with the same step count.",
-    "Expected talent/control damage: 1.50 at 10 steps and 1.05 at 1 step with Inner Demon, 1.00 at 10 steps without it (each within 0.01). The previous 3% factor gave 1.30, 1.03 and 1.30."
+    "Expected talent/control damage: 1.60 at 10 steps and 1.05 at 1 step with Inner Demon, 1.60 at 10 steps without it (each within 0.01)."
   ],
   "timeout_ms": 300000,
   "location": {
@@ -1857,7 +1857,7 @@
     },
     {
       "action": "assert",
-      "label": "Grommash's Folly: +5% per step, +50% at 10 steps with Inner Demon: critical damage over the control",
+      "label": "Grommash's Folly: +60% at 10 steps with Inner Demon: critical damage over the control",
       "actor": "felsworn",
       "metric": "spell_damage_total",
       "spell": 803715,
@@ -1865,8 +1865,8 @@
       "critical": true,
       "relative_to": "talent_full_total_start",
       "ratio_to": "control_full_total",
-      "min": 1.49,
-      "max": 1.51
+      "min": 1.59,
+      "max": 1.61
     },
     {
       "action": "set_aura",
@@ -2721,7 +2721,7 @@
     },
     {
       "action": "assert",
-      "label": "Grommash's Folly: no Carve crit bonus without Inner Demon: critical damage over the control",
+      "label": "Grommash's Folly: +60% at 10 steps without Inner Demon: critical damage over the control",
       "actor": "felsworn",
       "metric": "spell_damage_total",
       "spell": 803715,
@@ -2729,8 +2729,8 @@
       "critical": true,
       "relative_to": "talent_plain_total_start",
       "ratio_to": "control_plain_total",
-      "min": 0.99,
-      "max": 1.01
+      "min": 1.59,
+      "max": 1.61
     },
     {
       "action": "assert",

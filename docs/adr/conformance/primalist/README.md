@@ -37,6 +37,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0028](0028-owner-ruling-spiritual-frenzy-strikes-are-pet-spell-707370.md) | Owner ruling: Spiritual Frenzy strikes are the pet spell 707370 | accepted |
 | [0029](0029-owner-ruling-primalist-thrown-weapons-and-no-shields.md) | Owner ruling: Primalists equip thrown weapons and no shields | accepted |
 | [0030](0030-owner-ruling-dreamway-exit-ignored-by-monsters.md) | Owner ruling: monsters ignore a Dreamway traveller for 20 seconds | accepted |
+| [0031](0031-owner-ruling-grovekeeper-live-parity.md) | Owner ruling: Grovekeeper Primalist live-parity damage and support fixes | accepted, supersedes 0003 (500693) and 0004 (520412) |
 
 ## Count of record
 

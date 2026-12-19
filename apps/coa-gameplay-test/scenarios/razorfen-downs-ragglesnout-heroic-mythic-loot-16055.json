@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "name": "Heroic and Mythic Ragglesnout drop a Razorfen Downs epic (#16055, #16148)",
+  "contract": "#16055, #16148: Heroic Ragglesnout (107354) kept the Normal loot table 7354 and dropped its blue items (Gem of the Serpent 10758, Swinetusk Shank 10767, Boar Champion's Belt 10768); Mythic Ragglesnout (207354) dropped only the quality-3 item level 42 X'caliboar 212536. Ascension has no Heroic or Mythic items of his own, so, as Aggem Thorncurse in Razorfen Kraul does, he now draws one item from the Heroic or Mythic lists of the Razorfen Downs bosses (Plaguemaw, Mordresh, Amnennar, Glutton). Expected: each kill drops exactly one epic, item level 61 on Heroic and 64 on Mythic, and none of the old items.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "heroic",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "heroic",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "heroic",
+      "map": 129,
+      "x": 2501.05,
+      "y": 1058.7,
+      "z": 48.6281
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Razorfen Downs on Heroic",
+      "actor": "heroic",
+      "metric": "map_difficulty",
+      "equals": 1
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "entry": 7354,
+      "as": "rag_heroic",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Heroic Ragglesnout template",
+      "actor": "heroic",
+      "metric": "nearby_creature_template",
+      "entry": 7354,
+      "equals": 107354
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "heroic",
+      "entry": 7354,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Ragglesnout dies",
+      "actor": "rag_heroic",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "heroic",
+      "target": "rag_heroic"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Heroic Ragglesnout drops one epic",
+      "actor": "heroic",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "It is a Heroic item of the Razorfen Downs bosses (item level 61)",
+      "actor": "heroic",
+      "metric": "loot_gear_item_level",
+      "equals": 61
+    },
+    {
+      "action": "assert",
+      "label": "No item 10758 of the old table",
+      "actor": "heroic",
+      "metric": "loot_count",
+      "item": 10758,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No item 10767 of the old table",
+      "actor": "heroic",
+      "metric": "loot_count",
+      "item": 10767,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No item 10768 of the old table",
+      "actor": "heroic",
+      "metric": "loot_count",
+      "item": 10768,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "heroic"
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 129,
+      "x": 2501.05,
+      "y": 1058.7,
+      "z": 48.6281
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Razorfen Downs on Mythic",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 7354,
+      "as": "rag_mythic",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Mythic Ragglesnout template",
+      "actor": "mythic",
+      "metric": "nearby_creature_template",
+      "entry": 7354,
+      "equals": 207354
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "mythic",
+      "entry": 7354,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Ragglesnout dies",
+      "actor": "rag_mythic",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "mythic",
+      "target": "rag_mythic"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mythic Ragglesnout drops one epic",
+      "actor": "mythic",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "It is a Mythic item of the Razorfen Downs bosses (item level 64)",
+      "actor": "mythic",
+      "metric": "loot_gear_item_level",
+      "equals": 64
+    },
+    {
+      "action": "assert",
+      "label": "No item 212536 of the old table",
+      "actor": "mythic",
+      "metric": "loot_count",
+      "item": 212536,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "mythic"
+    }
+  ]
+}

@@ -92,6 +92,8 @@
 constexpr AuraStateType ASCENSION_AURA_STATE_TARGET_DODGED = AuraStateType(24);
 constexpr uint32 ASCENSION_SPELL_HELLKNIGHT = 800703;
 constexpr uint32 ASCENSION_SPELL_WEAVER_FORM_PERIODIC_HASTE = 804981;
+constexpr uint32 ASCENSION_SPELL_PYROMANCER_AGONIZING_BURNS_PERIODIC_HASTE = 803452;
+constexpr uint32 ASCENSION_SPELL_PYROMANCER_ASPECT_OF_ETERNITY_PERIODIC_HASTE = 520770;
 
 float baseMoveSpeed[MAX_MOVE_TYPE] =
 {
@@ -148,8 +150,6 @@ static bool UsesPrimalistNatureSpellPower(SpellInfo const* spellProto, uint8 eff
     {
         case 520468: // Judgement of The Three Hammers
             return effIndex == EFFECT_0 && direct;
-        case 500693: // Boulder Dash
-            return effIndex == EFFECT_0 && direct && melee;
         case 806186: // Mountain Fury
             return effIndex == EFFECT_1 && direct && melee;
         case 302590: // Crag
@@ -7191,12 +7191,19 @@ bool Unit::HasAuraTypeWithAffectMask(AuraType auratype, SpellInfo const* affecte
     return false;
 }
 
-// Venomancer Weaver Form hastes periodic ticks without shortening the aura, so the duration keeps Protraction.
+// Venomancer Weaver Form and Pyromancer Agonizing Burns / Aspect of Eternity haste
+// periodic ticks without shortening the aura.
 bool Unit::HasDurationShorteningPeriodicHaste(SpellInfo const* affectedSpell) const
 {
     for (AuraEffect const* effect : GetAuraEffectsByType(SPELL_AURA_PERIODIC_HASTE))
-        if (effect->GetId() != ASCENSION_SPELL_WEAVER_FORM_PERIODIC_HASTE && effect->IsAffectedOnSpell(affectedSpell))
+    {
+        uint32 const id = effect->GetId();
+        if (id != ASCENSION_SPELL_WEAVER_FORM_PERIODIC_HASTE &&
+            id != ASCENSION_SPELL_PYROMANCER_AGONIZING_BURNS_PERIODIC_HASTE &&
+            id != ASCENSION_SPELL_PYROMANCER_ASPECT_OF_ETERNITY_PERIODIC_HASTE &&
+            effect->IsAffectedOnSpell(affectedSpell))
             return true;
+    }
     return false;
 }
 
@@ -10404,7 +10411,8 @@ float Unit::GetAscensionNormalTuningDamageMultiplier(Unit const* victim, uint32 
     // Copied aura 341 means damage against monsters (e.g. Frozen Waters 271942
     // and Fire and Ice 1582385). Enable only the reviewed normal tuning records
     // and the first difficulty aura of each Adventure Mode tier, plus the reviewed
-    // Frozen Waters and Pack Tactics pet buffs. Aura 322 carries their separate PvP scope.
+    // Frozen Waters, Pack Tactics, and Houndmaster summon (887093) pet buffs.
+    // Aura 322 carries their separate PvP scope.
     if (!victim || victim->IsCharmedOwnedByPlayerOrPlayer())
         return 1.0f;
 
@@ -10412,8 +10420,8 @@ float Unit::GetAscensionNormalTuningDamageMultiplier(Unit const* victim, uint32 
         [schoolMask](AuraEffect const* effect)
         {
             uint32 const id = effect->GetId();
-            bool const reviewed = (id >= 887000 && id <= 887090) || IsAdventureModeDamageDoneAura(id) ||
-                id == 271942 || id == 275097;
+            bool const reviewed = (id >= 887000 && id <= 887090) || id == 887093 ||
+                IsAdventureModeDamageDoneAura(id) || id == 271942 || id == 275097;
             return reviewed && ((effect->GetMiscValue() & schoolMask) ||
                 (id == 271942 && effect->GetMiscValue() == 0));
         });
@@ -10422,16 +10430,17 @@ float Unit::GetAscensionNormalTuningDamageMultiplier(Unit const* victim, uint32 
 float Unit::GetAscensionPvpTuningDamageMultiplier(Unit const* victim, uint32 schoolMask) const
 {
     // Copied aura 322 means damage against players (e.g. Fire and Ice 1582385,
-    // "$s2% against players"). Enable only the reviewed PvP tuning records.
-    // Pets and guardians deal their player owner's PvP tuning against players.
+    // "$s2% against players"). Enable only the reviewed PvP tuning records and the
+    // Houndmaster summon tuning aura (887093). Pets and guardians deal their player
+    // owner's PvP tuning against players.
     if (!victim || !victim->IsCharmedOwnedByPlayerOrPlayer())
         return 1.0f;
 
     float multiplier = GetTotalAuraMultiplier(SPELL_AURA_ASCENSION_MOD_PVP_DAMAGE_DONE_PCT,
         [schoolMask](AuraEffect const* effect)
         {
-            return (IsAscensionPvpTuningAura(effect->GetId()) || effect->GetId() == 275097) &&
-                (effect->GetMiscValue() & schoolMask);
+            return (IsAscensionPvpTuningAura(effect->GetId()) || effect->GetId() == 275097 ||
+                effect->GetId() == 887093) && (effect->GetMiscValue() & schoolMask);
         });
 
     if (!IsPlayer())
@@ -10462,10 +10471,10 @@ uint32 Unit::SpellDamageBonusTaken(Unit* caster, SpellInfo const* spellProto, ui
     if (spellProto->AscensionInheritsResolvedAmount)
         return pdamage;
 
-    // Converted Barbarian damage already includes the source hit's target
-    // modifiers. Preserve ordinary spells and native final absorb/resist rules.
+    // Converted Barbarian damage and Rampaging Hounds cleave (562030) already include
+    // the source hit's target modifiers. Preserve ordinary spells and native final absorb/resist rules.
     if ((spellProto->SpellFamilyName == 18 || spellProto->Id == 680532 || spellProto->Id == 807262 ||
-        spellProto->Id == 567570) && spellProto->HasAttribute(SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS))
+        spellProto->Id == 562030) && spellProto->HasAttribute(SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS))
         return pdamage;
 
     int32 TakenTotal = 0;
@@ -10699,7 +10708,13 @@ float Unit::SpellDoneCritChance(Unit const* /*victim*/, SpellInfo const* spellPr
                 // For other schools
                 else if (IsPlayer())
                 {
-                    crit_chance = GetFloatValue(static_cast<uint16>(PLAYER_SPELL_CRIT_PERCENTAGE1) + GetFirstSchoolInMask(schoolMask));
+                    SpellSchools firstSchool = GetFirstSchoolInMask(schoolMask);
+                    crit_chance = GetFloatValue(static_cast<uint16>(PLAYER_SPELL_CRIT_PERCENTAGE1) + firstSchool);
+                    if (schoolMask & ~(1u << firstSchool))
+                        crit_chance += GetTotalAuraModifierByMiscMask(
+                            SPELL_AURA_MOD_SPELL_CRIT_CHANCE_SCHOOL, schoolMask) -
+                            GetTotalAuraModifierByMiscMask(
+                            SPELL_AURA_MOD_SPELL_CRIT_CHANCE_SCHOOL, 1u << firstSchool);
 
                     // register aura mod, this is needed for Arcane Potency
                     if (Spell* spell = ToPlayer()->m_spellModTakingSpell)

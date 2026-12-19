@@ -225,21 +225,30 @@ class felsworn_casts : public AllSpellScript
             !info->HasAttribute(SPELL_ATTR2_CANT_CRIT))
             hit.crit = true;
         float factor = 1;
-        if (info->Id == 803715 && player->HasAura(805236) && spell->GetScriptValue(804216) && hit.crit)
-            factor *= 1.0f + Amount(807427) / 100.0f * std::min<uint64>(10, spell->GetScriptValue(800206));
-        if (Named(info, 801312))
-        {
-            uint32 index = 0;
-            for (auto const& row : *spell->GetUniqueTargetInfo())
+        if (info->Id == 803715 && player->HasAura(805236) && hit.crit)
+            if (SpellInfo const* folly = sSpellMgr->GetSpellInfo(807427))
             {
-                if (row.targetGUID == target->GetGUID())
-                    break;
-                if (row.effectMask & 1)
-                    ++index;
+                uint64 const steps = std::min<uint64>(10, spell->GetScriptValue(800206));
+                uint64 const stacks = std::min<uint64>(folly->StackAmount, steps * folly->StackAmount / 10);
+                factor *= 1.0f + folly->Effects[EFFECT_0].CalcValue() / 100.0f * float(stacks);
             }
-            factor *= std::max(.20f, 1.0f - .10f * index);
+        float damageFactor = factor;
+        if (info->Id == 712399)
+        {
+            uint32 count = 0;
+            for (auto const& row : *spell->GetUniqueTargetInfo())
+                if (row.effectMask & 1)
+                    ++count;
+            if (count > 1)
+            {
+                uint32 const total = uint32(spell->GetUniqueTargetInfo()->size());
+                damageFactor = total > 10
+                                   ? (count == total ? factor / 10.0f : factor * float(total) / (10.0f * float(count)))
+                                   : factor / float(count);
+                factor /= float(count);
+            }
         }
-        hit.damage = int32(hit.damage * factor);
+        hit.damage = int32(hit.damage * damageFactor);
         hit.damageBeforeTakenMods = int32(hit.damageBeforeTakenMods * factor);
     }
     void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* info, bool) override
@@ -463,18 +472,22 @@ class spell_ascension_felsworn_ability : public SpellScript
             uint32 map = player->GetMapId();
             uint32 phase = player->GetPhaseMask();
             uint32 bonus = uint32(GetSpell()->GetScriptValue(560087));
-            for (uint32 index = 0; index < 3; ++index)
-            {
-                float const distance = 4.0f + 7.0f * index;
+            auto place = [player](float distance) {
                 Position position = player->GetPosition();
                 if (player->IsInWater())
                 {
                     position.RelocateOffset(Position(distance, 0, 0, 0));
                     Acore::NormalizeMapCoord(position.m_positionX);
                     Acore::NormalizeMapCoord(position.m_positionY);
+                    return position;
                 }
-                else
-                    position = player->GetNearPosition(distance, 0);
+                return player->GetNearPosition(distance, 0);
+            };
+            Position const patch = place(6.2f);
+            player->CastSpell(patch.GetPositionX(), patch.GetPositionY(), patch.GetPositionZ(), 556503, true);
+            for (uint32 index = 0; index < 3; ++index)
+            {
+                Position const position = place(2.2f + 4.0f * index);
                 State(player).scheduler.Schedule(
                     Milliseconds(index * 300), [guid, position, map, phase, bonus](TaskContext) {
                         Player* player = ObjectAccessor::FindPlayer(guid);
@@ -486,8 +499,6 @@ class spell_ascension_felsworn_ability : public SpellScript
                             player->CastSpell(position.GetPositionX(), position.GetPositionY(), position.GetPositionZ(),
                                               712399, true);
                             State(player).spenderCrit = previous;
-                            player->CastSpell(position.GetPositionX(), position.GetPositionY(), position.GetPositionZ(),
-                                              556503, true);
                         }
                     });
             }

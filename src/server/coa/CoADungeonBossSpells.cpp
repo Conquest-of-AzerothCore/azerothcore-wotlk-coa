@@ -27,6 +27,8 @@
 #include "Player.h"
 #include "AllSpellScript.h"
 #include "UnitScript.h"
+#include <array>
+#include <algorithm>
 #include <limits>
 #include <memory>
 #include <mutex>
@@ -41,6 +43,8 @@ namespace
     constexpr uint32 SpellKrastinovGhoulishPotion = 92624;
     constexpr uint32 SpellNoxxionToxicVolley = 2100914;
     constexpr uint32 NoxxionToxicVolleyStacks = 3;
+    constexpr uint32 SpellMassiveFireNovaFirst = 2102516;
+    constexpr uint32 SpellMassiveFireNovaLast = 2102519;
 
     constexpr uint32 SpellTorrent = 2102687;
 
@@ -561,6 +565,8 @@ public:
             info->Effects[EFFECT_1].DieSides = 0;
         if (info->Id == SpellNoxxionToxicVolley)
             info->StackAmount = NoxxionToxicVolleyStacks;
+        if (info->Id >= SpellMassiveFireNovaFirst && info->Id <= SpellMassiveFireNovaLast)
+            info->PreventionType = SPELL_PREVENTION_TYPE_NONE;
         if (auto const radius = _radius.find(info->Id); radius != _radius.end())
             if (SpellRadiusEntry const* entry = sSpellRadiusStore.LookupEntry(radius->second))
                 for (SpellEffectInfo& effect : info->Effects)
@@ -806,6 +812,25 @@ private:
     }
 };
 
+class CoAUninterruptibleBossCasts final : public GlobalScript
+{
+public:
+    CoAUninterruptibleBossCasts()
+        : GlobalScript("CoAUninterruptibleBossCasts", { GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR }) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (!info || info->PreventionType != SPELL_PREVENTION_TYPE_SILENCE)
+            return;
+        if (std::find(Spells.begin(), Spells.end(), info->Id) != Spells.end())
+            info->PreventionType = SPELL_PREVENTION_TYPE_NONE;
+    }
+
+private:
+    static constexpr std::array<uint32, 16> Spells = { 3131, 17366, 20294, 22478, 22662, 92573, 376819, 2100205,
+        2100372, 2102192, 2102214, 2102506, 2102527, 2102745, 2102771, 2102830 };
+};
+
 void AddSC_CoADungeonBossSpells()
 {
     RegisterSpellScriptWithArgs(spell_coa_cone_locked_at_cast_start, "spell_coa_petrifying_gaze", 1200u);
@@ -827,4 +852,5 @@ void AddSC_CoADungeonBossSpells()
     RegisterSpellScript(spell_coa_mothers_milk_spray);
     RegisterSpellScript(spell_coa_mothers_milk_debuff);
     new CoADungeonBossSpellReach();
+    new CoAUninterruptibleBossCasts();
 }

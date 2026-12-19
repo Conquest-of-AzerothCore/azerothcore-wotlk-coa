@@ -50,6 +50,7 @@ bool Extra(SpellInfo const* info)
         case 681392:
         case 681489:
         case 567570:
+        case 562030:
         case 680532:
         case 807262:
         case 802850:
@@ -92,12 +93,14 @@ void CarryDamage(Unit* caster, Unit* target, uint32 id, uint64 amount)
 
 void StrikeShadowRage(Unit* attacker, AuraEffect* rage, Unit* target)
 {
+    if (!rage)
+        return;
     Player* caster = Owner(rage->GetCaster());
     if (!caster)
         return;
     int32 value = rage->GetAmount() + int32(caster->GetTotalAttackPowerValue(RANGED_ATTACK) * 0.15f);
     attacker->CastCustomSpell(567570, SPELLVALUE_BASE_POINT0, value, target, TRIGGERED_FULL_MASK, nullptr, rage,
-                              caster->GetGUID());
+                              attacker->GetGUID());
 }
 
 void CleaveShadowRage(Unit* hound, Unit* target, ProcEventInfo& event)
@@ -435,18 +438,20 @@ class aura_ascension_witch_hunter_event : public AuraScript
                 break;
             case 562027:
             case 570726:
-                if (Unit* caster = GetCaster())
+                if (GetCaster())
                     for (Unit* target : Nearby(other, 5.0f))
                         if (target != other && owner->IsValidAttackTarget(target))
                         {
-                            int32 cleaveDamage = damage
-                                ? std::max<int32>(1, int32(std::llround(double(damage) *
+                            uint32 cleaveBase = damage;
+                            if (cleaveBase && (event.GetHitMask() & PROC_HIT_CRITICAL))
+                                cleaveBase = std::max<uint32>(1, (cleaveBase + 1) / 2);
+                            int32 cleaveDamage = cleaveBase
+                                ? std::max<int32>(1, int32(std::llround(double(cleaveBase) *
                                     double(AscensionBattlegroundCombat::UnscaledFactor(
-                                        owner, target, sSpellMgr->GetSpellInfo(567570), false)))))
+                                        owner, target, sSpellMgr->GetSpellInfo(562030), false)))))
                                 : 0;
-                            owner->CastCustomSpell(567570, SPELLVALUE_BASE_POINT0, cleaveDamage, target,
-                                                   TRIGGERED_FULL_MASK, nullptr, GetEffect(EFFECT_0),
-                                                   caster->GetGUID());
+                            owner->CastCustomSpell(562030, SPELLVALUE_BASE_POINT0, cleaveDamage, target,
+                                                   TRIGGERED_FULL_MASK, nullptr, GetEffect(EFFECT_0), owner->GetGUID());
                             CleaveShadowRage(owner, target, event);
                             break;
                         }

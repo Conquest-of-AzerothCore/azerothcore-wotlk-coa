@@ -50,6 +50,9 @@ constexpr float SACK_TREE_OFFSET = 8.0f;
 constexpr uint32 SACKS_PER_TREE = 4;
 constexpr float BOMB_BOT_TREE_OFFSET = 4.0f;
 constexpr float WINTERS_WEIGHT_PCT = 35.0f;
+constexpr uint32 BLIZZARD_ZONE_MS = 8000;
+constexpr uint32 BLIZZARD_ICE_MS = 1000;
+constexpr uint32 BLIZZARD_ICE_CASTS = BLIZZARD_ZONE_MS / BLIZZARD_ICE_MS - 1;
 constexpr float PULL_FLOOR_PCT = 95.0f;
 constexpr float REINDEER_HEALTH_PCT = 5.0f;
 constexpr uint32 AUTO_PULL_MS = 10000;
@@ -129,15 +132,14 @@ struct boss_winter_veil_greench : public ScriptedAI
     ~boss_winter_veil_greench() override
     {
         EndCombatLog(false);
-        if (Active().guid == me->GetGUID())
-            Active() = ActiveBoss();
+        Active().ClearIf(me->GetGUID());
     }
 
     void InitializeAI() override
     {
         _settings = LoadSettings();
         ApplyMaxHealth(_settings.baseHealth, true);
-        Active() = ActiveBoss{ me->GetGUID(), me->GetMapId() };
+        Active().Set(ActiveBoss{ me->GetGUID(), me->GetMapId() });
         ScriptedAI::InitializeAI();
     }
 
@@ -260,7 +262,7 @@ struct boss_winter_veil_greench : public ScriptedAI
     {
         if (attacker)
             if (Player* player = attacker->GetCharmerOrOwnerPlayerOrPlayerItself())
-                _participants.OnDamage(player->GetGUID());
+                _participants.OnHelp(player->GetGUID());
 
         uint32 floor = 0;
         switch (_phase)
@@ -313,6 +315,8 @@ struct boss_winter_veil_greench : public ScriptedAI
     {
         if (id == DATA_SLEIGH_WRECK)
             _wreckGuid = guid;
+        else if (id == DATA_HEALER && _phase != PHASE_PATROL && _phase != PHASE_DONE)
+            _participants.OnHelp(guid);
     }
 
     void DoAction(int32 action) override
@@ -737,8 +741,12 @@ private:
                         me->EngageWithTarget(player);
                     uint32 const zones = CoAGreench::BlizzardZones(_participants.PeakCount(), _settings.minPlayers);
                     for (Unit* target : RandomPlayers(zones, Tanks()))
-                        me->CastSpell(target, SPELL_BLIZZARD, true);
-                    _events.Repeat(8s);
+                    {
+                        Position const spot = target->GetPosition();
+                        if (me->CastSpell(target, SPELL_BLIZZARD, true) == SPELL_CAST_OK)
+                            me->SummonCreature(NPC_BLIZZARD_RING, spot, TEMPSUMMON_TIMED_DESPAWN, BLIZZARD_ZONE_MS);
+                    }
+                    _events.Repeat(Milliseconds(2 * BLIZZARD_ZONE_MS));
                     break;
                 }
                 case EVENT_PRESENT_BOMBS:
@@ -1208,6 +1216,34 @@ private:
     ObjectGuid _wrapped;
 };
 
+struct npc_greench_blizzard_ring : public ScriptedAI
+{
+    explicit npc_greench_blizzard_ring(Creature* creature) : ScriptedAI(creature) { }
+
+    void InitializeAI() override
+    {
+        me->SetReactState(REACT_PASSIVE);
+        ScriptedAI::InitializeAI();
+        scheduler.Schedule(Milliseconds(BLIZZARD_ICE_MS), [this](TaskContext context)
+        {
+            me->CastSpell(me->GetPositionX(), me->GetPositionY(), me->GetPositionZ(), SPELL_BLIZZARD_ICE, true);
+            if (context.GetRepeatCounter() + 1 < BLIZZARD_ICE_CASTS)
+                context.Repeat();
+        });
+    }
+
+    void UpdateAI(uint32 diff) override
+    {
+        _lived += diff;
+        if (_lived >= BLIZZARD_ZONE_MS)
+            return;
+        scheduler.Update(diff);
+    }
+
+private:
+    uint32 _lived = 0;
+};
+
 struct npc_greench_present_bomb : public ScriptedAI
 {
     explicit npc_greench_present_bomb(Creature* creature) : ScriptedAI(creature) { }
@@ -1261,5 +1297,6 @@ void AddSC_CoAWinterVeilGreenchBoss()
 {
     RegisterCreatureAI(boss_winter_veil_greench);
     RegisterCreatureAI(npc_greench_wrapped_present);
+    RegisterCreatureAI(npc_greench_blizzard_ring);
     RegisterCreatureAI(npc_greench_present_bomb);
 }

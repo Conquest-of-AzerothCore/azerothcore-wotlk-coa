@@ -1034,14 +1034,14 @@
       "300723 effect_value e2 #0",
       "300723 behaviour_metric_delta holy_damage",
       "300723 behaviour_metric_delta holy_damage_control",
-      "300723 behaviour_hit_ratio fire_damage"
+      "300723 behaviour_metric_delta fire_damage"
     ],
     "kind": "claim",
-    "reason": "Owner ruling O-19 (Q-sc-9, option b, 2026-11-22), replacing the earlier hold: the tooltip's Holy and Fire spell damage increase is the +30% Holy and Fire damage the server applies, and the Intellect-based effect is only for the spell hit rating (clause 66). Owner's words: \"On conserve +30% de spell damage pour le feu et le sacr\u00e9. Le buff qui prend l'intelligence en compte n'est que pour le taux de toucher\". Expected value: x1.30 of the Holy and Fire hit (the ruling's 30%, not a measured value). The server rewrite at load (AscensionSunClericContracts.cpp:185-186, aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, 30, Holy|Fire) is the ruled behaviour; no change. Counted on the b9d arms: base pair 10 (20261122-113024 / 20261122-115522, build fd0671597bc3), holy_damage, holy_damage_control and fire_damage hit_ratio and the effect_value e2 read ok in both runs, no flip, control arm holy_damage_control. Reference search 2026-11-22 (guide section 4): bindmysoul, coabuildhub and ascension-data carry the same tooltip text and none states a damage percent or a share of Intellect; nothing found beyond the ruling.",
+    "reason": "Sun Cleric ADR 0046 (2026-12-19, superseding owner ruling O-19): restored native Spell.dbc Effect[2] aura 174 (SPELL_AURA_MOD_SPELL_DAMAGE_OF_STAT_PERCENT, +30% of Intellect as Holy and Fire spell power). Measured via spell_power on Holy (school 1), Fire (school 2), and Nature control (school 3) with Intellect fixture 48100.",
     "text_source": {
       "basis": "owner_ruling",
       "spell": 300723,
-      "ruling": "O-19 (Q-sc-9, option b, 2026-11-22): Struck by the Sun keeps +30% Holy and Fire spell damage; the Intellect buff is only for the hit rating"
+      "ruling": "Sun Cleric ADR 0046 (2026-12-19, superseding O-19): Struck by the Sun uses native aura 174 (+30% Intellect as Holy/Fire SP)"
     }
   },
   {
@@ -1509,13 +1509,13 @@
         ]
       },
       {
-        "claim": "plus the spell power coefficient 0.765222",
+        "claim": "plus the spell power coefficient 1.0 (ADR 0046; DBC tooltip reads 0.765222)",
         "labels": [
           "554406 behaviour_metric_delta damage_sp"
         ]
       }
     ],
-    "reason": "Base roll 669..748 measured 676 and 691 at 0 spell power (ok). Before the fix the spell power term read 1.0 x 20000 (20672 and 20745 against [15973, 16053]; fix note fix-note-554406.md, row { 554406, 0, 1.0 } in AscensionSunClericData.h:81). Owner ruling O-15 (2026-11-22, Sun Cleric ADR 0026) set the eight Dawnsear rows to 0.765222: damage_sp 15976 and 15986, damage_base 683 and 718 (Pair 20261122-122552 / 20261122-122627, build 52430b34db93, server commit dcab16a08d7a, no flip). Control = the 0 spell power arm of the same pair. Reference search 2026-11-22: coa-history spell 554406: 74 SPELL_DAMAGE events in 1 log (Dawnsear 1385..7550, mean 3551 on crits, a different spell power); git log origin/main --grep 554406: #13027 (Dawn charge), #5345, #4516, none about the coefficient; the reference snapshots under ~/CoaServer/reference list the tooltip only; nothing else found. Snapshot coabuildhub (spells_master_index.json, local copy dated 2026-09-18, README trust level context) reads: rank 1 (500146) \"88 + 100% fire SP\" and rank 2 (502366) \"114+0+FireP*1\" against the installed DBC $spfi*0.765222 (500146 to 554406); the snapshot matches the server's 1.0, the installed DBC tooltip governs, and O-15 settled it for the tooltip. Pair 20261122-020146 / 20261122-020228, build 33138890, server commit e4de133c5551+, no flip."
+    "reason": "Sun Cleric ADR 0046 (2026-12-19, superseding O-15 / ADR 0026 for Dawnsear): restored Ascension live SP coefficient 1.0 across all eight Dawnsear ranks (500146, 502366..502371, 554406). Base roll 669..748; at 20000 SP: 20669..20748."
   },
   {
     "spell": 572035,
@@ -1686,7 +1686,7 @@
     "spell": 504070,
     "clause": "Increases the spell damage bonus of Dawnsear by $s1%",
     "kind": "claim",
-    "reason": "Counted pair 20261120-203153 / 20261120-203227, build 8f46b717, no flip; control arm = Grace not learned. Reference search: server DBC (Dawnsear 554406 Description coefficient 0.765222; measured level matches either 0.765222 or the server table's 1.0 inside the band); nothing else found. Pair 20261120-221023 / 20261120-221237, build 8f46b717, server commit f7f72e2668ad, no flip. dawnsear_damage_sp: Dawnsear at 20000 spell power with Grace reads 19070 and 19099 against [19034, 19114] (20% of the 0.765222 term, O-15, Sun Cleric ADR 0026); control = 554406 damage_sp at the same spell power without Grace; hit_ratio dawnsear 1.1829 and 1.1827 against 1.1831 (Pair 20261122-122552 / 20261122-122627, build 52430b34db93, server commit dcab16a08d7a, no flip).",
+    "reason": "Sun Cleric ADR 0046 (2026-12-19, superseding ADR 0026 / O-15 for Dawnsear) restores Dawnsear SP coefficient 1.0 across all eight ranks (500146, 502366 to 502371, 554406). dawnsear_damage_sp: Dawnsear at 20000 spell power with Grace reads [24669, 24748] (base [669, 748] + 20000 + 20% * 20000); hit_ratio dawnsear expected 1.1868 = (708.5 + 12000) / (708.5 + 10000) at SP 10000 (control = Grace not learned, non-critical, 823764 no resist).",
     "labels": [
       "504070 behaviour_hit_ratio dawnsear",
       "504070 behaviour_metric_delta dawnsear_damage_sp"
@@ -1699,7 +1699,7 @@
       "504070 behaviour_hit_ratio sunflare"
     ],
     "kind": "claim",
-    "reason": "Pending live re-run after Q-sc-ex-2 / Sun Cleric ADR 0045: expected updated from 1.0815 to 2.7621 = (567.5 + 1000) / 567.5 at SP = 10000 (control = Grace not learned, non-critical, 823764 no resist) after removing Sunflare 502396's hidden 0.25 SP baseline scaling so Grace Effect[1] adds +10% SP (+1000) onto Sunflare's 554..581 (mean 567.5) base damage."
+    "reason": "Sun Cleric ADR 0046 (2026-12-19, superseding Q-sc-ex-2 / Sun Cleric ADR 0045) restores Sunflare 502396 SP coefficient 2.5/3.5 (0.71428571). hit_ratio sunflare expected 1.1297 = (567.5 + 7142.8571 + 1000) / (567.5 + 7142.8571) at SP = 10000 (control = Grace not learned, non-critical, 823764 no resist)."
   },
   {
     "spell": 504248,
@@ -7318,7 +7318,7 @@
         ]
       },
       {
-        "claim": "$spfi*1.03734",
+        "claim": "spell power coefficient 2.0 (ADR 0046; DBC tooltip reads $spfi*1.03734)",
         "labels": [
           "807372 behaviour_metric_delta damage_sp"
         ]
@@ -7339,14 +7339,14 @@
         ]
       },
       {
-        "claim": "but dealing less damage with each enemy struck",
+        "claim": "equal 10-target AoE cap without per-target decay (ADR 0046; DBC tooltip reads 'but dealing less damage with each enemy struck')",
         "labels": [
           "807372 behaviour_metric_delta second_enemy",
           "807372 behaviour_metric_delta second_enemy_primary"
         ]
       }
     ],
-    "reason": "Piercing part: the count recorded before 2026-11-23 for the labels immune_fire and immune_fire_control rested on an invalid proof: the Fire Elemental 575 was never Fire immune on this server (partial school immunity is dropped from NPCs, #6786, commit 212d773dde), so the 876..941 treatment read did not discriminate and the Dawnsear control read 719 / 721 (669 on rc7), not 0; the 'second design' 500146 was Dawnsear rank 1, the same spell family. The proof now stands Divine Shield 642 (aura 39 school immunity, MiscValue 127, DurationIndex 29 = 12000 ms) on the dummy as a named set_aura fixture read present before each judged cast (before_trigger_reads, ADR 1233; absent: unmeasured): Rapture (Attributes 0x20000000) lands its tooltip damage 876..941, Dawnsear 554406 through the shield deals 0, Dawnsear without it deals 669..748 (DBC EffectBasePoints[0] 668 + irand(1, DieSides 80), SpellInfo.cpp:500-515), every read past the landing. 'and nearby enemies' and 'but dealing less damage with each enemy struck' are separate claims carried by second_enemy and second_enemy_primary, not by the immunity arms. Reference search 2026-11-20 (class entries): coa-history spell 807372 has 24 SPELL_DAMAGE events in 1 log, nothing about immunities; nothing else found."
+    "reason": "Sun Cleric ADR 0046 (2026-12-19, superseding ADR 0003 / O-5): Rapture uses Ascension live SP coefficient 2.0 (20876..20941 at +10000 SP) and standard 10-target WotLK AoE cap without 0.85^hitIndex decay (second_enemy_primary reads 876..941). Piercing proof remains Divine Shield 642."
   },
   {
     "spell": 806479,
@@ -8036,7 +8036,7 @@
       "502396 behaviour_metric_delta damage_sp0",
       "502396 behaviour_metric_delta damage_sp2000"
     ],
-    "reason": "Pending live pair run (owner ruling Q-sc-ex-2 / ADR 0045). hit_mean proves 554..581 Holy damage (mitigated 499.75 at SP = 0), and damage_sp0 + damage_sp2000 prove 0% baseline SP scaling ([554, 581] at both SP = 0 and SP = 2000)."
+    "reason": "Sun Cleric ADR 0046 (2026-12-19, superseding ADR 0045 / Q-sc-ex-2): Sunflare 502396 restores Ascension live 2.5/3.5 (0.71428571) SP coefficient (554..581 at SP 0, 1982..2010 at +2000 SP)."
   },
   {
     "spell": 502455,

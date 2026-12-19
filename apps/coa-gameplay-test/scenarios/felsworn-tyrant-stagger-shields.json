@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "name": "Tyrant Felsworn stagger ordering and absorb shield payout (ADR 0035)",
+  "contract": [
+    "Agonizing Presence 807727 must sort after active absorb shields in AbsorbAuraOrderPred so Hateforged Barrier 707527 and Tyrannical Resolve 804823 absorb incoming hits before 807727 staggers overflow.",
+    "PayStagger must pass Physical Stagger 887201 ticks through Unit::CalcAbsorbResist and DealDamageMods so shields applied after a hit absorb pending stagger ticks and report the absorbed amount in the combat log.",
+    "Tyrannical Resolve 804823 must ignore Physical Stagger 887201 ticks so staggered damage is neither double-absorbed nor counted toward Felfire Blast 804825 stacks."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 14,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "striker1",
+      "owner": "tank",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3,
+      "reaction": 1
+    },
+    {
+      "id": "striker2",
+      "owner": "tank",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "dx": 80,
+      "dy": 0,
+      "reaction": 1
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI settle", "ms": 4000 },
+    { "action": "set_health", "actor": "tank", "value": 800000, "maximum": 800000 },
+    { "action": "learn", "actor": "tank", "spell": 803478 },
+    { "action": "learn", "actor": "tank", "spell": 707527 },
+    { "action": "set_aura", "label": "Apply Agonizing Presence BEFORE Hateforged Barrier", "actor": "tank", "spell": 807727, "stacks": 1 },
+    { "action": "assert", "actor": "tank", "metric": "aura", "spell": 801894, "equals": 1, "within_ms": 3000 },
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "tank", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "tank", "spell": 707527, "target": "tank" },
+    { "action": "assert", "actor": "tank", "metric": "aura", "spell": 707527, "equals": 1, "within_ms": 1000 },
+    { "action": "snapshot", "actor": "tank", "metric": "aura_amount", "spell": 707527, "effect": 0, "save_as": "barrier_initial" },
+    { "action": "attack", "actor": "tank", "target": "striker1" },
+    {
+      "action": "assert",
+      "label": "Phase 1: Hateforged Barrier absorbs incoming monster swing before Agonizing Presence",
+      "actor": "tank",
+      "metric": "aura_amount",
+      "spell": 707527,
+      "effect": 0,
+      "relative_to": "barrier_initial",
+      "max": -1,
+      "within_ms": 10000
+    },
+    { "action": "assert", "label": "Phase 1: no Physical Stagger queued while Barrier held", "actor": "tank", "metric": "aura", "spell": 887201, "equals": 0 },
+    { "action": "assert", "label": "Phase 1: zero HP lost while Barrier held", "actor": "tank", "metric": "health", "equals": 800000 },
+
+    { "action": "set_aura", "label": "Phase 2: drop Barrier so next swing builds Physical Stagger", "actor": "tank", "spell": 707527, "stacks": 0 },
+    { "action": "assert", "actor": "tank", "metric": "aura", "spell": 887201, "equals": 1, "within_ms": 10000 },
+    { "action": "set_health", "actor": "striker1", "value": 1 },
+    { "action": "assert", "actor": "striker1", "metric": "alive", "equals": 0, "within_ms": 6000 },
+    { "action": "reset_cooldown", "actor": "tank", "spell": 707527 },
+    { "action": "set_power", "actor": "tank", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "tank", "spell": 707527, "target": "tank" },
+    { "action": "assert", "actor": "tank", "metric": "aura", "spell": 707527, "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "Phase 2: pending stagger ticks finish", "actor": "tank", "metric": "aura", "spell": 887201, "equals": 0, "within_ms": 6000 },
+    {
+      "action": "assert",
+      "label": "Phase 2: Barrier absorbed pending Physical Stagger ticks",
+      "actor": "tank",
+      "metric": "spell_absorb_total",
+      "spell": 887201,
+      "target": "tank",
+      "min": 1
+    },
+
+    { "action": "set_aura", "label": "Phase 3: drop Barrier before Tyrannical Resolve test", "actor": "tank", "spell": 707527, "stacks": 0 },
+    { "action": "set_health", "actor": "tank", "value": 800000, "maximum": 800000 },
+    { "action": "learn", "actor": "tank", "spell": 804823 },
+    { "action": "cast", "actor": "tank", "spell": 804823, "target": "tank" },
+    { "action": "assert", "actor": "tank", "metric": "aura", "spell": 804823, "equals": 1, "within_ms": 1000 },
+    { "action": "snapshot", "actor": "tank", "metric": "health", "save_as": "p3_hp" },
+    { "action": "snapshot", "actor": "tank", "metric": "melee_attacks_taken", "target": "striker2", "victim_state": 1, "save_as": "p3_hits_start" },
+    { "action": "teleport", "actor": "tank", "map": 0, "x": -8872.95, "y": -132.493, "z": 83.5312, "o": 0 },
+    { "action": "attack", "actor": "tank", "target": "striker2" },
+    {
+      "action": "assert",
+      "label": "Phase 3: wait for at least one hit absorbed by Tyrannical Resolve",
+      "actor": "tank",
+      "metric": "aura_script_value",
+      "spell": 804823,
+      "key": 804823,
+      "min": 1,
+      "within_ms": 10000
+    },
+    { "action": "set_health", "actor": "striker2", "value": 1 },
+    { "action": "assert", "actor": "striker2", "metric": "alive", "equals": 0, "within_ms": 6000 },
+    { "action": "assert", "label": "Phase 3: wait for Physical Stagger ticks to finish", "actor": "tank", "metric": "aura", "spell": 887201, "equals": 0, "within_ms": 6000 },
+    { "action": "snapshot", "actor": "tank", "metric": "melee_attacks_taken", "target": "striker2", "victim_state": 1, "relative_to": "p3_hits_start", "save_as": "p3_hits" },
+    {
+      "action": "assert",
+      "label": "Phase 3: Tyrannical Resolve did not count Physical Stagger ticks as extra hits",
+      "actor": "tank",
+      "metric": "aura_script_value",
+      "spell": 804823,
+      "key": 804823,
+      "ratio_to": "p3_hits",
+      "equals": 1
+    },
+    { "action": "snapshot", "actor": "tank", "metric": "health", "relative_to": "p3_hp", "save_as": "p3_hp_lost" },
+    {
+      "action": "assert",
+      "label": "Phase 3: Resolve absorbed 50% and player lost 50% total (no double-absorb)",
+      "actor": "tank",
+      "metric": "aura_script_value",
+      "spell": 804823,
+      "key": 804824,
+      "ratio_to": "p3_hp_lost",
+      "min": -1.02,
+      "max": -0.98
+    }
+  ]
+}

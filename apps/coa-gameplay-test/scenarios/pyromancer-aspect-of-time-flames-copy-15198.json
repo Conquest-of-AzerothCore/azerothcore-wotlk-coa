@@ -10,9 +10,9 @@
     "the copies of Flames of Neltharion. The server cast 503864 for every copy. A SPELLMOD_CHANCE_OF_SUCCESS mutant",
     "of +300% on 504750 raises the 33% roll to 132%, clamped to 100%, so the chain always runs its 4 hits (no coin",
     "flip, as pyromancer-aspect-of-time-chain-13732). Discriminating: one Flames of Neltharion 572622 hit on the",
-    "dummy gives 4 hits of 504751 and none of 503864, and the four total 0.45 + 0.45^2 + 0.45^3 + 0.45^4 (about",
-    "0.785) of it, the values the class entries measured on 503864. Control: one Echo of Nozdormu 567590 hit still",
-    "gives 4 hits of 503864 and none of 504751. Before the fix the Flames of Neltharion cast gave 4 hits of 503864",
+    "dummy gives 4 hits of 504751 and none of 503864, and the four total 0.45 + 3 * 0.45^2 (1.0575) of it,",
+    "matching Ascension Live's 3-secondary-aura pool. Control: one Echo of Nozdormu 567590 hit still",
+    "gives 4 hits of 503864 totalling 1.0575 of it and none of 504751. Before the fix the Flames of Neltharion cast gave 4 hits of 503864",
     "and none of 504751."
   ],
   "timeout_ms": 90000,
@@ -227,6 +227,26 @@
     },
     {
       "action": "snapshot",
+      "label": "The Echo of Nozdormu hit",
+      "actor": "pyro",
+      "metric": "spell_damage_total",
+      "spell": 567590,
+      "target": "dummy",
+      "save_as": "echo"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: The 4 Echo copies total 0.45 + 3 * 0.45^2 (1.0575) of the Echo hit",
+      "actor": "pyro",
+      "metric": "spell_damage_total",
+      "spell": 503864,
+      "target": "dummy",
+      "ratio_to": "echo",
+      "min": 1.03,
+      "max": 1.08
+    },
+    {
+      "action": "snapshot",
       "label": "The Flames of Neltharion hit",
       "actor": "pyro",
       "metric": "spell_damage_total",
@@ -236,14 +256,14 @@
     },
     {
       "action": "assert",
-      "label": "The 4 copies total 0.45 + 0.45^2 + 0.45^3 + 0.45^4 (about 0.785) of the Flames of Neltharion hit",
+      "label": "The 4 copies total 0.45 + 3 * 0.45^2 (1.0575) of the Flames of Neltharion hit",
       "actor": "pyro",
       "metric": "spell_damage_total",
       "spell": 504751,
       "target": "dummy",
       "ratio_to": "flames",
-      "min": 0.77,
-      "max": 0.8
+      "min": 1.03,
+      "max": 1.08
     }
   ]
 }

@@ -63,11 +63,10 @@ bool Select(uint32 id, SpellInfo const* info)
         case 800601: return Named(info, 800357);
         case 503691: return Gavel(info);
         case 807299: case 804631: return Named(info, 500146);
-        case 301265: return info && info->SpellFamilyName == 33 && info->DmgClass == SPELL_DAMAGE_CLASS_MAGIC;
+        case 301265: return info && info->SpellFamilyName == 33 && info->DmgClass == SPELL_DAMAGE_CLASS_MAGIC &&
+            info->CalcCastTime() > 0;
         case 301242: return Any(info, {800357, 500143, 500141, 800231});
         case 803238: return info && info->Id == 504764;
-        case 807061: return Named(info, 806477);
-        case 807077: return Named(info, 500154);
         default: return false;
     }
 }
@@ -125,21 +124,27 @@ void SpendDawn(Player* player, Spell* spell, SpellInfo const* info)
         return;
     spell->m_appliedMods.erase(dawn);
     spell->SetScriptValue(DawnCast, 1);
-    if (!State(player).timers.HasTimeUntilEvent(Dawn))
+    bool const radiantFlameTick = Named(info, RadiantFlame) || info->Id == RadiantFlameTick;
+    if (radiantFlameTick || !State(player).timers.HasTimeUntilEvent(Dawn))
     {
         spell->SetScriptValue(Dawn, 1);
-        State(player).timers.ScheduleEvent(Dawn, 1s);
+        if (!radiantFlameTick)
+            State(player).timers.ScheduleEvent(Dawn, 1s);
     }
     if (AuraEffect* choice = dawn->GetEffect(EFFECT_0); choice && choice->GetAmount() &&
         (player->HasSpell(92135) || player->HasAura(92135)))
     {
         uint32 school = info->SchoolMask & (SPELL_SCHOOL_MASK_HOLY | SPELL_SCHOOL_MASK_FIRE);
-        if (school)
+        bool const canSunrise = (school & SPELL_SCHOOL_MASK_HOLY) && !player->HasAura(SunriseLockout);
+        bool const canSunset = (school & SPELL_SCHOOL_MASK_FIRE) && !player->HasAura(SunsetLockout);
+        if (canSunrise || canSunset)
         {
             choice->SetAmount(0);
-            bool fire = school == SPELL_SCHOOL_MASK_FIRE;
+            bool const fire = canSunset && !canSunrise;
             player->RemoveAurasDueToSpell(fire ? Sunrise : Sunset);
+            player->RemoveAurasDueToSpell(fire ? SunriseLockout : SunsetLockout);
             Cast(player, player, fire ? Sunset : Sunrise);
+            Cast(player, player, fire ? SunsetLockout : SunriseLockout);
             if (player->HasAura(300360))
                 Cast(player, player, 301265);
         }
@@ -215,6 +220,13 @@ public:
             else if (Aura* sunslam = SunslamAura(player, spell))
                 for (uint32 key : {Dawn,DawnCast})
                     spell->SetScriptValue(key,sunslam->GetScriptValue(key));
+            if (((player->HasAura(Dawn) || State(player).dawnEvent) &&
+                (info->Id == SolarFlare || Named(info, 500146))) ||
+                (player->HasAura(Dawn) && info->Id == 800038))
+            {
+                spell->SetScriptValue(DawnCast, 1);
+                spell->SetScriptValue(Dawn, 1);
+            }
             return;
         }
         if (Named(info, 800617) && player->HasAura(HolyForm) && player->HasAura(HeavensAppraisal))
@@ -240,9 +252,11 @@ public:
                     if (!aura->GetScriptValue(SolarPower))
                         aura->SetScriptValue(SolarPower, ++State(player).sequence);
                     spell->SetScriptValue(id, aura->GetScriptValue(SolarPower));
-                    if (id == 807061 || id == 807077)
-                        spell->SetScriptValue(id + 1, aura->GetStackAmount());
                 }
+        for (auto [marker, root] : {std::pair(807061u, 806477u), std::pair(807077u, 500154u)})
+            if (Named(info, root))
+                if (Aura* aura = player->GetAura(marker))
+                    spell->SetScriptValue(marker + 1, aura->GetStackAmount());
         if (info->Id == DawnCast || !Useful(info) || Named(info, RadiantFlame))
             return;
         SpendDawn(player, spell, info);
@@ -466,8 +480,9 @@ public:
                 Cast(player, target, 807175);
             }
             for (auto [marker, root, copy] : {std::tuple(807061u,806477u,807078u), std::tuple(807077u,500154u,807215u)})
-                if (damage && Named(info, root) && spell->GetScriptValue(marker))
-                    Copy(player, target, copy, CalculatePct(damage, Amount(marker) * spell->GetScriptValue(marker + 1)));
+                if (damage && Named(info, root))
+                    if (uint64 stacks = spell->GetScriptValue(marker + 1))
+                        Copy(player, target, copy, CalculatePct(damage, Amount(marker) * stacks));
         }
         State(player).event = old;
         State(player).dawnEvent = oldDawn;
@@ -538,7 +553,6 @@ class spell_ascension_sun_cleric_ability : public SpellScript
 {
     PrepareSpellScript(spell_ascension_sun_cleric_ability);
     bool done = false;
-    uint32 hitIndex = 0;
     uint32 targetCount = 1;
     void CountTargets(std::list<WorldObject*>& targets)
     {
@@ -622,8 +636,6 @@ class spell_ascension_sun_cleric_ability : public SpellScript
     }
     void Hit()
     {
-        if (Owner(GetCaster()) && Named(GetSpellInfo(), 806477))
-            SetHitDamage(int32(GetHitDamage() * std::pow(.85f, float(hitIndex++))));
         if (Owner(GetCaster()) && GetSpellInfo()->Id == 570187)
             SetHitDamage(GetHitDamage() / int32(targetCount));
     }
