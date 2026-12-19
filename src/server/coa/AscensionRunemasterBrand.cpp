@@ -32,9 +32,6 @@ constexpr uint32 SPELL_ICE_ENGRAVING = 653266;
 constexpr uint32 SPELL_ICE_ENGRAVING_STRIKE = 653217;
 constexpr uint32 SPELL_ARCANE_ENGRAVING = 653267;
 constexpr uint32 SPELL_ARCANE_ENGRAVING_MARK = 653263;
-constexpr uint32 SPELL_AIR_ENGRAVING_REPLICA = 653225;
-constexpr uint32 SPELL_WATER_ENGRAVING_PROC = 653216;
-constexpr uint32 SPELL_EARTH_ENGRAVING_PROC = 653221;
 
 struct WeaponEngraving
 {
@@ -314,9 +311,6 @@ void ApplyFrigidFusionContracts(SpellInfo* info)
     }
 }
 
-constexpr uint32 HandBoundEngravings[] = {SPELL_FIRE_ENGRAVING, SPELL_ICE_ENGRAVING, SPELL_AIR_ENGRAVING_REPLICA,
-    SPELL_WATER_ENGRAVING_PROC, SPELL_ARCANE_ENGRAVING, SPELL_EARTH_ENGRAVING_PROC};
-
 enum class WeaponHand
 {
     Main,
@@ -367,12 +361,11 @@ WeaponHand OtherHand(WeaponHand hand)
     return hand == WeaponHand::Main ? WeaponHand::Off : WeaponHand::Main;
 }
 
-bool HasEngravingOnHand(Player const* player, WeaponHand hand)
+bool HasSameEngravingOnHand(Player const* player, uint32 engraving, WeaponHand hand)
 {
     ObjectGuid const weapon = EquippedWeaponGuid(player,
         hand == WeaponHand::Main ? EQUIPMENT_SLOT_MAINHAND : EQUIPMENT_SLOT_OFFHAND);
-    return weapon && std::any_of(std::begin(HandBoundEngravings), std::end(HandBoundEngravings),
-        [player, weapon](uint32 engraving) { return player->GetAura(engraving, player->GetGUID(), weapon); });
+    return weapon && player->GetAura(engraving, player->GetGUID(), weapon);
 }
 
 struct EngravingDraw
@@ -430,7 +423,7 @@ bool RunemasterEngravingRollsForDamageHand(Aura const* engraving, ProcEventInfo&
         return true;
     WeaponHand const damageHand = HandOfDamage(eventInfo);
     if (damageHand == WeaponHand::None)
-        return !HasEngravingOnHand(player, OtherHand(engravedHand)) ||
+        return !HasSameEngravingOnHand(player, engraving->GetId(), OtherHand(engravedHand)) ||
             DrawnEngravingHand(player, eventInfo) == engravedHand;
     return damageHand == engravedHand;
 }

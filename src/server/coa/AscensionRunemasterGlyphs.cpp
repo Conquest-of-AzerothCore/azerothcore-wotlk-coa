@@ -8,6 +8,7 @@
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
+#include <algorithm>
 #include <array>
 
 namespace
@@ -36,6 +37,7 @@ constexpr uint32 SPELL_PRIMORDIAL_SALVOS = 800752;
 constexpr uint32 SPELL_FROST_SALVO = 800730;
 constexpr uint32 SPELL_FLAME_SALVO = 800729;
 constexpr uint32 SPELL_ARCANE_SALVO = 800731;
+constexpr std::array<uint32, 3> GlyphCarriers = {SPELL_FROST_GLYPH, SPELL_FLAME_GLYPH, SPELL_ARCANE_GLYPH};
 
 void LaunchPrimordialSalvo(Unit* caster, Unit* target, uint32 salvo)
 {
@@ -107,6 +109,20 @@ class spell_ascension_runemaster_glyph_cast : public SpellScript
         return IsRunemaster(GetCaster()) && !GetSpell()->IsTriggered();
     }
 
+    void ConsumeGlyphs()
+    {
+        if (!IsGlyphReleaser(GetSpellInfo()->Id))
+            return;
+
+        Unit* caster = GetCaster();
+        for (std::size_t i = 0; i < GlyphCarriers.size(); ++i)
+        {
+            _consumed[i] = caster->HasAura(GlyphCarriers[i], caster->GetGUID());
+            if (_consumed[i])
+                caster->RemoveAurasDueToSpell(GlyphCarriers[i], caster->GetGUID());
+        }
+    }
+
     void AfterSuccessfulCast()
     {
         Unit* caster = GetCaster();
@@ -114,7 +130,7 @@ class spell_ascension_runemaster_glyph_cast : public SpellScript
         if (IsGlyphGenerator(id))
             GenerateGlyph(caster);
         else if (id == SPELL_GLYPHIC_OVERLOAD && caster->HasAura(id, caster->GetGUID()))
-            for (uint32 glyph : {SPELL_FROST_GLYPH, SPELL_FLAME_GLYPH, SPELL_ARCANE_GLYPH})
+            for (uint32 glyph : GlyphCarriers)
                 caster->CastSpell(caster, glyph, TRIGGERED_FULL_MASK);
 
         if (IsThaumaturgy(id) && caster->HasAura(SPELL_PHASE_RUSH_PASSIVE))
@@ -135,21 +151,10 @@ class spell_ascension_runemaster_glyph_cast : public SpellScript
             return;
         _released = true;
 
-        std::array<uint32, 3> const carriers = {SPELL_FROST_GLYPH, SPELL_FLAME_GLYPH, SPELL_ARCANE_GLYPH};
         std::array<uint32, 3> const helpers = {SPELL_UNLEASHED_FROST, SPELL_UNLEASHED_FLAME, SPELL_UNLEASHED_ARCANE};
         std::array<uint32, 3> const salvos = {SPELL_FROST_SALVO, SPELL_FLAME_SALVO, SPELL_ARCANE_SALVO};
-        std::array<bool, 3> active = {};
-        bool any = false;
-        for (std::size_t i = 0; i < carriers.size(); ++i)
-        {
-            active[i] = caster->HasAura(carriers[i], caster->GetGUID());
-            any = any || active[i];
-            if (active[i])
-                caster->RemoveAurasDueToSpell(carriers[i], caster->GetGUID());
-        }
-
-        for (std::size_t i = 0; i < carriers.size(); ++i)
-            if (active[i])
+        for (std::size_t i = 0; i < GlyphCarriers.size(); ++i)
+            if (_consumed[i])
             {
                 caster->CastSpell(target, helpers[i], TRIGGERED_FULL_MASK);
                 LaunchPrimordialSalvo(caster, target, salvos[i]);
@@ -157,17 +162,19 @@ class spell_ascension_runemaster_glyph_cast : public SpellScript
                     caster->CastSpell(caster, SPELL_SCROLL_BUFF, TRIGGERED_FULL_MASK);
             }
 
-        if (any)
+        if (std::find(_consumed.begin(), _consumed.end(), true) != _consumed.end())
             caster->RemoveAurasDueToSpell(SPELL_GLYPHIC_OVERLOAD, caster->GetGUID());
     }
 
     void Register() override
     {
+        OnCast += SpellCastFn(spell_ascension_runemaster_glyph_cast::ConsumeGlyphs);
         AfterCast += SpellCastFn(spell_ascension_runemaster_glyph_cast::AfterSuccessfulCast);
         AfterHit += SpellHitFn(spell_ascension_runemaster_glyph_cast::AfterSuccessfulHit);
     }
 
     bool _released = false;
+    std::array<bool, 3> _consumed = {};
 };
 
 class spell_ascension_runemaster_runic_obliteration_glyph : public SpellScript
