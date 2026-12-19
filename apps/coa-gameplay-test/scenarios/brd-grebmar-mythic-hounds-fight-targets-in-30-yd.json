@@ -4,7 +4,7 @@
   "contract": [
     "Mythic Houndmaster Grebmar (9319) sent his bloodhounds (Bloodhound's Scent 9985126) at any two non-tanks within",
     "100 yd, in combat or not. Now he picks only players in combat with him and within 30 yd of him. Over three hound",
-    "waves the player in the fight next to him is picked; one in the fight 90 yd away and one next to him who never",
+    "waves the player in the fight next to him is picked; one in the fight 90 yd away (checked while still in the fight) and one next to him who never",
     "joined the fight are not. Needs CoA.Mythic.ExtraAbilities.Enable = 1."
   ],
   "timeout_ms": 150000,
@@ -230,15 +230,28 @@
     },
     {
       "action": "wait",
-      "label": "Three hound waves (8 s, 28 s, 48 s)",
-      "ms": 52000
+      "label": "First hound wave at 8 s",
+      "ms": 10000
     },
     {
       "action": "assert",
-      "label": "CONTROL: far is still in combat",
+      "label": "CONTROL: far is still in the fight after the first wave",
       "actor": "far",
       "metric": "combat",
       "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "No hound went for the player in the fight 90 yd away in the first wave",
+      "actor": "far",
+      "metric": "aura_apply_count",
+      "spell": 9985126,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Two more hound waves (28 s, 48 s)",
+      "ms": 42000
     },
     {
       "action": "assert",
