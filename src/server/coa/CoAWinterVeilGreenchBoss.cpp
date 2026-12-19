@@ -1235,8 +1235,14 @@ struct npc_greench_blizzard_ring : public ScriptedAI
 
     void UpdateAI(uint32 diff) override
     {
+        _lived += diff;
+        if (_lived >= BLIZZARD_ZONE_MS)
+            return;
         scheduler.Update(diff);
     }
+
+private:
+    uint32 _lived = 0;
 };
 
 struct npc_greench_present_bomb : public ScriptedAI

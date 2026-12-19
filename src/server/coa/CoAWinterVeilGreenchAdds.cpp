@@ -481,6 +481,8 @@ public:
         Player* player = healer->GetCharmerOrOwnerPlayerOrPlayerItself();
         if (!player || !receiver->IsPlayer() || receiver->GetCharmerOrOwnerPlayerOrPlayerItself() == player)
             return;
+        if (healer->GetZoneId() != CoAGreench::WinterspringZone)
+            return;
         ActiveBoss const active = Active();
         if (!active.guid || healer->GetMapId() != active.mapId)
             return;
