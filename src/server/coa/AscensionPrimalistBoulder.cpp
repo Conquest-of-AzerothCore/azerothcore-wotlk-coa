@@ -84,13 +84,23 @@ class spell_ascension_boulder_dash_damage : public SpellScript
         for (TargetInfo const& entry : *targets)
             if ((entry.effectMask & (1u << EFFECT_0)) != 0)
                 ++enemyCount;
-        if (enemyCount <= BoulderDashAoECap)
-            return;
         uint32 const uniqueTargets = uint32(targets->size());
-        int64 scaled = int64(damage) * BoulderDashAoECap;
-        if (GetCaster() && GetCaster()->IsPlayer() && uniqueTargets > 10)
-            scaled = (scaled * int64(uniqueTargets)) / 10;
-        SetHitDamage(int32(scaled / int64(enemyCount)));
+        bool const undoCoreCap = GetCaster() && GetCaster()->IsPlayer() && uniqueTargets > 10;
+        if (!undoCoreCap && enemyCount <= BoulderDashAoECap)
+            return;
+        int64 numerator = int64(damage);
+        int64 denominator = 1;
+        if (undoCoreCap)
+        {
+            numerator *= int64(uniqueTargets);
+            denominator *= 10;
+        }
+        if (enemyCount > BoulderDashAoECap)
+        {
+            numerator *= BoulderDashAoECap;
+            denominator *= int64(enemyCount);
+        }
+        SetHitDamage(int32(numerator / denominator));
     }
 
     void Register() override

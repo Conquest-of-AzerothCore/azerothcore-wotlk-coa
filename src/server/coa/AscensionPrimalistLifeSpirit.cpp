@@ -44,7 +44,9 @@ class primalist_life_spirit_metadata : public GlobalScript
 {
 public:
     primalist_life_spirit_metadata() : GlobalScript("primalist_life_spirit_metadata",
-        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
+        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR})
+    {
+    }
 
     void OnLoadSpellCustomAttr(SpellInfo* info) override
     {
