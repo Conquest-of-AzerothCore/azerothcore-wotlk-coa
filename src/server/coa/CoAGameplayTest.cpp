@@ -1699,6 +1699,7 @@ struct Actor
     std::map<uint32, uint32> clientAttributes;
     std::map<uint32, uint32> clientSpellTargets;
     std::map<uint32, int32> spellStartUnitTarget;
+    std::map<uint32, int64> spellStartMechanicImmunity;
     std::map<uint32, uint32> questQueryFlags;
     std::map<uint32, uint32> questQueryFirstChoiceItem;
     std::map<uint32, std::string> questQueryResponse;
@@ -1790,7 +1791,11 @@ void ObserveSpellStartTarget(Actor& actor, WorldPacket const& packet)
     start >> itemOrCaster.ReadAsPacked() >> caster.ReadAsPacked();
     start.read_skip<uint8>();
     start >> spell;
-    start.read_skip<uint32>();
+    uint32 castFlags;
+    start >> castFlags;
+    actor.spellStartMechanicImmunity[spell] = -1;
+    if ((castFlags & CAST_FLAG_IMMUNITY) && !(castFlags & CAST_FLAG_UNKNOWN_23) && packet.size() >= 8)
+        actor.spellStartMechanicImmunity[spell] = packet.read<uint32>(packet.size() - 4);
     start.read_skip<int32>();
     start >> targetMask;
     ObjectGuid target;
@@ -4993,6 +4998,16 @@ private:
             Actor& actor = _actors.at(step.get<std::string>("actor"));
             auto itr = actor.spellStartUnitTarget.find(step.get<uint32>("spell"));
             return itr == actor.spellStartUnitTarget.end() ? -1 : itr->second;
+        }
+        if (metric == "spell_start_mechanic_immune")
+        {
+            Actor& actor = _actors.at(step.get<std::string>("actor"));
+            auto itr = actor.spellStartMechanicImmunity.find(step.get<uint32>("spell"));
+            if (itr == actor.spellStartMechanicImmunity.end())
+                return -1;
+            if (itr->second < 0)
+                return 0;
+            return (itr->second & step.get<uint32>("mask")) != 0;
         }
         if (metric == "client_spell_targets")
         {
