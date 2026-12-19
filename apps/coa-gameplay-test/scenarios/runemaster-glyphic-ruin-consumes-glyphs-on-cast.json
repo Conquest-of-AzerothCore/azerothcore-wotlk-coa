@@ -4,14 +4,18 @@
   "contract": [
     "Glyphic Ruin 801179 (2500 ms cast, missile speed 45) unleashes the active Glyphs on its target. A Primordial",
     "Blast 800732 or Runic Obliteration 805794 (both instant) cast while the Ruin's missile is still in flight",
-    "must grant a Glyph: Frost Glyph 92152 grants Frost Glyph 520090 when none is up, Flame 705625 and Arcane",
+    "must grant Glyphs: Frost Glyph 92152 grants Frost Glyph 520090 when none is up, Flame 705625 and Arcane",
     "805727 follow in order. The Ruin now consumes the Glyphs when its cast completes (OnCast) and unleashes the",
     "consumed ones on impact; before, the Glyphs stayed up until impact, so the follow-up grant saw all three,",
     "granted nothing new, and impact then removed all three. The dummy stands 28 yards away: the missile lands",
     "about 620 ms after the cast completes, and the follow-up is cast 100 ms after it, so the mid-flight reads",
-    "(no Glyph up, no Ruin damage yet) prove the order. Spell hit rating 10000 removes misses. Each round reads",
-    "one Frost Glyph after impact and the Frost and Arcane unleash payloads 520096 and 520098 on the dummy (the",
-    "Flame payload 520097 is left out: its periodic ticks would add to its hit count)."
+    "(no Glyph up, no Ruin damage yet) prove the order. Spell hit rating 10000 removes misses. Round 1 reads one",
+    "Frost Glyph after impact from the single Primordial Blast; round 2 waits for Runic Obliteration's three",
+    "missiles 807014, each of which grants the next Glyph",
+    "(runemaster-runic-obliteration-native-replacement-6381), and reads Frost, Flame and Arcane all up after",
+    "impact (before the fix the Ruin's impact removed them). Both rounds also read the Frost and Arcane unleash",
+    "payloads 520096 and 520098 on the dummy (the Flame payload 520097 is left out: its periodic ticks would add",
+    "to its hit count)."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -340,7 +344,17 @@
     },
     {
       "action": "assert",
-      "label": "CONTRACT: round 2: the follow-up granted Frost Glyph after the Ruin landed",
+      "label": "SETUP: Runic Obliteration fired its three missiles",
+      "actor": "rm",
+      "metric": "spell_damage_count",
+      "spell": 807014,
+      "target": "dummy",
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 2: the first Runic Obliteration missile granted Frost Glyph after the Ruin landed",
       "actor": "rm",
       "metric": "aura",
       "spell": 520090,
@@ -349,19 +363,21 @@
     },
     {
       "action": "assert",
-      "label": "CONTRACT: round 2: no Flame Glyph is left over",
+      "label": "CONTRACT: round 2: the second missile granted Flame Glyph",
       "actor": "rm",
       "metric": "aura",
       "spell": 520091,
-      "equals": 0
+      "equals": 1,
+      "within_ms": 2000
     },
     {
       "action": "assert",
-      "label": "CONTRACT: round 2: no Arcane Glyph is left over",
+      "label": "CONTRACT: round 2: the third missile granted Arcane Glyph",
       "actor": "rm",
       "metric": "aura",
       "spell": 520092,
-      "equals": 0
+      "equals": 1,
+      "within_ms": 2000
     },
     {
       "action": "assert",

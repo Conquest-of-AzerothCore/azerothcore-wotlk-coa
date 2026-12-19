@@ -40,5 +40,6 @@ and delivers them on impact.
   without unleashing them; before, they stayed up.
 - Thaumaturgy hits immediately and keeps its behaviour.
 - Regression: `apps/coa-gameplay-test/scenarios/runemaster-glyphic-ruin-consumes-glyphs-on-cast.json` (no Glyph up
-  while the missile flies, a Frost Glyph after impact from a Primordial Blast and from a Runic Obliteration cast in
-  flight, and the Frost and Arcane payloads on impact).
+  while the missile flies, a Frost Glyph after impact from a Primordial Blast cast in flight, all three Glyphs after
+  impact from a Runic Obliteration cast in flight, whose three missiles `807014` each grant one, and the Frost and
+  Arcane payloads on impact).
