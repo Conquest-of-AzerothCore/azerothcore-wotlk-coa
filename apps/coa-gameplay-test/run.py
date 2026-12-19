@@ -1994,9 +1994,14 @@ def validate(scenario, clock=REAL_CLOCK):
                 number(step.get('mask'), f'{where}.mask', 1, 2**32 - 1, True)
             elif metric == 'spell_start_mechanic_immune':
                 require('spell' in step, f'{where}: metric needs the spell')
+                require('field' not in step, f'{where}: field does not apply to spell_start_mechanic_immune')
                 number(step.get('mask'), f'{where}.mask', 1, 2**32 - 1, True)
             elif 'mask' in step or ('field' in step and metric != 'client_spell_field'):
-                require(False, f'{where}: field and mask only apply to unit_flag_set and field to client_spell_field')
+                require(
+                    False,
+                    f'{where}: field and mask apply to unit_flag_set, mask to spell_start_mechanic_immune, '
+                    f'and field to client_spell_field',
+                )
             if metric == 'owned_creature_health_modifier':
                 require('part' in step, f'{where}: metric needs the health modifier part')
                 number(step['part'], f'{where}.part', 0, 3, True)
