@@ -49,7 +49,7 @@ public:
 
     void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* spellInfo, bool) override
     {
-        if (!spell || spell->IsTriggered() || !IsRoccorShock(caster, spellInfo))
+        if (!spell || !IsRoccorShock(caster, spellInfo))
             return;
         caster->setAttackTimer(BASE_ATTACK, std::max(caster->getAttackTimer(BASE_ATTACK), SwingPause));
         if (caster->haveOffhandWeapon())

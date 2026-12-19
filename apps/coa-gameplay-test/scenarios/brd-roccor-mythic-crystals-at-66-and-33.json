@@ -5,7 +5,7 @@
     "Mythic Lord Roccor (9025) raised two Magma Crystals (9980028) every 19 s from 10 s into combat, also when he was",
     "pulled into combat while the group cleared trash. He now raises them once at 66% and once at 33% health, after a",
     "2 s cast, and only while he is in combat, took damage within the last second and at least four players stand",
-    "within 20 yd."
+    "within 20 yd. Needs CoA.Mythic.ExtraAbilities.Enable = 1."
   ],
   "timeout_ms": 180000,
   "location": {

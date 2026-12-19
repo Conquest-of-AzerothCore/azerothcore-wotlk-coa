@@ -1,4 +1,4 @@
-UPDATE `smart_scripts` SET `action_param2` = `action_param2` & ~2
+UPDATE `smart_scripts` SET `action_param2` = `action_param2` | 2, `action_param3` = 7
 WHERE `entryorguid` = 9025 AND `source_type` = 0 AND `id` IN (9000, 9010) AND `action_type` = 11;
 
 DELETE FROM `coa_dungeon_creature_damage` WHERE `entry` = 9025 AND `spell_id` IN (13728, 13729, 155797, 383148);

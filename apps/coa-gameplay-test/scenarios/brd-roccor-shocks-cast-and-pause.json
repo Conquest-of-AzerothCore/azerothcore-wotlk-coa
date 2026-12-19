@@ -2,9 +2,9 @@
   "schema": 1,
   "name": "Blackrock Depths: Lord Roccor's shocks have a 2 s cast, pause his swings for 2 s and hit softer",
   "contract": [
-    "Lord Roccor (9025) cast Earth Shock and Flame Shock instantly from his kit, and the next swing could land at once:",
+    "Lord Roccor (9025) cast Earth Shock and Flame Shock instantly (triggered SAI rows 9000/9010), and the next swing could land at once:",
     "tanks were killed by shock plus swing. On every difficulty both shocks now take 2 s to cast (no spell edit: a",
-    "ModifySpellCastTime script for his shocks), his swing timer is at least 2 s after each shock, Earth Shock deals",
+    "ModifySpellCastTime script for his shocks; the SAI rows keep ignoring mana and cooldowns but no longer cast directly), his swing timer is at least 2 s after each shock, Earth Shock deals",
     "20% less and Flame Shock 15% less (coa_dungeon_creature_damage rows for 9025)."
   ],
   "timeout_ms": 240000,
