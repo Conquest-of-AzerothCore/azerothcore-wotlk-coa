@@ -742,12 +742,17 @@ public:
                 entry, item), "The loot row already exists");
             _rows.emplace_back(entry, item);
         }
-        for (auto const& [entry, item] : _rows)
-            WorldDatabase.DirectExecute("INSERT INTO `creature_loot_template` (`Entry`, `Item`, `Reference`, "
-                "`Chance`, `QuestRequired`, `LootMode`, `GroupId`, `MinCount`, `MaxCount`) "
-                "VALUES ({}, {}, 0, 100, 0, 1, 0, 1, 1)", entry, item);
         try
         {
+            WorldDatabaseTransaction trans = WorldDatabase.BeginTransaction();
+            for (auto const& [entry, item] : _rows)
+                trans->Append("INSERT INTO `creature_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, "
+                    "`QuestRequired`, `LootMode`, `GroupId`, `MinCount`, `MaxCount`) "
+                    "VALUES ({}, {}, 0, 100, 0, 1, 0, 1, 1)", entry, item);
+            WorldDatabase.DirectCommitTransaction(trans);
+            for (auto const& [entry, item] : _rows)
+                Require(bool(WorldDatabase.Query("SELECT 1 FROM `creature_loot_template` "
+                    "WHERE `Entry` = {} AND `Item` = {}", entry, item)), "The loot row was not written");
             Reload();
         }
         catch (...)
