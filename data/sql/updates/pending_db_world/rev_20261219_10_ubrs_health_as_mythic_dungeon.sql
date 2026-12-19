@@ -1,10 +1,9 @@
 -- Upper Blackrock Spire is a regular Mythic dungeon, not a 15-player raid: the rules of Lower Blackrock Spire apply.
--- Normal: the bosses' own health modifiers (as CoA's server sent them) times the map 229 multiplier, as before #14422.
+-- Normal: the bosses' own health modifiers times the map 229 multiplier, as before #14422; The Beast and General Drakkisath take Rend's modifier instead of twice it, so Normal stays below Heroic as in LBRS.
 UPDATE `creature_template` SET `HealthModifier` = 29 WHERE `entry` IN (9816, 10264);
 UPDATE `creature_template` SET `HealthModifier` = 26 WHERE `entry` = 10509;
 UPDATE `creature_template` SET `HealthModifier` = 27 WHERE `entry` = 10899;
-UPDATE `creature_template` SET `HealthModifier` = 30 WHERE `entry` = 10429;
-UPDATE `creature_template` SET `HealthModifier` = 62.5 WHERE `entry` IN (10430, 10363);
+UPDATE `creature_template` SET `HealthModifier` = 30 WHERE `entry` IN (10429, 10430, 10363);
 -- Heroic and Mythic: the dungeon health model, as for every LBRS boss and all UBRS trash. Bosses 490,200 on Mythic,
 -- the final boss 535,900, elites level-60 class base x 20.81, others x 10.09, Heroic = Mythic / 1.3. The creatures
 -- the encounters summon had no row (the export only covered spawns) and get one the same way.
