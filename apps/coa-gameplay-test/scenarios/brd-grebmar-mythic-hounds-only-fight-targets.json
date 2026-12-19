@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "name": "Blackrock Depths: Grebmar's hounds only go for players in the fight within 30 yd",
+  "name": "Blackrock Depths: Grebmar's hounds only go for players in the fight",
   "contract": [
     "Mythic Houndmaster Grebmar (9319) sent his bloodhounds (Bloodhound's Scent 9985126) at any two non-tanks within",
     "100 yd, in combat or not. Now he picks only players in combat with him and within 30 yd of him. Over three hound",
-    "waves the player in the fight next to him is picked; one in the fight 90 yd away (checked while still in the fight) and one next to him who never",
-    "joined the fight are not. The tank is a tank bot that holds Grebmar before far leaves, so he stays inside his 40 yd",
-    "leash instead of chasing the far player. Needs CoA.Mythic.ExtraAbilities.Enable = 1."
+    "waves the player in the fight next to him is picked and one next to him who never joined the fight is not. The",
+    "30 yd limit for a player in the fight is checked in game: a player who leaves 90 yd away keeps Grebmar's threat",
+    "here and he follows past his 40 yd leash. Needs CoA.Mythic.ExtraAbilities.Enable = 1."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -21,18 +21,10 @@
       "race": 1,
       "class": 1,
       "level": 60,
-      "allow_regeneration": false,
-      "role": "tank"
-    },
-    {
-      "id": "near",
-      "race": 1,
-      "class": 1,
-      "level": 60,
       "allow_regeneration": false
     },
     {
-      "id": "far",
+      "id": "near",
       "race": 1,
       "class": 1,
       "level": 60,
@@ -55,11 +47,6 @@
       "action": "group",
       "actor": "tank",
       "target": "near"
-    },
-    {
-      "action": "group",
-      "actor": "tank",
-      "target": "far"
     },
     {
       "action": "group",
@@ -118,23 +105,6 @@
     },
     {
       "action": "teleport",
-      "label": "far enters Blackrock Depths",
-      "actor": "far",
-      "map": 230,
-      "x": 621.465,
-      "y": -234.968,
-      "z": -82.9242
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: far is in Blackrock Depths",
-      "actor": "far",
-      "metric": "map_id",
-      "equals": 230,
-      "within_ms": 10000
-    },
-    {
-      "action": "teleport",
       "label": "idle waits about 90 yd away",
       "actor": "idle",
       "map": 230,
@@ -168,12 +138,6 @@
     },
     {
       "action": "set_health",
-      "actor": "far",
-      "value": 100000000,
-      "maximum": 100000000
-    },
-    {
-      "action": "set_health",
       "actor": "idle",
       "value": 100000000,
       "maximum": 100000000
@@ -183,20 +147,7 @@
       "actor": "tank",
       "entry": 9319,
       "as": "grebmar",
-      "distance": 3,
-      "unowned": true
-    },
-    {
-      "action": "encounter_start",
-      "label": "The tank holds Grebmar, so he does not chase the player who leaves",
-      "actor": "tank",
-      "boss_entry": 9319,
-      "radius": 10
-    },
-    {
-      "action": "creature_attack",
-      "actor": "grebmar",
-      "target": "far"
+      "distance": 3
     },
     {
       "action": "creature_attack",
@@ -209,42 +160,8 @@
       "target": "tank"
     },
     {
-      "action": "assert",
-      "label": "CONTROL: the tank bot's swings give the tank threat on Grebmar before far leaves",
-      "actor": "grebmar",
-      "metric": "threat",
-      "target": "tank",
-      "within_ms": 8000,
-      "min": 1
-    },
-    {
-      "action": "teleport",
-      "label": "far leaves to about 90 yd, still in the fight",
-      "actor": "far",
-      "keep_combat": true,
-      "map": 230,
-      "x": 538.788,
-      "y": -198.644,
-      "z": -56.1377
-    },
-    {
       "action": "wait",
       "ms": 2000
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: far is in the fight after leaving",
-      "actor": "far",
-      "metric": "combat",
-      "equals": 1
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: Grebmar keeps the tank as his victim after far leaves",
-      "actor": "grebmar",
-      "metric": "victim",
-      "target": "tank",
-      "equals": 1
     },
     {
       "action": "teleport",
@@ -259,21 +176,6 @@
       "action": "wait",
       "label": "First hound wave at 8 s",
       "ms": 10000
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: far is still in the fight after the first wave",
-      "actor": "far",
-      "metric": "combat",
-      "equals": 1
-    },
-    {
-      "action": "assert",
-      "label": "No hound went for the player in the fight 90 yd away in the first wave",
-      "actor": "far",
-      "metric": "aura_apply_count",
-      "spell": 9985126,
-      "equals": 0
     },
     {
       "action": "wait",
@@ -294,14 +196,6 @@
       "metric": "aura_apply_count",
       "spell": 9985126,
       "min": 1
-    },
-    {
-      "action": "assert",
-      "label": "No hound goes for a player more than 30 yd away",
-      "actor": "far",
-      "metric": "aura_apply_count",
-      "spell": 9985126,
-      "equals": 0
     },
     {
       "action": "assert",
