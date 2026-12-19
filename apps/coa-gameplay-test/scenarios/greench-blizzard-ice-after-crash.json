@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: Blizzard ice keeps falling through the sleigh crash",
+  "contract": "Pitho 12-17 with CodeRabbit on #16083: a Blizzard zone that is still down when the sleigh crashes keeps its falling ice every second until it ends; the crash only stops new Blizzard rounds. The ice keeps its one-second rhythm through the crash. Winter's Weight does not stop it either.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p3",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p4",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p5",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p6",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p7",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p8",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune minplayers 1",
+      "restore": ".greench tune minplayers 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 0",
+      "restore": ".greench tune spells 100"
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p3",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p4",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p5",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p6",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p7",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p8",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Greench board his sleigh on his first update",
+      "ms": 500
+    },
+    {
+      "action": "encounter_start",
+      "actor": "p1",
+      "boss_entry": 9426000
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: ten seconds after Greatfather Winter's call the Greench pulls the raid in",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "CONTROL: four Blizzards land for eight players",
+      "metric": "dynamic_object_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "within_ms": 15000,
+      "equals": 4
+    },
+    {
+      "action": "snapshot",
+      "actor": "p1",
+      "save_as": "ice_before_crash",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: an ice tick falls in the zones",
+      "relative_to": "ice_before_crash",
+      "within_ms": 1500,
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017,
+      "min": 1
+    },
+    {
+      "action": "wait",
+      "label": "The sleigh crashes late in the ice tick's second",
+      "ms": 850
+    },
+    {
+      "action": "console",
+      "command": ".greench crash"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the crash puts the Greench on the ground",
+      "metric": "position_z",
+      "max": 580.0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "A second after the crash",
+      "ms": 1200
+    },
+    {
+      "action": "snapshot",
+      "actor": "p1",
+      "save_as": "ice_after_crash",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "CONTROL: the Blizzard zones are still down after the crash",
+      "metric": "dynamic_object_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "min": 1
+    },
+    {
+      "action": "wait",
+      "label": "Another second",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the ice keeps falling in the zones that are still down after the crash",
+      "relative_to": "ice_after_crash",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the crash keeps the one-second ice rhythm: no gap between ticks reaches the 1.9 second gap of a restarted delay",
+      "metric": "timeline_interval_max_ms",
+      "event": "cast",
+      "spell": 9426017,
+      "max": 1500
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench",
+      "pct": 35
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: Winter's Weight takes the wrecked sleigh away",
+      "metric": "nearby_creature_count",
+      "entry": 9426015,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: Winter's Weight starts while the zones are down",
+      "metric": "dynamic_object_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "min": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "p1",
+      "save_as": "ice_after_weight",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017
+    },
+    {
+      "action": "wait",
+      "label": "Another second and a half",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the ice keeps falling through Winter's Weight",
+      "relative_to": "ice_after_weight",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017,
+      "min": 1
+    }
+  ]
+}
