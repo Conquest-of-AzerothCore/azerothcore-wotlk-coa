@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "name": "Heroic Shade of Eranikus hits like the other Sunken Temple Heroic bosses (#15388)",
+  "contract": "#15388: Heroic Shade of Eranikus (105709) kept a DamageModifier of 26.94 from the melee calibration, 43% above the Sunken Temple Heroic median of 18.9 that Jammal'an and Ogom use. He now uses 18.9; Mythic (205709, 44.64) is unchanged. Hazzas (105722), a warrior-class level 63 Heroic creature of the same dungeon with the same attack time and DamageModifier 17.56, is the control. Melee damage grows linearly with DamageModifier plus a small attack power share, so Eranikus's minimum weapon damage is expected at about 18.9 / 17.56 = 1.076 times Hazzas's (26.94 / 17.56 = 1.53 before the fix).",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 109,
+      "x": -466.795,
+      "y": 272.863,
+      "z": -90.447
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Sunken Temple on Heroic",
+      "actor": "p",
+      "metric": "map_difficulty",
+      "equals": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 5722,
+      "as": "hazzas",
+      "distance": 20
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 5709,
+      "as": "eranikus",
+      "distance": 20
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Heroic Eranikus template",
+      "actor": "p",
+      "metric": "nearby_creature_template",
+      "entry": 5709,
+      "equals": 105709
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Heroic Hazzas template",
+      "actor": "p",
+      "metric": "nearby_creature_template",
+      "entry": 5722,
+      "equals": 105722
+    },
+    {
+      "action": "snapshot",
+      "actor": "hazzas",
+      "metric": "weapon_damage_min",
+      "save_as": "hazzas"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Hazzas hits like a Heroic boss",
+      "actor": "hazzas",
+      "metric": "weapon_damage_min",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Eranikus's minimum weapon damage is about 18.9 / 17.56 of Hazzas's",
+      "actor": "eranikus",
+      "metric": "weapon_damage_min",
+      "ratio_to": "hazzas",
+      "min": 1.04,
+      "max": 1.09
+    }
+  ]
+}
