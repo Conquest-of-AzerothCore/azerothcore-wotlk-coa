@@ -142,9 +142,6 @@ class aura_ascension_templar_lifecycle : public AuraScript
         }
         if (id == 805390)
         {
-            uint64 duration = GetAura()->GetScriptValue(805390);
-            if (duration)
-                GetAura()->SetDuration(std::min(GetAura()->GetDuration(), int32(duration)));
             if (GetAura()->GetStackAmount() >= 6 && !player->HasAura(806517))
                 Cast(player, player, 806517);
         }
