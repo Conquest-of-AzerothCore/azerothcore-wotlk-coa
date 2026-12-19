@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "name": "Dire Maul East (Mythic): Tsu'zee's Sinister Strike hits about 2180 and holds her next swing 2 s, the Eldreth spirits' Call of the Grave hits about 1300-1900",
+  "contract": "On Mythic Tsu'zee (11467) hit about 3500 with Sinister Strike (2100169) and could follow it 1.6 s later with an auto attack; the Eldreth Phantasms and Spectres' Mythic Call of the Grave (387251, one tick after 60 s) hit 5-8k in the logs of 19.12. coa_dungeon_creature_damage scales her Mythic Sinister Strike to 62 %, coa_dungeon_spell_damage scales 387251 to 23.5 %, and the Mythic script pushes her next main hand swing to at least 2 s after the strike. Heroic keeps its values.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "heroic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "set_health",
+      "actor": "heroic",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "teleport",
+      "actor": "heroic",
+      "map": 429,
+      "x": 128.6,
+      "y": 561.7,
+      "z": -4.3
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Dire Maul on Heroic",
+      "actor": "heroic",
+      "metric": "map_difficulty",
+      "equals": 1
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "entry": 11467,
+      "as": "tsuzee_h",
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "entry": 11475,
+      "as": "phantasm_h",
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Tsu'zee's Heroic Sinister Strike is unchanged",
+      "actor": "heroic",
+      "metric": "script_spell_damage_taken",
+      "target": "tsuzee_h",
+      "spell": 2100169,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the spirits cast the Heroic rank 159900 of Call of the Grave on Heroic",
+      "actor": "heroic",
+      "metric": "spell_id_for_difficulty",
+      "target": "phantasm_h",
+      "spell": 17831,
+      "equals": 159900
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Heroic Call of the Grave is unchanged",
+      "actor": "heroic",
+      "metric": "script_periodic_damage_taken",
+      "target": "phantasm_h",
+      "spell": 159900,
+      "equals": 1000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 429,
+      "x": 128.6,
+      "y": 561.7,
+      "z": -4.3
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Dire Maul on Mythic",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 11467,
+      "as": "tsuzee",
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 11475,
+      "as": "phantasm",
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the spirits cast the Mythic rank 387251 of Call of the Grave on Mythic",
+      "actor": "mythic",
+      "metric": "spell_id_for_difficulty",
+      "target": "phantasm",
+      "spell": 17831,
+      "equals": 387251
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Mythic Call of the Grave tick deals 23.5%, about 1300-1900 instead of 5-8k",
+      "actor": "mythic",
+      "metric": "script_periodic_damage_taken",
+      "target": "phantasm",
+      "spell": 387251,
+      "min": 232,
+      "max": 238
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Tsu'zee's Mythic Sinister Strike deals 62%, about 2180 instead of about 3500",
+      "actor": "mythic",
+      "metric": "script_spell_damage_taken",
+      "target": "tsuzee",
+      "spell": 2100169,
+      "min": 617,
+      "max": 623
+    },
+    {
+      "action": "creature_attack",
+      "actor": "tsuzee",
+      "target": "mythic"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "tsuzee",
+      "spell": 2100169,
+      "target": "mythic",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: after her Sinister Strike Tsu'zee's next auto attack is at least 2 s away (her swing is 1.6 s)",
+      "actor": "tsuzee",
+      "metric": "attack_timer_ms",
+      "min": 1900,
+      "max": 2000
+    }
+  ]
+}
