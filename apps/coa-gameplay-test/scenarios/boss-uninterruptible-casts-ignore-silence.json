@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Boss casts without interrupt flags ignore silences",
-  "contract": "Boss casts that no kick can interrupt (no interrupt flag) but that carry the silence prevention type showed an interruptible cast bar and were still cut by silences. Expected: silences no longer interrupt them, while kickable casts such as Pyroblast still get interrupted. A Scarlet Magus casts them because, unlike most bosses, it is not immune to silence.",
+  "contract": "Boss casts that no kick can interrupt (no interrupt flag) but that carry the silence prevention type showed an interruptible cast bar and were still cut by silences. Expected: silences no longer interrupt them, while kickable casts such as Pyroblast still get interrupted. A scriptless Darnassus trainer casts them because, unlike most bosses, it is not immune to silence and has no AI casts of its own.",
   "timeout_ms": 90000,
   "location": {
     "map": 0,
@@ -38,11 +38,6 @@
       "ms": 1000
     },
     {
-      "action": "learn",
-      "actor": "p1",
-      "spell": 28730
-    },
-    {
       "action": "set_health",
       "actor": "p1",
       "value": 5000000,
@@ -51,7 +46,7 @@
     {
       "action": "summon",
       "actor": "p1",
-      "entry": 1832,
+      "entry": 4090,
       "as": "b17366",
       "distance": 3
     },
@@ -86,10 +81,12 @@
       "equals": 1
     },
     {
-      "action": "cast",
+      "action": "set_aura",
       "actor": "p1",
-      "spell": 28730,
-      "ignore_gcd": true
+      "target": "b17366",
+      "caster": "p1",
+      "spell": 15487,
+      "stacks": 1
     },
     {
       "action": "wait",
@@ -97,10 +94,10 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: Arcane Torrent silences the caster",
+      "label": "CONTROL: Silence lands on the caster",
       "actor": "b17366",
       "metric": "aura",
-      "spell": 28730,
+      "spell": 15487,
       "equals": 1
     },
     {
@@ -113,7 +110,7 @@
     {
       "action": "attack_nearby",
       "actor": "p1",
-      "entry": 1832,
+      "entry": 4090,
       "kill": true
     },
     {
@@ -125,11 +122,6 @@
       "within_ms": 5000
     },
     {
-      "action": "learn",
-      "actor": "p2",
-      "spell": 28730
-    },
-    {
       "action": "set_health",
       "actor": "p2",
       "value": 5000000,
@@ -138,8 +130,8 @@
     {
       "action": "summon",
       "actor": "p2",
-      "entry": 1832,
-      "as": "b2100205",
+      "entry": 4090,
+      "as": "b2102830",
       "distance": 3
     },
     {
@@ -148,16 +140,16 @@
     },
     {
       "action": "cast",
-      "actor": "b2100205",
-      "spell": 2100205,
+      "actor": "b2102830",
+      "spell": 2102830,
       "triggered": false
     },
     {
       "action": "assert",
       "label": "CONTROL: the cast starts",
-      "actor": "b2100205",
+      "actor": "b2102830",
       "metric": "creature_cast_result",
-      "spell": 2100205,
+      "spell": 2102830,
       "equals": 255,
       "within_ms": 1000
     },
@@ -167,16 +159,18 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: the caster is casting Blast Wave (2100205)",
-      "actor": "b2100205",
+      "label": "CONTROL: the caster is casting Fire Nova (2102830)",
+      "actor": "b2102830",
       "metric": "casting",
       "equals": 1
     },
     {
-      "action": "cast",
+      "action": "set_aura",
       "actor": "p2",
-      "spell": 28730,
-      "ignore_gcd": true
+      "target": "b2102830",
+      "caster": "p2",
+      "spell": 15487,
+      "stacks": 1
     },
     {
       "action": "wait",
@@ -184,37 +178,32 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: Arcane Torrent silences the caster",
-      "actor": "b2100205",
+      "label": "CONTROL: Silence lands on the caster",
+      "actor": "b2102830",
       "metric": "aura",
-      "spell": 28730,
+      "spell": 15487,
       "equals": 1
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the silence does not interrupt Blast Wave (2100205)",
-      "actor": "b2100205",
+      "label": "DISCRIMINATING: the silence does not interrupt Fire Nova (2102830)",
+      "actor": "b2102830",
       "metric": "casting",
       "equals": 1
     },
     {
       "action": "attack_nearby",
       "actor": "p2",
-      "entry": 1832,
+      "entry": 4090,
       "kill": true
     },
     {
       "action": "assert",
       "label": "CONTROL: this round's caster is gone",
-      "actor": "b2100205",
+      "actor": "b2102830",
       "metric": "alive",
       "equals": 0,
       "within_ms": 5000
-    },
-    {
-      "action": "learn",
-      "actor": "p3",
-      "spell": 28730
     },
     {
       "action": "set_health",
@@ -225,7 +214,7 @@
     {
       "action": "summon",
       "actor": "p3",
-      "entry": 1832,
+      "entry": 4090,
       "as": "b17274",
       "distance": 3
     },
@@ -237,7 +226,8 @@
       "action": "cast",
       "actor": "b17274",
       "spell": 17274,
-      "triggered": false
+      "triggered": false,
+      "target": "p3"
     },
     {
       "action": "assert",
@@ -260,10 +250,12 @@
       "equals": 1
     },
     {
-      "action": "cast",
+      "action": "set_aura",
       "actor": "p3",
-      "spell": 28730,
-      "ignore_gcd": true
+      "target": "b17274",
+      "caster": "p3",
+      "spell": 15487,
+      "stacks": 1
     },
     {
       "action": "wait",
@@ -271,10 +263,10 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: Arcane Torrent silences the caster",
+      "label": "CONTROL: Silence lands on the caster",
       "actor": "b17274",
       "metric": "aura",
-      "spell": 28730,
+      "spell": 15487,
       "equals": 1
     },
     {
@@ -287,7 +279,7 @@
     {
       "action": "attack_nearby",
       "actor": "p3",
-      "entry": 1832,
+      "entry": 4090,
       "kill": true
     },
     {
