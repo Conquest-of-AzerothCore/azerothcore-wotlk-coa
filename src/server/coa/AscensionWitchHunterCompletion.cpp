@@ -261,8 +261,6 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[EFFECT_0].Mechanic = MECHANIC_GRIP;
         info->Effects[EFFECT_1].Mechanic = MECHANIC_GRIP;
         info->Effects[EFFECT_2].Mechanic = MECHANIC_INTERRUPT;
-        if (!info->DurationEntry)
-            info->DurationEntry = sSpellDurationStore.LookupEntry(27);
     }
     if (id == 681327 || Noctis(info))
         info->TargetAuraState = info->CasterAuraState = 0;

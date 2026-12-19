@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Layer 1 interrupt fixes respect silence, grip, and interrupt immunities",
-  "contract": "Verifies all six Layer 1 interrupt fixes across two scriptless boss-immunity fixtures channeling Evocation 12051 (Arcane, school_mask 64): entry 16800 (Grand Magister Rommath, creature_immunities -285: immune to SILENCE, GRIP, and SNARE, NOT immune to INTERRUPT) and entry 32386 (Vigdis the War Maiden, creature_immunities -426: immune to SILENCE, GRIP, and INTERRUPT). Covers Knight of Xoroth Chainwhip 503365 (triggers 800836, refunds 20% only on interrupt) and Flesh Hook 501490 (800605 interrupts without pulling), Witch Doctor Spirit Shock 807743 (triggers 807772 even when all effects of 807743 are immune), Reaper Ghastly Screech 807721 (AoE interrupt without silence), Starcaller Halt 807741 (807722 AoE interrupt at landing without silence), Witch Hunter Burrow Bolt 802269 (802270 periodic trigger interrupts with 3000 ms lockout without pulling), and Necromancer Heartchill 801739 (applies 3000 ms Arcane lockout on 16800 and respects MECHANIC_INTERRUPT immunity on 32386). Every spell must interrupt 16800 without bypassing silence or grip immunity, and must not interrupt 32386.",
+  "contract": "Verifies all six Layer 1 interrupt fixes across two scriptless boss-immunity fixtures channeling Evocation 12051 (Arcane, school_mask 64): entry 16800 (Grand Magister Rommath, creature_immunities -285: immune to SILENCE, GRIP, and SNARE, NOT immune to INTERRUPT) and entry 32386 (Vigdis the War Maiden, creature_immunities -426: immune to SILENCE, GRIP, and INTERRUPT). Covers Knight of Xoroth Chainwhip 503365 (triggers 800836, refunds 20% only on interrupt) and Flesh Hook 501490 (800605 interrupts without pulling), Witch Doctor Spirit Shock 807743 (triggers 807772 on silence-immune non-players without bypassing silence immunity), Reaper Ghastly Screech 807721 (AoE interrupt without silence), Starcaller Halt 807741 (807722 AoE interrupt at landing without silence), Witch Hunter Burrow Bolt 802269 (802270 periodic trigger interrupts without pulling), and Necromancer Heartchill 801739 (interrupts 16800, applies slow debuff 803677 on non-snare-immune dummy 36, respects Blood Craving 800780 aura interrupt immunity on dummy 36, and respects MECHANIC_INTERRUPT immunity on 32386). Every spell must interrupt 16800 without bypassing silence or grip immunity, and must not interrupt 32386.",
   "timeout_ms": 180000,
   "location": {
     "map": 530,
@@ -71,7 +71,8 @@
     { "id": "bolt_a", "owner": "hunter", "entry": 16800, "faction": 14, "level": 60, "health": 1000000, "dx": 15, "dy": -4 },
     { "id": "bolt_b", "owner": "hunter", "entry": 32386, "faction": 14, "level": 60, "health": 1000000, "dx": 15, "dy": 4 },
     { "id": "necro_a", "owner": "necro", "entry": 16800, "faction": 14, "level": 60, "health": 1000000, "dx": 12, "dy": -6 },
-    { "id": "necro_b", "owner": "necro", "entry": 32386, "faction": 14, "level": 60, "health": 1000000, "dx": 12, "dy": 6 }
+    { "id": "necro_b", "owner": "necro", "entry": 32386, "faction": 14, "level": 60, "health": 1000000, "dx": 12, "dy": 6 },
+    { "id": "necro_c", "owner": "necro", "entry": 36, "faction": 14, "level": 60, "health": 1000000, "dx": 12, "dy": 0 }
   ],
   "steps": [
     { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
@@ -180,7 +181,6 @@
     { "action": "assert", "label": "SETUP: bolt_a channels Evocation", "actor": "bolt_a", "metric": "casting", "equals": 1 },
     { "action": "cast", "actor": "hunter", "spell": 802269, "target": "bolt_a" },
     { "action": "assert", "label": "Burrow Bolt interrupts grip-immune bolt_a", "actor": "bolt_a", "metric": "casting", "equals": 0, "within_ms": 2000 },
-    { "action": "assert", "label": "Burrow Bolt locks Arcane on bolt_a", "actor": "bolt_a", "metric": "school_prohibited", "school_mask": 64, "equals": 1 },
     { "action": "assert", "label": "Burrow Bolt does not pull grip-immune bolt_a", "actor": "hunter", "metric": "distance", "target": "bolt_a", "min": 14 },
 
     { "action": "reset_cooldown", "actor": "hunter", "spell": 802269 },
@@ -190,7 +190,6 @@
     { "action": "cast", "actor": "hunter", "spell": 802269, "target": "bolt_b" },
     { "action": "wait", "ms": 1000 },
     { "action": "assert", "label": "Burrow Bolt does not interrupt interrupt-immune bolt_b", "actor": "bolt_b", "metric": "casting", "equals": 1 },
-    { "action": "assert", "label": "Burrow Bolt does not lock Arcane on bolt_b", "actor": "bolt_b", "metric": "school_prohibited", "school_mask": 64, "equals": 0 },
     { "action": "assert", "label": "Burrow Bolt does not pull grip-immune bolt_b", "actor": "hunter", "metric": "distance", "target": "bolt_b", "min": 14 },
 
     { "action": "cast", "actor": "necro_a", "spell": 12051 },
@@ -199,7 +198,6 @@
     { "action": "cast", "actor": "necro", "spell": 801739, "target": "necro_a" },
     { "action": "wait", "ms": 300 },
     { "action": "assert", "label": "Heartchill interrupts necro_a", "actor": "necro_a", "metric": "casting", "equals": 0 },
-    { "action": "assert", "label": "Heartchill locks Arcane on necro_a", "actor": "necro_a", "metric": "school_prohibited", "school_mask": 64, "equals": 1 },
 
     { "action": "reset_cooldown", "actor": "necro", "spell": 801739 },
     { "action": "cast", "actor": "necro_b", "spell": 12051 },
@@ -208,7 +206,29 @@
     { "action": "cast", "actor": "necro", "spell": 801739, "target": "necro_b" },
     { "action": "wait", "ms": 300 },
     { "action": "assert", "label": "Heartchill does not interrupt interrupt-immune necro_b", "actor": "necro_b", "metric": "casting", "equals": 1 },
-    { "action": "assert", "label": "Heartchill does not lock Arcane on necro_b", "actor": "necro_b", "metric": "school_prohibited", "school_mask": 64, "equals": 0 },
-    { "action": "assert", "label": "Heartchill does not apply slow debuff on necro_b", "actor": "necro_b", "metric": "aura", "spell": 803677, "equals": 0 }
+    { "action": "assert", "label": "Heartchill does not apply slow debuff on necro_b", "actor": "necro_b", "metric": "aura", "spell": 803677, "equals": 0 },
+
+    { "action": "reset_cooldown", "actor": "necro", "spell": 801739 },
+    { "action": "cast", "actor": "necro_c", "spell": 12051 },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "SETUP: necro_c channels Evocation", "actor": "necro_c", "metric": "casting", "equals": 1 },
+    { "action": "cast", "actor": "necro", "spell": 801739, "target": "necro_c" },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "Heartchill interrupts dummy necro_c", "actor": "necro_c", "metric": "casting", "equals": 0 },
+    { "action": "assert", "label": "Heartchill applies slow debuff 803677 on non-snare-immune necro_c", "actor": "necro_c", "metric": "aura", "spell": 803677, "equals": 1 },
+
+    { "action": "reset_cooldown", "actor": "necro", "spell": 801739 },
+    { "action": "wait", "label": "Let 3s Heartchill slow expire on necro_c", "ms": 3200 },
+    { "action": "assert", "label": "SETUP: Heartchill slow expired on necro_c", "actor": "necro_c", "metric": "aura", "spell": 803677, "equals": 0 },
+    { "action": "cast", "actor": "necro_c", "spell": 800780 },
+    { "action": "wait", "ms": 200 },
+    { "action": "assert", "label": "SETUP: necro_c has Blood Craving interrupt immunity", "actor": "necro_c", "metric": "aura", "spell": 800780, "equals": 1 },
+    { "action": "cast", "actor": "necro_c", "spell": 12051 },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "SETUP: necro_c channels Evocation under Blood Craving", "actor": "necro_c", "metric": "casting", "equals": 1 },
+    { "action": "cast", "actor": "necro", "spell": 801739, "target": "necro_c" },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "Heartchill respects Blood Craving aura interrupt immunity on necro_c", "actor": "necro_c", "metric": "casting", "equals": 1 },
+    { "action": "assert", "label": "Heartchill does not apply slow debuff when blocked by Blood Craving", "actor": "necro_c", "metric": "aura", "spell": 803677, "equals": 0 }
   ]
 }

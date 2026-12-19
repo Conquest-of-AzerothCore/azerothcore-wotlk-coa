@@ -216,9 +216,6 @@ class witch_doctor_casts : public AllSpellScript
         if (!player || player != caster || !target)
             return;
         SpellInfo const* info = spell->GetSpellInfo();
-        if (info->Id == Shock && !target->IsPlayer() &&
-            (miss == SPELL_MISS_IMMUNE || miss == SPELL_MISS_IMMUNE2))
-            Cast(player, target, ShockInterrupt);
         if (miss != SPELL_MISS_NONE)
             return;
         uint32 id = info->Id;
