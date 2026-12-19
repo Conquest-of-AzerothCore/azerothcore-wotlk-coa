@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Ring of Life (804705) and Fortified Body (300515) coexist under spell_group 2113011 rule 3",
-  "contract": "Verifies ADR 1712: moving spell_group 2113011 (healing_taken_pct) from stack_rule 1 (EXCLUSIVE) to stack_rule 3 (EXCLUSIVE_SAME_EFFECT) lets Ring of Life (804705) and Templar Fortified Body (300515) coexist on Primalist, Templar and grouped ally, preserving Primalist -10% Magic damage taken and Templar +6% max Health while healing received stays +6% (not +12%).",
+  "contract": "Verifies ADR 1713: moving spell_group 2113011 (healing_taken_pct) from stack_rule 1 (EXCLUSIVE) to stack_rule 3 (EXCLUSIVE_SAME_EFFECT) lets Ring of Life (804705) and Templar Fortified Body (300515) coexist on Primalist, Templar and grouped ally, preserving Primalist -10% Magic damage taken and Templar +6% max Health while healing received stays +6% (not +12%).",
   "timeout_ms": 90000,
   "location": {
     "map": 0,

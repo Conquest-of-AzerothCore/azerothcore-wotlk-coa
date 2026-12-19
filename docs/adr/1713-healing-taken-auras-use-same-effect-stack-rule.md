@@ -1,4 +1,4 @@
-# ADR 1712 — Healing-taken class auras use same-effect stack rule (2113011)
+# ADR 1713 — Healing-taken class auras use same-effect stack rule (2113011)
 
 - **Status:** accepted (provisional number, numbered at merge)
 - **Date:** 2026-12-19
