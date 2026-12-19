@@ -3137,10 +3137,11 @@ uint32 SpellInfo::CalcCastTime(Unit* caster, Spell* spell) const
         SpellFamilyName == 35 && caster->HasAura(800841) && caster->HasAura(805104) &&
         (SpellFamilyFlags & flag96(16, 1263620, 65536));
     // not all spells have cast time index and this is all is pasiive abilities
-    if (!CastTimeEntry && !serpent)
+    int32 castTime = serpent ? 1000 : (CastTimeEntry ? CastTimeEntry->CastTime : 0);
+    if (caster)
+        sScriptMgr->ModifySpellCastTime(caster, this, castTime);
+    if (!castTime && !CastTimeEntry)
         return 0;
-
-    int32 castTime = serpent ? 1000 : CastTimeEntry->CastTime;
     // Ascension's Extensions.dll NOPs the client's +500 ms ranged preparation at 0x007FF2A5
     // (SpellRec::GetCastTime), so DBC CastTimeEntry is the exact unhasted baseline for all ranged-slot spells.
 
