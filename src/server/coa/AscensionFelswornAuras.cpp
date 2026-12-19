@@ -337,7 +337,7 @@ class aura_ascension_felsworn_resolve : public AuraScript
     {
         amount = 0;
         Player* player = Owner(GetTarget());
-        if (!player || !damage.GetDamage())
+        if (!player || !damage.GetDamage() || (damage.GetSpellInfo() && damage.GetSpellInfo()->Id == PhysicalStagger))
             return;
         uint64 spent = GetAura()->GetScriptValue(804824);
         uint64 cap = player->GetMaxHealth();
