@@ -5,7 +5,8 @@
     "Mythic Houndmaster Grebmar (9319) sent his bloodhounds (Bloodhound's Scent 9985126) at any two non-tanks within",
     "100 yd, in combat or not. Now he picks only players in combat with him and within 30 yd of him. Over three hound",
     "waves the player in the fight next to him is picked; one in the fight 90 yd away (checked while still in the fight) and one next to him who never",
-    "joined the fight are not. Needs CoA.Mythic.ExtraAbilities.Enable = 1."
+    "joined the fight are not. The tank is a tank bot, so Grebmar stays inside his 40 yd",
+    "leash instead of chasing the far player. Needs CoA.Mythic.ExtraAbilities.Enable = 1."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -20,7 +21,8 @@
       "race": 1,
       "class": 1,
       "level": 60,
-      "allow_regeneration": false
+      "allow_regeneration": false,
+      "role": "tank"
     },
     {
       "id": "near",
@@ -182,6 +184,13 @@
       "entry": 9319,
       "as": "grebmar",
       "distance": 3
+    },
+    {
+      "action": "encounter_start",
+      "label": "The tank holds Grebmar, so he does not chase the player who leaves",
+      "actor": "tank",
+      "boss_entry": 9319,
+      "radius": 10
     },
     {
       "action": "creature_attack",
