@@ -43,3 +43,4 @@ numbers ([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder
 | [0034](0034-mojo-beam-grows-one-branch-per-tick.md) | Mojo Beam grows one branch per tick, with no cap of 8 | accepted |
 | [0035](0035-malefic-arrow-keeps-one-rank-per-malefic-wrath-rank.md) | Malefic Arrow keeps one rank per Malefic Wrath rank | accepted |
 | [0036](0036-godslayer-hits-afflicted-target-only.md) | Godslayer hits the afflicted Spirit Glaive target only | accepted; owner ruling 2026-12-18, amends 0011 (Godslayer) |
+| [0037](0037-shadowhunting-live-parity.md) | Shadowhunting Witch Doctor live-parity fixes | accepted; owner ruling 2026-12-19 |

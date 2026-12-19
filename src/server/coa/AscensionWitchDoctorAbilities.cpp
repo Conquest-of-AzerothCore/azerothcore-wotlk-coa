@@ -152,26 +152,40 @@ class witch_doctor_casts : public AllSpellScript
         if (target && spell->GetSpellInfo()->Id == MarionetteExplosion && target->HasAura(MarionetteExplosion))
             hit.effectMask &= ~(1 << EFFECT_1);
         Player* player = Owner(spell->GetCaster());
-        if (!player || player != spell->GetCaster() || !target)
+        if (!player || !target)
             return;
         SpellInfo const* info = spell->GetSpellInfo();
-        if (IsJuju(info) && player->HasAura(Strings))
-            if (Aura* threads = target->GetAura(Threads, player->GetGUID()))
-                threads->SetScriptValue(Strings, 1);
-        if (info->Id == Shock && !target->IsPlayer() && hit.missCondition == SPELL_MISS_NONE)
-            Cast(player, target, ShockInterrupt);
+        bool const playerCast = player == spell->GetCaster();
+        if (playerCast)
+        {
+            if (IsJuju(info) && player->HasAura(Strings))
+                if (Aura* threads = target->GetAura(Threads, player->GetGUID()))
+                    threads->SetScriptValue(Strings, 1);
+            if (info->Id == Shock && !target->IsPlayer() && hit.missCondition == SPELL_MISS_NONE)
+                Cast(player, target, ShockInterrupt);
+        }
+        if (playerCast && Family(info, 0, 4) && hit.damage > 0 && spell->GetUniqueTargetInfo()->size() > 10)
+        {
+            int32 uncapped = std::max(0, player->CalculateSpellDamage(target, info, EFFECT_0));
+            uncapped = int32(player->SpellDamageBonusDone(target, info, uint32(uncapped), SPELL_DIRECT_DAMAGE,
+                                                            EFFECT_0));
+            uncapped = int32(target->SpellDamageBonusTaken(player, info, uint32(uncapped), SPELL_DIRECT_DAMAGE));
+            uncapped = int32(target->CalculateAOEDamageReduction(uint32(uncapped), info->SchoolMask, false));
+            hit.damage = uncapped;
+        }
         float factor = 1.0f;
-        if (OwnedHex(player, target) && (IsJuju(info) || Family(info, 1, 32768 | 262144)))
+        if (playerCast && OwnedHex(player, target) && (IsJuju(info) || Family(info, 1, 32768 | 262144)))
         {
             int32 percent = player->HasAura(RitualTwo)   ? Amount(RitualTwo)
                             : player->HasAura(RitualOne) ? Amount(RitualOne)
                                                          : 0;
             factor *= 1.0f + float(percent) / 100;
         }
-        if ((Family(info, 0, 4) || info->Id == ShadowflareHit) && player->HasAura(DarkEffigy) &&
+        if (playerCast && (Family(info, 0, 4) || info->Id == ShadowflareHit) && player->HasAura(DarkEffigy) &&
             target->HasAura(Threads, player->GetGUID()))
             factor *= 1.5f;
-        if (info->Id == Volley && player->HasAura(Gift))
+        if (info->Id == Volley && player->HasAura(Gift) &&
+            (playerCast || spell->GetCaster()->GetEntry() == NpcMimic))
             factor *= 1.0f + Spirits(player) * 0.02f;
         hit.damage = int32(hit.damage * factor);
         hit.damageBeforeTakenMods = int32(hit.damageBeforeTakenMods * factor);
@@ -469,6 +483,24 @@ class spell_ascension_witch_doctor_dark_incantation : public SpellScript
     uint32 _hitCount = 0;
 };
 
+class spell_ascension_witch_doctor_spirit_volley : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_witch_doctor_spirit_volley);
+
+    void FilterPrimaryTarget(std::list<WorldObject*>& targets)
+    {
+        if (Unit* victim = GetExplTargetUnit())
+            targets.remove(victim);
+    }
+
+    void Register() override
+    {
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(
+            spell_ascension_witch_doctor_spirit_volley::FilterPrimaryTarget,
+            EFFECT_0, TARGET_UNIT_DEST_AREA_ENEMY);
+    }
+};
+
 class witch_doctor_spell_contracts : public GlobalScript
 {
   public:
@@ -493,5 +525,6 @@ void AddAscensionWitchDoctorAbilityScripts()
 {
     new witch_doctor_casts();
     RegisterSpellScript(spell_ascension_witch_doctor_dark_incantation);
+    RegisterSpellScript(spell_ascension_witch_doctor_spirit_volley);
     new witch_doctor_spell_contracts();
 }
