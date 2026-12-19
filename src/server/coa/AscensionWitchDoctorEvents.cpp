@@ -97,8 +97,9 @@ class aura_ascension_witch_doctor_event : public AuraScript
                 return damage || healing;
             case Traditionalist:
             case GrowingMalice:
-            case HexfireMass:
                 return damage && periodic && IsHex(info);
+            case HexfireMass:
+                return damage && IsHex(info);
             case Eye:
             case Hexplosion:
                 return damage && critical;

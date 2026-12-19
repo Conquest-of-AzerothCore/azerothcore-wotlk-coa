@@ -335,6 +335,11 @@ class aura_ascension_witch_doctor_lifecycle : public AuraScript
             player->CastCustomSpell(EclipseHit, SPELLVALUE_BASE_POINT0, effect->GetAmount(), GetTarget(), true, nullptr,
                                     effect);
             uint32 hits = 0;
+            if (player->IsValidAttackTarget(GetTarget()))
+            {
+                Copy(player, GetTarget(), EclipseSplash, _splash);
+                ++hits;
+            }
             for (Unit* enemy : Nearby(GetTarget(), Radius(EclipseSplash)))
                 if (enemy != GetTarget() && player->IsValidAttackTarget(enemy))
                 {
