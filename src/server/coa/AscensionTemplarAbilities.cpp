@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionPvEInstance.h"
 #include "AscensionTemplar.h"
 #include "Containers.h"
 #include "DBCStores.h"
@@ -75,6 +76,22 @@ void ConsumeSelected(Player* player, Spell* spell)
                 if (aura->GetScriptValue(704576) == sequence)
                     aura->DropCharge(AURA_REMOVE_BY_EXPIRE);
 }
+struct ScopedInterdictInterrupt
+{
+    TemplarState& state;
+    Spell* previous;
+
+    ScopedInterdictInterrupt(TemplarState& s, Spell* spell) : state(s), previous(s.interdictSpell)
+    {
+        state.interdictSpell = spell;
+    }
+
+    ~ScopedInterdictInterrupt()
+    {
+        state.interdictSpell = previous;
+    }
+};
+
 class templar_casts : public AllSpellScript
 {
   public:
@@ -82,7 +99,7 @@ class templar_casts : public AllSpellScript
         : AllSpellScript("templar_casts",
                          {ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_CAST,
                           ALLSPELLHOOK_ON_CALCULATED_TARGET, ALLSPELLHOOK_ON_HIT_RESULT,
-                          ALLSPELLHOOK_ON_CALC_MAX_DURATION})
+                          ALLSPELLHOOK_ON_CALC_MAX_DURATION, ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT})
     {
     }
     void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
@@ -137,6 +154,12 @@ class templar_casts : public AllSpellScript
         if (!player || !target)
             return;
         SpellInfo const* info = spell->GetSpellInfo();
+        if (info->Id == 560116 && !spell->IsTriggered() && hit.missCondition == SPELL_MISS_NONE &&
+            AscensionPvE::IsPvEInstanceNpcTarget(player, target))
+        {
+            ScopedInterdictInterrupt guard(State(player), spell);
+            Cast(player, target, 32747);
+        }
         if (info->Id == 561309 && target->GetCreatureType() != CREATURE_TYPE_UNDEAD &&
             target->GetCreatureType() != CREATURE_TYPE_DEMON)
             hit.missCondition = SPELL_MISS_IMMUNE;
@@ -251,6 +274,8 @@ class templar_casts : public AllSpellScript
             ReduceDebt(player, 100);
         if (info->Id == 560116 && player->HasAura(712678))
             player->ModifySpellCooldown(info->Id, Amount(712678, EFFECT_1));
+        if (info->Id == 560116 && spell->GetScriptValue(560116))
+            AscensionPvE::CapSpellCooldown(player, info->Id, 25000);
         if (Libram(info) && player->HasAura(706468))
             ReduceDebt(player, 70);
         if (Named(info, 801448))
@@ -296,6 +321,12 @@ class templar_casts : public AllSpellScript
                 target->RemoveAurasDueToSpell(SPELL_SACRED_RESTRAINT);
         }
     }
+    void OnSpellSuccessfulInterrupt(Spell* spell, Unit*) override
+    {
+        Player* player = Owner(spell->GetCaster());
+        if (player && spell->GetSpellInfo()->Id == 32747 && State(player).interdictSpell)
+            State(player).interdictSpell->SetScriptValue(560116, 1);
+    }
     void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32 damage, uint32 healing, bool) override
     {
         Player* player = Owner(spell->GetCaster());
@@ -320,6 +351,13 @@ class templar_casts : public AllSpellScript
             if (hit && player->HasAura(705255) && player->IsValidAttackTarget(target))
                 player->AddAura(803372, target);
             return;
+        }
+        if (info->Id == 560116 && !spell->IsTriggered() &&
+            (miss == SPELL_MISS_IMMUNE || miss == SPELL_MISS_IMMUNE2) &&
+            AscensionPvE::IsPvEInstanceNpcTarget(player, target))
+        {
+            ScopedInterdictInterrupt guard(State(player), spell);
+            Cast(player, target, 32747);
         }
         if (!hit || !damage || !player->IsValidAttackTarget(target))
             return;

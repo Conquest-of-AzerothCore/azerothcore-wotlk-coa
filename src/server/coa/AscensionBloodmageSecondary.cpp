@@ -1,6 +1,8 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionPooledVitality.h"
+#include "AscensionPvEInstance.h"
 #include "AscensionSmartHeal.h"
+#include "AscensionSpecialization.h"
 #include "Containers.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -273,9 +275,26 @@ class bloodmage_secondary_casts : public AllSpellScript
 {
 public:
     bloodmage_secondary_casts() : AllSpellScript("bloodmage_secondary_casts",
-        {ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_CAST, ALLSPELLHOOK_ON_CALCULATED_TARGET,
-            ALLSPELLHOOK_ON_CRIT_CHANCE, ALLSPELLHOOK_ON_HIT_RESULT, ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT,
-            ALLSPELLHOOK_ON_GLOBAL_COOLDOWN}) { }
+        {ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_CAST,
+            ALLSPELLHOOK_ON_CALCULATED_TARGET, ALLSPELLHOOK_ON_CRIT_CHANCE, ALLSPELLHOOK_ON_HIT_RESULT,
+            ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT, ALLSPELLHOOK_ON_GLOBAL_COOLDOWN}) { }
+
+    void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
+    {
+        Player* player = Bloodmage(spell);
+        if (!player || result != SPELL_CAST_OK || spell->IsTriggered() ||
+            spell->GetSpellInfo()->Id != SPELL_ANEURYSM)
+            return;
+        uint32 const spec = GetAscensionActiveSpecialization(player);
+        if (spec != 25 && spec != 27 && spec != 99)
+            return;
+        if (!AscensionPvE::IsPvEInstance(player->FindMap()))
+            result = SPELL_FAILED_NOT_HERE;
+        else if (Unit* target = spell->m_targets.GetUnitTarget();
+                 target && (target->IsPlayer() || target->IsControlledByPlayer() ||
+                            target->GetOwnerGUID().IsPlayer()))
+            result = SPELL_FAILED_BAD_TARGETS;
+    }
 
     void OnSpellBeforeEffects(Spell* spell, Unit*, SpellInfo const* info) override
     {
@@ -303,6 +322,9 @@ public:
         Player* player = Bloodmage(spell);
         if (!player || spell->GetSpellInfo()->Id != SPELL_ANEURYSM ||
             spell->GetScriptValue(SPELL_ANEURYSM_HEAL))
+            return;
+        uint32 const spec = GetAscensionActiveSpecialization(player);
+        if (spec == 25 || spec == 27 || spec == 99)
             return;
         spell->SetScriptValue(SPELL_ANEURYSM_HEAL, 1);
         player->CastSpell(player, SPELL_ANEURYSM_HEAL, true);

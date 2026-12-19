@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionFelsworn.h"
+#include "AscensionPvEInstance.h"
 #include "GameObject.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -179,6 +180,8 @@ class felsworn_casts : public AllSpellScript
             spell->SetScriptValue(560087, State(player).spenderCrit);
         if (Triggered(spell))
             return;
+        if (info->Id == 805235)
+            State(player).activeWhispers = spell;
         if (info->Id == 804216)
         {
             spell->SetScriptValue(800058, Fury(player));
@@ -208,6 +211,9 @@ class felsworn_casts : public AllSpellScript
         AddVictimAttackPower(spell, target, hit);
         Player* player = Owner(spell->GetCaster());
         SpellInfo const* info = spell->GetSpellInfo();
+        if (player && target && info->Id == 805235 && !Triggered(spell) && hit.missCondition == SPELL_MISS_NONE &&
+            AscensionPvE::IsPvEInstanceNpcTarget(player, target))
+            Cast(player, target, 32747);
         if (!player || !target || hit.damage <= 0 || hit.missCondition != SPELL_MISS_NONE || Derived(info))
             return;
         if (Direct(info))
@@ -278,6 +284,12 @@ class felsworn_casts : public AllSpellScript
             State(player).spenderCrit = uint32(previous - 1);
         if (uint32 refund = spell->GetScriptValue(800355))
             player->EnergizeBySpell(player, 800355, refund, POWER_ENERGY);
+        if (info->Id == 805235)
+        {
+            State(player).activeWhispers = nullptr;
+            if (spell->GetScriptValue(805235))
+                AscensionPvE::CapSpellCooldown(player, 805235, 25000);
+        }
         if (Spender(info) || info->Id == 804216)
         {
             talent(807431, 521234);
@@ -437,8 +449,15 @@ class felsworn_casts : public AllSpellScript
     }
     void OnSpellSuccessfulInterrupt(Spell* spell, Unit* target) override
     {
-        if (Player* player = Owner(spell->GetCaster()); player && spell->GetSpellInfo()->Id == 800203)
+        Player* player = Owner(spell->GetCaster());
+        if (!player)
+            return;
+        uint32 const id = spell->GetSpellInfo()->Id;
+        if (id == 800203)
             Cast(player, target, 804809);
+        else if (id == 32747 && !spell->GetTriggeredByAuraSpellInfo() && State(player).activeWhispers &&
+                 AscensionPvE::IsPvEInstanceNpcTarget(player, target))
+            State(player).activeWhispers->SetScriptValue(805235, 1);
     }
     void OnSpellSuccessfulSteal(Spell* spell, Unit* target, uint32) override
     {

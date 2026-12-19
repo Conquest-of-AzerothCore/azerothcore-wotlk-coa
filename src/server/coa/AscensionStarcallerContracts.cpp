@@ -144,6 +144,14 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[0].BasePoints = 7;
     if (id == 92132 || id == 574349 || id == 680789)
         dummy(id == 92132 ? 2 : 0);
+    if (id == 805432)
+    {
+        info->RecoveryTime = 24000;
+        info->SpellFamilyFlags = flag96(0, 0, 0);
+        info->PreventionType = SPELL_PREVENTION_TYPE_SILENCE;
+        info->AttributesEx5 &= ~SPELL_ATTR5_REMOVE_ENTERING_ARENA;
+        info->AttributesEx7 &= ~SPELL_ATTR7_NO_CLIENT_FAIL_WHILE_STUNNED_FLEEING_CONFUSED;
+    }
     if (id == 100250 || id == 801148 || id == 706436 || id == 680790)
         info->DurationEntry = sSpellDurationStore.LookupEntry(21);
     if (id == 704787)

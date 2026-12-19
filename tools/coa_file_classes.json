@@ -234,6 +234,7 @@
     "src/server/coa/AscensionProfessionRanks.cpp",
     "src/server/coa/AscensionProfessionSpellAffect.cpp",
     "src/server/coa/AscensionProvisionsSeating.cpp",
+    "src/server/coa/AscensionPvEInstance.h",
     "src/server/coa/AscensionPvePower.cpp",
     "src/server/coa/AscensionPvePowerPolicy.h",
     "src/server/coa/AscensionPveProtection.cpp",

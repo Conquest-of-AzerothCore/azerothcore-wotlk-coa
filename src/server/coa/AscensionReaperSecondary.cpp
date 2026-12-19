@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionPvEInstance.h"
 #include "AscensionReaperTalents.h"
 #include "CellImpl.h"
 #include "GridNotifiersImpl.h"
@@ -11,6 +12,7 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <array>
 #include <limits>
 #include <list>
 
@@ -243,11 +245,20 @@ class aura_ascension_reaper_deathstalker_speed : public AuraScript
     ObjectGuid _mark;
 };
 
+constexpr std::array<uint32, 4> GhastlyScreechRanks = {806146, 807719, 807720, 807721};
+constexpr uint32 GhastlyScreechPvECapMs = 25000;
+
+bool IsGhastlyScreech(uint32 id)
+{
+    return std::find(GhastlyScreechRanks.begin(), GhastlyScreechRanks.end(), id) != GhastlyScreechRanks.end();
+}
+
 class reaper_secondary_hits : public AllSpellScript
 {
 public:
     reaper_secondary_hits() : AllSpellScript("reaper_secondary_hits",
-        {ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_CAST, ALLSPELLHOOK_ON_HIT_RESULT}) { }
+        {ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_CAST, ALLSPELLHOOK_ON_HIT_RESULT,
+            ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT}) { }
 
     void OnSpellBeforeEffects(Spell* spell, Unit* caster, SpellInfo const* info) override
     {
@@ -257,8 +268,21 @@ public:
                 spell->SetScriptValue(SPELL_CRIMSON_STACK, stacks->GetStackAmount());
     }
 
+    void OnSpellSuccessfulInterrupt(Spell* spell, Unit* target) override
+    {
+        Player* player = spell->GetCaster()->ToPlayer();
+        if (player && player->getClass() == CLASS_REAPER && !spell->IsTriggered() &&
+            IsGhastlyScreech(spell->GetSpellInfo()->Id) && AscensionPvE::IsPvEInstanceNpcTarget(player, target))
+            spell->SetScriptValue(GhastlyScreechRanks[0], 1);
+    }
+
     void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* info, bool) override
     {
+        if (Player* player = caster->ToPlayer(); player && player->getClass() == CLASS_REAPER &&
+            !spell->IsTriggered() && IsGhastlyScreech(info->Id) && spell->GetScriptValue(GhastlyScreechRanks[0]))
+            for (uint32 rank : GhastlyScreechRanks)
+                AscensionPvE::CapSpellCooldown(player, rank, GhastlyScreechPvECapMs);
+
         if (info->Id == SPELL_ENDBRINGER && caster->IsPlayer() && caster->getClass() == CLASS_REAPER &&
             !spell->IsTriggered() && caster->HasAura(SPELL_GRAVESITE, caster->GetGUID()))
             caster->CastSpell(caster, SPELL_GRAVESITE_AREA, true);
