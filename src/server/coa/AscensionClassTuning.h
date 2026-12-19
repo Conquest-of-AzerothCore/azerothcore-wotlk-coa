@@ -67,6 +67,23 @@ inline void Synchronize(Player* player, uint32 specId, bool refreshAmounts)
             else
                 player->AddAura(spellId, player);
         }
+
+    for (Entry const& entry : SummonEntries)
+    {
+        if (entry.ClassId != player->getClass() || (entry.SpecId && entry.SpecId != specId))
+        {
+            player->RemoveAurasDueToSpell(entry.SpellId);
+            continue;
+        }
+
+        if (Aura* aura = player->GetAura(entry.SpellId))
+        {
+            if (refreshAmounts)
+                aura->RecalculateAmountOfEffects();
+        }
+        else
+            player->AddAura(entry.SpellId, player);
+    }
 }
 }
 

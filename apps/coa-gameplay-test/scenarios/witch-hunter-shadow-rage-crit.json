@@ -94,6 +94,12 @@
       "spell": 705463
     },
     {
+      "action": "learn",
+      "label": "Unleash the Hounds triggers Coordinated Killing",
+      "actor": "wh",
+      "spell": 807918
+    },
+    {
       "action": "cast",
       "label": "Houndmaster's Whistle",
       "actor": "wh",
@@ -120,6 +126,35 @@
       "actor": "wh",
       "spell": 75,
       "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Unleash the Hounds grants Coordinated Killing Shadow Rage",
+      "actor": "wh",
+      "spell": 807918
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: owner carries Coordinated Killing Shadow Rage",
+      "actor": "wh",
+      "metric": "aura",
+      "spell": 680275,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
     },
     {
       "action": "wait",
@@ -309,6 +344,7 @@
       "actor": "wh",
       "metric": "spell_damage_count",
       "spell": 567570,
+      "pet": true,
       "target": "golem",
       "critical": true,
       "min": 5
@@ -316,6 +352,27 @@
     {
       "action": "assert",
       "label": "No Shadow Rage proc lands without a crit",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 567570,
+      "pet": true,
+      "target": "golem",
+      "critical": false,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Owner Coordinated Killing Shadow Rage procs crit",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 567570,
+      "target": "golem",
+      "critical": true,
+      "min": 2
+    },
+    {
+      "action": "assert",
+      "label": "No owner Shadow Rage proc lands without a crit",
       "actor": "wh",
       "metric": "spell_damage_count",
       "spell": 567570,

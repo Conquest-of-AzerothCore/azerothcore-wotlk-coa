@@ -111,10 +111,22 @@ inline constexpr std::array<Entry, 91> Entries = {{
 
 inline constexpr std::uint32_t PvpSpellOffset = 100;
 
+inline constexpr std::array<Entry, 1> SummonEntries = {{
+    { 887093, 15, 11 },
+}};
+
 inline Entry const* FindEntry(std::uint32_t spellId)
 {
     for (Entry const& entry : Entries)
         if (entry.SpellId == spellId || entry.SpellId + PvpSpellOffset == spellId)
+            return &entry;
+    return nullptr;
+}
+
+inline Entry const* FindSummonEntry(std::uint32_t spellId)
+{
+    for (Entry const& entry : SummonEntries)
+        if (entry.SpellId == spellId)
             return &entry;
     return nullptr;
 }
