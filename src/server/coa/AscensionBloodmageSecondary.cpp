@@ -41,6 +41,7 @@ enum BloodmageSecondarySpells : uint32
     SPELL_ACCURSED_FORM = 562572,
     SPELL_VAMPYRS_KISS = 504275,
     SPELL_VAMPYRS_KISS_COPY = 504785,
+    SPELL_CURSED_GROUND_BLEED = 561303,
     SPELL_BLACK_HEART = 680731,
     SPELL_BLACK_HEART_ENERGIZE = 681031,
     SPELL_NIGHT_HUNTER = 704659,
@@ -483,24 +484,29 @@ public:
     bloodmage_kiss_periodic() : UnitScript("bloodmage_kiss_periodic", true,
         {UNITHOOK_ON_PERIODIC_DAMAGE_RESULT}) { }
 
-    void OnPeriodicDamageResult(Unit* target, Unit*, uint32 damage, SpellInfo const*) override
+    void OnPeriodicDamageResult(Unit* target, Unit* attacker, uint32 damage, SpellInfo const* spellInfo) override
     {
-        if (!target || !target->IsAlive() || !damage)
+        if (!target || !attacker || !target->IsAlive() || !damage || !spellInfo)
             return;
-        std::vector<ObjectGuid> owners;
+        Player* player = attacker->ToPlayer();
+        if (!player || player->getClass() != CLASS_SON_OF_ARUGAL || !player->IsAlive() || !player->IsInWorld() ||
+            !player->InSamePhase(target) || !player->IsValidAttackTarget(target))
+            return;
+        if (!(spellInfo->GetSchoolMask() & SPELL_SCHOOL_MASK_SHADOW) ||
+            RankOf(spellInfo->Id, SPELL_VAMPYRS_KISS) || spellInfo->Id == SPELL_VAMPYRS_KISS_COPY ||
+            spellInfo->Id == SPELL_CURSED_GROUND_BLEED ||
+            spellInfo->HasAttribute(SPELL_ATTR3_SUPPRESS_CASTER_PROCS) ||
+            spellInfo->IsAffectingArea())
+            return;
         for (auto const& pair : target->GetAppliedAuras())
         {
             Aura* aura = pair.second->GetBase();
-            if (RankOf(aura->GetId(), SPELL_VAMPYRS_KISS) &&
-                std::find(owners.begin(), owners.end(), aura->GetCasterGUID()) == owners.end())
-                owners.push_back(aura->GetCasterGUID());
+            if (RankOf(aura->GetId(), SPELL_VAMPYRS_KISS) && aura->GetCasterGUID() == player->GetGUID())
+            {
+                CopyDamage(player, target, SPELL_VAMPYRS_KISS_COPY, damage / 4);
+                return;
+            }
         }
-        for (ObjectGuid const& guid : owners)
-            if (Unit* unit = ObjectAccessor::GetUnit(*target, guid))
-                if (Player* player = unit->ToPlayer(); player && player->getClass() == CLASS_SON_OF_ARUGAL &&
-                    player->IsAlive() && player->IsInWorld() && player->InSamePhase(target) && target->IsAlive() &&
-                    player->IsValidAttackTarget(target))
-                    CopyDamage(player, target, SPELL_VAMPYRS_KISS_COPY, damage / 4);
     }
 };
 
@@ -523,7 +529,10 @@ public:
             info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
             info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
             info->AscensionInheritsResolvedAmount = true;
+            info->AscensionInheritsPowerScaling = true;
             info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
+            if (info->Id == SPELL_VAMPYRS_KISS_COPY)
+                info->AttributesEx3 |= SPELL_ATTR3_SUPPRESS_CASTER_PROCS;
         }
         if (info->Id == SPELL_CURSED_BLOOD)
         {
