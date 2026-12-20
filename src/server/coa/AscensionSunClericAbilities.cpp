@@ -124,11 +124,12 @@ void SpendDawn(Player* player, Spell* spell, SpellInfo const* info)
         return;
     spell->m_appliedMods.erase(dawn);
     spell->SetScriptValue(DawnCast, 1);
-    bool const radiantFlameTick = Named(info, RadiantFlame) || info->Id == RadiantFlameTick;
-    if (radiantFlameTick || !State(player).timers.HasTimeUntilEvent(Dawn))
+    bool const bypassTimer = Named(info, RadiantFlame) || info->Id == RadiantFlameTick ||
+        Named(info, 805629) || info->Id == 805639;
+    if (bypassTimer || !State(player).timers.HasTimeUntilEvent(Dawn))
     {
         spell->SetScriptValue(Dawn, 1);
-        if (!radiantFlameTick)
+        if (!bypassTimer)
             State(player).timers.ScheduleEvent(Dawn, 1s);
     }
     if (AuraEffect* choice = dawn->GetEffect(EFFECT_0); choice && choice->GetAmount() &&
@@ -193,6 +194,35 @@ public:
             KeepRevelationSide(player, spell);
         if (spell->IsTriggered())
         {
+            if (info->Id == 805639 && Named(spell->GetTriggeredByAuraSpellInfo(), 805629))
+            {
+                auto& state = State(player);
+                Aura* sunslam = SunslamAura(player, spell);
+                uint64 const castSeq = sunslam && sunslam->GetScriptValue(805629) ?
+                    sunslam->GetScriptValue(805629) : state.sunslamCastSeq;
+                AuraEffect const* eff = sunslam ? sunslam->GetEffect(EFFECT_0) : nullptr;
+                uint32 const tickNum = eff ? eff->GetTickNumber() : 0;
+                if (!tickNum)
+                {
+                    SpendDawn(player, spell, info);
+                    return;
+                }
+                spell->SetScriptValue(805629, castSeq);
+                spell->SetScriptValue(805639, tickNum);
+                auto [it, inserted] = state.sunslamWaves.try_emplace({castSeq, tickNum});
+                if (inserted)
+                {
+                    SpendDawn(player, spell, info);
+                    it->second.dawnCast = spell->GetScriptValue(DawnCast) != 0;
+                    it->second.dawn = spell->GetScriptValue(Dawn) != 0;
+                }
+                else
+                {
+                    spell->SetScriptValue(DawnCast, it->second.dawnCast ? 1 : 0);
+                    spell->SetScriptValue(Dawn, it->second.dawn ? 1 : 0);
+                }
+                return;
+            }
             if (info->Id == 570034)
             {
                 spell->SetScriptValue(DawnCast,State(player).landingDawn);
@@ -206,20 +236,12 @@ public:
                     origin->SetScriptValue(DawnCast, 0);
                     SpendDawn(player, origin, origin->GetSpellInfo());
                 }
-                Aura* sunslam = SunslamAura(player, spell);
                 for (uint32 key : {Dawn,DawnCast})
-                {
                     spell->SetScriptValue(key,origin->GetScriptValue(key));
-                    if (sunslam)
-                        sunslam->SetScriptValue(key,origin->GetScriptValue(key));
-                }
             }
             else if (SpellInfo const* channel = spell->GetTriggeredByAuraSpellInfo();
                 info->Id == RadiantFlameTick && Named(channel, RadiantFlame))
                 SpendDawn(player, spell, channel);
-            else if (Aura* sunslam = SunslamAura(player, spell))
-                for (uint32 key : {Dawn,DawnCast})
-                    spell->SetScriptValue(key,sunslam->GetScriptValue(key));
             if (((player->HasAura(Dawn) || State(player).dawnEvent) &&
                 (info->Id == SolarFlare || Named(info, 500146))) ||
                 (player->HasAura(Dawn) && info->Id == 800038))
@@ -259,6 +281,14 @@ public:
                     spell->SetScriptValue(marker + 1, aura->GetStackAmount());
         if (info->Id == DawnCast || !Useful(info) || Named(info, RadiantFlame))
             return;
+        if (Named(info, 805629))
+        {
+            auto& state = State(player);
+            uint64 const castSeq = ++state.sequence;
+            spell->SetScriptValue(805629, castSeq);
+            state.sunslamCastSeq = castSeq;
+            state.sunslamWaves.clear();
+        }
         SpendDawn(player, spell, info);
     }
     void OnSpellCritChance(Spell* spell, Unit* target, float& chance) override
@@ -342,8 +372,40 @@ public:
                 Cast(player, player, 503691);
             }
         }
-        if (Named(info, 805629) && player->HasAura(300318))
-            Reduce(player, 680630, std::abs(Amount(570145, 1)));
+        if (Named(info, 805629))
+        {
+            if (uint64 const castSeq = spell->GetScriptValue(805629))
+                for (TargetInfo const& hit : *spell->GetUniqueTargetInfo())
+                    if (hit.missCondition == SPELL_MISS_NONE)
+                        if (Unit* victim = ObjectAccessor::GetUnit(*player, hit.targetGUID))
+                            if (Aura* aura = victim->GetAura(info->Id, player->GetGUID()))
+                                aura->SetScriptValue(805629, castSeq);
+            if (player->HasAura(300318))
+                Reduce(player, 680630, std::abs(Amount(570145, 1)));
+            if (spell->GetScriptValue(Dawn))
+            {
+                bool hasOutgoingVow = false;
+                for (uint32 vow : {803489u, 803491u, 803719u, 807435u, 807749u})
+                    if (player->HasAura(vow))
+                    {
+                        hasOutgoingVow = true;
+                        break;
+                    }
+                if (hasOutgoingVow)
+                {
+                    Unit* primary = spell->m_targets.GetUnitTarget();
+                    bool const oldEvent = State(player).event;
+                    bool const oldDawn = State(player).dawnEvent;
+                    State(player).event = true;
+                    State(player).dawnEvent = true;
+                    Fulfill(player, spell, spell, primary);
+                    State(player).event = oldEvent;
+                    State(player).dawnEvent = oldDawn;
+                    if (player->HasAura(807749) && primary && primary->IsAlive() && player->IsValidAttackTarget(primary))
+                        Cast(player, primary, 506821);
+                }
+            }
+        }
         if (Gavel(info) && spell->GetScriptValue(503691))
             for (uint32 root : {800611, 800614, 800617})
                 Reduce(player, root, INT32_MAX);

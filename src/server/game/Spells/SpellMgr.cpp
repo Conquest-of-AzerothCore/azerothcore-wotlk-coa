@@ -276,6 +276,10 @@ DiminishingGroup GetDiminishingReturnsGroupForSpell(SpellInfo const* spellproto,
                     return DIMINISHING_LIMITONLY;
                 break;
             }
+        case 33:
+            if (spellproto->Id == 807872)
+                return DIMINISHING_NONE;
+            break;
         default:
             break;
     }

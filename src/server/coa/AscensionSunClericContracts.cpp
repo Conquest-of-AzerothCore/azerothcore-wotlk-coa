@@ -142,7 +142,18 @@ void ApplyContracts(SpellInfo* info)
         dummy(1);
         info->Effects[2].ApplyAuraName = SPELL_AURA_MOD_CRIT_PCT;
     }
-    if (id == 803492 || id == 807750 || id == 807751 || id == 807752 || id == 803500 || id == 807446 ||
+    if (id == 803492)
+        info->AttributesCu |= SPELL_ATTR0_CU_AURA_CANNOT_BE_SAVED;
+    if (Named(info, 805629))
+        info->AttributesEx4 |= SPELL_ATTR4_BOUNCY_CHAIN_MISSILES;
+    if (id == 805639)
+    {
+        info->AttributesEx4 |= SPELL_ATTR4_BOUNCY_CHAIN_MISSILES;
+        info->RangeEntry = sSpellRangeStore.LookupEntry(SpellRangeAnywhere);
+    }
+    if (id == 807872)
+        info->RangeEntry = sSpellRangeStore.LookupEntry(SpellRangeAnywhere);
+    if (id == 807750 || id == 807751 || id == 807752 || id == 803500 || id == 807446 ||
         id == 805481 || id == 805491 || id == 681471)
         for (uint8 slot = 0; slot < MAX_SPELL_EFFECTS; ++slot)
             if (info->Effects[slot].Effect)

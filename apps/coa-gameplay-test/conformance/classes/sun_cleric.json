@@ -2356,15 +2356,15 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 4,
+      "expected": 5,
       "wait_ms": 4800,
-      "observe_source": "Count of 506824 damage events on the dummy. Sunslam 805629 is self-channeled (AttributesEx SPELL_ATTR1_IS_SELF_CHANNELED), DurationIndex 35 (SpellDuration 35: 4000 ms); Effect[0] aura 227 EffectAmplitude 1000 ms triggers 805639 (DmgClass 2 MELEE); AttributesEx5 0 (no SPELL_ATTR5_START_PERIODIC_AT_APPLY, no tick at apply), so one channel has 4000 / 1000 = 4 ticks, the 4th at the channel's end (scenario 9148; mentor decision D-150). Sun Cleric ADR 0027: owner ruling O-12 (2026-11-22) gives one auto attack per weapon per ability cast, and a channel tick is its own cast (#13027, 90cca54837, from Ascension footage of Sunslam and Radiant Flame; mentor decision D-148). Code: AscensionSunClericEvents.cpp:169-172 and :246-250 mark the raw tick spell 805639 with script value 807749 when 506821 is cast for it (Effect[0] and Effect[1] trigger 506824 main hand and 506823 off hand), the guard Fulfill() uses, not the channel that Origin() (AscensionSunCleric.cpp:175-183) resolves every tick to; each tick is a new spell without the mark. The 4th tick fires from the dummy's 805629 aura after the player's update has finished the channel (simulated clock: same game ms, players first), so Origin() returns the tick; AscensionSunClericAbilities.cpp OnSpellBeforeEffects copies Dawn, DawnCast and 807523 from the channel onto the 805629 aura on ticks 1 to 3 and back onto a tick that finds no channel (Sun Cleric ADR 0027, D-150). Before that fix, pair 20261122-124514 / -124620 (build 066088b360f6) read a gain of 3. Expected gain 4: one 506821 cast per tick, so one main hand attack for each of the 4 ticks (sunslam_ticks reads the 4 ticks in each phase); control phase without the Vow: 0. Dawn 807440 is a precondition fixture (set_aura, the subject is Fulfillment); 984954 Reg\u2019s Test Aura: Effect[0] aura 52 SPELL_AURA_MOD_WEAPON_CRIT_PERCENT +101 and Effect[1] aura 57 SPELL_AURA_MOD_SPELL_CRIT_CHANCE -1000 and 823764: Effect[0] aura 123 -10000 on schools 126 (no magic resistance) and Effect[1] aura 108 SPELLMOD_EFFECT1 +100% on family 33 class mask word 2 bit 29, which none of the tested spells carries. The Vow is cast for real between the phases (setup cast in the after phase only); the phase without it is the control. The harness counters are cumulative over the whole scenario: the effect of a phase is the gain. wait_ms 4800 covers the 4 ticks (1000..4000 ms). Weapons: the Valkyr set (2529 in each hand, Sun Cleric ADR 0025). Reference search: coa-history spell 807749 (138 casts in 11 logs) and 506823/506824 (1391 and 1388 off-hand and main-hand Vow auto attack events, equal in count); bindmysoul 807749 text identical to the streamed one; nothing found that gives a per-tick Fulfillment count beyond #13027.",
+      "observe_source": "Count of 506824 damage events on the dummy. Sun Cleric ADR 0047 supersedes the Sunslam counts of ADR 0027 to match Ascension live logs (84/91 Sunslam casts under Vow of the Valkyr triggered 506824 at t=0, plus 1 per tick wave): Sunslam 805629 (DurationIndex 35 = 4000 ms, amplitude 1000 ms, AttributesEx5 0) fulfills on cast (OnSpellCast) and on each of its 4 ticks (1 + 4 = 5). Control phase without the Vow: 0. Dawn 807440 is a precondition fixture (set_aura, 10 charges). Weapons: the Valkyr set (2529 in each hand, Sun Cleric ADR 0025).",
       "setup_casts": [
         807749
       ],
       "setup_only_after": true,
       "setup_wait_ms": 1600,
-      "expected_gain": 4
+      "expected_gain": 5
     },
     {
       "spell": 807749,
@@ -2402,15 +2402,15 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 4,
+      "expected": 5,
       "wait_ms": 4800,
-      "observe_source": "Count of 506823 damage events on the dummy. Sunslam 805629 is self-channeled (AttributesEx SPELL_ATTR1_IS_SELF_CHANNELED), DurationIndex 35 (SpellDuration 35: 4000 ms); Effect[0] aura 227 EffectAmplitude 1000 ms triggers 805639 (DmgClass 2 MELEE); AttributesEx5 0 (no SPELL_ATTR5_START_PERIODIC_AT_APPLY, no tick at apply), so one channel has 4000 / 1000 = 4 ticks, the 4th at the channel's end (scenario 9148; mentor decision D-150). Sun Cleric ADR 0027: owner ruling O-12 (2026-11-22) gives one auto attack per weapon per ability cast, and a channel tick is its own cast (#13027, 90cca54837, from Ascension footage of Sunslam and Radiant Flame; mentor decision D-148). Code: AscensionSunClericEvents.cpp:169-172 and :246-250 mark the raw tick spell 805639 with script value 807749 when 506821 is cast for it (Effect[0] and Effect[1] trigger 506824 main hand and 506823 off hand), the guard Fulfill() uses, not the channel that Origin() (AscensionSunCleric.cpp:175-183) resolves every tick to; each tick is a new spell without the mark. The 4th tick fires from the dummy's 805629 aura after the player's update has finished the channel (simulated clock: same game ms, players first), so Origin() returns the tick; AscensionSunClericAbilities.cpp OnSpellBeforeEffects copies Dawn, DawnCast and 807523 from the channel onto the 805629 aura on ticks 1 to 3 and back onto a tick that finds no channel (Sun Cleric ADR 0027, D-150). Before that fix, pair 20261122-124514 / -124620 (build 066088b360f6) read a gain of 3. Expected gain 4: one 506821 cast per tick, so one off hand attack for each of the 4 ticks (sunslam_ticks reads the 4 ticks in each phase); control phase without the Vow: 0. Dawn 807440 is a precondition fixture (set_aura, the subject is Fulfillment); 984954 Reg\u2019s Test Aura: Effect[0] aura 52 SPELL_AURA_MOD_WEAPON_CRIT_PERCENT +101 and Effect[1] aura 57 SPELL_AURA_MOD_SPELL_CRIT_CHANCE -1000 and 823764: Effect[0] aura 123 -10000 on schools 126 (no magic resistance) and Effect[1] aura 108 SPELLMOD_EFFECT1 +100% on family 33 class mask word 2 bit 29, which none of the tested spells carries. The Vow is cast for real between the phases (setup cast in the after phase only); the phase without it is the control. The harness counters are cumulative over the whole scenario: the effect of a phase is the gain. wait_ms 4800 covers the 4 ticks (1000..4000 ms). Weapons: the Valkyr set (2529 in each hand, Sun Cleric ADR 0025). Reference search: coa-history spell 807749 (138 casts in 11 logs) and 506823/506824 (1391 and 1388 off-hand and main-hand Vow auto attack events, equal in count); bindmysoul 807749 text identical to the streamed one; nothing found that gives a per-tick Fulfillment count beyond #13027.",
+      "observe_source": "Count of 506823 damage events on the dummy. Sun Cleric ADR 0047 supersedes the Sunslam counts of ADR 0027 to match Ascension live logs (84/91 Sunslam casts under Vow of the Valkyr triggered 506824 at t=0, plus 1 per tick wave): Sunslam 805629 (DurationIndex 35 = 4000 ms, amplitude 1000 ms, AttributesEx5 0) fulfills on cast (OnSpellCast) and on each of its 4 ticks (1 + 4 = 5). Control phase without the Vow: 0. Dawn 807440 is a precondition fixture (set_aura, 10 charges). Weapons: the Valkyr set (2529 in each hand, Sun Cleric ADR 0025).",
       "setup_casts": [
         807749
       ],
       "setup_only_after": true,
       "setup_wait_ms": 1600,
-      "expected_gain": 4
+      "expected_gain": 5
     },
     {
       "spell": 807749,
@@ -2492,10 +2492,10 @@
       "fields": {
         "spell": 807440
       },
-      "before_expected": 9,
-      "expected": 9,
+      "before_expected": 5,
+      "expected": 5,
       "wait_ms": 4800,
-      "observe_source": "Control for the Sunslam last-tick carrier (Sun Cleric ADR 0027, mentor decision D-150): Dawn 807440 charges on the caster after each phase's Sunslam channel. Dawn 807440 ProcCharges 10, DurationIndex 3 (60000 ms); the before phase applies it fresh (set_aura, 10 charges) and Sunslam 805629, a damaging channel (Effect[0] aura 227), spends one charge at its own cast (SpendDawn, AscensionSunClericAbilities.cpp OnSpellBeforeEffects), its ticks 805639 none: 9 after the channel. The Vow phase re-sets the same aura: set_aura's SetStackAmount reapplies its effects and the Dawn reapply handler (AscensionSunClericAuras.cpp:97-98) restores CalcMaxCharges, 10 (measured: pair 20261122-130317 / -130417 read 9 after each phase); it casts Vow of the Valkyr 807749 (apply-aura effects 87, 112 and 4 only, not a damaging spell, no spend) and Sunslam again: 9. Each phase is judged on its own value, not on a gain: a carrier that spent a charge on the late 4th tick (the ADR 0017 route) would read 8 in both phases. Sunslam 805629: DurationIndex 35 (4000 ms), Effect[0] aura 227 EffectAmplitude 1000 ms, AttributesEx5 0, so 4 ticks (sunslam_ticks). 984954 Reg\u2019s Test Aura and 823764 as in sunslam_ticks. The Vow is cast for real between the phases (setup cast in the after phase only). wait_ms 4800 covers the 4 ticks (1000..4000 ms). Weapons: the Valkyr set (2529 in each hand, Sun Cleric ADR 0025).",
+      "observe_source": "Control for Sunslam Dawn charge consumption (Sun Cleric ADR 0047, superseding ADR 0027's 1-charge rule to match Ascension live logs #11486): Dawn 807440 starts at 10 charges (set_aura, ProcCharges 10) and Sunslam 805629 spends 1 charge at cast plus 1 charge per tick wave across its 4 ticks (10 - 5 = 5 remaining in both phases). Each phase is judged on its own value; weapons: the Valkyr set (2529 in each hand, Sun Cleric ADR 0025).",
       "setup_casts": [
         807749
       ],

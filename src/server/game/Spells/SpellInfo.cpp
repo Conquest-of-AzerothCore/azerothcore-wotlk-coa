@@ -1653,6 +1653,7 @@ bool SpellInfo::IsAffectedBySpellMod(SpellModifier const* mod) const
             case 807299: return root == 500146;
             case 800601: return root == 800357;
             case 680639: return Id == 680700;
+            case 803492: return mod->op == SPELLMOD_JUMP_TARGETS ? (root == 805629 || Id == 805639) : Id == 805639;
             default: break;
         }
     }

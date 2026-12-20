@@ -184,17 +184,32 @@ class aura_ascension_sun_cleric_event : public AuraScript
         {
             bool automatic = event.GetTypeMask() & PROC_FLAG_DONE_MELEE_AUTO_ATTACK;
             bool compatible = id != 807749 || !automatic;
+            bool const sunslamTick = info && info->Id == 805639;
+            SunslamWave* sunslamWave = nullptr;
+            if (sunslamTick && raw)
+                if (uint32 const tickNum = uint32(raw->GetScriptValue(805639)))
+                    if (auto it = State(player).sunslamWaves.find({raw->GetScriptValue(805629), tickNum});
+                        it != State(player).sunslamWaves.end())
+                        sunslamWave = &it->second;
             Spell* tickGuard = raw && (raw->GetSpellInfo()->Id == 805639 || raw->GetSpellInfo()->Id == 807058) ?
                 raw : spell;
             if (takenDawn)
                 FulfillTaken(player, event.GetActor());
-            else if (fulfillment && compatible)
+            else if (fulfillment && compatible && (!sunslamWave || !sunslamWave->fulfilled))
+            {
+                if (sunslamWave)
+                    sunslamWave->fulfilled = true;
                 Fulfill(player, spell, tickGuard, target);
-            if (!State(player).dawnEvent)
+            }
+            if (!State(player).dawnEvent && (!sunslamWave || !sunslamWave->solar))
             {
                 int32 gain = (id == 803489) ? 2 : (id == 803719 || (id == 807749 && !automatic)) ? 0 : 1;
                 if (gain)
+                {
+                    if (sunslamWave)
+                        sunslamWave->solar = true;
                     Resource(player, SolarPower, gain);
+                }
             }
             uint32 amount = damage ? damage : healing;
             if (id == 803489)
@@ -206,7 +221,7 @@ class aura_ascension_sun_cleric_event : public AuraScript
                     StackDuality(player, SPELL_SCHOOL_MASK_HOLY | SPELL_SCHOOL_MASK_FIRE);
             }
             bool const bounced = tickGuard && tickGuard->GetScriptValue(803491);
-            if (id == 803491 && !bounced)
+            if (id == 803491 && !bounced && !sunslamTick)
             {
                 if (tickGuard)
                     tickGuard->SetScriptValue(803491, 1);
@@ -279,8 +294,11 @@ class aura_ascension_sun_cleric_event : public AuraScript
             }
             State(player).event = old;
             State(player).dawnEvent = oldDawn;
-            if (id == 807749 && fulfillment && !automatic && !tickGuard->GetScriptValue(807749))
+            if (id == 807749 && fulfillment && !automatic && !tickGuard->GetScriptValue(807749) &&
+                (!sunslamWave || !sunslamWave->valkyr))
             {
+                if (sunslamWave)
+                    sunslamWave->valkyr = true;
                 tickGuard->SetScriptValue(807749, 1);
                 Cast(player, target, 506821);
             }

@@ -6,7 +6,9 @@
 #include "SpellInfo.h"
 #include "TaskScheduler.h"
 #include <list>
+#include <map>
 #include <set>
+#include <utility>
 class Player;
 class Spell;
 class Unit;
@@ -27,6 +29,11 @@ constexpr uint32 Rejuvenating = 807239;
 constexpr uint32 ValianceExtraAttack = 681472;
 constexpr uint32 ValianceMarker = 681531;
 constexpr uint32 SunStride = 680700;
+struct SunslamWave
+{
+    bool dawn = false, dawnCast = false;
+    bool fulfilled = false, solar = false, valkyr = false;
+};
 struct SunClericState
 {
     EventMap timers;
@@ -38,6 +45,8 @@ struct SunClericState
     bool landingDawn = false, landingFulfillment = false;
     bool gavelHealing = false;
     bool healthyAbove80 = false;
+    uint64 sunslamCastSeq = 0;
+    std::map<std::pair<uint64, uint32>, SunslamWave> sunslamWaves;
 };
 Player* Owner(Unit const* unit);
 SunClericState& State(Player* player);
@@ -56,6 +65,8 @@ void Copy(Unit* caster, Unit* target, uint32 id, uint32 amount);
 void Mana(Player* player, uint32 amount, uint32 source = 504877);
 bool Resource(Player* player, uint32 id, int32 delta);
 void Refresh(Player* player);
+void SyncVowOfDawnChain(Player* player, bool vowActive, bool dawnActive);
+void SyncVowOfDawnChain(Player* player);
 bool Chance(Player* player, uint32 id, uint32 cooldown = 0);
 std::list<Unit*> Nearby(Unit* center, float radius);
 std::list<Unit*> Allies(Player* player, Unit* center, float radius, uint32 count = 0);

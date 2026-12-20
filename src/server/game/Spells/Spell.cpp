@@ -3585,7 +3585,13 @@ bool Spell::UpdateChanneledTargetList()
                     {
                         if (m_caster != unit)
                         {
-                            if (!m_caster->IsWithinDistInMap(unit, range))
+                            float checkRange = range;
+                            if (m_spellInfo->SpellFamilyName == 33 &&
+                                sSpellMgr->GetFirstSpellInChain(m_spellInfo->Id) == 805629 &&
+                                ihit->targetGUID != m_targets.GetObjectTargetGUID())
+                                checkRange += 10.0f;
+
+                            if (!m_caster->IsWithinDistInMap(unit, checkRange))
                             {
                                 ihit->effectMask &= ~aurApp->GetEffectMask();
                                 unit->RemoveAura(aurApp);
