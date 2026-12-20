@@ -6,7 +6,9 @@
 #include "SpellInfo.h"
 #include "TaskScheduler.h"
 #include <list>
+#include <map>
 #include <set>
+#include <utility>
 class Player;
 class Spell;
 class Unit;
@@ -27,6 +29,11 @@ constexpr uint32 Rejuvenating = 807239;
 constexpr uint32 ValianceExtraAttack = 681472;
 constexpr uint32 ValianceMarker = 681531;
 constexpr uint32 SunStride = 680700;
+struct SunslamWave
+{
+    bool dawn = false, dawnCast = false;
+    bool fulfilled = false, solar = false, valkyr = false;
+};
 struct SunClericState
 {
     EventMap timers;
@@ -38,10 +45,8 @@ struct SunClericState
     bool landingDawn = false, landingFulfillment = false;
     bool gavelHealing = false;
     bool healthyAbove80 = false;
-    uint64 sunslamCastSeq = 0, sunslamWaveCast = 0;
-    uint32 sunslamWaveTick = 0;
-    bool sunslamWaveDawn = false, sunslamWaveDawnCast = false;
-    bool sunslamWaveFulfilled = false, sunslamWaveSolar = false, sunslamWaveValkyr = false;
+    uint64 sunslamCastSeq = 0;
+    std::map<std::pair<uint64, uint32>, SunslamWave> sunslamWaves;
 };
 Player* Owner(Unit const* unit);
 SunClericState& State(Player* player);

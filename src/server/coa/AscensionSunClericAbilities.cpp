@@ -202,23 +202,24 @@ public:
                     sunslam->GetScriptValue(805629) : state.sunslamCastSeq;
                 AuraEffect const* eff = sunslam ? sunslam->GetEffect(EFFECT_0) : nullptr;
                 uint32 const tickNum = eff ? eff->GetTickNumber() : 0;
-                if (!tickNum || state.sunslamWaveCast != castSeq || state.sunslamWaveTick != tickNum)
+                if (!tickNum)
                 {
-                    state.sunslamWaveCast = castSeq;
-                    state.sunslamWaveTick = tickNum;
-                    state.sunslamWaveDawn = false;
-                    state.sunslamWaveDawnCast = false;
-                    state.sunslamWaveFulfilled = false;
-                    state.sunslamWaveSolar = false;
-                    state.sunslamWaveValkyr = false;
                     SpendDawn(player, spell, info);
-                    state.sunslamWaveDawnCast = spell->GetScriptValue(DawnCast) != 0;
-                    state.sunslamWaveDawn = spell->GetScriptValue(Dawn) != 0;
+                    return;
+                }
+                spell->SetScriptValue(805629, castSeq);
+                spell->SetScriptValue(805639, tickNum);
+                auto [it, inserted] = state.sunslamWaves.try_emplace({castSeq, tickNum});
+                if (inserted)
+                {
+                    SpendDawn(player, spell, info);
+                    it->second.dawnCast = spell->GetScriptValue(DawnCast) != 0;
+                    it->second.dawn = spell->GetScriptValue(Dawn) != 0;
                 }
                 else
                 {
-                    spell->SetScriptValue(DawnCast, state.sunslamWaveDawnCast ? 1 : 0);
-                    spell->SetScriptValue(Dawn, state.sunslamWaveDawn ? 1 : 0);
+                    spell->SetScriptValue(DawnCast, it->second.dawnCast ? 1 : 0);
+                    spell->SetScriptValue(Dawn, it->second.dawn ? 1 : 0);
                 }
                 return;
             }
@@ -286,13 +287,7 @@ public:
             uint64 const castSeq = ++state.sequence;
             spell->SetScriptValue(805629, castSeq);
             state.sunslamCastSeq = castSeq;
-            state.sunslamWaveCast = 0;
-            state.sunslamWaveTick = 0;
-            state.sunslamWaveDawn = false;
-            state.sunslamWaveDawnCast = false;
-            state.sunslamWaveFulfilled = false;
-            state.sunslamWaveSolar = false;
-            state.sunslamWaveValkyr = false;
+            state.sunslamWaves.clear();
         }
         SpendDawn(player, spell, info);
     }

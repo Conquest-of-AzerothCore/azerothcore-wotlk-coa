@@ -3586,7 +3586,8 @@ bool Spell::UpdateChanneledTargetList()
                         if (m_caster != unit)
                         {
                             float checkRange = range;
-                            if (m_spellInfo->SpellFamilyName == 33 && sSpellMgr->GetFirstSpellInChain(m_spellInfo->Id) == 805629 &&
+                            if (m_spellInfo->SpellFamilyName == 33 &&
+                                sSpellMgr->GetFirstSpellInChain(m_spellInfo->Id) == 805629 &&
                                 ihit->targetGUID != m_targets.GetObjectTargetGUID())
                                 checkRange += 10.0f;
 

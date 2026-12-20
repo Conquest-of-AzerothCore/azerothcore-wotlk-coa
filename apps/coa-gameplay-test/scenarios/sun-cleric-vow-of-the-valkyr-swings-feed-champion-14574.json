@@ -15,7 +15,7 @@
     "each of the 10 Physical swings cuts Champion of the Sun's cooldown by 1000 ms on top of the elapsed channel time.",
     "The Sunslam ticks are Holy (805639 SchoolMask 2) and 807853 is Holy, so neither cuts the cooldown. The cooldown",
     "delta is read from just before the Sunslam cast to 300 ms after its 4000 ms channel ends: the elapsed time is",
-    "about 4300-4600 ms, so 10 swings give about -14300 to -14600 ms and the window is -15500 to -13500 ms; without",
+    "about 4300-4600 ms, so 10 swings give about -14300 to -14600 ms and the window is -15000 to -13800 ms (rejecting both 9 and 11 reductions); without",
     "the swings it is about -4600 ms. Hit and expertise ratings remove misses, dodges and parries so every swing deals",
     "damage. Dawn is re-armed and re-cast before the third Sunslam because the first two spend all 10 Dawn charges."
   ],
@@ -70,6 +70,9 @@
     { "action": "set_power", "actor": "cleric", "power": 0, "value": 2000 },
     { "action": "cast", "label": "CONTROL: Sunslam under Dawn without Champion of the Sun", "actor": "cleric", "spell": 805629, "target": "d1" },
     { "action": "assert", "actor": "d1", "metric": "aura", "spell": 805629, "caster": "cleric", "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "SETUP: cast-time check runs before first 805639 tick", "actor": "cleric", "metric": "spell_damage_count", "spell": 805639, "target": "d1", "equals": 0 },
+    { "action": "assert", "label": "SETUP: Sunslam cast fulfills 1 main-hand swing before tick 1", "actor": "cleric", "metric": "spell_damage_count", "spell": 506824, "target": "d1", "relative_to": "mh_control", "equals": 1 },
+    { "action": "assert", "label": "SETUP: Sunslam cast fulfills 1 off-hand swing before tick 1", "actor": "cleric", "metric": "spell_damage_count", "spell": 506823, "target": "d1", "relative_to": "oh_control", "equals": 1 },
     { "action": "assert", "actor": "d1", "metric": "aura", "spell": 805629, "caster": "cleric", "equals": 0, "within_ms": 5000 },
     { "action": "wait", "ms": 300 },
     { "action": "assert", "label": "SETUP: the Vow fulfills 5 main-hand swings", "actor": "cleric", "metric": "spell_damage_count", "spell": 506824, "target": "d1", "relative_to": "mh_control", "equals": 5 },
@@ -111,6 +114,6 @@
     { "action": "wait", "ms": 300 },
     { "action": "assert", "label": "SETUP: 5 main-hand swings", "actor": "cleric", "metric": "spell_damage_count", "spell": 506824, "target": "d1", "relative_to": "mh_halberd", "equals": 5 },
     { "action": "assert", "label": "SETUP: 5 off-hand swings", "actor": "cleric", "metric": "spell_damage_count", "spell": 506823, "target": "d1", "relative_to": "oh_halberd", "equals": 5 },
-    { "action": "assert", "label": "DISCRIMINATING: 10 Physical swings cut Champion of the Sun's cooldown by 10 x 1000 ms on top of the elapsed time", "actor": "cleric", "metric": "cooldown_ms", "spell": 800612, "relative_to": "champion_cooldown", "min": -15500, "max": -13500 }
+    { "action": "assert", "label": "DISCRIMINATING: 10 Physical swings cut Champion of the Sun's cooldown by 10 x 1000 ms on top of the elapsed time", "actor": "cleric", "metric": "cooldown_ms", "spell": 800612, "relative_to": "champion_cooldown", "min": -15000, "max": -13800 }
   ]
 }
