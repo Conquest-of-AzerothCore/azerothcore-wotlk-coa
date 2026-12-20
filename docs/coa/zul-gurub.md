@@ -184,6 +184,7 @@ Left as is unless decided otherwise: quests 580290 and 580295 carry local Path t
 | Heroic, Mythic and Ascended templates for 61 families at +100000/+200000/+300000, health and melee damage ×1.44/×1.88/×2.32, `coa_boss_flex` hp_d1..d3 on the same ladder | `rev_20261025_84` | wdb (Hakkar, Mar'li, Arlokk, Bloodseeker Bat), Molten Core precedent |
 | own loot ids for 39 boss variants, 642 rows; Hakkar caches 1400039 / 2400039 / 2500039; no Battleweaver pieces | `rev_20261025_85` | sub |
 | the 27 Zandalar pieces at 3.333 % on the priests, Mandokir and Jin'do, each tier with its own item ids; Rune of Ascension 375250 ×175 and Raider's Commendation 400750 ×2 at 100 % on all 13 bosses and their variants; Hakkar ×6 commendations, Dungeon Spoils, and 2500 runes from his script | `rev_20261025_93`, `boss_hakkar_coa.cpp` | video, sub, Molten Core ids |
+| flex loot: those seven bosses add one extra Zandalar piece at 15-19 players and two at 20-25 (`coa_flex::CountPlayers`), drawn from the tier's 27 pieces without repeating one already in the loot; today's tables stay the 10-14 player baseline | `zzzz_rev_20261220_20`, `ZulGurubFlexLoot.cpp` | user decision 2026-12-20, Molten Core precedent |
 | quest reputation from the faction reward index (+250/+350/+500); MinLevel 10 and 60 | `rev_20261025_86` | wdb, exiles |
 | Rin'wosho 14921 sells the 27 CoA reputation items | `rev_20261025_87` | wdb, sub |
 | trash kits from the log; Fierce Blow 975011 and Berserking 1126297; SmartAI on 11361, 11387, 14880, 15068 | `rev_20261025_88` | log |
