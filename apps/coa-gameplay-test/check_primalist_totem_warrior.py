@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-CLI_DESCRIPTION = """Verify Totem Warrior repeats forty percent of each completed weapon hit."""
+CLI_DESCRIPTION = """Verify Totem Warrior repeats forty percent of each completed main-hand Wildclaw hit."""
 
 import argparse
 import json
@@ -16,11 +16,11 @@ def check(directory):
         main = 800140 if phase in ('baseline', 'first_rank') else 520566
         expected = 0
         if phase in ('first_rank', 'highest_rank', 'critical'):
-            expected = sum(values[f'{phase}_{spell}_damage'] * 40 // 100 for spell in (main, 504240))
+            expected = values[f'{phase}_{main}_damage'] * 40 // 100
         actual = values[f'{phase}_555732_damage']
         if actual != expected:
             raise ValueError(f'{phase}: extra damage {actual}, expected {expected}')
-        print(f'{phase}: {actual} extra damage; each weapon contributes forty percent once')
+        print(f'{phase}: {actual} extra damage; main-hand contributes forty percent once')
 
 
 if __name__ == '__main__':
