@@ -250,11 +250,12 @@ DELETE FROM `gameobject_addon` WHERE `guid` IN (12106040, 12106041, 12106042, 12
 DELETE FROM `gameobject` WHERE `guid` IN (12106040, 12106041, 12106042, 12142182) AND `id` IN (326540, 326541);
 
 UPDATE `gameobject_template` SET `size` = 0.75 WHERE `entry` = 326540;
-UPDATE `gameobject` SET `position_x` = 528.5, `position_y` = 1651, `position_z` = 107.558, `orientation` = 1.5708, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.707107, `rotation3` = 0.707107 WHERE `guid` = 12142184 AND `id` = 326540;
-UPDATE `gameobject` SET `position_x` = 533.25, `position_y` = 1651, `position_z` = 107.558, `orientation` = 1.5708, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.707107, `rotation3` = 0.707107 WHERE `guid` = 12142183 AND `id` = 326540;
 UPDATE `gameobject` SET `position_x` = 538, `position_y` = 1651, `position_z` = 107.558, `orientation` = 1.5708, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.707107, `rotation3` = 0.707107 WHERE `guid` = 12106039 AND `id` = 326540;
-DELETE FROM `gameobject` WHERE `guid` = 12142455;
+DELETE FROM `gameobject_addon` WHERE `guid` IN (12142183, 12142184);
+DELETE FROM `gameobject` WHERE `guid` IN (12142183, 12142184, 12142455);
 INSERT INTO `gameobject` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `position_x`, `position_y`, `position_z`, `orientation`, `rotation0`, `rotation1`, `rotation2`, `rotation3`, `spawntimesecs`, `animprogress`, `state`, `ScriptName`, `VerifiedBuild`, `Comment`) VALUES
+(12142184, 326540, 0, 130, 228, 1, 1, 528.5, 1651, 107.558, 1.5708, 0, 0, 0.707107, 0.707107, 300, 100, 1, '', 0, 'Sepulcher crypt fence, west panel'),
+(12142183, 326540, 0, 130, 228, 1, 1, 533.25, 1651, 107.558, 1.5708, 0, 0, 0.707107, 0.707107, 300, 100, 1, '', 0, 'Sepulcher crypt fence, second panel'),
 (12142455, 326540, 0, 130, 228, 1, 1, 542.75, 1651, 107.558, 1.5708, 0, 0, 0.707107, 0.707107, 300, 100, 1, '', 0, 'Sepulcher crypt fence, east panel');
 
 DELETE FROM `creature` WHERE `guid` IN (12142453, 12142454);

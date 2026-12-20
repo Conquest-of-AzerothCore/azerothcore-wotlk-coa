@@ -110,6 +110,7 @@ INSERT INTO `creature` (`guid`, `id`, `map`, `equipment_id`, `position_x`, `posi
 INSERT INTO `gameobject_template`
 (`entry`, `type`, `displayId`, `name`, `size`, `Data1`, `Data8`, `VerifiedBuild`) VALUES
 (836216, 2, 2491, 'Wanted: Construct Surgeon', 1, 550000, 1, 12340),
+(97386, 5, 63354, 'Scourge Plague Barrel Green RPG Prop', 1, 0, 0, 12340),
 (97389, 5, 84063, 'Undead Operating Table RPG Prop', 0.72, 0, 0, 12340),
 (97390, 5, 85821, 'Undead Construct Table RPG Prop', 0.68, 0, 0, 12340),
 (97391, 5, 8364, 'Forsaken Plague Cistern RPG Prop', 0.146, 0, 0, 12340)
