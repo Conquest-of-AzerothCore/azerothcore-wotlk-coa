@@ -5,6 +5,8 @@
 #include "SpellAuras.h"
 #include "SpellInfo.h"
 #include "SpellScript.h"
+#include "Timer.h"
+#include "WorldPacket.h"
 
 #include <algorithm>
 
@@ -57,16 +59,25 @@ class aura_ascension_mountain_avatar : public AuraScript
         }
     }
 
+    static uint32 RemainingCooldown(Player const* player, uint32 id)
+    {
+        uint32 const now = getMSTime();
+        SpellCooldowns const& cooldowns = player->GetSpellCooldownMap();
+        auto const cooldown = cooldowns.find(id);
+        return cooldown != cooldowns.end() && cooldown->second.end > now ? cooldown->second.end - now : 0;
+    }
+
     static void ResendEarthenAvatarCooldown(Player* player)
     {
-        if (!player->HasSpellCooldown(EarthenAvatar))
+        uint32 const remaining = RemainingCooldown(player, EarthenAvatar);
+        if (!remaining)
         {
             player->RemoveSpellCooldown(EarthenAvatar, true);
             return;
         }
+        player->SendClearCooldown(EarthenAvatar, player);
         WorldPacket packet;
-        player->BuildCooldownPacket(packet, SPELL_COOLDOWN_FLAG_NONE, EarthenAvatar,
-            player->GetSpellCooldownDelay(EarthenAvatar));
+        player->BuildCooldownPacket(packet, SPELL_COOLDOWN_FLAG_NONE, EarthenAvatar, remaining);
         player->SendDirectMessage(&packet);
     }
 
