@@ -3,6 +3,7 @@
 #include "AllCreatureScript.h"
 #include "CellImpl.h"
 #include "GridNotifiersImpl.h"
+#include "Item.h"
 #include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Random.h"
@@ -519,6 +520,8 @@ struct npc_ascension_reaper_spectral_reaper : public ScriptedAI
 {
     explicit npc_ascension_reaper_spectral_reaper(Creature* creature) : ScriptedAI(creature) { }
 
+    bool HasDaggerSnapshot() const { return _hasDagger; }
+
     void IsSummonedBy(WorldObject* summoner) override
     {
         Player* owner = summoner ? summoner->ToPlayer() : nullptr;
@@ -526,6 +529,11 @@ struct npc_ascension_reaper_spectral_reaper : public ScriptedAI
             return;
 
         _owner = owner->GetGUID();
+        _hasDagger = false;
+        for (WeaponAttackType hand : {BASE_ATTACK, OFF_ATTACK})
+            if (Item const* weapon = owner->GetWeaponForAttack(hand, true))
+                if (weapon->GetTemplate()->SubClass == ITEM_SUBCLASS_WEAPON_DAGGER)
+                    _hasDagger = true;
         owner->CastSpell(me, SPELL_CLONE_ME, true);
         me->SetReactState(REACT_AGGRESSIVE);
         if (Unit* target = OwnerTarget(owner))
@@ -555,6 +563,7 @@ struct npc_ascension_reaper_spectral_reaper : public ScriptedAI
         else
             _castTimer -= diff;
 
+        SyncOffhandDamage();
         DoMeleeAttackIfReady();
     }
 
@@ -585,9 +594,31 @@ private:
         return known;
     }
 
+    void SyncOffhandDamage()
+    {
+        if (!me->CanDualWield())
+            return;
+
+        float const ohSpeed = float(me->GetAttackTime(OFF_ATTACK)) / 1000.0f;
+        float const baseValue = me->GetFlatModifierValue(UNIT_MOD_DAMAGE_OFFHAND, BASE_VALUE) +
+            me->GetTotalAttackPowerValue(OFF_ATTACK) / 14.0f * ohSpeed;
+        float const basePct = me->GetPctModifierValue(UNIT_MOD_DAMAGE_OFFHAND, BASE_PCT);
+        float const totalValue = me->GetFlatModifierValue(UNIT_MOD_DAMAGE_OFFHAND, TOTAL_VALUE);
+        float const ohPct = me->GetPctModifierValue(UNIT_MOD_DAMAGE_OFFHAND, TOTAL_PCT);
+        float const minDmg = std::max(0.0f,
+            ((me->GetWeaponDamageRange(OFF_ATTACK, MINDAMAGE) + baseValue) * basePct + totalValue) * ohPct);
+        float const maxDmg = std::max(minDmg,
+            ((me->GetWeaponDamageRange(OFF_ATTACK, MAXDAMAGE) + baseValue) * basePct + totalValue) * ohPct);
+        if (me->GetFloatValue(UNIT_FIELD_MINOFFHANDDAMAGE) != minDmg)
+            me->SetStatFloatValue(UNIT_FIELD_MINOFFHANDDAMAGE, minDmg);
+        if (me->GetFloatValue(UNIT_FIELD_MAXOFFHANDDAMAGE) != maxDmg)
+            me->SetStatFloatValue(UNIT_FIELD_MAXOFFHANDDAMAGE, maxDmg);
+    }
+
     ObjectGuid _owner;
     uint32 _castTimer = 0;
     bool _murderNext = false;
+    bool _hasDagger = false;
 };
 
 class reaper_spectral_guardian_stats : public PlayerScript
@@ -611,9 +642,7 @@ public:
             uint32 const mhTime = std::max<uint32>(500, player->GetAttackTime(BASE_ATTACK));
             bool const dualWield = player->haveOffhandWeapon();
             uint32 const ohTime = std::max<uint32>(500, dualWield ? player->GetAttackTime(OFF_ATTACK) : mhTime);
-            float const mhSpeed = float(mhTime) / 1000.0f;
             float const ohSpeed = float(ohTime) / 1000.0f;
-            float const dmgMod = info->DamageModifier > 0.0f ? info->DamageModifier : 1.0f;
             float mhMin = player->GetWeaponDamageRange(BASE_ATTACK, MINDAMAGE);
             float mhMax = player->GetWeaponDamageRange(BASE_ATTACK, MAXDAMAGE);
             if (mhMin <= 0.0f || mhMax <= 0.0f)
@@ -633,10 +662,10 @@ public:
             guardian->SetCanDualWield(dualWield);
             guardian->SetAttackTime(BASE_ATTACK, mhTime);
             guardian->SetAttackTime(OFF_ATTACK, ohTime);
-            guardian->SetBaseWeaponDamage(BASE_ATTACK, MINDAMAGE, mhMin / (mhSpeed * dmgMod));
-            guardian->SetBaseWeaponDamage(BASE_ATTACK, MAXDAMAGE, mhMax / (mhSpeed * dmgMod));
-            guardian->SetBaseWeaponDamage(OFF_ATTACK, MINDAMAGE, ohMin / (ohSpeed * dmgMod));
-            guardian->SetBaseWeaponDamage(OFF_ATTACK, MAXDAMAGE, ohMax / (ohSpeed * dmgMod));
+            guardian->SetBaseWeaponDamage(BASE_ATTACK, MINDAMAGE, mhMin);
+            guardian->SetBaseWeaponDamage(BASE_ATTACK, MAXDAMAGE, mhMax);
+            guardian->SetBaseWeaponDamage(OFF_ATTACK, MINDAMAGE, ohMin);
+            guardian->SetBaseWeaponDamage(OFF_ATTACK, MAXDAMAGE, ohMax);
             guardian->SetStatFlatModifier(UNIT_MOD_ATTACK_POWER_RANGED, BASE_VALUE, float(stats->RangedAttackPower));
             guardian->UpdateAllStats();
             float const targetAp = std::max(float(stats->AttackPower), player->GetTotalAttackPowerValue(BASE_ATTACK));
@@ -644,13 +673,11 @@ public:
             guardian->SetStatFlatModifier(UNIT_MOD_ATTACK_POWER, TOTAL_VALUE, std::max(0.0f, targetAp - baseAp));
             guardian->UpdateAttackPowerAndDamage(false);
             float const actualAp = guardian->GetTotalAttackPowerValue(BASE_ATTACK);
-            guardian->SetStatFloatValue(UNIT_FIELD_MINDAMAGE, mhMin + actualAp / 14.0f * mhSpeed);
-            guardian->SetStatFloatValue(UNIT_FIELD_MAXDAMAGE, mhMax + actualAp / 14.0f * mhSpeed);
             float const ohPct = guardian->GetPctModifierValue(UNIT_MOD_DAMAGE_OFFHAND, TOTAL_PCT);
             guardian->SetStatFloatValue(UNIT_FIELD_MINOFFHANDDAMAGE, (ohMin + actualAp / 14.0f * ohSpeed) * ohPct);
             guardian->SetStatFloatValue(UNIT_FIELD_MAXOFFHANDDAMAGE, (ohMax + actualAp / 14.0f * ohSpeed) * ohPct);
             guardian->m_baseSpellCritChance = int32(std::max(0.0f,
-                player->GetFloatValue(PLAYER_SPELL_CRIT_PERCENTAGE1 + SPELL_SCHOOL_SHADOW)));
+                player->GetFloatValue(uint16(PLAYER_SPELL_CRIT_PERCENTAGE1) + SPELL_SCHOOL_SHADOW)));
         }
         else
         {
@@ -837,6 +864,16 @@ void ApplyAscensionReaperSoulInfusionSpent(Player* player)
     if (player->HasAura(SPELL_TORMENTOR))
         if (SpellInfo const* reduction = sSpellMgr->GetSpellInfo(SPELL_TORMENTOR_COOLDOWN))
             player->ModifySpellCooldown(SPELL_TORMENTED_SOULS, reduction->Effects[EFFECT_0].CalcValue(player));
+}
+
+bool HasAscensionReaperSpectralReaperDagger(Unit const* unit)
+{
+    Creature const* creature = unit ? unit->ToCreature() : nullptr;
+    if (!creature || creature->GetEntry() != NPC_SPECTRAL_REAPER)
+        return false;
+
+    auto const* ai = dynamic_cast<npc_ascension_reaper_spectral_reaper const*>(creature->AI());
+    return ai && ai->HasDaggerSnapshot();
 }
 
 void AddSC_AscensionReaperTalents()

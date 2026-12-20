@@ -119,6 +119,13 @@ struct npc_ascension_reaper_spectral_scythe : public ScriptedAI
 
     void UpdateAI(uint32) override
     {
+        Unit* victim = me->GetVictim();
+        if (!victim || !victim->IsAlive() || !me->IsValidAttackTarget(victim))
+            victim = AssistOwner();
+
+        if (!victim)
+            return;
+
         if (_pendingSweepTarget)
         {
             Unit* sweepTarget = ObjectAccessor::GetUnit(*me, _pendingSweepTarget);
@@ -130,13 +137,6 @@ struct npc_ascension_reaper_spectral_scythe : public ScriptedAI
                 me->CastSpell(me, SpellSpectralSweep, true);
             }
         }
-
-        Unit* victim = me->GetVictim();
-        if (!victim || !victim->IsAlive() || !me->IsValidAttackTarget(victim))
-            victim = AssistOwner();
-
-        if (!victim)
-            return;
 
         if (!me->GetCurrentSpell(CURRENT_MELEE_SPELL) && !me->HasUnitState(UNIT_STATE_CASTING))
             me->CastSpell(victim, SpellScytheSweep, false);

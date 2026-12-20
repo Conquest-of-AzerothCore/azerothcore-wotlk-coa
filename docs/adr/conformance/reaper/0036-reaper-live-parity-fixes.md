@@ -88,24 +88,27 @@ engine changes.
     `SPELL_ATTR2_CANT_CRIT`. `SendAscensionReaperScythesToSoulStrikeTarget` snapshots living `Spectral Scythe` GUIDs
     from `owner->m_Controlled` and triggers `500486 Spectral Sweep` on `Soul Strike` hit immediately when inside
     `500486`'s actual radius (`5.0 yd`, plus non-player combat reach), otherwise queueing `_pendingSweepTarget`
-    (cleared on `EnterEvadeMode`) until the Scythe closes within range. Owner AP scaling is added:
+    (cleared on `EnterEvadeMode` and evaluated only after victim/`AssistOwner()` validation) until the Scythe closes
+    within range. Owner AP scaling is added:
     `+0.08 * ownerAP` on `500489` (applied after creature-level scaling in `ScaleWithScytheLevel`),
     `+0.085 * ownerAP` on `500486`, and `+0.15 * ownerAP` on `500492`. All three Reaper guardians inherit owner
     melee/ranged/spell hit, including Shadow magic spell hit (`SPELL_AURA_MOD_INCREASES_SPELL_PCT_TO_HIT` filtered by
     `SPELL_SCHOOL_MASK_SHADOW`, covering `805684` without pulling unrelated single-school hit buffs).
 12. **`Spectral Reaper` (`850000`) owner weapon/AP/Dirge scaling** (`src/server/coa/AscensionReaperTalents.cpp`,
-    `AscensionReaperDirge.cpp`):
+    `src/server/coa/AscensionReaperTalents.h`, `src/server/coa/AscensionReaperDirge.cpp`):
     Because `850000` is a `Guardian` outside `AscensionLevelDamageSummons`, `Guardian::UpdateAllStats()` overwrites
     `UNIT_MOD_ATTACK_POWER` `BASE_VALUE` back to `2 * Str - 20`. `reaper_spectral_guardian_stats` now runs
     `UpdateAllStats()` first, preserves owner AP (floored at level `CreatureBaseStats::AttackPower`) via
     `UNIT_MOD_ATTACK_POWER` `TOTAL_VALUE`, calls `UpdateAttackPowerAndDamage(false)`, configures `SetCanDualWield`,
-    passes per-second MH/OH weapon damage (`damage / (speed * DamageModifier)`) to `SetBaseWeaponDamage` (so
-    `Creature::CalculateMinMaxDamage` does not double-multiply by attack speed and OH `Dirge` scales properly), writes
-    per-swing `UNIT_FIELD_*DAMAGE` values for white swings (multiplying off-hand white swings by
-    `guardian->GetPctModifierValue(UNIT_MOD_DAMAGE_OFFHAND, TOTAL_PCT)`, `0.5f`), and copies Shadow spell crit chance (affecting `504622
-    Murder`, `DmgClass = 1`; `801311 Dirge` has `DmgClass = 2` and uses creature base melee crit, matching live
-    `11/194 = 5.7%`). `AscensionReaperDirge.cpp` now allows `850000` owned by a `CLASS_REAPER` to cast `Dirge` with
-    both weapon hands and inherit the owner's dagger `1.85x` multiplier.
+    stores per-swing MH/OH weapon ranges directly in `SetBaseWeaponDamage` (without a one-time
+    `UNIT_FIELD_MINDAMAGE`/`MAXDAMAGE` override, so native `Guardian::UpdateDamagePhysical(BASE_ATTACK)` preserves
+    main-hand damage across subsequent AP/stat updates), keeps off-hand white damage synchronized via
+    `SyncOffhandDamage()` (multiplying by `guardian->GetPctModifierValue(UNIT_MOD_DAMAGE_OFFHAND, TOTAL_PCT)`, `0.5f`),
+    and copies Shadow spell crit chance (affecting `504622 Murder`, `DmgClass = 1`; `801311 Dirge` has `DmgClass = 2`
+    and uses creature base melee crit, matching live `11/194 = 5.7%`). `npc_ascension_reaper_spectral_reaper`
+    snapshots owner dagger eligibility at summon (`HasAscensionReaperSpectralReaperDagger`), and
+    `AscensionReaperDirge.cpp` computes `850000` `Dirge` hits directly from those per-swing ranges using that
+    snapshot (keeping the `1.85x` dagger multiplier consistent with the captured weapon damage).
 
 ## Disproved Suspects (Unchanged)
 
@@ -125,4 +128,5 @@ engine changes.
   inheritance, `804660` AP scaling, `92146 -> 807085` 30% bonus (on both `Murder` and `Soulrend`, verifying no extra
   `805077 Soul Fragment`), `Deathchaser` periodic crits and `Ghostly Weapon` procs, `500486`/`500489`/`500492`
   scaling, remote `_pendingSweepTarget` approach, and forced-crit `CANT_CRIT` checks (via `21183`), and `850000` AP,
-  MH+OH `Dirge`, and `Murder` scaling.
+  single-cast MH+OH `Dirge` isolation (2 helper hits within `1000 ms` with `owned_creature_spell_cast_count` `803839 == 1`),
+  and `Murder` scaling.
