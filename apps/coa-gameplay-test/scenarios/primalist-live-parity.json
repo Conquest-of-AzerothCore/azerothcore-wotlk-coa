@@ -233,7 +233,7 @@
     { "action": "snapshot", "actor": "pet_crit", "metric": "spell_damage_count", "spell": 707370, "pet": true, "target": "crit_dummy", "critical": true, "save_as": "pc_sf_crits_0" },
     { "action": "attack", "actor": "pet_crit", "target": "crit_dummy", "pet": true },
     { "action": "wait", "ms": 6000 },
-    { "action": "stop_attack", "actor": "pet_crit" },
+    { "action": "pet_stance", "actor": "pet_crit", "stance": 0 },
     { "action": "snapshot", "actor": "pet_crit", "metric": "pet_melee_hits", "relative_to": "pc_hits_0", "save_as": "pc_hits" },
     { "action": "snapshot", "actor": "pet_crit", "metric": "spell_damage_count", "spell": 707370, "pet": true, "target": "crit_dummy", "relative_to": "pc_sf_hits_0", "save_as": "pc_sf_hits" },
     { "action": "assert", "label": "SETUP: pet landed at least 2 melee auto-attacks", "actor": "pet_crit", "metric": "pet_melee_hits", "relative_to": "pc_hits_0", "min": 2 },
