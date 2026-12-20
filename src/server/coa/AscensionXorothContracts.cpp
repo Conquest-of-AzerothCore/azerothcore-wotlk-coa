@@ -73,7 +73,7 @@ void ApplyContracts(SpellInfo* info)
     for (uint32 sid : XorothCopies)
         if (sid == id)
         {
-            info->AscensionInheritsResolvedAmount = true;
+            info->AscensionInheritsResolvedAmount = id != 681206;
             info->AscensionInheritsPowerScaling = true;
             info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
             info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;

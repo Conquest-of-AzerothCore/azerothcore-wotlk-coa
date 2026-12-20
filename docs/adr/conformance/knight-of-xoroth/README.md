@@ -49,7 +49,7 @@ owner rulings of 2026-12-03 and the finished-class rerun waiver (owner ruling C-
 record, as for the Reaper and the Ranger.
 
 Class 17 is registered in `FINISHED_CLASSES` and `GENERATIONS` with its digest file `snapshots/knight_of_xoroth.json`
-(2546 generated files: 2545 scenarios plus `manifest.json`; ADR 0590).
+(2550 generated files: 2549 scenarios plus `manifest.json`; ADR 0590).
 
 The verdict set (guide 9.9) is not archived: the working record is `.agents/plans/knight-of-xoroth-conformance`
 (gitignored) on the workstation. The records map of `rerun --short --records` was not edited; the owner's choice of
