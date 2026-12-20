@@ -627,15 +627,6 @@ void ApplyContracts(SpellInfo* info)
         info->AscensionInheritsPowerScaling = true;
         info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
     }
-    if (id == Shock && info->Mechanic == MECHANIC_SILENCE &&
-        info->Effects[EFFECT_0].Mechanic == MECHANIC_SILENCE)
-        info->Mechanic = MECHANIC_NONE;
-    if (id == ShockInterrupt && info->Effects[EFFECT_0].Effect == SPELL_EFFECT_INTERRUPT_CAST)
-    {
-        info->DmgClass = SPELL_DAMAGE_CLASS_NONE;
-        info->Mechanic = MECHANIC_INTERRUPT;
-        info->Effects[EFFECT_0].Mechanic = MECHANIC_INTERRUPT;
-    }
 }
 }
 
