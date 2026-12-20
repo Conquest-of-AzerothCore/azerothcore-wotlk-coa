@@ -31,10 +31,12 @@ class BattlegroundShutdownDeserterTest(unittest.TestCase):
 
     def test_shutdown_kicks_players_after_the_world_stops(self):
         source = MAIN.read_text(encoding="utf-8")
-        kick = source.index("sWorldSessionMgr->KickAll();")
-        handle = source.rindex("std::shared_ptr<void> sWorldSocketMgrHandle", 0, kick)
+        loop = source.rindex("    WorldUpdateLoop();")
+        handle = source.index("std::shared_ptr<void> sWorldSocketMgrHandle")
         self.assertTrue(re.search(r"while\s*\(\s*!World::IsStopped\(\)\s*\)", source))
-        self.assertLess(handle, kick)
+        deleter = source[handle:loop]
+        self.assertIn("sWorldSessionMgr->KickAll();", deleter)
+        self.assertNotRegex(source[handle:], r"sWorldSocketMgrHandle\s*\.\s*reset\(")
 
 
 if __name__ == "__main__":
