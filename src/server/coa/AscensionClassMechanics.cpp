@@ -871,22 +871,33 @@ int32 RangerSearingQuiverBasePoints(Player const* player, Unit const* target,
         double(std::numeric_limits<int32>::max())));
 }
 
-void HandleRangerQuiverHit(Player* player, Unit* target,
+void HandleRangerQuiverHit(Spell* spell, Player* player, Unit* target,
     SpellInfo const* spellInfo, uint32 damage)
 {
     if (spellInfo->DmgClass != SPELL_DAMAGE_CLASS_RANGED)
         return;
 
     if (AuraEffect const* searing = player->GetAuraEffect(
-            SPELL_RANGER_SEARING_QUIVER, EFFECT_0); searing && damage)
+            SPELL_RANGER_SEARING_QUIVER, EFFECT_0);
+        searing && !spell->GetScriptValue(SPELL_RANGER_SEARING_QUIVER_DAMAGE))
     {
-        SpellInfo const* quiver = searing->GetSpellInfo();
-        float const pct = player->ApplyEffectModifiers(quiver, EFFECT_0,
-            float(quiver->Effects[EFFECT_0].CalcValue()));
-        int32 fireDamage = RangerSearingQuiverBasePoints(player, target,
-            damage, pct);
-        player->CastCustomSpell(target, SPELL_RANGER_SEARING_QUIVER_DAMAGE,
-            &fireDamage, nullptr, nullptr, true, nullptr, searing);
+        uint32 const shownDamage = AscensionRangerShownDamage(spell, player, target, damage);
+        Unit* quiverTarget = spell->m_targets.GetUnitTarget();
+        if (!quiverTarget || quiverTarget == player || !quiverTarget->IsAlive() ||
+            !player->IsValidAttackTarget(quiverTarget))
+            quiverTarget = (target && target != player && target->IsAlive() &&
+                player->IsValidAttackTarget(target)) ? target : nullptr;
+        if (shownDamage && quiverTarget)
+        {
+            spell->SetScriptValue(SPELL_RANGER_SEARING_QUIVER_DAMAGE, 1);
+            SpellInfo const* quiver = searing->GetSpellInfo();
+            float const pct = player->ApplyEffectModifiers(quiver, EFFECT_0,
+                float(quiver->Effects[EFFECT_0].CalcValue()));
+            int32 fireDamage = RangerSearingQuiverBasePoints(player, quiverTarget,
+                shownDamage, pct);
+            player->CastCustomSpell(quiverTarget, SPELL_RANGER_SEARING_QUIVER_DAMAGE,
+                &fireDamage, nullptr, nullptr, true, nullptr, searing);
+        }
     }
 
     if (AuraEffect const* poison = player->GetAuraEffect(
@@ -1316,7 +1327,7 @@ void HandleAscensionClassMechanicsHit(Spell* spell, Player* player,
     {
         HandleRangerBountyHunterHit(player, target, spellId, damage);
         if (spellId == SPELL_RANGER_QUICK_WITTED_STAB && spell->IsTriggered())
-            HandleRangerQuiverHit(player, target, spell->GetSpellInfo(), damage);
+            HandleRangerQuiverHit(spell, player, target, spell->GetSpellInfo(), damage);
     }
 
     if (spell->IsTriggered())
@@ -1382,7 +1393,7 @@ void HandleAscensionClassMechanicsHit(Spell* spell, Player* player,
     if (player->getClass() != CLASS_RANGER)
         return;
 
-    HandleRangerQuiverHit(player, target, spell->GetSpellInfo(), damage);
+    HandleRangerQuiverHit(spell, player, target, spell->GetSpellInfo(), damage);
 
     if (IsRangerQuickShot(spellId) && critical && player->HasAura(SPELL_RANGER_ARCHERY_MASTER) &&
         spell->TryMarkScriptEventHandled(RANGER_ARCHERY_MASTER_EVENT))
