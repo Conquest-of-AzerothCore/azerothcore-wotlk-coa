@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "name": "Dire Maul bosses space their melee strikes 3.5 seconds apart",
+  "contract": "Guard Fengus (14321) chained Counter Strike (2100195, from Retaliation 2100194), Fierce Blow (975011), Strike (15580) and Mortal Strike (2100005) within a fraction of a second, and Retaliation fired a Counter Strike on every melee ability that hit him. Captain Kromcrush (14325) did the same with his Retaliation strike (22858), Fierce Blow, Cleave (2100004), Mortal Cleave (22859), Bloodthirst (2100268) and Bruising Blow (2100002). Guard Mol'dar (14326), Guard Slip'kik (14323), Stomper Kreeg (14322) and King Gordok (11501) run the same kind of independent melee timers. Expected: each of these abilities waits until 3.5 seconds have passed since the boss's last one; a refused cast is dropped. Tsu'zee (11467) in Dire Maul East landed Sinister Strike (2100169) and Fierce Blow in the same millisecond on Mythic (12.5k on a cloth player in 1.4 s, log of 19.12.); she is spaced the same way.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "label": "p stands in Gordok Commons in a Mythic Dire Maul",
+      "actor": "p",
+      "map": 429,
+      "x": 356.795,
+      "y": 258.306,
+      "z": 11.6538,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Dire Maul on Mythic",
+      "actor": "p",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "fengus",
+      "entry": 14321,
+      "distance": 2
+    },
+    {
+      "action": "cast",
+      "label": "Fengus casts Strike",
+      "actor": "fengus",
+      "spell": 15580,
+      "target": "p"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Strike starts",
+      "actor": "fengus",
+      "metric": "creature_cast_result",
+      "spell": 15580,
+      "equals": 255
+    },
+    {
+      "action": "cast",
+      "label": "Fengus tries Mortal Strike right after Strike",
+      "actor": "fengus",
+      "spell": 2100005,
+      "target": "p",
+      "allowed_refusal": 187
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mortal Strike within 3.5 s of Strike is refused",
+      "actor": "fengus",
+      "metric": "creature_cast_result",
+      "spell": 2100005,
+      "equals": 187
+    },
+    {
+      "action": "cast",
+      "label": "Retaliation tries to fire Counter Strike right after Strike",
+      "actor": "fengus",
+      "spell": 2100195,
+      "target": "p",
+      "allowed_refusal": 187
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Counter Strike within 3.5 s of Strike is refused",
+      "actor": "fengus",
+      "metric": "creature_cast_result",
+      "spell": 2100195,
+      "equals": 187
+    },
+    {
+      "action": "wait",
+      "ms": 3700
+    },
+    {
+      "action": "cast",
+      "label": "Fengus casts Mortal Strike after 3.5 s",
+      "actor": "fengus",
+      "spell": 2100005,
+      "target": "p"
+    },
+    {
+      "action": "assert",
+      "label": "Mortal Strike starts once 3.5 s have passed",
+      "actor": "fengus",
+      "metric": "creature_cast_result",
+      "spell": 2100005,
+      "equals": 255
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "kromcrush",
+      "entry": 14325,
+      "distance": 2
+    },
+    {
+      "action": "cast",
+      "label": "Kromcrush casts Cleave",
+      "actor": "kromcrush",
+      "spell": 2100004,
+      "target": "p"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Cleave starts",
+      "actor": "kromcrush",
+      "metric": "creature_cast_result",
+      "spell": 2100004,
+      "equals": 255
+    },
+    {
+      "action": "cast",
+      "label": "Retaliation tries to strike back right after Cleave",
+      "actor": "kromcrush",
+      "spell": 22858,
+      "target": "p",
+      "allowed_refusal": 187
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Kromcrush's Retaliation strike within 3.5 s of Cleave is refused",
+      "actor": "kromcrush",
+      "metric": "creature_cast_result",
+      "spell": 22858,
+      "equals": 187
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "moldar",
+      "entry": 14326,
+      "distance": 2
+    },
+    {
+      "action": "cast",
+      "label": "Mol'dar casts Cleave",
+      "actor": "moldar",
+      "spell": 2100004,
+      "target": "p"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Cleave starts",
+      "actor": "moldar",
+      "metric": "creature_cast_result",
+      "spell": 2100004,
+      "equals": 255
+    },
+    {
+      "action": "cast",
+      "label": "Mol'dar tries Bloodthirst right after Cleave",
+      "actor": "moldar",
+      "spell": 2100268,
+      "target": "p",
+      "allowed_refusal": 187
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mol'dar's Bloodthirst within 3.5 s of Cleave is refused",
+      "actor": "moldar",
+      "metric": "creature_cast_result",
+      "spell": 2100268,
+      "equals": 187
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "gordok",
+      "entry": 11501,
+      "distance": 2
+    },
+    {
+      "action": "cast",
+      "label": "King Gordok casts Mortal Strike",
+      "actor": "gordok",
+      "spell": 2100005,
+      "target": "p"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mortal Strike starts",
+      "actor": "gordok",
+      "metric": "creature_cast_result",
+      "spell": 2100005,
+      "equals": 255
+    },
+    {
+      "action": "cast",
+      "label": "King Gordok tries Fierce Blow right after Mortal Strike",
+      "actor": "gordok",
+      "spell": 975011,
+      "target": "p",
+      "allowed_refusal": 187
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: King Gordok's Fierce Blow within 3.5 s of Mortal Strike is refused",
+      "actor": "gordok",
+      "metric": "creature_cast_result",
+      "spell": 975011,
+      "equals": 187
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "tsuzee",
+      "entry": 11467,
+      "distance": 2
+    },
+    {
+      "action": "cast",
+      "label": "Tsu'zee casts Sinister Strike",
+      "actor": "tsuzee",
+      "spell": 2100169,
+      "target": "p"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Sinister Strike starts",
+      "actor": "tsuzee",
+      "metric": "creature_cast_result",
+      "spell": 2100169,
+      "equals": 255
+    },
+    {
+      "action": "cast",
+      "label": "Tsu'zee tries Fierce Blow right after Sinister Strike",
+      "actor": "tsuzee",
+      "spell": 975011,
+      "target": "p",
+      "allowed_refusal": 187
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Tsu'zee's Fierce Blow within 3.5 s of Sinister Strike is refused",
+      "actor": "tsuzee",
+      "metric": "creature_cast_result",
+      "spell": 975011,
+      "equals": 187
+    }
+  ]
+}

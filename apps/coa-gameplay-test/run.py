@@ -220,7 +220,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'vehicle_base_entry', 'vehicle_passengers', 'can_fly',
     'aura_amplitude_ms', 'melee_crit_chance', 'melee_crit_chance_refreshed', 'dodge_chance', 'parry_chance',
     'expertise', 'combat_rating',
-    'spell_modifier', 'spell_cast_time_ms', 'client_cast_time_ms', 'client_attributes', 'client_spell_targets', 'spell_start_unit_target', 'spell_max_range', 'spell_ignores_los', 'spell_max_stacks', 'spell_healing_done',
+    'spell_modifier', 'spell_cast_time_ms', 'client_cast_time_ms', 'client_attributes', 'client_spell_targets', 'spell_start_unit_target', 'spell_start_mechanic_immune', 'spell_max_range', 'spell_ignores_los', 'spell_max_stacks', 'spell_healing_done',
     'spell_duration_ms',
     'aura_crit_chance', 'aura_script_value', 'melee_hit_chance', 'spell_hit_chance', 'spell_power',
     'spell_done_crit_chance', 'spell_taken_crit_chance', 'spell_done_crit_chance_scripted', 'ranged_taken_crit_chance',
@@ -280,7 +280,7 @@ PLAYER_STAT_METRICS = SPELL_DAMAGE_METRICS | SPELL_HEAL_METRICS | {
     'pet_power', 'pet_max_power', 'spell_energize_count', 'spell_energize_total',
     'melee_crit_chance', 'melee_crit_chance_refreshed', 'dodge_chance', 'parry_chance', 'expertise',
     'combat_rating', 'combat_rating_bonus',
-    'spell_modifier', 'spell_cast_time_ms', 'client_cast_time_ms', 'client_attributes', 'client_spell_targets', 'spell_start_unit_target', 'spell_max_range', 'spell_ignores_los', 'spell_max_stacks', 'spell_healing_done',
+    'spell_modifier', 'spell_cast_time_ms', 'client_cast_time_ms', 'client_attributes', 'client_spell_targets', 'spell_start_unit_target', 'spell_start_mechanic_immune', 'spell_max_range', 'spell_ignores_los', 'spell_max_stacks', 'spell_healing_done',
     'spell_duration_ms',
     'spell_family_flags',
     'melee_hit_chance', 'spell_power', 'healing_power', 'spell_done_crit_chance',
@@ -351,6 +351,7 @@ ACTIONS = {
     'dungeon_difficulty_packet': ({'actor', 'value'}, {'actor', 'value'}),
     'ascension_dungeon_difficulty_packet': ({'actor', 'value'}, {'actor', 'value'}),
     'raid_difficulty_packet': ({'actor', 'value'}, {'actor', 'value'}),
+    'instance_lock_response': ({'actor', 'accept'}, {'actor', 'accept'}),
     'console': ({'command'}, {'command', 'restore'}),
     'arena_season': ({'active'}, {'active'}),
     'game_event': ({'event', 'active'}, {'event', 'active'}),
@@ -1010,6 +1011,8 @@ def validate(scenario, clock=REAL_CLOCK):
             number(step['value'], f'{where}.value', 0, 2, True)
         if action == 'raid_difficulty_packet':
             number(step['value'], f'{where}.value', 0, 3, True)
+        if action == 'instance_lock_response':
+            require(type(step['accept']) is bool, f'{where}: accept must be boolean')
         if action == 'teleport_to_spawn':
             number(step['guid'], f'{where}.guid', 1, 2**32 - 1, True)
         if action == 'teleport':
@@ -1691,6 +1694,7 @@ def validate(scenario, clock=REAL_CLOCK):
                     'spell_damage_done', 'spell_damage_taken', 'spell_healing_taken', 'spell_hit_bonus_taken',
                     'spell_cast_count', 'spell_go_count', 'spell_modifier', 'spell_cast_time_ms',
                     'client_cast_time_ms', 'client_attributes', 'client_spell_targets', 'spell_start_unit_target',
+                    'spell_start_mechanic_immune',
                     'spell_max_range', 'spell_ignores_los', 'spell_max_stacks', 'spell_duration_ms', 'spell_healing_done',
                     'spell_done_crit_chance',
                     'spell_family_flags',
@@ -1991,8 +1995,16 @@ def validate(scenario, clock=REAL_CLOCK):
                 require('target' in step, f'{where}: metric needs the unit as target')
                 number(step.get('field'), f'{where}.field', 1, 2, True)
                 number(step.get('mask'), f'{where}.mask', 1, 2**32 - 1, True)
+            elif metric == 'spell_start_mechanic_immune':
+                require('spell' in step, f'{where}: metric needs the spell')
+                require('field' not in step, f'{where}: field does not apply to spell_start_mechanic_immune')
+                number(step.get('mask'), f'{where}.mask', 1, 2**32 - 1, True)
             elif 'mask' in step or ('field' in step and metric != 'client_spell_field'):
-                require(False, f'{where}: field and mask only apply to unit_flag_set and field to client_spell_field')
+                require(
+                    False,
+                    f'{where}: field and mask apply to unit_flag_set, mask to spell_start_mechanic_immune, '
+                    f'and field to client_spell_field',
+                )
             if metric == 'owned_creature_health_modifier':
                 require('part' in step, f'{where}: metric needs the health modifier part')
                 number(step['part'], f'{where}.part', 0, 3, True)

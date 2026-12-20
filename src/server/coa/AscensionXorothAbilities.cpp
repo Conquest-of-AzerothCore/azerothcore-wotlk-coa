@@ -394,8 +394,6 @@ class xoroth_casts : public AllSpellScript
             factor *= 1 + Count(player, 804787) * Amount(804787, 1) / 100.0f;
         if (spell->GetScriptValue(524913) || spell->GetScriptValue(802618))
             result.crit = true;
-        if (spell->GetScriptValue(524913))
-            factor *= target->IsControlledByPlayer() ? 1.25f : 2.0f;
         result.damage = int32(std::min<double>(INT32_MAX / 2, double(result.damage) * factor));
         result.damageBeforeTakenMods =
             int32(std::min<double>(INT32_MAX / 2, double(result.damageBeforeTakenMods) * factor));
@@ -444,8 +442,9 @@ class xoroth_casts : public AllSpellScript
             Copy(player, player, 681206, damage / 6);
             Cast(player, player, 680203);
         }
-        if (Sever(info) && spell->GetScriptValue(680203))
+        if (Sever(info) && spell->GetScriptValue(680203) && !spell->GetScriptValue(680204))
         {
+            spell->SetScriptValue(680204, 1);
             uint32 n = 0;
             for (Unit* enemy : Nearby(target, 10))
                 if (player->IsValidAttackTarget(enemy))
@@ -743,7 +742,7 @@ class spell_ascension_xoroth_ability : public SpellScript
         summoned = true;
         uint32 entry = id == 704247 ? 50375 : id == 706756 ? 51323 : id == 804774 ? 50268 : 50301;
         WorldLocation const* destination = GetExplTargetDest();
-        uint32 count = id == 524897 ? 1 + uint32(GetSpell()->GetScriptValue(500906)) : std::max(1, GetEffectValue());
+        uint32 count = id == 524897 ? uint32(GetSpell()->GetScriptValue(500906)) : std::max(1, GetEffectValue());
         uint32 duration = std::max(1000, GetSpellInfo()->GetDuration());
         for (uint32 n = 0; n < std::min(12u, count); ++n)
             Summon(player, entry,

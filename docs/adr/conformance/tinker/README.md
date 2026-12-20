@@ -24,6 +24,7 @@ and never renumbered once published. Decisions that bind every class stay in `do
 | [0014](0014-tinker-pick-lock-level-bonus.md) | Tinker Pick Lock keeps its level bonus like Smash Lock and Melt Lock | accepted; server fix F-tk-12 (Q-tk-10 A), shared engine file |
 | [0015](0015-tinker-client-texts-owner-rulings-1.md) | Tinker client texts aligned to the owner rulings of 2026-12-06 | accepted; client text only, SQL (X1) |
 | [0016](0016-tinker-ledger-corrections.md) | Tinker ledger corrections and splits before the class-end count | accepted; ledger corrections, no server change |
+| [0017](0017-tinker-mechanics-demolition-live-parity.md) | Tinker Mechanics and Demolition live parity fixes | accepted; server fixes, `Unit.cpp` Tier 1 |
 
 ## Count of record
 

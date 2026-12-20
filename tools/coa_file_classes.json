@@ -375,6 +375,7 @@
     "src/server/coa/AscensionWorldforgedSpellContracts.h",
     "src/server/coa/CoABattlegroundRewards.cpp",
     "src/server/coa/CoABattlegroundRewardsPolicy.h",
+    "src/server/coa/CoABossAbilitySpacing.cpp",
     "src/server/coa/CoABossLeash.cpp",
     "src/server/coa/CoAContainerTrigger.cpp",
     "src/server/coa/CoACreatureScaling.cpp",

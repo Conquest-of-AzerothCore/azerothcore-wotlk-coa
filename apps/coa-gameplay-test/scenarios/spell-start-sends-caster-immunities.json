@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "name": "Cast starts carry the caster's interrupt immunities",
+  "contract": "The client draws the not-interruptible shield on a cast bar only when SMSG_SPELL_START carries the caster's immunity masks (cast flag 0x04000000). The server never sent them, so bosses immune to interrupts (creature_immunities) showed kickable cast bars. Expected: a cast by Witch Doctor Zum'rah reports interrupt and silence immunity, a cast by a caster without immunities reports none.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 10,
+      "class": 8,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 10,
+      "class": 8,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "summon",
+      "actor": "p2",
+      "entry": 4090,
+      "as": "c4090",
+      "distance": 3
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "c4090",
+      "spell": 17366,
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the cast starts",
+      "actor": "c4090",
+      "metric": "creature_cast_result",
+      "spell": 17366,
+      "equals": 255,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the client saw the cast start",
+      "actor": "p2",
+      "metric": "spell_start_mechanic_immune",
+      "spell": 17366,
+      "min": 0,
+      "within_ms": 1000,
+      "mask": 67108864
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the cast start tells the client whether a caster without immunities is immune to interrupts",
+      "actor": "p2",
+      "metric": "spell_start_mechanic_immune",
+      "spell": 17366,
+      "equals": 0,
+      "mask": 67108864
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the cast start tells the client whether a caster without immunities is immune to silence",
+      "actor": "p2",
+      "metric": "spell_start_mechanic_immune",
+      "spell": 17366,
+      "equals": 0,
+      "mask": 512
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p2",
+      "entry": 4090,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: this round's caster is gone",
+      "actor": "c4090",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "entry": 7271,
+      "as": "c7271",
+      "distance": 3
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "c7271",
+      "spell": 17366,
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the cast starts",
+      "actor": "c7271",
+      "metric": "creature_cast_result",
+      "spell": 17366,
+      "equals": 255,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the client saw the cast start",
+      "actor": "p1",
+      "metric": "spell_start_mechanic_immune",
+      "spell": 17366,
+      "min": 0,
+      "within_ms": 1000,
+      "mask": 67108864
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the cast start tells the client whether Witch Doctor Zum'rah is immune to interrupts",
+      "actor": "p1",
+      "metric": "spell_start_mechanic_immune",
+      "spell": 17366,
+      "equals": 1,
+      "mask": 67108864
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the cast start tells the client whether Witch Doctor Zum'rah is immune to silence",
+      "actor": "p1",
+      "metric": "spell_start_mechanic_immune",
+      "spell": 17366,
+      "equals": 1,
+      "mask": 512
+    }
+  ]
+}

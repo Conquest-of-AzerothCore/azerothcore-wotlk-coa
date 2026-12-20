@@ -18,6 +18,8 @@ public:
     {
         if (!player || !guardian || !IsAscensionLevelDamageSummon(guardian->GetEntry()))
             return;
+        if (player->getClass() == CLASS_BARBARIAN && guardian->GetEntry() == 51265)
+            return;
 
         CreatureTemplate const* info = guardian->GetCreatureTemplate();
         CreatureBaseStats const* stats = sObjectMgr->GetCreatureBaseStats(guardian->GetLevel(), info->unit_class);

@@ -27,6 +27,7 @@ numbers ([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder
 | [0018](0018-lunar-combatant-adds-all-spell-power-to-weapon-damage.md) | Lunar Combatant adds all spell power to weapon damage | accepted (owner ruling Starcaller Q-sc-3, 2026-12-02) |
 | [0019](0019-starfire-shot-moonblade-and-celestial-strike-add-flat-damage-after-weapon-percent.md) | Starfire Shot, Moonblade and Celestial Strike add their flat part after the weapon percent | accepted (owner ruling Starcaller Q-sc-5, 2026-12-02) |
 | [0020](0020-lunar-charge-takes-its-distance-bonus-from-shooting-star-stacks-only.md) | Lunar Charge takes its distance bonus from Shooting Star stacks only | accepted (owner ruling Starcaller Q-sc-6, 2026-12-02) |
+| [0021](0021-warden-and-sentinel-live-parity.md) | Restore Warden and Sentinel live parity mechanics | accepted (live vs Rexxar parity, 2026-12-19) |
 
 ## Count of record
 

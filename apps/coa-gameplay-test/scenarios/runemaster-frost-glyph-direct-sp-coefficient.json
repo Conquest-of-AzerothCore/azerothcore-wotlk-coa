@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "name": "Runemaster Unleashed Frost Glyph direct hit scales with 0.25 of spell power, 0.35 with Unleashed Power",
+  "contract": [
+    "Frost Glyph 520090 / Unleashed Frost Glyph 520096 tooltip: 'Deals ${$520096m1*$<scalingbp>} Frost Damage',",
+    "with no spell power term, but Ascension live combat logs (late August 2026, reported by the class reviewer",
+    "on 2026-12-19) show 0.25 spell power, 0.35 with Unleashed Power 807504 (flat SPELLMOD_BONUS_MULTIPLIER +10",
+    "on family 38 mask0 0x10000, Runemaster ADR 0005 Q-rm-13). One Thaumaturgy 804550 unleashes the glyph on the",
+    "dummy: at spell power 0 the hit is 478 = int(437 x 0.98743) x 1.11 (class tuning aura 887020 effect 0, +11%",
+    "against creatures); at spell power 20000 it is (431 + 0.25 x 20000) x 1.11 = 6028, where the former 0 row",
+    "gave 478; with Unleashed Power (431 + 0.35 x 20000) x 1.11 = 8248, where the former row gave 2698.",
+    "Penetration 823764 removes partial resists; 984954 effect 1 removes spell crits."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "spell_power": 20000
+    },
+    {
+      "id": "caster_power",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "spell_power": 20000
+    },
+    {
+      "id": "caster_zero",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2535
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2535,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "caster_power",
+      "item": 2535
+    },
+    {
+      "action": "equip",
+      "actor": "caster_power",
+      "item": 2535,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "caster_zero",
+      "item": 2535
+    },
+    {
+      "action": "equip",
+      "actor": "caster_zero",
+      "item": 2535,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 804550
+    },
+    {
+      "action": "learn",
+      "actor": "caster_power",
+      "spell": 804550
+    },
+    {
+      "action": "learn",
+      "actor": "caster_zero",
+      "spell": 804550
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 520090
+    },
+    {
+      "action": "learn",
+      "actor": "caster_power",
+      "spell": 520090
+    },
+    {
+      "action": "learn",
+      "actor": "caster_zero",
+      "spell": 520090
+    },
+    {
+      "action": "set_aura",
+      "label": "Unleashed Power: +0.10 spell power on the Unleashed Glyphs",
+      "actor": "caster_power",
+      "spell": 807504,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 520090,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_power",
+      "spell": 520090,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_power",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_power",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_zero",
+      "spell": 520090,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_zero",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_zero",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Thaumaturgy unleashes the Frost Glyph at spell power 0",
+      "actor": "caster_zero",
+      "spell": 804550,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one Unleashed Frost Glyph hit at spell power 0",
+      "actor": "caster_zero",
+      "metric": "spell_damage_count",
+      "spell": 520096,
+      "target": "dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the base part is 478 at spell power 0",
+      "actor": "caster_zero",
+      "metric": "spell_damage_total",
+      "spell": 520096,
+      "target": "dummy",
+      "min": 475,
+      "max": 481
+    },
+    {
+      "action": "cast",
+      "label": "Thaumaturgy unleashes the Frost Glyph at spell power 20000",
+      "actor": "caster",
+      "spell": 804550,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one Unleashed Frost Glyph hit at spell power 20000",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 520096,
+      "target": "dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 0.25 of spell power, 6028 (the former 0 row gave 478)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 520096,
+      "target": "dummy",
+      "min": 5900,
+      "max": 6160
+    },
+    {
+      "action": "cast",
+      "label": "Thaumaturgy unleashes the Frost Glyph at spell power 20000 with Unleashed Power",
+      "actor": "caster_power",
+      "spell": 804550,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one Unleashed Frost Glyph hit with Unleashed Power",
+      "actor": "caster_power",
+      "metric": "spell_damage_count",
+      "spell": 520096,
+      "target": "dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 0.35 of spell power with Unleashed Power, 8248 (the former 0 row gave 2698)",
+      "actor": "caster_power",
+      "metric": "spell_damage_total",
+      "spell": 520096,
+      "target": "dummy",
+      "min": 8100,
+      "max": 8400
+    }
+  ]
+}
