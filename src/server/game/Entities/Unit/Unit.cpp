@@ -4764,8 +4764,13 @@ float Unit::GetUnitCriticalChance(WeaponAttackType attackType, Unit const* victi
         crit += GetTotalAuraModifierByMiscMask(SPELL_AURA_ASCENSION_MOD_CRIT_CHANCE, SPELL_SCHOOL_MASK_NORMAL);
         if (IsPet())
             if (Unit const* owner = GetOwner())
-                if (Player const* player = owner->ToPlayer(); player && player->getClass() == CLASS_TINKER)
-                    crit += std::max(0.0f, player->GetFloatValue(PLAYER_RANGED_CRIT_PERCENTAGE) - 5.0f);
+                if (Player const* player = owner->ToPlayer())
+                {
+                    if (player->getClass() == CLASS_TINKER)
+                        crit += std::max(0.0f, player->GetFloatValue(PLAYER_RANGED_CRIT_PERCENTAGE) - 5.0f);
+                    else if (player->getClass() == CLASS_BARBARIAN && GetEntry() == 51265)
+                        crit += std::max(0.0f, player->GetFloatValue(PLAYER_CRIT_PERCENTAGE) - 5.0f);
+                }
     }
 
     // flat aura mods
@@ -10772,6 +10777,11 @@ float Unit::SpellDoneCritChance(Unit const* /*victim*/, SpellInfo const* spellPr
                     crit_chance = 5.0f;
                     crit_chance += GetTotalAuraModifier(SPELL_AURA_MOD_WEAPON_CRIT_PERCENT);
                     crit_chance += GetTotalAuraModifier(SPELL_AURA_MOD_CRIT_PCT);
+                    if (IsPet())
+                        if (Unit const* owner = GetOwner())
+                            if (Player const* player = owner->ToPlayer();
+                                player && player->getClass() == CLASS_BARBARIAN && GetEntry() == 51265)
+                                crit_chance += std::max(0.0f, player->GetFloatValue(PLAYER_CRIT_PERCENTAGE) - 5.0f);
                 }
                 crit_chance += GetTotalAuraModifierByMiscMask(SPELL_AURA_MOD_SPELL_CRIT_CHANCE_SCHOOL, schoolMask);
                 break;
