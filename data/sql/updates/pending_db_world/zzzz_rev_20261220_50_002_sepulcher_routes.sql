@@ -1258,7 +1258,7 @@ UPDATE `creature` SET `position_x` = 520.564, `position_y` = 1561.572, `position
 -- Sage Greenhorn <Lorespeakers> (45841) beside Mura Runetotem at the Sepulcher, as in y68IE5e6hPk 4:30 (the two
 -- tauren together by the low stone wall) and _ptwXCFnWbI 2:58:16. Name, subname, display 7628 and health/mana modifiers
 -- from the realm creature cache; level 28 and Thunder Bluff from the _ptwXCFnWbI tooltip; other fields copied from
--- Mura Runetotem (8385), with a mana class for his mana modifier. His commissions are in rev_20261126_71.
+-- Mura Runetotem (8385), with a mana class for his mana modifier. No quest flag until his quests exist.
 INSERT INTO `creature_template` (`entry`, `difficulty_entry_1`, `difficulty_entry_2`, `difficulty_entry_3`, `KillCredit1`, `KillCredit2`, `name`,
     `subname`, `IconName`, `gossip_menu_id`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`, `speed_walk`,
     `speed_run`, `speed_swim`, `speed_flight`, `detection_range`, `rank`, `dmgschool`, `DamageModifier`,
@@ -1268,7 +1268,7 @@ INSERT INTO `creature_template` (`entry`, `difficulty_entry_1`, `difficulty_entr
     `ManaModifier`, `ArmorModifier`, `ExperienceModifier`, `RacialLeader`, `movementId`, `RegenHealth`,
     `CreatureImmunitiesId`, `flags_extra`, `ScriptName`, `VerifiedBuild`)
 VALUES
-(45841, 0, 0, 0, 0, 0, 'Sage Greenhorn', 'Lorespeakers', NULL, 0, 28, 28, 0, 104, 2, 1, 1.14286, 1, 1, 18, 0, 0, 1,
+(45841, 0, 0, 0, 0, 0, 'Sage Greenhorn', 'Lorespeakers', NULL, 0, 28, 28, 0, 104, 0, 1, 1.14286, 1, 1, 18, 0, 0, 1,
     2000, 2000, 1, 1, 2, 4608, 2048, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, 1, 1.2775, 1.19333, 1, 1, 0, 0, 1, 0,
     2, '', 12340)
 ON DUPLICATE KEY UPDATE `difficulty_entry_1` = VALUES(`difficulty_entry_1`), `difficulty_entry_2` = VALUES(`difficulty_entry_2`),
