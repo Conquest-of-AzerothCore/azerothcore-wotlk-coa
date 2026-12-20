@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "name": "High-Risk access to Abydion",
+  "contract": "Isolate the merchant from the random pool. Require both High-Risk and selected stock. Check all three prices and confirm that losing the aura prevents a purchase even from an open window.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -11872.1,
+    "y": -309.05,
+    "z": 11.61,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 970004,
+      "distance": 2,
+      "as": "abydion"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "target": "abydion"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "High-Risk alone does not unlock the vendor",
+      "metric": "gossip_options",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 1842701,
+      "distance": 3,
+      "as": "n1842701"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "target": "abydion"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The trade option opens under High-Risk",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Abydion still lists all three goods",
+      "metric": "vendor_items",
+      "equals": 3,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Pattern 967245 is still ten gold",
+      "metric": "vendor_price",
+      "equals": 100000,
+      "within_ms": 2500,
+      "item": 967245
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Pattern 967269 is still ten gold",
+      "metric": "vendor_price",
+      "equals": 100000,
+      "within_ms": 2500,
+      "item": 967269
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Pattern 967324 is still ten gold",
+      "metric": "vendor_price",
+      "equals": 100000,
+      "within_ms": 2500,
+      "item": 967324
+    },
+    {
+      "action": "set_money",
+      "actor": "p",
+      "value": 200000
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 418,
+      "consumed": false,
+      "label": "Cannot buy after leaving High-Risk",
+      "fields": [
+        {
+          "actor_guid": "abydion"
+        },
+        {
+          "u32": 967324
+        },
+        {
+          "vendor_slot": 967324
+        },
+        {
+          "u32": 1
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 967324",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 967324
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "target": "abydion"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Selected stock alone does not unlock the vendor",
+      "metric": "gossip_options",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254092 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254092
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254093 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254093
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254094 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254094
+    }
+  ]
+}

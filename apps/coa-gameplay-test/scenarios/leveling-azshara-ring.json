@@ -1,0 +1,444 @@
+{
+  "schema": 1,
+  "name": "In Solemn Remembrance",
+  "contract": "An Alliance visitor follows Theladrin’s invitation to the chest, chooses a reward, opens the satchel and carries the wedding ring through one complete ghost visit.",
+  "timeout_ms": 160000,
+  "location": {
+    "map": 1,
+    "x": 4654.29,
+    "y": -7052.53,
+    "z": 104.012,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85031
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 85031,
+      "choice": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Prior quest 85031 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85031
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85028 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85028
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85026
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 85026,
+      "choice": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Prior quest 85026 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85026
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The altar phase is clear",
+      "metric": "aura",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 1844313
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85028 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85028
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4519.44,
+      "y": -6823.37,
+      "z": 141.562,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The chest is hidden before the invitation",
+      "metric": "nearby_gameobject_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 86540
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "p",
+      "guid": 12844002
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 916199,
+      "radius": 60
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The widower now walks the vigil",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916199
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 916199
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The widower describes his vigil",
+      "metric": "server_packet_u32",
+      "equals": 55686,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85028 from 916199",
+      "quest": 85028,
+      "entry": 916199
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85028 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85028
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4519.44,
+      "y": -6823.37,
+      "z": 141.562,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The chest appears on the hill",
+      "metric": "nearby_gameobject_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 86540
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 85028 in at 86540",
+      "quest": 85028,
+      "reward": 3,
+      "gameobject": 86540
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85028 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85028
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 500827",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 500827
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 541295",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 541295
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 541628",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 541628
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "A closed satchel leaves the bearer untouched",
+      "metric": "aura",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 355454
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The chest disappears after the claim",
+      "metric": "nearby_gameobject_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 86540
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4654.29,
+      "y": -7052.53,
+      "z": 104.012,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "open_item",
+      "actor": "p",
+      "item": 541295
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 541295",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 541295
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 541628",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 541628
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Carrying the wedding ring grants Haunted",
+      "metric": "aura",
+      "equals": 1,
+      "within_ms": 2500,
+      "spell": 355454
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Haunted ticks once per minute",
+      "metric": "aura_amplitude_ms",
+      "equals": 60000,
+      "within_ms": 2500,
+      "spell": 355454,
+      "effect": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The ghost does not appear immediately",
+      "metric": "owned_creature_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 629238
+    },
+    {
+      "action": "wait",
+      "ms": 50000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No early visit from the ghost",
+      "metric": "owned_creature_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 629238
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "A single ghost visits the ring bearer",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 17000,
+      "entry": 629238
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The ring bearer sees the ghost",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 629238
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The ghost wears the spectral effect",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 629238,
+      "spell": 22650
+    },
+    {
+      "action": "wait",
+      "ms": 9000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The ghost lingers for the bearer",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 629238
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The fifteen-second visit ends",
+      "metric": "owned_creature_count",
+      "equals": 0,
+      "within_ms": 9000,
+      "entry": 629238
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 541628",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 541628
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 541628
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 541628",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 541628
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Parting with the ring removes Haunted",
+      "metric": "aura",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 355454
+    }
+  ]
+}

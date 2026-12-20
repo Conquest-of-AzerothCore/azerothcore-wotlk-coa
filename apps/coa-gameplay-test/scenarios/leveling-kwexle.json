@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "name": "The Inside Man and Executive Malfunction",
+  "contract": "A Horde player talks to Crank and Kwexle, kills at least five real mechanics on the oil rig, then kills the elite at the Venture Co. base. Check both the required and optional links and the saw blade.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -14452.47,
+    "y": 489.68,
+    "z": 15.21,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 42
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254049 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254049
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254050 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254050
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254048 from 2498",
+      "quest": 254048,
+      "entry": 2498
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254048 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254048
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -11872.1,
+      "y": -309.05,
+      "z": 11.61,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254048 in at 65315",
+      "quest": 254048,
+      "reward": 0,
+      "entry": 65315
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254048 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254048
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254049 from 65315",
+      "quest": 254049,
+      "entry": 65315
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254049 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254049
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -11956.7,
+      "y": -491,
+      "z": 30.57,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 1097,
+      "kill": true,
+      "all": true,
+      "radius": 80
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254049 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254049
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -11872.1,
+      "y": -309.05,
+      "z": 11.61,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254049 in at 65315",
+      "quest": 254049,
+      "reward": 0,
+      "entry": 65315
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254049 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254049
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254050 from 65315",
+      "quest": 254050,
+      "entry": 65315
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254050 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254050
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -12033.45,
+      "y": -669.4,
+      "z": 14.39,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Overseer Shockzip rides the filmed shredder",
+      "metric": "nearby_creature_display",
+      "equals": 1269,
+      "within_ms": 2500,
+      "entry": 449336
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 449336,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254050 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254050
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -11872.1,
+      "y": -309.05,
+      "z": 11.61,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254050 in at 65315",
+      "quest": 254050,
+      "reward": 0,
+      "entry": 65315
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254050 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254050
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 500658",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 500658
+    }
+  ]
+}

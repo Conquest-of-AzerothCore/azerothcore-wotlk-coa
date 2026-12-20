@@ -1,0 +1,491 @@
+{
+  "schema": 1,
+  "name": "One Lost Fishing Rod and a clean retry",
+  "contract": "A dwarf loots a first copy. New kills cannot duplicate an unread rod or an active quest. Abandon removes the quest-bound rod, then a fresh kill supplies its replacement.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -10755.0,
+    "y": 1383.0,
+    "z": 33.664,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 3,
+      "class": 1,
+      "level": 14
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 60000,
+      "maximum": 60000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 6256,
+      "count": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 35913,
+      "distance": 1.5,
+      "unowned": true,
+      "as": "first"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 35913,
+      "kill": true,
+      "radius": 3
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "first"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "First eligible drop",
+      "metric": "loot_offered_item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 5055566
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 5055566",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is absent",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 35913,
+      "distance": 1.5,
+      "unowned": true,
+      "as": "owned"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 35913,
+      "kill": true,
+      "radius": 3
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "owned"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "A carried rod blocks a second copy before acceptance",
+      "metric": "loot_offered_item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 5055566",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 393,
+      "consumed": false,
+      "fields": [
+        {
+          "item_guid": 5055566
+        },
+        {
+          "u32": 982259
+        },
+        {
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 5055566",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 35913,
+      "distance": 1.5,
+      "unowned": true,
+      "as": "active"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 35913,
+      "kill": true,
+      "radius": 3
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "active"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The active quest blocks another copy",
+      "metric": "loot_offered_item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 5055566",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "quest_abandon",
+      "actor": "p",
+      "quest": 982259
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is absent",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 5055566",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 6256",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 6256
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 35913,
+      "distance": 1.5,
+      "unowned": true,
+      "as": "retry"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 35913,
+      "kill": true,
+      "radius": 3
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "retry"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Abandon permits recovery",
+      "metric": "loot_offered_item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 5055566
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 5055566",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 390,
+      "consumed": false,
+      "fields": [
+        {
+          "item_guid": 5055566
+        },
+        {
+          "u32": 982259
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 92,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 982259
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest query shows Return the Fishing Pole",
+      "metric": "server_packet_contains",
+      "equals": 1,
+      "within_ms": 2500,
+      "opcode": 93,
+      "row": 982259,
+      "text": "Return the Fishing Pole"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest query shows Find the owner of the Lost Fishing Rod.",
+      "metric": "server_packet_contains",
+      "equals": 1,
+      "within_ms": 2500,
+      "opcode": 93,
+      "row": 982259,
+      "text": "Find the owner of the Lost Fishing Rod."
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest query shows E. H. carved into the handle.",
+      "metric": "server_packet_contains",
+      "equals": 1,
+      "within_ms": 2500,
+      "opcode": 93,
+      "row": 982259,
+      "text": "E. H. carved into the handle."
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is absent",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 5055566",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 393,
+      "consumed": false,
+      "fields": [
+        {
+          "item_guid": 5055566
+        },
+        {
+          "u32": 982259
+        },
+        {
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 5055566",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -10694.9,
+      "y": 960.61,
+      "z": 38.467,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 982259 in at 776783",
+      "quest": 982259,
+      "reward": 0,
+      "entry": 776783
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 5055566",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 6256",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 6256
+    }
+  ]
+}

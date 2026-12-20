@@ -1,0 +1,470 @@
+{
+  "schema": 1,
+  "name": "Return the Fishing Pole at Sentinel Hill",
+  "contract": "Loot the existing Defias Fisherman on the dock. Read and accept from the actual rod, then return it at the east pew. Keep an ordinary fishing pole and prove a second kill offers no rod.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -10757.95,
+    "y": 1386.74,
+    "z": 33.792,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 14
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 60000,
+      "maximum": 60000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 6256,
+      "count": 1
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 96,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 35913
+        },
+        {
+          "u64": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The fisherman lists the Lost Fishing Rod",
+      "metric": "creature_query_quest_item",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 35913,
+      "item": 5055566
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The fisherman is present on the pier",
+      "metric": "nearby_creature_display",
+      "equals": 49,
+      "within_ms": 2500,
+      "entry": 35913
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 393,
+      "consumed": false,
+      "fields": [
+        {
+          "item_guid": 6256
+        },
+        {
+          "u32": 982259
+        },
+        {
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is absent",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 5055566",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 35913,
+      "kill": true,
+      "radius": 5
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "p",
+      "entry": 35913
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "One quest starter on the actual fisherman",
+      "metric": "loot_offered_item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 5055566
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 5055566",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 390,
+      "consumed": false,
+      "fields": [
+        {
+          "item_guid": 5055566
+        },
+        {
+          "u32": 982259
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 92,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 982259
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest query shows Return the Fishing Pole",
+      "metric": "server_packet_contains",
+      "equals": 1,
+      "within_ms": 2500,
+      "opcode": 93,
+      "row": 982259,
+      "text": "Return the Fishing Pole"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest query shows Find the owner of the Lost Fishing Rod.",
+      "metric": "server_packet_contains",
+      "equals": 1,
+      "within_ms": 2500,
+      "opcode": 93,
+      "row": 982259,
+      "text": "Find the owner of the Lost Fishing Rod."
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest query shows E. H. carved into the handle.",
+      "metric": "server_packet_contains",
+      "equals": 1,
+      "within_ms": 2500,
+      "opcode": 93,
+      "row": 982259,
+      "text": "E. H. carved into the handle."
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is absent",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 5055566",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 393,
+      "consumed": false,
+      "fields": [
+        {
+          "item_guid": 5055566
+        },
+        {
+          "u32": 982259
+        },
+        {
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 5055566",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 6256",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 6256
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -10694.9,
+      "y": 960.61,
+      "z": 38.467,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_display",
+      "entry": 776783,
+      "min": 18616,
+      "max": 18617,
+      "within_ms": 2500,
+      "label": "The client sees one of the two paired human refugee appearances"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Everard is seated at the east pew",
+      "metric": "spawn_stand_state",
+      "equals": 5,
+      "within_ms": 2500,
+      "guid": 9950149,
+      "spawn_type": "creature"
+    },
+    {
+      "action": "set_reputation",
+      "actor": "p",
+      "id": 72,
+      "value": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Stormwind standing before delivery",
+      "metric": "reputation",
+      "equals": 0,
+      "within_ms": 2500,
+      "id": 72
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 982259 in at 776783",
+      "quest": 982259,
+      "reward": 0,
+      "entry": 776783
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_offer_sent_xp",
+      "quest": 982259,
+      "min": 1,
+      "within_ms": 2500,
+      "label": "Everard offers quest XP in the reward window"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "reputation",
+      "id": 72,
+      "min": 1,
+      "within_ms": 2500,
+      "label": "Stormwind reputation paid"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 5055566",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 6256",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 6256
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "set_phase",
+      "actor": "p"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -10755.0,
+      "y": 1383.0,
+      "z": 33.664,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 35913,
+      "distance": 1.5,
+      "unowned": true,
+      "as": "afterReward"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 35913,
+      "kill": true,
+      "radius": 3
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "afterReward"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Delivery permanently hides the rod",
+      "metric": "loot_offered_item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 5055566",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 6256",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 6256
+    }
+  ]
+}

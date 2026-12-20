@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "name": "Prancefin - borrow, return and expire",
+  "contract": "A Horde visitor can hand the pack back and borrow again. The other visitor never receives it. All three temporary spells disappear on return and expiry.",
+  "timeout_ms": 195000,
+  "location": {
+    "map": 1,
+    "x": -7458.78,
+    "y": -1792.94,
+    "z": -270.02,
+    "o": 4.25
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "friend",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Fizzi welcome is loaded",
+      "metric": "gossip_text",
+      "id": 150009,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Fizzi at the camp",
+      "metric": "spawn_distance",
+      "guid": 12845001,
+      "spawn_type": "creature",
+      "x": -7461.22,
+      "y": -1795.55,
+      "z": -270.124,
+      "max": 0.1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No residual ability 992467",
+      "metric": "knows_spell",
+      "spell": 992467,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No residual ability 992469",
+      "metric": "knows_spell",
+      "spell": 992469,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No residual ability 992473",
+      "metric": "knows_spell",
+      "spell": 992473,
+      "equals": 0
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 611000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Only one option available",
+      "metric": "gossip_options",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ask for the pack",
+      "metric": "gossip_option_text",
+      "index": 0,
+      "text": "Let me try your rocket pack.",
+      "equals": 1
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 0
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Has 992468 on p",
+      "metric": "aura",
+      "spell": 992468,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Two minutes on loan",
+      "metric": "aura_duration_ms",
+      "spell": 992468,
+      "min": 117000,
+      "max": 120000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Temporary ability 992467",
+      "metric": "knows_spell",
+      "spell": 992467,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Temporary ability 992469",
+      "metric": "knows_spell",
+      "spell": 992469,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Temporary ability 992473",
+      "metric": "knows_spell",
+      "spell": 992473,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "friend",
+      "label": "No 992468 on friend",
+      "metric": "aura",
+      "spell": 992468,
+      "equals": 0
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 611000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Only one option available",
+      "metric": "gossip_options",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Return active pack",
+      "metric": "gossip_option_text",
+      "index": 0,
+      "text": "Here's your rocket pack back, Fizzi.",
+      "equals": 1
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No 992468 on p",
+      "metric": "aura",
+      "spell": 992468,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No residual ability 992467",
+      "metric": "knows_spell",
+      "spell": 992467,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No residual ability 992469",
+      "metric": "knows_spell",
+      "spell": 992469,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No residual ability 992473",
+      "metric": "knows_spell",
+      "spell": 992473,
+      "equals": 0
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 611000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Only one option available",
+      "metric": "gossip_options",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ask for the pack",
+      "metric": "gossip_option_text",
+      "index": 0,
+      "text": "Let me try your rocket pack.",
+      "equals": 1
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 0
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Has 992468 on p",
+      "metric": "aura",
+      "spell": 992468,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 121000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No 992468 on p",
+      "metric": "aura",
+      "spell": 992468,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No residual ability 992467",
+      "metric": "knows_spell",
+      "spell": 992467,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No residual ability 992469",
+      "metric": "knows_spell",
+      "spell": 992469,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No residual ability 992473",
+      "metric": "knows_spell",
+      "spell": 992473,
+      "equals": 0
+    }
+  ]
+}

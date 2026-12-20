@@ -1,0 +1,659 @@
+{
+  "schema": 1,
+  "name": "Aurolyn’s wares and Valanar’s appetite",
+  "contract": "Speak to the guard and visit the merchant as both factions. Verify the exact gossip pages, two prompts and three ways to open the same stock. Neither conversation grants an item or quest credit.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 4419.4,
+    "y": -4149.55,
+    "z": 949.783,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "level": 60,
+      "class": 1
+    },
+    {
+      "id": "a",
+      "race": 1,
+      "level": 60,
+      "class": 1
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "a",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 254913
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "gossip_text",
+      "equals": 1,
+      "label": "Text 25533 is registered",
+      "within_ms": 2500,
+      "id": 25533
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "server_packet_u32",
+      "equals": 184312,
+      "label": "The server sends menu 184312",
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "server_packet_u32",
+      "equals": 25533,
+      "label": "The client receives reply 25533",
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "gossip_options",
+      "equals": 0,
+      "label": "Menu 184312 offers 0 choices",
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_menu_items",
+      "equals": 0,
+      "label": "The guard has no quests",
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 0,
+      "label": "The guard has no shop",
+      "within_ms": 2500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4419.4,
+      "y": -4149.55,
+      "z": 949.783,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 254914
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "gossip_text",
+      "equals": 1,
+      "label": "Text 25602 is registered",
+      "within_ms": 2500,
+      "id": 25602
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "server_packet_u32",
+      "equals": 184313,
+      "label": "The server sends menu 184313",
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "server_packet_u32",
+      "equals": 25602,
+      "label": "The client receives reply 25602",
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "gossip_options",
+      "equals": 2,
+      "label": "Menu 184313 offers 2 choices",
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_menu_has",
+      "equals": 1,
+      "label": "Aurolyn still offers the thorn errand",
+      "within_ms": 2500,
+      "quest": 500003
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "gossip_option_text",
+      "equals": 1,
+      "label": "The merchant leaves room for a question",
+      "within_ms": 2500,
+      "index": 1,
+      "text": "How charming am I?"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 1,
+      "label": "A new shop window opens",
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "vendor_items",
+      "equals": 3,
+      "label": "All three wares remain available",
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "vendor_price",
+      "equals": 370,
+      "label": "Super Snuff retains its price",
+      "within_ms": 2500,
+      "item": 5878
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "vendor_price",
+      "equals": 100000,
+      "label": "Liquid Fel retains its price",
+      "within_ms": 2500,
+      "item": 928102
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "vendor_price",
+      "equals": 370,
+      "label": "Doomweed Leaf retains its price",
+      "within_ms": 2500,
+      "item": 985878
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "a",
+      "entry": 254914
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "gossip_text",
+      "equals": 1,
+      "label": "Text 25602 is registered",
+      "within_ms": 2500,
+      "id": 25602
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "server_packet_u32",
+      "equals": 184313,
+      "label": "The server sends menu 184313",
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "server_packet_u32",
+      "equals": 25602,
+      "label": "The client receives reply 25602",
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "gossip_options",
+      "equals": 2,
+      "label": "Menu 184313 offers 2 choices",
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "quest_menu_has",
+      "equals": 1,
+      "label": "Aurolyn still offers the thorn errand",
+      "within_ms": 2500,
+      "quest": 500003
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "gossip_option_text",
+      "equals": 1,
+      "label": "The merchant leaves room for a question",
+      "within_ms": 2500,
+      "index": 1,
+      "text": "How charming am I?"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "a",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "gossip_text",
+      "equals": 1,
+      "label": "Text 25603 is registered",
+      "within_ms": 2500,
+      "id": 25603
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "server_packet_u32",
+      "equals": 184314,
+      "label": "The server sends menu 184314",
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "server_packet_u32",
+      "equals": 25603,
+      "label": "The client receives reply 25603",
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "gossip_options",
+      "equals": 2,
+      "label": "Menu 184314 offers 2 choices",
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "gossip_option_text",
+      "equals": 1,
+      "label": "The conversation can go on",
+      "within_ms": 2500,
+      "index": 1,
+      "text": "Go on. I could use another compliment."
+    },
+    {
+      "action": "gossip_select",
+      "actor": "a",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "vendor_list_packets",
+      "equals": 1,
+      "label": "A new shop window opens",
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "vendor_items",
+      "equals": 3,
+      "label": "All three wares remain available",
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "vendor_price",
+      "equals": 370,
+      "label": "Super Snuff retains its price",
+      "within_ms": 2500,
+      "item": 5878
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "vendor_price",
+      "equals": 100000,
+      "label": "Liquid Fel retains its price",
+      "within_ms": 2500,
+      "item": 928102
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "vendor_price",
+      "equals": 370,
+      "label": "Doomweed Leaf retains its price",
+      "within_ms": 2500,
+      "item": 985878
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "item_count",
+      "equals": 0,
+      "label": "Talking does not grant Liquid Fel",
+      "within_ms": 2500,
+      "item": 928102
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "quest_status",
+      "equals": 0,
+      "label": "The thorn errand has not started",
+      "within_ms": 2500,
+      "quest": 500003
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "label": "The demon hunt remains available",
+      "within_ms": 2500,
+      "quest": 500002
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "label": "The thorn errand remains available",
+      "within_ms": 2500,
+      "quest": 500003
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 254914
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "gossip_text",
+      "equals": 1,
+      "label": "Text 25602 is registered",
+      "within_ms": 2500,
+      "id": 25602
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "server_packet_u32",
+      "equals": 184313,
+      "label": "The server sends menu 184313",
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "server_packet_u32",
+      "equals": 25602,
+      "label": "The client receives reply 25602",
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "gossip_options",
+      "equals": 2,
+      "label": "Menu 184313 offers 2 choices",
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_menu_has",
+      "equals": 1,
+      "label": "Aurolyn still offers the thorn errand",
+      "within_ms": 2500,
+      "quest": 500003
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "gossip_option_text",
+      "equals": 1,
+      "label": "The merchant leaves room for a question",
+      "within_ms": 2500,
+      "index": 1,
+      "text": "How charming am I?"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "gossip_text",
+      "equals": 1,
+      "label": "Text 25603 is registered",
+      "within_ms": 2500,
+      "id": 25603
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "server_packet_u32",
+      "equals": 184314,
+      "label": "The server sends menu 184314",
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "server_packet_u32",
+      "equals": 25603,
+      "label": "The client receives reply 25603",
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "gossip_options",
+      "equals": 2,
+      "label": "Menu 184314 offers 2 choices",
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "gossip_option_text",
+      "equals": 1,
+      "label": "The conversation can go on",
+      "within_ms": 2500,
+      "index": 1,
+      "text": "Go on. I could use another compliment."
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "gossip_text",
+      "equals": 1,
+      "label": "Text 25605 is registered",
+      "within_ms": 2500,
+      "id": 25605
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "server_packet_u32",
+      "equals": 184315,
+      "label": "The server sends menu 184315",
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "server_packet_u32",
+      "equals": 25605,
+      "label": "The client receives reply 25605",
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "gossip_options",
+      "equals": 1,
+      "label": "Menu 184315 offers 1 choices",
+      "within_ms": 2500
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 2,
+      "label": "A new shop window opens",
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "vendor_items",
+      "equals": 3,
+      "label": "All three wares remain available",
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "vendor_price",
+      "equals": 370,
+      "label": "Super Snuff retains its price",
+      "within_ms": 2500,
+      "item": 5878
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "vendor_price",
+      "equals": 100000,
+      "label": "Liquid Fel retains its price",
+      "within_ms": 2500,
+      "item": 928102
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "vendor_price",
+      "equals": 370,
+      "label": "Doomweed Leaf retains its price",
+      "within_ms": 2500,
+      "item": 985878
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "equals": 0,
+      "label": "Talking does not grant Liquid Fel",
+      "within_ms": 2500,
+      "item": 928102
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_status",
+      "equals": 0,
+      "label": "The thorn errand has not started",
+      "within_ms": 2500,
+      "quest": 500003
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "label": "The demon hunt remains available",
+      "within_ms": 2500,
+      "quest": 500002
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "label": "The thorn errand remains available",
+      "within_ms": 2500,
+      "quest": 500003
+    }
+  ]
+}

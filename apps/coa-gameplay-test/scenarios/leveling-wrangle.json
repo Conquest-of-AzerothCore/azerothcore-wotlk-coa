@@ -1,0 +1,993 @@
+{
+  "schema": 1,
+  "name": "Wrangling the lost rams",
+  "contract": "Use the supplied rope on each of the three different lost rams without turning in Whelps. Walk them home together over connected ground and check that the credit comes from arrival.",
+  "timeout_ms": 260000,
+  "location": {
+    "map": 0,
+    "x": -3627.659,
+    "y": -2749.037,
+    "z": 19.327,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 3,
+      "class": 1,
+      "level": 33
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 8500,
+      "value": 8500
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254077 from 991508",
+      "quest": 254077,
+      "entry": 991508
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254077 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254077
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 354663",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 354663
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -3804.79,
+      "y": -2940.36,
+      "z": 11.913,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 254992,
+      "radius": 12,
+      "as": "ram0"
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 354663,
+      "spell": 355221,
+      "target": "ram0"
+    },
+    {
+      "action": "wait",
+      "ms": 2700
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Rope ram 1",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 355221
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No permanent rope aura on the wrangler",
+      "metric": "aura",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 355221
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No credit for roping alone",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254077,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254077 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254077
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 7.457,
+      "dy": 9.427,
+      "dz": 0.67
+    },
+    {
+      "action": "wait",
+      "ms": 2241
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 6.8,
+      "dy": -4.133,
+      "dz": -0.835
+    },
+    {
+      "action": "wait",
+      "ms": 1557
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "ram0",
+      "max": 9,
+      "within_ms": 5000,
+      "label": "Ram 1 follows across the marsh"
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 7.333,
+      "dy": 2.533,
+      "dz": -0.003
+    },
+    {
+      "action": "wait",
+      "ms": 1515
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 7.2,
+      "dy": 2.533,
+      "dz": 1.492
+    },
+    {
+      "action": "wait",
+      "ms": 1519
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 4.8,
+      "dy": -6.266,
+      "dz": -0.322
+    },
+    {
+      "action": "wait",
+      "ms": 1539
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 15.867,
+      "dy": 0.4,
+      "dz": -1.316
+    },
+    {
+      "action": "wait",
+      "ms": 2900
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 11.0,
+      "dy": 1.266,
+      "dz": 0.025
+    },
+    {
+      "action": "wait",
+      "ms": 2077
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 11.0,
+      "dy": 1.267,
+      "dz": 1.078
+    },
+    {
+      "action": "wait",
+      "ms": 2086
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 6.515,
+      "dy": -3.605,
+      "dz": -0.614
+    },
+    {
+      "action": "wait",
+      "ms": 1467
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "ram0",
+      "max": 9,
+      "within_ms": 5000,
+      "label": "Ram 1 follows across the marsh"
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 254993,
+      "radius": 12,
+      "as": "ram1"
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 354663,
+      "spell": 355221,
+      "target": "ram1"
+    },
+    {
+      "action": "wait",
+      "ms": 2700
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Rope ram 2",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 355221
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No permanent rope aura on the wrangler",
+      "metric": "aura",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 355221
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No credit for roping alone",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254077,
+      "index": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254077 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254077
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 4.151,
+      "dy": 14.271,
+      "dz": -0.44
+    },
+    {
+      "action": "wait",
+      "ms": 2721
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": -6.533,
+      "dy": 8.267,
+      "dz": -1.149
+    },
+    {
+      "action": "wait",
+      "ms": 1997
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "ram1",
+      "max": 9,
+      "within_ms": 5000,
+      "label": "Ram 2 follows across the marsh"
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": -14.8,
+      "dy": 13.067,
+      "dz": 0.482
+    },
+    {
+      "action": "wait",
+      "ms": 3548
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": -10.667,
+      "dy": 10.667,
+      "dz": 0.074
+    },
+    {
+      "action": "wait",
+      "ms": 2757
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": -10.666,
+      "dy": 10.666,
+      "dz": 0.394
+    },
+    {
+      "action": "wait",
+      "ms": 2758
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 5.766,
+      "dy": 6.33,
+      "dz": 0.363
+    },
+    {
+      "action": "wait",
+      "ms": 1653
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "ram1",
+      "max": 9,
+      "within_ms": 5000,
+      "label": "Ram 2 follows across the marsh"
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 254994,
+      "radius": 12,
+      "as": "ram2"
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 354663,
+      "spell": 355221,
+      "target": "ram2"
+    },
+    {
+      "action": "wait",
+      "ms": 2700
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Rope ram 3",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 355221
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No permanent rope aura on the wrangler",
+      "metric": "aura",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 355221
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No credit for roping alone",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254077,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254077 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254077
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": -5.766,
+      "dy": 15.003,
+      "dz": -0.123
+    },
+    {
+      "action": "wait",
+      "ms": 2925
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 0.0,
+      "dy": 10.667,
+      "dz": 0.608
+    },
+    {
+      "action": "wait",
+      "ms": 2011
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "ram2",
+      "max": 9,
+      "within_ms": 5000,
+      "label": "Ram 3 follows across the marsh"
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 0.0,
+      "dy": 10.667,
+      "dz": -0.094
+    },
+    {
+      "action": "wait",
+      "ms": 2009
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 10.666,
+      "dy": 10.667,
+      "dz": -0.622
+    },
+    {
+      "action": "wait",
+      "ms": 2759
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 10.667,
+      "dy": 0.0,
+      "dz": -0.002
+    },
+    {
+      "action": "wait",
+      "ms": 2008
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 10.667,
+      "dy": 0.0,
+      "dz": 0.139
+    },
+    {
+      "action": "wait",
+      "ms": 2009
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 10.666,
+      "dy": 0.0,
+      "dz": 0.15
+    },
+    {
+      "action": "wait",
+      "ms": 2008
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 10.667,
+      "dy": 0.0,
+      "dz": 1.289
+    },
+    {
+      "action": "wait",
+      "ms": 2022
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 10.667,
+      "dy": 0.0,
+      "dz": -0.256
+    },
+    {
+      "action": "wait",
+      "ms": 2009
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 10.666,
+      "dy": 0.0,
+      "dz": -0.266
+    },
+    {
+      "action": "wait",
+      "ms": 2009
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 10.667,
+      "dy": 10.666,
+      "dz": 1.919
+    },
+    {
+      "action": "wait",
+      "ms": 2778
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 9.6,
+      "dy": 8.934,
+      "dz": 2.365
+    },
+    {
+      "action": "wait",
+      "ms": 2459
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 0.8,
+      "dy": 12.399,
+      "dz": 0.769
+    },
+    {
+      "action": "wait",
+      "ms": 2310
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 10.933,
+      "dy": 11.734,
+      "dz": 0.266
+    },
+    {
+      "action": "wait",
+      "ms": 2919
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": -2.266,
+      "dy": 9.6,
+      "dz": -0.096
+    },
+    {
+      "action": "wait",
+      "ms": 1872
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 1.133,
+      "dy": 10.667,
+      "dz": 1.744
+    },
+    {
+      "action": "wait",
+      "ms": 2043
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 1.133,
+      "dy": 10.666,
+      "dz": -0.042
+    },
+    {
+      "action": "wait",
+      "ms": 2018
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 8.934,
+      "dy": 3.734,
+      "dz": 0.055
+    },
+    {
+      "action": "wait",
+      "ms": 1842
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 1.733,
+      "dy": 6.933,
+      "dz": -0.084
+    },
+    {
+      "action": "wait",
+      "ms": 1412
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 16.533,
+      "dy": -0.133,
+      "dz": -0.05
+    },
+    {
+      "action": "wait",
+      "ms": 3003
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 15000,
+      "value": 15000
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": 3.808,
+      "dy": -7.571,
+      "dz": -0.154
+    },
+    {
+      "action": "wait",
+      "ms": 1637
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "ram2",
+      "max": 9,
+      "within_ms": 5000,
+      "label": "Ram 3 follows across the marsh"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ram 1 arrives at Dorin",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 10000,
+      "quest": 254077,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ram 2 arrives at Dorin",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 10000,
+      "quest": 254077,
+      "index": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ram 3 arrives at Dorin",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 10000,
+      "quest": 254077,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254077 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254077
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254077 in at 991508",
+      "quest": 254077,
+      "reward": 0,
+      "entry": 991508
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254077 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254077
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 354663",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 354663
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 1397885",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 1397885
+    }
+  ]
+}

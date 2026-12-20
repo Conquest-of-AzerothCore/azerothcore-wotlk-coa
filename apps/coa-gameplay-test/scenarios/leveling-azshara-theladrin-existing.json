@@ -1,0 +1,680 @@
+{
+  "schema": 1,
+  "name": "Theladrin existing",
+  "contract": "A character already investigating the light can finish without a new trip. The handoff stays hidden after turning in Ill Discoveries.",
+  "timeout_ms": 225000,
+  "location": {
+    "map": 1,
+    "x": 4656.98,
+    "y": -7059.57,
+    "z": 104.145,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 4,
+      "class": 1,
+      "level": 48
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85029 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85029
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85024
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 85024,
+      "choice": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Prior quest 85024 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85024
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85025 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85025
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85029,
+      "complete": false
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "label": "1844325 is locked",
+      "within_ms": 2000,
+      "quest": 1844325
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85029 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85029
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4372.0,
+      "y": -7182.0,
+      "z": 118.661,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 916183
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The expected conversation with 916183 is open",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The reply 57862 is registered",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 57862
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The server sent reply 57862",
+      "metric": "server_packet_u32",
+      "equals": 57862,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85029 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85029
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85025 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85025
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 85029 in at 916188",
+      "quest": 85029,
+      "reward": 0,
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85029 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85029
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "label": "1844325 is locked",
+      "within_ms": 2000,
+      "quest": 1844325
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85025 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85025
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85031 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85031
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4372.0,
+      "y": -7182.0,
+      "z": 118.661,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85025 from 916183",
+      "quest": 85025,
+      "entry": 916183
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85025 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85025
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85025, objective 0 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4800,
+      "quest": 85025,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "One choice at step 1",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Prompt 1 follows her last words",
+      "metric": "gossip_option_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "index": 0,
+      "text": "Aerithel, it’s time to leave Thel’dralor."
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Recorded answer 1 is registered",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 59099
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aerithel answers prompt 1",
+      "metric": "server_packet_u32",
+      "equals": 59099,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85025, objective 0 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4800,
+      "quest": 85025,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "One choice at step 2",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Prompt 2 follows her last words",
+      "metric": "gossip_option_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "index": 0,
+      "text": "Theladrin knows what you’ve given them. He’s afraid of what it costs them."
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Recorded answer 2 is registered",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 59100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aerithel answers prompt 2",
+      "metric": "server_packet_u32",
+      "equals": 59100,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85025, objective 0 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4800,
+      "quest": 85025,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "One choice at step 3",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Prompt 3 follows her last words",
+      "metric": "gossip_option_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "index": 0,
+      "text": "You hear their prayers. What if they’re prayers to be free of their chains?"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Recorded answer 3 is registered",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 59101
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aerithel answers prompt 3",
+      "metric": "server_packet_u32",
+      "equals": 59101,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85025, objective 0 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4800,
+      "quest": 85025,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "One choice at step 4",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Prompt 4 follows her last words",
+      "metric": "gossip_option_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "index": 0,
+      "text": "You came here to give them peace."
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Recorded answer 4 is registered",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 59102
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aerithel answers prompt 4",
+      "metric": "server_packet_u32",
+      "equals": 59102,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85025, objective 0 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4800,
+      "quest": 85025,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "One choice at step 5",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Prompt 5 follows her last words",
+      "metric": "gossip_option_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "index": 0,
+      "text": "Then let them go."
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Recorded answer 5 is registered",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 59103
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aerithel answers prompt 5",
+      "metric": "server_packet_u32",
+      "equals": 59103,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85025, objective 0 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4800,
+      "quest": 85025,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "One choice at step 6",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Prompt 6 follows her last words",
+      "metric": "gossip_option_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "index": 0,
+      "text": "Theladrin’s still here. Take his hand. You needn’t walk away alone."
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Recorded answer 6 is registered",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 59104
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aerithel answers prompt 6",
+      "metric": "server_packet_u32",
+      "equals": 59104,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85025 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85025
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85031 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85031
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "p",
+      "guid": 12840011
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 85025 in at 916188",
+      "quest": 85025,
+      "reward": 0,
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85025 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85025
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85031 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85031
+    }
+  ]
+}

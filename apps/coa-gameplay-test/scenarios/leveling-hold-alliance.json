@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "name": "Horde outpost access",
+  "contract": "An Alliance visitor is ineligible for each of the four Horde quests.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -11872.1,
+    "y": -309.05,
+    "z": 11.61,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 35
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254078 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254078
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254085 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254085
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255058 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255058
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255059 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255059
+    }
+  ]
+}

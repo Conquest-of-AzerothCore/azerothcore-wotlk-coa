@@ -1,0 +1,414 @@
+{
+  "schema": 1,
+  "name": "An interrupted delivery in Westfall",
+  "contract": "At level nine the mine and tower open together after the first patrol. Abandon and collect another copy, then check the level eleven and twelve gates.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -10683.982,
+    "y": 960.851,
+    "z": 38.467,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 9
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 999913 from 776790",
+      "quest": 999913,
+      "entry": 776790
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999913 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 999913
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -9976.39,
+      "y": 957.64,
+      "z": 31.896,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 999913 in at 455339",
+      "quest": 999913,
+      "reward": 0,
+      "entry": 455339
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999913 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 999913
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 999920",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 999920
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999914 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 999914
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999931 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 999931
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999932 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 999932
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999933 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 999933
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999934 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 999934
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -10683.982,
+      "y": 960.851,
+      "z": 38.467,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 999914 in at 776790",
+      "quest": 999914,
+      "reward": 0,
+      "entry": 776790
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999914 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 999914
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 999920",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 999920
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999931 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 999931
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999932 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 999932
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999933 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 999933
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999934 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 999934
+    },
+    {
+      "action": "set_level",
+      "actor": "p",
+      "value": 11
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999931 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 999931
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999933 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 999933
+    },
+    {
+      "action": "set_level",
+      "actor": "p",
+      "value": 12
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999933 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 999933
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 4500,
+      "maximum": 4500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -10280.86,
+      "y": 1759.52,
+      "z": 35.615,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 999934 from 455341",
+      "quest": 999934,
+      "entry": 455341
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999934 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 999934
+    },
+    {
+      "action": "quest_abandon",
+      "actor": "p",
+      "quest": 999934
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999934 is absent",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 999934
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 999924",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 999924
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999934 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 999934
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 999934 from 455341",
+      "quest": 999934,
+      "entry": 455341
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999934 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 999934
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 999924",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 999924
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -10683.982,
+      "y": 960.851,
+      "z": 38.467,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 999934 in at 776790",
+      "quest": 999934,
+      "reward": 0,
+      "entry": 776790
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999934 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 999934
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 999924",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 999924
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999931 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 999931
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999932 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 999932
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999933 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 999933
+    }
+  ]
+}

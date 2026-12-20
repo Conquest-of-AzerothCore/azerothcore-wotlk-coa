@@ -1,0 +1,1606 @@
+{
+  "schema": 1,
+  "name": "Rul'han and the Witherbark",
+  "contract": "Hunt six lions and six bears, collect all four cores and interact with the shards. Verify the shaman casts the spell at her hut. Kill her at the cave fire and claim the necklace from where she fell.",
+  "timeout_ms": 170000,
+  "location": {
+    "map": 0,
+    "x": -2101.21,
+    "y": -3713.95,
+    "z": 154.703,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 51
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255038 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255038
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255047 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255047
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255039 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255039
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255046 from 449392",
+      "quest": 255046,
+      "entry": 449392
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255046 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255046
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1929.354,
+      "y": -3690.157,
+      "z": 113.251,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach the hunting ground alive",
+      "metric": "health",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 255333,
+      "radius": 13
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255333,
+      "radius": 13,
+      "as": "mob40"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255333,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "mob40"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355096
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355096",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355096
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1952.922,
+      "y": -3730.544,
+      "z": 120.995,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach the hunting ground alive",
+      "metric": "health",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 255332,
+      "radius": 13
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255332,
+      "radius": 13,
+      "as": "mob60"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255332,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "mob60"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355098
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355098",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355098
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1909.799,
+      "y": -3787.476,
+      "z": 115.512,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach the hunting ground alive",
+      "metric": "health",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 255333,
+      "radius": 13
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255333,
+      "radius": 13,
+      "as": "mob41"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255333,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "mob41"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355096
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 2 of item 355096",
+      "metric": "item_count",
+      "equals": 2,
+      "within_ms": 2500,
+      "item": 355096
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1865.268,
+      "y": -3743.482,
+      "z": 111.594,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach the hunting ground alive",
+      "metric": "health",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 255332,
+      "radius": 13
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255332,
+      "radius": 13,
+      "as": "mob61"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255332,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "mob61"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355098
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 2 of item 355098",
+      "metric": "item_count",
+      "equals": 2,
+      "within_ms": 2500,
+      "item": 355098
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1909.043,
+      "y": -3856.407,
+      "z": 133.838,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach the hunting ground alive",
+      "metric": "health",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 255333,
+      "radius": 13
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255333,
+      "radius": 13,
+      "as": "mob42"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255333,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "mob42"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355096
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 3 of item 355096",
+      "metric": "item_count",
+      "equals": 3,
+      "within_ms": 2500,
+      "item": 355096
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1824.069,
+      "y": -3798.525,
+      "z": 108.204,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach the hunting ground alive",
+      "metric": "health",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 255332,
+      "radius": 13
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255332,
+      "radius": 13,
+      "as": "mob62"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255332,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "mob62"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355098
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 3 of item 355098",
+      "metric": "item_count",
+      "equals": 3,
+      "within_ms": 2500,
+      "item": 355098
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1835.676,
+      "y": -3901.99,
+      "z": 106.622,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach the hunting ground alive",
+      "metric": "health",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 255333,
+      "radius": 13
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255333,
+      "radius": 13,
+      "as": "mob43"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255333,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "mob43"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355096
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 4 of item 355096",
+      "metric": "item_count",
+      "equals": 4,
+      "within_ms": 2500,
+      "item": 355096
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1789.348,
+      "y": -3981.493,
+      "z": 142.817,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach the hunting ground alive",
+      "metric": "health",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 255332,
+      "radius": 13
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255332,
+      "radius": 13,
+      "as": "mob63"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255332,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "mob63"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355098
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 4 of item 355098",
+      "metric": "item_count",
+      "equals": 4,
+      "within_ms": 2500,
+      "item": 355098
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1771.124,
+      "y": -3798.678,
+      "z": 104.785,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach the hunting ground alive",
+      "metric": "health",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 255333,
+      "radius": 13
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255333,
+      "radius": 13,
+      "as": "mob44"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255333,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "mob44"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355096
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 5 of item 355096",
+      "metric": "item_count",
+      "equals": 5,
+      "within_ms": 2500,
+      "item": 355096
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1744.024,
+      "y": -3924.76,
+      "z": 137.711,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach the hunting ground alive",
+      "metric": "health",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 255332,
+      "radius": 13
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255332,
+      "radius": 13,
+      "as": "mob64"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255332,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "mob64"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355098
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 5 of item 355098",
+      "metric": "item_count",
+      "equals": 5,
+      "within_ms": 2500,
+      "item": 355098
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1734.13,
+      "y": -3885.311,
+      "z": 143.066,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach the hunting ground alive",
+      "metric": "health",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 255333,
+      "radius": 13
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255333,
+      "radius": 13,
+      "as": "mob45"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255333,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "mob45"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355096
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 6 of item 355096",
+      "metric": "item_count",
+      "equals": 6,
+      "within_ms": 2500,
+      "item": 355096
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1701.117,
+      "y": -3943.896,
+      "z": 146.374,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach the hunting ground alive",
+      "metric": "health",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 255332,
+      "radius": 13
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255332,
+      "radius": 13,
+      "as": "mob65"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255332,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "mob65"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355098
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 6 of item 355098",
+      "metric": "item_count",
+      "equals": 6,
+      "within_ms": 2500,
+      "item": 355098
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255046 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255046
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2101.21,
+      "y": -3713.95,
+      "z": 154.703,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255046 in at 449392",
+      "quest": 255046,
+      "reward": 0,
+      "entry": 449392
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255046 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255046
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355096",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355096
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355098",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355098
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255038 from 449392",
+      "quest": 255038,
+      "entry": 449392
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255038 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255038
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255047 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255047
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1506.564,
+      "y": -3852.69,
+      "z": 148.604,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach the hunting ground alive",
+      "metric": "health",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 255327,
+      "radius": 13
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255327,
+      "radius": 13,
+      "as": "mob80"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255327,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "mob80"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355092
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355092",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355092
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1177.978,
+      "y": -3934.967,
+      "z": 105.98,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach the hunting ground alive",
+      "metric": "health",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 255328,
+      "radius": 13
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255328,
+      "radius": 13,
+      "as": "mob90"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255328,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "mob90"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355093
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355093",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355093
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1180.838,
+      "y": -3844.804,
+      "z": 161.39,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach the hunting ground alive",
+      "metric": "health",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 255329,
+      "radius": 13
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255329,
+      "radius": 13,
+      "as": "mob100"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255329,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "mob100"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355094
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355094",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355094
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1834.687,
+      "y": -3640.421,
+      "z": 130.486,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach the hunting ground alive",
+      "metric": "health",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 255326,
+      "radius": 13
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255326,
+      "radius": 13,
+      "as": "mob110"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255326,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "mob110"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355095
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355095",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355095
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255038 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255038
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1836.44,
+      "y": -3612.62,
+      "z": 131.048,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p",
+      "entry": 255042
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Cannot take fragment before Iridescent Cage",
+      "metric": "gossip_options",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2101.21,
+      "y": -3713.95,
+      "z": 154.703,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255038 in at 449392",
+      "quest": 255038,
+      "reward": 0,
+      "entry": 449392
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255038 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255038
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355092",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355092
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355093",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355093
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355094",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355094
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355095",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355095
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255047 from 449392",
+      "quest": 255047,
+      "entry": 449392
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255047 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255047
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1836.44,
+      "y": -3612.62,
+      "z": 131.048,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p",
+      "entry": 255042
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "A single way to break off the fragment",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355099",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355099
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255047 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255047
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p",
+      "entry": 255042
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Cannot duplicate a fragment",
+      "metric": "gossip_options",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2101.21,
+      "y": -3713.95,
+      "z": 154.703,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255047 in at 449392",
+      "quest": 255047,
+      "reward": 0,
+      "entry": 449392
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255047 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255047
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355099",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355099
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255039 from 449392",
+      "quest": 255039,
+      "entry": 449392
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255039 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255039
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Protective spell at the hut",
+      "metric": "spell_go_count",
+      "equals": 1,
+      "within_ms": 5500,
+      "spell": 355594,
+      "entry": 449392
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 2400,
+      "maximum": 2400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2175.15,
+      "y": -3230.74,
+      "z": 147.437,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Necklace has not dropped yet",
+      "metric": "nearby_gameobject_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 255041
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255320,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255039 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255039
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "One necklace drops",
+      "metric": "nearby_gameobject_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 255041
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255039 in at 255041",
+      "quest": 255039,
+      "reward": 0,
+      "gameobject": 255041
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255039 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255039
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355155",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 4 of item 1397885",
+      "metric": "item_count",
+      "equals": 4,
+      "within_ms": 2500,
+      "item": 1397885
+    }
+  ]
+}

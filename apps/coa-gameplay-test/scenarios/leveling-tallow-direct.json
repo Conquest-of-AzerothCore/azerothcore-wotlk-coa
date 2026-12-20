@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "name": "A direct visit to Farmer Sal",
+  "contract": "An orc can start at the estate. Taking Sal's job hides the unused introduction. Abandoning the unfinished job restores the option to ask Tallow.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -1848.54,
+    "y": -4093.68,
+    "z": 9.075,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 35
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255110 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255110
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255044 from 100202",
+      "quest": 255044,
+      "entry": 100202
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255044 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255044
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255110 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255110
+    },
+    {
+      "action": "quest_abandon",
+      "actor": "p",
+      "quest": 255044
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255044 is absent",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255044
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255110 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255110
+    }
+  ]
+}

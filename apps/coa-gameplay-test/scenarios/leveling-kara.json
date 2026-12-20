@@ -1,0 +1,442 @@
+{
+  "schema": 1,
+  "name": "Kara at the fishing quay",
+  "contract": "A dwarf collects all six fillets from real Loch Frenzies inside the two marked areas. The fifth leaves the objective incomplete, and returning to Kara consumes all six.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -5340.51,
+    "y": -3172.1,
+    "z": 303.123,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 3,
+      "class": 1,
+      "level": 31
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 96,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 1193
+        },
+        {
+          "u64": 0
+        }
+      ],
+      "label": "Query Loch Frenzy"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Loch Frenzy advertises Frenzy Fillet",
+      "metric": "creature_query_quest_item",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 1193,
+      "item": 765413
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 1340 from 41701",
+      "quest": 1340,
+      "entry": 41701
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 1340 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 1340
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -4984.93,
+      "y": -3251.37,
+      "z": 290.045,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 1193,
+      "radius": 2.5,
+      "as": "fish1"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 1193,
+      "kill": true,
+      "radius": 2.5
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "fish1"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 765413
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 765413",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 765413
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -4886.51,
+      "y": -3215.82,
+      "z": 286.044,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 1193,
+      "radius": 2.5,
+      "as": "fish2"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 1193,
+      "kill": true,
+      "radius": 2.5
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "fish2"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 765413
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 2 of item 765413",
+      "metric": "item_count",
+      "equals": 2,
+      "within_ms": 2500,
+      "item": 765413
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -4751.56,
+      "y": -3416.72,
+      "z": 290.339,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 1193,
+      "radius": 2.5,
+      "as": "fish3"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 1193,
+      "kill": true,
+      "radius": 2.5
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "fish3"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 765413
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 3 of item 765413",
+      "metric": "item_count",
+      "equals": 3,
+      "within_ms": 2500,
+      "item": 765413
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -4752.4,
+      "y": -3449.61,
+      "z": 292.734,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 1193,
+      "radius": 2.5,
+      "as": "fish4"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 1193,
+      "kill": true,
+      "radius": 2.5
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "fish4"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 765413
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 4 of item 765413",
+      "metric": "item_count",
+      "equals": 4,
+      "within_ms": 2500,
+      "item": 765413
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -4782.16,
+      "y": -3485.11,
+      "z": 295.307,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 1193,
+      "radius": 2.5,
+      "as": "fish5"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 1193,
+      "kill": true,
+      "radius": 2.5
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "fish5"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 765413
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 5 of item 765413",
+      "metric": "item_count",
+      "equals": 5,
+      "within_ms": 2500,
+      "item": 765413
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 1340 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 1340
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -4750.33,
+      "y": -3484.42,
+      "z": 295.568,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 1193,
+      "radius": 2.5,
+      "as": "fish6"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 1193,
+      "kill": true,
+      "radius": 2.5
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "fish6"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 765413
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 6 of item 765413",
+      "metric": "item_count",
+      "equals": 6,
+      "within_ms": 2500,
+      "item": 765413
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 1340 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 1340
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -5340.51,
+      "y": -3172.1,
+      "z": 303.123,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 1340 in at 41701",
+      "quest": 1340,
+      "reward": 0,
+      "entry": 41701
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 1340 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 1340
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 765413",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 765413
+    }
+  ]
+}

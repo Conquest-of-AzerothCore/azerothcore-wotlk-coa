@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "name": "Sutures of the Damned",
+  "contract": "Start at the physical wanted notice. Test the existing trial elite, his abilities, kill credit, Betina's reward and the independence of Spengler's quest.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": 2257.86,
+    "y": -5308.67,
+    "z": 82.25,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 57
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 105000,
+      "value": 105000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 550001 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 550001
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 550000 from 836216",
+      "quest": 550000,
+      "gameobject": 836216
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 550000 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 550000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 375250",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 375250
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 3296.01,
+      "y": -3625.31,
+      "z": 147.95899999999997,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Recorded surgeon model",
+      "metric": "nearby_creature_display",
+      "equals": 30881,
+      "within_ms": 2500,
+      "entry": 918530
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Only one trial elite in this room",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 918530
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The assistant is beside the cistern",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 512263
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 918530,
+      "radius": 10,
+      "as": "surgeon"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 918530,
+      "damage_pct": 4
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_go_count",
+      "min": 1,
+      "within_ms": 15500,
+      "entry": 918530,
+      "spell": 975011,
+      "label": "The Surgeon casts 975011"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_go_count",
+      "min": 1,
+      "within_ms": 15500,
+      "entry": 918530,
+      "spell": 18270,
+      "label": "The Surgeon casts 18270"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 918530,
+      "damage_pct": 66
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_go_count",
+      "min": 1,
+      "within_ms": 8000,
+      "entry": 918530,
+      "spell": 16588,
+      "label": "The Surgeon casts 16588"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 918530,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 550000 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 550000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2265.85,
+      "y": -5334.19,
+      "z": 87.02,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 550000 in at 11035",
+      "quest": 550000,
+      "reward": 0,
+      "entry": 11035
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 550000 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 550000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 190 of item 375250",
+      "metric": "item_count",
+      "equals": 190,
+      "within_ms": 2500,
+      "item": 375250
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 550000 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 550000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 550001 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 550001
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+{
+  "schema": 1,
+  "name": "Server quest tracking",
+  "contract": "Check that login delivers the corrected tracking rows to a Horde player.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -11872.1,
+    "y": -309.05,
+    "z": 11.61,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 45
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 8543 field 1",
+      "metric": "server_packet_u32",
+      "equals": 0,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 8543,
+      "index": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 8543 field 2",
+      "metric": "server_packet_u32",
+      "equals": 3325597594,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 8543,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 8543 field 3",
+      "metric": "server_packet_u32",
+      "equals": 1138488639,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 8543,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 8497 field 1",
+      "metric": "server_packet_u32",
+      "equals": 0,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 8497,
+      "index": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 8497 field 2",
+      "metric": "server_packet_u32",
+      "equals": 3318637384,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 8497,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 8497 field 3",
+      "metric": "server_packet_u32",
+      "equals": 3298710241,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 8497,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 8494 field 1",
+      "metric": "server_packet_u32",
+      "equals": 0,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 8494,
+      "index": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 8494 field 2",
+      "metric": "server_packet_u32",
+      "equals": 3318637384,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 8494,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 8494 field 3",
+      "metric": "server_packet_u32",
+      "equals": 3298710241,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 8494,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 8498 field 1",
+      "metric": "server_packet_u32",
+      "equals": 0,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 8498,
+      "index": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 8498 field 2",
+      "metric": "server_packet_u32",
+      "equals": 3318714368,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 8498,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 8498 field 3",
+      "metric": "server_packet_u32",
+      "equals": 3299270656,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 8498,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 8495 field 1",
+      "metric": "server_packet_u32",
+      "equals": 0,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 8495,
+      "index": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 8495 field 2",
+      "metric": "server_packet_u32",
+      "equals": 3318714368,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 8495,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 8495 field 3",
+      "metric": "server_packet_u32",
+      "equals": 3299270656,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 8495,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 21296 field 1",
+      "metric": "server_packet_u32",
+      "equals": 0,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 21296,
+      "index": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 21296 field 2",
+      "metric": "server_packet_u32",
+      "equals": 3324203315,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 21296,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker 21296 field 3",
+      "metric": "server_packet_u32",
+      "equals": 3310341161,
+      "within_ms": 6000,
+      "opcode": 1726,
+      "row": 21296,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254048 links marker 22027",
+      "metric": "server_packet_u32",
+      "equals": 22027,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 33602,
+      "index": 82
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254052 links marker 22028",
+      "metric": "server_packet_u32",
+      "equals": 22028,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 33603,
+      "index": 82
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254052 links marker 22029",
+      "metric": "server_packet_u32",
+      "equals": 22029,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 33603,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254052 links marker 22030",
+      "metric": "server_packet_u32",
+      "equals": 22030,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 33603,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254052 links marker 22031",
+      "metric": "server_packet_u32",
+      "equals": 22031,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 33603,
+      "index": 4
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254052 links marker 22032",
+      "metric": "server_packet_u32",
+      "equals": 22032,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 33603,
+      "index": 5
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254052 links marker 22033",
+      "metric": "server_packet_u32",
+      "equals": 22033,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 33603,
+      "index": 6
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254052 links marker 22034",
+      "metric": "server_packet_u32",
+      "equals": 22034,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 33603,
+      "index": 7
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254052 links marker 22035",
+      "metric": "server_packet_u32",
+      "equals": 22035,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 33603,
+      "index": 8
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254052 links marker 22036",
+      "metric": "server_packet_u32",
+      "equals": 22036,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 33603,
+      "index": 9
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254052 links marker 22037",
+      "metric": "server_packet_u32",
+      "equals": 22037,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 33603,
+      "index": 10
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254052 links marker 22038",
+      "metric": "server_packet_u32",
+      "equals": 22038,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 33603,
+      "index": 11
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254052 links marker 22039",
+      "metric": "server_packet_u32",
+      "equals": 22039,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 33603,
+      "index": 12
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254052 links marker 22040",
+      "metric": "server_packet_u32",
+      "equals": 22040,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 33603,
+      "index": 13
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254078 links marker 8578",
+      "metric": "server_packet_u32",
+      "equals": 8578,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 32505,
+      "index": 82
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254078 links marker 22056",
+      "metric": "server_packet_u32",
+      "equals": 22056,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 32505,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254078 links marker 22057",
+      "metric": "server_packet_u32",
+      "equals": 22057,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 32505,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254078 links marker 22058",
+      "metric": "server_packet_u32",
+      "equals": 22058,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 32505,
+      "index": 4
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254078 links marker 22059",
+      "metric": "server_packet_u32",
+      "equals": 22059,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 32505,
+      "index": 5
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254078 links marker 22060",
+      "metric": "server_packet_u32",
+      "equals": 22060,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 32505,
+      "index": 6
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254110 links marker 22074",
+      "metric": "server_packet_u32",
+      "equals": 22074,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 33612,
+      "index": 82
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254110 links marker 22075",
+      "metric": "server_packet_u32",
+      "equals": 22075,
+      "within_ms": 6000,
+      "opcode": 1727,
+      "row": 33612,
+      "index": 2
+    }
+  ]
+}
