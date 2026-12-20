@@ -14,7 +14,6 @@ SELECT (
     AND NOT EXISTS (SELECT 1 FROM `smart_scripts` WHERE `entryorguid` = -12820002 AND `source_type` = 0 AND `id` >= 5)
     AND NOT EXISTS (SELECT 1 FROM `conditions` WHERE (`SourceTypeOrReferenceId` = 17 AND `SourceEntry` IN (355604, 355606))
         OR (`SourceTypeOrReferenceId` = 22 AND `SourceEntry` = -12820002 AND `SourceId` = 0 AND `SourceGroup` >= 6))
-    AND NOT EXISTS (SELECT 1 FROM `spell_custom_attr` WHERE `spell_id` IN (355604, 355606))
     AND NOT EXISTS (SELECT 1 FROM `spell_linked_spell` WHERE `spell_trigger` IN (355604, 355606, 355607, -355604, -355606, -355607) OR `spell_effect` IN (355604, 355606, 355607, -355604, -355606, -355607))
 ) INTO @ursol_ready;
 
