@@ -19,6 +19,7 @@ struct TemplarState
 {
     EventMap cooldowns;
     std::vector<ObjectGuid> copies;
+    Spell* interdictSpell = nullptr;
     uint64 sequence = 0;
     uint32 zealotry = 0;
     uint32 argent = 0;

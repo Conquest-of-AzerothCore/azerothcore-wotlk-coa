@@ -3,6 +3,7 @@
 #include "AscensionBattlegroundCombat.h"
 #include "AscensionGuardianCompletion.h"
 #include "AscensionGuardianResources.h"
+#include "AscensionPvEInstance.h"
 #include "EventProcessor.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -14,6 +15,7 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <limits>
 
@@ -306,14 +308,38 @@ void ApplyGuardianEcho(Spell* spell, Unit* target, uint32 damage)
     caster->CastCustomSpell(575831, SPELLVALUE_BASE_POINT0, amount, target, TRIGGERED_FULL_MASK);
 }
 
+constexpr std::array<uint32, 5> ShieldOfDenialRanks = {704159, 707701, 707702, 707703, 707704};
+constexpr uint32 ShieldOfDenialPvECapMs = 20000;
+
 class guardian_echo : public AllSpellScript
 {
 public:
-    guardian_echo() : AllSpellScript("guardian_echo", { ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_HIT_RESULT }) { }
+    guardian_echo() : AllSpellScript("guardian_echo",
+        { ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_HIT_RESULT, ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT,
+            ALLSPELLHOOK_ON_CAST }) { }
 
     void OnSpellBeforeEffects(Spell* spell, Unit*, SpellInfo const*) override
     {
         CaptureGuardianEcho(spell);
+    }
+
+    void OnSpellSuccessfulInterrupt(Spell* spell, Unit* target) override
+    {
+        Player* player = spell->GetCaster()->ToPlayer();
+        if (player && player->getClass() == CLASS_GUARDIAN && !spell->IsTriggered() &&
+            sSpellMgr->GetFirstSpellInChain(spell->GetSpellInfo()->Id) == ShieldOfDenialRanks[0] &&
+            AscensionPvE::IsPvEInstanceNpcTarget(player, target))
+            spell->SetScriptValue(ShieldOfDenialRanks[0], 1);
+    }
+
+    void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* info, bool) override
+    {
+        Player* player = caster->ToPlayer();
+        if (player && player->getClass() == CLASS_GUARDIAN && !spell->IsTriggered() &&
+            sSpellMgr->GetFirstSpellInChain(info->Id) == ShieldOfDenialRanks[0] &&
+            spell->GetScriptValue(ShieldOfDenialRanks[0]))
+            for (uint32 rank : ShieldOfDenialRanks)
+                AscensionPvE::CapSpellCooldown(player, rank, ShieldOfDenialPvECapMs);
     }
 
     void OnSpellHitResult(Spell* spell, Unit* target, uint8, uint32 damage, uint32, bool) override

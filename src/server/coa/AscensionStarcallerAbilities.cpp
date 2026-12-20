@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionBattlegroundCombat.h"
+#include "AscensionPvEInstance.h"
 #include "AscensionStarcaller.h"
 #include "AscensionStarcallerData.h"
 #include "ObjectAccessor.h"
@@ -190,7 +191,7 @@ class starcaller_spells : public AllSpellScript
         : AllSpellScript("starcaller_spells",
                          {ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_CAST,
                           ALLSPELLHOOK_ON_CALCULATED_TARGET, ALLSPELLHOOK_ON_HIT_RESULT, ALLSPELLHOOK_ON_CRIT_CHANCE,
-                          ALLSPELLHOOK_ON_CALC_MAX_DURATION})
+                          ALLSPELLHOOK_ON_CALC_MAX_DURATION, ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT})
     {
     }
     void OnSpellCheckCast(Spell* spell, bool strict, SpellCastResult& result) override
@@ -199,6 +200,15 @@ class starcaller_spells : public AllSpellScript
         if (!player || result != SPELL_CAST_OK || (spell->IsTriggered() && !IsLunarEclipseActivation(spell)))
             return;
         uint32 id = spell->GetSpellInfo()->Id;
+        if (id == 805432)
+        {
+            if (!AscensionPvE::IsPvEInstance(player->FindMap()))
+                result = SPELL_FAILED_NOT_HERE;
+            else if (Unit* target = spell->m_targets.GetUnitTarget();
+                     target && (target->IsPlayer() || target->IsControlledByPlayer() ||
+                                target->GetOwnerGUID().IsPlayer()))
+                result = SPELL_FAILED_BAD_TARGETS;
+        }
         if (id == 800386 && (Count(player, 802985) < LunarPhaseThreshold || player->HasAura(800386)))
             result = SPELL_FAILED_CASTER_AURASTATE;
         if ((id == 801125 && !player->HasAura(802681)) || (id == 802682 && !player->HasAura(572319)))
@@ -206,6 +216,15 @@ class starcaller_spells : public AllSpellScript
         if (strict && Any(spell->GetSpellInfo(), {801978, 520590}))
             if (Unit* target = spell->m_targets.GetUnitTarget(); !target || !target->HasAura(804378))
                 result = SPELL_FAILED_TARGET_AURASTATE;
+    }
+    void OnSpellSuccessfulInterrupt(Spell* spell, Unit* target) override
+    {
+        Player* player = Owner(spell->GetCaster());
+        if (!player || spell->GetSpellInfo()->Id != HaltSilence || spell->GetScriptValue(807741) ||
+            !AscensionPvE::IsPvEInstanceNpcTarget(player, target))
+            return;
+        spell->SetScriptValue(807741, 1);
+        AscensionPvE::CapSpellCooldown(player, 807741, 24000);
     }
     void OnCalcMaxDuration(Aura const* aura, int32& duration) override
     {
