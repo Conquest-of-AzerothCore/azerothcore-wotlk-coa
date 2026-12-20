@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "Opcodes.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SpellAuras.h"
@@ -75,7 +76,10 @@ class aura_ascension_mountain_avatar : public AuraScript
             player->RemoveSpellCooldown(EarthenAvatar, true);
             return;
         }
-        player->SendClearCooldown(EarthenAvatar, player);
+        WorldPacket clear(SMSG_CLEAR_COOLDOWN, 4 + 8);
+        clear << uint32(EarthenAvatar);
+        clear << player->GetGUID();
+        player->SendDirectMessage(&clear);
         WorldPacket packet;
         player->BuildCooldownPacket(packet, SPELL_COOLDOWN_FLAG_NONE, EarthenAvatar, remaining);
         player->SendDirectMessage(&packet);

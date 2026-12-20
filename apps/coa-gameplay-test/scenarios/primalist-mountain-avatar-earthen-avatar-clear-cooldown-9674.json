@@ -20,7 +20,9 @@
     "removing the server cooldown and immediately follow with SMSG_SPELL_COOLDOWN carrying the real",
     "server remainder. After a 5s wait, client_cooldown_clears increments, client_cooldown_ready equals 1",
     "(proving the clear came after the proc's SMSG_SPELL_GO), and spell_cooldown_packet_ms stays between",
-    "1 and 176000 ms while server cooldown_ms keeps ticking down."
+    "1 and 176000 ms while server cooldown_ms keeps ticking down.",
+    "The harness client model ignores SMSG_SPELL_COOLDOWN, so the replacement packet's order after",
+    "SMSG_CLEAR_COOLDOWN is not observed separately; the server sends it directly after the clear."
   ],
   "timeout_ms": 480000,
   "players": [
