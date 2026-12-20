@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Layer 1 interrupt fixes respect silence, grip, and interrupt immunities",
-  "contract": "Verifies all six Layer 1 interrupt fixes across two scriptless boss-immunity fixtures channeling Evocation 12051 (Arcane, school_mask 64): entry 16800 (Grand Magister Rommath, creature_immunities -285: immune to SILENCE, GRIP, and SNARE, NOT immune to INTERRUPT) and entry 32386 (Vigdis the War Maiden, creature_immunities -426: immune to SILENCE, GRIP, and INTERRUPT). Covers Knight of Xoroth Chainwhip 503365 (triggers 800836, refunds 20% only on interrupt) and Flesh Hook 501490 (800605 interrupts without pulling), Witch Doctor Spirit Shock 807743 (triggers 807772 on silence-immune non-players without bypassing silence immunity), Reaper Ghastly Screech 807721 (AoE interrupt without silence), Starcaller Halt 807741 (807722 AoE interrupt at landing without silence), Witch Hunter Burrow Bolt 802269 (802270 periodic trigger interrupts without pulling), and Necromancer Heartchill 801739 (interrupts 16800, applies slow debuff 803677 on non-snare-immune dummy 36, respects Blood Craving 800780 aura interrupt immunity on dummy 36, and respects MECHANIC_INTERRUPT immunity on 32386). Every spell must interrupt 16800 without bypassing silence or grip immunity, and must not interrupt 32386.",
+  "contract": "Verifies all six Layer 1 interrupt fixes across two scriptless boss-immunity fixtures channeling Evocation 12051 (Arcane, school_mask 64): entry 16800 (Grand Magister Rommath, creature_immunities -285: immune to SILENCE, GRIP, and SNARE, NOT immune to INTERRUPT) and entry 32386 (Vigdis the War Maiden, creature_immunities -426: immune to SILENCE, GRIP, and INTERRUPT). Covers Knight of Xoroth Chainwhip 503365 (triggers 800836, refunds 20% only on interrupt) and Flesh Hook 501490 (800605 interrupts without pulling), Witch Doctor Spirit Shock 807743 (triggers 807772 on silence-immune non-players without bypassing silence immunity), Reaper Ghastly Screech 807721 (AoE interrupt without silence), Starcaller Halt 807741 (807722 AoE interrupt at landing without silence), Witch Hunter Burrow Bolt 802269 (802270 periodic trigger interrupts without pulling), and Necromancer Heartchill 801739 (interrupts 16800, applies slow debuff 803677 on non-snare-immune dummy 36, respects Blood Craving 800780 aura interrupt immunity on dummy 36, and respects MECHANIC_INTERRUPT immunity on 32386). Every spell must interrupt 16800 without bypassing silence or grip immunity, and must not interrupt 32386. Casters hold spell penetration aura 823764 to neutralize CoA.MonsterResistance binary resists for deterministic assertions.",
   "timeout_ms": 180000,
   "location": {
     "map": 530,
@@ -86,6 +86,11 @@
     { "action": "equip", "actor": "hunter", "item": 15807, "slot": 17 },
     { "action": "learn", "actor": "hunter", "spell": 802269 },
     { "action": "learn", "actor": "necro", "spell": 801739 },
+    { "action": "set_aura", "label": "Neutralize CoA.MonsterResistance on knight", "actor": "knight", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "label": "Neutralize CoA.MonsterResistance on doctor", "actor": "doctor", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "label": "Neutralize CoA.MonsterResistance on reaper", "actor": "reaper", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "label": "Neutralize CoA.MonsterResistance on starcaller", "actor": "starcaller", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "label": "Neutralize CoA.MonsterResistance on necro", "actor": "necro", "spell": 823764, "stacks": 1 },
     { "action": "wait", "label": "Let the weapon swap cooldown expire", "ms": 2000 },
 
     { "action": "set_power", "actor": "knight", "power": 1, "value": 1000 },
