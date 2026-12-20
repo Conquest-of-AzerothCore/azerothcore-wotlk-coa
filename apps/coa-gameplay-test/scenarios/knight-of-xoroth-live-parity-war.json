@@ -5,7 +5,7 @@
     "Verifies the War live-parity fixes against Spell.dbc and Ascension live logs:",
     "1) Zero-duration bogus auras: Unleash Pestilence (801002), Skulltaker (803900), and Burning Blade (524919) do not apply lingering auras.",
     "2) Burning Blade (524920): non-critical melee auto-attacks (target carries 991293 amount -100) do not consume charges or fire 524919.",
-    "3) Gorged (680204): with 3 stacks of 680203, a 2-target Brimstone Bludgeon (520005) fires 680204 once per cast (2 hits total, not 4), consumes the 680203 stacks, and does not double-dip a +50% damage-taken debuff (302574). Gorged HoT (681206) still honors healing-taken reduction under Mortal Strike (12294, -50%), yielding ~0.25x Gore (680944) damage instead of ~0.50x.",
+    "3) Gorged (680204): with 3 stacks of 680203, a 2-target Brimstone Bludgeon (520005) fires 680204 once per cast (2 hits total, not 4), consumes the 680203 stacks, and does not double-dip a +50% damage-taken debuff (302574). Both Gorged leech (680204) and Gorged HoT (681206) still honor healing-taken reduction under Mortal Strike (12294, -50%): 680204 heals ~0.50x its damage dealt and 681206 heals ~0.25x Gore (680944) damage.",
     "4) Decimation (524913): PvE Skulltaker crits deal 1.5x normal crit (including on the 5th/final charge), and PvP Skulltaker deals 1.125x normal crit while exhausting Decimation in 1 cast."
   ],
   "timeout_ms": 120000,
@@ -117,6 +117,8 @@
     { "action": "snapshot", "actor": "k", "metric": "spell_damage_total", "spell": 803900, "target": "d_pve", "save_as": "st_norm" },
 
     { "action": "wait", "ms": 1600 },
+    { "action": "set_health", "actor": "k", "value": 1000, "maximum": 1000000 },
+    { "action": "set_aura", "actor": "k", "spell": 12294, "stacks": 1, "effect": 0, "amount": -50 },
     { "action": "set_aura", "actor": "k", "target": "d_pve", "spell": 302574, "stacks": 1, "effect": 0, "amount": 50 },
     { "action": "set_aura", "actor": "k", "target": "d_g2", "spell": 302574, "stacks": 1, "effect": 0, "amount": 50 },
     { "action": "set_aura", "actor": "k", "spell": 680203, "stacks": 3 },
@@ -129,12 +131,12 @@
     { "action": "assert", "label": "CONTRACT: Gorged 680204 fires once per AoE cast (2 hits, not 4)", "actor": "k", "metric": "spell_damage_count", "spell": 680204, "equals": 2, "within_ms": 1500 },
     { "action": "assert", "label": "CONTRACT: Gorged 680204 equals 2.0x Brimstone Bludgeon without double-dipping +50% taken", "actor": "k", "metric": "spell_damage_total", "spell": 680204, "target": "d_pve", "ratio_to": "bb_hit", "min": 1.85, "max": 2.15 },
     { "action": "assert", "label": "CONTRACT: Gorged 680203 stacks are consumed by Brimstone Bludgeon", "actor": "k", "metric": "aura", "spell": 680203, "equals": 0 },
+    { "action": "snapshot", "actor": "k", "metric": "spell_damage_total", "spell": 680204, "save_as": "gorged_dmg_total" },
+    { "action": "assert", "label": "CONTRACT: Gorged leech 680204 respects -50% healing reduction (0.50x damage, not 1.0x)", "actor": "k", "metric": "spell_heal_total", "spell": 680204, "target": "k", "ratio_to": "gorged_dmg_total", "min": 0.45, "max": 0.55 },
     { "action": "set_aura", "actor": "k", "target": "d_pve", "spell": 302574, "stacks": 0 },
     { "action": "set_aura", "actor": "k", "target": "d_g2", "spell": 302574, "stacks": 0 },
 
     { "action": "wait", "ms": 1600 },
-    { "action": "set_health", "actor": "k", "value": 500 },
-    { "action": "set_aura", "actor": "k", "spell": 12294, "stacks": 1, "effect": 0, "amount": -50 },
     { "action": "set_power", "actor": "k", "power": 1, "value": 1000 },
     { "action": "cast", "actor": "k", "spell": 680944, "target": "d_pve" },
     { "action": "stop_attack", "actor": "k" },

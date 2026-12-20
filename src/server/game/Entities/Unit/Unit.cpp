@@ -11382,7 +11382,8 @@ uint32 Unit::SpellHealingBonusDone(Unit* victim, SpellInfo const* spellProto, ui
 
 uint32 Unit::SpellHealingBonusTaken(Unit* caster, SpellInfo const* spellProto, uint32 healamount, DamageEffectType damagetype, uint32 stack)
 {
-    if (spellProto && spellProto->AscensionInheritsResolvedAmount)
+    // Gorged (680204) is a health-leech copy: keep resolved damage while honoring healing-taken modifiers.
+    if (spellProto && spellProto->AscensionInheritsResolvedAmount && spellProto->Id != 680204)
         return healamount;
     float TakenTotalMod = 1.0f;
     float minval = 0.0f;
