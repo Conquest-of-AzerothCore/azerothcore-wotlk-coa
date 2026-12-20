@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Loot and release the four Forgotten spirits",
-  "contract": "Every guardian remains translucent with loot for at least two seconds. Empty the available slots, close the loot window and verify prompt removal.",
+  "contract": "Every guardian remains translucent with loot for at least two seconds. Empty the available slots, hold the first window open across the despawn check, close the loot window and verify prompt removal.",
   "timeout_ms": 210000,
   "location": {
     "map": 1,
@@ -834,6 +834,19 @@
       "action": "loot_slot",
       "actor": "p",
       "slot": 15
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 97524,
+      "dead": true,
+      "equals": 1,
+      "label": "The empty corpse remains while the player has loot open"
     },
     {
       "action": "close_loot",

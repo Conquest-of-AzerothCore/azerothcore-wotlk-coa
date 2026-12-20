@@ -329,9 +329,10 @@
           "u32": 0
         },
         {
-          "nearest_creature_guid": 916179
+          "actor_guid": "p"
         }
-      ]
+      ],
+      "label": "A prayer beside the second watcher counts with self selected"
     },
     {
       "action": "wait",

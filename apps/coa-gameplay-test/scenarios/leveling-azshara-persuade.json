@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Ill Discoveries and An Impossible Ask",
-  "contract": "Question Theladrin, return the message and hear all six of Aerithel’s replies. Her reply to the fifth prompt is not yet the decision to leave.",
+  "contract": "An Alliance visitor delivers the message, questions Theladrin and hears all six of Aerithel’s replies. Her fifth reply does not complete An Impossible Ask.",
   "timeout_ms": 120000,
   "location": {
     "map": 1,
@@ -104,20 +104,83 @@
       "quest": 85025
     },
     {
-      "action": "quest_accept",
+      "action": "gossip_hello",
       "actor": "p",
-      "label": "Accept 85029 from 916188",
-      "quest": 85029,
       "entry": 916188
     },
     {
       "action": "assert",
       "actor": "p",
-      "label": "Quest 85029 is in progress",
-      "metric": "quest_status",
-      "equals": 3,
-      "within_ms": 2500,
+      "metric": "quest_menu_has",
+      "equals": 1,
+      "label": "The quest giver lists 1844325",
+      "within_ms": 2000,
+      "quest": 1844325
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "label": "1844325 is available",
+      "within_ms": 2000,
+      "quest": 1844325
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "label": "85029 is locked",
+      "within_ms": 2000,
       "quest": 85029
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "quest": 1844325,
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_status",
+      "equals": 1,
+      "label": "Take the message straight to Theladrin",
+      "within_ms": 2000,
+      "quest": 1844325
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "label": "85029 is locked",
+      "within_ms": 2000,
+      "quest": 85029
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 483,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 1
+        },
+        {
+          "u32": 1844325
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_poi_count",
+      "equals": 1,
+      "label": "Only Theladrin is marked",
+      "within_ms": 2000,
+      "quest": 1844325
     },
     {
       "action": "teleport",
@@ -131,6 +194,88 @@
     {
       "action": "wait",
       "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "label": "85029 is locked",
+      "within_ms": 2000,
+      "quest": 85029
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "quest": 1844325,
+      "entry": 916183,
+      "reward": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "label": "Theladrin receives the message",
+      "within_ms": 2000,
+      "quest": 1844325
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 916183
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_menu_has",
+      "equals": 1,
+      "label": "The quest giver lists 85029",
+      "within_ms": 2000,
+      "quest": 85029
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "label": "1844325 is locked",
+      "within_ms": 2000,
+      "quest": 1844325
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "label": "85029 is available",
+      "within_ms": 2000,
+      "quest": 85029
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "label": "85025 is locked",
+      "within_ms": 2000,
+      "quest": 85025
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept Ill Discoveries from Theladrin",
+      "quest": 85029,
+      "entry": 916183
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85029 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85029
     },
     {
       "action": "gossip_hello",

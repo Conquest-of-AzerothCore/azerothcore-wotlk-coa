@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Theladrin handoff",
-  "contract": "Horde. Complete Voices, follow the prompt, ask about the light, report to Aerithel and follow An Impossible Ask through all six answers.",
+  "contract": "Horde. Check the ritual on Filaria at rest and through the retry, then complete Voices, deliver Aerithel’s message to Theladrin and follow An Impossible Ask through all six answers.",
   "timeout_ms": 225000,
   "location": {
     "map": 1,
@@ -170,6 +170,22 @@
       "within_ms": 4800,
       "quest": 85021,
       "index": 0
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 916181,
+      "radius": 10,
+      "as": "fil22"
+    },
+    {
+      "action": "assert",
+      "actor": "fil22",
+      "metric": "aura",
+      "spell": 900901,
+      "equals": 1,
+      "within_ms": 1200,
+      "label": "The ritual is visible on Filaria's hands"
     },
     {
       "action": "gossip_hello",
@@ -541,6 +557,22 @@
       "entry": 916176
     },
     {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 916181,
+      "radius": 10,
+      "as": "fil70"
+    },
+    {
+      "action": "assert",
+      "actor": "fil70",
+      "metric": "aura",
+      "spell": 900901,
+      "equals": 1,
+      "within_ms": 1200,
+      "label": "The ritual is visible on Filaria's hands"
+    },
+    {
       "action": "gossip_hello",
       "actor": "p",
       "entry": 916181
@@ -663,6 +695,22 @@
       "equals": 1,
       "within_ms": 2500,
       "item": 916017
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 916181,
+      "radius": 10,
+      "as": "fil85"
+    },
+    {
+      "action": "assert",
+      "actor": "fil85",
+      "metric": "aura",
+      "spell": 900901,
+      "equals": 1,
+      "within_ms": 1200,
+      "label": "The ritual is visible on Filaria's hands"
     },
     {
       "action": "gossip_hello",
