@@ -1857,6 +1857,13 @@ void Unit::CalculateSpellDamageTaken(SpellNonMeleeDamage* damageInfo, int32 dama
                     if (Player* modOwner = GetSpellModOwner())
                         modOwner->ApplySpellMod(spellInfo->Id, SPELLMOD_CRIT_DAMAGE_BONUS, crit_bonus);
 
+                    if (IsPlayer() && getClass() == CLASS_FLESHWARDEN && HasAura(524913) && spellInfo->SpellFamilyName == 23)
+                    {
+                        uint32 const root = sSpellMgr->GetFirstSpellInChain(spellInfo->Id);
+                        if (root == sSpellMgr->GetFirstSpellInChain(800168) || root == sSpellMgr->GetFirstSpellInChain(802581))
+                            AddPct(crit_bonus, victim && victim->IsControlledByPlayer() ? 25 : 100);
+                    }
+
                     if (crit_bonus < 0)
                         crit_bonus = 0;
 
@@ -10415,7 +10422,7 @@ float Unit::GetAscensionNormalTuningDamageMultiplier(Unit const* victim, uint32 
     // Copied aura 341 means damage against monsters (e.g. Frozen Waters 271942
     // and Fire and Ice 1582385). Enable only the reviewed normal tuning records
     // and the first difficulty aura of each Adventure Mode tier, plus the reviewed
-    // Frozen Waters, Pack Tactics, and Houndmaster summon (887093) pet buffs.
+    // Frozen Waters, Pack Tactics, Houndmaster summon (887093), and Hellfire summon (887094) pet buffs.
     // Aura 322 carries their separate PvP scope.
     if (!victim || victim->IsCharmedOwnedByPlayerOrPlayer())
         return 1.0f;
@@ -10424,7 +10431,7 @@ float Unit::GetAscensionNormalTuningDamageMultiplier(Unit const* victim, uint32 
         [schoolMask](AuraEffect const* effect)
         {
             uint32 const id = effect->GetId();
-            bool const reviewed = (id >= 887000 && id <= 887090) || id == 887093 ||
+            bool const reviewed = (id >= 887000 && id <= 887090) || id == 887093 || id == 887094 ||
                 IsAdventureModeDamageDoneAura(id) || id == 271942 || id == 275097;
             return reviewed && ((effect->GetMiscValue() & schoolMask) ||
                 (id == 271942 && effect->GetMiscValue() == 0));
@@ -10435,7 +10442,7 @@ float Unit::GetAscensionPvpTuningDamageMultiplier(Unit const* victim, uint32 sch
 {
     // Copied aura 322 means damage against players (e.g. Fire and Ice 1582385,
     // "$s2% against players"). Enable only the reviewed PvP tuning records and the
-    // Houndmaster summon tuning aura (887093). Pets and guardians deal their player
+    // Houndmaster summon (887093) and Hellfire summon (887094) tuning auras. Pets and guardians deal their player
     // owner's PvP tuning against players.
     if (!victim || !victim->IsCharmedOwnedByPlayerOrPlayer())
         return 1.0f;
@@ -10444,7 +10451,7 @@ float Unit::GetAscensionPvpTuningDamageMultiplier(Unit const* victim, uint32 sch
         [schoolMask](AuraEffect const* effect)
         {
             return (IsAscensionPvpTuningAura(effect->GetId()) || effect->GetId() == 275097 ||
-                effect->GetId() == 887093) && (effect->GetMiscValue() & schoolMask);
+                effect->GetId() == 887093 || effect->GetId() == 887094) && (effect->GetMiscValue() & schoolMask);
         });
 
     if (!IsPlayer())
@@ -11375,7 +11382,8 @@ uint32 Unit::SpellHealingBonusDone(Unit* victim, SpellInfo const* spellProto, ui
 
 uint32 Unit::SpellHealingBonusTaken(Unit* caster, SpellInfo const* spellProto, uint32 healamount, DamageEffectType damagetype, uint32 stack)
 {
-    if (spellProto && spellProto->AscensionInheritsResolvedAmount)
+    // Gorged (680204) is a health-leech copy: keep resolved damage while honoring healing-taken modifiers.
+    if (spellProto && spellProto->AscensionInheritsResolvedAmount && spellProto->Id != 680204)
         return healamount;
     float TakenTotalMod = 1.0f;
     float minval = 0.0f;
