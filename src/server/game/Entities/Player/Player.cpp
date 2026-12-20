@@ -10831,9 +10831,13 @@ void Player::ApplySpellMod(uint32 spellId, SpellModOp op, T& basevalue, Spell* s
                 AuraAlsoModifiesCastingTime(mod->ownerAura))
                 return;
 
-            // xinef: those two mods should be multiplicative (Glyph of Renew); Ascension's damage-by-victim mods too
-            if (mod->op == SPELLMOD_DAMAGE || mod->op == SPELLMOD_DOT ||
-                mod->op == SPELLMOD_DAMAGE_VS_PLAYERS || mod->op == SPELLMOD_DAMAGE_VS_CREATURES)
+            // xinef: those two mods should be multiplicative (Glyph of Renew);
+            // Ascension's damage-by-victim mods too, except Chronomancer Ripple/Shatter Echo
+            bool const chronomancerAdditiveDamage = mod->op == SPELLMOD_DAMAGE && spellInfo->SpellFamilyName == 28 &&
+                (spellId == 806298 || sSpellMgr->GetFirstSpellInChain(spellId) == 804503);
+            if (!chronomancerAdditiveDamage &&
+                (mod->op == SPELLMOD_DAMAGE || mod->op == SPELLMOD_DOT ||
+                 mod->op == SPELLMOD_DAMAGE_VS_PLAYERS || mod->op == SPELLMOD_DAMAGE_VS_CREATURES))
                 totalmul *= CalculatePct(1.0f, 100.0f + mod->value);
             else
                 totalmul += CalculatePct(1.0f, mod->value);
