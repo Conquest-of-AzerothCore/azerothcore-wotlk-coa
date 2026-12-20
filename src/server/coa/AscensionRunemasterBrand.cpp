@@ -32,6 +32,11 @@ constexpr uint32 SPELL_ICE_ENGRAVING = 653266;
 constexpr uint32 SPELL_ICE_ENGRAVING_STRIKE = 653217;
 constexpr uint32 SPELL_ARCANE_ENGRAVING = 653267;
 constexpr uint32 SPELL_ARCANE_ENGRAVING_MARK = 653263;
+constexpr uint32 SPELL_AIR_ENGRAVING_DAMAGE = 653226;
+constexpr uint32 SPELL_EARTH_ENGRAVING_DAMAGE = 653272;
+constexpr uint32 SPELL_WATER_ENGRAVING_FROST = 712492;
+constexpr uint32 SPELL_ARCANE_ENGRAVING_STORED_HEALING = 712493;
+constexpr uint32 SPELL_CONVERGENCE_DAMAGE = 560241;
 
 struct WeaponEngraving
 {
@@ -290,6 +295,7 @@ void ApplyGenesisContracts(SpellInfo* info)
         info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
         info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
         info->AscensionInheritsResolvedAmount = true;
+        info->AscensionInheritsPowerScaling = true;
         info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
     }
 }
@@ -307,6 +313,7 @@ void ApplyFrigidFusionContracts(SpellInfo* info)
     {
         info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
         info->AscensionInheritsResolvedAmount = true;
+        info->AscensionInheritsPowerScaling = true;
         info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
     }
 }
@@ -401,6 +408,25 @@ WeaponHand DrawnEngravingHand(Player const* player, ProcEventInfo& eventInfo)
     NextEngravingDraw = (NextEngravingDraw + 1) % EngravingDraws.size();
     return draw.Hand;
 }
+
+bool IsWeaponEngravingPayload(uint32 spellId)
+{
+    switch (spellId)
+    {
+        case SPELL_FIREBRAND:
+        case SPELL_WATER_ENGRAVING_DRAIN:
+        case SPELL_ICE_ENGRAVING_STRIKE:
+        case SPELL_ARCANE_ENGRAVING_MARK:
+        case SPELL_AIR_ENGRAVING_DAMAGE:
+        case SPELL_EARTH_ENGRAVING_DAMAGE:
+        case SPELL_WATER_ENGRAVING_FROST:
+        case SPELL_ARCANE_ENGRAVING_STORED_HEALING:
+        case SPELL_CONVERGENCE_DAMAGE:
+            return true;
+        default:
+            return false;
+    }
+}
 }
 
 void ForgetRunemasterEngravingDraws()
@@ -417,6 +443,14 @@ void TriggerRunemasterWeaponEngravings(Unit* caster, Unit* target)
 
 bool RunemasterEngravingRollsForDamageHand(Aura const* engraving, ProcEventInfo& eventInfo)
 {
+    if (SpellInfo const* spell = eventInfo.GetSpellInfo())
+    {
+        if (spell->Id == SPELL_GENESIS_DAMAGE)
+            return false;
+        if (IsWeaponEngravingPayload(spell->Id) &&
+            (!eventInfo.GetProcSpell() || eventInfo.GetProcSpell()->IsTriggered()))
+            return false;
+    }
     Player const* player = engraving->GetUnitOwner()->ToPlayer();
     WeaponHand const engravedHand = player ? HandOfEngraving(player, engraving->GetCastItemGUID()) : WeaponHand::None;
     if (engravedHand == WeaponHand::None)

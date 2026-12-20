@@ -280,6 +280,7 @@ public:
         if (info->Id == SPELL_WINDSAGE_STRIKE)
         {
             info->AscensionInheritsResolvedAmount = true;
+            info->AscensionInheritsPowerScaling = true;
             info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
         }
         if (AlterationByAura(info->Id))

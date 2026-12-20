@@ -9,9 +9,9 @@
     "(DurationIndex 27) and its periodic effects tick every 3000 ms, so it detonates when it expires. Expected with",
     "the talent: 2000 ms duration and amplitude and detonation at 2 sec while an untalented Runemaster's Firebrand",
     "still lasts 3 sec, and Firebrand's critical damage from a base of 1000 rises from 1500 to 1000 + 500 * 1.10 =",
-    "1550. Unresolved: Firebrand's damage is its periodic tick, which this core lets crit only with aura 286, so the",
-    "critical clause has no observable combat effect; it is not asserted beyond the native calculation. Firebrand is",
-    "cast directly as a fixture instead of rolling Fire Engraving's 30% proc."
+    "1550. Firebrand's periodic detonation can now critically strike (Runemaster ADR 0015; actual critical ticks are",
+    "asserted in runemaster-live-parity-periodic-crits.json). Firebrand is cast directly as a fixture instead of",
+    "rolling Fire Engraving's 30% proc."
   ],
   "timeout_ms": 90000,
   "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
