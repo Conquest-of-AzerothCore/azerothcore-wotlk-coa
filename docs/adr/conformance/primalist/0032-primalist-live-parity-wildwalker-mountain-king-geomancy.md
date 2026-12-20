@@ -2,7 +2,7 @@
 
 - Status: accepted (provisional number, numbered at merge)
 - Date: 2026-12-20
-- Supersedes: Primalist ADR 0011 for Seismic Tremor (`680442`) periodic ramp and Nature SP coefficient; Primalist ADR 0031 for Earthquake (`520412`) `dot_bonus` only
+- Supersedes: Primalist ADR 0011 for Seismic Tremor (`680442`) periodic ramp; Primalist ADR 0031 for Earthquake (`520412`) `dot_bonus` only
 
 ## Context
 
@@ -21,16 +21,16 @@ Live Ascension combat logs (`~/Projects/coa-log-history`) compared against Rexxa
 6. **Earthquake (`520412`..`520745`) Nature spell power scaling:**
    - Primalist ADR 0031 zeroed both `dot_bonus` and `ap_dot_bonus` because AP-only specs showed base damage (`Bigormac` Log 479, `Gromi` Logs 538/541, `Grok` Log 532). Live Geomancy `Geonox` Log 484 and `Alepov` Log 192 show Nature SP scaling matching `dot_bonus = 0.30` (with `ap_dot_bonus = 0`). Grovekeeper (`Hopeless` fight `42584`) wears Str/AP plate (`0` Nature SP), so restoring `dot_bonus = 0.30` causes zero regression for Grovekeeper, Mountain King, or Wildwalker.
 7. **Seismic Tremor (`680442`..`681114`) periodic Nature SP and stepped ramp:**
-   - ADR 0011 had no live Seismic Tremor log event and used a linear `0.30..1.70` placeholder with `dot_bonus = 0`. Live Patch M logs (`Earthbending` Log 307 `681117`, `Qrissa` Log 304 `681114`, `Geonox` Log 484 `681114`) show a 2-tick stepped ramp capped at step 3 (`T1==T2`, `T3==T4`, `T5==T6`, `T7+` plateau): `Earthbending` clean casts give `T3/T1 = 1.5417..1.5634` (`0.85 / 0.55 = 1.5455`), `Qrissa` hits a `T9 == T10 == 762` plateau (`T11 = 1143 = 1.500x` crit), and `Geonox` clean casts show `T3/T1 = 1.3345..1.3795` with a `T9 == T7` plateau. Modelling the ramp as multiplicative `0.55, 0.85, 1.15, 1.45` (exact 8-tick mean `1.0000`, preserving `$o2`) with `dot_bonus = 0.55` aligns `T1/Direct` and `T7/Direct` across all three live players (live adds the `-45%/-15%/+15%/+45%` ramp in the additive `%` pool while CoA scales the snapshotted periodic tick, yielding 1-4% parity on raid/solo totals without rewriting engine aura math).
+   - ADR 0011 had no live Seismic Tremor log event and used a linear `0.30..1.70` placeholder (the `dot_bonus = 0` row came from `rev_1789922390770829400.sql`). Live Patch M logs (`Earthbending` Log 307 `681117`, `Qrissa` Log 304 `681114`, `Geonox` Log 484 `681114`) show a 2-tick stepped ramp capped at step 3 (`T1==T2`, `T3==T4`, `T5==T6`, `T7+` plateau): `Earthbending` clean casts give `T3/T1 = 1.5417..1.5634` (`0.85 / 0.55 = 1.5455`), `Qrissa` hits a `T9 == T10 == 762` plateau (`T11 = 1143 = 1.500x` crit), and `Geonox` clean casts show `T3/T1 = 1.3345..1.3795` with a `T9 == T7` plateau. Modelling the ramp as multiplicative `0.55, 0.85, 1.15, 1.45` (exact 8-tick mean `1.0000`, preserving `$o2`) with `dot_bonus = 0.55` aligns `T1/Direct` and `T7/Direct` across all three live players (live adds the `-45%/-15%/+15%/+45%` ramp in the additive `%` pool while CoA scales the snapshotted periodic tick, yielding 1-4% parity on raid/solo totals without rewriting engine aura math).
 8. **Stone Skin (`806583` / `573308`) parry rating scaling:**
-   - `Unit.cpp` scaled Geode/Seismic spells by displayed `PLAYER_PARRY_PERCENTAGE` instead of raw parry rating (`CR_PARRY`). Live `Gromi` Log 541 and `Chc` Log 541 show flat parry-chance buffs (`503716`, `680472`) give `0%` bonus while parry rating changes from `Brutal Crusader` (`+60.5` parry rating) move `Geode` and `Geode Barrage` by `~0.65%` per parry rating point.
+   - `Unit.cpp` scaled Geode/Seismic spells by displayed `PLAYER_PARRY_PERCENTAGE` instead of raw parry rating (`CR_PARRY`). Live `Gromi` Log 541 and `Chc` Log 541 show flat parry-chance buffs (`503716`, `680472`) give `0%` bonus while parry rating changes from `Brutal Crusader` (`968767`, `+110` base Strength; dual-proc plus Strength% multipliers produce `+60.5` parry rating via `818049`'s 25% Strength-to-parry-rating conversion) move `Geode` and `Geode Barrage` by `~0.65%` per parry rating point.
 
 ## Decision
 
 - `src/server/coa/AscensionPrimalistSecondary.cpp`:
   - Set `AscensionInheritsPowerScaling = true` on `681353` (`Volcanic Blast`) and `555732` (`Totem Warrior`).
   - Reject `504240` (`Wildclaw (Offhand)`) in `spell_ascension_totem_warrior::Load()`.
-  - Remove the `TARGET_UNIT_CASTER` rewrite on `806549`, copy `SpellFamilyFlags[1] |= 0x4000` onto `807286` (only when `SpellFamilyFlags == flag96(0, 0, 0)`), and register `spell_ascension_savage_frenzy` (`AfterCast` on `806549`) to cast `807286` on the owner.
+  - Remove the `TARGET_UNIT_CASTER` rewrite on `806549`, copy `SpellFamilyFlags[1] |= 0x4000` onto `807286` (only when `SpellFamilyFlags == flag96(0, 0, 0)`), and register `spell_ascension_savage_frenzy` on `806549` to gate casts via `OnCheckCast` (`SPELL_FAILED_NO_PET`, `SPELL_FAILED_TARGETS_DEAD`, `SPELL_FAILED_BAD_TARGETS`) and cast `807286` on the owner in `AfterHit` when `GetHitUnit()` is non-null.
 - `src/server/coa/AscensionPrimalistHeavyEarth.cpp`:
   - Set `AscensionInheritsPowerScaling = true` on `561198` (`Heavy Earth`).
 - `src/server/coa/AscensionPrimalistUrsoc.cpp`:
@@ -47,7 +47,7 @@ Live Ascension combat logs (`~/Projects/coa-log-history`) compared against Rexxa
   - `spell_bonus_data`: `520412` `(0, 0.3, 0, 0)`, `680442` `(0.6, 0.55, 0, 0)`.
   - `spell_script_names`: remove `(504240, 'spell_ascension_totem_warrior')`, add `(806549, 'spell_ascension_savage_frenzy')`, move `aura_ascension_son_of_ursoc` from `806549` to `807286`.
 
-Confirmed non-bugs left unchanged: `803140` Magma Geode `0.2` SP, `681353` Volcanic Blast DoT procs / >5 targets, `560169` Geomolding / `706208` Rupturer, `560313` Torn to Shreds, `707370` Spiritual Frenzy damage ratio, `681089` Raging Earth, `806552`/`806553` Bring Me Their Bones, `802557` Totemic Smash / `547213` Totemic Echoes, and DBC class/spec tuning auras.
+Confirmed non-bugs left unchanged: `803140` Magma Geode `0.2` SP, `681353` Volcanic Blast DoT procs / >5 targets, `560169` Geomolding / `706208` Rupturer, `560313` Torn to Shreds, `707370` Spiritual Frenzy damage ratio, `681089` Raging Earth, `806552`/`806553` Bring Me Their Bones, `802557` Totemic Smash / `500937` Totemic Echoes / `547213` Totemic Crash, and DBC class/spec tuning auras.
 
 ## Consequences
 

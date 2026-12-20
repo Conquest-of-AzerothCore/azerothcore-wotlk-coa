@@ -146,14 +146,31 @@ class spell_ascension_savage_frenzy : public SpellScript
         return GetCaster()->IsPlayer() && GetCaster()->getClass() == CLASS_WILDWALKER;
     }
 
+    SpellCastResult CheckCast()
+    {
+        Unit* caster = GetCaster();
+        Unit* pet = caster->GetGuardianPet();
+        if (!pet)
+            pet = caster->GetCharm();
+        if (!pet)
+            return SPELL_FAILED_NO_PET;
+        if (!pet->IsAlive())
+            return SPELL_FAILED_TARGETS_DEAD;
+        if (!caster->IsFriendlyTo(pet))
+            return SPELL_FAILED_BAD_TARGETS;
+        return SPELL_CAST_OK;
+    }
+
     void BuffOwner()
     {
-        GetCaster()->CastSpell(GetCaster(), SPELL_SAVAGE_FRENZY_OWNER, TRIGGERED_FULL_MASK);
+        if (GetHitUnit())
+            GetCaster()->CastSpell(GetCaster(), SPELL_SAVAGE_FRENZY_OWNER, TRIGGERED_FULL_MASK);
     }
 
     void Register() override
     {
-        AfterCast += SpellCastFn(spell_ascension_savage_frenzy::BuffOwner);
+        OnCheckCast += SpellCheckCastFn(spell_ascension_savage_frenzy::CheckCast);
+        AfterHit += SpellHitFn(spell_ascension_savage_frenzy::BuffOwner);
     }
 };
 

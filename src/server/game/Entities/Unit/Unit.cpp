@@ -9786,7 +9786,8 @@ float Unit::SpellPctDamageModsDone(Unit* victim, SpellInfo const* spellProto, Da
     if (Player const* player = ToPlayer(); player && player->getClass() == CLASS_WILDWALKER &&
         spellProto->SpellFamilyName == 37 &&
         (spellProto->SpellFamilyFlags & flag96(4176, 4194592, 263168)) && HasAura(806583))
-        AddPct(DoneTotalMod, 0.65f * float(player->GetUInt32Value(uint16(PLAYER_FIELD_COMBAT_RATING_1) + uint16(CR_PARRY))));
+        AddPct(DoneTotalMod,
+            0.65f * float(player->GetUInt32Value(uint16(PLAYER_FIELD_COMBAT_RATING_1) + uint16(CR_PARRY))));
 
     DoneTotalMod *= GetTotalAuraMultiplier(SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, [spellProto, this, damagetype](AuraEffect const* aurEff)
     {

@@ -253,14 +253,7 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [
-    {
-      "spell": 680439,
-      "effect": 0,
-      "targets": [
-        532562
-      ],
-      "tooltip_words": "Earthshaping"
-    }
+    {"spell": 680439, "effect": 0, "targets": [532562], "tooltip_words": "Earthshaping"}
   ],
   "procs": [
     {
@@ -16211,8 +16204,7 @@
       "wait_ms": 11800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Ascension live parity (Primalist ADR 0031, owner ruling A2, supersedes Primalist ADR 0004 for 520412): spell_bonus_data 520412 explicitly sets dot_bonus = 0, so +20000 SP leaves 4-tick damage at 370 * 0.85 * 4 = 1258 [1240, 1280].",
-      "expected_source": "Primalist ADR 0032: Earthquake 520412/520745 restores dot_bonus = 0.30 Nature SP (ap_dot_bonus stays 0). At +20000 SP with base 4-tick 1258, 4 * 0.30 * 20000 * ~0.85 adds ~20400 -> ~21658."
+      "observe_source": "Ascension live parity (Primalist ADR 0032, supersedes Primalist ADR 0031 for 520412 dot_bonus only): spell_bonus_data 520412 sets dot_bonus = 0.30 Nature SP and ap_dot_bonus = 0. At +20000 SP with base 4-tick 1258 (370 * 0.85 * 4), 4 * 0.30 * 20000 * ~0.85 adds ~20400 -> ~21658 [21500, 22000]."
     },
     {
       "spell": 520745,
@@ -17961,8 +17953,7 @@
       "wait_ms": 4000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Owner ruling OD-17 A and controller ruling OQ-6 (Primalist ADR 0011): tick i of N (0-based) deals 0.30 + 1.40 * i / (N - 1) of the flat tick, 8 ticks here (Spell.dbc 681114 duration 24000 ms, amplitude 3000 ms), so tick 1 is 0.30x. Flat tick: e1 bp=343, ds=1, ppl=1.45 at level 60 = 346 raw, times 0.85 (887019) = 294.1, lround(0.30 x 294.1) = 88 (aura_ascension_seismic_tremor_ramp, AscensionPrimalistTremor.cpp), times the dummy 36 armor [0.90729, 0.91241] = [79.8, 80.3], expected 80. Band [76, 84] (+-5%) excludes the flat tick 267, 0.25x (67) and 0.35x (93). Exactly 1 periodic tick lands by the 4000 ms read (ally_arm). Paired with dot_ramp_first_four and periodic_total (total preserved). Reference search 2026-11-29: coa-history (186 indexed logs) and ~/CoaServer/reference/snapshots/ hold no event that sets this value (see the paired entries); installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern.",
-      "expected_source": "Primalist ADR 0032: Seismic Tremor 681114 uses the live 2-tick stepped ramp (0.55, 0.85, 1.15, 1.45 capped at step 3, mean 1.0000 over 8 base ticks). Tick 1 = 0.55 * 267.5 = 147."
+      "observe_source": "Primalist ADR 0032 (supersedes Primalist ADR 0011 ramp): Seismic Tremor 681114 uses the live 2-tick stepped ramp 0.55 + 0.30 * clamp((max(1, tick) - 1) / 2, 0, 3) (0.55, 0.85, 1.15, 1.45 capped at step 3, mean 1.0000 over 8 base ticks). Flat tick: e1 bp=343, ds=1, ppl=1.45 at level 60 = 346 raw, times 0.85 (887019) = 294.1, lround(0.55 * 294.1) = 162, times dummy 36 armor [0.90729, 0.91241] = ~147 [142, 152]. Exactly 1 periodic tick lands by the 4000 ms read (ally_arm). Paired with dot_ramp_first_four and periodic_total (total preserved)."
     },
     {
       "spell": 681114,
@@ -18025,8 +18016,7 @@
       "wait_ms": 13500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Owner ruling OD-17 A and controller ruling OQ-6 (Primalist ADR 0011): ticks 1-4 of 8 deal 0.30x, 0.50x, 0.70x and 0.90x of the flat tick 294.1 (346 raw x 0.85 887019): lround = 88 + 147 + 206 + 265 = 706, times the dummy 36 armor [0.90729, 0.91241] = [640.5, 644.2], expected 642, band [623, 661] (+-3%). It excludes the flat curve (4 x 267 = 1070), the reversed ramp (1.70x..1.10x, about 1498) and a ramp that does not build up past tick 1 (4 x 80 = 320). Exactly 4 periodic ticks land by the 13500 ms read (ally_arm). Ticks cannot crit without an ABILITY_PERIODIC_CRIT aura; the 16255 -100% caster crit fixture holds the whole 13.5 s anyway (33143 lasts 6 s). Paired with dot_ramp and periodic_total. Reference search 2026-11-29: coa-history (186 indexed logs) and ~/CoaServer/reference/snapshots/ hold no event that sets this value (see the paired entries); installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern.",
-      "expected_source": "Primalist ADR 0032: Seismic Tremor 681114 ticks 1-4 sum to (0.55 + 0.55 + 0.85 + 0.85) * 267.5 = 2.80 * 267.5 = 749."
+      "observe_source": "Primalist ADR 0032 (supersedes Primalist ADR 0011 ramp): Seismic Tremor 681114 ticks 1-4 of 8 deal 0.55x, 0.55x, 0.85x, and 0.85x of the flat tick 294.1 (346 raw x 0.85 887019), summing to 2.80 * 267.5 = 749 [730, 768] after dummy 36 armor [0.90729, 0.91241]. Exactly 4 periodic ticks land by the 13500 ms read (ally_arm). Ticks cannot crit without an ABILITY_PERIODIC_CRIT aura; the 16255 -100% caster crit fixture holds the whole 13.5 s. Paired with dot_ramp and periodic_total."
     },
     {
       "spell": 681114,
@@ -40225,7 +40215,7 @@
     },
     {
       "spell": 806583,
-      "name": "Stone Skin (parry rating scaling without CanParry aura: expected alert on Geode Barrage 803138)",
+      "name": "Stone Skin (parry rating scaling without CanParry aura on Geode Barrage 803138)",
       "kind": "hit_ratio",
       "variant": "parry_rating_no_can_parry",
       "label_suffix": "parry_rating_no_can_parry",
@@ -50368,9 +50358,8 @@
       "wait_ms": 400,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "$s1% = +20% caster damage dealt (Spell.dbc 806549 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE BasePoints 19 + DieSides 1 = 20%, MiscValue 127 all schools; AscensionPrimalistSecondary.cpp:295-302). Non-crit zero-variance Bloodthirst 23881 (16255 -100, player_attack_power +20000) before vs under 806549: cumulative after/before = 1 + 1.20 = 2.20 +- 0.008 (excludes no-op 2.00 and doubled 2.40). Paired with pet_damage. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
-      "dummy_distance": 2.0,
-      "expected_source": "Primalist ADR 0032: owner receives Savage Frenzy 807286 (+30% damage dealt), so 1000 baseline + 1300 treated = 2300 (ratio 2.3)."
+      "observe_source": "Primalist ADR 0032: casting Savage Frenzy 806549 applies 806549 (+20% damage) to the pet and 807286 (+30% damage dealt) to the owner via spell_ascension_savage_frenzy. Non-crit zero-variance Bloodthirst 23881 (16255 -100, player_attack_power +20000) before vs under 807286: 1000 baseline + 1300 treated = 2300 (cumulative ratio 2.30 +- 0.008). Paired with pet_damage.",
+      "dummy_distance": 2.0
     },
     {
       "spell": 806549,
@@ -50800,9 +50789,8 @@
       "wait_ms": 400,
       "expire_ms": 19000,
       "void_on_cast_failure": true,
-      "observe_source": "Damage effectiveness arm of Son of Ursoc 706176 ($s2% = +50% on Savage Frenzy 806549 Effect[0] +20% -> +30%). Both phases cast Savage Frenzy 806549 then non-crit Bloodthirst 23881 (player_attack_power +20000, 16255 -100): cumulative after/before = (1.20 + 1.30)/1.20 = 2.083333 +- 0.008 (excludes no-op 2.000 and doubled +100% -> 2.1667). Paired with effectiveness_speed. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
-      "dummy_distance": 2.0,
-      "expected_source": "Primalist ADR 0032: owner 807286 copies SpellFamilyFlags[1] |= 0x4000 so Son of Ursoc 706176 (+50% effectiveness) lifts owner damage from +30% to +45%: 1000 + 1000 * 1.45 / 1.30 = 2115.38 (ratio 2.115385)."
+      "observe_source": "Primalist ADR 0032: owner Savage Frenzy 807286 copies SpellFamilyFlags[1] |= 0x4000 so Son of Ursoc 706176 ($s2% = +50% effectiveness) lifts owner damage from +30% to +45%. Both phases cast Savage Frenzy 806549 then non-crit Bloodthirst 23881 (player_attack_power +20000, 16255 -100): 1000 + 1000 * 1.45 / 1.30 = 2115.38 (cumulative ratio 2.115385 +- 0.008). Paired with effectiveness_speed.",
+      "dummy_distance": 2.0
     },
     {
       "spell": 706176,
@@ -53125,11 +53113,11 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Damage-ratio proof for dual-wield Totem Warrior 704099 under weapon_set 'Mountain King' at +2000 AP (33143 non-crit on dummy): uncast control reads 0; after casting Boon of the Bear 500939 + Wildclaw 520566, both MH 520566 and OH 504240 land and fire 2 strikes of 555732 (each int32(hit * 40 / 100), bypassing modifiers/armor per AscensionPrimalistSecondary.cpp:303-310). ally_arm.ratios verifies 555732 / (520566 + 504240) == 0.40 +- 0.005 (floor_count 2, strictly excluding MH-only ~0.27 and doubled 0.80). Paired with dual_wield_both_weapons and dual_wield_2h_no_offhand_control. Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Primalist ADR 0032: damage-ratio proof for dual-wield Totem Warrior 704099 under weapon_set 'Mountain King' at +2000 AP (33143 non-crit on dummy): uncast control reads 0; after casting Boon of the Bear 500939 + Wildclaw 520566, both MH 520566 and OH 504240 land once while only MH 520566 triggers 1 strike of 555732 (with AscensionInheritsPowerScaling = true). ally_arm.ratios verifies 555732 / 520566 == 0.40 +- 0.005 (floor_count 0, denominator 1). Paired with dual_wield_both_weapons and dual_wield_2h_no_offhand_control."
     },
     {
       "spell": 704099,
-      "name": "Totem Warrior (negative control: 2H without off-hand drops 555732 strikes from 2 to 1)",
+      "name": "Totem Warrior (negative control: 2H without off-hand also fires 1 MH strike 555732)",
       "kind": "metric_delta",
       "variant": "dual_wield_2h_no_offhand_control",
       "label_suffix": "dual_wield_2h_no_offhand_control",
@@ -53209,7 +53197,7 @@
       "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "No-off-hand negative control for Totem Warrior 704099 'with both weapons' under weapon_set 'Wildwalker' (2H War Maul 2533 in slot 15 auto-unequips starter Stone Mallet 629941 from slot 16, AscensionCustomClassData.h:1770-1771): Spell.cpp:8066 refuses off-hand 504240 (0 hits in both phases) while MH 520566 lands 1 hit per phase; learning 704099 yields exactly 1 strike of 555732 (0 -> 1, tol 0) instead of 2 in dual_wield_both_weapons, proving the 2nd 555732 strike comes specifically from off-hand 504240. Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Primalist ADR 0032: no-off-hand control for Totem Warrior 704099 under weapon_set 'Wildwalker' (2H War Maul 2533 in slot 15 auto-unequips starter Stone Mallet 629941 from slot 16): off-hand 504240 lands 0 hits in both phases while MH 520566 lands 1 hit per phase; learning 704099 yields 1 strike of 555732 (0 -> 1, tol 0), matching dual_wield_both_weapons and confirming off-hand 504240 contributes 0 strikes."
     },
     {
       "spell": 303014,

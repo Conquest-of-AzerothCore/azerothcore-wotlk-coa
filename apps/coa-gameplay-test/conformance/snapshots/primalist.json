@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "87d051af7a5ad9f1383da14ebc367eb0a7f5efc7f4a1c3cfa62235aaceba52bc",
+        "manifest.json": "f1c51853ca277e943c27077698eb083ed2310c9b3f2bab05ffd1eefffbe6cad6",
         "scenarios/conformance-primalist-behaviour-300688-metric-delta-crash-rage.json": "bf3697974ec14d255caee12be30213386d2e3c36d450cab876b26353d772ee9c",
         "scenarios/conformance-primalist-behaviour-300688-metric-delta-spike-rage.json": "b336075853d6258530f47a2143dc55716fada0b24d590ec25aefad8bb013224b",
         "scenarios/conformance-primalist-behaviour-300690-metric-delta-charge-refresh.json": "d316d835a5f2d3baeac03edd48ace5dceb866dffc63165db49b207e8b0a275b9",
@@ -831,7 +831,7 @@
         "scenarios/conformance-primalist-behaviour-681536-metric-delta-damage-sp.json": "9dffa0b218cc29b00db575ab86c4c12484e94ba1916e908eba3f4701550e0787",
         "scenarios/conformance-primalist-behaviour-704096-metric-delta-expertise.json": "551ca54e24c4a942009ed1b052e6f6d8d1afecd137b788475b028a520e033c6a",
         "scenarios/conformance-primalist-behaviour-704096-metric-delta-strength.json": "62d1e44ffbd855abbc2ee07c2c84d5b44c506fe39ae5bbb7590e049bb1a85814",
-        "scenarios/conformance-primalist-behaviour-704099-metric-delta-dual-wield-2h-no-offhand-control.json": "d1499f401062366edbb3a2b13a20cc7859c3f32f0415fad5db218d4476073468",
+        "scenarios/conformance-primalist-behaviour-704099-metric-delta-dual-wield-2h-no-offhand-control.json": "fb7acb87b2b0dd1194e840acac9168b4719caa1ee4d14e8bbc869ebb9f349254",
         "scenarios/conformance-primalist-behaviour-704099-metric-delta-dual-wield-both-weapons-ratio.json": "8ebc6cf2e55d54486b9814f96f6d56f87bf6f53973b9f96304dc1ee15cbbe02f",
         "scenarios/conformance-primalist-behaviour-704099-metric-delta-dual-wield-both-weapons.json": "a179962be854d91bc5c6745fc66aa907b443753c4aa6f7cb327bd81493e52ac0",
         "scenarios/conformance-primalist-behaviour-704099-metric-delta-extra-strike-ratio.json": "fabec1ecb2eaec9af7c5b1fd4c9e8ef7f00acbcadff6d636de8ae12848c51842",
@@ -1276,7 +1276,7 @@
         "scenarios/conformance-primalist-behaviour-806583-hit-ratio-parry-geode-barrage.json": "4ff8ebe43aad9448b5d9a38e4e023b308105be91055ae52b1a1bf4dbd048118d",
         "scenarios/conformance-primalist-behaviour-806583-hit-ratio-parry-geode.json": "e71e373a4948e1bff5a1d4613211a002374784ac2acd68e42efab56ab92281b6",
         "scenarios/conformance-primalist-behaviour-806583-hit-ratio-parry-non-matching-control.json": "3ae35159e7e91aa8341b27e84089da94e44db66e4c35cd79eda9f5f37a620b4e",
-        "scenarios/conformance-primalist-behaviour-806583-hit-ratio-parry-rating-no-can-parry.json": "9b021926adbbae757348f8009f0e54544aba5ee34717ec82c622da10bbfba753",
+        "scenarios/conformance-primalist-behaviour-806583-hit-ratio-parry-rating-no-can-parry.json": "83713f1d63ddf85c86650eef58e9619105e1103785b2b6e282e3600540fa81e2",
         "scenarios/conformance-primalist-behaviour-806583-hit-ratio-parry-seismic.json": "90786a322674434af264a39932e436ac6b07662d4022e31205c09a2a1ae954ce",
         "scenarios/conformance-primalist-behaviour-806583-metric-delta-bleed-immune.json": "23b5140ff225b6cdbeaf7ccaf77d10477e682e10342dd6833d293a15eb3314cf",
         "scenarios/conformance-primalist-behaviour-806583-metric-delta-non-bleed-control.json": "ef945dd112f7cb23a9105e158beb87ad677da8c198fd81561fce6bb6582274aa",
