@@ -67,6 +67,7 @@
     { "action": "set_aura", "actor": "fs", "spell": 823764, "stacks": 1 },
     { "action": "set_aura", "actor": "fs", "target": "dummy", "spell": 984584, "stacks": 1 },
     { "action": "set_aura", "actor": "fs", "target": "dummy", "spell": 1003260, "stacks": 1 },
+    { "action": "set_aura", "actor": "fs", "target": "dummy", "spell": 991293, "stacks": 1 },
     { "action": "spell_mod_mutant", "actor": "fs", "spell": 803504, "op": 18, "percent": 1000 },
     { "action": "snapshot", "actor": "fs", "metric": "spell_damage_count", "spell": 800295, "caster_entry": 50393, "target": "dummy", "save_as": "fr_before" },
     { "action": "cast", "label": "Phase 1: summon War Falcon 50393 at dummy", "actor": "fs", "spell": 807119, "target": "dummy" },
@@ -172,8 +173,8 @@
     { "action": "wait", "label": "Wait for prior War Falcon and Dragonhawk to expire before Pecking check", "ms": 15500 },
     { "action": "learn", "actor": "fs", "spell": 570737 },
     { "action": "spell_mod_mutant", "actor": "fs", "spell": 570737, "op": 18, "percent": 1000 },
-    { "action": "snapshot", "actor": "fs", "metric": "spell_damage_count", "spell": 800295, "caster_entry": 50393, "target": "dummy", "save_as": "fr_p3_before" },
-    { "action": "snapshot", "actor": "fs", "metric": "spell_damage_total", "spell": 800295, "caster_entry": 50393, "target": "dummy", "save_as": "fr_p3_dmg_before" },
+    { "action": "snapshot", "actor": "fs", "metric": "spell_damage_count", "spell": 800295, "caster_entry": 50393, "target": "dummy", "critical": false, "save_as": "fr_p3_before" },
+    { "action": "snapshot", "actor": "fs", "metric": "spell_damage_total", "spell": 800295, "caster_entry": 50393, "target": "dummy", "critical": false, "save_as": "fr_p3_dmg_before" },
     { "action": "snapshot", "actor": "fs", "metric": "pet_melee_hits", "entry": 50393, "save_as": "melee_p3_before" },
     { "action": "snapshot", "actor": "fs", "metric": "spell_damage_count", "spell": 570749, "target": "dummy", "save_as": "peck_player_before" },
     { "action": "snapshot", "actor": "fs", "metric": "spell_damage_count", "spell": 570749, "caster_entry": 50393, "target": "dummy", "save_as": "peck_pet_before" },
@@ -188,6 +189,7 @@
       "spell": 800295,
       "caster_entry": 50393,
       "target": "dummy",
+      "critical": false,
       "relative_to": "fr_p3_before",
       "equals": 1,
       "within_ms": 1000
@@ -200,9 +202,10 @@
       "spell": 800295,
       "caster_entry": 50393,
       "target": "dummy",
+      "critical": false,
       "relative_to": "fr_p3_dmg_before",
-      "min": 165,
-      "max": 430
+      "min": 180,
+      "max": 225
     },
     {
       "action": "assert",
@@ -291,8 +294,8 @@
     { "action": "set_aura", "actor": "fs_ap", "spell": 823764, "stacks": 1 },
     { "action": "learn", "actor": "fs_rap", "spell": 807119 },
     { "action": "set_aura", "actor": "fs_rap", "spell": 823764, "stacks": 1 },
-    { "action": "snapshot", "actor": "fs_ap", "metric": "spell_damage_count", "spell": 800295, "caster_entry": 50393, "target": "dummy", "save_as": "fr_ap_before" },
-    { "action": "snapshot", "actor": "fs_ap", "metric": "spell_damage_total", "spell": 800295, "caster_entry": 50393, "target": "dummy", "save_as": "fr_ap_dmg_before" },
+    { "action": "snapshot", "actor": "fs_ap", "metric": "spell_damage_count", "spell": 800295, "caster_entry": 50393, "target": "dummy", "critical": false, "save_as": "fr_ap_before" },
+    { "action": "snapshot", "actor": "fs_ap", "metric": "spell_damage_total", "spell": 800295, "caster_entry": 50393, "target": "dummy", "critical": false, "save_as": "fr_ap_dmg_before" },
     { "action": "cast", "label": "Phase 4a: AP-only Ranger summons War Falcon 50393", "actor": "fs_ap", "spell": 807119, "target": "dummy" },
     {
       "action": "assert",
@@ -329,6 +332,7 @@
       "spell": 800295,
       "caster_entry": 50393,
       "target": "dummy",
+      "critical": false,
       "relative_to": "fr_ap_before",
       "equals": 1,
       "within_ms": 1000
@@ -341,12 +345,13 @@
       "spell": 800295,
       "caster_entry": 50393,
       "target": "dummy",
+      "critical": false,
       "relative_to": "fr_ap_dmg_before",
-      "min": 165,
-      "max": 430
+      "min": 180,
+      "max": 225
     },
-    { "action": "snapshot", "actor": "fs_rap", "metric": "spell_damage_count", "spell": 800295, "caster_entry": 50393, "target": "dummy", "save_as": "fr_rap_before" },
-    { "action": "snapshot", "actor": "fs_rap", "metric": "spell_damage_total", "spell": 800295, "caster_entry": 50393, "target": "dummy", "save_as": "fr_rap_dmg_before" },
+    { "action": "snapshot", "actor": "fs_rap", "metric": "spell_damage_count", "spell": 800295, "caster_entry": 50393, "target": "dummy", "critical": false, "save_as": "fr_rap_before" },
+    { "action": "snapshot", "actor": "fs_rap", "metric": "spell_damage_total", "spell": 800295, "caster_entry": 50393, "target": "dummy", "critical": false, "save_as": "fr_rap_dmg_before" },
     { "action": "cast", "label": "Phase 4b: RAP-only Ranger summons War Falcon 50393", "actor": "fs_rap", "spell": 807119, "target": "dummy" },
     {
       "action": "assert",
@@ -383,6 +388,7 @@
       "spell": 800295,
       "caster_entry": 50393,
       "target": "dummy",
+      "critical": false,
       "relative_to": "fr_rap_before",
       "equals": 1,
       "within_ms": 1000
@@ -395,9 +401,10 @@
       "spell": 800295,
       "caster_entry": 50393,
       "target": "dummy",
+      "critical": false,
       "relative_to": "fr_rap_dmg_before",
-      "min": 165,
-      "max": 430
+      "min": 180,
+      "max": 225
     }
   ]
 }
