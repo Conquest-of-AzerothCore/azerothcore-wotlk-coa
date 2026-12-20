@@ -49,6 +49,11 @@ struct AncestorSyncState final : DataMap::Base
     bool CreatedFresh = false;
 };
 
+struct BarbarianGrabState final : DataMap::Base
+{
+    ObjectGuid CasterGuid;
+};
+
 constexpr uint32 NPC_HONORED_ANCESTOR = 51265;
 constexpr uint32 SPELL_CRUSHING_BLOW = 800478;
 constexpr uint32 SPELL_GRAB = 800477;
@@ -228,7 +233,17 @@ public:
 
     void OnAuraApply(Unit* unit, Aura* aura) override
     {
-        if (!aura || aura->GetId() != SPELL_CLANLORDS_TOTEM_AURA)
+        if (!aura)
+            return;
+        if (aura->GetId() == SPELL_GRAB)
+        {
+            if (Unit* caster = aura->GetCaster(); caster && caster->GetEntry() == NPC_HONORED_ANCESTOR)
+                if (Player* owner = Owner(caster->GetOwner()))
+                    owner->CustomData.GetDefault<BarbarianGrabState>("barbarian_grab_state")->CasterGuid =
+                        caster->GetGUID();
+            return;
+        }
+        if (aura->GetId() != SPELL_CLANLORDS_TOTEM_AURA)
             return;
         if (Player* player = Owner(unit))
             if (Unit* ancestor = Ancestor(player))
@@ -928,16 +943,23 @@ public:
             multiplier *= 1.0f + spell->GetScriptExtraPowerSpent() *
                 (target->IsControlledByPlayer() ? 0.015f : 0.025f);
         if (Family(info, 1, 1) || info->Id == 805809 || Family(info, 1, 16777216))
-            if (ObjectGuid const petGuid = player->GetPetGUID(); !petGuid.IsEmpty())
-                if (AuraEffect* grab = target->GetAuraEffect(SPELL_GRAB, EFFECT_2, petGuid);
-                    grab && grab->GetAmount() > 0)
-                {
-                    AddPct(multiplier, grab->GetAmount());
-                    bool const kegPrimarySplash = info->Id == 805809 &&
-                        spell->m_targets.GetUnitTargetGUID() == target->GetGUID();
-                    if (!kegPrimarySplash)
-                        grab->SetAmount(0);
-                }
+        {
+            AuraEffect* grab = nullptr;
+            if (auto const* grabState = player->CustomData.Get<BarbarianGrabState>("barbarian_grab_state");
+                grabState && !grabState->CasterGuid.IsEmpty())
+                grab = target->GetAuraEffect(SPELL_GRAB, EFFECT_2, grabState->CasterGuid);
+            if (!grab)
+                if (ObjectGuid const petGuid = player->GetPetGUID(); !petGuid.IsEmpty())
+                    grab = target->GetAuraEffect(SPELL_GRAB, EFFECT_2, petGuid);
+            if (grab && grab->GetAmount() > 0)
+            {
+                AddPct(multiplier, grab->GetAmount());
+                bool const kegPrimarySplash = info->Id == 805809 &&
+                    spell->m_targets.GetUnitTargetGUID() == target->GetGUID();
+                if (!kegPrimarySplash)
+                    grab->SetAmount(0);
+            }
+        }
         if (Family(info, 1, 1048576))
             if (Item* weapon = player->GetWeaponForAttack(BASE_ATTACK, true))
                 multiplier *= weapon->GetTemplate()->Delay / 2700.0f;

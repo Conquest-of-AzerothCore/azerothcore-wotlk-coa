@@ -5,8 +5,9 @@
     "Regression scenario covering Barbarian ADR 0028:",
     "1) Honored Ancestor 51265 inherits owner melee haste (62531 halves 2000 ms to 1000 ms) and melee crit (auto-attacks",
     "   and SPELL_DAMAGE_CLASS_MELEE spells), learns its pet spell kit (Crushing Blow 800478, Grab 800477, Odyn's Guidance",
-    "   800476), autocasts 800478 with +0.22 * Pet_AP scaling (owner +1000 AP adds ~220 before armor), buffs owner with",
-    "   800476, and applies Grab 800477 (+30% next Keg Smash 572331 + 805809 splash or Breath of The North 800838).",
+    "   800476), autocasts 800478 with +0.22 * Pet_AP scaling (owner +1000 AP adds ~220 before armor), preserves pet",
+    "   cooldowns across Ancestor's Call 804834 recall, buffs owner with 800476, and applies Grab 800477 (+30% next Keg",
+    "   Smash 572331 + 805809 splash or Breath of The North 800838, surviving Ancestor death).",
     "2) Ale of The God-King 573064 procs God-King's Might 573065 off Ancestral Whirl 804756 without auto-attacks and",
     "   chains across targets with 0.60 bounce falloff (1.0x + 0.60x + 0.36x across dummy, chain_dummy, and far_dummy).",
     "3) Clanlord's Totem 560530 mirrors onto Honored Ancestor 51265 without Exhaustion 573255 and procs 560529 from direct hits.",
@@ -572,7 +573,28 @@
       "critical": false,
       "save_as": "breath_base"
     },
-    { "action": "wait", "label": "Let Grab 800477 25 s pet cooldown expire", "ms": 25500 },
+    { "action": "wait", "label": "Let the first Grab 800477 debuff expire on far_dummy", "ms": 3000 },
+    { "action": "reset_cooldown", "actor": "b", "spell": 804834 },
+    { "action": "cast", "actor": "b", "spell": 804834, "ignore_gcd": true },
+    { "action": "wait", "ms": 300 },
+    {
+      "action": "client_packet",
+      "label": "CMSG_PET_ACTION tries Grab 800477 on far_dummy immediately after Ancestor's Call recall",
+      "actor": "b",
+      "opcode": 373,
+      "consumed": false,
+      "fields": [{ "pet_guid": "b" }, { "u32": 3238803165 }, { "actor_guid": "far_dummy" }]
+    },
+    { "action": "wait", "ms": 400 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Recalling Honored Ancestor via 804834 preserves Grab 800477 cooldown",
+      "actor": "far_dummy",
+      "metric": "aura",
+      "spell": 800477,
+      "equals": 0
+    },
+    { "action": "wait", "label": "Let remaining Grab 800477 25 s pet cooldown expire", "ms": 22000 },
     { "action": "set_aura", "actor": "b", "target": "far_dummy", "spell": 33143, "stacks": 0 },
     { "action": "set_aura", "actor": "b", "target": "far_dummy", "spell": 33143, "stacks": 1 },
     {
@@ -643,7 +665,8 @@
       "map": 0,
       "x": -9617.06,
       "y": -288.949,
-      "z": 57.3053
+      "z": 57.3053,
+      "keep_combat": true
     },
     {
       "action": "client_packet",
@@ -711,6 +734,135 @@
       "critical": true,
       "relative_to": "whirl_crits_before",
       "min": 1
+    },
+    { "action": "wait", "label": "Let Grab 800477 25 s pet cooldown expire before death check", "ms": 18500 },
+    {
+      "action": "client_packet",
+      "label": "CMSG_PET_ACTION recalls Honored Ancestor to follow position before death-check Grab",
+      "actor": "b",
+      "opcode": 373,
+      "consumed": false,
+      "fields": [{ "pet_guid": "b" }, { "u32": 117440513 }, { "u64": 0 }]
+    },
+    { "action": "wait", "ms": 500 },
+    { "action": "set_aura", "actor": "b", "target": "far_dummy", "spell": 33143, "stacks": 0 },
+    { "action": "set_aura", "actor": "b", "target": "far_dummy", "spell": 33143, "stacks": 1 },
+    {
+      "action": "client_packet",
+      "label": "CMSG_PET_ACTION casts Grab 800477 on far_dummy before Honored Ancestor dies",
+      "actor": "b",
+      "opcode": 373,
+      "consumed": false,
+      "fields": [{ "pet_guid": "b" }, { "u32": 3238803165 }, { "actor_guid": "far_dummy" }]
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Grab 800477 Effect[2] applied before Ancestor death",
+      "actor": "far_dummy",
+      "metric": "aura_amount",
+      "spell": 800477,
+      "effect": 2,
+      "equals": 30,
+      "within_ms": 3000
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Enemy player kills Honored Ancestor 51265 while Grab 800477 is active",
+      "actor": "enemy",
+      "entry": 51265,
+      "radius": 40,
+      "kill": true
+    },
+    { "action": "wait", "ms": 200 },
+    {
+      "action": "assert",
+      "label": "SETUP: Honored Ancestor removed after death",
+      "actor": "b",
+      "metric": "pet_entry",
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "teleport",
+      "actor": "b",
+      "map": 0,
+      "x": -9604.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0,
+      "keep_combat": true
+    },
+    { "action": "wait", "ms": 200 },
+    {
+      "action": "assert",
+      "label": "SETUP: Grab 800477 Effect[2] remains 30 after Honored Ancestor dies",
+      "actor": "far_dummy",
+      "metric": "aura_amount",
+      "spell": 800477,
+      "effect": 2,
+      "equals": 30
+    },
+    {
+      "action": "snapshot",
+      "actor": "b",
+      "metric": "spell_damage_count",
+      "spell": 800838,
+      "target": "far_dummy",
+      "save_as": "breath_dead_pet_hits_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "b",
+      "metric": "spell_damage_total",
+      "spell": 800838,
+      "target": "far_dummy",
+      "critical": false,
+      "save_as": "breath_dead_pet_before"
+    },
+    { "action": "set_aura", "actor": "b", "spell": 806055, "stacks": 1 },
+    {
+      "action": "assert",
+      "label": "SETUP: Empty Tankard 806055 active before dead-pet Breath of The North",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 806055,
+      "equals": 1
+    },
+    { "action": "set_power", "actor": "b", "power": 3, "value": 100 },
+    { "action": "reset_cooldown", "actor": "b", "spell": 800838 },
+    { "action": "cast", "actor": "b", "spell": 800838, "ignore_gcd": true },
+    { "action": "wait", "ms": 600 },
+    {
+      "action": "assert",
+      "label": "SETUP: Breath of The North 800838 hit far_dummy after Honored Ancestor dies",
+      "actor": "b",
+      "metric": "spell_damage_count",
+      "spell": 800838,
+      "target": "far_dummy",
+      "relative_to": "breath_dead_pet_hits_before",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grab 800477 boosts Breath of The North 800838 by +30% after Honored Ancestor dies",
+      "actor": "b",
+      "metric": "spell_damage_total",
+      "spell": 800838,
+      "target": "far_dummy",
+      "critical": false,
+      "relative_to": "breath_dead_pet_before",
+      "ratio_to": "breath_base",
+      "min": 1.20,
+      "max": 1.40
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grab 800477 Effect[2] is consumed by Breath of The North 800838 after Ancestor death",
+      "actor": "far_dummy",
+      "metric": "aura_amount",
+      "spell": 800477,
+      "effect": 2,
+      "equals": 0
     }
   ]
 }

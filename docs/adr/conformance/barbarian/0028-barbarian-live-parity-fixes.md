@@ -69,12 +69,17 @@ A. Keep each fix minimal and anchored to the Ascension Live data:
   `AscensionBarbarianCompletion.cpp`. Skip `51265` for Barbarians in `AscensionSummonDamage.cpp` so level-up
   `InitStatsForLevel` does not overwrite owner-scaled attack power back to level-only.
 - Teach `800478 Crushing Blow` (`+0.22 * Pet_AP`), `800477 Grab` (Effect[2] converted to `SPELL_AURA_DUMMY` and
-  consumed for `+30%` on the next Keg Smash or Breath of the North, matching `player->GetPetGUID()` so it still applies
-  if the Ancestor dies during the 3 s debuff; `805809` primary splash keeps Effect[2] for `572331`), and
+  consumed for `+30%` on the next Keg Smash or Breath of the North, matching the Grab caster GUID stored in
+  `BarbarianGrabState` during `OnAuraApply` with a `player->GetPetGUID()` fallback so it still applies after
+  `Pet::Update` removes a slain Ancestor and clears `GetPetGUID()`; `805809` primary splash keeps Effect[2] for
+  `572331`), and
   `800476 Odyn's Guidance` through `creature_template_spell` in `zzzz_rev_20261220_01_barbarian_live_parity.sql`
   (native `SUMMON_PET` default spells), with default `800478` autocast enabled once when `CreatedFresh || PETSPELL_NEW`
   after `!pet->isBeingLoaded()` in `EnsureCrushingBlowAutocast` (`CreatedFresh` is recorded in `OnPetAddToWorld`
   because `Player::SummonPet` saves new pets and flips `PETSPELL_NEW` to `PETSPELL_UNCHANGED` before `OnSpellCast`).
+- Extend `keepsPetCooldowns` in `Spell::EffectSummonPet` (`src/server/game/Spells/SpellEffects.cpp:4328`) for
+  `CLASS_BARBARIAN` (matching Tinker `#10669`) so recalling `51265` with `804834 Ancestor's Call` preserves `Grab`
+  (`800477`) and `Odyn's Guidance` (`800476`) cooldowns.
 - Mirror `560530 Clanlord's Totem` onto `51265` via `Unit::AddAura` (avoiding `573255` Exhaustion and
   `SPELL_ATTR3_ONLY_ON_PLAYER` target filtering) when the Barbarian owner holds `560530`, syncing duration and
   Effect[0] amount so `560529` fires post-`DealDamage` through `aura_ascension_raid_damage_aura` and
@@ -99,10 +104,13 @@ A. Keep each fix minimal and anchored to the Ascension Live data:
   `barbarian-ale-god-king-minion-attribution.json`, `barbarian-ancestral-whirl-weapon-damage-15082.json`, and
   `coa-owned-creature-damage-metric-honored-ancestor.json` are updated to match the live-parity behavior, and
   `barbarian-live-parity.json` covers the new mechanics.
-- Both hunks in `src/server/game/Entities/Unit/Unit.cpp` and the skip in `src/server/coa/AscensionSummonDamage.cpp`
-  are strictly guarded by `player->getClass() == CLASS_BARBARIAN` and creature entry `51265` (1 finished class <= 4),
+- Both hunks in `src/server/game/Entities/Unit/Unit.cpp`, the skip in `src/server/coa/AscensionSummonDamage.cpp`,
+  and the `keepsPetCooldowns` check in `src/server/game/Spells/SpellEffects.cpp` are strictly guarded by
+  `CLASS_BARBARIAN` (and creature entry `51265` for the scaling/crit hooks; 1 finished class <= 4),
   so under rule 14.5 (ADR 1705) strict-necessity triage classifies this as Tier 1 (`--class 12 --short`), alongside
   proving the five updated Barbarian conformance behaviours.
 - Pending world SQL migration `data/sql/updates/pending_db_world/zzzz_rev_20261220_01_barbarian_live_parity.sql`
   sorts after `rev_20260908_06_barbarian_completion.sql` and replaces the Ale `spell_proc` rows via `DELETE` + `INSERT`
-  for self-contained idempotency on fresh databases.
+  for self-contained idempotency on fresh databases. Because `SUMMON_PET` persists template defaults into
+  `character_pet_spell`, reverting the pet kit would also require removing `800478`, `800477`, and `800476` from
+  `character_pet_spell` for affected pets.

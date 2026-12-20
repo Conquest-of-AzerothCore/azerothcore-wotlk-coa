@@ -4325,7 +4325,7 @@ void Spell::EffectSummonPet(SpellEffIndex effIndex)
     }
 
     Pet* OldSummon = owner->GetPet();
-    bool const keepsPetCooldowns = owner->getClass() == CLASS_TINKER;
+    bool const keepsPetCooldowns = owner->getClass() == CLASS_TINKER || owner->getClass() == CLASS_BARBARIAN;
 
     // if pet requested type already exist
     if (OldSummon)
