@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS `coa_zg_flex_loot_boss` (
   PRIMARY KEY (`CreatureEntry`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Zul''Gurub: bosses with extra Zandalar draws';
 
-DELETE FROM `coa_zg_flex_loot_boss`;
+DELETE FROM `coa_zg_flex_loot_boss` WHERE `CreatureEntry` IN (11380, 11382, 14507, 14509, 14510, 14515, 14517);
 INSERT INTO `coa_zg_flex_loot_boss` (`CreatureEntry`) VALUES
 (11380),
 (11382),
@@ -25,7 +25,20 @@ CREATE TABLE IF NOT EXISTS `coa_zg_flex_item_pool` (
   PRIMARY KEY (`RaidDifficulty`, `ItemEntry`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Zul''Gurub: Zandalar pieces for extra draws per raid difficulty';
 
-DELETE FROM `coa_zg_flex_item_pool`;
+DELETE FROM `coa_zg_flex_item_pool` WHERE (`RaidDifficulty`, `ItemEntry`) IN ((0, 19822), (0, 19823), (0, 19824),
+    (0, 19825), (0, 19826), (0, 19827), (0, 19828), (0, 19829), (0, 19830), (0, 19831), (0, 19832), (0, 19833),
+    (0, 19834), (0, 19835), (0, 19836), (0, 19838), (0, 19839), (0, 19840), (0, 19841), (0, 19842), (0, 19843),
+    (0, 19845), (0, 19846), (0, 19848), (0, 19849), (0, 20033), (0, 20034), (1, 319822), (1, 319823), (1, 319824),
+    (1, 319825), (1, 319826), (1, 319827), (1, 319828), (1, 319829), (1, 319830), (1, 319831), (1, 319832),
+    (1, 319833), (1, 319834), (1, 319835), (1, 319836), (1, 319838), (1, 319839), (1, 319840), (1, 319841),
+    (1, 319842), (1, 319843), (1, 319845), (1, 319846), (1, 319848), (1, 319849), (1, 320033), (1, 320034),
+    (2, 1319822), (2, 1319823), (2, 1319824), (2, 1319825), (2, 1319826), (2, 1319827), (2, 1319828), (2, 1319829),
+    (2, 1319830), (2, 1319831), (2, 1319832), (2, 1319833), (2, 1319834), (2, 1319835), (2, 1319836), (2, 1319838),
+    (2, 1319839), (2, 1319840), (2, 1319841), (2, 1319842), (2, 1319843), (2, 1319845), (2, 1319846), (2, 1319848),
+    (2, 1319849), (2, 1320033), (2, 1320034), (3, 219822), (3, 219823), (3, 219824), (3, 219825), (3, 219826),
+    (3, 219827), (3, 219828), (3, 219829), (3, 219830), (3, 219831), (3, 219832), (3, 219833), (3, 219834),
+    (3, 219835), (3, 219836), (3, 219838), (3, 219839), (3, 219840), (3, 219841), (3, 219842), (3, 219843),
+    (3, 219845), (3, 219846), (3, 219848), (3, 219849), (3, 220033), (3, 220034));
 INSERT INTO `coa_zg_flex_item_pool` (`RaidDifficulty`, `ItemEntry`) VALUES
 (0, 19822),
 (0, 19823),
@@ -142,7 +155,7 @@ CREATE TABLE IF NOT EXISTS `coa_zg_flex_item_count` (
   PRIMARY KEY (`MinPlayers`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Zul''Gurub: extra Zandalar draws per flex player-count band';
 
-DELETE FROM `coa_zg_flex_item_count`;
+DELETE FROM `coa_zg_flex_item_count` WHERE `MinPlayers` IN (15, 20);
 INSERT INTO `coa_zg_flex_item_count` (`MinPlayers`, `ExtraItems`) VALUES
 (15, 1),
 (20, 2);
