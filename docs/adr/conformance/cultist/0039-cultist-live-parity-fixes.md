@@ -37,8 +37,9 @@ underperform relative to Ascension live:
 4. **`500748` Blade of Yogg-Saron crits (Heretic, overperformance):**
    Archived live logs record `10,618` `500748` heals across `41` logs with **`0` critical heals** (`0.0%`).
    `ApplyContracts` cleared `SPELL_ATTR2_CANT_CRIT` on `500748` and left `AscensionInheritsPowerScaling` false.
-   As a single-spell trade-off, setting `AscensionInheritsPowerScaling = true` prevents double-dipping the
-   `35%`/`70%` derived Blade of the Empire share while leaving the smaller flat component unscaled by PvE/PvP Power.
+   Setting `AscensionInheritsPowerScaling = true` prevents double-dipping the derived `35%`/`70%` Blade of the Empire
+   share, while `ScaleFlatHealPower()` in `AscensionCultistEvents.cpp` preserves PvE/PvP Power scaling on the
+   independent flat/SP/AP heal component before combining it with the derived share.
 
 5. **Manifestation of Y'Shaarj (`397771`) casts `680769` instead of `681275` Void Drain (Dreadnought):**
    In archived live logs, `680769` (General of Y'shaarj, `1,005` heals across `2` logs, `0` crits) is cast by the
@@ -104,7 +105,10 @@ underperform relative to Ascension live:
 5. **`src/server/coa/AscensionCultistAuras.cpp` (`Apply`):**
    - Remove the spurious `570263` cast on `804153` Black Blood apply and remove the `SetCritChance` override on
      `520450`/`520497`.
-6. **`src/server/coa/AscensionCultistSummons.cpp` (`cultist_summon_damage::OnDamage`):**
+6. **`src/server/coa/AscensionCultistEvents.cpp` (`ScaleFlatHealPower`, `case 524887/525078`):**
+   - Apply PvE/PvP Power healing scaling (`PvePower::HealingMaps`/`HealingBasisPoints` and `PvpPower::HealingContext`)
+     only to the independent base/SP/AP flat heal component of `500748` before adding `derived`.
+7. **`src/server/coa/AscensionCultistSummons.cpp` (`cultist_summon_damage::OnDamage`):**
    - Replace `Copy(player, player, 680769, player->GetCreateHealth() / 20)` with `Cast(creature, player, 681275)`.
 
 No SQL, DBC, shared engine, or other-class files are changed.
@@ -117,7 +121,8 @@ No SQL, DBC, shared engine, or other-class files are changed.
 - `807083` Rift cleaves the primary target plus up to `8` enemies in its `54`-degree `8 yd` cone (up to `9` enemies
   total), and `806250` persists across misses.
 - Malevolence (`502241`) no longer emits spurious `570263` heals on `804153` apply.
-- `500748`, `520450`, and `520497` never critically strike, matching Ascension live.
+- `500748`, `520450`, and `520497` never critically strike, matching Ascension live; `500748`'s independent flat/SP/AP
+  component retains PvE/PvP Power healing scaling while its derived damage share avoids double-dipping.
 - Manifestation of Y'Shaarj (`397771`) heals its owner via `681275` Void Drain for exact `5%` base health per melee hit
   (unscaled by Herald `520326`, blocked by Vision of Doom `520498`).
 - Cultist summons benefit from the owner's `706908` Unrelenting Void stacks without double-dipping player spells.

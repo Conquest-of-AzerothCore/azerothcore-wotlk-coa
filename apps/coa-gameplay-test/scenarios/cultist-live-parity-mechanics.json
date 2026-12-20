@@ -10,9 +10,9 @@
     "(ratio in [1.08, 1.12]).",
     "4) Manifestation of Y'Shaarj 397771 casts 681275 Void Drain for exact 70 HP (5% base HP) even under active",
     "Herald of the Depths 520326, and Vision of Doom 520498 blocks 681275 healing on the Cultist.",
-    "5) On a separate cultist_miss actor without melee hit/expertise rating, Rift 806250 is preserved when Hammer",
-    "of Twilight 806830 misses (spell_mod_mutant hit -100%, Insanity 60 -> 20), then fires 807083 and consumes",
-    "806250 on the next landing Hammer hit."
+    "5) On a separate cultist_miss actor, Rift 806250 is preserved when Hammer of Twilight 806830 is blocked by",
+    "Divine Shield 642 on the dummy (0% RNG, Insanity 60 -> 20), then fires 807083 and consumes 806250 on the next",
+    "landing Hammer hit once Divine Shield is removed."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -37,7 +37,9 @@
       "race": 1,
       "class": 25,
       "level": 60,
-      "spell_hit_rating": 10000
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
     },
     {
       "id": "ally",
@@ -509,11 +511,19 @@
       "spell": 806830
     },
     {
-      "action": "spell_mod_mutant",
+      "action": "set_aura",
       "actor": "cultist_miss",
-      "spell": 806830,
-      "op": 16,
-      "percent": -100
+      "target": "dummy",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: dummy carries Divine Shield 642",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
     },
     {
       "action": "set_aura",
@@ -551,7 +561,7 @@
     },
     {
       "action": "assert",
-      "label": "SETUP: Hammer of Twilight missed under hit -100%",
+      "label": "SETUP: Hammer of Twilight blocked by Divine Shield 642",
       "actor": "cultist_miss",
       "metric": "spell_damage_count",
       "spell": 806830,
@@ -560,7 +570,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: Rift 806250 is preserved when Hammer of Twilight misses",
+      "label": "DISCRIMINATING: Rift 806250 is preserved when Hammer of Twilight is blocked",
       "actor": "cultist_miss",
       "metric": "aura",
       "spell": 806250,
@@ -568,7 +578,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: Rift 807083 does not fire on missed Hammer of Twilight",
+      "label": "DISCRIMINATING: Rift 807083 does not fire on blocked Hammer of Twilight",
       "actor": "cultist_miss",
       "metric": "spell_damage_count",
       "spell": 807083,
@@ -577,7 +587,7 @@
     },
     {
       "action": "assert",
-      "label": "Insanity was spent (60 -> 20) on missed Hammer of Twilight",
+      "label": "Insanity was spent (60 -> 20) on blocked Hammer of Twilight",
       "actor": "cultist_miss",
       "metric": "aura_stacks",
       "spell": 500706,
@@ -586,15 +596,16 @@
     {
       "action": "set_aura",
       "actor": "cultist_miss",
-      "spell": 100523,
+      "target": "dummy",
+      "spell": 642,
       "stacks": 0
     },
     {
-      "action": "spell_mod_mutant",
+      "action": "set_aura",
       "actor": "cultist_miss",
-      "spell": 806830,
-      "op": 16,
-      "percent": 100
+      "target": "dummy",
+      "spell": 22856,
+      "stacks": 1
     },
     {
       "action": "set_aura",

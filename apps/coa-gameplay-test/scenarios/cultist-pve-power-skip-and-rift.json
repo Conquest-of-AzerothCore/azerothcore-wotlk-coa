@@ -9,7 +9,9 @@
     "2) End-to-end geared Rift 806250 -> Hammer of Twilight 806830 -> 807083 cleaves all 3 frontal dummies within",
     "8 yd in one cast and deals 80% of Hammer damage ([0.78, 0.82], rejecting 0.894 PvE Power double-dip).",
     "3) End-to-end geared Vision of Doom 520388 -> Horrorbolt 800416 -> 520450 deals 100% of Horrorbolt damage",
-    "([0.98, 1.02], rejecting 1.117 PvE Power double-dip)."
+    "([0.98, 1.02], rejecting 1.117 PvE Power double-dip).",
+    "4) End-to-end geared Blade of Yogg-Saron Rank 2 (525078 -> 502122 -> 500748) at +20000 SP and +234 PvE Power",
+    "scales only the independent flat heal component by +4.68% while leaving the 70% derived share unscaled."
   ],
   "timeout_ms": 90000,
   "location": {
@@ -26,6 +28,16 @@
       "race": 1,
       "class": 25,
       "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "cultist_yogg",
+      "race": 1,
+      "class": 25,
+      "level": 60,
+      "spell_power": 20000,
       "spell_hit_rating": 10000,
       "melee_hit_rating": 10000,
       "expertise_rating": 10000
@@ -66,6 +78,15 @@
       "level": 60,
       "health": 5000000,
       "distance": 15,
+      "stationary": true
+    },
+    {
+      "id": "dummy_yogg",
+      "owner": "cultist_yogg",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 3,
       "stationary": true
     }
   ],
@@ -439,6 +460,204 @@
       "ratio_to": "horrorbolt_dmg",
       "min": 0.98,
       "max": 1.02
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 2531
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 2531,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "cultist_yogg",
+      "skill": 172,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "cultist_yogg",
+      "spell": 9078
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 24601
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 24603
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 24599
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 24597
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 24602
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 24598
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 24604
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 24600
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 24601,
+      "slot": 0
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 24603,
+      "slot": 2
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 24599,
+      "slot": 4
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 24597,
+      "slot": 5
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 24602,
+      "slot": 6
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 24598,
+      "slot": 7
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 24604,
+      "slot": 8
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 24600,
+      "slot": 9
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist_yogg",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist_yogg",
+      "spell": 984954,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist_yogg",
+      "target": "dummy_yogg",
+      "spell": 22856,
+      "stacks": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "cultist_yogg",
+      "value": 500,
+      "maximum": 20000
+    },
+    {
+      "action": "learn",
+      "actor": "cultist_yogg",
+      "spell": 525078
+    },
+    {
+      "action": "learn",
+      "actor": "cultist_yogg",
+      "spell": 502122
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "cast",
+      "actor": "cultist_yogg",
+      "spell": 502122,
+      "target": "dummy_yogg",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Blade of the Empire 502122 hit dummy_yogg",
+      "actor": "cultist_yogg",
+      "metric": "spell_damage_count",
+      "spell": 502122,
+      "target": "dummy_yogg",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "cultist_yogg",
+      "metric": "spell_damage_total",
+      "spell": 502122,
+      "target": "dummy_yogg",
+      "save_as": "blade_dmg"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Blade of Yogg-Saron 500748 healed cultist_yogg once",
+      "actor": "cultist_yogg",
+      "metric": "spell_heal_count",
+      "spell": 500748,
+      "target": "cultist_yogg",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 500748 scales only its flat heal component by PvE Power",
+      "actor": "cultist_yogg",
+      "metric": "spell_heal_total",
+      "spell": 500748,
+      "target": "cultist_yogg",
+      "ratio_to": "blade_dmg",
+      "min": 1.73,
+      "max": 1.78
     }
   ]
 }
