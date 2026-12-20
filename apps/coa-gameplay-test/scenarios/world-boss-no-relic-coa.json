@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "name": "World bosses: no relic drops on a Conquest of Azeroth realm",
+  "contract": [
+    "Item 1550 (Idol of the Ferocious) is a relic. Added to Setis' loot at 100 %, it is offered on no",
+    "Conquest of Azeroth realm (CoA.ClassModel coa), because world bosses drop no relics there, and it is offered",
+    "on any other class model."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": -7867.0,
+    "y": 1329.0,
+    "z": -7.3
+  },
+  "class_model": "coa",
+  "creature_loot_rows": [
+    {
+      "entry": 64600,
+      "item": 1550
+    }
+  ],
+  "players": [
+    {
+      "id": "raider",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "raider",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 880,
+      "x": -8098.0,
+      "y": 1668.0,
+      "z": 12.9
+    },
+    {
+      "action": "assert",
+      "label": "The player stands in Setis' map",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 880,
+      "within_ms": 8000
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 64600,
+      "as": "setis",
+      "distance": 4
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 64600,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Setis dies",
+      "actor": "setis",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 20000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "raider",
+      "target": "setis"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: his epic item still drops",
+      "actor": "raider",
+      "metric": "loot_count",
+      "quality": 4,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no relic is offered on a Conquest of Azeroth realm",
+      "actor": "raider",
+      "metric": "loot_offered_item_count",
+      "item": 1550,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "raider"
+    }
+  ]
+}

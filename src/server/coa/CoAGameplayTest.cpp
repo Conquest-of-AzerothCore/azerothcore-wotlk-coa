@@ -9,6 +9,7 @@
 #include "ArenaTeam.h"
 #include "ArenaTeamMgr.h"
 #include "AscensionBattlegroundCatchUp.h"
+#include "AscensionWorldBossLoot.h"
 #include "AscensionBattlegroundCombat.h"
 #include "AscensionCacheRewards.h"
 #include "AscensionClassTuningConfig.h"
@@ -725,6 +726,94 @@ private:
     }
 
     std::map<ServerConfigs, bool> _original;
+};
+
+class CreatureLootRows
+{
+public:
+    explicit CreatureLootRows(boost::property_tree::ptree const& rows)
+    {
+        for (auto const& [key, row] : rows)
+        {
+            uint32 const entry = row.get<uint32>("entry");
+            uint32 const item = row.get<uint32>("item");
+            Require(sObjectMgr->GetItemTemplate(item), "Unknown loot row item");
+            Require(!WorldDatabase.Query("SELECT 1 FROM `creature_loot_template` WHERE `Entry` = {} AND `Item` = {}",
+                entry, item), "The loot row already exists");
+            _rows.emplace_back(entry, item);
+        }
+        try
+        {
+            WorldDatabaseTransaction trans = WorldDatabase.BeginTransaction();
+            for (auto const& [entry, item] : _rows)
+                trans->Append("INSERT INTO `creature_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, "
+                    "`QuestRequired`, `LootMode`, `GroupId`, `MinCount`, `MaxCount`) "
+                    "VALUES ({}, {}, 0, 100, 0, 1, 0, 1, 1)", entry, item);
+            WorldDatabase.DirectCommitTransaction(trans);
+            for (auto const& [entry, item] : _rows)
+                Require(bool(WorldDatabase.Query("SELECT 1 FROM `creature_loot_template` "
+                    "WHERE `Entry` = {} AND `Item` = {}", entry, item)), "The loot row was not written");
+            Reload();
+        }
+        catch (...)
+        {
+            Remove();
+            throw;
+        }
+    }
+
+    CreatureLootRows(CreatureLootRows const&) = delete;
+    CreatureLootRows& operator=(CreatureLootRows const&) = delete;
+
+    ~CreatureLootRows()
+    {
+        Remove();
+        try
+        {
+            Reload();
+        }
+        catch (std::exception const& error)
+        {
+            LOG_ERROR("coa.gameplay_test", "Could not restore creature loot: {}", error.what());
+        }
+    }
+
+private:
+    void Remove()
+    {
+        for (auto const& [entry, item] : _rows)
+            WorldDatabase.DirectExecute("DELETE FROM `creature_loot_template` WHERE `Entry` = {} AND `Item` = {}",
+                entry, item);
+    }
+
+    static void Reload()
+    {
+        std::string output;
+        Require(RunConsoleCommand("reload creature_loot_template", output),
+            "Could not reload creature loot");
+    }
+
+    std::vector<std::pair<uint32, uint32>> _rows;
+};
+
+class ClassModelConfig
+{
+public:
+    explicit ClassModelConfig(std::string model)
+        : _original(AscensionWorldBossLoot::SetClassModelOverride(std::move(model)))
+    {
+    }
+
+    ClassModelConfig(ClassModelConfig const&) = delete;
+    ClassModelConfig& operator=(ClassModelConfig const&) = delete;
+
+    ~ClassModelConfig()
+    {
+        AscensionWorldBossLoot::SetClassModelOverride(_original);
+    }
+
+private:
+    std::string _original;
 };
 
 class ChatLogConfig
@@ -3017,6 +3106,10 @@ public:
         }
         if (auto twoSide = _scenario.get_child_optional("two_side"))
             _twoSide.emplace(*twoSide);
+        if (auto classModel = _scenario.get_optional<std::string>("class_model"))
+            _classModel.emplace(*classModel);
+        if (auto lootRows = _scenario.get_child_optional("creature_loot_rows"))
+            _creatureLootRows.emplace(*lootRows);
         if (_scenario.get<bool>("chat_log", false))
         {
             auto const maxPending = _scenario.get_optional<uint32>("chat_log_max_pending");
@@ -3410,6 +3503,7 @@ public:
 
     bool Dismiss(bool leaveGroups)
     {
+        _creatureLootRows.reset();
         if (EncounterActive())
         {
             TimelineRecorder::End();
@@ -11584,6 +11678,8 @@ private:
     std::optional<PtrCharacterCopy::TestOverride> _ptrCharacterCopy;
     std::optional<AscensionVanityOwnership::TestOverride> _vanityOwnership;
     std::optional<TwoSideConfig> _twoSide;
+    std::optional<ClassModelConfig> _classModel;
+    std::optional<CreatureLootRows> _creatureLootRows;
     std::optional<ChatLogConfig> _chatLog;
     std::optional<AscensionPingConfig::TestOverride> _pingConfig;
     std::optional<BattlegroundKillXpConfig> _battlegroundKillXp;
