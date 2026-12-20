@@ -29313,8 +29313,9 @@
       ],
       "metric": "spell_heal_total",
       "fields": {
-        "spell": 680769,
-        "target": "caster"
+        "spell": 681275,
+        "target": "caster",
+        "caster_entry": 397771
       },
       "before_expected": 0,
       "expected": 70,
@@ -29329,10 +29330,10 @@
         "ratio": 70.0,
         "tolerance": 1.0,
         "least": 1,
-        "source": "681275 $s1 = 5% of base health (Spell.dbc); AscensionCultistSummons.cpp:352-353 heals caster via 680769 for player->GetCreateHealth() / 20 (level-60 Cultist basehp 1418 / 20 = 70 HP) per Manifestation 397771 melee hit"
+        "source": "681275 $s1 = 5% of base health (Spell.dbc); AscensionCultistSummons.cpp casts 681275 Void Drain from Manifestation 397771 onto its owner (TARGET_UNIT_MASTER, EffectAscensionRestoreBaseHealthPct: CalculatePct(1418, 5) = 70 HP) per melee hit, with CANT_CRIT, IGNORE_CASTER_MODIFIERS, IGNORE_DAMAGE_TAKEN_MODIFIERS, AscensionInheritsResolvedAmount and AscensionInheritsPowerScaling"
       },
       "void_on_cast_failure": true,
-      "observe_source": "681275 Effect[0] BasePoints 4 + DieSides 1 = 5% ($681275s1 = 5; Spell.dbc). AscensionCultistSummons.cpp:309-313,352-353: Manifestation 397771 melee-attacks the enemy and heals caster via 680769 (CultistCopies, CANT_CRIT, IGNORE_CASTER_MODIFIERS) for GetCreateHealth() / 20 = 1418 / 20 = 70 HP per hit. Control (before 681425): 0 heals; treatment: owned_creature_damage_count(397771) >= 1 and spell_heal_total(680769) / owned_creature_damage_count(397771) == 70.0 within 1.0. Reference search 2026-11-25: coa-history 681275 has 848 heals (mean 129 across levels); coabuildhub older snapshot had 2%, installed Spell.dbc 5% governs (G-9)."
+      "observe_source": "681275 Effect[0] BasePoints 4 + DieSides 1 = 5% ($681275s1 = 5; Spell.dbc). AscensionCultistSummons.cpp casts 681275 Void Drain from Manifestation 397771 to owner (Cultist ADR 0039; Ascension live: 2,653 heals across 43 logs, 0 crits), restoring 5% of base health (1418 -> 70 HP) per hit. Control (before 681425): 0 heals; treatment: owned_creature_damage_count(397771) >= 1 and spell_heal_total(681275) / owned_creature_damage_count(397771) == 70.0 within 1.0."
     },
     {
       "spell": 560715,
@@ -29454,8 +29455,9 @@
       },
       "metric": "spell_heal_total",
       "fields": {
-        "spell": 680769,
-        "target": "caster"
+        "spell": 681275,
+        "target": "caster",
+        "caster_entry": 397771
       },
       "before_expected": 0,
       "expected": 70,
@@ -29470,10 +29472,10 @@
         "ratio": 70.0,
         "tolerance": 1.0,
         "least": 1,
-        "source": "Dark Calling 560715 heals caster via 680769 for player->GetCreateHealth() / 20 (5% of level-60 Cultist basehp 1418 = 70 HP) per Manifestation 397771 hit (AscensionCultistSummons.cpp:352-353)"
+        "source": "Dark Calling 560715 casts 681275 Void Drain from Manifestation 397771 onto its owner (TARGET_UNIT_MASTER, 5% of level-60 Cultist basehp 1418 = 70 HP) per hit (AscensionCultistSummons.cpp)"
       },
       "void_on_cast_failure": true,
-      "observe_source": "Dark Calling 560715 Manifestations 397771 attack striker and heal caster via 680769 for GetCreateHealth() / 20 = 70 HP per hit (AscensionCultistSummons.cpp:309-313,352-353). Control (before 560715): 0 heals; treatment: owned_creature_damage_count(397771) >= 1 and spell_heal_total(680769) / owned_creature_damage_count(397771) == 70.0 within 1.0. Reference search 2026-11-25: coabuildhub older snapshot had 2%, installed Spell.dbc 5% governs (G-9)."
+      "observe_source": "Dark Calling 560715 Manifestations 397771 attack striker and cast 681275 Void Drain onto owner (Cultist ADR 0039; Ascension live: 2,653 heals across 43 logs, 0 crits) for 5% of base health (1418 -> 70 HP) per hit. Control (before 560715): 0 heals; treatment: owned_creature_damage_count(397771) >= 1 and spell_heal_total(681275) / owned_creature_damage_count(397771) == 70.0 within 1.0."
     },
     {
       "spell": 560715,
@@ -43278,7 +43280,7 @@
     },
     {
       "spell": 520388,
-      "name": "Vision of Doom (520450 damage: 0/20 crits at 0% spell crit control, >=1/20 crits at >=100% spell crit)",
+      "name": "Vision of Doom (520450 damage: 0/20 crits at 0% and 0/20 crits at >=100% spell crit, matching live)",
       "kind": "metric_delta",
       "variant": "damage_can_crit",
       "label_suffix": "damage_can_crit",
@@ -43407,18 +43409,17 @@
         "critical": true
       },
       "before_expected": 0,
-      "expected": 1,
-      "after_at_least": 1,
+      "expected": 0,
       "tolerance": 0,
       "wait_ms": 5500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Sized crit-enablement proof for 520450 Vision of Doom under D-38 (presence of crits, no crit rate asserted; AscensionCultistContracts.cpp:61-65 clears SPELL_ATTR2_CANT_CRIT; AscensionCultistAuras.cpp:77-79 copies Shadow spell crit chance). Both phases cast 520388 and fire 5 Horrorbolt 800416 casts (3600 ms apart > 3000 ms ICD) at dummy (4 yd) surrounded by 3 area_dummies at 5, 6, 7 yd (all <= 3 yd <= 5 yd radius), producing 5 x 4 = 20 landed 520450 ticks per phase (verified 20 -> 40 via ally_arm). Control (before phase, 16255=-100, Shadow spell_crit_chance read <= -85% = 0% effective): 0/20 critical strikes (excludes a fixed 50% crit mutant with P = 0.5^20 = 9.5e-7 per run, 9.1e-13 per pair; excludes a 20% mutant with P = 0.8^40 = 0.013% <= 0.1% per pair). Treatment (after phase, +984954 e1=+220, Shadow spell_crit_chance read >= 115% >= 100% effective): at least 1 critical strike (0% false-negative residual at 100% crit; a CANT_CRIT mutant gives 0 and alerts). Reference search 2026-11-25: coabuildhub 520388 matches Spell.dbc verbatim.",
+      "observe_source": "Cultist ADR 0039 (matching Ascension live: 520450 has 0/591 crits across 12 logs): AscensionCultistContracts.cpp keeps SPELL_ATTR2_CANT_CRIT and sets AscensionInheritsPowerScaling = true on 520450, and AscensionCultistAuras.cpp no longer copies Shadow spell crit chance onto the tick aura. Both phases cast 520388 and fire 5 Horrorbolt 800416 casts (3600 ms apart > 3000 ms ICD) at dummy (4 yd) surrounded by 3 area_dummies at 5, 6, 7 yd, producing 5 x 4 = 20 landed 520450 ticks per phase (verified 20 -> 40 via ally_arm). Both control (Shadow crit <= -85%) and treatment (Shadow crit >= 115%) produce 0 critical strikes.",
       "area_sum": true
     },
     {
       "spell": 520388,
-      "name": "Vision of Doom (520497 healing: 0/20 crits at 0% spell crit control, >=1/20 crits at >=100% spell crit)",
+      "name": "Vision of Doom (520497 healing: 0/20 crits at 0% and 0/20 crits at >=100% spell crit, matching live)",
       "kind": "metric_delta",
       "variant": "heal_can_crit",
       "label_suffix": "heal_can_crit",
@@ -43534,13 +43535,12 @@
         "critical": true
       },
       "before_expected": 0,
-      "expected": 1,
-      "after_at_least": 1,
+      "expected": 0,
       "tolerance": 0,
       "wait_ms": 5800,
       "expire_ms": 3500,
       "void_on_cast_failure": true,
-      "observe_source": "Sized crit-enablement proof for 520497 Vision of Doom under D-38 (presence of crits, no crit rate asserted; AscensionCultistContracts.cpp:61-65 clears SPELL_ATTR2_CANT_CRIT; AscensionCultistAuras.cpp:77-79 copies Shadow spell crit chance). Both phases cast 520388 and cast 4 Eldritch Mending 574325 heals (3600 ms apart > 3000 ms ICD; total mana 40% + 4x20% = 120% of 1512 = 1815 <= 2000) on injured caster (2000/100000 HP) grouped with 4 injured allies (ally..ally4 at 0 yd <= 5 yd), producing 4 x 5 = 20 landed 520497 ticks per phase (verified 20 -> 40 via ally_arm). Control (before phase, 16255=-100, Shadow spell_crit_chance read <= -85% = 0% effective): 0/20 critical heals (excludes a fixed 50% crit mutant with P = 0.5^20 = 9.5e-7 per run, 9.1e-13 per pair; excludes a 20% mutant with P = 0.8^40 = 0.013% <= 0.1% per pair). Treatment (after phase, +984954 e1=+220, Shadow spell_crit_chance read >= 115% >= 100% effective): at least 1 critical heal (0% false-negative residual at 100% crit; a CANT_CRIT mutant gives 0 and alerts). Reference search 2026-11-25: coabuildhub 520388 matches Spell.dbc verbatim."
+      "observe_source": "Cultist ADR 0039 (matching Ascension live: 520497 has 0/784 crits across 11 logs): AscensionCultistContracts.cpp keeps SPELL_ATTR2_CANT_CRIT and sets AscensionInheritsPowerScaling = true on 520497, and AscensionCultistAuras.cpp no longer copies Shadow spell crit chance onto the tick aura. Both phases cast 520388 and cast 4 Eldritch Mending 574325 heals (3600 ms apart > 3000 ms ICD) on injured caster grouped with 4 injured allies within 5 yd, producing 4 x 5 = 20 landed 520497 ticks per phase (verified 20 -> 40 via ally_arm). Both control (Shadow crit <= -85%) and treatment (Shadow crit >= 115%) produce 0 critical heals."
     },
     {
       "spell": 301068,
@@ -50432,7 +50432,7 @@
     },
     {
       "spell": 801153,
-      "name": "Tentacle of C'Thun (seeks enemy and deals 75 Shadow damage per tick at reference stats)",
+      "name": "Tentacle of C'Thun (seeks enemy and deals 2x live Shadow damage per tick at reference stats)",
       "kind": "metric_delta",
       "variant": "damage_base",
       "label_suffix": "damage_base",
@@ -50495,16 +50495,16 @@
         "caster_entry": 50272
       },
       "before_expected": 0,
-      "expected": 84,
+      "expected": 168,
       "tolerance": 1,
       "wait_ms": 2200,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 804999 bp=64+die=1 = 65 + 0.03*AP(376)=11.28 -> 75..76 raw; 50272 uses SummonProperties 63 (SUMMON_TYPE_TOTEM, AscensionCultistSummons.cpp:50-51) so Unit::SpellPctDamageModsDone (Unit.cpp:9371-9374) inherits owner Cultist tuning aura 887013 (+12%): floor(75 * 1.12) = 84 (tol 1). Precondition fixture [30321, 1, dummy, dummy] (Demonic Resilience e2 aura 179 SPELL_AURA_MOD_ATTACKER_SPELL_CRIT_CHANCE -6% on dummy) eliminates 50272 base 5% spell crit."
+      "observe_source": "Cultist ADR 0039 (matching Ascension live: 804999 deals ~1.8x-2.0x the unscaled formula across 15,276 hits in 60 logs from level 18 to 60 while 573311 matches 1.0x): AscensionCultistContracts.cpp doubles (65 * ScalingBase(level) + 0.08*SP + 0.03*AP) on 804999 from entry 50272. At level 60 naked (AP 376): 2 * (64.18 + 11.28) * 1.12 (887013) = 168 (tol 1). Precondition fixture [30321, 1, dummy, dummy] eliminates 50272 base 5% spell crit."
     },
     {
       "spell": 801153,
-      "name": "Tentacle of C'Thun (damage scales with +2000 SP: 235 per tick)",
+      "name": "Tentacle of C'Thun (damage scales with +2000 SP, 2x live multiplier)",
       "kind": "metric_delta",
       "variant": "damage_sp",
       "label_suffix": "damage_sp",
@@ -50571,16 +50571,16 @@
         "caster_entry": 50272
       },
       "before_expected": 0,
-      "expected": 263,
+      "expected": 526,
       "tolerance": 1,
       "wait_ms": 2200,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "SP contrast for Tentacle of C'Thun 801153 -> 804999 (+0.08*SP, AscensionCultistData.h:113): at +2000 SP adds +160 -> 235 raw; 50272 inherits owner 887013 (+12%, Unit.cpp:9371-9374) -> floor(235.28 * 1.12) = 263 (tol 1). Precondition fixture [30321, 1, dummy, dummy] (Demonic Resilience e2 aura 179 SPELL_AURA_MOD_ATTACKER_SPELL_CRIT_CHANCE -6% on dummy) eliminates 50272 base 5% spell crit."
+      "observe_source": "SP contrast for Tentacle of C'Thun 801153 -> 804999 with Cultist ADR 0039 2.0x live multiplier: 2 * (64.18 + 11.28 + 0.08 * 2000) * 1.12 (887013) = 526 (tol 1). Precondition fixture [30321, 1, dummy, dummy] eliminates 50272 base 5% spell crit."
     },
     {
       "spell": 801153,
-      "name": "Tentacle of C'Thun (damage scales with +2000 AP: 135 per tick)",
+      "name": "Tentacle of C'Thun (damage scales with +2000 AP, 2x live multiplier)",
       "kind": "metric_delta",
       "variant": "damage_ap",
       "label_suffix": "damage_ap",
@@ -50644,12 +50644,12 @@
         "caster_entry": 50272
       },
       "before_expected": 0,
-      "expected": 151,
+      "expected": 302,
       "tolerance": 1,
       "wait_ms": 2200,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "AP contrast for Tentacle of C'Thun 801153 -> 804999 (+0.03*AP, AscensionCultistData.h:113): at +2000 AP adds +60 -> 135 raw; 50272 inherits owner 887013 (+12%, Unit.cpp:9371-9374) -> floor(135.28 * 1.12) = 151 (tol 1). Precondition fixture [30321, 1, dummy, dummy] (Demonic Resilience e2 aura 179 SPELL_AURA_MOD_ATTACKER_SPELL_CRIT_CHANCE -6% on dummy) eliminates 50272 base 5% spell crit."
+      "observe_source": "AP contrast for Tentacle of C'Thun 801153 -> 804999 with Cultist ADR 0039 2.0x live multiplier: 2 * (64.18 + 11.28 + 0.03 * 2000) * 1.12 (887013) = 302 (tol 1). Precondition fixture [30321, 1, dummy, dummy] eliminates 50272 base 5% spell crit."
     },
     {
       "spell": 801153,
