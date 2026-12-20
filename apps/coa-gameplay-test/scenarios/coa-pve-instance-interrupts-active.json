@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Layer 2 PvE-instance interrupts work inside Ragefire Chasm (map 389)",
-  "contract": "Inside a PvE dungeon instance (Ragefire Chasm, map 389), verifies all seven Layer 2 interrupt rules against non-CC-immune dummy 36, silence/fear-immune boss fixture 16800, and interrupt-immune fixture 32386 channeling Evocation 12051. Covers auto-grant and spec reconciliation for Starcaller Halt 805432 (specs 100/44/43 grant, 45 removes; Moon Guard 100 with passive 92132 keeps 24s cooldown instead of 14s), Primalist Cave In 500615 (specs 60/58 grant without Earthshaping 680441, 59 removes), Bloodmage Aneurysm 806099 (specs 99/27/25 grant without heal 520860, 26 removes), Reaper Ghastly Screech 807721 (90s capped to 25s on 16800, uncapped on 32386), Starcaller Warden Halt 807741 (120s capped to 24s on 16800, uncapped on 32386), Felsworn Whispers of the Pit 805235 (60s capped to 25s on both non-fear-immune 36 and fear-immune 16800, uncapped on 32386, and 30s with Eternal Cries 704608 capped to 25s), Templar Interdict 560116 (interrupts 36 and silence-immune 16800 and caps 120s+Patience 712678 to 25s, uncapped on 32386), and Guardian Shield of Denial 707704 (30s capped to 20s on 36 and once-per-cast across two chained targets, uncapped on 32386).",
+  "contract": "Inside a PvE dungeon instance (Ragefire Chasm, map 389), verifies all seven Layer 2 interrupt rules against non-CC-immune dummy 36, silence/fear-immune boss fixture 16800, and interrupt-immune fixture 32386 channeling Evocation 12051. Covers auto-grant and spec reconciliation for Starcaller Halt 805432 (specs 100/44/43 grant, 45 removes; Moon Guard 100 with passive 92132 keeps 24s cooldown instead of 14s), Primalist Cave In 500615 (specs 60/58 grant without Earthshaping 680441, 59 removes), Bloodmage Aneurysm 806099 (specs 99/27/25 grant without heal 520860, 26 removes), Reaper Ghastly Screech 807721 (90s capped to 25s on 16800, uncapped on 32386), Starcaller Warden Halt 807741 (120s capped to 24s on 16800, uncapped on 32386), Felsworn Whispers of the Pit 805235 (60s capped to 25s on both non-fear-immune 36 and fear-immune 16800, uncapped on 32386, and 30s with Eternal Cries 704608 capped to 25s), Templar Interdict 560116 (interrupts 36 and silence-immune 16800 and caps 120s+Patience 712678 to 25s, uncapped on 32386), and Guardian Shield of Denial 707704 (30s capped to 20s on 36 and once-per-cast across two chained targets, uncapped on 32386). Casters hold spell penetration aura 823764 to neutralize CoA.MonsterResistance binary resists for deterministic assertions.",
   "timeout_ms": 180000,
   "location": {
     "map": 389,
@@ -47,6 +47,7 @@
     { "action": "set_money", "actor": "bm", "value": 1000000 },
 
     { "action": "specialization", "actor": "star_mg", "id": 100 },
+    { "action": "set_aura", "label": "Neutralize CoA.MonsterResistance on star_mg", "actor": "star_mg", "spell": 823764, "stacks": 1 },
     { "action": "assert", "label": "Moon Guard learns 805432", "actor": "star_mg", "metric": "knows_spell", "spell": 805432, "equals": 1 },
     { "action": "assert", "label": "SETUP: Moon Guard has passive 92132", "actor": "star_mg", "metric": "knows_spell", "spell": 92132, "equals": 1 },
     { "action": "cast", "actor": "smg_a", "spell": 12051 },
@@ -65,6 +66,7 @@
 
     { "action": "specialization", "actor": "star_w", "id": 45 },
     { "action": "learn", "actor": "star_w", "spell": 807741 },
+    { "action": "set_aura", "label": "Neutralize CoA.MonsterResistance on star_w", "actor": "star_w", "spell": 823764, "stacks": 1 },
     { "action": "cast", "actor": "sw_a", "spell": 12051 },
     { "action": "wait", "ms": 300 },
     { "action": "cast", "actor": "star_w", "spell": 807741, "destination_unit": "sw_a" },
@@ -78,6 +80,7 @@
     { "action": "assert", "label": "Warden Halt does not cap cooldown on interrupt-immune sw_b", "actor": "star_w", "metric": "cooldown_ms", "spell": 807741, "min": 115000 },
 
     { "action": "specialization", "actor": "prim", "id": 60 },
+    { "action": "set_aura", "label": "Neutralize CoA.MonsterResistance on prim", "actor": "prim", "spell": 823764, "stacks": 1 },
     { "action": "assert", "label": "Mountain King learns Cave In 500615", "actor": "prim", "metric": "knows_spell", "spell": 500615, "equals": 1 },
     { "action": "cast", "actor": "prim_a", "spell": 12051 },
     { "action": "wait", "ms": 300 },
@@ -86,6 +89,7 @@
     { "action": "assert", "label": "Mountain King Cave In interrupts prim_a in RFC", "actor": "prim_a", "metric": "casting", "equals": 0 },
     { "action": "assert", "label": "Mountain King Cave In grants no Earthshaping", "actor": "prim", "metric": "aura", "spell": 680441, "equals": 0 },
     { "action": "specialization", "actor": "prim", "id": 58 },
+    { "action": "set_aura", "label": "Neutralize CoA.MonsterResistance on prim", "actor": "prim", "spell": 823764, "stacks": 1 },
     { "action": "assert", "label": "Grovekeeper keeps Cave In 500615", "actor": "prim", "metric": "knows_spell", "spell": 500615, "equals": 1 },
     { "action": "reset_cooldown", "actor": "prim", "spell": 500615 },
     { "action": "cast", "actor": "prim_a", "spell": 12051 },
@@ -98,6 +102,7 @@
     { "action": "assert", "label": "Wildwalker removes Cave In 500615", "actor": "prim", "metric": "knows_spell", "spell": 500615, "equals": 0 },
 
     { "action": "specialization", "actor": "bm", "id": 99 },
+    { "action": "set_aura", "label": "Neutralize CoA.MonsterResistance on bm", "actor": "bm", "spell": 823764, "stacks": 1 },
     { "action": "assert", "label": "Eternal learns Aneurysm 806099", "actor": "bm", "metric": "knows_spell", "spell": 806099, "equals": 1 },
     { "action": "set_aura", "actor": "bm", "spell": 10040, "stacks": 20 },
     { "action": "assert", "label": "SETUP: Bloodmage max HP raised", "actor": "bm", "metric": "max_health", "min": 200000, "within_ms": 3000 },
@@ -116,6 +121,7 @@
     { "action": "assert", "label": "Sanguine without CA 29628 removes Aneurysm 806099", "actor": "bm", "metric": "knows_spell", "spell": 806099, "equals": 0 },
 
     { "action": "learn", "actor": "reaper", "spell": 807721 },
+    { "action": "set_aura", "label": "Neutralize CoA.MonsterResistance on reaper", "actor": "reaper", "spell": 823764, "stacks": 1 },
     { "action": "set_power", "actor": "reaper", "power": 6, "value": 1000 },
     { "action": "cast", "actor": "reap_b", "spell": 12051 },
     { "action": "wait", "ms": 300 },
@@ -132,6 +138,7 @@
     { "action": "assert", "label": "Ghastly Screech caps 90s to 25s on reap_a", "actor": "reaper", "metric": "cooldown_ms", "spell": 807721, "min": 23000, "max": 25500 },
 
     { "action": "learn", "actor": "fel", "spell": 805235 },
+    { "action": "set_aura", "label": "Neutralize CoA.MonsterResistance on fel", "actor": "fel", "spell": 823764, "stacks": 1 },
     { "action": "cast", "actor": "fel_a", "spell": 12051 },
     { "action": "wait", "ms": 300 },
     { "action": "cast", "actor": "fel", "spell": 805235, "destination_unit": "fel_a" },

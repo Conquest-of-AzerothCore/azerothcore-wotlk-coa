@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Layer 2 PvE-instance interrupts cause zero gameplay change in open world (map 530)",
-  "contract": "Outside PvE instances (open world map 530), every Layer 2 change must be strictly inactive: auto-granted Starcaller Halt 805432 (Moon Guard 100), Primalist Cave In 500615 (Mountain King 60 and Grovekeeper 58), and Bloodmage Aneurysm 806099 (Eternal 99) are refused with SPELL_FAILED_NOT_HERE (60), leaving targets channeling and cooldown at 0. Existing interrupts retain full cooldowns: Reaper Ghastly Screech 807721 >= 85000 ms, Starcaller Warden Halt 807741 >= 115000 ms, Felsworn Whispers of the Pit 805235 >= 55000 ms, Templar Interdict 560116 does not interrupt silence-immune 16800 and stays >= 115000 ms on both 16800 and 36, and Guardian Shield of Denial 707704 stays >= 28000 ms.",
+  "contract": "Outside PvE instances (open world map 530), every Layer 2 change must be strictly inactive: auto-granted Starcaller Halt 805432 (Moon Guard 100), Primalist Cave In 500615 (Mountain King 60 and Grovekeeper 58), and Bloodmage Aneurysm 806099 (Eternal 99) are refused with SPELL_FAILED_NOT_HERE (60), leaving targets channeling and cooldown at 0. Existing interrupts retain full cooldowns: Reaper Ghastly Screech 807721 >= 85000 ms, Starcaller Warden Halt 807741 >= 115000 ms, Felsworn Whispers of the Pit 805235 >= 55000 ms, Templar Interdict 560116 does not interrupt silence-immune 16800 and stays >= 115000 ms on both 16800 and 36, and Guardian Shield of Denial 707704 stays >= 28000 ms. Casters hold spell penetration aura 823764 to neutralize CoA.MonsterResistance binary resists for deterministic assertions.",
   "timeout_ms": 180000,
   "location": {
     "map": 530,
@@ -65,6 +65,7 @@
     { "action": "assert", "label": "bm_a keeps channeling", "actor": "bm_a", "metric": "casting", "equals": 1 },
 
     { "action": "learn", "actor": "reaper", "spell": 807721 },
+    { "action": "set_aura", "label": "Neutralize CoA.MonsterResistance on reaper", "actor": "reaper", "spell": 823764, "stacks": 1 },
     { "action": "set_power", "actor": "reaper", "power": 6, "value": 1000 },
     { "action": "cast", "actor": "reap_a", "spell": 12051 },
     { "action": "wait", "ms": 300 },
@@ -74,6 +75,7 @@
 
     { "action": "specialization", "actor": "star_w", "id": 45 },
     { "action": "learn", "actor": "star_w", "spell": 807741 },
+    { "action": "set_aura", "label": "Neutralize CoA.MonsterResistance on star_w", "actor": "star_w", "spell": 823764, "stacks": 1 },
     { "action": "cast", "actor": "sw_a", "spell": 12051 },
     { "action": "wait", "ms": 300 },
     { "action": "cast", "actor": "star_w", "spell": 807741, "destination_unit": "sw_a" },
@@ -81,6 +83,7 @@
     { "action": "assert", "label": "Warden Halt keeps 120s cooldown in open world", "actor": "star_w", "metric": "cooldown_ms", "spell": 807741, "min": 115000 },
 
     { "action": "learn", "actor": "fel", "spell": 805235 },
+    { "action": "set_aura", "label": "Neutralize CoA.MonsterResistance on fel", "actor": "fel", "spell": 823764, "stacks": 1 },
     { "action": "cast", "actor": "fel_a", "spell": 12051 },
     { "action": "wait", "ms": 300 },
     { "action": "cast", "actor": "fel", "spell": 805235, "destination_unit": "fel_a" },
