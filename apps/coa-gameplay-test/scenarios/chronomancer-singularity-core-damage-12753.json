@@ -1,25 +1,16 @@
 {
   "schema": 1,
-  "name": "Chronomancer: Singularity Core deals 50% Ranged Weapon Damage plus unhalved 2 + 0.25*SP + 0.12*RAP Arcane damage (#12753)",
+  "name": "Chronomancer: Singularity Core deals 50% Ranged Weapon Damage with no flat SP or RAP bonus (#12753)",
   "contract": [
-    "Singularity Core 804438 states: Empower your Wand attacks to deal an additional $804437s2% (50%) Ranged Weapon",
-    "Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} (2 + 0.25*SP + 0.12*RAP) additional Arcane damage.",
-    "804437 uses Effect 0 SPELL_EFFECT_NORMALIZED_WEAPON_DMG (BP=1, Die=1 -> 2) and Effect 1",
-    "SPELL_EFFECT_WEAPON_PERCENT_DAMAGE (BP=49, Die=1 -> 50%) with DmgClass RANGED and SchoolMask ARCANE.",
-    "Previously 804437 had no SP/RAP scaling (EffectWeaponDmg skips spell_bonus_data) and lacked",
-    "AscensionFlatAfterWeaponPercent, halving Effect 0's flat bonus under Effect 1's 50% weapon percent.",
+    "Ascension live parity (Chronomancer ADR 0050): Singularity Core 804437 deals 50% normalized ranged weapon",
+    "damage (Effect 0 BP=1, Die=1 -> 2; Effect 1 50%) with DmgClass RANGED and SchoolMask ARCANE, and no flat",
+    "SP or RAP scaling term. Previously chronomancer_time_scaling added sp * 0.25 + rap * 0.12 and",
+    "AscensionFlatAfterWeaponPercent kept it unhalved.",
     "Three identical level-60 Chronomancers equip Fire Wand 5069 (9-17 dmg) and trigger 804437 five times via",
-    "Artificer's Wand 561064 against a level-55 Harvest Golem. CoA.MonsterResistance (Enable=1, PerLevel=1,",
-    "PerPercent=5) together with Destiny Weaver open-world scaling (view level 56) otherwise gives the golem",
-    "56 Arcane resistance (11.2% average partial resist in 10% discrete steps in Unit::CalcAbsorbResist), which",
-    "pulls the 5-hit sp_plus mean to ~101.4 (below 104) and rap_plus mean to ~207.9 (below 224). All three",
-    "actors therefore hold beeg spellpen 823764 (e0 aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE -9998 across magic",
-    "schools 126, permanent; e1 is SpellFamilyName 33 only and cannot affect Chronomancer family 28), and setup",
-    "checks assert spell_resist_chance == 0 on Arcane (school 6) and spell_resist_total == 0 on every 804437",
-    "arm: base (0 SP, base RAP <= 80 -> 12-16, band 6-32), sp_plus (+400 SP -> +100 unhalved -> 112-116, band",
-    "104-136), and rap_plus (+1000 RAP -> +100 from 50% normalized ranged weapon damage plus +120 unhalved",
-    "tooltip RAP bonus = +220 -> 232-236, band 224-256). Pre-fix (~14 / ~14 / ~114), halved flat (~11 / ~61 /",
-    "~171), and doubled coefficients all fall outside these disjoint bounds."
+    "Artificer's Wand 561064 against a level-55 Harvest Golem with beeg spellpen 823764 neutralizing Arcane",
+    "resistance: base (0 SP, base RAP <= 80 -> band 6-32), sp_plus (+400 SP -> 0 SP scaling -> band 6-32,",
+    "rejecting the old 104-136 flat SP term), and rap_plus (+1000 RAP -> +100 from 50% normalized ranged",
+    "weapon damage only -> band 104-136, rejecting the old 224-256 flat RAP term)."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -92,7 +83,7 @@
     { "action": "assert", "label": "SETUP: no sp_plus 804437 hit was partially resisted", "actor": "sp_plus", "metric": "spell_resist_total", "spell": 804437, "target": "dummy", "equals": 0 },
     { "action": "assert", "label": "SETUP: sp_plus recorded at least one non-crit 804437 hit", "actor": "sp_plus", "metric": "spell_damage_count", "spell": 804437, "target": "dummy", "critical": false, "min": 1 },
     { "action": "snapshot", "actor": "sp_plus", "metric": "spell_damage_count", "spell": 804437, "target": "dummy", "critical": false, "save_as": "sp_cnt" },
-    { "action": "assert", "label": "DISCRIMINATING: +400 SP adds +100 unhalved Arcane damage (average in [104, 136])", "actor": "sp_plus", "metric": "spell_damage_total", "spell": 804437, "target": "dummy", "critical": false, "ratio_to": "sp_cnt", "min": 104, "max": 136 },
+    { "action": "assert", "label": "DISCRIMINATING: +400 SP adds 0 Arcane damage (average in [6, 32])", "actor": "sp_plus", "metric": "spell_damage_total", "spell": 804437, "target": "dummy", "critical": false, "ratio_to": "sp_cnt", "min": 6, "max": 32 },
 
     { "action": "learn", "actor": "rap_plus", "spell": 804438 },
     { "action": "learn", "actor": "rap_plus", "spell": 561064 },
@@ -112,6 +103,6 @@
     { "action": "assert", "label": "SETUP: no rap_plus 804437 hit was partially resisted", "actor": "rap_plus", "metric": "spell_resist_total", "spell": 804437, "target": "dummy", "equals": 0 },
     { "action": "assert", "label": "SETUP: rap_plus recorded at least one non-crit 804437 hit", "actor": "rap_plus", "metric": "spell_damage_count", "spell": 804437, "target": "dummy", "critical": false, "min": 1 },
     { "action": "snapshot", "actor": "rap_plus", "metric": "spell_damage_count", "spell": 804437, "target": "dummy", "critical": false, "save_as": "rap_cnt" },
-    { "action": "assert", "label": "DISCRIMINATING: +1000 RAP adds +220 total damage (average in [224, 256])", "actor": "rap_plus", "metric": "spell_damage_total", "spell": 804437, "target": "dummy", "critical": false, "ratio_to": "rap_cnt", "min": 224, "max": 256 }
+    { "action": "assert", "label": "DISCRIMINATING: +1000 RAP adds +100 normalized weapon damage only (average in [104, 136])", "actor": "rap_plus", "metric": "spell_damage_total", "spell": 804437, "target": "dummy", "critical": false, "ratio_to": "rap_cnt", "min": 104, "max": 136 }
   ]
 }
