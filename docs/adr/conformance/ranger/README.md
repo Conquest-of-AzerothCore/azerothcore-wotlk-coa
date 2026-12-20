@@ -52,6 +52,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0046](0046-barbed-quills-ranged-attack-power-from-live-logs.md) | Barbed Quills bleed ranged attack power calibrated on live logs | accepted; amended by 0048 |
 | [0047](0047-horns-follow-the-cross-class-support-buff-categories.md) | Horn of War and Horn of Alacrity follow the cross-class support buff categories | accepted |
 | [0048](0048-ranger-client-texts-valid-dot-formulas.md) | Client spell descriptions use valid DoT expressions without o1 | accepted; client text only (amends 0043, 0045, 0046) |
+| [0049](0049-ranger-live-parity-fixes.md) | Ranger live-parity fixes across Archery, Farstrider, and Brigand | accepted |
 
 ## Count of record
 

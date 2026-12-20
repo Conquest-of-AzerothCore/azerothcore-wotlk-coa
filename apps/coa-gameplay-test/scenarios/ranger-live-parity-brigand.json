@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "name": "Ranger Brigand live parity: Assault drops legacy Assaulted trigger and Wild Strike off-hand scales by rank",
+  "contract": [
+    "Verifies Ranger ADR 0049 Brigand fixes:",
+    "1) Assault 503103 below 20% health never triggers legacy Assaulted 582828 or Focus refund 583275, never",
+    "   adds spurious melee crit taken on the target, and spends its full 55 Focus cost (100 -> 45).",
+    "2) Dual-wielding level-60 Wild Strike rank 10 (501732, +319 flat bonus) deals substantially more off-hand",
+    "   560962 damage than rank 1 (800083, +3 flat bonus) with identical weapons and stats."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
+  "players": [
+    {
+      "id": "brigand",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "brigand_r1",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "exec_dummy",
+      "owner": "brigand",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "r10_dummy",
+      "owner": "brigand",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "r1_dummy",
+      "owner": "brigand_r1",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login settle", "ms": 4000 },
+    { "action": "learn", "actor": "brigand", "spell": 201 },
+    { "action": "learn", "actor": "brigand_r1", "spell": 201 },
+    { "action": "add_item", "actor": "brigand", "item": 25, "count": 2 },
+    { "action": "equip", "actor": "brigand", "item": 25, "slot": 15 },
+    { "action": "equip", "actor": "brigand", "item": 25, "slot": 16 },
+    { "action": "add_item", "actor": "brigand_r1", "item": 25, "count": 2 },
+    { "action": "equip", "actor": "brigand_r1", "item": 25, "slot": 15 },
+    { "action": "equip", "actor": "brigand_r1", "item": 25, "slot": 16 },
+    { "action": "learn", "actor": "brigand", "spell": 503103 },
+    { "action": "learn", "actor": "brigand", "spell": 501732 },
+    { "action": "learn", "actor": "brigand_r1", "spell": 800083 },
+    { "action": "set_aura", "actor": "brigand", "target": "exec_dummy", "spell": 1003260, "stacks": 1 },
+    { "action": "set_aura", "actor": "brigand", "target": "exec_dummy", "spell": 984584, "stacks": 1 },
+    { "action": "set_aura", "actor": "brigand", "target": "r10_dummy", "spell": 1003260, "stacks": 1 },
+    { "action": "set_aura", "actor": "brigand", "target": "r10_dummy", "spell": 984584, "stacks": 1 },
+    { "action": "set_aura", "actor": "brigand_r1", "target": "r1_dummy", "spell": 1003260, "stacks": 1 },
+    { "action": "set_aura", "actor": "brigand_r1", "target": "r1_dummy", "spell": 984584, "stacks": 1 },
+    { "action": "set_health_pct", "actor": "brigand", "target": "exec_dummy", "pct": 10 },
+    { "action": "snapshot", "actor": "brigand", "metric": "spell_damage_count", "spell": 503103, "target": "exec_dummy", "save_as": "assault_before" },
+    { "action": "snapshot", "actor": "brigand", "metric": "spell_damage_count", "spell": 582828, "target": "exec_dummy", "save_as": "assaulted_dmg_before" },
+    { "action": "snapshot", "actor": "brigand", "metric": "melee_crit_taken_chance", "target": "exec_dummy", "save_as": "crit_taken_before" },
+    { "action": "set_power", "actor": "brigand", "power": 2, "value": 100 },
+    { "action": "set_aura", "actor": "brigand", "spell": 804329, "stacks": 1 },
+    { "action": "cast", "label": "Phase 1: Assault below 20% health", "actor": "brigand", "spell": 503103, "target": "exec_dummy" },
+    {
+      "action": "assert",
+      "label": "SETUP: Assault 503103 landed once",
+      "actor": "brigand",
+      "metric": "spell_damage_count",
+      "spell": 503103,
+      "target": "exec_dummy",
+      "relative_to": "assault_before",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Assault spends full 55 Focus without 583275 refund",
+      "actor": "brigand",
+      "metric": "power",
+      "power": 2,
+      "max": 55
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: legacy Assaulted 582828 deals no damage",
+      "actor": "brigand",
+      "metric": "spell_damage_count",
+      "spell": 582828,
+      "target": "exec_dummy",
+      "relative_to": "assaulted_dmg_before",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: legacy Assaulted 582828 aura is absent on target",
+      "actor": "exec_dummy",
+      "metric": "aura",
+      "spell": 582828,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: target melee crit taken chance is unchanged",
+      "actor": "brigand",
+      "metric": "melee_crit_taken_chance",
+      "target": "exec_dummy",
+      "relative_to": "crit_taken_before",
+      "equals": 0
+    },
+    { "action": "wait", "label": "Clear GCD before Wild Strike", "ms": 1600 },
+    { "action": "snapshot", "actor": "brigand", "metric": "spell_damage_total", "spell": 560962, "target": "r10_dummy", "save_as": "r10_oh_before" },
+    { "action": "snapshot", "actor": "brigand", "metric": "spell_damage_count", "spell": 560962, "target": "r10_dummy", "save_as": "r10_oh_cnt_before" },
+    { "action": "snapshot", "actor": "brigand_r1", "metric": "spell_damage_total", "spell": 560962, "target": "r1_dummy", "save_as": "r1_oh_before" },
+    { "action": "snapshot", "actor": "brigand_r1", "metric": "spell_damage_count", "spell": 560962, "target": "r1_dummy", "save_as": "r1_oh_cnt_before" },
+    { "action": "set_power", "actor": "brigand", "power": 2, "value": 100 },
+    { "action": "set_power", "actor": "brigand_r1", "power": 2, "value": 100 },
+    { "action": "cast", "label": "Phase 2: Wild Strike rank 10", "actor": "brigand", "spell": 501732, "target": "r10_dummy" },
+    { "action": "cast", "label": "Phase 2: Wild Strike rank 1", "actor": "brigand_r1", "spell": 800083, "target": "r1_dummy" },
+    {
+      "action": "assert",
+      "label": "SETUP: rank 10 off-hand hit landed",
+      "actor": "brigand",
+      "metric": "spell_damage_count",
+      "spell": 560962,
+      "target": "r10_dummy",
+      "relative_to": "r10_oh_cnt_before",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: rank 1 off-hand hit landed",
+      "actor": "brigand_r1",
+      "metric": "spell_damage_count",
+      "spell": 560962,
+      "target": "r1_dummy",
+      "relative_to": "r1_oh_cnt_before",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "snapshot", "actor": "brigand_r1", "metric": "spell_damage_total", "spell": 560962, "target": "r1_dummy", "relative_to": "r1_oh_before", "save_as": "r1_oh_dmg" },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: rank 10 off-hand deals substantially more than rank 1 off-hand",
+      "actor": "brigand",
+      "metric": "spell_damage_total",
+      "spell": 560962,
+      "target": "r10_dummy",
+      "relative_to": "r10_oh_before",
+      "ratio_to": "r1_oh_dmg",
+      "min": 2.0
+    }
+  ]
+}

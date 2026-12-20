@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "a525fb63b900ad2f13fb269eec95055b73da829ae81de6cb1487219a4e2206cc",
+        "manifest.json": "ad6cd2fb831a7f8887b075af5058f0c5be4c3fb51bbc35c717a0c477b55d7129",
         "scenarios/conformance-ranger-behaviour-300460-metric-delta-periodic-crit.json": "297f0e9d1e9475b171b2a723b7d72e4037f4e5d3a96ce1e3fe8b953ff790ba21",
         "scenarios/conformance-ranger-behaviour-300700-metric-delta-auto-shot-capped.json": "dbd6d5dfdde4682e056c9c825c983daa3aa585274554370d17c9313e1078ec06",
         "scenarios/conformance-ranger-behaviour-300700-metric-delta-auto-shot-extended.json": "8e6501270de379eedc77d9a2d0c1d789ad8529dc62353b4d27a308f29dc1d472",
@@ -457,7 +457,7 @@
         "scenarios/conformance-ranger-behaviour-570737-flat-chance-rate-peck-rate-part-7.json": "ff9b4b13d89d0110124fdce76290b492f9618979133715c5e7bd42d1288ff6c7",
         "scenarios/conformance-ranger-behaviour-570737-flat-chance-rate-peck-rate-part-8.json": "1f33492d5f1122ed427118249188af49bb918096bd9b6cf27fb0aa95f505a54e",
         "scenarios/conformance-ranger-behaviour-570737-flat-chance-rate-peck-rate-part-9.json": "97ea05a4da90cca6e5f43691de49d747783b049eac002791bd01944e4ad291e4",
-        "scenarios/conformance-ranger-behaviour-570737-metric-delta-peck-chain.json": "08d3940923eac51d8ef01a713012d463e83b2041642f007084887992d9f3071a",
+        "scenarios/conformance-ranger-behaviour-570737-metric-delta-peck-chain.json": "adcfc31f28552e91308de4ca7d87e29553851c4e559b92260d40e3cadff6151f",
         "scenarios/conformance-ranger-behaviour-572113-hit-ratio-rap-part-1.json": "22dcd192430ad7765b36b9b2782e2e3510e494da338bf6468db706f25c91f1e8",
         "scenarios/conformance-ranger-behaviour-572113-hit-ratio-rap-part-2.json": "a79927f00a356ea2e5153111a08faebd5e01ce3adeac51c2657627d49fd48e57",
         "scenarios/conformance-ranger-behaviour-572113-hit-ratio-stacks-five-part-1.json": "4b36485fbdac4098a37cbff57ddcfbf9827107d335941c7ea257da1118fd4cd3",

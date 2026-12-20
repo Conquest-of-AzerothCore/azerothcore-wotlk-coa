@@ -21701,7 +21701,8 @@
       "metric": "spell_damage_count",
       "fields": {
         "spell": 570749,
-        "target": "dummy"
+        "target": "dummy",
+        "caster_entry": 50393
       },
       "before_expected": 0,
       "expected": 4,
@@ -21709,7 +21710,7 @@
       "wait_ms": 8000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Pecking 570737 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190), aura 42 on Pecking 570749 (SCHOOL_DAMAGE, TargetA 6 enemy target, EffectChainTarget[0] 3, DmgClass 2 melee, $570749x = 3). Chain: Spell::SearchChainTargets (Spell.cpp:2204-2300) takes a jump radius of 10 yd for DmgClass melee, keeps the targets in the front half-circle of the caster (the defensive War Falcon facing +x) and each jump takes the closest remaining candidate to the last target struck. The roll is forced with the ADR 0588 mutant (SPELLMOD_CHANCE_OF_SUCCESS +1000% on 570737; Aura::CalcProcChance applies the spell-mod owner of the aura caster, the summon's owner player), an effect claim, never a rate: peck_rate holds the 25%. Falcon Diving 807119 summons a defensive War Falcon 50393 (setup_only_after: the talent is learned at the start, the before phase summons nothing) and Quick Shot 572732 at the dummy (10 yd on +x) sends it onto dummy, facing +x toward the placed dummies at 11.5, 13.0 and 14.5 yd. Every Pecking strikes dummy at 10 yd, jumps to 11.5 yd and then to 13.0 yd (1.5 yd steps, nearest first); the 14.5 yd dummy is the fourth candidate inside the 10 yd jump radius and is never struck (read 0). The before phase has no falcon: 0 everywhere."
+      "observe_source": "Pecking 570737 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190), aura 42 on Pecking 570749 (SCHOOL_DAMAGE, TargetA 6 enemy target, EffectChainTarget[0] 3, DmgClass 2 melee, $570749x = 3). Chain: Spell::SearchChainTargets (Spell.cpp:2204-2300) takes a jump radius of 10 yd for DmgClass melee, keeps the targets in the front half-circle of the caster (the defensive War Falcon facing +x) and each jump takes the closest remaining candidate to the last target struck. The roll is forced with the ADR 0588 mutant (SPELLMOD_CHANCE_OF_SUCCESS +1000% on 570737; Aura::CalcProcChance applies the spell-mod owner of the aura caster, the summon's owner player), an effect claim, never a rate: peck_rate holds the 25%. Falcon Diving 807119 summons a defensive War Falcon 50393 (setup_only_after: the talent is learned at the start, the before phase summons nothing) and Quick Shot 572732 at the dummy (10 yd on +x) sends it onto dummy, facing +x toward the placed dummies at 11.5, 13.0 and 14.5 yd. Per Ranger ADR 0049, aura_ascension_ranger_pecking casts 570749 with originalCaster set to the attacking pet's GUID so damage is attributed to caster_entry 50393 (matching live logs) rather than the owner player. Every Pecking strikes dummy at 10 yd, jumps to 11.5 yd and then to 13.0 yd (1.5 yd steps, nearest first); the 14.5 yd dummy is the fourth candidate inside the 10 yd jump radius and is never struck (read 0). The before phase has no falcon: 0 everywhere."
     },
     {
       "spell": 705053,

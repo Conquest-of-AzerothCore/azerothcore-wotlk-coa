@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "name": "Ranger Farstrider live parity: companion AP scaling, Falcon Rush, Dragonhawk kit, and Pecking attribution",
+  "contract": [
+    "Verifies Ranger ADR 0049 Farstrider fixes:",
+    "1) War Falcon 50393 casts Falcon Rush 800295 on summon (via 800247), and both 50393 and Dragonhawk 52393",
+    "   scale melee damage up when owner gains +1000 AP (10031), with 52393 hitting harder than 50393.",
+    "2) Dragonhawk 52393 grants 681394 presence (+1 Focus/sec) and procs Dragonhawk Strike 705895 (via 803504).",
+    "3) Pecking 570737 procs 570749 attributed to caster_entry 50393 (0 attributed to player), scales with owner",
+    "   AP, and does not proc off Falcon Rush 800295 before the first white swing."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
+  "players": [
+    {
+      "id": "fs",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "fs",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 10,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login settle", "ms": 4000 },
+    { "action": "learn", "actor": "fs", "spell": 807119 },
+    { "action": "learn", "actor": "fs", "spell": 573058 },
+    { "action": "learn", "actor": "fs", "spell": 572732 },
+    { "action": "set_aura", "actor": "fs", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "fs", "target": "dummy", "spell": 984584, "stacks": 1 },
+    { "action": "set_aura", "actor": "fs", "target": "dummy", "spell": 1003260, "stacks": 1 },
+    { "action": "spell_mod_mutant", "actor": "fs", "spell": 803504, "op": 18, "percent": 1000 },
+    { "action": "snapshot", "actor": "fs", "metric": "spell_damage_count", "spell": 800295, "caster_entry": 50393, "target": "dummy", "save_as": "fr_before" },
+    { "action": "cast", "label": "Phase 1: summon War Falcon 50393 at dummy", "actor": "fs", "spell": 807119, "target": "dummy" },
+    {
+      "action": "assert",
+      "label": "SETUP: War Falcon 50393 summoned",
+      "actor": "fs",
+      "metric": "owned_creature_count",
+      "entry": 50393,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: War Falcon 50393 casts Falcon Rush 800295 on summon",
+      "actor": "fs",
+      "metric": "spell_damage_count",
+      "spell": 800295,
+      "caster_entry": 50393,
+      "target": "dummy",
+      "relative_to": "fr_before",
+      "min": 1,
+      "within_ms": 3000
+    },
+    { "action": "snapshot", "actor": "fs", "metric": "owned_creature_weapon_damage_min", "entry": 50393, "save_as": "wf_min_base" },
+    { "action": "wait", "label": "Clear GCD before Dragonhawk summon", "ms": 1600 },
+    { "action": "snapshot", "actor": "fs", "metric": "spell_damage_count", "spell": 705895, "caster_entry": 52393, "target": "dummy", "save_as": "dh_strike_before" },
+    { "action": "cast", "label": "Phase 2: summon Dragonhawk 52393", "actor": "fs", "spell": 573058, "target": "dummy" },
+    {
+      "action": "assert",
+      "label": "SETUP: Dragonhawk 52393 summoned",
+      "actor": "fs",
+      "metric": "owned_creature_count",
+      "entry": 52393,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Dragonhawk 52393 grants 681394 presence aura on owner",
+      "actor": "fs",
+      "metric": "aura",
+      "spell": 681394,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "snapshot", "actor": "fs", "metric": "owned_creature_weapon_damage_min", "entry": 52393, "save_as": "dh_min_base" },
+    { "action": "set_aura", "actor": "fs", "spell": 10031, "stacks": 1 },
+    { "action": "wait", "label": "Allow 500 ms companion stat sync", "ms": 900 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: War Falcon min damage scales up with owner +1000 AP",
+      "actor": "fs",
+      "metric": "owned_creature_weapon_damage_min",
+      "entry": 50393,
+      "ratio_to": "wf_min_base",
+      "min": 1.25
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Dragonhawk min damage scales up with owner +1000 AP",
+      "actor": "fs",
+      "metric": "owned_creature_weapon_damage_min",
+      "entry": 52393,
+      "ratio_to": "dh_min_base",
+      "min": 1.30
+    },
+    { "action": "snapshot", "actor": "fs", "metric": "owned_creature_weapon_damage_min", "entry": 50393, "save_as": "wf_min_after" },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Dragonhawk scales higher than War Falcon",
+      "actor": "fs",
+      "metric": "owned_creature_weapon_damage_min",
+      "entry": 52393,
+      "ratio_to": "wf_min_after",
+      "min": 1.03
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Dragonhawk procs Dragonhawk Strike 705895 via 803504",
+      "actor": "fs",
+      "metric": "spell_damage_count",
+      "spell": 705895,
+      "caster_entry": 52393,
+      "target": "dummy",
+      "relative_to": "dh_strike_before",
+      "min": 1,
+      "within_ms": 6000
+    },
+    { "action": "wait", "label": "Wait for prior War Falcon and Dragonhawk to expire before Pecking check", "ms": 15500 },
+    { "action": "learn", "actor": "fs", "spell": 570737 },
+    { "action": "spell_mod_mutant", "actor": "fs", "spell": 570737, "op": 18, "percent": 1000 },
+    { "action": "snapshot", "actor": "fs", "metric": "spell_damage_count", "spell": 800295, "caster_entry": 50393, "target": "dummy", "save_as": "fr_p3_before" },
+    { "action": "snapshot", "actor": "fs", "metric": "pet_melee_hits", "entry": 50393, "save_as": "melee_p3_before" },
+    { "action": "snapshot", "actor": "fs", "metric": "spell_damage_count", "spell": 570749, "target": "dummy", "save_as": "peck_player_before" },
+    { "action": "snapshot", "actor": "fs", "metric": "spell_damage_count", "spell": 570749, "caster_entry": 50393, "target": "dummy", "save_as": "peck_pet_before" },
+    { "action": "reset_cooldown", "actor": "fs", "spell": 807119 },
+    { "action": "cast", "label": "Phase 3: summon War Falcon with Pecking forced", "actor": "fs", "spell": 807119, "target": "dummy" },
+    {
+      "action": "assert",
+      "label": "SETUP: Phase 3 Falcon Rush 800295 landed",
+      "actor": "fs",
+      "metric": "spell_damage_count",
+      "spell": 800295,
+      "caster_entry": 50393,
+      "target": "dummy",
+      "relative_to": "fr_p3_before",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: War Falcon has not landed a melee swing yet",
+      "actor": "fs",
+      "metric": "pet_melee_hits",
+      "entry": 50393,
+      "relative_to": "melee_p3_before",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Pecking 570749 does not proc off Falcon Rush 800295",
+      "actor": "fs",
+      "metric": "spell_damage_count",
+      "spell": 570749,
+      "caster_entry": 50393,
+      "target": "dummy",
+      "relative_to": "peck_pet_before",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Pecking 570749 is attributed to War Falcon 50393",
+      "actor": "fs",
+      "metric": "spell_damage_count",
+      "spell": 570749,
+      "caster_entry": 50393,
+      "target": "dummy",
+      "relative_to": "peck_pet_before",
+      "min": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Pecking 570749 scales above flat 100 with owner AP",
+      "actor": "fs",
+      "metric": "spell_damage_min",
+      "spell": 570749,
+      "caster_entry": 50393,
+      "target": "dummy",
+      "min": 140
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Pecking 570749 is never attributed to the Ranger player",
+      "actor": "fs",
+      "metric": "spell_damage_count",
+      "spell": 570749,
+      "target": "dummy",
+      "relative_to": "peck_player_before",
+      "equals": 0
+    }
+  ]
+}
