@@ -8295,8 +8295,10 @@ private:
             {
                 uint32 cache = step.get<uint32>("cache");
                 std::string table = step.get<std::string>("table", "prestigious");
-                Require(table == "callboard" || table == "prestigious" || table == "loot",
+                Require(table == "callboard" || table == "prestigious" || table == "loot" || table == "fire_lord",
                     "Unknown cache reward table");
+                Require(table != "fire_lord" || cache == 2400040,
+                    "The fire_lord table holds Cache of the Fire Lord only");
                 uint32 const reference = step.get<uint32>("reference", 0);
                 std::string key = table + ":" + std::to_string(cache) + ":" + std::to_string(reference);
                 auto found = pools.find(key);
@@ -8307,6 +8309,8 @@ private:
                     std::string query = reference
                         ? "SELECT `Item` FROM `reference_loot_template` WHERE `Reference` = 0 AND `Entry` = " +
                             std::to_string(reference)
+                        : table == "fire_lord"
+                        ? std::string("SELECT `ItemEntry` FROM `coa_mc_fire_lord_cache_pool`")
                         : table == "loot"
                         ? "SELECT `Item` FROM `item_loot_template` WHERE `Reference` = 0 AND `Entry` = " + entry +
                             " UNION SELECT `r`.`Item` FROM `reference_loot_template` `r` JOIN `item_loot_template` `i`"
