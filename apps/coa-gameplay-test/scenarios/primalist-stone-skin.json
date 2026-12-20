@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Primalist Stone Skin parry damage and bleed immunity",
-  "contract": "Issue #3649: the displayed parry percentage is the Geode/Seismic damage bonus, one for one (15% parry means 15% more damage). Check real native direct/periodic calculations, live rating changes, unaffected ability controls, bleed-only immunity and removal. Damage ratios are independently checked by check_primalist_final.py stone-skin.",
+  "contract": "Issue #3649 / Primalist ADR 0032: Stone Skin grants 0.65% Geode/Seismic damage per point of parry rating (CR_PARRY) and ignores flat parry-chance auras (e.g. Primal Guardian 503716). Check real native direct/periodic calculations, live rating changes, unaffected ability controls, bleed-only immunity and removal. Damage ratios are independently checked by check_primalist_final.py stone-skin.",
   "players": [
     {
       "id": "primalist",
@@ -270,6 +270,13 @@
     {
       "action": "snapshot",
       "actor": "primalist",
+      "metric": "combat_rating",
+      "rating": 3,
+      "save_as": "active_rating"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
       "metric": "spell_damage_done",
       "spell": 803138,
       "target": "target",
@@ -450,6 +457,13 @@
     {
       "action": "snapshot",
       "actor": "primalist",
+      "metric": "combat_rating",
+      "rating": 3,
+      "save_as": "rating_rating"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
       "metric": "spell_damage_done",
       "spell": 803138,
       "target": "target",
@@ -606,6 +620,61 @@
       "periodic": false,
       "effect": 0,
       "save_as": "rating_302590_0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 503716,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "parry_chance",
+      "save_as": "flat_parry"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "combat_rating",
+      "rating": 3,
+      "save_as": "flat_rating"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 803138,
+      "target": "target",
+      "periodic": false,
+      "effect": 0,
+      "save_as": "flat_803138_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 804002,
+      "target": "target",
+      "periodic": false,
+      "effect": 0,
+      "save_as": "flat_804002_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 300693,
+      "target": "target",
+      "periodic": false,
+      "effect": 0,
+      "save_as": "flat_300693_0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 503716,
+      "stacks": 0
     },
     {
       "action": "unlearn",

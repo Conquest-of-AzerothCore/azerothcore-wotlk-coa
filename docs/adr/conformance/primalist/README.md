@@ -38,6 +38,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0029](0029-owner-ruling-primalist-thrown-weapons-and-no-shields.md) | Owner ruling: Primalists equip thrown weapons and no shields | accepted |
 | [0030](0030-owner-ruling-dreamway-exit-ignored-by-monsters.md) | Owner ruling: monsters ignore a Dreamway traveller for 20 seconds | accepted |
 | [0031](0031-owner-ruling-grovekeeper-live-parity.md) | Owner ruling: Grovekeeper Primalist live-parity damage and support fixes | accepted, supersedes 0003 (500693) and 0004 (520412) |
+| [0032](0032-primalist-live-parity-wildwalker-mountain-king-geomancy.md) | Primalist live-parity fixes for Wildwalker, Mountain King, and Geomancy | accepted, supersedes 0011 (680442) and 0031 (520412 dot_bonus only) |
 
 ## Count of record
 

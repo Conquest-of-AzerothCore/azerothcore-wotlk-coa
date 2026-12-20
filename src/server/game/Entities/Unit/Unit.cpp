@@ -167,6 +167,7 @@ static bool UsesPrimalistNatureSpellPower(SpellInfo const* spellProto, uint8 eff
     switch (spellProto->GetFirstRankSpell()->Id)
     {
         case 680442: // Seismic Tremor
+            return (effIndex == EFFECT_0 && direct && magic) || (effIndex == EFFECT_1 && periodic && magic);
         case 680448: // Stoneshard
         case 681119: // Terrasurge
         case 681130: // Mountain Hammer
@@ -4769,6 +4770,8 @@ float Unit::GetUnitCriticalChance(WeaponAttackType attackType, Unit const* victi
                     if (player->getClass() == CLASS_TINKER)
                         crit += std::max(0.0f, player->GetFloatValue(PLAYER_RANGED_CRIT_PERCENTAGE) - 5.0f);
                     else if (player->getClass() == CLASS_BARBARIAN && GetEntry() == 51265)
+                        crit += std::max(0.0f, player->GetFloatValue(PLAYER_CRIT_PERCENTAGE) - 5.0f);
+                    else if (player->getClass() == CLASS_WILDWALKER && IsHunterPet())
                         crit += std::max(0.0f, player->GetFloatValue(PLAYER_CRIT_PERCENTAGE) - 5.0f);
                 }
     }
@@ -9779,11 +9782,11 @@ float Unit::SpellPctDamageModsDone(Unit* victim, SpellInfo const* spellProto, Da
     if (AuraEffect const* drums = GetAuraEffect(570759, EFFECT_0))
         AddPct(DoneTotalMod, drums->GetAmount());
 
-    // Stone Skin: displayed parry percentage grants the same percentage of Geode/Seismic damage.
+    // Stone Skin: parry rating grants 0.65% Geode/Seismic damage per point.
     if (Player const* player = ToPlayer(); player && player->getClass() == CLASS_WILDWALKER &&
         spellProto->SpellFamilyName == 37 &&
         (spellProto->SpellFamilyFlags & flag96(4176, 4194592, 263168)) && HasAura(806583))
-        AddPct(DoneTotalMod, player->GetFloatValue(PLAYER_PARRY_PERCENTAGE));
+        AddPct(DoneTotalMod, 0.65f * float(player->GetUInt32Value(uint16(PLAYER_FIELD_COMBAT_RATING_1) + uint16(CR_PARRY))));
 
     DoneTotalMod *= GetTotalAuraMultiplier(SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, [spellProto, this, damagetype](AuraEffect const* aurEff)
     {
@@ -10779,9 +10782,10 @@ float Unit::SpellDoneCritChance(Unit const* /*victim*/, SpellInfo const* spellPr
                     crit_chance += GetTotalAuraModifier(SPELL_AURA_MOD_CRIT_PCT);
                     if (IsPet())
                         if (Unit const* owner = GetOwner())
-                            if (Player const* player = owner->ToPlayer();
-                                player && player->getClass() == CLASS_BARBARIAN && GetEntry() == 51265)
-                                crit_chance += std::max(0.0f, player->GetFloatValue(PLAYER_CRIT_PERCENTAGE) - 5.0f);
+                            if (Player const* player = owner->ToPlayer())
+                                if ((player->getClass() == CLASS_BARBARIAN && GetEntry() == 51265) ||
+                                    (player->getClass() == CLASS_WILDWALKER && IsHunterPet()))
+                                    crit_chance += std::max(0.0f, player->GetFloatValue(PLAYER_CRIT_PERCENTAGE) - 5.0f);
                 }
                 crit_chance += GetTotalAuraModifierByMiscMask(SPELL_AURA_MOD_SPELL_CRIT_CHANCE_SCHOOL, schoolMask);
                 break;

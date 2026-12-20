@@ -27,6 +27,7 @@ enum PrimalistSecondarySpells : uint32
     SPELL_GAZE = 805919,
     SPELL_GAZE_SLOW = 572908,
     SPELL_SAVAGE_FRENZY = 806549,
+    SPELL_SAVAGE_FRENZY_OWNER = 807286,
     SPELL_TOTEM_WARRIOR = 704099,
     SPELL_TOTEM_WARRIOR_HIT = 555732,
     SPELL_WILDCLAW_OFFHAND = 504240,
@@ -104,7 +105,8 @@ class spell_ascension_totem_warrior : public SpellScript
 
     bool Load() override
     {
-        return GetCaster()->IsPlayer() && GetCaster()->getClass() == CLASS_WILDWALKER;
+        return GetCaster()->IsPlayer() && GetCaster()->getClass() == CLASS_WILDWALKER &&
+            GetSpellInfo()->Id != SPELL_WILDCLAW_OFFHAND;
     }
 
     void Repeat()
@@ -127,6 +129,31 @@ class spell_ascension_totem_warrior : public SpellScript
     void Register() override
     {
         AfterHit += SpellHitFn(spell_ascension_totem_warrior::Repeat);
+    }
+};
+
+class spell_ascension_savage_frenzy : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_savage_frenzy);
+
+    bool Validate(SpellInfo const*) override
+    {
+        return ValidateSpellInfo({SPELL_SAVAGE_FRENZY_OWNER});
+    }
+
+    bool Load() override
+    {
+        return GetCaster()->IsPlayer() && GetCaster()->getClass() == CLASS_WILDWALKER;
+    }
+
+    void BuffOwner()
+    {
+        GetCaster()->CastSpell(GetCaster(), SPELL_SAVAGE_FRENZY_OWNER, TRIGGERED_FULL_MASK);
+    }
+
+    void Register() override
+    {
+        AfterCast += SpellCastFn(spell_ascension_savage_frenzy::BuffOwner);
     }
 };
 
@@ -331,20 +358,15 @@ public:
     {
         if (!info || info->SpellFamilyName != 37)
             return;
-        if (info->Id == SPELL_SAVAGE_FRENZY)
-        {
-            for (SpellEffectInfo& effect : info->Effects)
-                if (effect.IsAura() && effect.TargetA.GetTarget() == TARGET_UNIT_PET &&
-                    effect.TargetB.GetTarget() == 0)
-                    effect.TargetB = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
-            info->_InitializeExplicitTargetMask();
-        }
+        if (info->Id == SPELL_SAVAGE_FRENZY_OWNER && info->SpellFamilyFlags == flag96(0, 0, 0))
+            info->SpellFamilyFlags[1] |= 0x4000;
         if (info->Id == SPELL_VOLCANIC_BLAST || info->Id == SPELL_TOTEM_WARRIOR_HIT)
         {
             info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
             info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
             info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
             info->AscensionInheritsResolvedAmount = true;
+            info->AscensionInheritsPowerScaling = true;
             info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
         }
         if (info->Id == SPELL_CRACKING_EARTH)
@@ -440,6 +462,7 @@ void AddSC_AscensionPrimalistSecondary()
     new primalist_raging_earth_pool_cap();
     RegisterSpellScript(aura_ascension_volcanic_blast);
     RegisterSpellScript(spell_ascension_totem_warrior);
+    RegisterSpellScript(spell_ascension_savage_frenzy);
     RegisterSpellScript(aura_ascension_natures_blessing);
     RegisterSpellScript(aura_ascension_hammer_of_life);
     RegisterSpellScript(spell_ascension_gaze_of_theradras);
