@@ -17,6 +17,7 @@
 
 #include "AccountMgr.h"
 #include "AscensionPresencePrivacy.h"
+#include "AscensionWorldBossMap.h"
 #include "BattlefieldMgr.h"
 #include "RBAC.h"
 #include "Battleground.h"
@@ -1932,6 +1933,8 @@ void WorldSession::HandleInstanceLockResponse(WorldPackets::Instance::InstanceLo
 
     if (packet.Accept)
         _player->BindToInstance();
+    else if (CoAIsWorldBossMap(_player->GetMapId()))
+        _player->TeleportToEntryPoint();
     else
         _player->RepopAtGraveyard();
 

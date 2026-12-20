@@ -1503,6 +1503,7 @@ negative QuestSort id) in the last quest query response for that quest, or -1 be
 `dungeon_difficulty_packet` takes a player `actor` and `value` (0, 1 or 2), sends the native dungeon
 selection packet through the packet hook and typed session handler, and does not bypass its group or
 in-instance restrictions. `raid_difficulty_packet` does the same for raids with `value` 0-3 (3 is Ascended).
+`instance_lock_response` answers the instance lock warning of an `actor` with `accept` true or false.
 A `teleport` step with `ignore_access: true` skips the entry checks, as the scenario `location` does, so a solo
 actor can enter a raid on the difficulty it selected outside. `map_id` and `map_difficulty` observe the current
 map after a normal teleport. `keep_combat: true` teleports without the core's `CombatStop()`, so an attack

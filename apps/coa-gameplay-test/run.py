@@ -351,6 +351,7 @@ ACTIONS = {
     'dungeon_difficulty_packet': ({'actor', 'value'}, {'actor', 'value'}),
     'ascension_dungeon_difficulty_packet': ({'actor', 'value'}, {'actor', 'value'}),
     'raid_difficulty_packet': ({'actor', 'value'}, {'actor', 'value'}),
+    'instance_lock_response': ({'actor', 'accept'}, {'actor', 'accept'}),
     'console': ({'command'}, {'command', 'restore'}),
     'arena_season': ({'active'}, {'active'}),
     'game_event': ({'event', 'active'}, {'event', 'active'}),
@@ -1010,6 +1011,8 @@ def validate(scenario, clock=REAL_CLOCK):
             number(step['value'], f'{where}.value', 0, 2, True)
         if action == 'raid_difficulty_packet':
             number(step['value'], f'{where}.value', 0, 3, True)
+        if action == 'instance_lock_response':
+            require(type(step['accept']) is bool, f'{where}: accept must be boolean')
         if action == 'teleport_to_spawn':
             number(step['guid'], f'{where}.guid', 1, 2**32 - 1, True)
         if action == 'teleport':
