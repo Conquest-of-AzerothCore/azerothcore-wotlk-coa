@@ -1203,7 +1203,8 @@ float AuraEffect::CalcPeriodicCritChance(Unit const* caster, Unit const* target)
                     break;
                 case 38:
                     if (GetSpellInfo()->Id == 653210 || GetSpellInfo()->Id == 520097)
-                        critChance = modOwner->SpellDoneCritChance(nullptr, GetSpellInfo(), GetSpellInfo()->GetSchoolMask(), BASE_ATTACK, true);
+                        critChance = modOwner->SpellDoneCritChance(nullptr, GetSpellInfo(),
+                            GetSpellInfo()->GetSchoolMask(), BASE_ATTACK, true);
                     break;
             }
         }
