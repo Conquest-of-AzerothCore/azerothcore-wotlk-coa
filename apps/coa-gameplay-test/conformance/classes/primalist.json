@@ -16144,7 +16144,7 @@
     },
     {
       "spell": 520745,
-      "name": "Earthquake (0 SP scaling at +20000 SP, base 4-tick Nature damage only)",
+      "name": "Earthquake (0.30 Nature SP scaling at +20000 SP, 4 ticks)",
       "kind": "metric_delta",
       "variant": "damage_sp",
       "label_suffix": "damage_sp",
@@ -16198,13 +16198,13 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 1258,
-      "after_at_least": 1240,
-      "after_at_most": 1280,
+      "expected": 21658,
+      "after_at_least": 21500,
+      "after_at_most": 22000,
       "wait_ms": 11800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Ascension live parity (Primalist ADR 0031, owner ruling A2, supersedes Primalist ADR 0004 for 520412): spell_bonus_data 520412 explicitly sets dot_bonus = 0, so +20000 SP leaves 4-tick damage at 370 * 0.85 * 4 = 1258 [1240, 1280]."
+      "observe_source": "Ascension live parity (Primalist ADR 0032, supersedes Primalist ADR 0031 for 520412 dot_bonus only): spell_bonus_data 520412 sets dot_bonus = 0.30 Nature SP and ap_dot_bonus = 0. At +20000 SP with base 4-tick 1258 (370 * 0.85 * 4), 4 * 0.30 * 20000 * ~0.85 adds ~20400 -> ~21658 [21500, 22000]."
     },
     {
       "spell": 520745,
@@ -17901,7 +17901,7 @@
     },
     {
       "spell": 681114,
-      "name": "Seismic Tremor (DoT ramp: tick 1 at 0.30x of the flat tick, OD-17 A)",
+      "name": "Seismic Tremor (DoT ramp: tick 1 at 0.55x of the flat tick, Primalist ADR 0032)",
       "kind": "metric_delta",
       "variant": "dot_ramp",
       "label_suffix": "dot_ramp",
@@ -17947,17 +17947,17 @@
         "periodic": true
       },
       "before_expected": 0,
-      "expected": 80,
-      "after_at_least": 76,
-      "after_at_most": 84,
+      "expected": 147,
+      "after_at_least": 142,
+      "after_at_most": 152,
       "wait_ms": 4000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Owner ruling OD-17 A and controller ruling OQ-6 (Primalist ADR 0011): tick i of N (0-based) deals 0.30 + 1.40 * i / (N - 1) of the flat tick, 8 ticks here (Spell.dbc 681114 duration 24000 ms, amplitude 3000 ms), so tick 1 is 0.30x. Flat tick: e1 bp=343, ds=1, ppl=1.45 at level 60 = 346 raw, times 0.85 (887019) = 294.1, lround(0.30 x 294.1) = 88 (aura_ascension_seismic_tremor_ramp, AscensionPrimalistTremor.cpp), times the dummy 36 armor [0.90729, 0.91241] = [79.8, 80.3], expected 80. Band [76, 84] (+-5%) excludes the flat tick 267, 0.25x (67) and 0.35x (93). Exactly 1 periodic tick lands by the 4000 ms read (ally_arm). Paired with dot_ramp_first_four and periodic_total (total preserved). Reference search 2026-11-29: coa-history (186 indexed logs) and ~/CoaServer/reference/snapshots/ hold no event that sets this value (see the paired entries); installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Primalist ADR 0032 (supersedes Primalist ADR 0011 ramp): Seismic Tremor 681114 uses the live 2-tick stepped ramp 0.55 + 0.30 * clamp((max(1, tick) - 1) / 2, 0, 3) (0.55, 0.85, 1.15, 1.45 capped at step 3, mean 1.0000 over 8 base ticks). Flat tick: e1 bp=343, ds=1, ppl=1.45 at level 60 = 346 raw, times 0.85 (887019) = 294.1, lround(0.55 * 294.1) = 162, times dummy 36 armor [0.90729, 0.91241] = ~147 [142, 152]. Exactly 1 periodic tick lands by the 4000 ms read (ally_arm). Paired with dot_ramp_first_four and periodic_total (total preserved)."
     },
     {
       "spell": 681114,
-      "name": "Seismic Tremor (DoT ramp: ticks 1-4 at 0.30x, 0.50x, 0.70x and 0.90x, OD-17 A)",
+      "name": "Seismic Tremor (DoT ramp: ticks 1-4 at 0.55x, 0.55x, 0.85x and 0.85x, Primalist ADR 0032)",
       "kind": "metric_delta",
       "variant": "dot_ramp_first_four",
       "label_suffix": "dot_ramp_first_four",
@@ -18010,13 +18010,13 @@
         "periodic": true
       },
       "before_expected": 0,
-      "expected": 642,
-      "after_at_least": 623,
-      "after_at_most": 661,
+      "expected": 749,
+      "after_at_least": 730,
+      "after_at_most": 768,
       "wait_ms": 13500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Owner ruling OD-17 A and controller ruling OQ-6 (Primalist ADR 0011): ticks 1-4 of 8 deal 0.30x, 0.50x, 0.70x and 0.90x of the flat tick 294.1 (346 raw x 0.85 887019): lround = 88 + 147 + 206 + 265 = 706, times the dummy 36 armor [0.90729, 0.91241] = [640.5, 644.2], expected 642, band [623, 661] (+-3%). It excludes the flat curve (4 x 267 = 1070), the reversed ramp (1.70x..1.10x, about 1498) and a ramp that does not build up past tick 1 (4 x 80 = 320). Exactly 4 periodic ticks land by the 13500 ms read (ally_arm). Ticks cannot crit without an ABILITY_PERIODIC_CRIT aura; the 16255 -100% caster crit fixture holds the whole 13.5 s anyway (33143 lasts 6 s). Paired with dot_ramp and periodic_total. Reference search 2026-11-29: coa-history (186 indexed logs) and ~/CoaServer/reference/snapshots/ hold no event that sets this value (see the paired entries); installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Primalist ADR 0032 (supersedes Primalist ADR 0011 ramp): Seismic Tremor 681114 ticks 1-4 of 8 deal 0.55x, 0.55x, 0.85x, and 0.85x of the flat tick 294.1 (346 raw x 0.85 887019), summing to 2.80 * 267.5 = 749 [730, 768] after dummy 36 armor [0.90729, 0.91241]. Exactly 4 periodic ticks land by the 13500 ms read (ally_arm). Ticks cannot crit without an ABILITY_PERIODIC_CRIT aura; the 16255 -100% caster crit fixture holds the whole 13.5 s. Paired with dot_ramp and periodic_total."
     },
     {
       "spell": 681114,
@@ -40215,14 +40215,14 @@
     },
     {
       "spell": 806583,
-      "name": "Stone Skin (parry rating scaling without CanParry aura: expected alert on Geode Barrage 803138)",
+      "name": "Stone Skin (parry rating scaling without CanParry aura on Geode Barrage 803138)",
       "kind": "hit_ratio",
       "variant": "parry_rating_no_can_parry",
       "label_suffix": "parry_rating_no_can_parry",
       "quote": "and your Geode Barrage, Geode, and Seismic ability damage now additionally scales with your parry rating.",
       "observe_spell": 803138,
       "metric": "spell_damage_total",
-      "expected": 1.3408,
+      "expected": 3.9096,
       "critical": false,
       "trials": 10,
       "fixture": {
@@ -40251,7 +40251,7 @@
           ]
         ]
       },
-      "expected_source": "Since Primalist ADR 0005 (Parry 3127 granted, CanParry true) and owner ruling 2026-12-14 (#12570, Primalist ADR 0025, 818049: 25% of Strength as parry rating, reference Strength 73 -> int32(73 * 0.25) = 18 rating = 1.3043%), the control reads 5 + 1.3043 = 6.3043% parry and the treatment 6.3043 + 36.2319 = 42.5362%: 142.5362 / 106.3043 = 1.3408 (+34.08%), replacing the 1.3623 and the alert premise below. Tests Stone Skin 806583 + +500 Parry Rating (13668 aura 189 CR_PARRY) alone on a Level 60 Primalist WITHOUT any separate MOD_PARRY_PERCENT aura (like Unyielding Form 706161 or 681469). From gtCombatRatings.dbc[359] (CR_PARRY level 60 = 13.80 rating/%, gtOCTClassCombatRatingScalar = 1.0) and StatSystem.cpp:949 (undiminished PLAYER_PARRY_PERCENTAGE), +500 parry rating corresponds to +500/13.80 = +36.2319% -> expected ratio 1.3623. However, Unit.cpp:9392-9395 reads PLAYER_PARRY_PERCENTAGE, and Primalist starts with CanParry() == false (Player.cpp:311, AscensionLiveBaselineData.h omits Parry 3127), so StatSystem.cpp:935 forces PLAYER_PARRY_PERCENTAGE = 0.0f despite +500 parry rating -> measures 1.000 (+0.0%) -> deterministic server defect ALERT. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "expected_source": "Primalist ADR 0032: Stone Skin 806583 grants 0.65% damage per point of CR_PARRY (ignoring flat parry-chance auras). At level 60 with reference Strength 73 (818049 grants int32(73 * 0.25) = 18 parry rating), control multiplier is 1 + 0.65 * 18 / 100 = 1.117 and +500 parry rating (13668) yields 1 + 0.65 * 518 / 100 = 4.367: 4.367 / 1.117 = 3.9096."
     },
     {
       "spell": 806583,
@@ -40262,7 +40262,7 @@
       "quote": "and your Geode Barrage, Geode, and Seismic ability damage now additionally scales with your parry rating.",
       "observe_spell": 803138,
       "metric": "spell_damage_total",
-      "expected": 1.3285,
+      "expected": 3.9096,
       "critical": false,
       "trials": 10,
       "fixture": {
@@ -40301,7 +40301,7 @@
           ]
         ]
       },
-      "expected_source": "Since owner ruling 2026-12-14 (#12570, Primalist ADR 0025) the reference Primalist also knows 818049, 25% of Strength as parry rating: reference Strength 73 -> int32(73 * 0.25) = 18 rating = 18/13.80 = 1.3043% parry in both arms, so the control reads 5 + 4 + 1.3043 = 10.3043% and the treatment 10.3043 + 36.2319 = 46.5362%: 146.5362 / 110.3043 = 1.3285 (+32.85%), replacing the 1.3324 below. Unit.cpp:9392-9395 adds PLAYER_PARRY_PERCENTAGE to DoneTotalMod for SpellFamilyFlags & (4176, 4194592, 263168) when HasAura(806583). Geode Barrage 803138 has SpellFamilyFlags[0] = 4096 (matches). Both arms hold 806583 + 681469 (enabling CanParry -> 5% base + 4% = 9% parry -> 1.09x); treatment adds +500 Parry Rating (13668 aura 189 CR_PARRY): gtCombatRatings.dbc[359] = 13.80 rating/%, StatSystem.cpp:949 undiminished value -> +500/13.80 = +36.2319% parry -> 1.452319 / 1.09 = 1.332403 (+33.24%), isolating pure parry-rating scaling on Geode Barrage. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "expected_source": "Primalist ADR 0032: Stone Skin 806583 grants 0.65% damage per point of CR_PARRY (ignoring flat parry-chance auras). At level 60 with reference Strength 73 (818049 grants int32(73 * 0.25) = 18 parry rating), control multiplier is 1 + 0.65 * 18 / 100 = 1.117 and +500 parry rating (13668) yields 1 + 0.65 * 518 / 100 = 4.367: 4.367 / 1.117 = 3.9096."
     },
     {
       "spell": 806583,
@@ -40312,7 +40312,7 @@
       "quote": "and your Geode Barrage, Geode, and Seismic ability damage now additionally scales with your parry rating.",
       "observe_spell": 804002,
       "metric": "spell_damage_total",
-      "expected": 1.3285,
+      "expected": 3.9096,
       "critical": false,
       "trials": 10,
       "fixture": {
@@ -40351,7 +40351,7 @@
           ]
         ]
       },
-      "expected_source": "Since owner ruling 2026-12-14 (#12570, Primalist ADR 0025) the reference Primalist also knows 818049, 25% of Strength as parry rating: reference Strength 73 -> int32(73 * 0.25) = 18 rating = 18/13.80 = 1.3043% parry in both arms, so the control reads 5 + 4 + 1.3043 = 10.3043% and the treatment 10.3043 + 36.2319 = 46.5362%: 146.5362 / 110.3043 = 1.3285 (+32.85%), replacing the 1.3324 below. Geode 804002 has SpellFamilyFlags (0, 32, 4096) matching Unit.cpp:9394 mask (4176, 4194592, 263168). Both arms hold 806583 + 681469 (9% parry -> 1.09x); treatment adds +500 Parry Rating (13668): gtCombatRatings.dbc[359] = 13.80 rating/%, StatSystem.cpp:949 -> (109 + 500/13.80) / 109 = 1.3324 (+33.24%), isolating pure parry-rating scaling on Geode. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "expected_source": "Primalist ADR 0032: Stone Skin 806583 grants 0.65% damage per point of CR_PARRY (ignoring flat parry-chance auras). At level 60 with reference Strength 73 (818049 grants int32(73 * 0.25) = 18 parry rating), control multiplier is 1 + 0.65 * 18 / 100 = 1.117 and +500 parry rating (13668) yields 1 + 0.65 * 518 / 100 = 4.367: 4.367 / 1.117 = 3.9096."
     },
     {
       "spell": 806583,
@@ -40362,7 +40362,7 @@
       "quote": "and your Geode Barrage, Geode, and Seismic ability damage now additionally scales with your parry rating.",
       "observe_spell": 300693,
       "metric": "spell_damage_total",
-      "expected": 1.3285,
+      "expected": 3.9096,
       "critical": false,
       "trials": 10,
       "cast_power": 1000,
@@ -40402,7 +40402,7 @@
           ]
         ]
       },
-      "expected_source": "Since owner ruling 2026-12-14 (#12570, Primalist ADR 0025) the reference Primalist also knows 818049, 25% of Strength as parry rating: reference Strength 73 -> int32(73 * 0.25) = 18 rating = 18/13.80 = 1.3043% parry in both arms, so the control reads 5 + 4 + 1.3043 = 10.3043% and the treatment 10.3043 + 36.2319 = 46.5362%: 146.5362 / 110.3043 = 1.3285 (+32.85%), replacing the 1.3324 below. Seismic Smash 300693 has SpellFamilyFlags (4, 0, 1024) matching Unit.cpp:9394 mask (4176, 4194592, 263168). Both arms hold 806583 + 681469 (9% parry -> 1.09x); treatment adds +500 Parry Rating (13668): gtCombatRatings.dbc[359] = 13.80 rating/%, StatSystem.cpp:949 -> (109 + 500/13.80) / 109 = 1.3324 (+33.24%), isolating pure parry-rating scaling on Seismic abilities. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "expected_source": "Primalist ADR 0032: Stone Skin 806583 grants 0.65% damage per point of CR_PARRY (ignoring flat parry-chance auras). At level 60 with reference Strength 73 (818049 grants int32(73 * 0.25) = 18 parry rating), control multiplier is 1 + 0.65 * 18 / 100 = 1.117 and +500 parry rating (13668) yields 1 + 0.65 * 518 / 100 = 4.367: 4.367 / 1.117 = 3.9096."
     },
     {
       "spell": 806583,
@@ -50215,7 +50215,7 @@
       "tamed_pet": {},
       "metric": "aura",
       "fields": {
-        "spell": 806549
+        "spell": 807286
       },
       "before_expected": 0,
       "expected": 1,
@@ -50235,7 +50235,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "$d = 18000 ms (Spell.dbc 806549 DurationIndex 85 = 18000 ms; AscensionPrimalistSecondary.cpp:295-302 adds TARGET_UNIT_CASTER as TargetB on all 3 effects). Reads caster aura 806549 absent (0) before cast, present (1) at 17000 ms (game_time [16500, 17600], > 16200 = -10%), and expired (0) at 19000 ms (game_time [18400, 19600], < 19800 = +10%). coa-history: 806549 60 casts, 61 applied, 60 removed across 8 logs; coabuildhub matches verbatim. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Primalist ADR 0032: Savage Frenzy 806549 casts owner aura 807286 (duration 18000 ms)."
     },
     {
       "spell": 806549,
@@ -50276,7 +50276,7 @@
     },
     {
       "spell": 806549,
-      "name": "Savage Frenzy (caster damage dealt +20%)",
+      "name": "Savage Frenzy (owner 807286 damage dealt +30%)",
       "kind": "metric_delta",
       "variant": "caster_damage",
       "label_suffix": "caster_damage",
@@ -50352,13 +50352,13 @@
         "target": "dummy"
       },
       "before_expected": 1000,
-      "expected": 2200,
-      "expected_ratio": 2.2,
+      "expected": 2300,
+      "expected_ratio": 2.3,
       "tolerance": 0.008,
       "wait_ms": 400,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "$s1% = +20% caster damage dealt (Spell.dbc 806549 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE BasePoints 19 + DieSides 1 = 20%, MiscValue 127 all schools; AscensionPrimalistSecondary.cpp:295-302). Non-crit zero-variance Bloodthirst 23881 (16255 -100, player_attack_power +20000) before vs under 806549: cumulative after/before = 1 + 1.20 = 2.20 +- 0.008 (excludes no-op 2.00 and doubled 2.40). Paired with pet_damage. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "observe_source": "Primalist ADR 0032: casting Savage Frenzy 806549 applies 806549 (+20% damage) to the pet and 807286 (+30% damage dealt) to the owner via spell_ascension_savage_frenzy. Non-crit zero-variance Bloodthirst 23881 (16255 -100, player_attack_power +20000) before vs under 807286: 1000 baseline + 1300 treated = 2300 (cumulative ratio 2.30 +- 0.008). Paired with pet_damage.",
       "dummy_distance": 2.0
     },
     {
@@ -50708,7 +50708,7 @@
     },
     {
       "spell": 706176,
-      "name": "Son of Ursoc (Savage Frenzy effectiveness +50% on damage: +20% -> +30%)",
+      "name": "Son of Ursoc (Savage Frenzy owner 807286 effectiveness +50% on damage: +30% -> +45%)",
       "kind": "metric_delta",
       "variant": "effectiveness_damage",
       "label_suffix": "effectiveness_damage",
@@ -50783,13 +50783,13 @@
         "target": "dummy"
       },
       "before_expected": 1000,
-      "expected": 2083,
-      "expected_ratio": 2.083333,
+      "expected": 2115,
+      "expected_ratio": 2.115385,
       "tolerance": 0.008,
       "wait_ms": 400,
       "expire_ms": 19000,
       "void_on_cast_failure": true,
-      "observe_source": "Damage effectiveness arm of Son of Ursoc 706176 ($s2% = +50% on Savage Frenzy 806549 Effect[0] +20% -> +30%). Both phases cast Savage Frenzy 806549 then non-crit Bloodthirst 23881 (player_attack_power +20000, 16255 -100): cumulative after/before = (1.20 + 1.30)/1.20 = 2.083333 +- 0.008 (excludes no-op 2.000 and doubled +100% -> 2.1667). Paired with effectiveness_speed. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "observe_source": "Primalist ADR 0032: owner Savage Frenzy 807286 copies SpellFamilyFlags[1] |= 0x4000 so Son of Ursoc 706176 ($s2% = +50% effectiveness) lifts owner damage from +30% to +45%. Both phases cast Savage Frenzy 806549 then non-crit Bloodthirst 23881 (player_attack_power +20000, 16255 -100): 1000 + 1000 * 1.45 / 1.30 = 2115.38 (cumulative ratio 2.115385 +- 0.008). Paired with effectiveness_speed.",
       "dummy_distance": 2.0
     },
     {
@@ -52949,7 +52949,7 @@
     },
     {
       "spell": 704099,
-      "name": "Totem Warrior (dual-wield Wildclaw fires 2 extra strikes 555732: MH 520566 + OH 504240)",
+      "name": "Totem Warrior (dual-wield Wildclaw fires 1 extra MH strike 555732, excluding OH 504240)",
       "kind": "metric_delta",
       "variant": "dual_wield_both_weapons",
       "label_suffix": "dual_wield_both_weapons",
@@ -53013,16 +53013,16 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 2,
+      "expected": 1,
       "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Proves Totem Warrior 704099 'with both weapons' under per-entry weapon_set 'Mountain King' (ADR 1343; dual 2028 Hammer MH+OH). rev_1789913110501354400.sql binds spell_ascension_totem_warrior (AscensionPrimalistSecondary.cpp:68-103) to both -800140 (Wildclaw 520566) and 504240 (Wildclaw Offhand): before learning 704099, casting Wildclaw under Boon of the Bear 500939 lands 1 MH + 1 OH hit and 0 Totem Warrior 555732 strikes; after learning 704099, BOTH 520566 and 504240 fire 555732 (spell_damage_count 0 -> 2, tol 0, strictly excluding 1 MH-only strike and 0). Paired with dual_wield_both_weapons_ratio and dual_wield_2h_no_offhand_control. Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Primalist ADR 0032: live dual-wield logs show Totem Warrior 555732 copies main-hand Wildclaw 520566 only (0 procs from off-hand 504240)."
     },
     {
       "spell": 704099,
-      "name": "Totem Warrior (dual-wield 555732 total deals 40% of combined MH 520566 + OH 504240 damage)",
+      "name": "Totem Warrior (dual-wield 555732 deals 40% of MH 520566 damage only)",
       "kind": "metric_delta",
       "variant": "dual_wield_both_weapons_ratio",
       "label_suffix": "dual_wield_both_weapons_ratio",
@@ -53062,7 +53062,7 @@
               "target": "dummy"
             },
             "count_metric": "spell_damage_count",
-            "source": "Total damage of the 2 Totem Warrior 555732 strikes (MH + OH)."
+            "source": "Total damage of the single MH-triggered Totem Warrior 555732 strike."
           },
           {
             "actors": [
@@ -53080,26 +53080,25 @@
             "actors": [
               "caster"
             ],
-            "metric": "spell_damage_total",
+            "metric": "spell_damage_count",
             "fields": {
               "spell": 504240,
               "target": "dummy"
             },
-            "count_metric": "spell_damage_count",
-            "source": "Off-hand Wildclaw 504240 damage."
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms off-hand Wildclaw 504240 landed once while Totem Warrior 555732 stayed MH-only."
           }
         ],
         "ratios": [
           {
             "numerator": 0,
-            "denominator": [
-              1,
-              2
-            ],
-            "expected": 0.375,
+            "denominator": 1,
+            "expected": 0.4,
             "tolerance": 0.005,
-            "floor_count": 2,
-            "source": "AscensionPrimalistSecondary.cpp:92: each of MH 520566 and OH 504240 triggers 555732 for int32(hit * 40 / 100), so sum(555732) / (520566 + 504240) == 0.40 +- 0.005."
+            "floor_count": 0,
+            "source": "Primalist ADR 0032: 555732 copies MH 520566 only with AscensionInheritsPowerScaling = true, so 555732 / 520566 == 0.40 +- 0.005."
           }
         ]
       },
@@ -53109,16 +53108,16 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 2,
+      "expected": 1,
       "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Damage-ratio proof for dual-wield Totem Warrior 704099 under weapon_set 'Mountain King' at +2000 AP (33143 non-crit on dummy): uncast control reads 0; after casting Boon of the Bear 500939 + Wildclaw 520566, both MH 520566 and OH 504240 land and fire 2 strikes of 555732 (each int32(hit * 40 / 100), bypassing modifiers/armor per AscensionPrimalistSecondary.cpp:303-310). ally_arm.ratios verifies 555732 / (520566 + 504240) == 0.40 +- 0.005 (floor_count 2, strictly excluding MH-only ~0.27 and doubled 0.80). Paired with dual_wield_both_weapons and dual_wield_2h_no_offhand_control. Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Primalist ADR 0032: damage-ratio proof for dual-wield Totem Warrior 704099 under weapon_set 'Mountain King' at +2000 AP (33143 non-crit on dummy): uncast control reads 0; after casting Boon of the Bear 500939 + Wildclaw 520566, both MH 520566 and OH 504240 land once while only MH 520566 triggers 1 strike of 555732 (with AscensionInheritsPowerScaling = true). ally_arm.ratios verifies 555732 / 520566 == 0.40 +- 0.005 (floor_count 0, denominator 1). Paired with dual_wield_both_weapons and dual_wield_2h_no_offhand_control."
     },
     {
       "spell": 704099,
-      "name": "Totem Warrior (negative control: 2H without off-hand drops 555732 strikes from 2 to 1)",
+      "name": "Totem Warrior (negative control: 2H without off-hand also fires 1 MH strike 555732)",
       "kind": "metric_delta",
       "variant": "dual_wield_2h_no_offhand_control",
       "label_suffix": "dual_wield_2h_no_offhand_control",
@@ -53198,7 +53197,7 @@
       "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "No-off-hand negative control for Totem Warrior 704099 'with both weapons' under weapon_set 'Wildwalker' (2H War Maul 2533 in slot 15 auto-unequips starter Stone Mallet 629941 from slot 16, AscensionCustomClassData.h:1770-1771): Spell.cpp:8066 refuses off-hand 504240 (0 hits in both phases) while MH 520566 lands 1 hit per phase; learning 704099 yields exactly 1 strike of 555732 (0 -> 1, tol 0) instead of 2 in dual_wield_both_weapons, proving the 2nd 555732 strike comes specifically from off-hand 504240. Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Primalist ADR 0032: no-off-hand control for Totem Warrior 704099 under weapon_set 'Wildwalker' (2H War Maul 2533 in slot 15 auto-unequips starter Stone Mallet 629941 from slot 16): off-hand 504240 lands 0 hits in both phases while MH 520566 lands 1 hit per phase; learning 704099 yields 1 strike of 555732 (0 -> 1, tol 0), matching dual_wield_both_weapons and confirming off-hand 504240 contributes 0 strikes."
     },
     {
       "spell": 303014,

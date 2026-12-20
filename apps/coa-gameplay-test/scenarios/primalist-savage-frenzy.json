@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Primalist Savage Frenzy: bonuses on owner and pet",
-  "contract": "One normal cast grants both owner and pet 20% damage, 30% melee/ranged haste and 30% movement speed for 18 seconds; cooldown and pet requirement remain native.",
+  "contract": "One normal cast grants pet 806549 (20% damage, 30% melee/ranged haste, 30% movement speed) and owner 807286 (30% damage, 30% melee/ranged haste, 30% movement speed) for 18 seconds; cooldown and pet requirement remain native.",
   "timeout_ms": 90000,
   "players": [
     {
@@ -131,7 +131,7 @@
       "action": "assert",
       "actor": "primalist",
       "metric": "aura_stacks",
-      "spell": 806549,
+      "spell": 807286,
       "label": "aura_stacks",
       "equals": 1
     },
@@ -203,8 +203,8 @@
       "metric": "weapon_damage_min",
       "ratio_to": "base_damage",
       "label": "damage_ratio",
-      "min": 1.198,
-      "max": 1.202
+      "min": 1.298,
+      "max": 1.302
     },
     {
       "action": "assert",
@@ -222,7 +222,7 @@
       "action": "assert",
       "actor": "primalist",
       "metric": "aura_stacks",
-      "spell": 806549,
+      "spell": 807286,
       "equals": 0
     },
     {
