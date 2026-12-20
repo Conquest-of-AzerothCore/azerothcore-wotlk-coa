@@ -21,9 +21,7 @@ SELECT (
 -- Positive effect zero and no initial threat. Neither step should provoke the sleeping bear.
 INSERT IGNORE INTO `spell_custom_attr`
     (`spell_id`, `attributes`)
-SELECT 355604, 33554448 WHERE @ursol_ready
-UNION ALL
-SELECT 355606, 33554448 WHERE @ursol_ready;
+VALUES (355604, 33554448), (355606, 33554448);
 
 -- Linked aura ownership and removal follow the caster on cancellation or expiry.
 INSERT IGNORE INTO `spell_linked_spell`

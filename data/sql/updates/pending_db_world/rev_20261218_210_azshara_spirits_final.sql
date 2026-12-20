@@ -355,7 +355,7 @@ INSERT IGNORE INTO `spell_custom_attr` (`spell_id`, `attributes`) VALUES
 (355454, 16777216);
 
 UPDATE `spell_custom_attr` SET `attributes` = `attributes` | 16777216
-WHERE `spell_id` = 355454 AND (`attributes` & 16777216) = 0;
+WHERE `spell_id` = 355454;
 
 DELETE FROM `npc_text` WHERE `ID` IN (23204, 23220, 23225, 55679, 55680, 55686, 55689, 57862, 59099, 59100, 59101, 59102, 59103, 59104, 60163, 61415, 61416, 184501, 184505, 184506, 556840);
 INSERT INTO `npc_text` (`ID`, `text0_0`, `text0_1`, `Probability0`) VALUES
