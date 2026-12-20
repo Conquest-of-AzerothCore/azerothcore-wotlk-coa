@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Guardian Shieldlord's Strength adds Stamina damage to Heavy Blow, Hammer of Kings and Hammer of the Law (COA-6632)",
-  "contract": "Shieldlord's Strength 803738 applies 807794, a flat damage modifier worth 20% of Stamina. Its tooltip names Heavy Blow (family flags[1] 0x400000), Hammer of Kings (flags[1] 0x10) and Hammer of the Law (flags[2] 0x2000), but the class mask set in ApplyContracts was (0, 0x400010, 0), so Hammer of the Law got no Stamina damage. Every listed spell must get the same positive flat damage, and none without the talent.",
+  "contract": "Shieldlord's Strength 803738 applies 807794, a flat damage modifier worth 100% of Stamina (Guardian ADR 0013). Its tooltip names Heavy Blow (family flags[1] 0x400000), Hammer of Kings (flags[1] 0x10) and Hammer of the Law (flags[2] 0x2000), but the class mask set in ApplyContracts was (0, 0x400010, 0), so Hammer of the Law got no Stamina damage. Every listed spell must get the same positive flat damage, and none without the talent.",
   "timeout_ms": 60000,
   "players": [ { "id": "g", "race": 1, "class": 18, "level": 60 } ],
   "steps": [

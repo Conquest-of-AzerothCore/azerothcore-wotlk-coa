@@ -76,6 +76,8 @@ namespace coa_world_boss_instance
 
     inline void RewardKill(Player* player, InstanceSave* save, std::string const& sender)
     {
+        if (player->HasPendingBind())
+            return;
         if (save)
         {
             InstancePlayerBind* bind = sInstanceSaveMgr->PlayerGetBoundInstance(player->GetGUID(),

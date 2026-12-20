@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "name": "Warden's Precision resets its tick budget and keeps its periodic timer on reapply",
+  "contract": [
+    "Warden's Precision 680212 applies 680213 (DurationIndex 36 = 1000 ms, converted to SPELL_AURA_PERIODIC_DUMMY",
+    "with Amplitude 499 ms by ApplyContracts) on the enemy target whenever Warden's Blade 805508 family is cast.",
+    "680213 ticks twice, casting 680214 and removing itself at ++_ticks == 2. Two defects caused lost blades:",
+    "(1) aura_ascension_starcaller_lifecycle::Apply never reset _ticks = 0 on reapply (before its self-target",
+    "early return, since 680213 sits on the enemy), so a refresh after tick 1 left only 1 remaining tick;",
+    "(2) AzerothCore's AuraEffect::CalculatePeriodic sets resetPeriodicTimer = true for SPELL_AURA_PERIODIC_DUMMY",
+    "on reapply, so rapid Shadowsong's Mandate Warden's Blade procs starved ticks by pushing the 499 ms timer back.",
+    "Part A casts Warden's Blade manually, waits past tick 1 (650 ms, asserting 1 cast of 680214), then refreshes",
+    "680213 via an off-GCD Shadowsong's Mandate + Highest Order auto-attack proc and verifies all 3 casts of 680214",
+    "land (pre-fix yielded 2). Part B clears 680213, triggers Warden's Blade via Mandate at t=0, refreshes it",
+    "manually 180 ms later before tick 1, and asserts tick 1 still fires by t=540 ms (pre-fix pushed it to ~679 ms)",
+    "and both ticks finish (2 total)."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "warden",
+      "race": 1,
+      "class": 26,
+      "level": 80,
+      "melee_hit_rating": 10000,
+      "melee_crit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "warden",
+      "entry": 36,
+      "level": 80,
+      "health": 10000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "add_item", "actor": "warden", "item": 42947 },
+    { "action": "equip", "actor": "warden", "item": 42947, "slot": 15 },
+    { "action": "learn", "actor": "warden", "spell": 805508 },
+    { "action": "learn", "actor": "warden", "spell": 680212 },
+    { "action": "learn", "actor": "warden", "spell": 680771 },
+    { "action": "wait", "label": "Let equipment and passives settle", "ms": 1500 },
+    { "action": "set_power", "actor": "warden", "power": 0, "value": 2000 },
+    { "action": "cast", "label": "Part A: initial Warden's Blade applies 680213", "actor": "warden", "spell": 805508, "target": "dummy" },
+    { "action": "wait", "label": "Past tick 1 (499 ms) but before tick 2 (998 ms)", "ms": 650 },
+    { "action": "assert", "label": "SETUP: exactly one 680214 tick has fired", "actor": "warden", "metric": "spell_cast_count", "spell": 680214, "equals": 1 },
+    { "action": "set_aura", "actor": "warden", "spell": 805439, "stacks": 1 },
+    { "action": "attack_until_swings", "label": "Off-GCD Mandate crit triggers Warden's Blade to refresh 680213", "actor": "warden", "target": "dummy", "swings": 1, "timeout_ms": 15000 },
+    { "action": "stop_attack", "actor": "warden" },
+    { "action": "cancel_aura", "actor": "warden", "spell": 805439 },
+    { "action": "wait", "label": "Let both refreshed ticks fire", "ms": 1500 },
+    { "action": "assert", "label": "Part A: _ticks reset gives 3 total 680214 casts instead of 2", "actor": "warden", "metric": "spell_cast_count", "spell": 680214, "equals": 3 },
+    { "action": "reset_cooldown", "actor": "warden", "spell": 805508 },
+    { "action": "wait", "label": "Clear GCD, 680213, and weapon swing timer", "ms": 3500 },
+    { "action": "set_power", "actor": "warden", "power": 0, "value": 2000 },
+    { "action": "snapshot", "actor": "warden", "metric": "spell_cast_count", "spell": 680214, "save_as": "before_rapid" },
+    { "action": "set_aura", "actor": "warden", "spell": 805439, "stacks": 1 },
+    { "action": "attack_until_swings", "label": "Part B: Mandate triggers Warden's Blade at t=0", "actor": "warden", "target": "dummy", "swings": 1, "timeout_ms": 15000 },
+    { "action": "stop_attack", "actor": "warden" },
+    { "action": "cancel_aura", "actor": "warden", "spell": 805439 },
+    { "action": "wait", "label": "Before tick 1 (499 ms)", "ms": 180 },
+    { "action": "cast", "label": "Manual Warden's Blade refreshes 680213 mid-period", "actor": "warden", "spell": 805508, "target": "dummy" },
+    { "action": "wait", "label": "Past original tick 1 (540 ms) but before reset tick (679 ms)", "ms": 360 },
+    { "action": "assert", "label": "Part B: periodic timer preserved so tick 1 fires without starvation", "actor": "warden", "metric": "spell_cast_count", "spell": 680214, "relative_to": "before_rapid", "min": 1 },
+    { "action": "wait", "label": "Let tick 2 fire", "ms": 1200 },
+    { "action": "assert", "label": "Part B: both ticks complete after mid-period refresh", "actor": "warden", "metric": "spell_cast_count", "spell": 680214, "relative_to": "before_rapid", "equals": 2 }
+  ]
+}

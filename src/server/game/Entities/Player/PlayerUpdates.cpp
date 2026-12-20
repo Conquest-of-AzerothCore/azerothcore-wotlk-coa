@@ -370,9 +370,12 @@ void Player::Update(uint32 p_time)
         if (_pendingBindTimer <= p_time)
         {
             // Player left the instance
-            if (_pendingBindId == GetInstanceId())
+            bool const declined = _pendingBindId == GetInstanceId() && CoAIsWorldBossMap(GetMapId());
+            if (_pendingBindId == GetInstanceId() && !declined)
                 BindToInstance();
             SetPendingBind(0, 0);
+            if (declined)
+                TeleportToEntryPoint();
         }
         else
             _pendingBindTimer -= p_time;

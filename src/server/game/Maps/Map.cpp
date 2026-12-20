@@ -16,6 +16,7 @@
  */
 
 #include "Map.h"
+#include "AscensionWorldBossMap.h"
 #include "Battleground.h"
 #include "CellImpl.h"
 #include "Chat.h"
@@ -2200,7 +2201,7 @@ bool InstanceMap::AddPlayerToMap(Player* player)
         {
             WorldPacket data(SMSG_INSTANCE_LOCK_WARNING_QUERY, 9);
             data << uint32(60000);
-            data << uint32(instance_data ? instance_data->GetCompletedEncounterMask() : 0);
+            data << uint32(instance_data ? instance_data->GetCompletedEncounterMask() : (CoAIsWorldBossMap(GetId()) ? 1 : 0));
             data << uint8(0);
             player->SendDirectMessage(&data);
             player->SetPendingBind(mapSave->GetInstanceId(), 60000);
@@ -2365,6 +2366,8 @@ void InstanceMap::PermBindAllPlayers()
     for (MapRefMgr::iterator itr = m_mapRefMgr.begin(); itr != m_mapRefMgr.end(); ++itr)
     {
         player = itr->GetSource();
+        if (player->HasPendingBind() && CoAIsWorldBossMap(GetId()))
+            continue;
         group = player->GetGroup();
 
         // players inside an instance cannot be bound to other instances

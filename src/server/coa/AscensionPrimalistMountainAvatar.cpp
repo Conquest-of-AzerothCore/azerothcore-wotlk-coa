@@ -1,10 +1,13 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "Opcodes.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SpellAuras.h"
 #include "SpellInfo.h"
 #include "SpellScript.h"
+#include "Timer.h"
+#include "WorldPacket.h"
 
 #include <algorithm>
 
@@ -57,16 +60,28 @@ class aura_ascension_mountain_avatar : public AuraScript
         }
     }
 
+    static uint32 RemainingCooldown(Player const* player, uint32 id)
+    {
+        uint32 const now = getMSTime();
+        SpellCooldowns const& cooldowns = player->GetSpellCooldownMap();
+        auto const cooldown = cooldowns.find(id);
+        return cooldown != cooldowns.end() && cooldown->second.end > now ? cooldown->second.end - now : 0;
+    }
+
     static void ResendEarthenAvatarCooldown(Player* player)
     {
-        if (!player->HasSpellCooldown(EarthenAvatar))
+        uint32 const remaining = RemainingCooldown(player, EarthenAvatar);
+        if (!remaining)
         {
             player->RemoveSpellCooldown(EarthenAvatar, true);
             return;
         }
+        WorldPacket clear(SMSG_CLEAR_COOLDOWN, 4 + 8);
+        clear << uint32(EarthenAvatar);
+        clear << player->GetGUID();
+        player->SendDirectMessage(&clear);
         WorldPacket packet;
-        player->BuildCooldownPacket(packet, SPELL_COOLDOWN_FLAG_NONE, EarthenAvatar,
-            player->GetSpellCooldownDelay(EarthenAvatar));
+        player->BuildCooldownPacket(packet, SPELL_COOLDOWN_FLAG_NONE, EarthenAvatar, remaining);
         player->SendDirectMessage(&packet);
     }
 

@@ -36,6 +36,7 @@ pass made are ADRs 1500 to 1534 there (provisional numbers 1471 to 1505 until th
 | [0025](0025-burning-rage-is-usable-under-gouge-type-effects.md) | Burning Rage is usable under Gouge-type effects | accepted (owner ruling Q-kx-6 b, 2026-12-03; mentor M-12-A6) |
 | [0026](0026-greater-imp-scaling-owner-ratios.md) | Greater Imp Scaling uses provisional owner stat ratios | accepted, provisional values (owner ruling, 2026-12-08) |
 | [0027](0027-skulltaker-demonfire-scaling-follows-dbc-and-live-logs.md) | Skulltaker Demonfire scaling follows Spell.dbc 500906 and post-June 2026 live logs | accepted (live combat logs and DBC, 2026-12-08) |
+| [0028](0028-live-parity-audit-fixes.md) | Live-parity audit fixes across War, Hellfire, and Defiance | accepted (Spell.dbc, live combat logs, and Rexxar logs, 2026-12-20) |
 
 ## Count of record
 
@@ -48,7 +49,7 @@ owner rulings of 2026-12-03 and the finished-class rerun waiver (owner ruling C-
 record, as for the Reaper and the Ranger.
 
 Class 17 is registered in `FINISHED_CLASSES` and `GENERATIONS` with its digest file `snapshots/knight_of_xoroth.json`
-(2546 generated files: 2545 scenarios plus `manifest.json`; ADR 0590).
+(2550 generated files: 2549 scenarios plus `manifest.json`; ADR 0590).
 
 The verdict set (guide 9.9) is not archived: the working record is `.agents/plans/knight-of-xoroth-conformance`
 (gitignored) on the workstation. The records map of `rerun --short --records` was not edited; the owner's choice of
