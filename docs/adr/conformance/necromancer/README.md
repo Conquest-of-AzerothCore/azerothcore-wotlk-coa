@@ -65,8 +65,9 @@ class half is here, its tool half keeps the old number in `docs/adr/`.
 | [0083](0083-undead-stances-use-the-normal-global-cooldown.md) | - | Undead stances use the normal global cooldown | new |
 | [0084](0084-runic-harvest-drains-each-raised-minion-through-its-own-aura.md) | - | Runic Harvest drains each Raised minion through its own aura within 20 yd | new |
 | [0085](0085-study-of-death-reduces-unholy-frenzy-on-a-35-percent-proc.md) | - | Study of Death reduces Unholy Frenzy on a 35% proc chance without a global ICD | new, amended by 0087 |
-| [0086](0086-bone-smash-target-split-and-colossus-scaling.md) | - | Command: Bone Smash and Bonestorm target-count scaling, Colossus damage weight, and minion haste inheritance | new, amends 0061 |
+| [0086](0086-bone-smash-target-split-and-colossus-scaling.md) | - | Command: Bone Smash and Bonestorm target-count scaling, Colossus damage weight, and minion haste inheritance | new, amends 0061, amended by 0088 |
 | [0087](0087-animation-study-of-death-plague-horde-and-zombie-plague-parity.md) | - | Animation Necromancer live parity: Study of Death, Plague Horde, Zombie Plague, and Icecrown Scriptures | new, amends 0013 and 0085 |
+| [0088](0088-decaying-colossus-3s-base-attack-time.md) | - | Decaying Colossus 3000 ms base attack time and Unholy Frenzy haste audit | new, amends 0086 |
 
 ## Re-auditable verdict set
 

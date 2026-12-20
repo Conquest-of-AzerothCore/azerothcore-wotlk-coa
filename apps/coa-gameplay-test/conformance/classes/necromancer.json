@@ -732,8 +732,8 @@
         "learn": [
           92123
         ],
-        "swing_ms": 2000,
-        "swing_source": "creature_template 50115 BaseAttackTime 2000"
+        "swing_ms": 3000,
+        "swing_source": "IsSummonedBy in AscensionNecromancerSummons.cpp sets 50115 BaseAttackTime 3000 (Necromancer ADR 0088)"
       },
       "trigger_text": "Critical strikes dealt by your Abominations and Decaying Collosi",
       "trigger_spell_text": "Raise: Decaying Colossus",
@@ -8288,7 +8288,7 @@
       "fields": {
         "entry": 50073
       },
-      "observe_source": "Necromancy 804360 (Effect[0] dummied, AscensionNecromancerContracts.cpp:111) describes the minion system. Scale() (AscensionNecromancerSummons.cpp) runs at the summon and every 1000 ms (UpdateAI event 1): attack power = (caster Intellect + max(Frost, Shadow spell power)) x 0.4 x damageWeight (4.5 for Decaying Colossus 50115, else the minion's Life Force cost); the minion's 805015 Effect[1] magic damage done = (Intellect + spell power) x 0.2 x cost; resistances = the caster's x 0.4 (armor x 0.35); melee, ranged and spell hit chance copied; base spell crit = the caster's Frost spell crit; cast speed and swing interval follow the caster's cast speed via ApplyAttackTimePercentMod (Necromancer ADR 0086), keeping GetAttackTime() at 2000 so weapon-damage and melee rolls do not shrink under owner spell haste. Icy Veins 12472 (+20% cast speed, aura 65) on the caster: cast speed 1 / 1.2; the Ghoul's UNIT_FIELD_BASEATTACKTIME becomes 2000 x the caster's cast speed: 2000 before, 1666.67 after. The tooltip states no figure: the after reading is judged for the direction only (below the before reading, at most 1999); the factors above are the code's and are not expectations, and the before reading is the control state."
+      "observe_source": "Necromancy 804360 (Effect[0] dummied, AscensionNecromancerContracts.cpp:111) describes the minion system. Scale() (AscensionNecromancerSummons.cpp) runs at the summon and every 1000 ms (UpdateAI event 1): attack power = (caster Intellect + max(Frost, Shadow spell power)) x 0.4 x weight (where weight = max(1, cost)); the minion's 805015 Effect[1] magic damage done = (Intellect + spell power) x 0.2 x SpellPowerWeight(entry, cost) (Necromancer ADR 0087); resistances = the caster's x 0.4 (armor x 0.35); melee, ranged and spell hit chance copied; base spell crit = the caster's Frost spell crit; cast speed and swing interval follow the caster's cast speed via ApplyAttackTimePercentMod (Necromancer ADR 0086), keeping GetAttackTime() at the minion's base attack time (3000 ms for Decaying Colossus 50115 per Necromancer ADR 0088, 2000 ms for other minions including Ghoul 50073) so weapon-damage and melee rolls do not shrink under owner spell haste. Icy Veins 12472 (+20% cast speed, aura 65) on the caster: cast speed 1 / 1.2; the Ghoul's UNIT_FIELD_BASEATTACKTIME becomes 2000 x the caster's cast speed: 2000 before, 1666.67 after. The tooltip states no figure: the after reading is judged for the direction only (below the before reading, at most 1999); the factors above are the code's and are not expectations, and the before reading is the control state."
     },
     {
       "spell": 804360,
