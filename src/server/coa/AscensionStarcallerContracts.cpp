@@ -25,6 +25,14 @@ void ApplyContracts(SpellInfo* info)
     if (!info || info->SpellFamilyName != 32)
         return;
     uint32 id = info->Id;
+    if (id == 807741 && info->Mechanic == MECHANIC_SILENCE &&
+        info->Effects[EFFECT_0].Effect == SPELL_EFFECT_TELEPORT_UNITS)
+        info->Mechanic = MECHANIC_NONE;
+    if (id == 807722 && info->Mechanic == MECHANIC_SILENCE &&
+        info->Effects[EFFECT_0].Effect == SPELL_EFFECT_INTERRUPT_CAST &&
+        info->Effects[EFFECT_0].Mechanic == MECHANIC_INTERRUPT &&
+        info->Effects[EFFECT_1].Mechanic == MECHANIC_SILENCE)
+        info->Mechanic = MECHANIC_NONE;
     if (id == 680805 && info->Effects[EFFECT_0].ApplyAuraName == SPELL_AURA_ADD_PCT_MODIFIER &&
         info->Effects[EFFECT_0].MiscValue == SPELLMOD_BONUS_MULTIPLIER &&
         info->Effects[EFFECT_0].SpellClassMask == flag96(0, 4096, 0))

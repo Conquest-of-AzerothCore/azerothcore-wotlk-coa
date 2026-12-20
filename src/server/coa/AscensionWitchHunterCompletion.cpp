@@ -253,6 +253,15 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 805533 || id == 807907)
         info->Effects[EFFECT_2].MiscValue = STAT_AGILITY;
+    if (id == 802270 && info->Mechanic == MECHANIC_GRIP &&
+        info->Effects[EFFECT_1].Effect == SPELL_EFFECT_PULL_TOWARDS_DEST &&
+        info->Effects[EFFECT_2].Effect == SPELL_EFFECT_INTERRUPT_CAST)
+    {
+        info->Mechanic = MECHANIC_NONE;
+        info->Effects[EFFECT_0].Mechanic = MECHANIC_GRIP;
+        info->Effects[EFFECT_1].Mechanic = MECHANIC_GRIP;
+        info->Effects[EFFECT_2].Mechanic = MECHANIC_INTERRUPT;
+    }
     if (id == 681327 || Noctis(info))
         info->TargetAuraState = info->CasterAuraState = 0;
     if (id == 802006)

@@ -35,6 +35,7 @@ struct XorothState
     uint64 mawDeferredDamage = 0;
     uint32 fire = 0;
     uint32 blood = 0;
+    Spell* chainwhipSpell = nullptr;
     uint32 mawTickSpell = 0;
     uint8 impInitMask = 0;
     uint8 bellowsResult = 0;

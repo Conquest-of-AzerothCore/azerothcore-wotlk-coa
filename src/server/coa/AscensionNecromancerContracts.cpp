@@ -69,6 +69,14 @@ void ApplyContracts(SpellInfo* info)
     if (info->SpellFamilyName != 29)
         return;
     uint32 id = info->Id;
+    if (id == 801739 && info->Effects[EFFECT_0].Effect == SPELL_EFFECT_INTERRUPT_CAST)
+    {
+        info->Attributes &= ~SPELL_ATTR0_NO_IMMUNITIES;
+        if (info->Mechanic == MECHANIC_NONE)
+            info->Mechanic = MECHANIC_INTERRUPT;
+        if (info->Effects[EFFECT_0].Mechanic == MECHANIC_NONE)
+            info->Effects[EFFECT_0].Mechanic = MECHANIC_INTERRUPT;
+    }
     auto dummy = [info](uint8 index)
     {
         info->Effects[index].ApplyAuraName = SPELL_AURA_DUMMY;

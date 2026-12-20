@@ -213,9 +213,11 @@ class witch_doctor_casts : public AllSpellScript
                  uint32(std::min<uint64>(UINT32_MAX, uint64(damage) * spell->GetScriptValue(ConcoctionsBuff) / 100)));
         }
         Player* player = Owner(caster);
-        if (!player || player != caster || miss != SPELL_MISS_NONE || !target)
+        if (!player || player != caster || !target)
             return;
         SpellInfo const* info = spell->GetSpellInfo();
+        if (miss != SPELL_MISS_NONE)
+            return;
         uint32 id = info->Id;
         if (Family(info, 1, 131072))
         {

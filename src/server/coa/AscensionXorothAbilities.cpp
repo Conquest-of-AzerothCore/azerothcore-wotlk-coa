@@ -259,7 +259,7 @@ class xoroth_casts : public AllSpellScript
                          {ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_CAST,
                           ALLSPELLHOOK_ON_CALCULATED_TARGET, ALLSPELLHOOK_ON_HIT_RESULT,
                           ALLSPELLHOOK_ON_CALC_MAX_DURATION, ALLSPELLHOOK_ON_CRIT_CHANCE,
-                          ALLSPELLHOOK_ON_INTERRUPT_DURATION})
+                          ALLSPELLHOOK_ON_INTERRUPT_DURATION, ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT})
     {
     }
     void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
@@ -326,6 +326,8 @@ class xoroth_casts : public AllSpellScript
         if (!player || info->SpellFamilyName != 23)
             return;
         BeginResources(player, spell);
+        if (Named(info, 800081) && !spell->IsTriggered())
+            State(player).chainwhipSpell = spell;
         if (info->Id == 801037)
         {
             Unit* primary = spell->m_targets.GetUnitTarget();
@@ -367,10 +369,12 @@ class xoroth_casts : public AllSpellScript
         if (!player || !target)
             return;
         auto info = spell->GetSpellInfo();
-        if (Named(info, 800081) && !spell->GetScriptValue(800835) && SilencedByHit(target))
+        if (Named(info, 800081) && !spell->IsTriggered() && result.missCondition == SPELL_MISS_NONE)
         {
-            spell->SetScriptValue(800835, 1);
-            Reduce(player, 800081, int32(info->RecoveryTime * Amount(800835) / 100));
+            bool const silencedCast = !target->IsImmunedToSpellEffect(info, EFFECT_2, player) && SilencedByHit(target);
+            Cast(player, target, 800836);
+            if (silencedCast)
+                spell->SetScriptValue(800835, 1);
         }
         if (result.damage <= 0)
             return;
@@ -398,6 +402,14 @@ class xoroth_casts : public AllSpellScript
     {
         if (Player* player = Owner(spell->GetCaster()); player && spell->GetSpellInfo()->Id == 802857)
             duration = int32(duration * State(player).unleash);
+    }
+    void OnSpellSuccessfulInterrupt(Spell* spell, Unit*) override
+    {
+        Player* player = Owner(spell->GetCaster());
+        if (!player || spell->GetSpellInfo()->Id != 800836)
+            return;
+        if (Spell* chainwhip = State(player).chainwhipSpell)
+            chainwhip->SetScriptValue(800835, 1);
     }
     void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32 damage, uint32, bool critical) override
     {
@@ -528,6 +540,12 @@ class xoroth_casts : public AllSpellScript
         if (!spell->IsTriggered())
         {
             uint32 id = info->Id, fire = spell->GetScriptValue(500906);
+            if (Named(info, 800081))
+            {
+                State(player).chainwhipSpell = nullptr;
+                if (spell->GetScriptValue(800835))
+                    Reduce(player, 800081, int32(info->RecoveryTime * Amount(800835) / 100));
+            }
             Unit* target = spell->m_targets.GetUnitTarget();
             bool refunded = fire && RefundableMiss(player, spell);
             if (refunded)
