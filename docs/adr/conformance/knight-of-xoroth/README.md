@@ -36,6 +36,7 @@ pass made are ADRs 1500 to 1534 there (provisional numbers 1471 to 1505 until th
 | [0025](0025-burning-rage-is-usable-under-gouge-type-effects.md) | Burning Rage is usable under Gouge-type effects | accepted (owner ruling Q-kx-6 b, 2026-12-03; mentor M-12-A6) |
 | [0026](0026-greater-imp-scaling-owner-ratios.md) | Greater Imp Scaling uses provisional owner stat ratios | accepted, provisional values (owner ruling, 2026-12-08) |
 | [0027](0027-skulltaker-demonfire-scaling-follows-dbc-and-live-logs.md) | Skulltaker Demonfire scaling follows Spell.dbc 500906 and post-June 2026 live logs | accepted (live combat logs and DBC, 2026-12-08) |
+| [0028](0028-live-parity-audit-fixes.md) | Live-parity audit fixes across War, Hellfire, and Defiance | accepted (Spell.dbc, live combat logs, and Rexxar logs, 2026-12-20) |
 
 ## Count of record
 
