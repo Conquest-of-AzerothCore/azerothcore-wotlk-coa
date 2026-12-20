@@ -4,10 +4,10 @@
   "contract": [
     "Centurion Strike 802738 reads: 'Stab an enemy, dealing weapon damage plus an additional effect based on",
     "your weapon'. The polearm line is 'Stabs the target and enemies behind them an additional time'.",
-    "With a polearm in the main hand, the main target must take two 802738 damage events and the enemy in",
-    "the box behind it one, the client must not receive the sword effect 807967, and the cast must not add",
-    "melee attacks. Fixture: guardian level 80 on the default location facing the spawn axis, Jeweled Halberd",
-    "30396 in the main hand, hostiles at distance 2 (front) and 5 (back) so back sits 3 yd behind front."
+    "With a polearm in the main hand, the primary cast 802738 hits only the main target and then casts the non-critting",
+    "follow-up cone 803906 (carrying the exact resolved damage of the primary hit) across both the main target and the enemy",
+    "standing 3 yd behind it. The client must not receive the sword effect 807967, and the cast must not add melee attacks.",
+    "Fixture: guardian level 80 on the default location facing the spawn axis, Jeweled Halberd 30396 in the main hand, hostiles at distance 2 (front) and 5 (back) so back sits 3 yd behind front."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -67,6 +67,16 @@
       "save_as": "back_before"
     },
     {
+      "action": "snapshot", "label": "803906 damage logs on the main target before the cast",
+      "actor": "guardian", "metric": "spell_damage_count", "spell": 803906, "target": "front",
+      "save_as": "front_cone_before"
+    },
+    {
+      "action": "snapshot", "label": "803906 damage logs behind the target before the cast",
+      "actor": "guardian", "metric": "spell_damage_count", "spell": 803906, "target": "back",
+      "save_as": "back_cone_before"
+    },
+    {
       "action": "snapshot", "label": "807967 casts before the cast", "actor": "guardian",
       "metric": "spell_cast_count", "spell": 807967, "save_as": "sword_casts_before"
     },
@@ -79,14 +89,24 @@
       "spell": 802738, "target": "front"
     },
     {
-      "action": "assert", "label": "DISCRIMINATING: the main target takes the stab an additional time",
+      "action": "assert", "label": "DISCRIMINATING: the primary cast 802738 hits only the main target once",
       "actor": "guardian", "metric": "spell_damage_count", "spell": 802738, "target": "front",
-      "relative_to": "front_before", "equals": 2, "within_ms": 4000
+      "relative_to": "front_before", "equals": 1, "within_ms": 4000
     },
     {
-      "action": "assert", "label": "the enemy behind takes one stab",
+      "action": "assert", "label": "the primary cast 802738 does not cleave onto the enemy behind",
       "actor": "guardian", "metric": "spell_damage_count", "spell": 802738, "target": "back",
-      "relative_to": "back_before", "equals": 1, "within_ms": 4000
+      "relative_to": "back_before", "equals": 0, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the follow-up cone 803906 hits the main target once",
+      "actor": "guardian", "metric": "spell_damage_count", "spell": 803906, "target": "front",
+      "relative_to": "front_cone_before", "equals": 1, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "the follow-up cone 803906 hits the enemy behind once",
+      "actor": "guardian", "metric": "spell_damage_count", "spell": 803906, "target": "back",
+      "relative_to": "back_cone_before", "equals": 1, "within_ms": 4000
     },
     {
       "action": "assert", "label": "a polearm never casts the sword effect 807967",

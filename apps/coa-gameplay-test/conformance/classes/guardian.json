@@ -2886,7 +2886,7 @@
         "ratio": 0.4,
         "tolerance": 0.02,
         "least": 1,
-        "source": "706807 Effect[0] aura 354 (scripted to a dummy): the tooltip total ($706808d x 1000 / $706808t1) x $m1 = (2000 / 500) x 10 = 40% of the damage dealt; AscensionGuardianEvents.cpp CarryBleed casts 706808 with damage x 10 x 4 / 100 over its four 500 ms ticks"
+        "source": "706807 Effect[0] aura 354 (scripted to a dummy): the tooltip total ($706808d x 1000 / $706808t1) x $m1 = (2000 / 500) x 10 = 40% of the damage dealt; AscensionGuardianEvents.cpp ApplyBleed casts 706808 with damage x 10 / 100 per tick over its four 500 ms ticks without rollover (Guardian ADR 0013)"
       },
       "observe_source": "706807 Deadly Blow Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 9 + 1 = 10 ($m1), trigger 706808 (SPELL_AURA_PERIODIC_DAMAGE every 500 ms, DurationIndex 39 = the $706808d of the tooltip). aura_ascension_guardian_event (AscensionGuardianEvents.cpp) fires on a direct hit of Centurion Strike by the player and casts 706808 on the target; the bleed ignores caster and taken modifiers, crit and armor (M-1-C item 2), so the expectation is the share of the parent hit's final damage. Every Centurion Strike hit is forced critical so the parent damage is read from critical hits only. The bleed's total damage at the dummy over its ticks (no 706807 in the before phase: 0) against the damage of 802738 at the dummy: 40% within 2 points."
     },
@@ -2930,7 +2930,7 @@
         "ratio": 0.4,
         "tolerance": 0.02,
         "least": 1,
-        "source": "706807 Effect[0] aura 354 (scripted to a dummy): the tooltip total ($706808d x 1000 / $706808t1) x $m1 = (2000 / 500) x 10 = 40% of the damage dealt; AscensionGuardianEvents.cpp CarryBleed casts 706808 with damage x 10 x 4 / 100 over its four 500 ms ticks"
+        "source": "706807 Effect[0] aura 354 (scripted to a dummy): the tooltip total ($706808d x 1000 / $706808t1) x $m1 = (2000 / 500) x 10 = 40% of the damage dealt; AscensionGuardianEvents.cpp ApplyBleed casts 706808 with damage x 10 / 100 per tick over its four 500 ms ticks without rollover (Guardian ADR 0013)"
       },
       "observe_source": "706807 Deadly Blow Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 9 + 1 = 10 ($m1), trigger 706808 (SPELL_AURA_PERIODIC_DAMAGE every 500 ms, DurationIndex 39 = the $706808d of the tooltip). aura_ascension_guardian_event (AscensionGuardianEvents.cpp) fires on a direct hit of Broad Sweep by the player and casts 706808 on the target; the bleed ignores caster and taken modifiers, crit and armor (M-1-C item 2), so the expectation is the share of the parent hit's final damage. Every Broad Sweep hit is forced critical so the parent damage is read from critical hits only. The bleed's total damage at the dummy over its ticks (no 706807 in the before phase: 0) against the damage of 504182 at the dummy: 40% within 2 points."
     },
@@ -4033,7 +4033,7 @@
         "ratio": 0.6,
         "tolerance": 0.02,
         "least": 1,
-        "source": "705379 Effect[0] aura 354 (scripted to a dummy) BasePoints 19 + 1 = 20 ($s1) every $705380t1 = 1000 ms (Effect[0] amplitude) for $705380d = 3000 ms (DurationIndex 27): 3 ticks of 20% = 60% of the damage dealt (M-1-C item 3); AscensionGuardianEvents.cpp CarryBleed casts 705380 with the parent hit's damage x 20 / 100 per tick; 705380's own description (Shieldforge armor) is an unrelated DBC reuse, the claim is judged on 705379's text"
+        "source": "705379 Effect[0] aura 354 (scripted to a dummy) BasePoints 19 + 1 = 20 ($s1) every $705380t1 = 1000 ms (Effect[0] amplitude) for $705380d = 3000 ms (DurationIndex 27): 3 ticks of 20% = 60% of the damage dealt (M-1-C item 3); AscensionGuardianEvents.cpp ApplyBleed casts 705380 with the parent hit's damage x 20 / 100 per tick without rollover (Guardian ADR 0013); 705380's own description (Shieldforge armor) is an unrelated DBC reuse, the claim is judged on 705379's text"
       },
       "observe_source": "705379 Bring Down The Hammer! Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT scripted to a dummy, trigger 705380 (SPELL_AURA_PERIODIC_DAMAGE every 1000 ms for 3000 ms). aura_ascension_guardian_event (AscensionGuardianEvents.cpp) fires on a direct hit of Heavy Blow (any rank) by the player and casts 705380 on the target; the bleed ignores caster and taken modifiers, crit and armor (M-1-C), so the expectation is the share of the parent hit's final damage. Every Heavy Blow hit is forced critical so the parent damage is read from critical hits only. The bleed's total damage at the dummy over its ticks (no 705379 in the before phase: 0) against the damage of 503125 at the dummy: 60% within 2 points."
     },
@@ -11535,17 +11535,17 @@
       "target": "dummy",
       "metric": "spell_damage_count",
       "fields": {
-        "spell": 802738,
+        "spell": 803906,
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 2,
-      "expected_gain": 2,
+      "expected": 1,
+      "expected_gain": 1,
       "tolerance": 0,
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "802738 Effect[2] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE; AscensionClassMechanics.cpp:398-440 (AddGuardianCenturionPolearmTargets) adds every unfriendly unit that stands 0 to 5 yd behind the primary target along the line from the caster (depth), within 2.5 yd plus its combat reach to the side, to the targets of the damage effect when the main-hand weapon is a polearm (subclass 6). The primary dummy stands 3 yd in front of the caster. Weapon set Gladiator Polearm (2.9 s polearm 420 and the shield, Polearm Training 802299 learned). One real Centurion Strike at the dummy: the Centurion Strike damage events read 2 on the primary (the strike and the additional swipe; one with the sword, swipe_control), 1 on the dummy 3 yd behind it (6 yd from the caster) and 0 on the one 7 yd behind it (10 yd from the caster, outside the 5 yd depth).",
+      "observe_source": "802738 hits only the primary target and casts 803906 (TARGET_UNIT_CONE_ENEMY_54, radius index 14 = 8 yd) with SPELLVALUE_BASE_POINT0 equal to the resolved primary hit damage (AscensionClassMechanics.cpp, Guardian ADR 0013). The primary dummy stands 3 yd in front of the caster. Weapon set Gladiator Polearm (2.9 s polearm 420 and the shield, Polearm Training 802299 learned). One real Centurion Strike at the dummy: the follow-up cone 803906 damage events read 1 on the primary, 1 on the dummy 3 yd behind it (6 yd from the caster) and 0 on the one 9 yd behind it (12 yd from the caster, outside the 8 yd cone radius plus combat reach).",
       "dummy_distance": 3,
       "measure_actor": "caster",
       "cast_in_before": false,
@@ -11560,7 +11560,7 @@
             "expected": 1
           },
           {
-            "dx": 10,
+            "dx": 12,
             "dy": 0,
             "before_expected": 0,
             "expected": 0
@@ -11590,7 +11590,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "802738 Effect[2] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE; AscensionClassMechanics.cpp:398-440 (AddGuardianCenturionPolearmTargets) adds every unfriendly unit that stands 0 to 5 yd behind the primary target along the line from the caster (depth), within 2.5 yd plus its combat reach to the side, to the targets of the damage effect when the main-hand weapon is a polearm (subclass 6). The primary dummy stands 3 yd in front of the caster. Same cast with the Gladiator weapon set (Scimitar 2027): damage events of the Centurion Strike on the primary dummy.",
+      "observe_source": "802738 hits only the primary target when wielding a sword (803906 is cast only with a polearm, AscensionClassMechanics.cpp, Guardian ADR 0013). The primary dummy stands 3 yd in front of the caster. Same cast with the Gladiator weapon set (Scimitar 2027): damage events of the Centurion Strike on the primary dummy.",
       "dummy_distance": 3,
       "measure_actor": "caster",
       "cast_in_before": false,
@@ -13401,7 +13401,7 @@
     },
     {
       "spell": 705341,
-      "name": "Calculated Strike (705342 per hit at 100 over 50 Energy)",
+      "name": "Calculated Strike (705342 per hit at 100 over 75 Energy, post-cost 50 over 25)",
       "kind": "hit_ratio",
       "variant": "energy",
       "label_suffix": "energy",
@@ -13419,7 +13419,7 @@
         "learn": [
           705341
         ],
-        "cast_power": 50
+        "cast_power": 75
       },
       "treatment": {
         "auras": [
@@ -13437,7 +13437,7 @@
       "trials": 40,
       "parts": 2,
       "void_on_cast_failure": true,
-      "expected_source": "AscensionGuardianAbilities.cpp:99-101 reads the caster's Energy in BeforeCast (before Spell::TakePower, Spell.cpp:3960 / 4047) and :202-204 casts 705342 at the Reprisal target with BasePoints0 = 2 x min(Energy, 1000) when 705341 is known and the hit's chain root is Reprisal 800316, Broad Sweep 805150 or Spear Throw 500463; 705342 Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE (31). Both arms learn 705341 and cast 805150 (a chain root the handler lists, PowerType 3 Energy, cost 50; Reprisal 800316 costs no Energy, so its set power would not be Energy: p09 refused the fixture); the control arm sets Energy 50 (100% weapon damage), the treatment arm 100 (200%) before every cast (M-5-3 T4-6): the non-critical 705342 per-hit mean ratio is 2. 823764 removes resists in both arms."
+      "expected_source": "AscensionGuardianAbilities.cpp reads the caster's post-cost Energy in BeforeHit (after Spell::TakePower, Spell.cpp:4137, and before AfterHit/energize procs) and casts 705342 at the target with BasePoints0 = 2 x min(Energy, 1000) when 705341 is known and the hit's chain root is Reprisal 800316, Broad Sweep 805150 or Spear Throw 500463 (Guardian ADR 0013); 705342 Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE (31). Both arms learn 705341 and cast 805150 (PowerType 3 Energy, cost 50); the control arm sets Energy 75 (25 post-cost = 50% weapon damage), the treatment arm 100 (50 post-cost = 100% weapon damage) before every cast: the non-critical 705342 per-hit mean ratio is 2. 823764 removes resists in both arms."
     },
     {
       "spell": 705320,
@@ -22315,5 +22315,9 @@
     "Gladiator Polearm Bare": [
       802299
     ]
-  }
+  },
+  "unresisted_rank_hits": [
+    574340,
+    574364
+  ]
 }
