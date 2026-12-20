@@ -15,6 +15,7 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <array>
 #include <limits>
 #include <list>
 
@@ -73,7 +74,8 @@ enum ReaperTalentSpells : uint32
     SPELL_DIRGE = 801328,
     SPELL_MURDER = 500376,
     SPELL_SPECTRAL_DIRGE = 573029,
-    SPELL_SPECTRAL_MURDER = 573030
+    SPELL_SPECTRAL_MURDER = 573030,
+    SPELL_SOULROT_DEBUFF = 804660
 };
 
 enum ReaperGuardians : uint32
@@ -83,7 +85,12 @@ enum ReaperGuardians : uint32
     NPC_SPECTRAL_REAPER = 850000
 };
 
+constexpr std::array<uint32, 8> DeathchaserRanks = {
+    805190, 560428, 560429, 561032, 561033, 561034, 573052, 573053
+};
 constexpr float SpectralGuardianDamageScale = 1.3f;
+constexpr float SoulrotAttackPowerCoefficient = 0.20f;
+constexpr float SpectralSmashAttackPowerCoefficient = 0.15f;
 constexpr uint32 SpectralReaperCastInterval = 1250;
 constexpr float SpectralReaperSearchRange = 30.0f;
 
@@ -599,14 +606,68 @@ public:
         CreatureTemplate const* info = guardian->GetCreatureTemplate();
         CreatureBaseStats const* stats = sObjectMgr->GetCreatureBaseStats(guardian->GetLevel(), info->unit_class);
         float const damage = stats->GenerateBaseDamage(info) * SpectralGuardianDamageScale;
-        for (WeaponAttackType attack : {BASE_ATTACK, OFF_ATTACK, RANGED_ATTACK})
+        if (guardian->GetEntry() == NPC_SPECTRAL_REAPER)
         {
-            guardian->SetBaseWeaponDamage(attack, MINDAMAGE, damage);
-            guardian->SetBaseWeaponDamage(attack, MAXDAMAGE, damage * 1.5f);
+            uint32 const mhTime = std::max<uint32>(500, player->GetAttackTime(BASE_ATTACK));
+            bool const dualWield = player->haveOffhandWeapon();
+            uint32 const ohTime = std::max<uint32>(500, dualWield ? player->GetAttackTime(OFF_ATTACK) : mhTime);
+            float const mhSpeed = float(mhTime) / 1000.0f;
+            float const ohSpeed = float(ohTime) / 1000.0f;
+            float const dmgMod = info->DamageModifier > 0.0f ? info->DamageModifier : 1.0f;
+            float mhMin = player->GetWeaponDamageRange(BASE_ATTACK, MINDAMAGE);
+            float mhMax = player->GetWeaponDamageRange(BASE_ATTACK, MAXDAMAGE);
+            if (mhMin <= 0.0f || mhMax <= 0.0f)
+            {
+                mhMin = damage;
+                mhMax = damage * 1.5f;
+            }
+            mhMax = std::max(mhMin, mhMax);
+            float ohMin = dualWield ? player->GetWeaponDamageRange(OFF_ATTACK, MINDAMAGE) : mhMin;
+            float ohMax = dualWield ? player->GetWeaponDamageRange(OFF_ATTACK, MAXDAMAGE) : mhMax;
+            if (ohMin <= 0.0f || ohMax <= 0.0f)
+            {
+                ohMin = mhMin;
+                ohMax = mhMax;
+            }
+            ohMax = std::max(ohMin, ohMax);
+            guardian->SetCanDualWield(dualWield);
+            guardian->SetAttackTime(BASE_ATTACK, mhTime);
+            guardian->SetAttackTime(OFF_ATTACK, ohTime);
+            guardian->SetBaseWeaponDamage(BASE_ATTACK, MINDAMAGE, mhMin / (mhSpeed * dmgMod));
+            guardian->SetBaseWeaponDamage(BASE_ATTACK, MAXDAMAGE, mhMax / (mhSpeed * dmgMod));
+            guardian->SetBaseWeaponDamage(OFF_ATTACK, MINDAMAGE, ohMin / (ohSpeed * dmgMod));
+            guardian->SetBaseWeaponDamage(OFF_ATTACK, MAXDAMAGE, ohMax / (ohSpeed * dmgMod));
+            guardian->SetStatFlatModifier(UNIT_MOD_ATTACK_POWER_RANGED, BASE_VALUE, float(stats->RangedAttackPower));
+            guardian->UpdateAllStats();
+            float const targetAp = std::max(float(stats->AttackPower), player->GetTotalAttackPowerValue(BASE_ATTACK));
+            float const baseAp = guardian->GetFlatModifierValue(UNIT_MOD_ATTACK_POWER, BASE_VALUE);
+            guardian->SetStatFlatModifier(UNIT_MOD_ATTACK_POWER, TOTAL_VALUE, std::max(0.0f, targetAp - baseAp));
+            guardian->UpdateAttackPowerAndDamage(false);
+            float const actualAp = guardian->GetTotalAttackPowerValue(BASE_ATTACK);
+            guardian->SetStatFloatValue(UNIT_FIELD_MINDAMAGE, mhMin + actualAp / 14.0f * mhSpeed);
+            guardian->SetStatFloatValue(UNIT_FIELD_MAXDAMAGE, mhMax + actualAp / 14.0f * mhSpeed);
+            float const ohPct = guardian->GetPctModifierValue(UNIT_MOD_DAMAGE_OFFHAND, TOTAL_PCT);
+            guardian->SetStatFloatValue(UNIT_FIELD_MINOFFHANDDAMAGE, (ohMin + actualAp / 14.0f * ohSpeed) * ohPct);
+            guardian->SetStatFloatValue(UNIT_FIELD_MAXOFFHANDDAMAGE, (ohMax + actualAp / 14.0f * ohSpeed) * ohPct);
+            guardian->m_baseSpellCritChance = int32(std::max(0.0f,
+                player->GetFloatValue(PLAYER_SPELL_CRIT_PERCENTAGE1 + SPELL_SCHOOL_SHADOW)));
         }
-        guardian->SetStatFlatModifier(UNIT_MOD_ATTACK_POWER, BASE_VALUE, float(stats->AttackPower));
-        guardian->SetStatFlatModifier(UNIT_MOD_ATTACK_POWER_RANGED, BASE_VALUE, float(stats->RangedAttackPower));
-        guardian->UpdateAllStats();
+        else
+        {
+            for (WeaponAttackType attack : {BASE_ATTACK, OFF_ATTACK, RANGED_ATTACK})
+            {
+                guardian->SetBaseWeaponDamage(attack, MINDAMAGE, damage);
+                guardian->SetBaseWeaponDamage(attack, MAXDAMAGE, damage * 1.5f);
+            }
+            guardian->SetStatFlatModifier(UNIT_MOD_ATTACK_POWER, BASE_VALUE, float(stats->AttackPower));
+            guardian->SetStatFlatModifier(UNIT_MOD_ATTACK_POWER_RANGED, BASE_VALUE, float(stats->RangedAttackPower));
+            guardian->UpdateAllStats();
+        }
+        guardian->m_modMeleeHitChance = player->m_modMeleeHitChance;
+        guardian->m_modRangedHitChance = player->m_modRangedHitChance;
+        guardian->m_modSpellHitChance = player->m_modSpellHitChance +
+            float(player->GetTotalAuraModifierByMiscMask(SPELL_AURA_MOD_INCREASES_SPELL_PCT_TO_HIT,
+                SPELL_SCHOOL_MASK_SHADOW));
     }
 };
 
@@ -655,6 +716,23 @@ public:
 
     void OnAuraApply(Unit* unit, Aura* aura) override
     {
+        if (unit && aura &&
+            std::find(DeathchaserRanks.begin(), DeathchaserRanks.end(), aura->GetId()) != DeathchaserRanks.end())
+        {
+            Unit* caster = aura->GetCaster();
+            AuraEffect* effect = aura->GetEffect(EFFECT_0);
+            if (caster && caster->IsPlayer() && caster->getClass() == CLASS_REAPER && effect &&
+                effect->GetAuraType() == SPELL_AURA_PERIODIC_DAMAGE)
+            {
+                SpellInfo const* info = aura->GetSpellInfo();
+                float chance = caster->SpellDoneCritChance(nullptr, info, info->GetSchoolMask(), BASE_ATTACK, true);
+                if (chance > 0.0f)
+                    chance = unit->SpellTakenCritChance(caster, info, info->GetSchoolMask(), chance, BASE_ATTACK, true);
+                effect->SetCritChance(std::max(0.0f, chance));
+            }
+            return;
+        }
+
         Player* player = unit ? unit->ToPlayer() : nullptr;
         if (!player || player->getClass() != CLASS_REAPER || !aura ||
             aura->GetCasterGUID() != player->GetGUID() ||
@@ -704,6 +782,16 @@ public:
         if (caster && caster->IsPlayer() && caster->getClass() == CLASS_REAPER && info->Id == SPELL_SOUL_SPLINTER &&
             info->SpellFamilyName == 36 && index == EFFECT_0 && info->Effects[index].IsAura(SPELL_AURA_PERIODIC_DAMAGE))
             value += std::max(0.0f, caster->GetStat(STAT_STAMINA)) * 0.035f;
+
+        if (caster && caster->IsPlayer() && caster->getClass() == CLASS_REAPER && info->Id == SPELL_SOULROT_DEBUFF &&
+            info->SpellFamilyName == 36 && index == EFFECT_1 && info->Effects[index].IsAura(SPELL_AURA_PERIODIC_DAMAGE))
+            value += std::max(0.0f, caster->GetTotalAttackPowerValue(BASE_ATTACK)) * SoulrotAttackPowerCoefficient;
+
+        if (caster && caster->GetEntry() == NPC_SPECTRAL_WARDEN && info->Id == SPELL_SPECTRAL_SMASH &&
+            info->SpellFamilyName == 36 && index == EFFECT_0)
+            if (Unit* owner = caster->GetOwner(); owner && owner->IsPlayer() && owner->getClass() == CLASS_REAPER)
+                value += std::max(0.0f, owner->GetTotalAttackPowerValue(BASE_ATTACK)) *
+                    SpectralSmashAttackPowerCoefficient;
     }
 };
 }
