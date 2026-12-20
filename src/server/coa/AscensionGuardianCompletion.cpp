@@ -271,13 +271,10 @@ void AscensionGuardian::ApplyContracts(SpellInfo* info)
         info->AttributesCu |= SPELL_ATTR0_CU_IGNORE_ARMOR;
         info->AscensionInheritsResolvedAmount = true;
         info->AscensionInheritsPowerScaling = true;
-        info->Effects[EFFECT_0].DieSides = 0;
         if (id == 575831)
             info->AttributesEx5 |= SPELL_ATTR5_NO_PARTIAL_RESISTS;
     }
-    if (id == 573275 || id == 801776 || (id >= 501068 && id <= 501074) || id == 574340 ||
-        id == 801772 || id == 501066 || id == 501067 || (id >= 572717 && id <= 572719) ||
-        id == 574341 || id == 574363 || id == 574364)
+    if (id == 573275 || AscensionGuardian::Ballad(id))
         info->AttributesEx5 |= SPELL_ATTR5_NO_PARTIAL_RESISTS;
     if (id == 802871 && info->Effects[EFFECT_1].TriggerSpell == 802874)
         info->Effects[EFFECT_1].Effect = 0;
@@ -291,13 +288,13 @@ void AscensionGuardian::ApplyContracts(SpellInfo* info)
     if (id == 803906)
     {
         info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
-        info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS | SPELL_ATTR3_SUPPRESS_CASTER_PROCS;
+        info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS | SPELL_ATTR3_SUPPRESS_CASTER_PROCS |
+            SPELL_ATTR3_ALWAYS_HIT;
         info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
         info->AttributesCu |= SPELL_ATTR0_CU_IGNORE_ARMOR;
         info->AscensionInheritsResolvedAmount = true;
         info->AscensionInheritsPowerScaling = true;
         info->SpellFamilyFlags = flag96();
-        info->Effects[EFFECT_0].DieSides = 0;
         if (info->Effects[EFFECT_1].TriggerSpell == 504721)
             info->Effects[EFFECT_1].Effect = 0;
     }

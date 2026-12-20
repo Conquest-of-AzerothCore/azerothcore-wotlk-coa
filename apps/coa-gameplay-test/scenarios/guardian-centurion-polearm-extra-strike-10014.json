@@ -7,7 +7,7 @@
     "With a polearm in the main hand, the primary cast 802738 hits only the main target and then casts the non-critting",
     "follow-up cone 803906 (carrying the exact resolved damage of the primary hit) across both the main target and the enemy",
     "standing 3 yd behind it. The client must not receive the sword effect 807967, and the cast must not add melee attacks.",
-    "30396 in the main hand, hostiles at distance 2 (front) and 5 (back) so back sits 3 yd behind front."
+    "Fixture: guardian level 80 on the default location facing the spawn axis, Jeweled Halberd 30396 in the main hand, hostiles at distance 2 (front) and 5 (back) so back sits 3 yd behind front."
   ],
   "timeout_ms": 120000,
   "players": [

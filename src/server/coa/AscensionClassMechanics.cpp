@@ -55,12 +55,8 @@
 #include "AscensionWarcraftRebornRogue.h"
 #include "AscensionWarcraftRebornWarlock.h"
 #include "AscensionWarcraftRebornWarrior.h"
-#include "Cell.h"
-#include "CellImpl.h"
 #include "ClientDBC.h"
 #include "DBCStores.h"
-#include "GridNotifiers.h"
-#include "GridNotifiersImpl.h"
 #include "Item.h"
 #include "Log.h"
 #include "Player.h"
@@ -1261,12 +1257,23 @@ void SynchronizeAscensionClassMechanics(Player* player)
 
 void PrepareAscensionClassMechanicsCast(Spell* spell)
 {
-    if (!spell || spell->IsTriggered())
+    if (!spell)
         return;
 
     Player* player = spell->GetCaster()->ToPlayer();
-    if (!player || player->getClass() != CLASS_GUARDIAN ||
-        !IsGuardianCenturionStrike(spell->GetSpellInfo()->Id))
+    if (!player || player->getClass() != CLASS_GUARDIAN)
+        return;
+
+    uint32 spellId = spell->GetSpellInfo()->Id;
+    if (spellId == 803906)
+    {
+        if (Unit* primary = spell->GetOriginalTarget();
+            primary && primary != player && primary->IsAlive() && player->IsValidAttackTarget(primary))
+            spell->AddUnitTargetForScript(primary, 1u << EFFECT_0, true, true);
+        return;
+    }
+
+    if (spell->IsTriggered() || !IsGuardianCenturionStrike(spellId))
         return;
 
     RemoveGuardianCenturionWeaponEffects(player);
@@ -1333,7 +1340,7 @@ void HandleAscensionClassMechanicsHit(Spell* spell, Player* player,
         {
             player->CastCustomSpell(803906, SPELLVALUE_BASE_POINT0,
                 int32(std::min<std::uint32_t>(damage, std::numeric_limits<int32>::max())),
-                player, TRIGGERED_FULL_MASK);
+                target->IsAlive() ? target : player, TRIGGERED_FULL_MASK);
         }
 
         if (!damage)

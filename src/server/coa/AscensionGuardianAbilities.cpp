@@ -96,7 +96,7 @@ class spell_ascension_guardian_ability : public SpellScript
         return GetCaster()->IsPlayer() && GetCaster()->getClass() == CLASS_GUARDIAN;
     }
 
-    void CaptureEnergy(SpellMissInfo)
+    void CaptureEnergy(SpellEffIndex)
     {
         if (_energyCaptured)
             return;
@@ -217,7 +217,8 @@ class spell_ascension_guardian_ability : public SpellScript
     void Register() override
     {
         OnCheckCast += SpellCheckCastFn(spell_ascension_guardian_ability::Check);
-        BeforeHit += BeforeSpellHitFn(spell_ascension_guardian_ability::CaptureEnergy);
+        OnEffectLaunch += SpellEffectFn(spell_ascension_guardian_ability::CaptureEnergy,
+            EFFECT_0, SPELL_EFFECT_ANY);
         AfterCast += SpellCastFn(spell_ascension_guardian_ability::After);
         AfterHit += SpellHitFn(spell_ascension_guardian_ability::Hit);
     }

@@ -298,11 +298,11 @@ void ApplyGuardianEcho(Spell* spell, Unit* target, uint32 damage)
     if (!caster->IsValidAttackTarget(target))
         return;
     uint32 percent = spell->GetScriptDamageEchoPercent();
-    spell->SetScriptDamageEchoPercent(0);
     int32 amount = int32(std::min<uint64>(uint64(damage) * percent / 100,
         std::numeric_limits<int32>::max()));
     if (amount <= 0)
         return;
+    spell->SetScriptDamageEchoPercent(0);
     caster->CastCustomSpell(575831, SPELLVALUE_BASE_POINT0, amount, target, TRIGGERED_FULL_MASK);
 }
 

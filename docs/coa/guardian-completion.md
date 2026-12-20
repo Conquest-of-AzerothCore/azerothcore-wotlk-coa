@@ -14,10 +14,9 @@ Local policy for the undisclosed parts:
   to Heavy Blow, Hammer of Kings and Hammer of the Law (calibrated from live Vanguard logs;
   [ADR 0013](../adr/conformance/guardian/0013-guardian-live-parity-audit.md)).
 - Repeated damage-conversion bleeds overwrite the tick amount with `floor(damage * percent / 100)`
-  without rolling unpaid ticks forward, set `AscensionInheritsResolvedAmount` and
+  without rolling unpaid ticks forward and set `AscensionInheritsResolvedAmount` and
   `AscensionInheritsPowerScaling` so damage-taken modifiers, resilience, and PvE/PvP Power are not
-  applied twice, and clear `DieSides` to avoid a spurious `+1`
-  per tick ([ADR 0013](../adr/conformance/guardian/0013-guardian-live-parity-audit.md)).
+  applied twice ([ADR 0013](../adr/conformance/guardian/0013-guardian-live-parity-audit.md)).
   They never add a second AP/SP bonus or a second physical armor reduction. Absorbs and immunity
   still apply to the new damage. Shield Unit accumulates 5% of damage taken, refreshes its 60-second
   window, and caps at 20% maximum health in AP to bound growth.

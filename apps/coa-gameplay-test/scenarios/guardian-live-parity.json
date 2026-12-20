@@ -2,9 +2,9 @@
   "schema": 1,
   "name": "Guardian live parity: Calculated Strike Energy, Centurion polearm cone, bleed overwrite/no double-dip, Glory spam, Echoes AoE/resist, Ballad/IP resists, Shieldlord Stamina",
   "contract": [
-    "Verifies the eight Guardian live-parity fixes (Guardian ADR 0013) across isolated actors:",
-    "(1) Calculated Strike 705342 reads post-cost Energy (Broad Sweep 805150 at 50 Energy deals 0 hits; at 100 Energy deals ~half of the free-cost Heroism 707822 cast).",
-    "(2) Centurion Strike 802738 with a polearm hits only the primary target once and triggers non-critting 803906 on primary and back with exact primary damage, no back Deadly Blow 706808 bleed, and no PvE Power double-dip on 803906 or 706808 from 30396.",
+    "Verifies Guardian live-parity fixes 2-8 (Guardian ADR 0013; fix 1 Grand Entrance is verified in guardian-grand-entrance-landing-visual-4165.json) across isolated actors:",
+    "(1) Calculated Strike 705342 reads post-cost Energy at launch (Broad Sweep 805150 at 50 Energy deals 0 hits; at 100 Energy deals ~half of the free-cost Heroism 707822 cast; delayed Spear Throw 500463 launched at 100 Energy still triggers 705342 even when Energy is set to 0 during flight).",
+    "(2) Centurion Strike 802738 with a polearm hits only the primary target once and triggers non-critting, always-hitting 803906 on primary and back with exact primary damage, no back Deadly Blow 706808 bleed, no PvE Power double-dip on 803906 or 706808 from 30396, and still strikes a surviving off-axis primary target outside the 54-degree cone.",
     "(3) Glory 92106 does not periodically apply Axe 542238 or Mace 542265 passives while wielding a polearm.",
     "(4) Bring Down The Hammer! 705380 ignores target damage-taken debuffs (Amplify Damage 12248 +50%) on its inherited total (60% of parent hit, not 90%) and overwrites instead of rolling unpaid ticks forward.",
     "(5) Echoes of War 801778/575831 echoes only once across an AoE Ballad of the Dragonslayer 574364 cast, and 574364, 575831, Ballad of the Conqueror 574340, and Inspiring Presence 573275 all deal 0 resisted damage against Dragon Skin 681314 (5000 all-school resistance).",
@@ -88,6 +88,17 @@
       "min_level_armor": true
     },
     {
+      "id": "cs_far",
+      "owner": "cs",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 16,
+      "dy": -16,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
       "id": "pol_front",
       "owner": "pol",
       "entry": 36,
@@ -95,7 +106,7 @@
       "level": 80,
       "health": 50000000,
       "dx": 2,
-      "dy": 18,
+      "dy": 17,
       "stationary": true
     },
     {
@@ -106,7 +117,18 @@
       "level": 80,
       "health": 50000000,
       "dx": 5,
-      "dy": 18,
+      "dy": 17,
+      "stationary": true
+    },
+    {
+      "id": "pol_side",
+      "owner": "pol",
+      "entry": 36,
+      "faction": 14,
+      "level": 80,
+      "health": 50000000,
+      "dx": 1,
+      "dy": 19,
       "stationary": true
     },
     {
@@ -156,7 +178,7 @@
   ],
   "steps": [
     { "action": "wait", "ms": 4000 },
-    { "action": "relocate", "actor": "pol", "dx": 0, "dy": 18 },
+    { "action": "relocate", "actor": "pol", "dx": 0, "dy": 17 },
     { "action": "relocate", "actor": "bleed", "dx": 0, "dy": -18 },
     { "action": "relocate", "actor": "insp", "dx": 15, "dy": 0 },
     { "action": "relocate", "actor": "ally", "dx": 15, "dy": 1 },
@@ -199,6 +221,17 @@
     { "action": "wait", "ms": 400 },
     { "action": "assert", "actor": "cs", "metric": "spell_damage_count", "spell": 705342, "target": "cs_d", "equals": 2 },
     { "action": "assert", "actor": "cs", "metric": "spell_damage_total", "spell": 705342, "target": "cs_d", "relative_to": "cs_post_cost", "ratio_to": "cs_post_cost", "min": 1.6, "max": 2.4 },
+    { "action": "set_aura", "actor": "cs", "spell": 707822, "stacks": 0 },
+    { "action": "set_aura", "actor": "cs", "spell": 803417, "stacks": 1 },
+    { "action": "learn", "actor": "cs", "spell": 500463 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "set_power", "actor": "cs", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "cs", "spell": 500463, "target": "cs_far" },
+    { "action": "wait", "ms": 100 },
+    { "action": "set_power", "actor": "cs", "power": 3, "value": 0 },
+    { "action": "wait", "ms": 1200 },
+    { "action": "assert", "actor": "cs", "metric": "spell_damage_count", "spell": 500463, "target": "cs_far", "equals": 1 },
+    { "action": "assert", "actor": "cs", "metric": "spell_damage_count", "spell": 705342, "target": "cs_far", "equals": 1 },
 
     { "action": "learn", "actor": "bleed", "spell": 705379 },
     { "action": "learn", "actor": "bleed", "spell": 503125 },
@@ -247,6 +280,12 @@
     { "action": "snapshot", "actor": "pol", "metric": "spell_damage_total", "spell": 802738, "target": "pol_front", "save_as": "cs_front_dmg" },
     { "action": "assert", "actor": "pol", "metric": "spell_damage_total", "spell": 803906, "target": "pol_back", "relative_to": "cs_front_dmg", "ratio_to": "cs_front_dmg", "min": -0.005, "max": 0.005 },
     { "action": "assert", "actor": "pol", "metric": "spell_damage_total", "spell": 706808, "target": "pol_front", "relative_to": "db_zero", "ratio_to": "cs_front_dmg", "min": 0.385, "max": 0.405 },
+    { "action": "reset_cooldown", "actor": "pol", "spell": 802738 },
+    { "action": "set_power", "actor": "pol", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "pol", "spell": 802738, "target": "pol_side" },
+    { "action": "wait", "ms": 800 },
+    { "action": "assert", "actor": "pol", "metric": "spell_damage_count", "spell": 802738, "target": "pol_side", "equals": 1 },
+    { "action": "assert", "actor": "pol", "metric": "spell_damage_count", "spell": 803906, "target": "pol_side", "equals": 1 },
 
     { "action": "learn", "actor": "insp", "spell": 574340 },
     { "action": "learn", "actor": "insp", "spell": 574364 },

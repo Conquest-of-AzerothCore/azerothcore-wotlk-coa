@@ -12,7 +12,7 @@ live combat logs (`~/Projects/coa-log-history`). Comparing server `Spell.dbc`, `
 
 1. **Grand Entrance double-cast (`802871` -> `802874`)**: `GuardianLanding::Execute` in
    `AscensionGuardianAbilities.cpp` casts `802873` (slam visual, #4165) and `802874` on landing, while `802871`
-   Effect[1] (`SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED` variant 193, `bp=499`) also fired a second `802874`
+   Effect[1] (`SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED` variant 193, `amp=499, bp=499`) also fired a second `802874`
    mid-air (800% weapon damage total on Rexxar `Datura` fight `39428`). Live logs (`Konkelberry`) fire exactly one
    `802874` per leap, and confirm `802874` ignores armor (`Ghamoo-ra` vs `Twilight Shadowmage`).
 2. **Calculated Strike pre-cost Energy (`705341` -> `705342`)**: `spell_ascension_guardian_ability::Before` read
@@ -30,15 +30,16 @@ live combat logs (`~/Projects/coa-log-history`). Comparing server `Spell.dbc`, `
      `20.0%` of the parent Heavy Blow hit. `AscensionPvePower.cpp:51-60` and `AscensionPvpPower.cpp:57` also only
      skip player PvE/PvP Power scaling when `AscensionInheritsPowerScaling` is set, causing derived hits (`803906`,
      `706808`, etc.) to double-dip equipped PvE/PvP Power (e.g. `Jeweled Halberd` `30396` grants `96` PvE Power =
-     `+4.80%` in `ItemAddon.dbc`). All four spells plus `803906` also carried `EffectDieSides[0] = 1`, adding
-     a spurious `+1` to `SPELLVALUE_BASE_POINT0`, and `803906` kept `SpellFamilyFlags[2] = 2048` (allowing
-     `ApplyEffectModifiers` to reapply Centurion Strike modifiers) without `SPELL_ATTR3_SUPPRESS_CASTER_PROCS`.
+     `+4.80%` in `ItemAddon.dbc`). Additionally, `803906` kept `SpellFamilyFlags[2] = 2048` (allowing
+     `ApplyEffectModifiers` to reapply Centurion Strike modifiers) without `SPELL_ATTR3_SUPPRESS_CASTER_PROCS`
+     or `SPELL_ATTR3_ALWAYS_HIT` (live logs show 0/1,674 miss/dodge/parry/block on `803906`).
 4. **Centurion Strike (Polearm) (`802738` -> `803906`)**: `AddGuardianCenturionPolearmTargets` added cleave targets
    directly to `802738`, causing extra independent crits, Deadly Blow procs, and Favor stacks, while dealing raw
    `Unit::DealDamage` as `802738` on the primary target. Live logs (`Beastg`, `Konkelberry`, `Impenetrable`,
    `Sporkling`) show `802738` hits only the primary target and then casts `803906` (`TARGET_UNIT_CONE_ENEMY_54`,
-   radius index 14 = 8 yd) with the exact resolved primary damage, hitting the primary target and enemies behind it
-   under the standard 10-target AoE cap, with no crit and no follow-up procs.
+   radius index 14 = 8 yd) with the exact resolved primary damage, hitting 204/204 surviving primary targets and
+   enemies behind them under the standard 10-target AoE cap, with no crit, no miss/dodge/parry/block, and no
+   follow-up procs.
 5. **Glory periodic Axe/Mace spam (`92106`)**: `92106` Effects 1 and 2 periodically cast `542238` (+100% crit and
    +25% crit damage on Centurion Strike) and `542265` (-50% armor on Centurion Strike) every 10 seconds regardless
    of equipped weapon (`Datura` held them 62% of the time with a polearm on Rexxar vs 0 applications on live).
@@ -69,18 +70,23 @@ live combat logs (`~/Projects/coa-log-history`). Comparing server `Spell.dbc`, `
 
 Adopt the Guardian-only C++ fixes:
 
-- `AscensionGuardianCompletion.cpp`: set `807794` to `1.0x` Stamina; set `AscensionInheritsResolvedAmount = true`,
-  `AscensionInheritsPowerScaling = true` (preventing PvE/PvP Power double-dipping), and `Effects[EFFECT_0].DieSides = 0`
-  on `706808`, `705380`, `524091`, `575831`, and `803906`; set `SPELL_ATTR3_SUPPRESS_CASTER_PROCS` and
-  `SpellFamilyFlags = flag96()` on `803906`; set `SPELL_ATTR5_NO_PARTIAL_RESISTS` on `575831`, `573275`, and all 9
-  ranks each of Ballad of the Conqueror and Ballad of the Dragonslayer; clear `802871` Effect[1], `92106` Effects 1–2,
-  and `803906` Effect[1]; retain `SPELL_ATTR0_CU_IGNORE_ARMOR` on `802874`.
-- `AscensionGuardianAbilities.cpp`: capture Energy in `BeforeHit` once per cast (`_energyCaptured`) and skip
-  `705342` when `_energy == 0`.
-- `AscensionGuardianEvents.cpp`: replace `CarryBleed` with direct overwrite `ApplyBleed`, and clear
-  `spell->SetScriptDamageEchoPercent(0)` on the first valid target hit in `ApplyGuardianEcho`.
-- `AscensionClassMechanics.cpp`: remove `AddGuardianCenturionPolearmTargets` and replace the raw `Unit::DealDamage`
-  polearm extra hit with a triggered `803906` cast carrying `SPELLVALUE_BASE_POINT0 = damage`.
+- `AscensionGuardianCompletion.cpp`: set `807794` to `1.0x` Stamina; set `AscensionInheritsResolvedAmount = true`
+  and `AscensionInheritsPowerScaling = true` (preventing damage-taken, resilience, and PvE/PvP Power double-dipping)
+  on `706808`, `705380`, `524091`, `575831`, and `803906`; set `SPELL_ATTR3_SUPPRESS_CASTER_PROCS`,
+  `SPELL_ATTR3_ALWAYS_HIT`, and `SpellFamilyFlags = flag96()` on `803906`; set `SPELL_ATTR5_NO_PARTIAL_RESISTS` on
+  `575831`, `573275`, and `AscensionGuardian::Ballad(id)` (all 9 ranks each of Ballad of the Conqueror and Ballad of
+  the Dragonslayer); clear `802871` Effect[1], `92106` Effects 1–2, and `803906` Effect[1]; retain
+  `SPELL_ATTR0_CU_IGNORE_ARMOR` on `802874`.
+- `AscensionGuardianAbilities.cpp`: capture Energy in `OnEffectLaunch` (`EFFECT_0`) once per cast (`_energyCaptured`)
+  so both instant (`Broad Sweep`, `Reprisal`) and delayed (`Spear Throw`) casts snapshot post-cost launch-time Energy,
+  and skip `705342` when `_energy == 0`.
+- `AscensionGuardianEvents.cpp`: replace `CarryBleed` with direct overwrite `ApplyBleed`, and in
+  `ApplyGuardianEcho` check `amount <= 0` before clearing `spell->SetScriptDamageEchoPercent(0)` on the first valid
+  damaging hit.
+- `AscensionClassMechanics.cpp`: remove `AddGuardianCenturionPolearmTargets` (and unused grid headers) and replace
+  the raw `Unit::DealDamage` polearm extra hit with a triggered `803906` cast carrying `SPELLVALUE_BASE_POINT0 = damage`
+  targeted at `target->IsAlive() ? target : player`; in `PrepareAscensionClassMechanicsCast`, add a surviving valid
+  hostile `spell->GetOriginalTarget()` to `803906` so off-axis or extended-range primaries are always included.
 
 ## Consequences
 
