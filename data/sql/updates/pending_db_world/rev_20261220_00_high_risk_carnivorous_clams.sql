@@ -1,0 +1,31 @@
+START TRANSACTION;
+
+INSERT INTO `gameobject_template` (`entry`, `type`, `displayId`, `name`, `IconName`, `castBarCaption`, `unk1`, `size`, `Data0`, `Data1`, `Data2`, `Data3`, `Data4`, `Data5`, `Data6`, `Data7`, `Data8`, `Data9`, `Data10`, `Data11`, `Data12`, `Data13`, `Data14`, `Data15`, `Data16`, `Data17`, `Data18`, `Data19`, `Data20`, `Data21`, `Data22`, `Data23`, `AIName`, `ScriptName`, `VerifiedBuild`) VALUES
+(395798, 3, 261, 'Carnivorous Clam', '', '', '', 1, 2009, 395798, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0) ON DUPLICATE KEY UPDATE `type` = VALUES(`type`), `displayId` = VALUES(`displayId`), `name` = VALUES(`name`), `size` = VALUES(`size`), `Data0` = VALUES(`Data0`), `Data1` = VALUES(`Data1`), `Data3` = VALUES(`Data3`), `Data10` = VALUES(`Data10`), `Data12` = VALUES(`Data12`);
+
+DELETE FROM `gameobject_loot_template` WHERE `Entry` = 395798;
+INSERT INTO `gameobject_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `QuestRequired`, `LootMode`, `GroupId`, `MinCount`, `MaxCount`, `Comment`) VALUES
+(395798, 1303712, 0, 100, 0, 1, 0, 1, 1, 'Carnivorous Clam - Storm Brine');
+
+DELETE FROM `gameobject` WHERE `guid` BETWEEN 12101182 AND 12101199;
+INSERT INTO `gameobject` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `position_x`, `position_y`, `position_z`, `orientation`, `rotation0`, `rotation1`, `rotation2`, `rotation3`, `spawntimesecs`, `animprogress`, `state`, `ScriptName`, `VerifiedBuild`, `Comment`) VALUES
+(12101182, 395798, 1, 16, 0, 1, 1, 3470.404, -6036.628, 3.376, 1.168636, 0, 0, 0.551631, 0.834089, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101183, 395798, 1, 16, 0, 1, 1, 3466.397, -6021.219, 3.985, 5.151416, 0, 0, 0.536163, -0.844115, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101184, 395798, 1, 16, 0, 1, 1, 3481.373, -6031.479, 3.340, 2.500736, 0, 0, 0.949101, 0.314973, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101185, 395798, 1, 16, 0, 1, 1, 3473.544, -6031.508, 3.440, 0.391940, 0, 0, 0.194718, 0.980859, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101186, 395798, 1, 16, 0, 1, 1, 3468.552, -6027.234, 3.470, 1.868489, 0, 0, 0.804150, 0.594426, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101187, 395798, 1, 16, 0, 1, 1, 3460.704, -6024.293, 5.043, 0.077795, 0, 0, 0.038887, 0.999244, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101188, 395798, 1, 16, 0, 1, 1, 3470.834, -6009.692, 10.237, 1.656494, 0, 0, 0.736747, 0.676168, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101189, 395798, 1, 16, 0, 1, 1, 3498.069, -6024.615, 1.861, 1.526925, 0, 0, 0.691427, 0.722446, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101190, 395798, 1, 16, 0, 1, 1, 3388.170, -6142.817, -9.324, 1.781328, 0, 0, 0.777490, 0.628896, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101191, 395798, 1, 16, 0, 1, 1, 3644.607, -6143.304, -3.548, 0.831904, 0, 0, 0.404061, 0.914732, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101192, 395798, 1, 16, 0, 1, 1, 3701.483, -6226.739, -8.737, 0.440867, 0, 0, 0.218653, 0.975803, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101193, 395798, 1, 16, 0, 1, 1, 3775.566, -6146.173, -11.449, 1.307082, 0, 0, 0.608001, 0.793936, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101194, 395798, 1, 16, 0, 1, 1, 3819.784, -6009.118, -8.240, 1.190325, 0, 0, 0.560643, 0.828057, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101195, 395798, 1, 16, 0, 1, 1, 3827.250, -6153.950, 4.546, 5.260440, 0, 0, 0.489375, -0.872074, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101196, 395798, 1, 16, 0, 1, 1, 3861.192, -6277.021, 5.504, 3.039931, 0, 0, 0.998708, 0.050809, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101197, 395798, 1, 16, 0, 1, 1, 3699.352, -6075.888, 3.383, 0.412771, 0, 0, 0.204923, 0.978778, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101198, 395798, 1, 16, 0, 1, 1, 3246.260, -6058.870, 4.125, 1.449486, 0, 0, 0.662943, 0.748670, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101199, 395798, 1, 16, 0, 1, 1, 3816.718, -6015.592, -8.744, 1.158904, 0, 0, 0.547565, 0.836763, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)');
+
+COMMIT;
