@@ -1574,6 +1574,11 @@ bool SpellInfo::IsAffectedBySpellMod(SpellModifier const* mod) const
         mod->spellId == 805750 && mod->op == SPELLMOD_JUMP_TARGETS && mod->type == SPELLMOD_FLAT &&
         mod->mask == flag96(0, 0x40000, 0);
 
+    bool const airEngravingMods = Id == 653226 && SpellFamilyName == 38 && mod->type == SPELLMOD_PCT &&
+        ((mod->op == SPELLMOD_ALL_EFFECTS &&
+          (mod->spellId == 705543 || mod->spellId == 706525 || mod->spellId == 712859)) ||
+         (mod->op == SPELLMOD_DAMAGE && mod->spellId == 807379));
+
     bool const bloodFueledAbsorb = Id == 560361 && mod->spellId == 705416 && mod->op == SPELLMOD_EFFECT1 &&
         mod->type == SPELLMOD_PCT;
 
@@ -1590,7 +1595,7 @@ bool SpellInfo::IsAffectedBySpellMod(SpellModifier const* mod) const
          (mod->spellId == 301286 && mod->op == SPELLMOD_CRIT_DAMAGE_BONUS && mod->type == SPELLMOD_PCT));
 
     // xinef: dont check duration mod
-    if (mod->op != SPELLMOD_DURATION && !bandageGunTargets && !windSurgeTargets &&
+    if (mod->op != SPELLMOD_DURATION && !bandageGunTargets && !windSurgeTargets && !airEngravingMods &&
         !bloodFueledAbsorb && !bwonsamdisEdgeSplash && !pyroclasmCritMods)
         if (!IsAffectedBySpellMods())
             return false;

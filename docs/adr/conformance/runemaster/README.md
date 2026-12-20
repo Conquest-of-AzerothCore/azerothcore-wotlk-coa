@@ -21,6 +21,7 @@ numbers ([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder
 | [0012](0012-different-engravings-roll-independently-on-spells.md) | Two engravings of different elements roll independently on damage from no hand | proposed (ruling of 2026-12-19 from the CoA live game, for owner review; supersedes the ADR 0009 draw for different elements) |
 | [0013](0013-unleashed-frost-glyph-scales-with-spell-power.md) | Unleashed Frost Glyph scales with 0.25 spell power | proposed (live combat logs reported 2026-12-19, for owner review; an exception to the tooltip) |
 | [0014](0014-glyphic-ruin-consumes-glyphs-on-cast.md) | Glyphic Ruin unleashes the Glyphs when its cast completes | proposed (in-game report and live combat logs reported 2026-12-19, for owner review) |
+| [0015](0015-runemaster-live-parity-fixes.md) | Align Runemaster live parity across resolved copies, periodic crits, engravings, Wild Steam, Air, and Leyfrost | accepted (Ascension Aug 2026 Patch M live logs vs Rexxar production logs) |
 
 ## Count of record
 
