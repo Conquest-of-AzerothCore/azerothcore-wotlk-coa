@@ -104,6 +104,8 @@ class aura_ascension_sun_cleric_lifecycle : public AuraScript
             GetAura()->SetUsingCharges(false);
         if (id == 803238)
             Refresh(player);
+        if (id == 803491 || id == Dawn)
+            SyncVowOfDawnChain(player);
     }
     void Calculate(AuraEffect const* effect, int32& amount, bool& recalculate)
     {
@@ -156,6 +158,8 @@ class aura_ascension_sun_cleric_lifecycle : public AuraScript
             target->RemoveAurasDueToSpell(560347,player->GetGUID());
         if (id == 803238 || id == 807059)
             Refresh(player);
+        if ((id == 803491 || id == Dawn) && player->IsInWorld())
+            SyncVowOfDawnChain(player, id != 803491 && player->HasAura(803491), id != Dawn && player->HasAura(Dawn));
         if (!player->IsAlive() || !player->IsInWorld())
             return;
         if (id == Dawn && target == player && (mode == AURA_REMOVE_BY_CANCEL || mode == AURA_REMOVE_BY_EXPIRE))

@@ -10,9 +10,10 @@
     "separate bounceGuard that only checked 807058 and fell back to the shared channeled Sunslam Spell* for 805639:",
     "tick 1 bounced and set script value 803491 on the channel, suppressing Vow of Dawn bounces on subsequent ticks.",
     "Phase 1 verifies Glorious Execution without Dawn bounces 2 times (3 targets total). Phase 2 verifies Glorious",
-    "Execution under Dawn Fulfillment bounces 4 times (5 targets total). Phase 3 (DISCRIMINATING) verifies all four",
-    "Sunslam ticks (805639) under Dawn Fulfillment each bounce 4 times (16 total 803493 casts), never bouncing onto",
-    "the primary target or a distant control dummy 22 yd away."
+    "Execution under Dawn Fulfillment bounces 4 times (5 targets total). Phase 3 (DISCRIMINATING) verifies Sunslam",
+    "under Vow of Dawn and Dawn Fulfillment chains natively via 803492 (ADR 0047): 5 targets receive the 805629",
+    "debuff, 0 manual 803493 copies are cast, all 4 tick waves deal 100 total 805639 hits (5 x 4 x 5), and Sunslam",
+    "consumes 5 Dawn charges (9 -> 4)."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -144,6 +145,7 @@
     },
     { "action": "wait", "label": "Clear Glorious Execution 1500 ms GCD and 1000 ms Dawn Fulfillment ICD", "ms": 1000 },
     { "action": "snapshot", "actor": "cleric", "metric": "spell_cast_count", "spell": 803493, "save_as": "bounces_before_sunslam" },
+    { "action": "snapshot", "actor": "cleric", "metric": "spell_damage_count", "spell": 805639, "save_as": "sunslam_hits_before" },
     { "action": "snapshot", "actor": "cleric", "metric": "spell_damage_count", "spell": 805639, "target": "primary", "save_as": "sunslam_ticks_before" },
     { "action": "set_power", "actor": "cleric", "power": 0, "value": 2500 },
     { "action": "cast", "label": "Phase 3: Channel Sunslam under Dawn", "actor": "cleric", "spell": 805629, "target": "primary" },
@@ -156,37 +158,44 @@
       "equals": 0,
       "within_ms": 1500
     },
+    { "action": "assert", "label": "DISCRIMINATING: Sunslam debuff chains onto primary", "actor": "primary", "metric": "aura", "spell": 805629, "caster": "cleric", "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: Sunslam debuff chains onto n1", "actor": "n1", "metric": "aura", "spell": 805629, "caster": "cleric", "equals": 1, "within_ms": 500 },
+    { "action": "assert", "label": "DISCRIMINATING: Sunslam debuff chains onto n2", "actor": "n2", "metric": "aura", "spell": 805629, "caster": "cleric", "equals": 1, "within_ms": 500 },
+    { "action": "assert", "label": "DISCRIMINATING: Sunslam debuff chains onto n3", "actor": "n3", "metric": "aura", "spell": 805629, "caster": "cleric", "equals": 1, "within_ms": 500 },
+    { "action": "assert", "label": "DISCRIMINATING: Sunslam debuff chains onto n4", "actor": "n4", "metric": "aura", "spell": 805629, "caster": "cleric", "equals": 1, "within_ms": 500 },
+    { "action": "assert", "label": "CONTROL: Sunslam debuff does not reach n5 (6th target)", "actor": "n5", "metric": "aura", "spell": 805629, "caster": "cleric", "equals": 0 },
+    { "action": "assert", "label": "CONTROL: Sunslam debuff does not reach n6 (7th target)", "actor": "n6", "metric": "aura", "spell": 805629, "caster": "cleric", "equals": 0 },
+    { "action": "assert", "label": "CONTROL: Sunslam debuff does not reach far (25 yd)", "actor": "far", "metric": "aura", "spell": 805629, "caster": "cleric", "equals": 0 },
     { "action": "wait", "label": "Let all four 1-second Sunslam ticks complete", "ms": 4500 },
     {
       "action": "assert",
-      "label": "SETUP: All four Sunslam ticks landed on primary",
+      "label": "DISCRIMINATING: Native Vow of Dawn chaining produces 100 total 805639 hits (5 debuffs x 4 ticks x 5 targets)",
       "actor": "cleric",
       "metric": "spell_damage_count",
       "spell": 805639,
-      "target": "primary",
-      "relative_to": "sunslam_ticks_before",
-      "equals": 4
+      "relative_to": "sunslam_hits_before",
+      "equals": 100
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: Every Sunslam tick under Dawn bounces Vow of Dawn 4 times (16 bounces total, 5 targets per tick)",
+      "label": "DISCRIMINATING: No manual 803493 copy casts during Sunslam",
       "actor": "cleric",
       "metric": "spell_cast_count",
       "spell": 803493,
       "relative_to": "bounces_before_sunslam",
-      "equals": 16
+      "equals": 0
     },
     {
       "action": "assert",
-      "label": "CONTROL: Sunslam spent 1 Dawn charge",
+      "label": "CONTROL: Sunslam consumes 5 Dawn charges (cast + 4 ticks, 9 -> 4)",
       "actor": "cleric",
       "metric": "aura_charges",
       "spell": 807440,
-      "equals": 8
+      "equals": 4
     },
     {
       "action": "assert",
-      "label": "CONTROL: Primary target never takes a Vow of Dawn bounce",
+      "label": "CONTROL: Primary target never takes a manual 803493 copy",
       "actor": "cleric",
       "metric": "spell_damage_count",
       "spell": 803493,
@@ -195,10 +204,10 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: Distant target 22 yd away takes no Vow of Dawn bounce",
+      "label": "CONTROL: Distant target 25 yd away takes no 805639 hit",
       "actor": "cleric",
       "metric": "spell_damage_count",
-      "spell": 803493,
+      "spell": 805639,
       "target": "far",
       "equals": 0
     }
