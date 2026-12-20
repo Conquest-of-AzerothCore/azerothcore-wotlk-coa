@@ -882,13 +882,14 @@ void HandleRangerQuiverHit(Spell* spell, Player* player, Unit* target,
         searing && !spell->GetScriptValue(SPELL_RANGER_SEARING_QUIVER_DAMAGE))
     {
         uint32 const shownDamage = AscensionRangerShownDamage(spell, player, target, damage);
-        if (shownDamage)
+        Unit* quiverTarget = spell->m_targets.GetUnitTarget();
+        if (!quiverTarget || quiverTarget == player || !quiverTarget->IsAlive() ||
+            !player->IsValidAttackTarget(quiverTarget))
+            quiverTarget = (target && target != player && target->IsAlive() &&
+                player->IsValidAttackTarget(target)) ? target : nullptr;
+        if (shownDamage && quiverTarget)
         {
             spell->SetScriptValue(SPELL_RANGER_SEARING_QUIVER_DAMAGE, 1);
-            Unit* quiverTarget = spell->m_targets.GetUnitTarget();
-            if (!quiverTarget || quiverTarget == player || !quiverTarget->IsAlive() ||
-                !player->IsValidAttackTarget(quiverTarget))
-                quiverTarget = target;
             SpellInfo const* quiver = searing->GetSpellInfo();
             float const pct = player->ApplyEffectModifiers(quiver, EFFECT_0,
                 float(quiver->Effects[EFFECT_0].CalcValue()));

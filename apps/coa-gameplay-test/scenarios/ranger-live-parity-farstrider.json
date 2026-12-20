@@ -69,7 +69,7 @@
     },
     { "action": "snapshot", "actor": "fs", "metric": "owned_creature_weapon_damage_min", "entry": 50393, "save_as": "wf_min_base" },
     { "action": "wait", "label": "Clear GCD before Dragonhawk summon", "ms": 1600 },
-    { "action": "snapshot", "actor": "fs", "metric": "spell_damage_count", "spell": 705895, "caster_entry": 52393, "target": "dummy", "save_as": "dh_strike_before" },
+    { "action": "snapshot", "actor": "fs", "metric": "spell_damage_count", "spell": 705895, "caster_entry": 52393, "target": "dummy", "critical": false, "save_as": "dh_strike_before" },
     { "action": "cast", "label": "Phase 2: summon Dragonhawk 52393", "actor": "fs", "spell": 573058, "target": "dummy" },
     {
       "action": "assert",
@@ -128,17 +128,32 @@
       "spell": 705895,
       "caster_entry": 52393,
       "target": "dummy",
+      "critical": false,
       "relative_to": "dh_strike_before",
       "min": 1,
-      "within_ms": 6000
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Dragonhawk Strike 705895 matches calibrated 0.52 AP scaling",
+      "actor": "fs",
+      "metric": "spell_damage_min",
+      "spell": 705895,
+      "caster_entry": 52393,
+      "target": "dummy",
+      "critical": false,
+      "min": 225,
+      "max": 410
     },
     { "action": "wait", "label": "Wait for prior War Falcon and Dragonhawk to expire before Pecking check", "ms": 15500 },
     { "action": "learn", "actor": "fs", "spell": 570737 },
     { "action": "spell_mod_mutant", "actor": "fs", "spell": 570737, "op": 18, "percent": 1000 },
     { "action": "snapshot", "actor": "fs", "metric": "spell_damage_count", "spell": 800295, "caster_entry": 50393, "target": "dummy", "save_as": "fr_p3_before" },
+    { "action": "snapshot", "actor": "fs", "metric": "spell_damage_total", "spell": 800295, "caster_entry": 50393, "target": "dummy", "save_as": "fr_p3_dmg_before" },
     { "action": "snapshot", "actor": "fs", "metric": "pet_melee_hits", "entry": 50393, "save_as": "melee_p3_before" },
     { "action": "snapshot", "actor": "fs", "metric": "spell_damage_count", "spell": 570749, "target": "dummy", "save_as": "peck_player_before" },
     { "action": "snapshot", "actor": "fs", "metric": "spell_damage_count", "spell": 570749, "caster_entry": 50393, "target": "dummy", "save_as": "peck_pet_before" },
+    { "action": "snapshot", "actor": "fs", "metric": "spell_damage_count", "spell": 570749, "caster_entry": 50393, "target": "dummy", "critical": false, "save_as": "peck_pet_noncrit_before" },
     { "action": "reset_cooldown", "actor": "fs", "spell": 807119 },
     { "action": "cast", "label": "Phase 3: summon War Falcon with Pecking forced", "actor": "fs", "spell": 807119, "target": "dummy" },
     {
@@ -152,6 +167,18 @@
       "relative_to": "fr_p3_before",
       "equals": 1,
       "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Falcon Rush 800295 matches calibrated 0.24 AP scaling",
+      "actor": "fs",
+      "metric": "spell_damage_total",
+      "spell": 800295,
+      "caster_entry": 50393,
+      "target": "dummy",
+      "relative_to": "fr_p3_dmg_before",
+      "min": 165,
+      "max": 430
     },
     {
       "action": "assert",
@@ -181,19 +208,22 @@
       "spell": 570749,
       "caster_entry": 50393,
       "target": "dummy",
-      "relative_to": "peck_pet_before",
+      "critical": false,
+      "relative_to": "peck_pet_noncrit_before",
       "min": 1,
-      "within_ms": 8000
+      "within_ms": 10000
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: Pecking 570749 scales above flat 100 with owner AP",
+      "label": "DISCRIMINATING: Pecking 570749 matches calibrated 0.28 AP scaling",
       "actor": "fs",
       "metric": "spell_damage_min",
       "spell": 570749,
       "caster_entry": 50393,
       "target": "dummy",
-      "min": 140
+      "critical": false,
+      "min": 230,
+      "max": 270
     },
     {
       "action": "assert",

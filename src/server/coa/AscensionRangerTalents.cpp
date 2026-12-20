@@ -293,9 +293,8 @@ void SyncWingmanCompanionStats(Player* player, Creature* companion)
 
     state->SyncTimerMs = uint32(WINGMAN_REFRESH_MS);
     companion->UpdateAttackPowerAndDamage();
-    float const currentBaseAp = companion->GetFlatModifierValue(UNIT_MOD_ATTACK_POWER, BASE_VALUE) *
-        companion->GetPctModifierValue(UNIT_MOD_ATTACK_POWER, BASE_PCT);
-    float const desiredApDelta = targetAp - currentBaseAp;
+    float const nativeBaseAp = 2.0f * companion->GetCreateStat(STAT_STRENGTH) - 20.0f;
+    float const desiredApDelta = targetAp - nativeBaseAp;
     if (std::abs(desiredApDelta - state->InheritedApDelta) > 0.01f)
     {
         companion->HandleStatFlatModifier(UNIT_MOD_ATTACK_POWER, TOTAL_VALUE,
