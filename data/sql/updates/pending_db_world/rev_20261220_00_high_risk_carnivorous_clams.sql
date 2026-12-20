@@ -7,7 +7,7 @@ DELETE FROM `gameobject_loot_template` WHERE `Entry` = 395798;
 INSERT INTO `gameobject_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `QuestRequired`, `LootMode`, `GroupId`, `MinCount`, `MaxCount`, `Comment`) VALUES
 (395798, 1303712, 0, 100, 0, 1, 0, 1, 1, 'Carnivorous Clam - Storm Brine');
 
-DELETE FROM `gameobject` WHERE `guid` BETWEEN 12101182 AND 12101199;
+DELETE FROM `gameobject` WHERE `guid` BETWEEN 12101182 AND 12101200;
 INSERT INTO `gameobject` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `position_x`, `position_y`, `position_z`, `orientation`, `rotation0`, `rotation1`, `rotation2`, `rotation3`, `spawntimesecs`, `animprogress`, `state`, `ScriptName`, `VerifiedBuild`, `Comment`) VALUES
 (12101182, 395798, 1, 16, 0, 1, 1, 3470.404, -6036.628, 3.376, 1.168636, 0, 0, 0.551631, 0.834089, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
 (12101183, 395798, 1, 16, 0, 1, 1, 3466.397, -6021.219, 3.985, 5.151416, 0, 0, 0.536163, -0.844115, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
@@ -26,6 +26,7 @@ INSERT INTO `gameobject` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, 
 (12101196, 395798, 1, 16, 0, 1, 1, 3861.192, -6277.021, 5.504, 3.039931, 0, 0, 0.998708, 0.050809, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
 (12101197, 395798, 1, 16, 0, 1, 1, 3699.352, -6075.888, 3.383, 0.412771, 0, 0, 0.204923, 0.978778, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
 (12101198, 395798, 1, 16, 0, 1, 1, 3246.260, -6058.870, 4.125, 1.449486, 0, 0, 0.662943, 0.748670, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
-(12101199, 395798, 1, 16, 0, 1, 1, 3816.718, -6015.592, -8.744, 1.158904, 0, 0, 0.547565, 0.836763, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)');
+(12101199, 395798, 1, 16, 0, 1, 1, 3816.718, -6015.592, -8.744, 1.158904, 0, 0, 0.547565, 0.836763, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101200, 395798, 1, 16, 0, 1, 1, 3429.035, -6011.511, -5.932, 2.187138, 0, 0, 0.888272, 0.459318, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)');
 
 COMMIT;
