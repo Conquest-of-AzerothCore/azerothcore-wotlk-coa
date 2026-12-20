@@ -9840,6 +9840,15 @@ private:
             record.put("cast_result", uint32(player->CastSpell(target, spell, TRIGGERED_FULL_MASK)));
             return;
         }
+        if (action == "instance_lock_response")
+        {
+            WorldPacket packet(CMSG_INSTANCE_LOCK_RESPONSE, 1);
+            packet << uint8(step.get<bool>("accept") ? 1 : 0);
+            WorldPackets::Instance::InstanceLockResponse request(std::move(packet));
+            request.Read();
+            player->GetSession()->HandleInstanceLockResponse(request);
+            return;
+        }
         if (action == "set_moving")
         {
             std::string const direction = step.get<std::string>("flag", "forward");

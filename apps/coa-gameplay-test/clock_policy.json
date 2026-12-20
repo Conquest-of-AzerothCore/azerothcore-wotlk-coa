@@ -12,6 +12,8 @@
     "kaldros-weekly-respawn": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "soggoth-world-boss-instance": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "kazzak-world-boss-instance": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
+    "azuregos-world-boss-lock-ignored": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
+    "azuregos-world-boss-lock-accepted": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "ascension-reward-items": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "kazzak-throne-follows-release-stage": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "lfg-mythic-dungeons-follow-release-stage": "Sets the process-global raid release stage (.raidphase) that gates every raid map and Dungeon Finder difficulty",
