@@ -9,12 +9,12 @@ INSERT INTO `gameobject_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, 
 
 DELETE FROM `gameobject` WHERE `guid` BETWEEN 12101182 AND 12101204;
 INSERT INTO `gameobject` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `position_x`, `position_y`, `position_z`, `orientation`, `rotation0`, `rotation1`, `rotation2`, `rotation3`, `spawntimesecs`, `animprogress`, `state`, `ScriptName`, `VerifiedBuild`, `Comment`) VALUES
-(12101182, 395798, 1, 16, 0, 1, 1, 3470.404, -6036.628, 3.376, 1.168636, 0, 0, 0.551631, 0.834089, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
-(12101183, 395798, 1, 16, 0, 1, 1, 3466.397, -6021.219, 3.985, 5.151416, 0, 0, 0.536163, -0.844115, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
-(12101184, 395798, 1, 16, 0, 1, 1, 3481.373, -6031.479, 3.340, 2.500736, 0, 0, 0.949101, 0.314973, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
-(12101185, 395798, 1, 16, 0, 1, 1, 3473.544, -6031.508, 3.440, 0.391940, 0, 0, 0.194718, 0.980859, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101182, 395798, 1, 16, 0, 1, 1, 3469.180, -6038.557, 3.427, 0.984995, 0, 0, 0.472828, 0.881155, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101183, 395798, 1, 16, 0, 1, 1, 3466.397, -6021.219, 3.985, 2.009823, 0, 0, 0.844115, 0.536163, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101184, 395798, 1, 16, 0, 1, 1, 3481.373, -6031.479, 3.340, 5.642328, 0, 0, 0.314973, -0.949100, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101185, 395798, 1, 16, 0, 1, 1, 3473.544, -6031.508, 3.440, 3.533533, 0, 0, 0.980859, -0.194718, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
 (12101186, 395798, 1, 16, 0, 1, 1, 3468.552, -6027.234, 3.470, 1.868489, 0, 0, 0.804150, 0.594426, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
-(12101187, 395798, 1, 16, 0, 1, 1, 3460.704, -6024.293, 5.043, 0.077795, 0, 0, 0.038887, 0.999244, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
+(12101187, 395798, 1, 16, 0, 1, 1, 3460.704, -6024.293, 5.043, 3.219387, 0, 0, 0.999244, -0.038887, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
 (12101188, 395798, 1, 16, 0, 1, 1, 3470.834, -6009.692, 10.237, 1.656494, 0, 0, 0.736747, 0.676168, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
 (12101189, 395798, 1, 16, 0, 1, 1, 3498.069, -6024.615, 1.861, 1.526925, 0, 0, 0.691427, 0.722446, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
 (12101190, 395798, 1, 16, 0, 1, 1, 3388.170, -6142.817, -9.324, 1.781328, 0, 0, 0.777490, 0.628896, 300, 100, 1, '', 0, 'Carnivorous Clam (High-Risk refinery)'),
