@@ -60,6 +60,7 @@ enum UnitHook
     UNITHOOK_ON_UPDATE_RUN_SPEED,
     UNITHOOK_DEAL_DAMAGE,
     UNITHOOK_ON_AURA_STACK_AMOUNT_CHANGE,
+    UNITHOOK_MODIFY_SPELL_CAST_TIME,
     UNITHOOK_END
 };
 
@@ -107,6 +108,9 @@ public:
 
     // Called with a melee swing's damage range before the roll
     virtual void ModifyMeleeDamageRange(Unit* /*target*/, Unit* /*attacker*/, float& /*minDamage*/, float& /*maxDamage*/) { }
+
+    // Called with a spell's cast time in milliseconds before haste and spell mods change it
+    virtual void ModifySpellCastTime(Unit* /*caster*/, SpellInfo const* /*spellInfo*/, int32& /*castTime*/) { }
 
     // Called with the run speed modifiers before slows are applied
     virtual void OnUnitUpdateRunSpeed(Unit* /*unit*/, int32& /*mainSpeedMod*/, float& /*stackBonus*/,
