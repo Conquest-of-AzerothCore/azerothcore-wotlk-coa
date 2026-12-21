@@ -198,6 +198,23 @@ public:
     }
 };
 
+class spell_ascension_runemaster_etching_cast_amount : public AuraScript
+{
+    PrepareAuraScript(spell_ascension_runemaster_etching_cast_amount);
+
+    void KeepCastAmount(AuraEffect const* effect, int32& /*amount*/, bool& canBeRecalculated)
+    {
+        if (IsAncientTeachingsEtching(GetSpellInfo(), effect->GetEffIndex()))
+            canBeRecalculated = false;
+    }
+
+    void Register() override
+    {
+        DoEffectCalcAmount += AuraEffectCalcAmountFn(spell_ascension_runemaster_etching_cast_amount::KeepCastAmount,
+            EFFECT_ALL, SPELL_AURA_ANY);
+    }
+};
+
 std::string AncientTeachingsTooltipLua()
 {
     SpellInfo const* teachings = sSpellMgr->GetSpellInfo(SPELL_ANCIENT_TEACHINGS);
@@ -275,6 +292,7 @@ void AddSC_AscensionRunemasterTalentEffects()
     new runemaster_fracture_mana_burn();
     new runemaster_fracture_frozen_critical();
     new runemaster_ancient_teachings_etchings();
+    RegisterSpellScript(spell_ascension_runemaster_etching_cast_amount);
 }
 
 void AddSC_AscensionRunemasterAncientTeachingsTooltips()
