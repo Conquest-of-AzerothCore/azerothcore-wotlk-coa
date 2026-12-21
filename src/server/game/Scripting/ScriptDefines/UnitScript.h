@@ -22,6 +22,8 @@
 #include <optional>
 #include <vector>
 
+class DamageInfo;
+
 enum UnitHook
 {
     UNITHOOK_ON_HEAL,
@@ -63,6 +65,7 @@ enum UnitHook
     UNITHOOK_CAN_UNFLAGGED_AREA_SPELL_HIT_PLAYER,
     UNITHOOK_MODIFY_SPELL_BLOCK_CHANCE,
     UNITHOOK_ON_HEAL_RESOLVED,
+    UNITHOOK_MODIFY_RESOLVED_SPELL_DAMAGE,
     UNITHOOK_END
 };
 
@@ -122,6 +125,8 @@ public:
     // Called with the run speed modifiers before slows are applied
     virtual void OnUnitUpdateRunSpeed(Unit* /*unit*/, int32& /*mainSpeedMod*/, float& /*stackBonus*/,
         float& /*nonStackBonus*/) { }
+
+    virtual void ModifyResolvedSpellDamage(DamageInfo& /*damage*/) { }
 
     // Called when Spell Damage is being Dealt
     virtual void ModifySpellDamageTaken(Unit* /*target*/, Unit* /*attacker*/, int32& /*damage*/, SpellInfo const* /*spellInfo*/) { }

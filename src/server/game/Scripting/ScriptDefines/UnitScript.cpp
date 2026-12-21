@@ -83,6 +83,11 @@ void ScriptMgr::OnUnitUpdateRunSpeed(Unit* unit, int32& mainSpeedMod, float& sta
         script->OnUnitUpdateRunSpeed(unit, mainSpeedMod, stackBonus, nonStackBonus));
 }
 
+void ScriptMgr::ModifyResolvedSpellDamage(DamageInfo& damage)
+{
+    CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_MODIFY_RESOLVED_SPELL_DAMAGE, script->ModifyResolvedSpellDamage(damage));
+}
+
 void ScriptMgr::ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const* spellInfo)
 {
     CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN, script->ModifySpellDamageTaken(target, attacker, damage, spellInfo));
