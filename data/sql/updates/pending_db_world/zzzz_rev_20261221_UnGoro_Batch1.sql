@@ -36,7 +36,7 @@ UPDATE `gameobject_template` SET `size` = 0.785 WHERE `entry` = 96174;
 -- creature: moved (1)
 -- ============================================================
 -- Living Blaze
-UPDATE `creature` SET `position_x` = -7126.5918, `position_y` = -1351.6763, `position_z` = -189.5293, `orientation` = 2.8790 WHERE `guid` = 24167 AND `id1` = 6521 AND `map` = 1;
+UPDATE `creature` SET `position_x` = -7126.5918, `position_y` = -1351.6763, `position_z` = -189.5293, `orientation` = 2.8790 WHERE `guid` = 24167 AND `id` = 6521 AND `map` = 1;
 
 -- ============================================================
 -- gameobject: moved (45)
