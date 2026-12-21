@@ -8,9 +8,9 @@
     "flags its caster like any spell hit. Consecration 26573 damages through an aura on the ground, which flags",
     "nobody by itself, so its caster could damage an invader who cannot attack back. Two level 60 War Mode",
     "Humans in turn wait in Sentinel Hill until Entering Town 999119 unflags them and cast on empty ground,",
-    "which must flag nobody. A PvE Mode Orc, flagged by the enemy town, then enters the effect: it must take",
-    "damage, the caster must be flagged and the Orc must be able to attack it. Both casters have capped spell",
-    "hit."
+    "which must flag nobody, also after 1.5 s of ticks. A PvE Mode Orc, flagged by the enemy town, then enters",
+    "the effect: it must take damage, the caster must be flagged and the Orc must be able to attack it. Both",
+    "casters have capped spell hit."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -168,8 +168,13 @@
       "within_ms": 1000
     },
     {
+      "action": "wait",
+      "label": "Let the ground effect tick with nobody in it",
+      "ms": 1500
+    },
+    {
       "action": "assert",
-      "label": "SETUP: the cast alone flags nobody",
+      "label": "SETUP: and ticking on empty ground flags nobody",
       "actor": "ground",
       "metric": "pvp_flagged",
       "equals": 0
@@ -288,8 +293,13 @@
       "within_ms": 1000
     },
     {
+      "action": "wait",
+      "label": "Let the ground effect tick with nobody in it",
+      "ms": 1500
+    },
+    {
       "action": "assert",
-      "label": "SETUP: the cast alone flags nobody",
+      "label": "SETUP: and ticking on empty ground flags nobody",
       "actor": "channel",
       "metric": "pvp_flagged",
       "equals": 0
