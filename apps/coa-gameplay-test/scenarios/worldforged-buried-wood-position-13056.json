@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Buried Wood pickup is placed on the ground (#13056)",
-  "contract": "#13056 reported the Buried Wood pickup (entry 515901, guid 6942126) misplaced at -8041.6, -3939.2, 10.36. Expected: it stands at -8053.582, -3925.174, 10.36, rests on the ground, is not under water, and opens with loot. zzzz_rev_20261221_Tanaris_Batch1 moves spawn 6942126 to -8053.58, -3925.03, 10.420; the checks below follow it there.",
+  "contract": "#13056 reported the Buried Wood pickup (entry 515901, guid 6942126) misplaced at -8041.6, -3939.2, 10.36. Expected: it stands at -8053.582, -3925.174, 10.36, rests on the ground, is not under water, and opens with loot.",
   "timeout_ms": 60000,
   "location": {
     "map": 1,
@@ -41,9 +41,9 @@
       "actor": "p",
       "label": "the pickup stands at its spot",
       "metric": "spawn_distance",
-      "x": -8053.5801,
-      "y": -3925.0267,
-      "z": 10.4201,
+      "x": -8053.582,
+      "y": -3925.174,
+      "z": 10.36,
       "max": 0.3,
       "guid": 6942126,
       "spawn_type": "gameobject"

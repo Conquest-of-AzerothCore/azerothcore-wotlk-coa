@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "Worldforged Sandfury Ritual Mace lies at its catalogue spot in Tanaris (#15963)",
-  "contract": "#15963 reported the Sandfury Ritual Mace pickup (gameobject entry 515840, guid 6970030) half in the ground. It still stood at the #7673 placeholder (-7209.61, -2967.19, 8.795) with no rotation. The fix restores the AscensionDB catalogue and first-pass spot (-7211.2, -2978.26, 9.492; 4 sightings) and its rotation. Expected: the mace lies there, about 0.7 yd over the ground at the catalogue height, and opens with loot. zzzz_rev_20261221_Tanaris_Batch1 moves spawn 6970030 to -7209.61, -2977.43, 8.833; the checks below follow it there.",
+  "contract": "#15963 reported the Sandfury Ritual Mace pickup (gameobject entry 515840, guid 6970030) half in the ground. It still stood at the #7673 placeholder (-7209.61, -2967.19, 8.795) with no rotation. The fix restores the AscensionDB catalogue and first-pass spot (-7211.2, -2978.26, 9.492; 4 sightings) and its rotation. Expected: the mace lies there, about 0.7 yd over the ground at the catalogue height, and opens with loot.",
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": -7211.41,
-    "y": -2979.165,
-    "z": 8.141,
+    "x": -7213.0,
+    "y": -2980.0,
+    "z": 8.8,
     "o": 0
   },
   "players": [
@@ -41,20 +41,20 @@
       "label": "DISCRIMINATING: the mace is at its catalogue spot instead of 11.2 yd away",
       "actor": "p",
       "metric": "spawn_distance",
-      "x": -7209.6099,
-      "y": -2977.4252,
-      "z": 8.8326,
+      "x": -7211.2,
+      "y": -2978.26,
+      "z": 9.492,
       "max": 0.3,
       "guid": 6970030,
       "spawn_type": "gameobject"
     },
     {
       "action": "assert",
-      "label": "it rests at ground height at its placed spot",
+      "label": "it stands at the catalogue height above the ground instead of at ground level",
       "actor": "p",
       "metric": "spawn_ground_gap",
-      "min": -0.11,
-      "max": 0.19,
+      "min": 0.5,
+      "max": 0.9,
       "guid": 6970030,
       "spawn_type": "gameobject"
     },

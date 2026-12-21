@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "Worldforged Hull Wood Hunk in Tanaris rests on the cave tunnel floor instead of the mountain above (#13434)",
-  "contract": "#13434 reported Hull Wood Plank (Hull Wood Hunk, Wooden Plank gameobject entry 515827, guid 6941843, drops item 515827) missing in the narrow Tanaris cave tunnel. 2026_09_23_05_worldforged_map.sql placed guid 6941843 at (-7808.400, -5001.100, 46.525) on the .map mountain surface 40.72 yd above the Md_Warmcavetunnel01.wmo tunnel floor (5.804). rev_20261126_13434 lowers guid 6941843 onto the cave tunnel floor at z 5.804. Expected: the pickup stands at (-7808.400, -5001.100, 5.804) flush on the cave floor, is not under water, has open headroom under the tunnel ceiling (16.549), and opens with loot from the reporter's spot 2.86 yd away. zzzz_rev_20261221_Tanaris_Batch1 moves spawn 6941843 to -7808.96, -4998.85, 5.673; the checks below follow it there.",
+  "contract": "#13434 reported Hull Wood Plank (Hull Wood Hunk, Wooden Plank gameobject entry 515827, guid 6941843, drops item 515827) missing in the narrow Tanaris cave tunnel. 2026_09_23_05_worldforged_map.sql placed guid 6941843 at (-7808.400, -5001.100, 46.525) on the .map mountain surface 40.72 yd above the Md_Warmcavetunnel01.wmo tunnel floor (5.804). rev_20261126_13434 lowers guid 6941843 onto the cave tunnel floor at z 5.804. Expected: the pickup stands at (-7808.400, -5001.100, 5.804) flush on the cave floor, is not under water, has open headroom under the tunnel ceiling (16.549), and opens with loot from the reporter's spot 2.86 yd away.",
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": -7807.998,
-    "y": -4996.178,
-    "z": 5.374,
+    "x": -7807.434,
+    "y": -4998.426,
+    "z": 5.505,
     "o": 0
   },
   "players": [
@@ -41,9 +41,9 @@
       "label": "DISCRIMINATING: the pickup rests on the cave tunnel floor (-7808.400, -5001.100, 5.804) instead of 40.72 yd above on the mountain",
       "actor": "p",
       "metric": "spawn_distance",
-      "x": -7808.9639,
-      "y": -4998.8525,
-      "z": 5.6728,
+      "x": -7808.4,
+      "y": -5001.1,
+      "z": 5.804,
       "max": 0.3,
       "guid": 6941843,
       "spawn_type": "gameobject"
