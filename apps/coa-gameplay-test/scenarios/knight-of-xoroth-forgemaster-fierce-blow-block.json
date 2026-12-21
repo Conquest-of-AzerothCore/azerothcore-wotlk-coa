@@ -6,8 +6,8 @@
     "companion 986051 (base points 6000, shown /100). Fierce Blow (975011) is a physical spell, so its block comes from",
     "the spell block roll, which the old crushing-blow conversion never reached. A level 60 brute in front of the knight",
     "casts 30 Fierce Blows in each state. For the rate check, 512 native spell-block rolls per state separate",
-    "a base chance up to 20% from the boosted chance of at least 60%. The binomial tails for more than 160",
-    "plain blocks or fewer than 245 boosted blocks are below 0.0001%. Real casts also have to land and block."
+    "a base chance up to 20% from the boosted 60-80% range. The binomial probability of exceeding 160 plain",
+    "blocks or falling outside 245-455 boosted blocks is below 0.0001% per check. Real casts must also land and block."
   ],
   "timeout_ms": 90000,
   "location": {
@@ -780,8 +780,9 @@
       "metric": "avoidance_samples",
       "id": 6,
       "spell": 975011,
-      "label": "Forgemaster blocks at least 245 of 512 spell rolls",
-      "min": 245
+      "label": "Forgemaster blocks between 245 and 455 of 512 spell rolls",
+      "min": 245,
+      "max": 455
     },
     {
       "action": "add_item",
