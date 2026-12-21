@@ -342,6 +342,7 @@ DEFAULT_DATABASES = {'LoginDatabase.WorkerThreads': '1', 'CharacterDatabase.Work
                      'WorldDatabase.TransactionIsolation': ''}
 SHIPPED_EXCLUSIVE = {'personal-bank-gold-refund-mail', 'personal-bank-gold-refund-trial-account',
                      'bloodforged-high-risk-drop', 'mythic-plus-release-stage-0-and-caps',
+                     'heart-of-hakkar-bloodforged-high-risk-drop',
                      'greench-scaling', 'greench-phase1', 'greench-phase2', 'greench-phase3',
                      'greench-phase2-wipe', 'greench-rewards', 'greench-schedule', 'greench-pet-mount',
                      'greench-heart-shrink', 'greench-spawn', 'greench-ground-wipe', 'greench-wave-melee', 'greench-wave-melee-damage-taken',
