@@ -110,7 +110,8 @@ public:
     virtual void ModifyMeleeDamageRange(Unit* /*target*/, Unit* /*attacker*/, float& /*minDamage*/, float& /*maxDamage*/) { }
 
     // Called with the victim's chance in percent to block a physical spell before the roll
-    virtual void ModifySpellBlockChance(Unit const* /*attacker*/, Unit const* /*victim*/, SpellInfo const* /*spellInfo*/, float& /*blockChance*/) { }
+    virtual void ModifySpellBlockChance(Unit const* /*attacker*/, Unit const* /*victim*/,
+        SpellInfo const* /*spellInfo*/, float& /*blockChance*/) { }
 
     // Called with the run speed modifiers before slows are applied
     virtual void OnUnitUpdateRunSpeed(Unit* /*unit*/, int32& /*mainSpeedMod*/, float& /*stackBonus*/,
