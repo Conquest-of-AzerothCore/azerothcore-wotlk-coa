@@ -145,6 +145,12 @@ bool ScriptMgr::CanUnitAssist(Unit const* assister, Unit const* target, SpellInf
     CALL_ENABLED_BOOLEAN_HOOKS(UnitScript, UNITHOOK_CAN_UNIT_ASSIST, !script->CanUnitAssist(assister, target, spell));
 }
 
+bool ScriptMgr::CanUnflaggedAreaSpellHitPlayer(Unit const* attacker, Unit const* target, SpellInfo const* spell)
+{
+    CALL_ENABLED_BOOLEAN_HOOKS_WITH_DEFAULT_FALSE(UnitScript, UNITHOOK_CAN_UNFLAGGED_AREA_SPELL_HIT_PLAYER,
+        script->CanUnflaggedAreaSpellHitPlayer(attacker, target, spell));
+}
+
 Unit* ScriptMgr::SpellMagnetTarget(Unit* attacker, Unit* victim, SpellInfo const* spell, bool& ignoreM2Los)
 {
     Unit* result = nullptr;

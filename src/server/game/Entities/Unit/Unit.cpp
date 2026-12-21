@@ -12662,7 +12662,10 @@ bool Unit::_IsValidAttackTarget(Unit const* target, SpellInfo const* bySpell, Wo
     // additional checks - only PvP case
     if (playerAffectingAttacker && playerAffectingTarget)
     {
-        if (!IsPvP() && bySpell && bySpell->IsAffectingArea() && !bySpell->HasAttribute(SPELL_ATTR5_IGNORE_AREA_EFFECT_PVP_CHECK))
+        // CoA: rulesets can let an unflagged attacker's area spells reach players it can already attack
+        if (!IsPvP() && bySpell && bySpell->IsAffectingArea()
+                && !bySpell->HasAttribute(SPELL_ATTR5_IGNORE_AREA_EFFECT_PVP_CHECK)
+                && !sScriptMgr->CanUnflaggedAreaSpellHitPlayer(this, target, bySpell))
             return false;
 
         if (target->IsPvP())

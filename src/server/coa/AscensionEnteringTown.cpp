@@ -200,7 +200,13 @@ class AscensionEnteringTownUnit final : public UnitScript
 public:
     AscensionEnteringTownUnit() : UnitScript("AscensionEnteringTownUnit", true,
         {UNITHOOK_DEAL_DAMAGE, UNITHOOK_ON_HEALTH_CHANGED, UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE,
-            UNITHOOK_ON_UNIT_EXIT_COMBAT}) { }
+            UNITHOOK_ON_UNIT_EXIT_COMBAT, UNITHOOK_CAN_UNFLAGGED_AREA_SPELL_HIT_PLAYER}) { }
+
+    bool CanUnflaggedAreaSpellHitPlayer(Unit const* attacker, Unit const* target, SpellInfo const*) override
+    {
+        Player const* player = attacker->GetCharmerOrOwnerPlayerOrPlayerItself();
+        return player && InPvPRuleset(player) && target->IsPvP();
+    }
 
     uint32 DealDamage(Unit* attacker, Unit* victim, uint32 damage, DamageEffectType damageType,
         std::optional<uint32>*) override
