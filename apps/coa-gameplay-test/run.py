@@ -1417,6 +1417,8 @@ def validate(scenario, clock=REAL_CLOCK):
             require(step['value'] <= step['maximum'], f'{where}: health exceeds fixture maximum')
         if action in {'snapshot', 'assert'}:
             metric = step['metric']
+            if 'difficulty' in step:
+                number(step['difficulty'], f'{where}.difficulty', 0, 3, True)
             if metric in TIMELINE_METRICS:
                 validate_timeline_step(step, where, encounter_started, actor_ids)
             else:
