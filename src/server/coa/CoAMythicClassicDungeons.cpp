@@ -216,7 +216,6 @@ namespace
         NpcRazorlash = 12258,
         NpcVyletongue = 12236,
         NpcNoxxionSpawn = 13456,
-        NpcMirrorImage = 9980032,
         NpcOggleflint = 11517,
         NpcJergosh = 11518,
         NpcBazzalan = 11519,
@@ -543,10 +542,7 @@ namespace
         SpellSwoopExposed = 9985190,
         SpellSanguineClaws = 9985191,
         SpellSanguineWounds = 9985192,
-        SpellMirrorMindBlast = 9985193,
         SpellJandiceVolley = 9985194,
-        SpellLingeringShadows = 9985195,
-        SpellMirrorSwap = 9985196,
         SpellBoneSpikes = 9985197,
         SpellBoneSpike = 9985198,
         SpellImpaled = 9985199,
@@ -1704,12 +1700,6 @@ namespace
                 player->RemoveAurasDueToSpell(SpellHot);
                 player->RemoveAurasDueToSpell(SpellOverheated);
             }
-        if (boss->GetEntry() == NpcJandice)
-        {
-            boss->RemoveUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
-            boss->SetControlled(false, UNIT_STATE_ROOT);
-            boss->SetVisible(true);
-        }
         if (Player* player = state.marked ? ObjectAccessor::GetPlayer(*boss, state.marked) : nullptr)
         {
             for (uint32 spell : { SpellEmeraldNightmare, SpellFuneralPyre, SpellHexOfTheDead, SpellInstrumentOfTorture,
@@ -7473,158 +7463,34 @@ namespace
         }
     }
 
-    constexpr float MirrorSpots[8][2] =
-    {
-        { 273.33f, 100.90f }, { 261.50f, 100.89f }, { 249.72f, 100.57f }, { 237.68f, 100.56f },
-        { 238.10f, 87.58f }, { 250.04f, 87.88f }, { 261.40f, 88.15f }, { 273.53f, 88.45f },
-    };
-    constexpr float JandiceCenter[3] = { 255.50f, 94.06f, 95.82f };
-
-    void EndMirror(Creature* boss, BossState& state)
-    {
-        state.thrice = false;
-        state.afflicted.clear();
-        state.third = 0;
-        if (state.castEnd)
-        {
-            state.castEnd = 0;
-            state.castFinish = nullptr;
-        }
-        Release(boss, state);
-        boss->SetControlled(false, UNIT_STATE_ROOT);
-        boss->ClearUnitState(UNIT_STATE_CASTING);
-        boss->RemoveUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
-        state.first = Now() + 10000;
-    }
-
-    void StartMirror(Creature* boss, BossState& state)
-    {
-        state.thrice = true;
-        boss->InterruptNonMeleeSpells(false);
-        boss->NearTeleportTo(JandiceCenter[0], JandiceCenter[1], JandiceCenter[2], boss->GetOrientation());
-        boss->SetUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
-        boss->SetControlled(true, UNIT_STATE_ROOT);
-        std::vector<uint32> spots = { 0, 1, 2, 3, 4, 5, 6, 7 };
-        Acore::Containers::RandomShuffle(spots);
-        state.afflicted.clear();
-        for (uint32 i = 0; i < 4; ++i)
-        {
-            Position pos(MirrorSpots[spots[i]][0], MirrorSpots[spots[i]][1], JandiceCenter[2], 0.0f);
-            pos = OnGround(boss, pos);
-            TempSummon* image = SummonObject(boss, state, NpcMirrorImage, pos, 40000);
-            if (!image)
-                continue;
-            Prepare(boss, image);
-            Pin(image);
-            image->SetFacingTo(image->GetAngle(JandiceCenter[0], JandiceCenter[1]));
-            MinionState& minion = Minions[KeyOf(image)];
-            if (Player* target = RandomOf(PlayersNear(boss)))
-                minion.target = target->GetGUID();
-            minion.castAt = Now() + 1000 + i * 400;
-            state.afflicted.push_back(image->GetGUID());
-        }
-        state.third = Now() + 2000;
-        boss->TextEmote("Jandice Barov splits into mirror images! Destroy them!", nullptr, true);
-    }
-
-    void UpdateMirrorImage(Creature* image, MinionState& minion)
-    {
-        Creature* boss = OwnerOf(image, minion);
-        BossState* state = boss && boss->IsAlive() ? StateOf(boss) : nullptr;
-        if (!state || !state->thrice || !image->IsAlive())
-        {
-            if (image->IsAlive())
-                image->DespawnOrUnsummon();
-            minion.done = true;
-            return;
-        }
-        Player* target = ObjectAccessor::GetPlayer(*image, minion.target);
-        if (!target || !target->IsAlive())
-        {
-            target = RandomOf(PlayersNear(boss));
-            minion.target = target ? target->GetGUID() : ObjectGuid::Empty;
-            minion.hitAt = 0;
-            if (!minion.castAt)
-                minion.castAt = Now() + 500;
-            if (!target)
-                return;
-        }
-        if (Due(minion.hitAt))
-        {
-            minion.hitAt = 0;
-            SendCastGo(image, SpellMirrorMindBlast, target, { target });
-            Hit(image, target, SpellMirrorMindBlast, 1031, SPELL_SCHOOL_MASK_SHADOW);
-            minion.castAt = Now() + 500;
-        }
-        if (!minion.hitAt && Due(minion.castAt))
-        {
-            minion.castAt = 0;
-            image->SetFacingToObject(target);
-            SendCastStart(image, SpellMirrorMindBlast, target, 2000);
-            minion.hitAt = Now() + 2000;
-        }
-    }
-
     void UpdateJandice(Creature* boss, BossState& state)
     {
-        if (state.thrice)
-        {
-            boss->AddUnitState(UNIT_STATE_CASTING);
-            if (!boss->HasUnitState(UNIT_STATE_ROOT))
-                boss->SetControlled(true, UNIT_STATE_ROOT);
-            bool alive = false;
-            for (ObjectGuid const& guid : state.afflicted)
-                if (Creature* image = ObjectAccessor::GetCreature(*boss, guid); image && image->IsAlive())
-                    alive = true;
-            if (!alive)
-            {
-                EndMirror(boss, state);
-                for (Player* player : Pick(boss, 3))
-                    CastAura(boss, player, SpellLingeringShadows, 10000);
-                boss->TextEmote("Jandice Barov reappears and curses her attackers with lingering shadows!", nullptr,
-                    true);
-                return;
-            }
-            if (Due(state.third) && !Busy(state))
-            {
-                state.third = Now() + 6000;
-                Begin(boss, state, SpellJandiceVolley, nullptr, 3000, true, false, [](Creature* boss, BossState&, Unit*)
-                {
-                    std::vector<Player*> players = PlayersNear(boss);
-                    SendCastGo(boss, SpellJandiceVolley, nullptr, AsUnits(players));
-                    for (Player* player : players)
-                        Hit(boss, player, SpellJandiceVolley, 1031, SPELL_SCHOOL_MASK_SHADOW);
-                });
-            }
-            return;
-        }
         if (!boss->IsVisible())
-            boss->SetVisible(true);
-        if (!Busy(state)
-            && ((!state.once && boss->GetHealthPct() <= 70.0f) || (!state.twice && boss->GetHealthPct() <= 35.0f)))
         {
-            if (!state.once)
-                state.once = true;
-            else
-                state.twice = true;
-            StartMirror(boss, state);
+            if (state.castEnd)
+            {
+                SendCastFailed(boss, state.castSpell);
+                state.castEnd = 0;
+                state.castFinish = nullptr;
+                Release(boss, state);
+            }
+            state.first = Now() + 12000;
             return;
         }
         if (!state.first)
             state.first = state.start + 12000;
         if (!Due(state.first) || !Ready(boss, state))
             return;
-        state.first = Now() + 20000;
-        Player* target = RandomNonTank(boss);
-        if (!target)
-            return;
-        Position const from = boss->GetPosition();
-        Position const to = target->GetPosition();
-        SendCastGo(boss, SpellMirrorSwap, target, { target });
-        target->NearTeleportTo(from.GetPositionX(), from.GetPositionY(), from.GetPositionZ(), target->GetOrientation());
-        boss->NearTeleportTo(to.GetPositionX(), to.GetPositionY(), to.GetPositionZ(), boss->GetOrientation());
-        Hit(boss, target, SpellMirrorSwap, 2143, SPELL_SCHOOL_MASK_SHADOW);
-        boss->TextEmote("Jandice Barov swaps places with " + target->GetName() + "!", target, true);
+        state.first = Now() + 12000;
+        Begin(boss, state, SpellJandiceVolley, nullptr, 2000, true, true, [](Creature* boss, BossState&, Unit*)
+        {
+            if (!boss->IsVisible())
+                return;
+            std::vector<Player*> players = PlayersNear(boss);
+            SendCastGo(boss, SpellJandiceVolley, nullptr, AsUnits(players));
+            for (Player* player : players)
+                Hit(boss, player, SpellJandiceVolley, 1700, SPELL_SCHOOL_MASK_SHADOW);
+        });
     }
 
     void UpdateRattlegore(Creature* boss, BossState& state)
@@ -10620,7 +10486,7 @@ public:
             || entry == NpcBroodHatchling || entry == NpcGraveZombie || entry == NpcSandVortex
             || entry == NpcStampede || entry == NpcTidecaller || entry == NpcAcidWeb
             || entry == NpcMagmaCrystal || entry == NpcBloodhound || entry == NpcMagmaShell
-                || entry == NpcRollingBoulder || entry == NpcMirrorImage
+                || entry == NpcRollingBoulder
             || entry == NpcOggleFollower || entry == NpcLethVoidwalker || entry == NpcLethSuccubus
                 || entry == NpcLethFelhunter || entry == NpcPhantasmalClone
             || entry == NpcArcaneOrb || entry == NpcBookOfFlames || entry == NpcBookOfSilence || entry == NpcBookOfDecay
@@ -10658,7 +10524,6 @@ public:
                     case NpcBloodhound: FixateNonTank(creature, it->second); break;
                     case NpcMagmaCrystal: UpdateMagmaCrystal(creature, it->second); break;
                     case NpcMagmaShell: UpdateMagmaShell(creature, it->second); break;
-                    case NpcMirrorImage: UpdateMirrorImage(creature, it->second); break;
                     case NpcOggleFollower: UpdateOggleFollower(creature, it->second); break;
                     case NpcLethVoidwalker: case NpcLethSuccubus:
                     case NpcLethFelhunter: UpdateLethPet(creature, it->second); break;
@@ -11317,7 +11182,7 @@ public:
                 case NpcWyrmthalak: return id != SpellWyrmthalakKnockAway && id != SpellWyrmthalakBlastKnock
                 && !Busy(*state);
                 case NpcMagmus: return !Busy(*state) && !state->thrice;
-                case NpcJandice: return id != SpellSummonIllusions && !Busy(*state) && !state->thrice;
+                case NpcJandice: return id != SpellSummonIllusions && !Busy(*state);
                 case NpcUnforgiven: return id != SpellUnforgivenStealth && !Busy(*state);
                 case NpcRazorlash: return id != SpellRazorlashThrash && !Busy(*state);
                 case NpcIllyanna: return !Busy(*state) && state->phase != PhaseRevenge;
