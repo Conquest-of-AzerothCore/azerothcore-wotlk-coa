@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionXoroth.h"
+#include "Item.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -233,13 +234,18 @@ class aura_ascension_xoroth_block : public AuraScript
 class ascension_xoroth_fierce_block : public UnitScript
 {
 public:
-    ascension_xoroth_fierce_block() : UnitScript("ascension_xoroth_fierce_block", true, { UNITHOOK_MODIFY_SPELL_BLOCK_CHANCE }) { }
-    void ModifySpellBlockChance(Unit const*, Unit const* victim, SpellInfo const* spellInfo, float& blockChance) override
+    ascension_xoroth_fierce_block() : UnitScript("ascension_xoroth_fierce_block", true,
+        { UNITHOOK_MODIFY_SPELL_BLOCK_CHANCE }) { }
+    void ModifySpellBlockChance(Unit const*, Unit const* victim, SpellInfo const* spellInfo,
+        float& blockChance) override
     {
-        if (!spellInfo || spellInfo->Id != SPELL_FIERCE_BLOW)
+        if (!victim || !spellInfo || spellInfo->Id != SPELL_FIERCE_BLOW)
             return;
         Player const* knight = victim->ToPlayer();
-        if (!knight || !knight->HasAura(SPELL_HELLFIRE_FORGEMASTER) || !knight->CanBlock() || !knight->GetShield(true))
+        if (!knight || !knight->HasAura(SPELL_HELLFIRE_FORGEMASTER) || !knight->CanBlock())
+            return;
+        Item const* shield = knight->GetShield(true);
+        if (!shield || shield->GetTemplate()->SubClass != ITEM_SUBCLASS_ARMOR_SHIELD || !shield->GetTemplate()->Block)
             return;
         if (SpellInfo const* bonus = sSpellMgr->GetSpellInfo(SPELL_FIERCE_BLOCK_INCREASE))
             blockChance += float(bonus->Effects[EFFECT_0].CalcValue()) / 100.0f;
