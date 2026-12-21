@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "name": "Action buttons survive a relog in Elude (#14254)",
+  "contract": "Logging out in Elude (801345, stealth form 30) and back in must keep every saved action button on its slot, on both the main bar and the stealth bar page.",
+  "timeout_ms": 60000,
+  "players": [ { "id": "ranger", "race": 1, "class": 21, "level": 28 } ],
+  "steps": [
+    { "action": "wait", "ms": 5000 },
+    { "action": "learn", "actor": "ranger", "spell": 801345 },
+    { "action": "learn", "actor": "ranger", "spell": 500073 },
+    { "action": "learn", "actor": "ranger", "spell": 500074 },
+    { "action": "set_action_button", "actor": "ranger", "button": 1, "spell": 500074 },
+    { "action": "set_action_button", "actor": "ranger", "button": 2, "spell": 801345 },
+    { "action": "set_action_button", "actor": "ranger", "button": 73, "spell": 500073 },
+    { "action": "cast", "actor": "ranger", "spell": 801345 },
+    { "action": "assert", "actor": "ranger", "metric": "aura", "spell": 801345, "equals": 1, "within_ms": 3000 },
+    { "action": "relog", "actor": "ranger" },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "main bar slot 1", "actor": "ranger", "metric": "action_button", "button": 1, "equals": 500074, "within_ms": 3000 },
+    { "action": "assert", "label": "main bar slot 2", "actor": "ranger", "metric": "action_button", "button": 2, "equals": 801345 },
+    { "action": "assert", "label": "stealth bar slot 73", "actor": "ranger", "metric": "action_button", "button": 73, "equals": 500073 },
+    { "action": "assert", "label": "Elude state after relog", "actor": "ranger", "metric": "aura", "spell": 801345, "equals": 1 }
+  ]
+}
