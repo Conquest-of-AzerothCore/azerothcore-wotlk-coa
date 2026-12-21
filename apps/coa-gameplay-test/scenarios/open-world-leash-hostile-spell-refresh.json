@@ -8,9 +8,9 @@
     "Kiting Mobs; azerothcore/azerothcore-wotlk#5116). Three wolves are pulled from 20 yards by Curse of Weakness",
     "(702) and chase a player who moved 83 yards away; at 6 yards per second they leave the leash area after 8.3",
     "seconds and could only reach the player after 13. The ignored wolf must give up. A wolf that takes direct",
-    "damage after 9.3 seconds and a wolf that is cursed again after 9.3 seconds must both keep chasing. The combat",
-    "state cannot tell a chase from the walk home, so the distance from the spawn point decides 14.3 seconds after",
-    "the pull: a chasing wolf stands next to the player at 83 yards, and one that gave up is at most 65 yards out.",
+    "damage after 9.3 seconds and a wolf that is cursed again after 9.3 seconds must both keep chasing. The",
+    "scenario pauses while a wolf walks home, so a wolf that gave up is measured at its spawn point, and one that",
+    "still chases 5 seconds later stands next to the player, 83 yards from it.",
     "The player is level 6, the highest level that still sees the wolf at its own level 2: level scaling would",
     "otherwise shrink the direct damage, and a share that rounds to zero does not restart the timer."
   ],
