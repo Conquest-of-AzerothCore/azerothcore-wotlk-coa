@@ -1,4 +1,4 @@
--- Ascended Tools changes (2026-12-21): 48 changes (Tanaris)
+-- Ascended Tools changes (2026-12-21): 49 changes (Tanaris)
 
 -- ============================================================
 -- gameobject: deleted (1)
@@ -21,7 +21,7 @@ UPDATE `gameobject_template` SET `size` = 0.905 WHERE `entry` = 515843;
 UPDATE `gameobject_template` SET `size` = 0.755 WHERE `entry` = 515745;
 
 -- ============================================================
--- gameobject: moved (45)
+-- gameobject: moved (46)
 -- ============================================================
 -- Sandfury Boomerang
 UPDATE `gameobject` SET `position_x` = -7016.4038, `position_y` = -2771.3489, `position_z` = 11.9306, `orientation` = 3.7094, `rotation0` = 0.304417, `rotation1` = -0.677264, `rotation2` = -0.665578, `rotation3` = 0.075160 WHERE `guid` = 6942124 AND `id` = 515841 AND `map` = 1;
@@ -94,7 +94,7 @@ UPDATE `gameobject` SET `position_x` = -7531.0000, `position_y` = -3599.0000, `p
 -- Dead Adventurer
 UPDATE `gameobject` SET `position_x` = -7715.0000, `position_y` = -3254.0000, `position_z` = 80.2869, `orientation` = 0.5234, `rotation0` = 0.000000, `rotation1` = 0.000000, `rotation2` = 0.258742, `rotation3` = 0.965946 WHERE `guid` = 6942131 AND `id` = 515744 AND `map` = 1;
 -- Sturdy Coffin Lid
-UPDATE `gameobject` SET `position_x` = -7715.0000, `position_y` = -3047.0000, `position_z` = 36.4413, `orientation` = 4.1484, `rotation0` = 0.245162, `rotation1` = -0.646371, `rotation2` = -0.582957, `rotation3` = 0.426921 WHERE `guid` = 6941913 AND `id` = 515770 AND `map` = 1;
+UPDATE `gameobject` SET `position_x` = -7741.1955, `position_y` = -3023.2561, `position_z` = 40.5606, `orientation` = 4.1484, `rotation0` = 0.414427, `rotation1` = -0.553293, `rotation2` = -0.672083, `rotation3` = 0.265370 WHERE `guid` = 6941913 AND `id` = 515770 AND `map` = 1;
 -- Unfortunate Shoulderpad
 UPDATE `gameobject` SET `position_x` = -8129.0000, `position_y` = -3185.0000, `position_z` = 26.5339, `orientation` = 1.9486, `rotation0` = -0.028577, `rotation1` = -0.042086, `rotation2` = 0.826235, `rotation3` = 0.561024 WHERE `guid` = 6942119 AND `id` = 515904 AND `map` = 1;
 -- Damp Ring
@@ -113,3 +113,5 @@ UPDATE `gameobject` SET `position_x` = -8347.3328, `position_y` = -2011.0460, `p
 UPDATE `gameobject` SET `position_x` = -8278.5000, `position_y` = -2894.1036, `position_z` = 11.6697, `orientation` = 2.4279, `rotation0` = -0.067134, `rotation1` = -0.058472, `rotation2` = 0.934451, `rotation3` = 0.344782 WHERE `guid` = 6941658 AND `id` = 515772 AND `map` = 1;
 -- Buried Wood
 UPDATE `gameobject` SET `position_x` = -8053.5801, `position_y` = -3925.0267, `position_z` = 10.4201, `orientation` = 1.5778, `rotation0` = 0.518635, `rotation1` = 0.433637, `rotation2` = 0.561598, `rotation3` = 0.477059 WHERE `guid` = 6942126 AND `id` = 515901 AND `map` = 1;
+-- Executioner's Axe
+UPDATE `gameobject` SET `position_x` = -7182.3464, `position_y` = -3978.4832, `position_z` = 10.9323, `orientation` = 2.6874, `rotation0` = 0.159537, `rotation1` = 0.690336, `rotation2` = 0.687558, `rotation3` = 0.158895 WHERE `guid` = 6941710 AND `id` = 90492 AND `map` = 1;
