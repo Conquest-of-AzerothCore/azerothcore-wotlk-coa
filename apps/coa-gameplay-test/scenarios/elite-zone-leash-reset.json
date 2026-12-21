@@ -4,15 +4,17 @@
   "contract": [
     "With CreatureZoneLeash = 1 an elite or rare creature that is outside CreatureLeashRadius (50 yards) and",
     "outside the zone it was pulled in must reset, even while it is being attacked. This is a rule of this",
-    "server, ruled by the PR author, not Classic behaviour. Four creatures are summoned in Dustwallow Marsh and",
+    "server, ruled by the PR author, not Classic behaviour. Five creatures are summoned in Dustwallow Marsh and",
     "pulled from 20 yards with direct damage. The player moves 83 yards away from them. The first three run 6",
     "yards per second, are 42 yards out after 7 seconds and are damaged again then, so their leash timers cannot",
     "run out during the next 5 seconds. The border to Thousand Needles is 31 yards from the first two and the",
-    "last. The elite Oakenscowl (2166) must go home once it is more than 50 yards out. A normal Timber Wolf (69)",
+    "last two. The elite Oakenscowl (2166) must go home once it is more than 50 yards out. A normal Timber Wolf (69)",
     "on the same path and an Oakenscowl that never leaves Dustwallow Marsh must keep chasing. So must a Royal",
     "Dreadguard (13839), an elite town guard without the guard flag: its faction (71) marks it as a guard. It",
     "runs 8 yards per second. The scenario pauses while a creature walks home, so one that reset is measured at",
-    "its spawn point. The player is level 6, so level scaling does not change the damage."
+    "its spawn point. The player is level 6, so level scaling does not change the damage. The last Oakenscowl",
+    "is attacked by an Eastvale Lumberjack (1975) on the far side of the border. It must fight back, as with the",
+    "normal leash, instead of standing still without a target, and go home once the Lumberjack is dead."
   ],
   "timeout_ms": 180000,
   "location": {"map": 1, "x": -5356.0, "y": -4300.0, "z": 86.11, "o": 0},
@@ -288,6 +290,135 @@
       "x": -5336.0,
       "y": -4300.0,
       "min": 60
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 13839,
+      "radius": 100,
+      "kill": true
+    },
+    {"action": "relocate", "actor": "p", "dx": 20},
+    {"action": "relocate", "actor": "p", "dx": 20},
+    {"action": "relocate", "actor": "p", "dx": 20},
+    {"action": "relocate", "actor": "p", "dx": 3},
+    {
+      "action": "assert",
+      "label": "SETUP: p pulls fought in Dustwallow Marsh",
+      "actor": "p",
+      "metric": "area_id",
+      "equals": 2318
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "fought",
+      "entry": 2166,
+      "distance": 20,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "p pulls fought with direct damage",
+      "actor": "p",
+      "entry": 2166,
+      "damage_pct": 10
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: fought is in combat",
+      "actor": "fought",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {"action": "relocate", "actor": "p", "dx": -20},
+    {"action": "relocate", "actor": "p", "dx": -20},
+    {"action": "relocate", "actor": "p", "dx": -20},
+    {"action": "relocate", "actor": "p", "dx": -3},
+    {
+      "action": "assert",
+      "label": "SETUP: p runs from fought to Thousand Needles",
+      "actor": "p",
+      "metric": "area_id",
+      "equals": 439
+    },
+    {"action": "wait", "ms": 7000},
+    {
+      "action": "assert",
+      "label": "SETUP: fought is across the border inside its leash area",
+      "actor": "fought",
+      "metric": "point_distance_2d",
+      "x": -5336.0,
+      "y": -4300.0,
+      "min": 32,
+      "max": 50
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "helper",
+      "entry": 1975,
+      "distance": 20,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "label": "an NPC attacks fought across the border",
+      "actor": "helper",
+      "target": "fought"
+    },
+    {
+      "action": "attack_nearby",
+      "label": "p damages fought again, which restarts its leash timer",
+      "actor": "p",
+      "entry": 2166,
+      "radius": 100,
+      "damage_pct": 10
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: fought turns on the NPC instead of losing every target",
+      "actor": "fought",
+      "metric": "victim",
+      "target": "helper",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: fought is outside its leash area",
+      "actor": "fought",
+      "metric": "point_distance_2d",
+      "x": -5336.0,
+      "y": -4300.0,
+      "min": 49
+    },
+    {
+      "action": "attack_nearby",
+      "label": "p damages fought during its fight with the NPC",
+      "actor": "p",
+      "entry": 2166,
+      "radius": 100,
+      "damage_pct": 10
+    },
+    {"action": "set_health", "actor": "helper", "value": 1},
+    {"action": "wait", "ms": 8000},
+    {
+      "action": "assert",
+      "label": "SETUP: fought has killed the NPC",
+      "actor": "helper",
+      "metric": "alive",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "fought goes home once the NPC is dead",
+      "actor": "fought",
+      "metric": "point_distance_2d",
+      "x": -5336.0,
+      "y": -4300.0,
+      "max": 5
     }
   ]
 }

@@ -3050,7 +3050,7 @@ bool Creature::CanCreatureAttack(Unit const* victim, bool skipDistCheck) const
         if (!IsWithinDist(victim, visibility))
             return false;
 
-        if (HasLeftLeashZone())
+        if (!skipDistCheck && HasLeftLeashZone())
             return false;
 
         // pussywizard: don't check distance to home position if recently damaged (allow kiting away from spawnpoint!)
