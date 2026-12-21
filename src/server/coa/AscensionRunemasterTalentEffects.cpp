@@ -234,11 +234,27 @@ std::string AncientTeachingsTooltipLua()
             end
         end
     end
+    local function knowsTeachings()
+        local advancement = C_CharacterAdvancement
+        if advancement then
+            if advancement.IsKnownSpellID and advancement.IsKnownSpellID(teachings) then
+                return true
+            end
+            if advancement.IsSpellIDKnown and advancement.IsSpellIDKnown(teachings) then
+                return true
+            end
+            local rank = advancement.GetTalentRankBySpellID and advancement.GetTalentRankBySpellID(teachings)
+            if (tonumber(rank) or 0) > 0 then
+                return true
+            end
+        end
+        return IsSpellKnown(teachings)
+    end
     local function rewrite(tip)
         local _, _, id = tip:GetSpell()
         if id == teachings then
             replace(tip, "|cFFFFFFFFEtching of the Dextrous|r by", "your |cFFFFFFFFEtchings|r by")
-        elseif id and etchings[id] and IsSpellKnown(teachings) then
+        elseif id and etchings[id] and knowsTeachings() then
             replace(tip, etchings[id][1], etchings[id][2])
         end
     end
