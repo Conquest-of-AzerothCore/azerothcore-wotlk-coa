@@ -60,6 +60,7 @@ enum UnitHook
     UNITHOOK_ON_UPDATE_RUN_SPEED,
     UNITHOOK_DEAL_DAMAGE,
     UNITHOOK_ON_AURA_STACK_AMOUNT_CHANGE,
+    UNITHOOK_CAN_UNFLAGGED_AREA_SPELL_HIT_PLAYER,
     UNITHOOK_END
 };
 
@@ -150,6 +151,8 @@ public:
         SpellInfo const* /*spell*/) { return true; }
     [[nodiscard]] virtual bool CanUnitAssist(Unit const* /*assister*/, Unit const* /*target*/,
         SpellInfo const* /*spell*/) { return true; }
+    [[nodiscard]] virtual bool CanUnflaggedAreaSpellHitPlayer(Unit const* /*attacker*/, Unit const* /*target*/,
+        SpellInfo const* /*spell*/) { return false; }
     virtual Unit* SpellMagnetTarget(Unit* /*attacker*/, Unit* /*victim*/, SpellInfo const* /*spell*/, bool& /*ignoreM2Los*/) { return nullptr; }
 
     [[nodiscard]] virtual bool CanSetPhaseMask(Unit const* /*unit*/, uint32 /*newPhaseMask*/, bool /*update*/) { return true; }

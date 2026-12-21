@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "name": "Entering Town: a ground effect keeps flagging its caster, also through stealth",
+  "contract": [
+    "The PR author's ruling (2026-12-21) that a hit from an unflagged War Mode or High-Risk player flags the",
+    "attacker again also holds while a ground effect lasts. Two level 60 War Mode Humans in turn use one on a",
+    "PvE Mode Orc that the enemy town flags in Sentinel Hill. The first arrives flagged and casts Consecration",
+    "26573 3.5 s into the five seconds of Entering Town 999119, which then runs out and unflags it while",
+    "Consecration keeps burning: the next tick on the Orc must flag the Human again, so the Orc can attack it.",
+    "The second waits until it is unflagged and casts Desecration 68766, a ground slow without damage, on the",
+    "Orc while the Orc is stealthed. Area effects ignore stealth, so the slow lands without revealing the Orc,",
+    "and it must flag its caster too. Both casters have capped spell hit."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -10235.2,
+    "y": 1222.47,
+    "z": 43.6252,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "burner",
+      "race": 1,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "slower",
+      "race": 1,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "invader",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "burner",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "burner",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "burner",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "burner",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "slower",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "slower",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "slower",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "slower",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "invader",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "invader",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "invader",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "invader",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "learn",
+      "actor": "burner",
+      "spell": 26573
+    },
+    {
+      "action": "learn",
+      "actor": "slower",
+      "spell": 68766
+    },
+    {
+      "action": "teleport",
+      "label": "A PvE Mode Orc enters Sentinel Hill",
+      "actor": "invader",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the enemy town flags the Orc",
+      "actor": "invader",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "label": "A flagged War Mode Human arrives",
+      "actor": "burner",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human gets Entering Town",
+      "actor": "burner",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "burner",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let 3.5 of its five seconds pass",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human is still flagged",
+      "actor": "burner",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "The Human casts Consecration on the Orc",
+      "actor": "burner",
+      "spell": 26573
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Entering Town runs out and unflags the Human",
+      "actor": "burner",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: while Consecration is still on the ground",
+      "actor": "burner",
+      "metric": "dynamic_object",
+      "equals": 1,
+      "spell": 26573
+    },
+    {
+      "action": "snapshot",
+      "actor": "burner",
+      "metric": "spell_damage_count",
+      "spell": 26573,
+      "target": "invader",
+      "save_as": "unflagged_ticks"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Consecration damages the Orc again",
+      "actor": "burner",
+      "metric": "spell_damage_count",
+      "spell": 26573,
+      "target": "invader",
+      "relative_to": "unflagged_ticks",
+      "min": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: that tick flags the Human again",
+      "actor": "burner",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: so the Orc can fight back",
+      "actor": "invader",
+      "metric": "can_attack",
+      "equals": 1,
+      "target": "burner"
+    },
+    {
+      "action": "teleport",
+      "label": "The Human leaves",
+      "actor": "burner",
+      "map": 0,
+      "x": -10235.2,
+      "y": 1222.47,
+      "z": 43.6252,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let Consecration end",
+      "ms": 8000
+    },
+    {
+      "action": "teleport",
+      "label": "A second War Mode Human enters Sentinel Hill",
+      "actor": "slower",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Entering Town unflags it",
+      "actor": "slower",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 9000
+    },
+    {
+      "action": "set_aura",
+      "label": "The Orc is stealthed",
+      "actor": "invader",
+      "spell": 1784,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "slower",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "label": "The second Human casts Desecration, a slow without damage, on the hidden Orc",
+      "actor": "slower",
+      "spell": 68766,
+      "destination": {
+        "x": -10624.5,
+        "y": 1096.66,
+        "z": 33.7641
+      }
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the ground effect slows the Orc",
+      "actor": "invader",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 68766,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: which stays stealthed",
+      "actor": "invader",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 1784
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the slow flags its caster",
+      "actor": "slower",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 500
+    }
+  ]
+}
