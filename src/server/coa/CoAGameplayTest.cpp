@@ -7234,7 +7234,7 @@ private:
         if (metric == "permanent_instance_bind")
         {
             InstancePlayerBind const* bind = sInstanceSaveMgr->PlayerGetBoundInstance(player->GetGUID(),
-                step.get<uint32>("id"), RAID_DIFFICULTY_10MAN_NORMAL);
+                step.get<uint32>("id"), Difficulty(step.get<uint32>("difficulty", RAID_DIFFICULTY_10MAN_NORMAL)));
             return bind && bind->perm;
         }
         if (metric == "instance_binds_listed")

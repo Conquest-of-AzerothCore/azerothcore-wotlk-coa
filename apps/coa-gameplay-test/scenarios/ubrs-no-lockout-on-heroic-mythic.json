@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "name": "Upper Blackrock Spire gives no lockout on Heroic or Mythic",
+  "contract": "Upper Blackrock Spire is a regular Mythic dungeon. Classic dungeons give no lockout on Heroic or Mythic; UBRS did, because Rend, The Beast, Pyroguard Emberseer, General Drakkisath and Lord Victor Nefarius still carried the instance bind flag from UBRS's time as a raid, and killing one permanently bound the player to the instance. Expected: after killing General Drakkisath on Heroic and on Mythic, the player has no permanent bind to map 229 on that difficulty.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "heroic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "heroic",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_phase",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "label": "heroic goes to General Drakkisath",
+      "actor": "heroic",
+      "map": 229,
+      "x": 36.4509,
+      "y": -285.994,
+      "z": 111.036,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Spire on Heroic",
+      "actor": "heroic",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no lockout on Heroic before the kill",
+      "actor": "heroic",
+      "metric": "permanent_instance_bind",
+      "id": 229,
+      "difficulty": 1,
+      "equals": 0
+    },
+    {
+      "action": "attack_nearby",
+      "label": "heroic kills General Drakkisath",
+      "actor": "heroic",
+      "entry": 10363,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: General Drakkisath is dead on Heroic",
+      "actor": "heroic",
+      "metric": "nearby_creature_count",
+      "entry": 10363,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Killing General Drakkisath gives no lockout on Heroic",
+      "actor": "heroic",
+      "metric": "permanent_instance_bind",
+      "id": 229,
+      "difficulty": 1,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_phase",
+      "actor": "mythic",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "label": "mythic goes to General Drakkisath",
+      "actor": "mythic",
+      "map": 229,
+      "x": 36.4509,
+      "y": -285.994,
+      "z": 111.036,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Spire on Mythic",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no lockout on Mythic before the kill",
+      "actor": "mythic",
+      "metric": "permanent_instance_bind",
+      "id": 229,
+      "difficulty": 2,
+      "equals": 0
+    },
+    {
+      "action": "attack_nearby",
+      "label": "mythic kills General Drakkisath",
+      "actor": "mythic",
+      "entry": 10363,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: General Drakkisath is dead on Mythic",
+      "actor": "mythic",
+      "metric": "nearby_creature_count",
+      "entry": 10363,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Killing General Drakkisath gives no lockout on Mythic",
+      "actor": "mythic",
+      "metric": "permanent_instance_bind",
+      "id": 229,
+      "difficulty": 2,
+      "equals": 0
+    }
+  ]
+}
