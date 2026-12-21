@@ -47,15 +47,6 @@ void ApplyContracts(SpellInfo* info)
     {
         info->DmgClass = SPELL_DAMAGE_CLASS_NONE;
         info->RangeEntry = sSpellRangeStore.LookupEntry(SPELL_RANGE_THIRTY_YARDS);
-        if (info->Mechanic == MECHANIC_GRIP &&
-            info->Effects[EFFECT_1].Effect == SPELL_EFFECT_PULL_TOWARDS_DEST &&
-            info->Effects[EFFECT_2].Effect == SPELL_EFFECT_INTERRUPT_CAST)
-        {
-            info->Mechanic = MECHANIC_NONE;
-            info->Effects[EFFECT_0].Mechanic = MECHANIC_GRIP;
-            info->Effects[EFFECT_1].Mechanic = MECHANIC_GRIP;
-            info->Effects[EFFECT_2].Mechanic = MECHANIC_INTERRUPT;
-        }
     }
     if (id == SPELL_CHAINWHIP_INTERRUPT && info->Effects[EFFECT_0].Effect == SPELL_EFFECT_INTERRUPT_CAST)
         info->DmgClass = SPELL_DAMAGE_CLASS_NONE;
