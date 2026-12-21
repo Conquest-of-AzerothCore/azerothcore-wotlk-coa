@@ -195,6 +195,15 @@ void LeaveTownFlag(Player* player)
         MakeSafe(player);
 }
 
+void FlagGroundEffectCaster(Unit const* target, Aura const* aura)
+{
+    Unit* caster = aura->GetType() == DYNOBJ_AURA_TYPE ? aura->GetCaster() : nullptr;
+    Player* player = caster ? caster->GetCharmerOrOwnerPlayerOrPlayerItself() : nullptr;
+    if (player && !player->IsPvP() && InPvPRuleset(player) && target->IsPvP()
+        && target->GetCharmerOrOwnerPlayerOrPlayerItself() && caster->IsValidAttackTarget(target))
+        player->UpdatePvP(true);
+}
+
 class AscensionEnteringTownUnit final : public UnitScript
 {
 public:
@@ -238,6 +247,7 @@ public:
 
     void OnAuraApply(Unit* unit, Aura* aura) override
     {
+        FlagGroundEffectCaster(unit, aura);
         if (Player* player = unit->ToPlayer(); player && IsSyncAura(aura->GetId()))
             SyncAfterUpdate(player);
     }
