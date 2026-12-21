@@ -3098,7 +3098,11 @@ bool Creature::HasLeftLeashZone() const
     if (!mode || (mode == 1 && (rank == CREATURE_ELITE_NORMAL || rank == CREATURE_UNKNOWN)))
         return false;
 
-    if (IsGuard() || (IsAIEnabled && AI()->IsEscorted()))
+    // CoA: many town guards lack the guard flag, but their factions assist players or attack players who fight in PvP
+    constexpr uint32 guardFactionFlags =
+        FACTION_TEMPLATE_FLAG_ASSIST_PLAYERS | FACTION_TEMPLATE_FLAG_ATTACK_PVP_ACTIVE_PLAYERS;
+    FactionTemplateEntry const* faction = GetFactionTemplateEntry();
+    if (IsGuard() || (faction && (faction->factionFlags & guardFactionFlags)) || (IsAIEnabled && AI()->IsEscorted()))
         return false;
 
     uint32 const zoneId = GetZoneId();

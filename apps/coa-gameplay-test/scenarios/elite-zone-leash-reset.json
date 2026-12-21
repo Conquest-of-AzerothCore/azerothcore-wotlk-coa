@@ -4,14 +4,15 @@
   "contract": [
     "With CreatureZoneLeash = 1 an elite or rare creature that is outside CreatureLeashRadius (50 yards) and",
     "outside the zone it was pulled in must reset, even while it is being attacked. This is a rule of this",
-    "server, ruled by the PR author, not Classic behaviour. Three creatures are summoned in Dustwallow Marsh and",
-    "pulled from 20 yards with direct damage. The player moves 83 yards away from them. All three run 6 yards per",
-    "second, are 42 yards out after 7 seconds and are damaged again then, so their leash timers cannot run out",
-    "during the next 5 seconds. The border to Thousand Needles is 31 yards from the first two. The elite",
-    "Oakenscowl (2166) must go home once it is more than 50 yards out. A normal Timber Wolf (69) on the same path",
-    "and an Oakenscowl that never leaves Dustwallow Marsh must keep chasing. The scenario pauses while a creature",
-    "walks home, so one that reset is measured at its spawn point. The player is level 6, so level scaling does",
-    "not change the damage."
+    "server, ruled by the PR author, not Classic behaviour. Four creatures are summoned in Dustwallow Marsh and",
+    "pulled from 20 yards with direct damage. The player moves 83 yards away from them. The first three run 6",
+    "yards per second, are 42 yards out after 7 seconds and are damaged again then, so their leash timers cannot",
+    "run out during the next 5 seconds. The border to Thousand Needles is 31 yards from the first two and the",
+    "last. The elite Oakenscowl (2166) must go home once it is more than 50 yards out. A normal Timber Wolf (69)",
+    "on the same path and an Oakenscowl that never leaves Dustwallow Marsh must keep chasing. So must a Royal",
+    "Dreadguard (13839), an elite town guard without the guard flag: its faction (71) marks it as a guard. It",
+    "runs 8 yards per second. The scenario pauses while a creature walks home, so one that reset is measured at",
+    "its spawn point. The player is level 6, so level scaling does not change the damage."
   ],
   "timeout_ms": 180000,
   "location": {"map": 1, "x": -5356.0, "y": -4300.0, "z": 86.11, "o": 0},
@@ -223,6 +224,70 @@
       "y": -4300.0,
       "min": 60
     },
-    {"action": "attack_nearby", "actor": "p", "entry": 2166, "radius": 100, "kill": true}
+    {"action": "attack_nearby", "actor": "p", "entry": 2166, "radius": 100, "kill": true},
+    {"action": "relocate", "actor": "p", "dx": -20},
+    {"action": "relocate", "actor": "p", "dx": -7},
+    {
+      "action": "assert",
+      "label": "SETUP: p pulls guard in Dustwallow Marsh",
+      "actor": "p",
+      "metric": "area_id",
+      "equals": 2318
+    },
+    {"action": "summon", "actor": "p", "as": "guard", "entry": 13839, "distance": 20, "unowned": true},
+    {
+      "action": "attack_nearby",
+      "label": "p pulls guard with direct damage",
+      "actor": "p",
+      "entry": 13839,
+      "damage_pct": 10
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: guard is in combat",
+      "actor": "guard",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {"action": "relocate", "actor": "p", "dx": -20},
+    {"action": "relocate", "actor": "p", "dx": -20},
+    {"action": "relocate", "actor": "p", "dx": -20},
+    {"action": "relocate", "actor": "p", "dx": -3},
+    {
+      "action": "assert",
+      "label": "SETUP: p runs from guard to Thousand Needles",
+      "actor": "p",
+      "metric": "area_id",
+      "equals": 439
+    },
+    {"action": "wait", "ms": 7000},
+    {
+      "action": "assert",
+      "label": "SETUP: guard is across the border",
+      "actor": "guard",
+      "metric": "point_distance_2d",
+      "x": -5336.0,
+      "y": -4300.0,
+      "min": 32
+    },
+    {
+      "action": "attack_nearby",
+      "label": "p damages guard again, which restarts its leash timer",
+      "actor": "p",
+      "entry": 13839,
+      "radius": 100,
+      "damage_pct": 10
+    },
+    {"action": "wait", "ms": 5000},
+    {
+      "action": "assert",
+      "label": "CONTROL: a town guard without the guard flag keeps chasing in the other zone",
+      "actor": "guard",
+      "metric": "point_distance_2d",
+      "x": -5336.0,
+      "y": -4300.0,
+      "min": 60
+    }
   ]
 }
