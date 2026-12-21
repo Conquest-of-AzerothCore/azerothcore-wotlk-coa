@@ -275,5 +275,9 @@ void AddSC_AscensionRunemasterTalentEffects()
     new runemaster_fracture_mana_burn();
     new runemaster_fracture_frozen_critical();
     new runemaster_ancient_teachings_etchings();
+}
+
+void AddSC_AscensionRunemasterAncientTeachingsTooltips()
+{
     new runemaster_ancient_teachings_tooltips();
 }
