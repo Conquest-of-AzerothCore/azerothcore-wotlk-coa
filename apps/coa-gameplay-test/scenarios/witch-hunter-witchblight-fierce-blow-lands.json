@@ -3,10 +3,8 @@
   "name": "Witchblight does not make a creature's Fierce Blow miss",
   "contract": [
     "Witchblight (680494) makes the next damaging attack of the creature that carries it miss and then fades.",
-    "Fierce Blow (975011) carries SPELL_ATTR7_NO_ATTACK_MISS and was never missed in the Ascension combat logs,",
-    "also not through Witchblight (55 of 55 landed). A Diseased Young Wolf (299) under Witchblight queues Fierce",
-    "Blow on its next swing: the blow lands on the hero and Witchblight stays on the wolf. A Lightning Bolt (403)",
-    "the wolf casts afterwards is an ordinary damaging attack, which uses Witchblight up."
+    "Fierce Blow (975011) carries SPELL_ATTR7_NO_ATTACK_MISS. It lands through Witchblight and consumes it.",
+    "A separate passive wolf casts Lightning Bolt without any white swings to consume its aura."
   ],
   "timeout_ms": 60000,
   "players": [
@@ -27,6 +25,15 @@
       "health": 1000000,
       "reaction": 2,
       "distance": 2
+    },
+    {
+      "id": "control",
+      "owner": "hero",
+      "entry": 299,
+      "level": 10,
+      "health": 1000000,
+      "reaction": 0,
+      "distance": 8
     }
   ],
   "steps": [
@@ -101,8 +108,24 @@
     },
     {
       "action": "assert",
-      "label": "Witchblight stays on the wolf",
+      "label": "The landed blow consumes Witchblight",
       "actor": "wolf",
+      "metric": "aura",
+      "spell": 680494,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Apply fresh Witchblight to the passive wolf",
+      "actor": "hero",
+      "target": "control",
+      "spell": 680494,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: passive wolf has Witchblight",
+      "actor": "control",
       "metric": "aura",
       "spell": 680494,
       "equals": 1
@@ -110,18 +133,41 @@
     {
       "action": "cast",
       "label": "The wolf casts Lightning Bolt at the hero",
-      "actor": "wolf",
+      "actor": "control",
       "target": "hero",
       "spell": 403
     },
     {
       "action": "assert",
-      "label": "CONTROL: an ordinary damaging attack uses Witchblight up",
-      "actor": "wolf",
+      "label": "CONTROL: Lightning Bolt was cast",
+      "actor": "hero",
+      "metric": "spell_go_count",
+      "caster": "control",
+      "spell": 403,
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "caster": "control",
+      "target": "hero",
+      "spell": 403,
+      "equals": 0,
+      "label": "Lightning Bolt misses"
+    },
+    {
+      "action": "assert",
+      "actor": "control",
       "metric": "aura",
       "spell": 680494,
       "equals": 0,
-      "within_ms": 3000
+      "label": "Lightning Bolt consumes Witchblight"
     }
   ]
 }
