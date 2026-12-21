@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Worldforged Hull Wood Hunk in Tanaris rests on the cave tunnel floor instead of the mountain above (#13434)",
-  "contract": "#13434 reported Hull Wood Plank (Hull Wood Hunk, Wooden Plank gameobject entry 515827, guid 6941843, drops item 515827) missing in the narrow Tanaris cave tunnel. 2026_09_23_05_worldforged_map.sql placed guid 6941843 at (-7808.400, -5001.100, 46.525) on the .map mountain surface 40.72 yd above the Md_Warmcavetunnel01.wmo tunnel floor (5.804). rev_20261126_13434 lowers guid 6941843 onto the cave tunnel floor at z 5.804. Expected: the pickup stands at (-7808.400, -5001.100, 5.804) flush on the cave floor, is not under water, has open headroom under the tunnel ceiling (16.549), and opens with loot from the reporter's spot 2.86 yd away.",
+  "contract": "#13434 reported Hull Wood Plank (Hull Wood Hunk, Wooden Plank gameobject entry 515827, guid 6941843, drops item 515827) missing in the narrow Tanaris cave tunnel. 2026_09_23_05_worldforged_map.sql placed guid 6941843 at (-7808.400, -5001.100, 46.525) on the .map mountain surface 40.72 yd above the Md_Warmcavetunnel01.wmo tunnel floor (5.804). rev_20261126_13434 lowers guid 6941843 onto the cave tunnel floor at z 5.804. The fix expected the pickup at (-7808.400, -5001.100, 5.804) flush on the cave floor, is not under water, has open headroom under the tunnel ceiling (16.549), and opens with loot from the reporter's spot 2.86 yd away. zzzz_rev_20261221_Tanaris_Batch1 then re-places it by hand in game at (-7808.9639, -4998.8525, 5.6728) with its rotation, still on the tunnel floor; the position check follows it.",
   "timeout_ms": 60000,
   "location": {
     "map": 1,
@@ -38,12 +38,12 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the pickup rests on the cave tunnel floor (-7808.400, -5001.100, 5.804) instead of 40.72 yd above on the mountain",
+      "label": "DISCRIMINATING: the pickup rests on the cave tunnel floor (-7808.9639, -4998.8525, 5.6728) instead of 40.72 yd above on the mountain",
       "actor": "p",
       "metric": "spawn_distance",
-      "x": -7808.4,
-      "y": -5001.1,
-      "z": 5.804,
+      "x": -7808.9639,
+      "y": -4998.8525,
+      "z": 5.6728,
       "max": 0.3,
       "guid": 6941843,
       "spawn_type": "gameobject"

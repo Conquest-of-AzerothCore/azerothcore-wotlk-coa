@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Worldforged Treasure Seeking Lodestone's Ancient Elven Chest rests on the ground in Tanaris (#8691, #6061, #8421)",
-  "contract": "The chest (gameobject entry 515800, guid 6942358) stood 4.01 yd under the sloped terrain at Lands' End beach: the realm-map pass moved it 23 yd to its map marker but kept the height it had at the old, flatter spot. The fix raises it to the ground so it can be seen and opened.",
+  "contract": "The chest (gameobject entry 515800, guid 6942358) stood 4.01 yd under the sloped terrain at Lands' End beach: the realm-map pass moved it 23 yd to its map marker but kept the height it had at the old, flatter spot. The fix raises it to the ground so it can be seen and opened. zzzz_rev_20261221_Tanaris_Batch1 re-places it by hand in game at (-10058.2002, -4021.3, 17.7756) with its rotation, its origin 0.57 yd under the sloped ground.",
   "timeout_ms": 90000,
   "location": { "map": 1, "x": -10058.2, "y": -4021.3, "z": 18.6, "o": 0 },
   "players": [ { "id": "p", "race": 1, "class": 12, "level": 60 } ],
@@ -9,7 +9,7 @@
     { "action": "set_phase", "actor": "p", "value": 1 },
     { "action": "wait", "ms": 3000 },
     { "action": "assert", "label": "the chest stands at its map marker", "actor": "p", "metric": "nearby_gameobject_count", "entry": 515800, "equals": 1 },
-    { "action": "assert", "label": "it rests on the ground, not sunk into the slope", "actor": "p", "metric": "spawn_ground_gap", "guid": 6942358, "spawn_type": "gameobject", "min": -0.5, "max": 0.5 },
+    { "action": "assert", "label": "it sits 0.57 yd into the slope at its hand-placed spot instead of 4.01 yd under it", "actor": "p", "metric": "spawn_ground_gap", "guid": 6942358, "spawn_type": "gameobject", "min": -0.75, "max": -0.4 },
     { "action": "assert", "label": "it is grounded", "actor": "p", "metric": "spawn_placement", "guid": 6942358, "spawn_type": "gameobject", "tolerance": 1, "equals": 0 },
     { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 0 },
     { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },

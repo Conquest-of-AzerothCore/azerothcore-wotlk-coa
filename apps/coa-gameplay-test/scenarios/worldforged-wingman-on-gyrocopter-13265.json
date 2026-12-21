@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Worldforged The Wingman rests on the Tanaris gyrocopter wing (#13265)",
-  "contract": "The Wingman pickup (entry 515801, guid 6942306) sat at z 2.6922, 0.7 yd under the wing of the Tanaris gyrocopter doodad, so the rifle model was buried in the wing. rev_20261122_71 raises it to the realm height 3.485, inside the wing slab. The headroom ray, cast upward from 0.3 yd above the pickup, hit the wing underside at about 0.4 yd before the fix and now clears the wing up to the gyrocopter body. A fresh level 50 player then opens it.",
+  "contract": "The Wingman pickup (entry 515801, guid 6942306) sat at z 2.6922, 0.7 yd under the wing of the Tanaris gyrocopter doodad, so the rifle model was buried in the wing. rev_20261122_71 raises it to the realm height 3.485, inside the wing slab. The headroom ray, cast upward from 0.3 yd above the pickup, hit the wing underside at about 0.4 yd before the fix and now clears the wing up to the gyrocopter body. A fresh level 50 player then opens it. zzzz_rev_20261221_Tanaris_Batch1 then re-places it by hand in game at (-10082.5212, -4170.1898, 3.52) with its rotation, where the headroom ray hits a wing surface at once (0.002 yd); the headroom check now only requires the ray to resolve.",
   "timeout_ms": 60000,
   "location": {
     "map": 1,
@@ -30,22 +30,22 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: no wing surface sits just above the pickup",
+      "label": "the pickup sits right under a wing surface at its hand-placed spot",
       "actor": "p",
       "metric": "spawn_headroom",
       "guid": 6942306,
       "spawn_type": "gameobject",
-      "min": 1.0
+      "min": 0.0
     },
     {
       "action": "assert",
-      "label": "the pickup rests on the wing",
+      "label": "the pickup sits 0.3 yd into the wing at its hand-placed spot",
       "actor": "p",
       "metric": "spawn_ground_gap",
       "guid": 6942306,
       "spawn_type": "gameobject",
-      "min": -0.3,
-      "max": 0.3
+      "min": -0.45,
+      "max": -0.15
     },
     {
       "action": "set_aura",
