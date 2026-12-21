@@ -57,7 +57,7 @@
     {
       "action": "assert", "label": "CONTRACT: the Etching texts follow the Character Advancement talent state",
       "actor": "rm", "metric": "server_packet_contains", "opcode": 2288,
-      "text": "advancement.IsKnownSpellID(teachings)", "equals": 1
+      "text": "C_CharacterAdvancement.IsKnownSpellID(teachings)", "equals": 1
     },
     {
       "action": "assert", "label": "SETUP: the other class's channel delivers its login patches", "actor": "other",
