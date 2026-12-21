@@ -3215,6 +3215,17 @@ CreatureFamilyFleeAssistanceRadius = 30
 CreatureLeashRadius = 50
 
 #
+#    CreatureZoneLeash
+#        Description: Creatures reset when they leave the zone they were pulled in and are outside
+#                     CreatureLeashRadius, even while they are being attacked. Guards, escorts and
+#                     instances are not affected.
+#        Default:     1  - (Elites, rares and bosses)
+#                     0  - (Disabled)
+#                     2  - (All creatures)
+
+CreatureZoneLeash = 1
+
+#
 #    CreatureFamilyAssistanceRadius
 #        Description: Distance for creatures calling for assistance from other creatures without
 #                     moving.
