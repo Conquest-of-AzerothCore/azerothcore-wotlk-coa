@@ -202,7 +202,7 @@ class spell_ascension_runemaster_etching_cast_amount : public AuraScript
 {
     PrepareAuraScript(spell_ascension_runemaster_etching_cast_amount);
 
-    void KeepCastAmount(AuraEffect const* effect, int32& /*amount*/, bool& canBeRecalculated)
+    void KeepCastAmount(AuraEffect const* effect, int32&, bool& canBeRecalculated)
     {
         if (IsAncientTeachingsEtching(GetSpellInfo(), effect->GetEffIndex()))
             canBeRecalculated = false;
