@@ -498,7 +498,7 @@ ACTIONS = {
     'set_power': ({'actor', 'value'}, {'actor', 'value', 'power', 'pet', 'target'}),
     'teleport': ({'actor', 'map', 'x', 'y', 'z'}, {'actor', 'map', 'x', 'y', 'z', 'o', 'ignore_access', 'keep_combat'}),
     'teleport_to_spawn': ({'actor', 'guid'}, {'actor', 'guid'}),
-    'quest_accept': ({'actor', 'quest'}, {'actor', 'quest', 'entry', 'gameobject'}),
+    'quest_accept': ({'actor', 'quest'}, {'actor', 'quest', 'entry', 'gameobject', 'item'}),
     'quest_open': ({'actor', 'quest', 'entry'}, {'actor', 'quest', 'entry'}),
     'quest_click': ({'actor', 'quest', 'entry'}, {'actor', 'quest', 'entry'}),
     'quest_complete': ({'actor', 'quest'}, {'actor', 'quest'}),
@@ -1276,7 +1276,8 @@ def validate(scenario, clock=REAL_CLOCK):
         if action == 'quest_abandon' and 'slot' in step:
             number(step['slot'], f'{where}.slot', 0, MAX_QUEST_LOG_SIZE - 1, True)
         if action in {'quest_accept', 'quest_turn_in'}:
-            require(('entry' in step) != ('gameobject' in step), f'{where}: quest giver needs an entry or a gameobject')
+            require(sum(key in step for key in ('entry', 'gameobject', 'item')) == 1,
+                    f'{where}: quest giver needs an entry, a gameobject or an item')
             if 'gameobject' in step:
                 number(step['gameobject'], f'{where}.gameobject', 1, 2**31 - 1, True)
         if action == 'gossip_select':

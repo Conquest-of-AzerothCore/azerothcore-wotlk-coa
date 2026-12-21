@@ -4454,8 +4454,11 @@ private:
         return nullptr;
     }
 
-    WorldObject* GetQuestGiver(Player* player, Tree const& step)
+    Object* GetQuestGiver(Player* player, Tree const& step)
     {
+        if (auto const item = step.get_optional<uint32>("item"))
+            return player->GetItemByEntry(*item);
+
         if (auto const entry = step.get_optional<uint32>("gameobject"))
         {
             std::list<GameObject*> objects;
@@ -11470,7 +11473,7 @@ private:
             uint32 quest = step.get<uint32>("quest");
             Require(sObjectMgr->GetQuestTemplate(quest) != nullptr, "Unknown quest");
 
-            WorldObject* giver = GetQuestGiver(player, step);
+            Object* giver = GetQuestGiver(player, step);
             Require(giver != nullptr, "No giver of that entry is within reach of the player");
 
             if (action == "quest_turn_in")

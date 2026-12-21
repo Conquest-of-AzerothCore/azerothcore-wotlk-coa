@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "name": "Ascended Heart of Hakkar starts its own quest and pays Ascended trinkets",
+  "contract": "Item 219802 starts quest 208183. A level 60 character accepts the quest from the item, keeps the heart, turns the quest in to Molthor (14875) on Yojamba Isle and receives exactly the chosen Ascended trinket of 219948, 219950 and 219949. Molthor then starts his walk to banish the heart. Molthor is summoned into the case because his world spawn is outside its phase.",
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -11812.3,
+    "y": 1260.91,
+    "z": 6.1,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "summon",
+      "label": "Molthor stands on Yojamba Isle",
+      "actor": "hero",
+      "entry": 14875,
+      "as": "molthor",
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 219802,
+      "count": 1
+    },
+    {
+      "action": "assert",
+      "label": "The heart is in the bags",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 219802,
+      "equals": 1
+    },
+    {
+      "action": "quest_accept",
+      "actor": "hero",
+      "quest": 208183,
+      "item": 219802
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the heart stays in the bags after accepting its quest",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 219802,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The quest is ready to turn in",
+      "actor": "hero",
+      "metric": "quest_status",
+      "quest": 208183,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Molthor stands still before the turn-in",
+      "actor": "molthor",
+      "metric": "moving",
+      "equals": 0
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "hero",
+      "quest": 208183,
+      "entry": 14875,
+      "reward": 0
+    },
+    {
+      "action": "assert",
+      "label": "Molthor walks off to banish the heart after the turn-in",
+      "actor": "molthor",
+      "metric": "moving",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "The quest is rewarded",
+      "actor": "hero",
+      "metric": "quest_rewarded",
+      "quest": 208183,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the chosen trinket has the tier of the heart",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 219948,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The heart is handed in",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 219802,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No other heart trinket is given",
+      "actor": "hero",
+      "metric": "item_count",
+      "items": [
+        19948,
+        19950,
+        19949,
+        319948,
+        319950,
+        319949,
+        1319948,
+        1319950,
+        1319949,
+        6019948,
+        6019950,
+        6019949,
+        219950,
+        219949
+      ],
+      "equals": 0
+    }
+  ]
+}

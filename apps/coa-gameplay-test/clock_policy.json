@@ -17,6 +17,7 @@
     "ascension-reward-items": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "kazzak-throne-follows-release-stage": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "lfg-mythic-dungeons-follow-release-stage": "Sets the process-global raid release stage (.raidphase) that gates every raid map and Dungeon Finder difficulty",
+    "heart-of-hakkar-bloodforged-high-risk-drop": "Sets the process-global High-Risk release stage (.hr stage)",
     "bloodforged-high-risk-drop": "set_phase 1 affects live creatures outside the case's lane phase",
     "coa-prestige-chromie-spawns": "set_phase 1 affects live creatures outside the case's lane phase",
     "who-custom-classes": "The Who list is process-global and would list players of other running cases",
