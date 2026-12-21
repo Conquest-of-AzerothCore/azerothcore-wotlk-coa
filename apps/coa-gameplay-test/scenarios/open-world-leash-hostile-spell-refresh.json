@@ -8,9 +8,11 @@
     "Kiting Mobs; azerothcore/azerothcore-wotlk#5116). Three wolves are pulled from 20 yards by Curse of Weakness",
     "(702) and chase a player who moved 83 yards away; at 6 yards per second they leave the leash area after 8.3",
     "seconds and could only reach the player after 13. The ignored wolf must give up. A wolf that takes direct",
-    "damage after 9.3 seconds and a wolf that is cursed again after 9.3 seconds must both still be in combat 5",
-    "seconds later. The player is level 6, the highest level that still sees the wolf at its own level 2: level",
-    "scaling would otherwise shrink the direct damage, and a share that rounds to zero does not restart the timer."
+    "damage after 9.3 seconds and a wolf that is cursed again after 9.3 seconds must both keep chasing. The combat",
+    "state cannot tell a chase from the walk home, so the distance from the spawn point decides 14.3 seconds after",
+    "the pull: a chasing wolf stands next to the player at 83 yards, and one that gave up is at most 65 yards out.",
+    "The player is level 6, the highest level that still sees the wolf at its own level 2: level scaling would",
+    "otherwise shrink the direct damage, and a share that rounds to zero does not restart the timer."
   ],
   "timeout_ms": 180000,
   "location": {"map": 1, "x": -6500.0, "y": -3680.0, "z": -58.75, "o": 0},
@@ -58,6 +60,16 @@
       "actor": "ignored",
       "metric": "combat",
       "equals": 1
+    },
+    {"action": "wait", "ms": 5000},
+    {
+      "action": "assert",
+      "label": "CONTROL: ignored has turned back 5 seconds later",
+      "actor": "ignored",
+      "metric": "point_distance_2d",
+      "x": -6480.0,
+      "y": -3680.0,
+      "max": 65
     },
     {
       "action": "assert",
@@ -131,10 +143,19 @@
     {"action": "wait", "ms": 5000},
     {
       "action": "assert",
-      "label": "CONTROL: direct damage keeps damaged in combat outside the leash area",
+      "label": "SETUP: direct damage leaves damaged in combat outside the leash area",
       "actor": "damaged",
       "metric": "combat",
       "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: damaged kept chasing after direct damage",
+      "actor": "damaged",
+      "metric": "point_distance_2d",
+      "x": -6480.0,
+      "y": -3680.0,
+      "min": 70
     },
     {"action": "attack_nearby", "actor": "p", "entry": 69, "kill": true},
     {"action": "relocate", "actor": "p", "dx": 20},
@@ -191,10 +212,19 @@
     {"action": "wait", "ms": 5000},
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the curse keeps cursed in combat outside the leash area",
+      "label": "SETUP: the curse leaves cursed in combat outside the leash area",
       "actor": "cursed",
       "metric": "combat",
       "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: cursed kept chasing after a curse without damage",
+      "actor": "cursed",
+      "metric": "point_distance_2d",
+      "x": -6480.0,
+      "y": -3680.0,
+      "min": 70
     }
   ]
 }
