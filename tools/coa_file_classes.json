@@ -408,6 +408,7 @@
     "src/server/coa/CoAGameplayTimeline.h",
     "src/server/coa/CoAGuardLevel.cpp",
     "src/server/coa/CoAGuardLevelPolicy.h",
+    "src/server/coa/CoAJandiceBarov.cpp",
     "src/server/coa/CoALevelBoostNpc.cpp",
     "src/server/coa/CoALfgStartPoint.cpp",
     "src/server/coa/CoAMythicClassicDungeons.cpp",
