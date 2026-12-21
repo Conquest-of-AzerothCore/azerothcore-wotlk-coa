@@ -1,4 +1,4 @@
--- Ascended Tools changes (2026-12-21): 55 changes (Un'Goro Crater)
+-- Ascended Tools changes (2026-12-21): 56 changes (Un'Goro Crater)
 
 -- ============================================================
 -- gameobject: deleted (4)
@@ -39,7 +39,7 @@ UPDATE `gameobject_template` SET `size` = 0.785 WHERE `entry` = 96174;
 UPDATE `creature` SET `position_x` = -7126.5918, `position_y` = -1351.6763, `position_z` = -189.5293, `orientation` = 2.8790 WHERE `guid` = 24167 AND `id` = 6521 AND `map` = 1;
 
 -- ============================================================
--- gameobject: moved (45)
+-- gameobject: moved (46)
 -- ============================================================
 -- Ancient Libram
 UPDATE `gameobject` SET `position_x` = -6117.9750, `position_y` = -1216.5065, `position_z` = -142.4909, `orientation` = 5.0575, `rotation0` = 0.053956, `rotation1` = 0.076733, `rotation2` = -0.572662, `rotation3` = 0.814407 WHERE `guid` = 6941910 AND `id` = 95924 AND `map` = 1;
@@ -131,3 +131,5 @@ UPDATE `gameobject` SET `position_x` = -6324.2130, `position_y` = -1875.5765, `p
 UPDATE `gameobject` SET `position_x` = -6767.5000, `position_y` = -1686.4000, `position_z` = -272.3282, `orientation` = 2.3879, `rotation0` = 0.281844, `rotation1` = 0.712114, `rotation2` = 0.597882, `rotation3` = 0.236632 WHERE `guid` = 6941782 AND `id` = 96189 AND `map` = 1;
 -- Steel Helmet
 UPDATE `gameobject` SET `position_x` = -8091.1744, `position_y` = -1316.1761, `position_z` = -268.3821, `orientation` = 1.6676, `rotation0` = 0.229634, `rotation1` = -0.208419, `rotation2` = 0.703978, `rotation3` = 0.638941 WHERE `guid` = 6942081 AND `id` = 96218 AND `map` = 1;
+-- Prancefin
+UPDATE `gameobject` SET `position_x` = -7493.1001, `position_y` = -1808.5000, `position_z` = -189.5146, `orientation` = 3.9952, `rotation0` = 0.000000, `rotation1` = 0.000000, `rotation2` = -0.910304, `rotation3` = 0.413941 WHERE `guid` = 6942038 AND `id` = 735924 AND `map` = 1;

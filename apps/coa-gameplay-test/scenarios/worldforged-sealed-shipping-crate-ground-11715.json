@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "Worldforged Sealed Shipping Crate rests on the Un'Goro ground (#11715)",
-  "contract": "#11715 reported the Sealed Shipping Crate pickup (gameobject entry 95939, guid 6941530) slightly floating. It stood 0.65 yd above the ground the server measures at its position (the realm-map pass moved its x/y 6.6 yd and kept the old height). It now rests on that ground at z -268.509 and still opens.",
+  "contract": "#11715 reported the Sealed Shipping Crate pickup (gameobject entry 95939, guid 6941530) slightly floating. It stood 0.65 yd above the ground the server measures at its position (the realm-map pass moved its x/y 6.6 yd and kept the old height). It now rests on that ground at z -268.509 and still opens. zzzz_rev_20261221_UnGoro_Batch1 moves spawn 6941530 to -7668.32, -1494.10, -268.529; the checks below follow it there.",
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": -7670.9,
+    "x": -7668.324,
     "y": -1494.1,
-    "z": -267.7,
+    "z": -267.719,
     "o": 0
   },
   "players": [
@@ -41,9 +41,9 @@
       "label": "the pickup stays at its spot, lowered to the ground",
       "actor": "p",
       "metric": "spawn_distance",
-      "x": -7670.9,
+      "x": -7668.3245,
       "y": -1494.1,
-      "z": -268.509,
+      "z": -268.5285,
       "max": 0.3,
       "guid": 6941530,
       "spawn_type": "gameobject"

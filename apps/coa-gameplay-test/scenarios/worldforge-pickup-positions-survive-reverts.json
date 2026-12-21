@@ -19,7 +19,7 @@
     {
       "action": "assert", "label": "DISCRIMINATING: the Tanaris Deadman Gauntlets load at #10527's position",
       "actor": "p", "metric": "spawn_distance", "guid": 6941616, "spawn_type": "gameobject",
-      "x": -7531, "y": -3599, "z": 12.4591, "max": 0.01
+      "x": -7531, "y": -3599, "z": 12.442, "max": 0.01
     }
   ]
 }

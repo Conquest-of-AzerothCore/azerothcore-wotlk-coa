@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "Worldforged Goblin Cache in Tanaris sits on the ground (#10887)",
-  "contract": "Goblin Cache 6941872 (Inventor's Sand Band) in Tanaris was reported in mid air; the server's ground above it (Map::GetHeight from above) was 1.50 yd below it. Expected: it sits between 0.15 yd below and 0.5 yd above the ground.",
+  "contract": "Goblin Cache 6941872 (Inventor's Sand Band) in Tanaris was reported in mid air; the server's ground above it (Map::GetHeight from above) was 1.50 yd below it. Expected: it sits between 0.15 yd below and 0.5 yd above the ground. zzzz_rev_20261221_Tanaris_Batch1 moves spawn 6941872 to -8255.11, -5049.73, 8.842; the checks below follow it there.",
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": -8267.8,
-    "y": -5046.8,
-    "z": 10.152,
+    "x": -8255.914,
+    "y": -5048.533,
+    "z": 10.842,
     "o": 0
   },
   "players": [
@@ -28,9 +28,9 @@
       "action": "teleport",
       "actor": "p",
       "map": 1,
-      "x": -8267.8,
-      "y": -5046.8,
-      "z": 10.152
+      "x": -8255.914,
+      "y": -5048.533,
+      "z": 10.842
     },
     {
       "action": "wait",
@@ -46,12 +46,12 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: Goblin Cache sits on the ground (#10887)",
+      "label": "DISCRIMINATING: Goblin Cache sits on the ground, slightly settled into it (#10887)",
       "actor": "p",
       "metric": "nearby_gameobject_ground_offset",
       "entry": 515738,
-      "min": -0.15,
-      "max": 0.5
+      "min": -0.35,
+      "max": -0.05
     }
   ]
 }

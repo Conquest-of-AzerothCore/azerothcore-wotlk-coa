@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Owner-approved Runeforges, grounded Worldforged pickups, and Darnassus portal batch 4 (#7328, #10963, #9271, #4493)",
-  "contract": "rev_20261216_4476_coa_owner_approved_world_batch4.sql adds gameobject_template 2201001-2201003 for Portable Runeforges (#7328), spawns permanent Stormwind portal 195139 (guid 9020020) in Darnassus (#4493), lowers Prancefin Ring 6942038 onto server ground (-7493.1, -1808.5, -271.869) (#9271), and moves Plains Bolter 6940897 to LootCollector pin (-862.6, -2309.6, 53.642) (#10963). Expected: all 3 Portable Runeforges spawn on peaceful item use in Darnassus, the Darnassus Stormwind portal is active and grounded, and both pickups rest grounded and active at their updated coordinates.",
+  "contract": "rev_20261216_4476_coa_owner_approved_world_batch4.sql adds gameobject_template 2201001-2201003 for Portable Runeforges (#7328), spawns permanent Stormwind portal 195139 (guid 9020020) in Darnassus (#4493), lowers Prancefin Ring 6942038 onto server ground (-7493.1, -1808.5, -271.869) (#9271; zzzz_rev_20261221_UnGoro_Batch1 later places it back on the bench at the top of the tree at -7493.10, -1808.50, -189.515: ramps lead up to it and it can be reached with class movement abilities or engineering boots, and the Prancefin checks follow it there), and moves Plains Bolter 6940897 to LootCollector pin (-862.6, -2309.6, 53.642) (#10963). Expected: all 3 Portable Runeforges spawn on peaceful item use in Darnassus, the Darnassus Stormwind portal is active and grounded, and both pickups rest grounded and active at their updated coordinates.",
   "timeout_ms": 120000,
   "location": {
     "map": 1,
@@ -106,18 +106,18 @@
       "equals": 1
     },
 
-    { "action": "teleport", "actor": "p", "map": 1, "x": -7491.5, "y": -1808.5, "z": -271.5, "o": 0 },
+    { "action": "teleport", "actor": "p", "map": 1, "x": -7491.5, "y": -1808.5, "z": -189.146, "o": 0 },
     { "action": "wait", "ms": 3000 },
     {
       "action": "assert",
       "actor": "p",
-      "label": "DISCRIMINATING: #9271 Prancefin Ring 6942038 sits at grounded height instead of -189.603",
+      "label": "DISCRIMINATING: #9271 Prancefin Ring 6942038 sits at the zzzz_rev_20261221_UnGoro_Batch1 spot",
       "metric": "spawn_distance",
       "spawn_type": "gameobject",
       "guid": 6942038,
-      "x": -7493.1,
+      "x": -7493.1001,
       "y": -1808.5,
-      "z": -271.869,
+      "z": -189.5146,
       "max": 0.3
     },
     {

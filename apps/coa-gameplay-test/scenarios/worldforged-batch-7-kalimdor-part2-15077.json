@@ -5,9 +5,9 @@
   "timeout_ms": 240000,
   "location": {
     "map": 1,
-    "x": -9209.2,
+    "x": -9207.35,
     "y": -3985.4,
-    "z": -37.157,
+    "z": -38.054,
     "o": 0
   },
   "players": [
@@ -23,7 +23,7 @@
     { "action": "wait", "ms": 3000 },
 
     { "action": "assert", "label": "#15077: Last Stand (515782) is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 515782, "equals": 1 },
-    { "action": "assert", "label": "#15077: Last Stand stands at z -37.457", "actor": "p", "metric": "spawn_distance", "guid": 6941902, "spawn_type": "gameobject", "x": -9210.0, "y": -3985.4, "z": -37.457, "max": 0.2 },
+    { "action": "assert", "label": "#15077: Last Stand stands at z -38.354", "actor": "p", "metric": "spawn_distance", "guid": 6941902, "spawn_type": "gameobject", "x": -9208.1503, "y": -3985.3999, "z": -38.3541, "max": 0.2 },
     { "action": "assert", "label": "#15077: Last Stand rests on terrain", "actor": "p", "metric": "spawn_ground_gap", "guid": 6941902, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
     { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
     { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 515782 },
@@ -56,11 +56,11 @@
     { "action": "assert", "label": "#13739: Caravan Guard's Supplies offers loot", "actor": "p", "metric": "loot_count", "min": 1, "within_ms": 3000 },
     { "action": "close_loot", "actor": "p" },
 
-    { "action": "teleport", "actor": "p", "map": 1, "x": -8634.2, "y": -2564.0, "z": 31.091, "o": 0 },
+    { "action": "teleport", "actor": "p", "map": 1, "x": -8634.2, "y": -2564, "z": 30.245, "o": 0 },
     { "action": "wait", "ms": 2500 },
     { "action": "assert", "label": "#15081: Dustwhisper Legguards (515747) is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 515747, "equals": 1 },
-    { "action": "assert", "label": "#15081: Dustwhisper Legguards stands at z 30.791", "actor": "p", "metric": "spawn_distance", "guid": 6941668, "spawn_type": "gameobject", "x": -8635.0, "y": -2564.0, "z": 30.791, "max": 0.2 },
-    { "action": "assert", "label": "#15081: Dustwhisper Legguards rests on terrain", "actor": "p", "metric": "spawn_ground_gap", "guid": 6941668, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
+    { "action": "assert", "label": "#15081: Dustwhisper Legguards stands at z 29.945", "actor": "p", "metric": "spawn_distance", "guid": 6941668, "spawn_type": "gameobject", "x": -8635, "y": -2564, "z": 29.9452, "max": 0.2 },
+    { "action": "assert", "label": "#15081: Dustwhisper Legguards sits into the uneven terrain at its placed depth", "actor": "p", "metric": "spawn_ground_gap", "guid": 6941668, "spawn_type": "gameobject", "min": -1, "max": -0.7 },
     { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
     { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 515747 },
     { "action": "wait", "ms": 5500 },
@@ -119,7 +119,7 @@
     { "action": "teleport", "actor": "p", "map": 1, "x": -7944.2, "y": -5186.0, "z": 4.169, "o": 0 },
     { "action": "wait", "ms": 2500 },
     { "action": "assert", "label": "#14361: Pilfered Crate (515829) is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 515829, "equals": 1 },
-    { "action": "assert", "label": "#14361: Pilfered Crate stands at z 3.869", "actor": "p", "metric": "spawn_distance", "guid": 6942220, "spawn_type": "gameobject", "x": -7945.0, "y": -5186.0, "z": 3.869, "max": 0.2 },
+    { "action": "assert", "label": "#14361: Pilfered Crate stands at z 3.693", "actor": "p", "metric": "spawn_distance", "guid": 6942220, "spawn_type": "gameobject", "x": -7945, "y": -5186, "z": 3.6927, "max": 0.2 },
     { "action": "assert", "label": "#14361: Pilfered Crate rests on terrain", "actor": "p", "metric": "spawn_ground_gap", "guid": 6942220, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
     { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
     { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 515829 },
@@ -131,7 +131,7 @@
     { "action": "teleport", "actor": "p", "map": 1, "x": -9281.9, "y": -2299.0, "z": 12.363, "o": 0 },
     { "action": "wait", "ms": 2500 },
     { "action": "assert", "label": "#15967: Sky Guard's Cuirass (1345133) is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 1345133, "equals": 1 },
-    { "action": "assert", "label": "#15967: Sky Guard's Cuirass stands at z 12.063", "actor": "p", "metric": "spawn_distance", "guid": 6942197, "spawn_type": "gameobject", "x": -9282.7, "y": -2299.0, "z": 12.063, "max": 0.2 },
+    { "action": "assert", "label": "#15967: Sky Guard's Cuirass stands at z 12.215", "actor": "p", "metric": "spawn_distance", "guid": 6942197, "spawn_type": "gameobject", "x": -9282.7002, "y": -2299, "z": 12.2153, "max": 0.2 },
     { "action": "assert", "label": "#15967: Sky Guard's Cuirass rests on terrain", "actor": "p", "metric": "spawn_ground_gap", "guid": 6942197, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
     { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
     { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 1345133 },

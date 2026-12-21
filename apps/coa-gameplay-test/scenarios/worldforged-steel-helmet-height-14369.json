@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "Worldforged Steel Helmet rests on the ground in Un'Goro (#14369)",
-  "contract": "#14369 reported the Steel Helmet pickup (gameobject entry 96218, guid 6942081) sunk into the ground. Its origin sat on the terrain at z -269.56, but its item model is centred on the origin. rev_20261217_14369 raises it to z -269.234, where the lowest vertex of the model rests on the terrain. Its twin 6942240 is 150 yd away. Expected: the helmet rests on the ground and opens.",
+  "contract": "#14369 reported the Steel Helmet pickup (gameobject entry 96218, guid 6942081) sunk into the ground. Its origin sat on the terrain at z -269.56, but its item model is centred on the origin. rev_20261217_14369 raises it to z -269.234, where the lowest vertex of the model rests on the terrain. Expected: the helmet rests on the ground and opens. zzzz_rev_20261221_UnGoro_Batch1 moves spawn 6942081 to -8091.17, -1316.18, -268.382 and deletes its duplicate 6942240; the checks below follow 6942081 there.",
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": -8078.5,
-    "y": -1315.0,
-    "z": -269.4,
+    "x": -8088.474,
+    "y": -1316.176,
+    "z": -268.548,
     "o": 0
   },
   "players": [
@@ -41,9 +41,9 @@
       "actor": "p",
       "label": "the helmet stays at its spot",
       "metric": "spawn_distance",
-      "x": -8081.2,
-      "y": -1315.0,
-      "z": -269.234,
+      "x": -8091.1744,
+      "y": -1316.1761,
+      "z": -268.3821,
       "max": 0.3,
       "guid": 6942081,
       "spawn_type": "gameobject"
@@ -53,8 +53,8 @@
       "actor": "p",
       "label": "DISCRIMINATING: the helmet model rests on the ground instead of half buried in it",
       "metric": "spawn_ground_gap",
-      "min": 0.28,
-      "max": 0.4,
+      "min": 0.15,
+      "max": 0.3,
       "guid": 6942081,
       "spawn_type": "gameobject"
     },

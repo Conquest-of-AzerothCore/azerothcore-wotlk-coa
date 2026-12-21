@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "The Dunemaul Crate rests on the ground in the Dunemaul Compound (#11612)",
-  "contract": "#11612 reported the Dunemaul Crate pickup (gameobject entry 515772, guid 6941658) floating at the Dunemaul Compound in Tanaris. It stood 1.22 yd above the terrain at its x/y; it now rests on the ground the server finds under it, so the Dunemaul Warbelt chest opens.",
+  "contract": "#11612 reported the Dunemaul Crate pickup (gameobject entry 515772, guid 6941658) floating at the Dunemaul Compound in Tanaris. It stood 1.22 yd above the terrain at its x/y; it now rests on the ground the server finds under it, so the Dunemaul Warbelt chest opens. zzzz_rev_20261221_Tanaris_Batch1 moves spawn 6941658 to -8278.50, -2894.10, 11.670; the checks below follow it there.",
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": -8280.1035,
-    "y": -2911.737,
-    "z": 11.058,
+    "x": -8280.103,
+    "y": -2896.841,
+    "z": 11.446,
     "o": 0
   },
   "players": [
@@ -38,13 +38,13 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the pickup rests on the ground instead of floating above it",
+      "label": "DISCRIMINATING: the pickup sits slightly into the uneven ground instead of floating above it",
       "actor": "p",
       "metric": "spawn_ground_gap",
       "guid": 6941658,
       "spawn_type": "gameobject",
-      "min": -0.3,
-      "max": 0.5
+      "min": -0.55,
+      "max": -0.25
     },
     {
       "action": "assert",

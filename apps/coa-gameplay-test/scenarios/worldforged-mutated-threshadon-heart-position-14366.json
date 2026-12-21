@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "Worldforged Mutated Threshadon Heart lies on the Fresh Threshadon Carcass in Un'Goro (#14366)",
-  "contract": "#14366 reported the Mutated Threshadon Heart pickup (gameobject entry 96184, guid 6942168) beside the carcass instead of on it. A terrain-only height pass had moved it to the ground at (-7373.4, -2009.7, -270.09), 5.6 yd from the realm dump position on the Fresh Threshadon Carcass gameobject. rev_20261217_14366 restores (-7371.22, -2006.36, -266.137). The carcass is a gameobject the terrain measure does not see, so the heart stands about 3.7 yd above the terrain. Expected: the heart lies on the carcass and opens.",
+  "contract": "#14366 reported the Mutated Threshadon Heart pickup (gameobject entry 96184, guid 6942168) beside the carcass instead of on it. A terrain-only height pass had moved it to the ground at (-7373.4, -2009.7, -270.09), 5.6 yd from the realm dump position on the Fresh Threshadon Carcass gameobject. rev_20261217_14366 restores (-7371.22, -2006.36, -266.137). The carcass is a gameobject the terrain measure does not see, so the heart stands about 3.7 yd above the terrain. Expected: the heart lies on the carcass and opens. zzzz_rev_20261221_UnGoro_Batch1 moves spawn 6942168 to -7370.48, -2010.17, -270.091; the checks below follow it there.",
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": -7373.0,
-    "y": -2004.0,
-    "z": -269.8,
+    "x": -7372.257,
+    "y": -2007.815,
+    "z": -273.754,
     "o": 0
   },
   "players": [
@@ -41,9 +41,9 @@
       "actor": "p",
       "label": "DISCRIMINATING: the heart lies on the carcass instead of 5.6 yd away on the ground",
       "metric": "spawn_distance",
-      "x": -7371.22,
-      "y": -2006.36,
-      "z": -266.137,
+      "x": -7370.4767,
+      "y": -2010.1746,
+      "z": -270.091,
       "max": 0.3,
       "guid": 6942168,
       "spawn_type": "gameobject"
@@ -51,10 +51,10 @@
     {
       "action": "assert",
       "actor": "p",
-      "label": "it lies on top of the carcass, above the terrain",
+      "label": "it sits inside the carcass where the heart would be",
       "metric": "spawn_ground_gap",
-      "min": 3.4,
-      "max": 4.0,
+      "min": -0.36,
+      "max": -0.06,
       "guid": 6942168,
       "spawn_type": "gameobject"
     },
