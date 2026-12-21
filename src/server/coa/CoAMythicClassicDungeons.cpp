@@ -7484,6 +7484,8 @@ namespace
         state.first = Now() + 12000;
         Begin(boss, state, SpellJandiceVolley, nullptr, 2000, true, true, [](Creature* boss, BossState&, Unit*)
         {
+            if (!boss->IsVisible())
+                return;
             std::vector<Player*> players = PlayersNear(boss);
             SendCastGo(boss, SpellJandiceVolley, nullptr, AsUnits(players));
             for (Player* player : players)

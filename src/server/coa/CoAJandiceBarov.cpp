@@ -2,7 +2,7 @@
 #include "AllSpellScript.h"
 #include "Creature.h"
 #include "DungeonModePolicy.h"
-#include "GameTime.h"
+#include "EventMap.h"
 #include "Map.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -44,7 +44,8 @@ namespace
     struct JandiceState
     {
         uint8 phasesDone = 0;
-        uint32 phaseEnd = 0;
+        EventMap events;
+        bool inPhase = false;
         ObjectGuid trueIllusion;
         std::vector<ObjectGuid> illusions;
     };
@@ -66,11 +67,6 @@ namespace
     Key KeyOf(Creature const* creature)
     {
         return { creature->GetInstanceId(), creature->GetGUID() };
-    }
-
-    uint32 Now()
-    {
-        return uint32(GameTime::GetGameTimeMS().count());
     }
 
     bool IsJandice(Unit const* unit)
@@ -129,7 +125,8 @@ namespace
     void StartPhase(Creature* boss, JandiceState& state)
     {
         ++state.phasesDone;
-        state.phaseEnd = Now() + PhaseMs;
+        state.inPhase = true;
+        state.events.ScheduleEvent(1, Milliseconds(PhaseMs));
         state.illusions.clear();
         state.trueIllusion.Clear();
 
@@ -160,7 +157,8 @@ namespace
 
     void EndPhase(Creature* boss, JandiceState& state)
     {
-        state.phaseEnd = 0;
+        state.inPhase = false;
+        state.events.Reset();
         for (ObjectGuid const& guid : state.illusions)
             if (Creature* illusion = ObjectAccessor::GetCreature(*boss, guid))
                 illusion->DespawnOrUnsummon();
@@ -183,9 +181,10 @@ namespace
         return illusion && illusion->IsAlive();
     }
 
-    void UpdatePhase(Creature* boss, JandiceState& state)
+    void UpdatePhase(Creature* boss, JandiceState& state, uint32 diff)
     {
-        if (Now() >= state.phaseEnd || !TrueIllusionAlive(boss, state))
+        state.events.Update(diff);
+        if (state.events.ExecuteEvent() || !TrueIllusionAlive(boss, state))
         {
             EndPhase(boss, state);
             return;
@@ -203,7 +202,7 @@ class CoAJandiceBarovCreatures final : public AllCreatureScript
 public:
     CoAJandiceBarovCreatures() : AllCreatureScript("CoAJandiceBarovCreatures") { }
 
-    void OnAllCreatureUpdate(Creature* creature, uint32) override
+    void OnAllCreatureUpdate(Creature* creature, uint32 diff) override
     {
         if (!IsJandice(creature))
             return;
@@ -216,25 +215,23 @@ public:
         {
             if (it != States().end())
             {
-                if (it->second.phaseEnd)
+                if (it->second.inPhase)
                     EndPhase(creature, it->second);
                 States().erase(it);
             }
-            if (!creature->IsVisible())
-                creature->SetVisible(true);
             return;
         }
         if (it == States().end())
-            it = States().emplace(KeyOf(creature), JandiceState()).first;
+            it = States().try_emplace(KeyOf(creature)).first;
         JandiceState& state = it->second;
 
-        if (state.phaseEnd)
+        if (state.inPhase)
         {
-            UpdatePhase(creature, state);
+            UpdatePhase(creature, state, diff);
             return;
         }
         if (!creature->IsVisible())
-            creature->SetVisible(true);
+            return;
         if (state.phasesDone < 2 && creature->GetHealthPct() <= PhaseThresholds[state.phasesDone])
             StartPhase(creature, state);
     }
@@ -256,7 +253,7 @@ public:
             return true;
         std::lock_guard<std::mutex> guard(StateLock());
         auto it = States().find(KeyOf(caster->ToCreature()));
-        return it == States().end() || !it->second.phaseEnd;
+        return it == States().end() || !it->second.inPhase;
     }
 };
 
