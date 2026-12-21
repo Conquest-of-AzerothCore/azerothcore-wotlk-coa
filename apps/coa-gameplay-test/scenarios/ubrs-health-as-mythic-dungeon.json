@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Upper Blackrock Spire health follows the rules of a Mythic dungeon",
-  "contract": "Upper Blackrock Spire is a regular Mythic dungeon like Lower Blackrock Spire, not a 15-player raid (#14422 is reverted). On Normal its bosses have their own health modifiers times the map 229 multiplier (4.0): Rend, The Beast and General Drakkisath 388,440 (The Beast and Drakkisath no longer carry twice Rend's modifier, which made Normal stronger than Heroic, #12360 #12936), Pyroguard Emberseer 354,032. On Heroic and Mythic they have the dungeon health model every LBRS boss has: 377,077 / 490,200, the final boss Drakkisath 412,231 / 535,900. The creatures the encounters summon get model rows like the trash: Solakar Flamewreath 377,077 / 490,200, Rookery Hatchers 48,855 / 63,512 (before: 30,215 on both, the raw level-60 template health).",
+  "contract": "Upper Blackrock Spire is a regular Mythic dungeon like Lower Blackrock Spire, not a 15-player raid (#14422 is reverted). On Normal its bosses have their own health modifiers times the map 229 multiplier (4.0): Rend and The Beast 349,596, General Drakkisath 388,440, Pyroguard Emberseer 354,032. On Heroic and Mythic they have the dungeon health model every LBRS boss has: 377,077 / 490,200, the final boss Drakkisath 412,231 / 535,900. The creatures the encounters summon get model rows like the trash: Solakar Flamewreath 377,077 / 490,200, Rookery Hatchers 48,855 / 63,512 (before: 30,215 on both, the raw level-60 template health).",
   "timeout_ms": 120000,
   "location": {
     "map": 0,
@@ -74,12 +74,11 @@
     },
     {
       "action": "assert",
-      "label": "The Beast has 388440 health on Normal like Rend (15-player raid: 504001, before: 809250)",
+      "label": "The Beast has 349596 health on Normal like Rend (15-player raid: 504001, before: 809250)",
       "actor": "normal",
       "metric": "nearby_creature_max_health",
       "entry": 10430,
-      "min": 387663,
-      "max": 389217,
+      "equals": 349596,
       "within_ms": 5000
     },
     {
@@ -94,7 +93,7 @@
     },
     {
       "action": "assert",
-      "label": "General Drakkisath has 388440 health on Normal like Rend (15-player raid: 504001, before: 809250)",
+      "label": "General Drakkisath has 388440 health on Normal (15-player raid: 504001, before: 809250)",
       "actor": "normal",
       "metric": "nearby_creature_max_health",
       "entry": 10363,
@@ -134,12 +133,11 @@
     },
     {
       "action": "assert",
-      "label": "Warchief Rend Blackhand has 388440 health on Normal (15-player raid: 504001)",
+      "label": "Warchief Rend Blackhand has 349596 health on Normal (15-player raid: 504001)",
       "actor": "normal",
       "metric": "nearby_creature_max_health",
       "entry": 10429,
-      "min": 387663,
-      "max": 389217,
+      "equals": 349596,
       "within_ms": 5000
     },
     {
