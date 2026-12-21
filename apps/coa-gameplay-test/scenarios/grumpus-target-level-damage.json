@@ -31,6 +31,8 @@
     { "action": "set_health", "actor": "high", "value": 10000000, "maximum": 10000000 },
     { "action": "assert", "label": "A blow of 1000 on the level 20 becomes 605", "actor": "low",
       "metric": "script_melee_damage_taken", "target": "grumpus", "min": 600, "max": 610 },
+    { "action": "assert", "label": "Fierce Blow already scaled the swing and skips a second level factor", "actor": "low",
+      "metric": "script_spell_damage_taken", "target": "grumpus", "spell": 975011, "equals": 1000 },
     { "action": "assert", "label": "1000 damage of Frost Breath on the level 20 becomes 605", "actor": "low",
       "metric": "script_spell_damage_taken", "target": "grumpus", "spell": 3131, "min": 600, "max": 610 },
     { "action": "assert", "label": "1000 damage of Knock Away on the level 20 becomes 605", "actor": "low",

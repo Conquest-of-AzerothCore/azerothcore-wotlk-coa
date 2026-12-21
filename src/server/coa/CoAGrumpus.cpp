@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "CoAFierceBlow.h"
 #include "Creature.h"
 #include "ObjectMgr.h"
 #include "Player.h"
@@ -49,9 +50,9 @@ public:
         maxDamage = float(maxDamage * factor);
     }
 
-    void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const*) override
+    void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const* spellInfo) override
     {
-        if (damage > 0)
+        if (damage > 0 && !CoAFierceBlowSpell::Is(spellInfo))
             damage = std::max<int32>(1, int32(std::lround(damage * TargetLevelFactor(target, attacker))));
     }
 };
