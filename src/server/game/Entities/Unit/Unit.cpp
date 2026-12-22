@@ -4151,7 +4151,10 @@ SpellMissInfo Unit::MagicSpellHitResult(Unit* victim, SpellInfo const* spellInfo
     if (spellInfo->HasAttribute(SPELL_ATTR7_NO_ATTACK_MISS))
     {
         // CoA: Boon of the Lion resists fear, charm and sleep, also from spells that cannot miss
-        if (victim->HasAura(504856) && roll_chance_i(victim->GetMechanicResistChance(spellInfo)))
+        constexpr uint64 boonMechanics =
+            (1ULL << MECHANIC_CHARM) | (1ULL << MECHANIC_FEAR) | (1ULL << MECHANIC_SLEEP);
+        if (victim->HasAura(504856) && (spellInfo->GetAllEffectsMechanicMask() & boonMechanics) &&
+            roll_chance_i(victim->GetMechanicResistChance(spellInfo)))
             return SPELL_MISS_RESIST;
 
         return SPELL_MISS_NONE;
