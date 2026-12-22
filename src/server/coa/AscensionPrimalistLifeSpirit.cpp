@@ -5,8 +5,10 @@
 #include "GridNotifiers.h"
 #include "GridNotifiersImpl.h"
 #include "ObjectAccessor.h"
+#include "ObjectMgr.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "ScriptedCreature.h"
 #include "Spell.h"
 #include "SpellInfo.h"
 #include "SpellScript.h"
@@ -38,6 +40,53 @@ bool IsLiveLifeSpirit(Creature* creature, ObjectGuid ownerGuid)
     return temp && creature->IsInWorld() && creature->IsAlive() &&
         temp->GetSummonType() != TEMPSUMMON_DESPAWNED &&
         creature->GetEntry() == SpiritOfLife && creature->GetOwnerGUID() == ownerGuid;
+}
+
+struct npc_ascension_spirit_of_life : public ScriptedAI
+{
+    explicit npc_ascension_spirit_of_life(Creature* creature) : ScriptedAI(creature) { }
+
+    void UpdateAI(uint32) override
+    {
+        Unit* victim = me->GetVictim();
+        if (_struck || !victim || me->HasUnitState(UNIT_STATE_CANNOT_AUTOATTACK) || !me->IsWithinMeleeRange(victim) ||
+            !me->IsWithinLOSInMap(victim))
+            return;
+
+        _struck = true;
+        me->AttackerStateUpdate(victim);
+    }
+
+private:
+    bool _struck = false;
+};
+
+void SetLevelMeleeDamage(Creature* spirit)
+{
+    CreatureTemplate const* info = spirit->GetCreatureTemplate();
+    CreatureBaseStats const* stats = sObjectMgr->GetCreatureBaseStats(spirit->GetLevel(), info->unit_class);
+    float const damage = stats->GenerateBaseDamage(info);
+    spirit->SetBaseWeaponDamage(BASE_ATTACK, MINDAMAGE, damage);
+    spirit->SetBaseWeaponDamage(BASE_ATTACK, MAXDAMAGE, damage * 1.5f);
+    spirit->SetStatFlatModifier(UNIT_MOD_ATTACK_POWER, BASE_VALUE, float(stats->AttackPower));
+    spirit->UpdateAttackPowerAndDamage();
+}
+
+void AttackOwnerTarget(Creature* spirit, Player* owner)
+{
+    Unit* target = owner->GetVictim();
+    if (!target)
+    {
+        target = owner->GetSelectedUnit();
+        if (target && !owner->IsInCombatWith(target))
+            return;
+    }
+    if (!target || !owner->IsValidAttackTarget(target))
+        return;
+
+    spirit->SetNoCallAssistance(true);
+    spirit->AI()->AttackStart(target);
+    spirit->SetAssistanceTimer(0);
 }
 
 class primalist_life_spirit_metadata : public GlobalScript
@@ -118,6 +167,8 @@ class spell_ascension_primordial_spirit : public SpellScript
                 spirit->SetLevel(owner->GetLevel());
                 spirit->SetReactState(REACT_PASSIVE);
                 spirit->SetUInt32Value(UNIT_CREATED_BY_SPELL, GetSpellInfo()->Id);
+                SetLevelMeleeDamage(spirit);
+                AttackOwnerTarget(spirit, owner);
                 spirit->CastSpell(nullptr, LesserSpiritCharge, TRIGGERED_FULL_MASK, nullptr, nullptr, ownerGuid);
                 if (IsLiveLifeSpirit(spirit, ownerGuid))
                     liveSpirits.push_back(spirit);
@@ -250,6 +301,7 @@ void AddSC_AscensionPrimalistLifeSpirit()
     new primalist_life_spirit_metadata();
     new primalist_life_spirit_scaling();
     new primalist_life_spirit_lifecycle();
+    RegisterCreatureAI(npc_ascension_spirit_of_life);
     RegisterSpellScript(spell_ascension_primordial_spirit);
     RegisterSpellScript(aura_ascension_eternally_chosen);
     RegisterSpellScript(spell_ascension_lesser_spirit_charge);
