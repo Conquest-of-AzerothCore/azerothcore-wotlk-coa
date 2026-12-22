@@ -378,6 +378,8 @@ public:
     uint8 AscensionBattlegroundCatchUpSkip = BG_CATCH_UP_SKIP_NONE;
     bool AscensionInheritsPowerScaling = false;
     bool AscensionFlatAfterWeaponPercent = false;
+    bool AscensionHastedGlobalCooldown = false;
+    bool AscensionUncappedGlobalCooldown = false;
     // Every SpellCustomAttributes bit is taken; a stealth aura with this set is kept when a hostile spell hits.
     bool StealthSurvivesSpellHits = false;
     // Runtime-only opt-in for explicitly authored coefficients. Rank base
