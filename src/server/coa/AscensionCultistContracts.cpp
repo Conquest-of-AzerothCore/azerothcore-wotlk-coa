@@ -120,6 +120,7 @@ void ApplyContracts(SpellInfo* info)
         if (SpellRangeEntry const* range = sSpellRangeStore.LookupEntry(SelfRange))
         {
             info->RangeEntry = range;
+            info->AttributesEx &= ~SPELL_ATTR1_INITIATE_COMBAT;
             Ascension::ClientSpellPatches::Instance().Register(id);
         }
     if (Named(info, 567524))
