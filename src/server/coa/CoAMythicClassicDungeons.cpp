@@ -7729,7 +7729,7 @@ namespace
                     return true;
                 SendCastGo(target, SpellSoloResonance, nullptr, AsUnits(group));
                 for (Player* player : group)
-                    Hit(boss, player, SpellSoloResonance, 2911 / uint32(group.size()), SPELL_SCHOOL_MASK_NATURE);
+                    Hit(boss, player, SpellSoloResonance, 2183 / uint32(group.size()), SPELL_SCHOOL_MASK_NATURE);
                 return true;
             });
         });
@@ -11050,7 +11050,7 @@ public:
             || !IsMythicClassic(attacker))
             return;
         if (BossState* state = StateOf(attacker))
-            damage = damage * int32(100 + 5 * state->stacks) / 100;
+            damage = damage * int32(100 + 5 * std::min<uint32>(state->stacks, 4)) / 100;
     }
 };
 
