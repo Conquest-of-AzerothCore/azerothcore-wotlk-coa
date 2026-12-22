@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "name": "A group loot roll still expires after the party has left the corpse (#15909)",
+  "contract": [
+    "Issue #15909: with one member never voting, a group loot roll stayed open for good once the party moved on. The",
+    "corpse counts the 60 s roll down in its own update, and the map stops updating objects no player is near (30 s",
+    "recheck), so the countdown froze and Group::EndRoll was never reached.",
+    "A world-spawned Lost One Cook (1106, Swamp of Sorrows, no summon: summoned creatures always update) is the",
+    "corpse. start_group_loot puts Lionfur Armor 17922 (uncommon) on it and opens the roll. The looter votes Greed and",
+    "the mate never votes, then both move to Elwynn Forest.",
+    "Expected: the roll closes 60 s after it opened, the missing vote counts as a pass and the only roller wins.",
+    "CONTROL: the armor is not handed out before the 60 s are over."
+  ],
+  "timeout_ms": 180000,
+  "location": {"map": 0, "x": -9969.5, "y": -3719.2, "z": 22.2},
+  "players": [
+    {"id": "looter", "race": 1, "class": 31, "level": 60},
+    {"id": "mate", "race": 1, "class": 31, "level": 60}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 3000},
+    {"action": "group", "actor": "looter", "target": "mate", "loot_method": 3},
+    {"action": "set_phase", "actor": "looter", "value": 1},
+    {"action": "set_phase", "actor": "mate", "value": 1},
+    {"action": "wait", "ms": 1000},
+    {"action": "bind_nearby", "actor": "looter", "as": "cook", "entry": 1106, "radius": 30},
+    {"action": "attack_nearby", "actor": "looter", "entry": 1106, "radius": 30, "kill": true},
+    {"action": "assert", "actor": "cook", "metric": "alive", "equals": 0, "within_ms": 3000,
+     "label": "the cook dies"},
+    {"action": "start_group_loot", "actor": "looter", "target": "cook", "item": 17922},
+    {"action": "loot_roll", "actor": "looter", "item": 17922, "vote": 2, "label": "the looter greeds"},
+    {"action": "teleport", "actor": "looter", "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6},
+    {"action": "teleport", "actor": "mate", "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6},
+    {"action": "wait", "ms": 45000},
+    {"action": "assert", "actor": "looter", "metric": "item_count", "item": 17922, "equals": 0,
+     "label": "CONTROL: the roll is still open before its 60 s are over"},
+    {"action": "assert", "actor": "looter", "metric": "item_count", "item": 17922, "equals": 1, "within_ms": 30000,
+     "label": "DISCRIMINATING: the roll expires and the only roller wins the armor"}
+  ]
+}

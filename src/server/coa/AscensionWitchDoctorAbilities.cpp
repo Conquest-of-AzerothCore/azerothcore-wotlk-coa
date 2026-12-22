@@ -419,7 +419,16 @@ class witch_doctor_casts : public AllSpellScript
             Cast(player, player, SlitherAvoid);
         }
         if (id == Shadowstalker || id == Mirage)
+        {
             Cast(player, player, StalkerSpeed);
+            Aura* mirage = player->GetAura(Mirage);
+            Aura* speed = player->GetAura(StalkerSpeed);
+            if (mirage && speed && mirage->GetDuration() > speed->GetDuration())
+            {
+                speed->SetMaxDuration(mirage->GetMaxDuration());
+                speed->SetDuration(mirage->GetDuration());
+            }
+        }
         if (id == MojoThistle || id == MojoFish || id == MojoShrooms)
             Mix(player, id);
         if (id == Tiki)

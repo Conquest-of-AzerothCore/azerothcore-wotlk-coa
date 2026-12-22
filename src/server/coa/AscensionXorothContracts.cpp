@@ -190,6 +190,11 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[0].Effect = SPELL_EFFECT_APPLY_AURA;
         info->Effects[0].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_TARGET_ALLY);
     }
+    if (id == 800341)
+    {
+        info->Attributes |= SPELL_ATTR0_NO_ACTIVE_DEFENSE;
+        info->AttributesEx7 |= SPELL_ATTR7_NO_ATTACK_MISS;
+    }
     if (id == 804879)
     {
         info->Effects[0].ApplyAuraName = SPELL_AURA_MOD_DAMAGE_PERCENT_DONE;
