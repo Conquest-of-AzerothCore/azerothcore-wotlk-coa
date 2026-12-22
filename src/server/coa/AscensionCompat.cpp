@@ -7021,6 +7021,8 @@ private:
     if (info->SpellFamilyName == 27 &&
         (info->Id == 500074 || (info->Id >= 572727 && info->Id <= 572732)) && info->RangeEntry)
       row.Values[SPELL_WIRE_SLOT(SPELL_RANGE_INDEX_FIELD)] = info->RangeEntry->ID;
+    if (AscensionCultist::Named(info, AscensionCultist::EntropicSlam) && info->RangeEntry)
+      row.Values[SPELL_WIRE_SLOT(SPELL_RANGE_INDEX_FIELD)] = info->RangeEntry->ID;
     if (info->Id == VAULT_CLIENT_SPELL)
       row.Values[SPELL_WIRE_SLOT(SPELL_VISUAL_FIELD)] = CHARGE_SPELL_VISUAL;
     if (info->Id == GUARDIAN_STANDARD_OF_RECOVERY_AURA)
