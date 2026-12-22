@@ -10738,6 +10738,10 @@ bool Player::IsAffectedBySpellmod(SpellInfo const* spellInfo, SpellModifier* mod
     if (mod->op == SPELLMOD_DURATION && spellInfo->GetDuration() == -1)
         return false;
 
+    // Ascension: Magical Surge hastens the wearer's own next spell; a pet's cast must not spend its charge
+    if (mod->spellId == 954172 && spell && spell->GetCaster() != this)
+        return false;
+
     return spellInfo->IsAffectedBySpellMod(mod);
 }
 
