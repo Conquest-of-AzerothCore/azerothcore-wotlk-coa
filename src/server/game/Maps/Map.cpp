@@ -2918,10 +2918,12 @@ void Map::ProcessCreatureRespawn(ObjectGuid::LowType spawnId)
     // Pool members are handled entirely by the pool system on this map's pool data
     if (uint32 poolId = sPoolMgr->IsPartOfAPool<Creature>(spawnId))
     {
+        // Remove respawn time BEFORE the roll, otherwise a member that rolls itself again
+        // reads it back and loads as DEAD instead of ALIVE
+        RemoveCreatureRespawnTime(spawnId);
         // A member the pool no longer counts as spawned left a stale timer: re-rolling would spawn a second member
         if (GetPoolData().IsSpawnedObject<Creature>(spawnId))
             sPoolMgr->UpdatePool<Creature>(GetPoolData(), poolId, spawnId);
-        RemoveCreatureRespawnTime(spawnId);
         return;
     }
 
