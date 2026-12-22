@@ -3542,7 +3542,7 @@ namespace
             creature->GetMap()->GetCreature(
                 run.GetObjectiveCreatureGuid());
 
-        return ukorz && !ukorz->IsAlive();
+        return !ukorz || !ukorz->IsAlive();
     }
 
     ManastormSubstitutedObjectives::NativeTemplate const*
@@ -9521,6 +9521,10 @@ void ManastormMgr::OnCreatureRemoveWorld(Creature* creature)
     }
 
     if (run->GetObjectiveCreatureGuid() != creature->GetGUID())
+        return;
+
+    // Ukorz's decayed corpse still counts as his kill while Ruuzlu lives.
+    if (!creature->IsAlive() && IsUkorzAndRuuzluStage(run->GetSegment()))
         return;
 
     LOG_INFO(LOG_FILTER,
