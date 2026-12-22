@@ -4,6 +4,7 @@
 
 #include "CoADungeonSpellDamage.h"
 #include "CoADungeonTuningPolicy.h"
+#include "CoAFierceBlow.h"
 #include "Config.h"
 #include "Creature.h"
 #include "DatabaseEnv.h"
@@ -60,7 +61,7 @@ namespace
 
     int32 TrashCap(Unit const* attacker, SpellInfo const* spellInfo)
     {
-        if (!attacker || !spellInfo || Multipliers.count(spellInfo->Id))
+        if (!attacker || !spellInfo || Multipliers.count(spellInfo->Id) || CoAFierceBlowSpell::Is(spellInfo))
             return 0;
         Creature const* creature = attacker->ToCreature();
         if (!creature || creature->GetCharmerOrOwnerPlayerOrPlayerItself() || creature->IsSummon() || Bosses.count(creature->GetEntry()))
