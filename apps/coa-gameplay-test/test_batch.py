@@ -356,6 +356,7 @@ SHIPPED_EXCLUSIVE = {'personal-bank-gold-refund-mail', 'personal-bank-gold-refun
                      'mythic-plus-release-stage-keystone-stays-at-cap',
                      'mythic-plus-pack-tactics-ends-with-run',
                      'keepers-scroll-refused-in-mythic-plus',
+                     'keepers-scroll-soulbound-featherfall-13506',
                      'deadmines-sneed-gives-the-credit-12662',
                      'mythic-dungeon-loot-and-edrim-fixes',
                      'mythic-plus-boon-click-from-afar',
