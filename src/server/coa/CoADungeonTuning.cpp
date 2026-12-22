@@ -115,7 +115,7 @@ namespace
     std::atomic<bool> ApplyToMythicPlusActive{ true };
     std::atomic<bool> HasMythicPlusInstances{ false };
     std::atomic<bool> HasMythicPreConfigHealth{ false };
-    std::unordered_set<uint32> MythicPlusInstances;
+    std::unordered_map<uint32, float> MythicPlusInstances;
     std::unordered_map<uint32, std::unordered_map<ObjectGuid, uint32>> MythicPreConfigHealth;
 
     size_t TierIndex(DifficultyTier tier)
@@ -493,6 +493,15 @@ namespace
         bool scheduled = false;
     };
 
+    float KeystoneDamageFactor(Map const* map)
+    {
+        if (!HasMythicPlusInstances.load())
+            return 1.0f;
+        std::lock_guard<std::mutex> guard(Lock);
+        auto const itr = MythicPlusInstances.find(map->GetInstanceId());
+        return itr != MythicPlusInstances.end() ? itr->second : 1.0f;
+    }
+
     void ScheduleHealCheck(Player* player, HealCheck& state)
     {
         if (state.scheduled || state.pending.empty())
@@ -512,7 +521,8 @@ namespace
             }
 
             uint64 const now = player->m_Events.CalculateTime(0);
-            uint32 const limit = DungeonTuning::SpellBurstWindow::Limit(player->GetMaxHealth());
+            uint32 const limit = DungeonTuning::SpellBurstWindow::Limit(player->GetMaxHealth(),
+                KeystoneDamageFactor(player->GetMap()));
             uint32 budget = std::min(check->window.Available(now, limit), (limit + 1) / 2);
             size_t count = check->pending.size();
             while (count-- && budget && !check->pending.empty())
@@ -558,8 +568,7 @@ namespace
 
 bool DungeonTuning::UseHealChecks(Map const* map)
 {
-    return map && map->IsNonRaidDungeon() && map->GetSpawnMode() == DungeonMode::SpawnModeMythic
-        && !IsMythicPlusInstance(map);
+    return map && map->IsNonRaidDungeon() && map->GetSpawnMode() == DungeonMode::SpawnModeMythic;
 }
 
 uint32 DungeonTuning::HealCheckDamage(Unit* attacker, Unit* victim, SpellInfo const* spell, uint32 school, uint32 damage)
@@ -582,7 +591,8 @@ uint32 DungeonTuning::HealCheckDamage(Unit* attacker, Unit* victim, SpellInfo co
     uint32 queued = 0;
     for (DelayedHit const& hit : state.pending)
         queued += hit.remaining;
-    auto const [immediate, deferred] = state.window.Resolve(now, player->GetMaxHealth(), damage, queued);
+    auto const [immediate, deferred] = state.window.Resolve(now, player->GetMaxHealth(), damage, queued,
+        KeystoneDamageFactor(player->GetMap()));
     if (deferred)
     {
         Unit* source = attacker;
@@ -826,7 +836,7 @@ bool DungeonTuning::IsMythicPlusRun(Map const* map)
     return map && IsMythicPlusInstance(map);
 }
 
-void DungeonTuning::OnMythicPlusStart(Map* map)
+void DungeonTuning::OnMythicPlusStart(Map* map, float damageFactor)
 {
     if (!map || !map->IsNonRaidDungeon() || map->GetDifficulty() != DUNGEON_DIFFICULTY_EPIC)
         return;
@@ -836,7 +846,7 @@ void DungeonTuning::OnMythicPlusStart(Map* map)
     {
         std::lock_guard<std::mutex> guard(Lock);
         uint32 const instanceId = map->GetInstanceId();
-        MythicPlusInstances.insert(instanceId);
+        MythicPlusInstances[instanceId] = damageFactor;
         HasMythicPlusInstances = true;
         auto preItr = MythicPreConfigHealth.find(instanceId);
         if (preItr != MythicPreConfigHealth.end())

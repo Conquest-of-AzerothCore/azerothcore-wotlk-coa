@@ -56,7 +56,7 @@ public:
     TestOverride& operator=(TestOverride const&) = delete;
 };
 
-void OnMythicPlusStart(Map* map);
+void OnMythicPlusStart(Map* map, float damageFactor);
 bool IsMythicPlusRun(Map const* map);
 }
 

@@ -54,6 +54,16 @@ int main()
     assert(SpellBurstWindow::Portion(1, 4, 1500) == 1);
     assert(SpellBurstWindow::Portion(5000, 1, 1500) == 1500);
 
+    assert(SpellBurstWindow::Limit(5000, 1.0f) == 3000);
+    assert(SpellBurstWindow::Limit(5000, 1.16f) == 3400);
+    assert(SpellBurstWindow::Limit(5000, 1.35f) == 3600);
+    assert(SpellBurstWindow::Limit(5000, 2.07f) == 4250);
+    assert(SpellBurstWindow::Limit(5000, 25.0f) == 4250);
+    assert(SpellBurstWindow::Limit(1000000, 2.07f) == 6210);
+    SpellBurstWindow keystone;
+    auto keg = keystone.Resolve(0, 5000, 8100, 0, 2.07f);
+    assert(keg.immediate == 2125 && keg.immediate + keg.deferred == 6000);
+
 
     assert(ClampPercent(4.0f) == 5.0f && ClampPercent(1101.0f) == 1100.0f && ClampPercent(150.0f) == 150.0f);
     assert(ClampTrashSpellCap(-10) == 0 && ClampTrashSpellCap(-1) == 0 && ClampTrashSpellCap(0) == 0);

@@ -27,9 +27,12 @@ struct SpellBurstWindow
         std::uint32_t deferred;
     };
 
-    static std::uint32_t Limit(std::uint32_t health)
+    static std::uint32_t Limit(std::uint32_t health, float keystone = 1.0f)
     {
-        return std::clamp<std::uint32_t>(std::uint32_t(std::uint64_t(health) * 65 / 100), 1, 3000);
+        float const growth = std::max(keystone, 1.0f);
+        std::uint64_t const share = std::min<std::uint64_t>(65 + std::uint64_t((growth - 1.0f) * 20.0f + 0.5f), 85);
+        std::uint32_t const flat = std::uint32_t(3000.0f * growth + 0.5f);
+        return std::clamp<std::uint32_t>(std::uint32_t(std::uint64_t(health) * share / 100), 1, flat);
     }
 
     std::uint32_t Available(std::uint64_t now, std::uint32_t limit)
@@ -51,9 +54,10 @@ struct SpellBurstWindow
             recent.emplace_back(now, amount);
     }
 
-    Split Resolve(std::uint64_t now, std::uint32_t health, std::uint32_t damage, std::uint32_t queued)
+    Split Resolve(std::uint64_t now, std::uint32_t health, std::uint32_t damage, std::uint32_t queued,
+        float keystone = 1.0f)
     {
-        std::uint32_t const limit = Limit(health);
+        std::uint32_t const limit = Limit(health, keystone);
         std::uint32_t available = Available(now, limit);
         if (queued)
             available = std::min(available, limit - std::min(queued, limit / 2));
