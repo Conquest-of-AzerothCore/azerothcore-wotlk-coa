@@ -8,7 +8,10 @@
     "shots. The ranged weapon's own speed now decides: 2.7 s gives 4.86% and 2.6 s gives 4.68%. In 540 s each gun fires",
     "at least 200 shots, so zero procs has odds below 0.01%. The upper bound separates this from a proc on every shot.",
     "Charred Barrel 201121: 'your ranged autoattacks ... deal 8% additional damage as Fire' (201122). The aura had no proc",
-    "flags and no handler; two forced 6 s applications cover at least three auto shots, so one Fire hit must land."
+    "flags and no handler. One 6 s application covers the first two auto shots, so the Fire damage before resistance is 8%",
+    "of their damage. The shooter has 1000 spell power, Avenging Wrath (+20% damage) and Inquisition's tuning (887033:",
+    "11 + 1 - 0.5 per level above 10 = -13% at level 60). Counting any of them again moves the share out of 7.9-8.01%; the",
+    "lower bound leaves room for rounding each hit down."
   ],
   "timeout_ms": 600000,
   "location": {
@@ -24,7 +27,9 @@
       "race": 1,
       "class": 15,
       "level": 60,
-      "ranged_hit_rating": 10000
+      "ranged_hit_rating": 10000,
+      "ranged_attack_power": 10000,
+      "spell_power": 1000
     },
     {
       "id": "pistol",
@@ -122,6 +127,35 @@
       "ms": 1500
     },
     {
+      "action": "specialization",
+      "label": "Inquisition",
+      "actor": "rifle",
+      "id": 12
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Inquisition's tuning lowers damage",
+      "actor": "rifle",
+      "metric": "aura_amount",
+      "spell": 887033,
+      "effect": 0,
+      "equals": -13
+    },
+    {
+      "action": "set_aura",
+      "label": "More damage of every school",
+      "actor": "rifle",
+      "spell": 31884,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Overheat the barrel",
+      "actor": "rifle",
+      "spell": 201121,
+      "stacks": 1
+    },
+    {
       "action": "cast",
       "label": "Start Auto Shot",
       "actor": "rifle",
@@ -156,26 +190,8 @@
       "within_ms": 8000
     },
     {
-      "action": "set_aura",
-      "label": "Overheat the barrel",
-      "actor": "rifle",
-      "spell": 201121,
-      "stacks": 1
-    },
-    {
       "action": "wait",
-      "ms": 7000
-    },
-    {
-      "action": "set_aura",
-      "label": "Overheat the barrel again",
-      "actor": "rifle",
-      "spell": 201121,
-      "stacks": 1
-    },
-    {
-      "action": "wait",
-      "ms": 7000
+      "ms": 4000
     },
     {
       "action": "assert",
@@ -184,7 +200,26 @@
       "metric": "spell_damage_count",
       "spell": 201122,
       "target": "target1",
-      "min": 1
+      "min": 2
+    },
+    {
+      "action": "snapshot",
+      "actor": "rifle",
+      "metric": "spell_damage_total",
+      "spell": 75,
+      "target": "target1",
+      "save_as": "shot_damage"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Fire damage is 8% of the auto shot damage",
+      "actor": "rifle",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 201122,
+      "target": "target1",
+      "ratio_to": "shot_damage",
+      "min": 0.079,
+      "max": 0.0801
     },
     {
       "action": "snapshot",
