@@ -13,6 +13,7 @@ void AddCoaBossAIScripts();
 void AddCoaFlexHealthScripts();
 void AddCoaFlexLootScripts();
 void AddCoaFlexItemsScripts();
+void AddCoaZulGurubFlexLootScripts();
 void AddCoaOnyxiaScripts();
 void AddCoaSpellFixScripts();
 void AddCoaDamageInfoScripts();
@@ -62,6 +63,7 @@ void Addmod_coa_raid_difficultyScripts()
     AddCoaFlexHealthScripts();
     AddCoaFlexLootScripts();
     AddCoaFlexItemsScripts();
+    AddCoaZulGurubFlexLootScripts();
     AddCoaOnyxiaScripts();
     AddCoaSpellFixScripts();
     AddCoaDamageInfoScripts();

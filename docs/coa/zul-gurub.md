@@ -184,6 +184,7 @@ Left as is unless decided otherwise: quests 580290 and 580295 carry local Path t
 | Heroic, Mythic and Ascended templates for 61 families at +100000/+200000/+300000, health and melee damage ×1.44/×1.88/×2.32, `coa_boss_flex` hp_d1..d3 on the same ladder | `rev_20261025_84` | wdb (Hakkar, Mar'li, Arlokk, Bloodseeker Bat), Molten Core precedent |
 | own loot ids for 39 boss variants, 642 rows; Hakkar caches 1400039 / 2400039 / 2500039; no Battleweaver pieces | `rev_20261025_85` | sub |
 | the 27 Zandalar pieces at 3.333 % on the priests, Mandokir and Jin'do, each tier with its own item ids; Rune of Ascension 375250 ×175 and Raider's Commendation 400750 ×2 at 100 % on all 13 bosses and their variants; Hakkar ×6 commendations, Dungeon Spoils, and 2500 runes from his script | `rev_20261025_93`, `boss_hakkar_coa.cpp` | video, sub, Molten Core ids |
+| flex loot: those seven bosses add one extra Zandalar piece at 15-19 players and two at 20-25 (`coa_flex::CountPlayers`), drawn from the tier's 27 pieces without repeating one already in the loot; today's tables stay the 10-14 player baseline | `zzzz_rev_20261220_20`, `ZulGurubFlexLoot.cpp` | user decision 2026-12-20, Molten Core precedent |
 | quest reputation from the faction reward index (+250/+350/+500); MinLevel 10 and 60 | `rev_20261025_86` | wdb, exiles |
 | Rin'wosho 14921 sells the 27 CoA reputation items | `rev_20261025_87` | wdb, sub |
 | trash kits from the log; Fierce Blow 975011 and Berserking 1126297; SmartAI on 11361, 11387, 14880, 15068 | `rev_20261025_88` | log |
@@ -221,6 +222,7 @@ Left as is unless decided otherwise: quests 580290 and 580295 carry local Path t
 | tester feedback of 2026-12-04, round 14: raid rules for every raid and the world boss maps 880-883 and 885-891: battle resurrections 1 up to 15 players, 2 for 16-24 and 3 from 25 (Mandokir 100), shown in the combat resurrection frame (world states 6000/6001) while an encounter is in progress; no free revive when a fight ends; Release Spirit refused during an encounter and otherwise to the graveyard; Last Checkpoint from the client's death window (§3), activated only by a boss's first pull, at the tester's per-boss `.gps` positions, Hakkar included, Jeklik's on the Altar of Hir'eek path; while Arlokk is vanished (2118312) no player detection finds her and no player, pet, guardian or area spell reaches her, which reverses the round-6 area hit by user decision; the leash lines stay as in round 11; Hakkar's room check evades him below Z 40.2 instead of 52, half a yard under the lower wooden stairs (.gps Z 40.73); the Delusions vision's +350% damage against undead also raises the melee, spell and periodic damage of the cursed player's pets and guardians | `AscensionBattleResurrection.cpp`, `AscensionRaidEncounter.cpp`, `AscensionDungeonRelease.cpp`, `zg_coa_checkpoints.cpp`, `zg_coa_leash.h`, `boss_arlokk_coa.cpp`, `boss_hakkar_coa.cpp`, `boss_jindo_coa.cpp` | tester, user decisions |
 | tester feedback of 2026-12-06, round 15: Gri'lek's Relentless Pursuit 2118801 fixates him on the hunted player (threat no longer decides), so a tank no longer takes him back (#15067); Delusions of Jin'do 2118510 skips players in a healer specialization while another player within 100 yards is free of the vision 2118511 (user decision; the live logs curse anyone; #15066); Jin'do's Last Checkpoint moves from Z 77.48, 0.68 yards under the floor, to the measured floor at 78.17 (#15064, #15070) | `boss_grilek_coa.cpp`, `boss_jindo_coa.cpp`, `zg_coa_checkpoints.cpp` | tester, user, vmaps |
 | tester feedback of 2026-12-09, round 16: Venoxis gets his own Last Checkpoint at the temple stairs, so his pull replaces Jeklik's; the Mandokir, Gri'lek (Edge of Madness) and Thekal checkpoints turn 180° to face their boss; a taunt while Arlokk channels Ravage 2118330 no longer drags her after the taunter, she chases her new target once the channel ends | `zg_coa_checkpoints.cpp`, `boss_arlokk_coa.cpp` | tester |
+| tester feedback of 2026-12-19, round 17: the Cache of the Blood God rolls Hakkar's 14 items with equal chance again (PR #16295 had moved it to the Dungeon Spoils specialization pick, so a plate wearer got 18 Bloodsoaked Legplates from 25 caches); Mark of Arlokk 2118310 can land on the tank; under Threatening Gaze only a cast at Mandokir, or an untargeted hostile cast, brings Decapitate, not one at Ohgan; Speed Slash never sends Thekal to the player the last dash went to while another non-tank player is there; a wipe seals Mar'li's living eggs at once, so an egg her Hatch Eggs woke no longer stays open to players | `CoADungeonSpoils.cpp`, `boss_arlokk_coa.cpp`, `boss_mandokir_coa.cpp`, `boss_thekal_coa.cpp`, `boss_marli_coa.cpp` | tester, live log |
 
 Normal boss health is unchanged except Gri'lek's and the Heart of Hakkar's. Knockdown 520871 is not added: it is a player ability, and the bosses are immune
 to it in the log.
@@ -417,3 +419,26 @@ to it in the log.
       its target. A new victim during the channel is now only attacked, and chased after it.
     - Not changed: the boss respawn time after a leash or wipe (the tester is to be asked which boss and how long),
       and the off-center battle resurrection text, which the client draws (a CoA64 client change).
+26. Tester feedback of 2026-12-19 (round 17):
+    - The Cache of the Blood God (1400023, 1400039, 2400039, 2500039) went into the Dungeon Spoils specialization
+      pick with PR #16295, which keeps only gear in the opener's best armor class and profile. It rolls Hakkar's
+      14 items with equal chance again; Dungeon Spoils and Treasures of Azeroth keep the pick.
+    - Mark of Arlokk took a random player below the top of her threat list, so the tank never carried it. The
+      tooltip names no exception; the pick covers the whole list.
+    - Threatening Gaze punished a hostile cast at any target, so a cast at Ohgan brought Decapitate. Both
+      Decapitates in the live log of 2026-08-02 follow casts at Mandokir; a cast at another enemy no longer counts.
+    - Speed Slash could pick the same player twice in a row, which in a small group looked like Thekal chasing the
+      second player. A dash now skips the last dash's player while another non-tank player is there.
+    - A wipe despawns Mar'li for 5 s, so her reset never reached living eggs, and an egg whose Hatching ended in
+      that gap stayed open to players. Her evade now seals every living egg.
+    - Already works, kept as scenarios: Normal Venoxis casts Holy Wrath 2118020 on his tank (live log of
+      2026-08-02: every 15 s from 18 s while a troll); Ascended Poison Bolt Volley's poison 2118113 ticks for its
+      tooltip 1500 every 3 s; Ascended Seeking Shadow Bolts hit with 2118554 (1326-1576) every 4 s on every
+      player from each shade, as the Ascended log of 2026-08-02 does (median gap 4.09 s, median 759 taken after
+      resists and absorbs, about 190 per second from one shade). A game master is not a target.
+    - Not changed, against the live logs: Crazed Bat Riders 14914 begin Volatile Concoction 2106175 0-2 s after
+      their bat dives and they can be hit, having taken 0-8,383 damage of the 17,522-841,467 taken by their death
+      (one rider 62,237 of 152,098; logs of 2026-08-01 and 2026-08-04), not at low health. Mar'li runs at stock's
+      speed_run 2.14286 like every Zul'Gurub boss, and the fight has no anti-kite rule; the tester is asked what
+      they compare it with. Zul'Gurub has no flex loot table (only Molten Core); the tiers' Hakkar drops the Heart
+      at 100 %, and the per-size boss loot awaits a decision.

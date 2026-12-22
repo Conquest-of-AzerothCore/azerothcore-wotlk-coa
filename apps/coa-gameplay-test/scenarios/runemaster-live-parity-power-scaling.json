@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "name": "Runemaster live parity: resolved-copy spells skip PvE Power double-dipping",
+  "contract": [
+    "Runemaster ADR 0015:",
+    "Inside Deadmines (map 36) at level 60 with Starfire +234 PvE Power gear (+11.7%, base 1000):",
+    "1) Direct controls Runeblade (707141) and Primordial Blast (502827) scale once to 1117.",
+    "2) Every Runemaster resolved-copy spell carries AscensionInheritsPowerScaling = true and stays at 1000:",
+    "Windsage (706457), Runeblade Off-Hand (712298), Palm Sigil Fire (807012), Palm Sigil Frost (807825),",
+    "Palm Sigil Water (807818), Palm Sigil Arcane periodic (807819), Burned Etching (500474), Genesis (500502),",
+    "Frigid Fusion (572338), Weapon Engraving Air (653226), Icebound Momentum (712491), Water Engraving Frost (712492),",
+    "and Arcane Engraving Stored Healing (712493).",
+    "3) End-to-end geared Windsage (706457) off Runeblade (707141) stays in [0.74, 0.755] rather than double-scaling to ~0.838."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 36, "x": -16.4, "y": -383.07, "z": 61.78, "o": 0, "ignore_access": true },
+  "players": [
+    {
+      "id": "rm",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    { "id": "boss", "owner": "rm", "entry": 36, "level": 60, "health": 5000000, "distance": 3, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn settle", "ms": 3000 },
+    { "action": "learn", "actor": "rm", "spell": 227 },
+    { "action": "learn", "actor": "rm", "spell": 801087 },
+    { "action": "learn", "actor": "rm", "spell": 707141 },
+    { "action": "learn", "actor": "rm", "spell": 705568 },
+    { "action": "add_item", "actor": "rm", "item": 35 },
+    { "action": "equip", "actor": "rm", "item": 35, "slot": 15 },
+    { "action": "set_aura", "actor": "rm", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "rm", "spell": 984954, "stacks": 1, "effect": 0, "amount": -1000 },
+
+    { "action": "add_item", "actor": "rm", "item": 24601 },
+    { "action": "add_item", "actor": "rm", "item": 24603 },
+    { "action": "add_item", "actor": "rm", "item": 24599 },
+    { "action": "add_item", "actor": "rm", "item": 24597 },
+    { "action": "add_item", "actor": "rm", "item": 24602 },
+    { "action": "add_item", "actor": "rm", "item": 24598 },
+    { "action": "add_item", "actor": "rm", "item": 24604 },
+    { "action": "add_item", "actor": "rm", "item": 24600 },
+    { "action": "equip", "actor": "rm", "item": 24601, "slot": 0 },
+    { "action": "equip", "actor": "rm", "item": 24603, "slot": 2 },
+    { "action": "equip", "actor": "rm", "item": 24599, "slot": 4 },
+    { "action": "equip", "actor": "rm", "item": 24597, "slot": 5 },
+    { "action": "equip", "actor": "rm", "item": 24602, "slot": 6 },
+    { "action": "equip", "actor": "rm", "item": 24598, "slot": 7 },
+    { "action": "equip", "actor": "rm", "item": 24604, "slot": 8 },
+    { "action": "equip", "actor": "rm", "item": 24600, "slot": 9 },
+    { "action": "wait", "ms": 500 },
+
+    { "action": "assert", "label": "CONTROL: +234 PvE Power scales Runeblade 707141 to 1117", "actor": "rm", "metric": "script_spell_damage_dealt", "target": "boss", "spell": 707141, "equals": 1117 },
+    { "action": "assert", "label": "CONTROL: +234 PvE Power scales Primordial Blast 502827 to 1117", "actor": "rm", "metric": "script_spell_damage_dealt", "target": "boss", "spell": 502827, "equals": 1117 },
+
+    { "action": "assert", "label": "DISCRIMINATING: Windsage 706457 skips PvE Power", "actor": "rm", "metric": "script_spell_damage_dealt", "target": "boss", "spell": 706457, "equals": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: Runeblade Off-Hand 712298 skips PvE Power", "actor": "rm", "metric": "script_spell_damage_dealt", "target": "boss", "spell": 712298, "equals": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: Palm Sigil Fire 807012 skips PvE Power", "actor": "rm", "metric": "script_spell_damage_dealt", "target": "boss", "spell": 807012, "equals": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: Palm Sigil Frost 807825 skips PvE Power", "actor": "rm", "metric": "script_spell_damage_dealt", "target": "boss", "spell": 807825, "equals": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: Palm Sigil Water 807818 skips PvE Power", "actor": "rm", "metric": "script_spell_damage_dealt", "target": "boss", "spell": 807818, "equals": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: Palm Sigil Arcane 807819 skips PvE Power", "actor": "rm", "metric": "script_periodic_damage_dealt", "target": "boss", "spell": 807819, "equals": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: Burned Etching 500474 skips PvE Power", "actor": "rm", "metric": "script_spell_damage_dealt", "target": "boss", "spell": 500474, "equals": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: Genesis 500502 skips PvE Power", "actor": "rm", "metric": "script_spell_damage_dealt", "target": "boss", "spell": 500502, "equals": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: Frigid Fusion 572338 skips PvE Power", "actor": "rm", "metric": "script_spell_damage_dealt", "target": "boss", "spell": 572338, "equals": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: Air Engraving 653226 skips PvE Power", "actor": "rm", "metric": "script_spell_damage_dealt", "target": "boss", "spell": 653226, "equals": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: Icebound Momentum 712491 skips PvE Power", "actor": "rm", "metric": "script_spell_damage_dealt", "target": "boss", "spell": 712491, "equals": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: Water Engraving Frost 712492 skips PvE Power", "actor": "rm", "metric": "script_spell_damage_dealt", "target": "boss", "spell": 712492, "equals": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: Arcane Engraving Stored Healing 712493 skips PvE Power", "actor": "rm", "metric": "script_spell_damage_dealt", "target": "boss", "spell": 712493, "equals": 1000 },
+
+    { "action": "set_power", "actor": "rm", "power": 0, "value": 2000 },
+    { "action": "cast", "label": "Arm Windsage via Smolder", "actor": "rm", "spell": 801087, "target": "boss" },
+    { "action": "assert", "actor": "rm", "metric": "aura", "spell": 705569, "equals": 1, "within_ms": 1500 },
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "rm", "power": 0, "value": 2000 },
+    { "action": "snapshot", "actor": "rm", "metric": "spell_damage_total", "spell": 707141, "target": "boss", "save_as": "rb_before" },
+    { "action": "snapshot", "actor": "rm", "metric": "spell_damage_total", "spell": 706457, "target": "boss", "save_as": "ws_before" },
+    { "action": "cast", "label": "Geared Runeblade triggers Windsage", "actor": "rm", "spell": 707141, "target": "boss" },
+    { "action": "assert", "actor": "rm", "metric": "spell_damage_count", "spell": 707141, "target": "boss", "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "actor": "rm", "metric": "spell_damage_count", "spell": 706457, "target": "boss", "equals": 1, "within_ms": 2000 },
+    { "action": "snapshot", "actor": "rm", "metric": "spell_damage_total", "spell": 707141, "target": "boss", "relative_to": "rb_before", "save_as": "rb_hit" },
+    { "action": "assert", "label": "DISCRIMINATING: geared Windsage stays 75% ([0.74, 0.755], rejecting 0.838 double-dip)", "actor": "rm", "metric": "spell_damage_total", "spell": 706457, "target": "boss", "relative_to": "ws_before", "ratio_to": "rb_hit", "min": 0.74, "max": 0.755 }
+  ]
+}

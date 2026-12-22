@@ -53,6 +53,7 @@ The Chronomancer's (class 22) own conformance decisions: its fixes and its class
 | [0047](0047-arc-collision-cap-excludes-the-primary-target.md) | Arc Collision counts its cap past the primary target | accepted; server fix F45 (Q-ch-21 B, SQL `rev_20261209_04`) |
 | [0048](0048-chronomancer-client-texts-follow-the-server.md) | Chronomancer client texts follow what the server does | accepted; Q-ch-19 A, Q-ch-13 B, Q-ch-18 A, Q-ch-23 C (`rev_20261209_05`) |
 | [0049](0049-chronomancer-infinite-live-parity-icds-and-melt-reality-scope.md) | Chronomancer Infinite live parity: Pure Chaos 3 s ICD, Shifting Chaos 1 s ICD, caster-only Melt Reality, and resolved power scaling | accepted; live parity follow-up (SQL-free) |
+| [0050](0050-chronomancer-time-artificer-live-parity.md) | Chronomancer Time and Artificer live parity: eight SQL-free fixes | accepted; live parity follow-up (SQL-free) |
 
 ## Count of record
 

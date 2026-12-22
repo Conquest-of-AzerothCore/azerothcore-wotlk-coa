@@ -221,7 +221,7 @@
     {
       "spell": 582855,
       "effect": 0,
-      "reason": "Ranger ADR 0042 contract neutralizes the flat modifier of 582855 Effect[0]; a UnitScript scales Advantage 804329 and its companions 801429 and 801700 instead, so no spell modifier is registered and the behaviour entries precision_relative, incendiary_relative, quills_advantage_sharpshooter and targets_3_stack_sharpshooter carry the bonus."
+      "reason": "Ranger ADR 0050 (superseding ADR 0042 relative scaling) keeps the flat modifier of 582855 Effect[0] neutralized at load; a UnitScript adds flat +25 to every effect of Advantage 804329 and its companions 801429 and 801700 except Quills extra targets (801429 Effect[1], kept at +1 per stack per Q-r22-3), so no spell modifier is registered and the behaviour entries precision_relative, incendiary_relative, quills_advantage_sharpshooter and targets_3_stack_sharpshooter carry the bonus."
     }
   ],
   "literal_tokens": [],
@@ -15518,13 +15518,13 @@
     },
     {
       "spell": 582855,
-      "name": "Sharpshooter (Incendiary Shot: five stacks of Advantage give 25% per stack instead of 20%)",
+      "name": "Sharpshooter (Incendiary Shot: five stacks of Advantage give 45% per stack instead of 20%)",
       "kind": "hit_ratio",
       "variant": "incendiary_relative",
       "label_suffix": "incendiary_relative",
       "quote": "Adds $s1% to the bonuses that your stacks of Advantage provide.",
       "effect": 0,
-      "expected": 1.125,
+      "expected": 1.625,
       "observe_spell": 524870,
       "cast_power": 100,
       "dummy_distance": 10,
@@ -15559,7 +15559,7 @@
       },
       "trials": 65,
       "parts": 3,
-      "expected_source": "Sharpshooter 582855 Effect[0] (aura 107 flat modifier on every effect, class mask (0, 2097152, 0)) is neutralized at load and a UnitScript adds BasePoints 24 + 1 = 25 percent of each percentage bonus of Advantage 804329 and its companions 801429 and 801700 (Ranger ADR 0042, owner Q-r22-2 pct_relative). Incendiary Shot 524870 is raised by 801429 Effect[2] (aura 108, MiscValue 0, BasePoints 19 + 1 = +20% per stack, mask (0, 0, 4194304)). With five stacks the damage factor is 1 + 5 x 0.20 = 2.0 without Sharpshooter and 1 + 5 x 0.25 = 2.25 with it: expected mean ratio 2.25 / 2.0 = 1.125 (+12.5%). The old flat reading gave 1 + 5 x 0.45 = 3.25. Non-critical hits at the dummy 10 yd away; 823764 (no Nature resist) is set in both arms and the armor and the class aura 887009 cancel alike."
+      "expected_source": "Sharpshooter 582855 Effect[0] (aura 107 flat modifier on every effect, class mask (0, 2097152, 0)) is neutralized at load and a UnitScript adds flat BasePoints 24 + 1 = 25 to every effect of Advantage 804329 and its companions 801429 and 801700 except Quills extra targets 801429 Effect[1] (Ranger ADR 0050, superseding ADR 0042 relative scaling to match live Ascension logs). Incendiary Shot 524870 is raised by 801429 Effect[2] (aura 108, MiscValue 0, BasePoints 19 + 1 = +20% per stack, mask (0, 0, 4194304)). With five stacks the damage factor is 1 + 5 x 0.20 = 2.0 without Sharpshooter and 1 + 5 x 0.45 = 3.25 with it: expected mean ratio 3.25 / 2.0 = 1.625 (+62.5%). Under ADR 0042 relative scaling the factor was 1 + 5 x 0.25 = 2.25 (+12.5%). Non-critical hits at the dummy 10 yd away; 823764 (no Nature resist) is set in both arms and the armor and the class aura 887009 cancel alike."
     },
     {
       "spell": 524870,
@@ -15643,13 +15643,13 @@
     },
     {
       "spell": 582855,
-      "name": "Sharpshooter (Quills: five stacks of Advantage give 62% per stack instead of 50%)",
+      "name": "Sharpshooter (Quills: five stacks of Advantage give 75% per stack instead of 50%)",
       "kind": "hit_ratio",
       "variant": "quills_advantage_sharpshooter",
       "label_suffix": "quills_advantage_sharpshooter",
       "quote": "Adds $s1% to the bonuses that your stacks of Advantage provide.",
       "effect": 0,
-      "expected": 1.1714,
+      "expected": 1.3571,
       "observe_spell": 561186,
       "cast_power": 100,
       "void_on_cast_failure": true,
@@ -15675,7 +15675,7 @@
       },
       "trials": 166,
       "parts": 5,
-      "expected_source": "Sharpshooter 582855 Effect[0] (aura 107 flat modifier on every effect, class mask (0, 2097152, 0)) is neutralized at load and a UnitScript adds BasePoints 24 + 1 = 25 percent of each percentage bonus of Advantage 804329 and its companions 801429 and 801700 (Ranger ADR 0042, owner Q-r22-2 pct_relative). Quills 561186 is raised by Advantage 804329 Effect[0] (aura 108, MiscValue 0, BasePoints 49 + 1 = +50% per stack, mask (0, 0, 131072)); owner decision D1 of mentor decision M-r46 treats 804329 like the two companions. The per-stack value is 50 x 1.25 = 62.5, which the engine truncates to 62 (G-30). With five stacks the damage factor is 1 + 5 x 0.50 = 3.5 without Sharpshooter and 1 + 5 x 0.62 = 4.1 with it: expected mean ratio 4.1 / 3.5 = 1.1714 (+17.14%). The old flat reading gave 1 + 5 x 0.75 = 4.75. Non-critical hits of 561186 at the dummy 3 yd away (the area around the caster); the armor and the class aura 887009 cancel alike."
+      "expected_source": "Sharpshooter 582855 Effect[0] (aura 107 flat modifier on every effect, class mask (0, 2097152, 0)) is neutralized at load and a UnitScript adds flat BasePoints 24 + 1 = 25 to every effect of Advantage 804329 and its companions 801429 and 801700 except Quills extra targets 801429 Effect[1] (Ranger ADR 0050, superseding ADR 0042 relative scaling to match live Ascension logs). Quills 561186 is raised by Advantage 804329 Effect[0] (aura 108, MiscValue 0, BasePoints 49 + 1 = +50% per stack, mask (0, 0, 131072)); owner decision D1 of mentor decision M-r46 treats 804329 like the two companions. The per-stack value is 50 + 25 = 75. With five stacks the damage factor is 1 + 5 x 0.50 = 3.5 without Sharpshooter and 1 + 5 x 0.75 = 4.75 with it: expected mean ratio 4.75 / 3.5 = 1.3571 (+35.71%). Under ADR 0042 relative scaling the factor was 1 + 5 x 0.62 = 4.1 (+17.14%). Non-critical hits of 561186 at the dummy 3 yd away (the area around the caster); the armor and the class aura 887009 cancel alike."
     },
     {
       "spell": 561186,
@@ -15834,7 +15834,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Quills 561186 Effect[0] TargetA 22 TARGET_SRC_CASTER, TargetB 15 TARGET_UNIT_SRC_AREA_ENEMY, EffectRadiusIndex 14 = 8 yd; $i = 5 (the tooltip: up to 5 nearby enemies) and Advantage Hidden BASE 801429 Effect[1] aura 107 MiscValue 34 (additional targets), BasePoints 0 + 1 = 1 per stack ($801429s2), EffectSpellClassMask word 1 4 = SpellFamilyFlags[1] of Quills (AscensionClassMechanics.cpp ApplyAdditionalTargetContracts turns it into SPELL_AURA_MOD_MAX_AFFECTED_TARGETS). Twelve enemies stand within 8 yd (the dummy at 3 yd and 11 area dummies at 3.4 to 7.4 yd); the damage events of the cast over all of them (area_sum) read 0 uncast and 8 with 3 Advantage stacks (5 + 3), excluding the one fewer and the one more. Sharpshooter 582855 is learned before the stacks are set: its load contract leaves Effect[1] of 801429 at +1 target per stack (owner Q-r22-3 quills_one, Ranger ADR 0042), so the count stays 5 + 3 = 8 instead of every enemy in range.",
+      "observe_source": "Quills 561186 Effect[0] TargetA 22 TARGET_SRC_CASTER, TargetB 15 TARGET_UNIT_SRC_AREA_ENEMY, EffectRadiusIndex 14 = 8 yd; $i = 5 (the tooltip: up to 5 nearby enemies) and Advantage Hidden BASE 801429 Effect[1] aura 107 MiscValue 34 (additional targets), BasePoints 0 + 1 = 1 per stack ($801429s2), EffectSpellClassMask word 1 4 = SpellFamilyFlags[1] of Quills (AscensionClassMechanics.cpp ApplyAdditionalTargetContracts turns it into SPELL_AURA_MOD_MAX_AFFECTED_TARGETS). Twelve enemies stand within 8 yd (the dummy at 3 yd and 11 area dummies at 3.4 to 7.4 yd); the damage events of the cast over all of them (area_sum) read 0 uncast and 8 with 3 Advantage stacks (5 + 3), excluding the one fewer and the one more. Sharpshooter 582855 is learned before the stacks are set: its load contract leaves Effect[1] of 801429 at +1 target per stack (owner Q-r22-3 quills_one, retained by Ranger ADR 0050), so the count stays 5 + 3 = 8 instead of every enemy in range.",
       "learn": [
         582855
       ]
@@ -17460,13 +17460,13 @@
     },
     {
       "spell": 582855,
-      "name": "Sharpshooter (Precision Shot: five stacks of Advantage give 50% per stack instead of 40%)",
+      "name": "Sharpshooter (Precision Shot: five stacks of Advantage give 65% per stack instead of 40%)",
       "kind": "hit_ratio",
       "variant": "precision_relative",
       "label_suffix": "precision_relative",
       "quote": "Adds $s1% to the bonuses that your stacks of Advantage provide.",
       "effect": 0,
-      "expected": 1.1667,
+      "expected": 1.4167,
       "observe_spell": 572113,
       "cast_power": 100,
       "dummy_distance": 15,
@@ -17493,7 +17493,7 @@
       },
       "trials": 40,
       "parts": 2,
-      "expected_source": "Sharpshooter 582855 Effect[0] (aura 107 flat modifier on every effect, class mask (0, 2097152, 0)) is neutralized at load and a UnitScript adds BasePoints 24 + 1 = 25 percent of each percentage bonus of Advantage 804329 and its companions 801429 and 801700 (Ranger ADR 0042, owner Q-r22-2 pct_relative). Precision Shot 572113 is raised by Advantage Hidden BASE 801429 Effect[0] (aura 108, MiscValue 0, BasePoints 39 + 1 = +40% per stack, mask (0, 8388608, 0)). With five stacks the damage factor is 1 + 5 x 0.40 = 3.0 without Sharpshooter and 1 + 5 x 0.50 = 3.5 with it: expected mean ratio 3.5 / 3.0 = 1.1667 (+16.67%). The old flat reading (+25 points per stack) gave 1 + 5 x 0.65 = 4.25 and +41.67%. Non-critical hits of 572113 at the dummy 15 yd away; both arms hold five stacks set before every trial, Sharpshooter is learned for the treatment arm only."
+      "expected_source": "Sharpshooter 582855 Effect[0] (aura 107 flat modifier on every effect, class mask (0, 2097152, 0)) is neutralized at load and a UnitScript adds flat BasePoints 24 + 1 = 25 to every effect of Advantage 804329 and its companions 801429 and 801700 except Quills extra targets 801429 Effect[1] (Ranger ADR 0050, superseding ADR 0042 relative scaling to match live Ascension logs). Precision Shot 572113 is raised by Advantage Hidden BASE 801429 Effect[0] (aura 108, MiscValue 0, BasePoints 39 + 1 = +40% per stack, mask (0, 8388608, 0)). With five stacks the damage factor is 1 + 5 x 0.40 = 3.0 without Sharpshooter and 1 + 5 x 0.65 = 4.25 with it: expected mean ratio 4.25 / 3.0 = 1.4167 (+41.67%). Under ADR 0042 relative scaling the factor was 1 + 5 x 0.50 = 3.5 (+16.67%). Non-critical hits of 572113 at the dummy 15 yd away; both arms hold five stacks set before every trial, Sharpshooter is learned for the treatment arm only."
     },
     {
       "spell": 572113,
@@ -21701,7 +21701,8 @@
       "metric": "spell_damage_count",
       "fields": {
         "spell": 570749,
-        "target": "dummy"
+        "target": "dummy",
+        "caster_entry": 50393
       },
       "before_expected": 0,
       "expected": 4,
@@ -21709,7 +21710,7 @@
       "wait_ms": 8000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Pecking 570737 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190), aura 42 on Pecking 570749 (SCHOOL_DAMAGE, TargetA 6 enemy target, EffectChainTarget[0] 3, DmgClass 2 melee, $570749x = 3). Chain: Spell::SearchChainTargets (Spell.cpp:2204-2300) takes a jump radius of 10 yd for DmgClass melee, keeps the targets in the front half-circle of the caster (the defensive War Falcon facing +x) and each jump takes the closest remaining candidate to the last target struck. The roll is forced with the ADR 0588 mutant (SPELLMOD_CHANCE_OF_SUCCESS +1000% on 570737; Aura::CalcProcChance applies the spell-mod owner of the aura caster, the summon's owner player), an effect claim, never a rate: peck_rate holds the 25%. Falcon Diving 807119 summons a defensive War Falcon 50393 (setup_only_after: the talent is learned at the start, the before phase summons nothing) and Quick Shot 572732 at the dummy (10 yd on +x) sends it onto dummy, facing +x toward the placed dummies at 11.5, 13.0 and 14.5 yd. Every Pecking strikes dummy at 10 yd, jumps to 11.5 yd and then to 13.0 yd (1.5 yd steps, nearest first); the 14.5 yd dummy is the fourth candidate inside the 10 yd jump radius and is never struck (read 0). The before phase has no falcon: 0 everywhere."
+      "observe_source": "Pecking 570737 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190), aura 42 on Pecking 570749 (SCHOOL_DAMAGE, TargetA 6 enemy target, EffectChainTarget[0] 3, DmgClass 2 melee, $570749x = 3). Chain: Spell::SearchChainTargets (Spell.cpp:2204-2300) takes a jump radius of 10 yd for DmgClass melee, keeps the targets in the front half-circle of the caster (the defensive War Falcon facing +x) and each jump takes the closest remaining candidate to the last target struck. The roll is forced with the ADR 0588 mutant (SPELLMOD_CHANCE_OF_SUCCESS +1000% on 570737; Aura::CalcProcChance applies the spell-mod owner of the aura caster, the summon's owner player), an effect claim, never a rate: peck_rate holds the 25%. Falcon Diving 807119 summons a defensive War Falcon 50393 (setup_only_after: the talent is learned at the start, the before phase summons nothing) and Quick Shot 572732 at the dummy (10 yd on +x) sends it onto dummy, facing +x toward the placed dummies at 11.5, 13.0 and 14.5 yd. Per Ranger ADR 0049, aura_ascension_ranger_pecking casts 570749 with originalCaster set to the attacking pet's GUID so damage is attributed to caster_entry 50393 (matching live logs) rather than the owner player. Every Pecking strikes dummy at 10 yd, jumps to 11.5 yd and then to 13.0 yd (1.5 yd steps, nearest first); the 14.5 yd dummy is the fourth candidate inside the 10 yd jump radius and is never struck (read 0). The before phase has no falcon: 0 everywhere."
     },
     {
       "spell": 705053,

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "name": "Mending Ward consumes all stacks into one heal using 806353 base 395",
+  "contract": "Mending Ward 806353 Effect[0] is SPELL_AURA_PROC_TRIGGER_SPELL_WITH_VALUE with BasePoints 394 + DieSides 1 (395), whereas triggered heal 806352 carries stale BasePoints 113 (114). On direct damage taken below 35% health, Mending Ward must consume all held stacks and cast a single combined 806352 heal equal to stacks * (395 + 0.25 * Stamina + 0.25 * parry rating), scaled by Templar class tuning 887007 (-20% healing -> ~351 at level 60 with 100 parry rating, versus ~126 with stale base 114) (ADR 1712). Reg's Test Aura 984954 suppresses spell crits. Arm 1 takes one Light of the Naaru 41394 hit with 1 stack of 806353; Arm 2 takes one hit with 3 stacks of 806353 and asserts spell_heal_count delta is 1 (not 3) and total heal is exactly 3x Arm 1.",
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "templar", "race": 1, "class": 19, "level": 60, "allow_regeneration": false }
+  ],
+  "creatures": [
+    { "id": "striker", "owner": "templar", "entry": 36, "level": 60, "health": 1000000, "distance": 3.0, "stationary": true, "spell_hit_bonus": 100 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "set_aura", "actor": "templar", "spell": 984954, "stacks": 1 },
+    { "action": "set_aura", "actor": "templar", "spell": 18063, "stacks": 1 },
+    { "action": "wait", "label": "Let combat rating aura settle", "ms": 500 },
+    { "action": "assert", "label": "SETUP: Increased Parry adds 100 parry rating", "actor": "templar", "metric": "combat_rating", "rating": 3, "equals": 100 },
+
+    { "action": "set_health", "actor": "templar", "value": 2000, "maximum": 20000 },
+    { "action": "set_aura", "actor": "templar", "spell": 806353, "stacks": 1 },
+    { "action": "snapshot", "actor": "templar", "metric": "spell_heal_count", "spell": 806352, "target": "templar", "save_as": "c1" },
+    { "action": "snapshot", "actor": "templar", "metric": "spell_heal_total", "spell": 806352, "target": "templar", "save_as": "h1" },
+    { "action": "cast", "actor": "striker", "spell": 41394, "target": "templar" },
+    { "action": "wait", "label": "Let 1-stack Mending Ward proc settle", "ms": 600 },
+    { "action": "assert", "label": "Arm 1: Mending Ward stacks consumed", "actor": "templar", "metric": "aura", "spell": 806353, "equals": 0 },
+    { "action": "assert", "label": "Arm 1: exactly one 806352 heal cast", "actor": "templar", "metric": "spell_heal_count", "spell": 806352, "target": "templar", "relative_to": "c1", "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: 1-stack heal uses 395 base plus Stamina and Parry under 887007 tuning (~351, not stale ~126)", "actor": "templar", "metric": "spell_heal_total", "spell": 806352, "target": "templar", "relative_to": "h1", "min": 340, "max": 365 },
+    { "action": "snapshot", "actor": "templar", "metric": "spell_heal_total", "spell": 806352, "target": "templar", "save_as": "after_arm1" },
+
+    { "action": "set_health", "actor": "templar", "value": 2000, "maximum": 20000 },
+    { "action": "set_aura", "actor": "templar", "spell": 806353, "stacks": 3 },
+    { "action": "snapshot", "actor": "templar", "metric": "spell_heal_count", "spell": 806352, "target": "templar", "save_as": "c3" },
+    { "action": "cast", "actor": "striker", "spell": 41394, "target": "templar" },
+    { "action": "wait", "label": "Let 3-stack Mending Ward proc settle", "ms": 600 },
+    { "action": "assert", "label": "Arm 2: all 3 Mending Ward stacks consumed", "actor": "templar", "metric": "aura", "spell": 806353, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: 3 stacks emit ONE combined 806352 heal", "actor": "templar", "metric": "spell_heal_count", "spell": 806352, "target": "templar", "relative_to": "c3", "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: 3-stack heal is 3x the 1-stack heal", "actor": "templar", "metric": "spell_heal_total", "spell": 806352, "target": "templar", "relative_to": "after_arm1", "ratio_to": "after_arm1", "min": 2.99, "max": 3.01 }
+  ]
+}

@@ -60,7 +60,8 @@ void ApplyContracts(SpellInfo* info)
     for (uint32 copy : PyromancerCopies)
         if (id == copy)
         {
-            info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
+            if (id != 520826)
+                info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
             info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
             info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
             info->AttributesCu |= SPELL_ATTR0_CU_IGNORE_ARMOR;
@@ -191,12 +192,15 @@ void ApplyContracts(SpellInfo* info)
         info->StackAmount = 5;
     if (id == 803712)
         info->StackAmount = 3;
-    if (id == 707480 || id == 704823 || id == 300956 || id == 301286)
+    if (id == 707480 || id == 704823 || id == 300956 || id == 301286 || id == 500166)
     {
         flag96 mask;
         for (uint32 root : {800792, 802174, 801915, 805500, 800818, 520019, 680369, 704278, 706854, 802791})
             if (SpellInfo const* spender = sSpellMgr->GetSpellInfo(root))
                 mask |= spender->SpellFamilyFlags;
+        if (id == 301286 || id == 500166)
+            if (SpellInfo const* pyroclasm = sSpellMgr->GetSpellInfo(520826))
+                mask |= pyroclasm->SpellFamilyFlags;
         info->Effects[0].SpellClassMask = mask;
         if (info->Effects[0].MiscValue == SPELLMOD_DAMAGE)
             mod(1, SPELL_AURA_ADD_PCT_MODIFIER, info->Effects[0].BasePoints + 1, SPELLMOD_DOT, mask);
@@ -399,7 +403,10 @@ class pyromancer_summoned_ember_spenders : public GlobalScript
             affectSpell->Id == 704823 && checkSpell->Id == 802791 && mod->op == SPELLMOD_CASTING_TIME;
         bool const arsonistFirestorm =
             affectSpell->Id == 301286 && checkSpell->Id == 803704 && mod->op == SPELLMOD_CRIT_DAMAGE_BONUS;
-        return !((spenderTalent && summonedSpender && amount) || firedUpFirestorm || arsonistFirestorm);
+        bool const pyromaniacFirestorm =
+            affectSpell->Id == 500166 && checkSpell->Id == 803704 && mod->op == SPELLMOD_CRITICAL_CHANCE;
+        return !((spenderTalent && summonedSpender && amount) || firedUpFirestorm || arsonistFirestorm ||
+                 pyromaniacFirestorm);
     }
 };
 }

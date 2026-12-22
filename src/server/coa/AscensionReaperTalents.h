@@ -5,9 +5,11 @@
 #include "Define.h"
 
 class Player;
+class Unit;
 bool HandleAscensionReaperResource(Player* player, uint32 spellId, int32 amount);
 void ApplyAscensionReaperSoulInfusionGained(Player* player);
 void ApplyAscensionReaperSoulInfusionSpent(Player* player);
+bool HasAscensionReaperSpectralReaperDagger(Unit const* unit);
 void AddSC_AscensionReaperTalents();
 
 #endif

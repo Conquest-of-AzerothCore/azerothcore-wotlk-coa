@@ -2,6 +2,7 @@
 #define MOD_COA_RAID_DIFFICULTY_WORLD_BOSS_INSTANCE_H
 
 #include "AscensionRaidReleasePolicy.h"
+#include "AscensionWorldBossLoot.h"
 #include "Chat.h"
 #include "Creature.h"
 #include "GameObject.h"
@@ -76,6 +77,8 @@ namespace coa_world_boss_instance
 
     inline void RewardKill(Player* player, InstanceSave* save, std::string const& sender)
     {
+        if (player->HasPendingBind())
+            return;
         if (save)
         {
             InstancePlayerBind* bind = sInstanceSaveMgr->PlayerGetBoundInstance(player->GetGUID(),
@@ -235,6 +238,7 @@ namespace coa_world_boss_instance
     inline void AddScripts(char const* altar, char const* leave, char const* death,
         Config const& config)
     {
+        AscensionWorldBossLoot::DropNoRelics(config.bossEntry);
         new go_altar(altar, config);
         new go_exit(leave, config);
         new boss_death(death, config);

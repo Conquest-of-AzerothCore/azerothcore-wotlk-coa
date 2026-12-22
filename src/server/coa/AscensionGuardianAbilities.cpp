@@ -88,6 +88,7 @@ class spell_ascension_guardian_ability : public SpellScript
 {
     PrepareSpellScript(spell_ascension_guardian_ability);
     uint32 _energy = 0;
+    bool _energyCaptured = false;
     uint32 _perilStacks = 0;
 
     bool Load() override
@@ -95,8 +96,11 @@ class spell_ascension_guardian_ability : public SpellScript
         return GetCaster()->IsPlayer() && GetCaster()->getClass() == CLASS_GUARDIAN;
     }
 
-    void Before()
+    void CaptureEnergy(SpellEffIndex)
     {
+        if (_energyCaptured)
+            return;
+        _energyCaptured = true;
         _energy = GetCaster()->GetPower(POWER_ENERGY);
     }
 
@@ -194,7 +198,7 @@ class spell_ascension_guardian_ability : public SpellScript
         if (!target->IsAlive() || GetHitDamage() <= 0)
             return;
         uint32 root = sSpellMgr->GetFirstSpellInChain(id);
-        if (player->HasAura(705341) && (root == 805150 || root == 800316 || root == 500463))
+        if (_energy && player->HasAura(705341) && (root == 805150 || root == 800316 || root == 500463))
             player->CastCustomSpell(705342, SPELLVALUE_BASE_POINT0, int32(std::min(_energy, 1000u) * 2), target,
                 TRIGGERED_FULL_MASK);
         if (AscensionGuardian::Pulverize(id) || id == 801776 || (id >= 501068 && id <= 501074) || id == 574340)
@@ -213,7 +217,8 @@ class spell_ascension_guardian_ability : public SpellScript
     void Register() override
     {
         OnCheckCast += SpellCheckCastFn(spell_ascension_guardian_ability::Check);
-        BeforeCast += SpellCastFn(spell_ascension_guardian_ability::Before);
+        OnEffectLaunch += SpellEffectFn(spell_ascension_guardian_ability::CaptureEnergy,
+            EFFECT_0, SPELL_EFFECT_ANY);
         AfterCast += SpellCastFn(spell_ascension_guardian_ability::After);
         AfterHit += SpellHitFn(spell_ascension_guardian_ability::Hit);
     }

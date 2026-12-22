@@ -527,7 +527,7 @@
       "spell": 555732,
       "target": "enemy",
       "relative_to": "first_rank_555732_count",
-      "equals": 2
+      "equals": 1
     },
     {
       "action": "snapshot",
@@ -673,7 +673,7 @@
       "spell": 555732,
       "target": "enemy",
       "relative_to": "highest_rank_555732_count",
-      "equals": 2
+      "equals": 1
     },
     {
       "action": "snapshot",
@@ -826,7 +826,7 @@
       "spell": 555732,
       "target": "enemy",
       "relative_to": "critical_555732_count",
-      "equals": 2
+      "equals": 1
     },
     {
       "action": "snapshot",
@@ -1239,5 +1239,5 @@
       "equals": 0
     }
   ],
-  "contract": "With the talent and Boon of the Bear, every Wildclaw hand adds one hit for 40% of its completed damage. Both ranks, critical hits, spell power, armor, talent removal, missing Boon and unrelated spells are controls. The repeated hit must not critically strike or reapply damage modifiers. Lower-rank casts explicitly unlearn higher weapon ranks first, then relearn the tested rank; the native cast path stays enabled. Rank fixtures remove the grant from all specs, including the tested lower rank, before relearning it to restore native active-rank selection."
+  "contract": "With the talent and Boon of the Bear, Wildclaw adds one hit for 40% of its completed main-hand damage (excluding off-hand 504240 per Ascension live logs). Both ranks, critical hits, spell power, armor, talent removal, missing Boon and unrelated spells are controls. The repeated hit must not critically strike or reapply damage or PvE/PvP Power modifiers. Lower-rank casts explicitly unlearn higher weapon ranks first, then relearn the tested rank; the native cast path stays enabled. Rank fixtures remove the grant from all specs, including the tested lower rank, before relearning it to restore native active-rank selection."
 }

@@ -6854,6 +6854,9 @@ bool Player::RewardHonor(Unit* uVictim, uint32 groupsize, int32 honor, bool awar
             if (GetTeamId() == victim->GetTeamId() && !sWorld->IsFFAPvPRealm())
                 return false;
 
+            if (IsInSameRaidWith(victim))
+                return false;
+
             uint8 k_level = GetLevel();
             uint8 k_grey = Acore::XP::GetGrayLevel(k_level);
             uint8 v_level = victim->GetLevel();
@@ -8070,7 +8073,9 @@ void Player::CastItemCombatSpell(Unit* target, WeaponAttackType attType, uint32 
             // weapons (Worldforged, Bloodforged copies) store 100 there, stock uses 101
             else if (chance >= 100.0f)
             {
-                chance = GetWeaponProcChance();
+                // every auto shot restarts the melee swing timers, which GetWeaponProcChance needs ready
+                chance = attType == RANGED_ATTACK ? GetAttackTime(RANGED_ATTACK) * 1.8f / 1000.0f :
+                    GetWeaponProcChance();
             }
 
             if (roll_chance_f(chance) && sScriptMgr->OnCastItemCombatSpell(this, target, spellInfo, item))
@@ -10735,6 +10740,10 @@ bool Player::IsAffectedBySpellmod(SpellInfo const* spellInfo, SpellModifier* mod
     if (mod->op == SPELLMOD_DURATION && spellInfo->GetDuration() == -1)
         return false;
 
+    // Ascension: Magical Surge hastens the wearer's own next spell; a pet's cast must not spend its charge
+    if (mod->spellId == 954172 && spell && spell->GetCaster() != this)
+        return false;
+
     return spellInfo->IsAffectedBySpellMod(mod);
 }
 
@@ -10828,9 +10837,13 @@ void Player::ApplySpellMod(uint32 spellId, SpellModOp op, T& basevalue, Spell* s
                 AuraAlsoModifiesCastingTime(mod->ownerAura))
                 return;
 
-            // xinef: those two mods should be multiplicative (Glyph of Renew); Ascension's damage-by-victim mods too
-            if (mod->op == SPELLMOD_DAMAGE || mod->op == SPELLMOD_DOT ||
-                mod->op == SPELLMOD_DAMAGE_VS_PLAYERS || mod->op == SPELLMOD_DAMAGE_VS_CREATURES)
+            // xinef: those two mods should be multiplicative (Glyph of Renew);
+            // Ascension's damage-by-victim mods too, except Chronomancer Ripple/Shatter Echo
+            bool const chronomancerAdditiveDamage = mod->op == SPELLMOD_DAMAGE && spellInfo->SpellFamilyName == 28 &&
+                (spellId == 806298 || sSpellMgr->GetFirstSpellInChain(spellId) == 804503);
+            if (!chronomancerAdditiveDamage &&
+                (mod->op == SPELLMOD_DAMAGE || mod->op == SPELLMOD_DOT ||
+                 mod->op == SPELLMOD_DAMAGE_VS_PLAYERS || mod->op == SPELLMOD_DAMAGE_VS_CREATURES))
                 totalmul *= CalculatePct(1.0f, 100.0f + mod->value);
             else
                 totalmul += CalculatePct(1.0f, mod->value);

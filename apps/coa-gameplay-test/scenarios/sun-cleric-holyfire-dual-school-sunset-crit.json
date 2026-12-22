@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "name": "Dual-school Holyfire receives Sunset Fire crit without double-counting multi-school crit auras (#ADR0046)",
+  "contract": [
+    "Unit::SpellDoneCritChance previously read only PLAYER_SPELL_CRIT_PERCENTAGE1 + GetFirstSchoolInMask(schoolMask),",
+    "so Holyfire spells (SchoolMask 6 = HOLY | FIRE: Radiant Flame 807058, Solar Flare 807175) missed Sunset's",
+    "Fire crit bonus (+20%, +24% with Holy Fervor 300323). Fix adds SPELL_AURA_MOD_SPELL_CRIT_CHANCE_SCHOOL auras",
+    "that touch non-first schools in schoolMask without touching the first school, so all-magic auras (23433,",
+    "MiscValue 126, +50%) are not double-counted."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "cleric", "race": 1, "class": 27, "level": 60 }
+  ],
+  "creatures": [
+    { "id": "dummy", "owner": "cleric", "entry": 36, "level": 60, "health": 1000000, "distance": 5, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "snapshot", "actor": "cleric", "metric": "spell_done_crit_chance", "spell": 807058, "target": "dummy", "save_as": "rf_base" },
+    { "action": "snapshot", "actor": "cleric", "metric": "spell_done_crit_chance", "spell": 807175, "target": "dummy", "save_as": "sf_base" },
+    { "action": "snapshot", "actor": "cleric", "metric": "spell_done_crit_chance", "spell": 554406, "target": "dummy", "save_as": "ds_base" },
+    { "action": "snapshot", "actor": "cleric", "metric": "spell_done_crit_chance", "spell": 572801, "target": "dummy", "save_as": "hb_base" },
+    { "action": "set_aura", "actor": "cleric", "spell": 500511, "stacks": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: Radiant Flame gains +20% crit from Sunset", "actor": "cleric", "metric": "spell_done_crit_chance", "spell": 807058, "target": "dummy", "relative_to": "rf_base", "min": 19.99, "max": 20.01 },
+    { "action": "assert", "label": "DISCRIMINATING: Solar Flare gains +20% crit from Sunset", "actor": "cleric", "metric": "spell_done_crit_chance", "spell": 807175, "target": "dummy", "relative_to": "sf_base", "min": 19.99, "max": 20.01 },
+    { "action": "assert", "label": "Control: pure Fire Dawnsear gains +20% crit from Sunset", "actor": "cleric", "metric": "spell_done_crit_chance", "spell": 554406, "target": "dummy", "relative_to": "ds_base", "min": 19.99, "max": 20.01 },
+    { "action": "assert", "label": "Control: pure Holy Horusath Blast gains 0% from Sunset", "actor": "cleric", "metric": "spell_done_crit_chance", "spell": 572801, "target": "dummy", "relative_to": "hb_base", "min": -0.01, "max": 0.01 },
+    { "action": "set_aura", "actor": "cleric", "spell": 500511, "stacks": 0 },
+    { "action": "learn", "actor": "cleric", "spell": 300323 },
+    { "action": "set_aura", "actor": "cleric", "spell": 500511, "stacks": 1 },
+    { "action": "assert", "label": "Radiant Flame gains +24% crit from Sunset with Holy Fervor", "actor": "cleric", "metric": "spell_done_crit_chance", "spell": 807058, "target": "dummy", "relative_to": "rf_base", "min": 23.99, "max": 24.01 },
+    { "action": "assert", "label": "Solar Flare gains +24% crit from Sunset with Holy Fervor", "actor": "cleric", "metric": "spell_done_crit_chance", "spell": 807175, "target": "dummy", "relative_to": "sf_base", "min": 23.99, "max": 24.01 },
+    { "action": "set_aura", "actor": "cleric", "spell": 23433, "stacks": 1 },
+    { "action": "assert", "label": "Non-double-count: all-magic +50% adds +50%, not +100% (total +74%)", "actor": "cleric", "metric": "spell_done_crit_chance", "spell": 807058, "target": "dummy", "relative_to": "rf_base", "min": 73.99, "max": 74.01 },
+    { "action": "assert", "label": "Non-double-count on Solar Flare (total +74%)", "actor": "cleric", "metric": "spell_done_crit_chance", "spell": 807175, "target": "dummy", "relative_to": "sf_base", "min": 73.99, "max": 74.01 },
+    { "action": "assert", "label": "Pure Holy gets +50% from all-magic aura", "actor": "cleric", "metric": "spell_done_crit_chance", "spell": 572801, "target": "dummy", "relative_to": "hb_base", "min": 49.99, "max": 50.01 }
+  ]
+}

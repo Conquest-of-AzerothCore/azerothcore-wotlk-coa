@@ -1,0 +1,2148 @@
+{
+  "schema": 1,
+  "name": "Necromancer Animation live parity: Study of Death Abomination scoping, Plague Horde per-cast AoE, Zombie Plague minion SP, Icecrown Scriptures owner-only",
+  "contract": [
+    "Verifies four Animation Necromancer live-parity fixes across isolated player actors (Necromancer ADR 0087): (1) Study of Death 704721 applies the +1000 ms bonus only to procs from an Abomination 50068 or Decaying Colossus 50115 itself, not to a Skeletal Rogue's 50078 Physical hits while an Abomination is active and shackled (0 Abomination damage, 24 bursts of Command: Skeletal Rogue 504318 over ~38 s landing 125..165 hits cut Unholy Frenzy 805029 by -75000..-50000 ms, rejecting the legacy 0.525 s/hit rule); (2) Plague Horde 802986 rolls at most once per AoE cast of Command: Bone Smash 505229 (22 casts hitting >= 140 targets across 10 dummies produce <= 10 procs of 807653 instead of ~23.2), while 2 ranged Skeletal Mages 50075 (2 Life Force each, 0 melee hits, >= 8 hits of Command spell 801513 across 4 casts) with Plague Horde 802986 forced to 100% via spell_mod_mutant (op 18, +1000%, released at the end) deterministically produce >= 8 procs of 807653, rejecting complete suppression of non-null procSpell procs; (3) Zombie Plague 504022 cast by minions scales from each minion's inherited 805015 spell power (Greater Zombie 503032 < Zombie 503031 < Plaguefather 50385 with +1000 owner SP, all well below legacy ~178); (4) Icecrown Scriptures 301325 boosts player Lichfrost 501978 by ~8% against Humanoid vs non-Humanoid while leaving Zombie 503031 Zombie Plague 504022 at unboosted inherited SP (~80, not ~87) on both."
+  ],
+  "timeout_ms": 240000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "sod_necro",
+      "race": 5,
+      "class": 23,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "ph_necro",
+      "race": 5,
+      "class": 23,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "zp_necro",
+      "race": 5,
+      "class": 23,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "ice_hum_necro",
+      "race": 5,
+      "class": 23,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "ice_mech_necro",
+      "race": 5,
+      "class": 23,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "ph_spell_necro",
+      "race": 5,
+      "class": 23,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "sod_enemy",
+      "owner": "sod_necro",
+      "entry": 299,
+      "level": 10,
+      "health": 50000000,
+      "dx": 1,
+      "dy": 14,
+      "stationary": true
+    },
+    {
+      "id": "sod_shackler",
+      "owner": "sod_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": -2,
+      "dy": -2,
+      "stationary": true
+    },
+    {
+      "id": "ph_d1",
+      "owner": "ph_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": -19.5,
+      "dy": 20.0,
+      "stationary": true
+    },
+    {
+      "id": "ph_d2",
+      "owner": "ph_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": -18.5,
+      "dy": 20.0,
+      "stationary": true
+    },
+    {
+      "id": "ph_d3",
+      "owner": "ph_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": -17.5,
+      "dy": 20.0,
+      "stationary": true
+    },
+    {
+      "id": "ph_d4",
+      "owner": "ph_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": -16.5,
+      "dy": 20.0,
+      "stationary": true
+    },
+    {
+      "id": "ph_d5",
+      "owner": "ph_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": -19.5,
+      "dy": 21.0,
+      "stationary": true
+    },
+    {
+      "id": "ph_d6",
+      "owner": "ph_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": -18.5,
+      "dy": 21.0,
+      "stationary": true
+    },
+    {
+      "id": "ph_d7",
+      "owner": "ph_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": -17.5,
+      "dy": 21.0,
+      "stationary": true
+    },
+    {
+      "id": "ph_d8",
+      "owner": "ph_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": -16.5,
+      "dy": 21.0,
+      "stationary": true
+    },
+    {
+      "id": "ph_d9",
+      "owner": "ph_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": -19.5,
+      "dy": 22.0,
+      "stationary": true
+    },
+    {
+      "id": "ph_d10",
+      "owner": "ph_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": -18.5,
+      "dy": 22.0,
+      "stationary": true
+    },
+    {
+      "id": "zp_dummy",
+      "owner": "zp_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": 22,
+      "dy": 19,
+      "stationary": true
+    },
+    {
+      "id": "ice_hum",
+      "owner": "ice_hum_necro",
+      "entry": 6,
+      "level": 60,
+      "health": 5000000,
+      "dx": -18,
+      "dy": -19,
+      "stationary": true
+    },
+    {
+      "id": "ice_mech",
+      "owner": "ice_mech_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": 22,
+      "dy": -19,
+      "stationary": true
+    },
+    {
+      "id": "ph_spell_dummy",
+      "owner": "ph_spell_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": 3,
+      "dy": -18,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "relocate",
+      "actor": "ph_necro",
+      "dx": -20,
+      "dy": 18
+    },
+    {
+      "action": "relocate",
+      "actor": "zp_necro",
+      "dx": 20,
+      "dy": 18
+    },
+    {
+      "action": "relocate",
+      "actor": "ice_hum_necro",
+      "dx": -20,
+      "dy": -18
+    },
+    {
+      "action": "relocate",
+      "actor": "ice_mech_necro",
+      "dx": 20,
+      "dy": -18
+    },
+    {
+      "action": "relocate",
+      "actor": "ph_spell_necro",
+      "dx": 0,
+      "dy": -18
+    },
+    {
+      "action": "wait",
+      "label": "Let spawns and scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "zp_necro",
+      "spell": 525380
+    },
+    {
+      "action": "learn",
+      "actor": "zp_necro",
+      "spell": 525379
+    },
+    {
+      "action": "learn",
+      "actor": "zp_necro",
+      "spell": 805048
+    },
+    {
+      "action": "set_aura",
+      "actor": "zp_necro",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "zp_necro",
+      "spell": 984954,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "zp_necro",
+      "spell": 10062,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "zp_necro",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "zp_necro",
+      "spell": 525380
+    },
+    {
+      "action": "assert",
+      "actor": "zp_necro",
+      "metric": "owned_creature_count",
+      "entry": 503032,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "zp_necro",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "zp_necro",
+      "spell": 525379
+    },
+    {
+      "action": "assert",
+      "actor": "zp_necro",
+      "metric": "owned_creature_count",
+      "entry": 503031,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "zp_necro",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "zp_necro",
+      "spell": 805048
+    },
+    {
+      "action": "assert",
+      "actor": "zp_necro",
+      "metric": "owned_creature_count",
+      "entry": 50385,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "attack",
+      "actor": "zp_necro",
+      "target": "zp_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "ZP: Greater Zombie emits 504022",
+      "actor": "zp_necro",
+      "metric": "spell_damage_count",
+      "spell": 504022,
+      "caster_entry": 503032,
+      "target": "zp_dummy",
+      "min": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "ZP: Zombie emits 504022",
+      "actor": "zp_necro",
+      "metric": "spell_damage_count",
+      "spell": 504022,
+      "caster_entry": 503031,
+      "target": "zp_dummy",
+      "min": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "ZP: Plaguefather emits 504022",
+      "actor": "zp_necro",
+      "metric": "spell_damage_count",
+      "spell": 504022,
+      "caster_entry": 50385,
+      "target": "zp_dummy",
+      "min": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "ZP: Greater Zombie scales from 0.55x inherited SP (~90, not ~178)",
+      "actor": "zp_necro",
+      "metric": "spell_damage_min",
+      "spell": 504022,
+      "caster_entry": 503032,
+      "target": "zp_dummy",
+      "min": 82,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "ZP: Zombie scales from 1.00x inherited SP (~100, not ~178)",
+      "actor": "zp_necro",
+      "metric": "spell_damage_min",
+      "spell": 504022,
+      "caster_entry": 503031,
+      "target": "zp_dummy",
+      "min": 92,
+      "max": 110
+    },
+    {
+      "action": "assert",
+      "label": "ZP: Plaguefather scales from 2.15x inherited SP (~126, not ~178)",
+      "actor": "zp_necro",
+      "metric": "spell_damage_min",
+      "spell": 504022,
+      "caster_entry": 50385,
+      "target": "zp_dummy",
+      "min": 116,
+      "max": 138
+    },
+    {
+      "action": "stop_attack",
+      "actor": "zp_necro"
+    },
+    {
+      "action": "learn",
+      "actor": "ice_hum_necro",
+      "spell": 301325
+    },
+    {
+      "action": "learn",
+      "actor": "ice_hum_necro",
+      "spell": 501978
+    },
+    {
+      "action": "learn",
+      "actor": "ice_hum_necro",
+      "spell": 525379
+    },
+    {
+      "action": "set_aura",
+      "actor": "ice_hum_necro",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ice_hum_necro",
+      "spell": 984954,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -1000
+    },
+    {
+      "action": "learn",
+      "actor": "ice_mech_necro",
+      "spell": 301325
+    },
+    {
+      "action": "learn",
+      "actor": "ice_mech_necro",
+      "spell": 501978
+    },
+    {
+      "action": "learn",
+      "actor": "ice_mech_necro",
+      "spell": 525379
+    },
+    {
+      "action": "set_aura",
+      "actor": "ice_mech_necro",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ice_mech_necro",
+      "spell": 984954,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -1000
+    },
+    {
+      "action": "set_power",
+      "actor": "ice_hum_necro",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "ice_hum_necro",
+      "spell": 501978,
+      "target": "ice_hum"
+    },
+    {
+      "action": "set_power",
+      "actor": "ice_mech_necro",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "ice_mech_necro",
+      "spell": 501978,
+      "target": "ice_mech"
+    },
+    {
+      "action": "assert",
+      "actor": "ice_hum_necro",
+      "metric": "spell_damage_count",
+      "spell": 501978,
+      "target": "ice_hum",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "ice_mech_necro",
+      "metric": "spell_damage_count",
+      "spell": 501978,
+      "target": "ice_mech",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ice_hum_necro",
+      "spell": 501978
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ice_mech_necro",
+      "spell": 501978
+    },
+    {
+      "action": "set_power",
+      "actor": "ice_hum_necro",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "ice_hum_necro",
+      "spell": 501978,
+      "target": "ice_hum"
+    },
+    {
+      "action": "set_power",
+      "actor": "ice_mech_necro",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "ice_mech_necro",
+      "spell": 501978,
+      "target": "ice_mech"
+    },
+    {
+      "action": "assert",
+      "actor": "ice_hum_necro",
+      "metric": "spell_damage_count",
+      "spell": 501978,
+      "target": "ice_hum",
+      "equals": 2,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "ice_mech_necro",
+      "metric": "spell_damage_count",
+      "spell": 501978,
+      "target": "ice_mech",
+      "equals": 2,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ice_hum_necro",
+      "spell": 501978
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ice_mech_necro",
+      "spell": 501978
+    },
+    {
+      "action": "set_power",
+      "actor": "ice_hum_necro",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "ice_hum_necro",
+      "spell": 501978,
+      "target": "ice_hum"
+    },
+    {
+      "action": "set_power",
+      "actor": "ice_mech_necro",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "ice_mech_necro",
+      "spell": 501978,
+      "target": "ice_mech"
+    },
+    {
+      "action": "assert",
+      "actor": "ice_hum_necro",
+      "metric": "spell_damage_count",
+      "spell": 501978,
+      "target": "ice_hum",
+      "equals": 3,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "ice_mech_necro",
+      "metric": "spell_damage_count",
+      "spell": 501978,
+      "target": "ice_mech",
+      "equals": 3,
+      "within_ms": 4000
+    },
+    {
+      "action": "snapshot",
+      "actor": "ice_mech_necro",
+      "metric": "spell_damage_total",
+      "spell": 501978,
+      "target": "ice_mech",
+      "save_as": "lf_mech"
+    },
+    {
+      "action": "assert",
+      "label": "ICE CONTROL: player Lichfrost gets +8% vs Humanoid",
+      "actor": "ice_hum_necro",
+      "metric": "spell_damage_total",
+      "spell": 501978,
+      "target": "ice_hum",
+      "ratio_to": "lf_mech",
+      "min": 1.04,
+      "max": 1.12
+    },
+    {
+      "action": "set_power",
+      "actor": "ice_hum_necro",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "ice_hum_necro",
+      "spell": 525379
+    },
+    {
+      "action": "set_power",
+      "actor": "ice_mech_necro",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "ice_mech_necro",
+      "spell": 525379
+    },
+    {
+      "action": "assert",
+      "actor": "ice_hum_necro",
+      "metric": "spell_damage_count",
+      "spell": 504022,
+      "caster_entry": 503031,
+      "target": "ice_hum",
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "actor": "ice_mech_necro",
+      "metric": "spell_damage_count",
+      "spell": 504022,
+      "caster_entry": 503031,
+      "target": "ice_mech",
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "ICE CONTROL: non-Humanoid minion Zombie Plague stays at unboosted inherited SP (~80, not ~87)",
+      "actor": "ice_mech_necro",
+      "metric": "spell_damage_min",
+      "spell": 504022,
+      "caster_entry": 503031,
+      "target": "ice_mech",
+      "min": 76,
+      "max": 83
+    },
+    {
+      "action": "assert",
+      "label": "ICE: minion Zombie Plague vs Humanoid ignores Icecrown Scriptures (~80, not ~87)",
+      "actor": "ice_hum_necro",
+      "metric": "spell_damage_max",
+      "spell": 504022,
+      "caster_entry": 503031,
+      "target": "ice_hum",
+      "min": 76,
+      "max": 83
+    },
+    {
+      "action": "learn",
+      "actor": "ph_necro",
+      "spell": 92123
+    },
+    {
+      "action": "learn",
+      "actor": "ph_necro",
+      "spell": 500989
+    },
+    {
+      "action": "learn",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "learn",
+      "actor": "ph_necro",
+      "spell": 802986
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 500989
+    },
+    {
+      "action": "assert",
+      "actor": "ph_necro",
+      "metric": "owned_creature_count",
+      "entry": 50115,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_necro",
+      "spell": 504868,
+      "target": "ph_d6"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "PH SETUP: Bone Smash hit >= 140 targets across 22 casts",
+      "actor": "ph_necro",
+      "metric": "spell_damage_count",
+      "spell": 505229,
+      "caster_entry": 50115,
+      "min": 140
+    },
+    {
+      "action": "assert",
+      "label": "PH: Plague Horde rolls at most once per AoE cast (<= 10 procs, not ~23.2)",
+      "actor": "ph_necro",
+      "metric": "spell_go_count",
+      "spell": 807653,
+      "entry": 50115,
+      "max": 10
+    },
+    {
+      "action": "learn",
+      "actor": "ph_spell_necro",
+      "spell": 92123
+    },
+    {
+      "action": "learn",
+      "actor": "ph_spell_necro",
+      "spell": 680283
+    },
+    {
+      "action": "learn",
+      "actor": "ph_spell_necro",
+      "spell": 500331
+    },
+    {
+      "action": "learn",
+      "actor": "ph_spell_necro",
+      "spell": 504868
+    },
+    {
+      "action": "learn",
+      "actor": "ph_spell_necro",
+      "spell": 802986
+    },
+    {
+      "action": "set_aura",
+      "actor": "ph_spell_necro",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "spell_mod_mutant",
+      "label": "Force Plague Horde 10% -> 100% for deterministic spell-proc control",
+      "actor": "ph_spell_necro",
+      "spell": 802986,
+      "op": 18,
+      "percent": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "ph_spell_necro",
+      "metric": "spell_mod_mutants",
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_spell_necro",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "ph_spell_necro",
+      "spell": 500331
+    },
+    {
+      "action": "assert",
+      "actor": "ph_spell_necro",
+      "metric": "owned_creature_count",
+      "entry": 50075,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_spell_necro",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "ph_spell_necro",
+      "spell": 500331
+    },
+    {
+      "action": "assert",
+      "actor": "ph_spell_necro",
+      "metric": "owned_creature_count",
+      "entry": 50075,
+      "equals": 2,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_spell_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_spell_necro",
+      "spell": 504868,
+      "target": "ph_spell_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_spell_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_spell_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_spell_necro",
+      "spell": 504868,
+      "target": "ph_spell_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_spell_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_spell_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_spell_necro",
+      "spell": 504868,
+      "target": "ph_spell_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ph_spell_necro",
+      "spell": 504868
+    },
+    {
+      "action": "set_power",
+      "actor": "ph_spell_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "ph_spell_necro",
+      "spell": 504868,
+      "target": "ph_spell_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "PH SPELL SETUP: Skeletal Mages dealt zero melee hits",
+      "actor": "ph_spell_necro",
+      "metric": "pet_melee_hits",
+      "entry": 50075,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "PH SPELL SETUP: Skeletal Mages landed >= 8 Command spell hits (801513)",
+      "actor": "ph_spell_necro",
+      "metric": "spell_damage_count",
+      "spell": 801513,
+      "caster_entry": 50075,
+      "target": "ph_spell_dummy",
+      "min": 8
+    },
+    {
+      "action": "assert",
+      "label": "PH SPELL CONTROL: forced Plague Horde procs deterministically on non-null procSpell casts (>= 8 procs)",
+      "actor": "ph_spell_necro",
+      "metric": "spell_go_count",
+      "spell": 807653,
+      "entry": 50075,
+      "min": 8
+    },
+    {
+      "action": "set_aura",
+      "actor": "ph_spell_necro",
+      "spell": 100523,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "PH SPELL SETUP: forced roll released",
+      "actor": "ph_spell_necro",
+      "metric": "spell_mod_mutants",
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "sod_necro",
+      "spell": 92123
+    },
+    {
+      "action": "learn",
+      "actor": "sod_necro",
+      "spell": 680283
+    },
+    {
+      "action": "learn",
+      "actor": "sod_necro",
+      "spell": 500335
+    },
+    {
+      "action": "learn",
+      "actor": "sod_necro",
+      "spell": 500969
+    },
+    {
+      "action": "learn",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "learn",
+      "actor": "sod_necro",
+      "spell": 805029
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 500335
+    },
+    {
+      "action": "assert",
+      "actor": "sod_necro",
+      "metric": "owned_creature_count",
+      "entry": 50068,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 500969
+    },
+    {
+      "action": "assert",
+      "actor": "sod_necro",
+      "metric": "owned_creature_count",
+      "entry": 50078,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "label": "Shackle the Abomination so only the Skeletal Rogue attacks",
+      "actor": "sod_shackler",
+      "spell": 10955,
+      "target_owner": "sod_necro",
+      "target_owned_entry": 50068,
+      "triggered": true
+    },
+    {
+      "action": "set_health",
+      "actor": "sod_enemy",
+      "value": 15000000
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 805029
+    },
+    {
+      "action": "assert",
+      "actor": "sod_necro",
+      "metric": "cooldown_ms",
+      "spell": 805029,
+      "min": 175000,
+      "within_ms": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "sod_necro",
+      "spell": 704721
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "snapshot",
+      "actor": "sod_necro",
+      "metric": "cooldown_ms",
+      "spell": 805029,
+      "save_as": "cd_sod"
+    },
+    {
+      "action": "snapshot",
+      "actor": "sod_necro",
+      "metric": "game_time_ms",
+      "save_as": "t_sod"
+    },
+    {
+      "action": "snapshot",
+      "actor": "sod_necro",
+      "metric": "pet_melee_hits",
+      "entry": 50078,
+      "save_as": "hits_sod0"
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sod_necro",
+      "spell": 504318
+    },
+    {
+      "action": "set_power",
+      "actor": "sod_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sod_necro",
+      "spell": 504318,
+      "target": "sod_enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SOD SETUP: Abomination remains alive",
+      "actor": "sod_necro",
+      "metric": "owned_creature_count",
+      "entry": 50068,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SOD SETUP: Abomination dealt zero damage",
+      "actor": "sod_necro",
+      "metric": "owned_creature_damage_count",
+      "entry": 50068,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SOD SETUP: elapsed game time stays near 38 s",
+      "actor": "sod_necro",
+      "metric": "game_time_ms",
+      "relative_to": "t_sod",
+      "min": 36000,
+      "max": 40500
+    },
+    {
+      "action": "assert",
+      "label": "SOD SETUP: Skeletal Rogue landed 125..165 Physical hits",
+      "actor": "sod_necro",
+      "metric": "pet_melee_hits",
+      "entry": 50078,
+      "relative_to": "hits_sod0",
+      "min": 125,
+      "max": 165
+    },
+    {
+      "action": "assert",
+      "label": "SOD: Abomination +1s bonus does not apply to Skeletal Rogue hits (matches 0.175 s/hit, rejects 0.525 s/hit)",
+      "actor": "sod_necro",
+      "metric": "cooldown_ms",
+      "spell": 805029,
+      "relative_to": "cd_sod",
+      "min": -75000,
+      "max": -50000
+    }
+  ]
+}

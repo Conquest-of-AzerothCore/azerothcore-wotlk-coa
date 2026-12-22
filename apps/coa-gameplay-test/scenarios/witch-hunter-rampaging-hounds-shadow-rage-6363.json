@@ -2,12 +2,11 @@
   "schema": 1,
   "name": "Rampaging Hounds cleave hits roll Shadow Rage on the cleaved enemy (#6363)",
   "contract": [
-    "Rampaging Frenzy 562027 makes the Shadow Hound's auto attacks strike 1 additional nearby enemy, and Shadow Rage",
-    "804192 gives auto attacks a 50% chance to deal additional Shadow damage through 567570. The cleave strike is",
-    "part of that auto attack, so the cleaved enemy also rolls Shadow Rage. Cleave strikes are logged with the hound",
-    "as caster and Shadow Rage procs with the Witch Hunter as caster, which separates the two 567570 events. Three",
-    "Shadowblasts keep Shadow Rage up for about fifteen hound swings; at 50% per swing the chance of no proc on the",
-    "cleaved enemy is about 0.003%."
+    "Rampaging Frenzy 562027 makes the Shadow Hound's auto attacks strike 1 additional nearby enemy via Physical",
+    "cleave 562030, and Shadow Rage 804192 gives auto attacks a 50% chance to deal additional Shadow damage",
+    "through 567570 (now attributed to the hound). The cleave strike is part of that auto attack, so the cleaved",
+    "enemy also rolls Shadow Rage. Three Shadowblasts keep Shadow Rage up for about fifteen hound swings; at 50%",
+    "per swing the chance of no proc on the cleaved enemy is about 0.003%."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -134,7 +133,7 @@
       "action": "assert",
       "actor": "hunter",
       "metric": "spell_damage_count",
-      "spell": 567570,
+      "spell": 562030,
       "target": "cleaved",
       "pet": true,
       "min": 1,
@@ -182,6 +181,7 @@
       "actor": "hunter",
       "metric": "spell_damage_count",
       "spell": 567570,
+      "pet": true,
       "target": "primary",
       "min": 1,
       "label": "Shadow Rage procs on the hound's primary target"
@@ -191,6 +191,7 @@
       "actor": "hunter",
       "metric": "spell_damage_count",
       "spell": 567570,
+      "pet": true,
       "target": "cleaved",
       "min": 1,
       "label": "Shadow Rage procs on the enemy struck by the cleave"

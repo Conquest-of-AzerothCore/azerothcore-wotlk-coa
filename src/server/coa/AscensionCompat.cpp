@@ -1159,7 +1159,8 @@ public:
           allowedBaselineSpells.contains(spellId) ||
           cls->baselineProficiencies.contains(spellId) ||
           cls->unresolvedTrainerSpells.contains(spellId) ||
-          allowedClassSpells.contains(spellId))
+          allowedClassSpells.contains(spellId) ||
+          IsAutoGrantedPvEInterruptSpell(player->getClass(), activeSpec, spellId))
         return true;
 
       uint32 const root = sSpellMgr->GetFirstSpellInChain(spellId);
@@ -1272,6 +1273,7 @@ public:
         }
 
     ReconcileRunemasterFists(player, activeSpec);
+    ReconcilePvEInterruptGrants(player, activeSpec);
     if (ActiveBatch* active = ActiveBatchFor(player))
       active->fistsDirty = false;
     learned += SynchronizeAutomaticTalents(player, activeSpec);
@@ -2085,8 +2087,38 @@ public:
             slot.ClassId == player->getClass();
     }
 
+    static bool IsAutoGrantedPvEInterruptSpell(uint8 classId, uint32 specializationId, uint32 spellId)
+    {
+        switch (classId)
+        {
+            case CLASS_STARCALLER:
+                return spellId == 805432 &&
+                    (specializationId == 43 || specializationId == 44 || specializationId == 100);
+            case CLASS_WILDWALKER:
+                return spellId == 500615 && (specializationId == 58 || specializationId == 60);
+            case CLASS_SON_OF_ARUGAL:
+                return spellId == 806099 &&
+                    (specializationId == 25 || specializationId == 27 || specializationId == 99);
+            default:
+                return false;
+        }
+    }
+
+    static bool IsAutoGrantedPvEInterruptEntry(Player const* player, uint32 entryId)
+    {
+        if (!player)
+            return false;
+        uint32 const activeSpec = Instance().GetActiveSpecialization(player);
+        return (player->getClass() == CLASS_WILDWALKER && entryId == 6267 &&
+                (activeSpec == 58 || activeSpec == 60)) ||
+            (player->getClass() == CLASS_SON_OF_ARUGAL && entryId == 29628 &&
+                (activeSpec == 25 || activeSpec == 27 || activeSpec == 99));
+    }
+
     static uint32 KnownRank(Player const* player, AscensionCompatData::CoATalentEntry const& entry)
     {
+        if (IsAutoGrantedPvEInterruptEntry(player, entry.EntryId))
+            return 0;
         uint32 const learned = AscensionCoATalentState::KnownRank(entry, SpellbookOf(player));
         if (!learned || !SharedPaidEntries().contains(entry.EntryId))
             return learned;
@@ -2444,12 +2476,16 @@ public:
     ProgressionBatchScope batch(*this, player, true);
     uint32 removed = 0;
     for (AscensionCompatData::CoATalentEntry const* entry : cls->paidTalents)
+    {
+      if (IsAutoGrantedPvEInterruptEntry(player, entry->EntryId))
+        continue;
       for (uint32 spellId : entry->SpellIds)
         if (spellId && player->HasSpell(spellId))
         {
           player->removeSpell(spellId, SPEC_MASK_ALL, false);
           ++removed;
         }
+    }
 
     RemoveOrphanedAutomaticTalents(player, GetActiveSpecialization(player));
     batch.Flush();
@@ -3358,6 +3394,7 @@ public:
       for (uint32 spellId : entry->SpellIds)
       {
         if (!spellId || (keepSpells && keepSpells->contains(spellId)) ||
+            IsAutoGrantedPvEInterruptSpell(player->getClass(), specializationId, spellId) ||
             !visitedSpellIds.insert(spellId).second ||
             !player->HasSpell(spellId))
           continue;
@@ -3901,6 +3938,43 @@ public:
             player->removeSpell(92153, player->GetActiveSpecMask(), false);
     }
 
+    static void ReconcilePvEInterruptGrants(Player* player, uint32 activeSpec)
+    {
+        if (!player || !activeSpec || player->GetLevel() < 10 ||
+            AscensionWildcard::IsWildcardHero(player) || AscensionFreepick::HasFreepickBuild(player))
+            return;
+        switch (player->getClass())
+        {
+            case CLASS_STARCALLER:
+                if (activeSpec == 43 || activeSpec == 44 || activeSpec == 100)
+                {
+                    if (!player->HasSpell(805432) && sSpellMgr->GetSpellInfo(805432))
+                        player->learnSpell(805432, false);
+                }
+                else if (activeSpec == 45 && player->HasSpell(805432))
+                    player->removeSpell(805432, SPEC_MASK_ALL, false);
+                break;
+            case CLASS_WILDWALKER:
+                if (activeSpec == 58 || activeSpec == 60)
+                {
+                    if (!player->HasSpell(500615) && sSpellMgr->GetSpellInfo(500615))
+                        player->learnSpell(500615, false);
+                }
+                else if (activeSpec == 59 && player->HasSpell(500615))
+                    player->removeSpell(500615, SPEC_MASK_ALL, false);
+                break;
+            case CLASS_SON_OF_ARUGAL:
+                if (activeSpec == 25 || activeSpec == 27 || activeSpec == 99)
+                {
+                    if (!player->HasSpell(806099) && sSpellMgr->GetSpellInfo(806099))
+                        player->learnSpell(806099, false);
+                }
+                break;
+            default:
+                break;
+        }
+    }
+
 private:
     static ActiveBatch*& ActiveBatchSlot()
     {
@@ -4201,6 +4275,7 @@ inline uint32 AscensionClassService::ProgressionBatchScope::Flush()
         _batch->fistsDirty = false;
         ReconcileRunemasterFists(_player, activeSpec);
     }
+    ReconcilePvEInterruptGrants(_player, activeSpec);
     if (_batch->echoesDirty)
     {
         _batch->echoesDirty = false;
@@ -11749,8 +11824,9 @@ public:
     {
         if (ascensionCompatConfig.GetConfigValue<bool>(AscensionCompatConfig::ENABLED))
         {
-            AscensionClassService::ReconcileRunemasterFists(player,
-                AscensionClassService::Instance().GetActiveSpecialization(player));
+            uint32 const activeSpec = AscensionClassService::Instance().GetActiveSpecialization(player);
+            AscensionClassService::ReconcileRunemasterFists(player, activeSpec);
+            AscensionClassService::ReconcilePvEInterruptGrants(player, activeSpec);
             AscensionClassService::Instance().SynchronizeTaughtAbilities(player);
             AscensionClassService::Instance().SynchronizeTalentReplacements(player);
             RemoveAscensionPrimalistWeapons(player);

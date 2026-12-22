@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "name": "Skulltaker ranks no longer point at a missing next rank (#16500)",
+  "contract": [
+    "Issues #16500 and #10748. SkillLineAbility rows 86272 (Skulltaker rank 1, 800168), 49969 (rank 8, 803899) and",
+    "49970 (rank 9, 803900) name spell 805665 as the superseding rank, which Spell.dbc does not contain; ranks 2-7",
+    "carry 0. The rows are corrected in skilllineability_dbc and published to the client through",
+    "coa_client_skill_line_ability, so learning a rank streams SMSG_PATCH_SKILL_LINE_ABILITY (2356) with field 8",
+    "(superseding spell) at 0 and the Defiance line kept. The client's own trainer redraw is outside the harness.",
+    "Skulltaker costs rage, so lower ranks go inactive; Player::SendUnlearnSpells skipped them while the link was set,",
+    "so SMSG_SEND_UNLEARN_SPELLS (1054) was never sent for rank 9."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "knight",
+      "race": 1,
+      "class": 17,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "learn",
+      "actor": "knight",
+      "spell": 800168,
+      "label": "learn Skulltaker rank 1"
+    },
+    {
+      "action": "assert",
+      "actor": "knight",
+      "metric": "skill_line_ability",
+      "spell": 800168,
+      "equals": 64,
+      "within_ms": 5000,
+      "label": "rank 1 keeps its Defiance line"
+    },
+    {
+      "action": "assert",
+      "actor": "knight",
+      "metric": "server_packet_u32",
+      "opcode": 2356,
+      "row": 86272,
+      "index": 8,
+      "equals": 0,
+      "within_ms": 5000,
+      "label": "rank 1 no longer names a missing next rank"
+    },
+    {
+      "action": "learn",
+      "actor": "knight",
+      "spell": 803899,
+      "label": "learn Skulltaker rank 8"
+    },
+    {
+      "action": "assert",
+      "actor": "knight",
+      "metric": "server_packet_u32",
+      "opcode": 2356,
+      "row": 49969,
+      "index": 8,
+      "equals": 0,
+      "within_ms": 5000,
+      "label": "rank 8 no longer names a missing next rank"
+    },
+    {
+      "action": "snapshot",
+      "actor": "knight",
+      "metric": "server_packets",
+      "opcode": 1054,
+      "save_as": "unlearn_packets",
+      "label": "count SMSG_SEND_UNLEARN_SPELLS before rank 9"
+    },
+    {
+      "action": "learn",
+      "actor": "knight",
+      "spell": 803900,
+      "label": "learn Skulltaker rank 9"
+    },
+    {
+      "action": "assert",
+      "actor": "knight",
+      "metric": "server_packets",
+      "opcode": 1054,
+      "relative_to": "unlearn_packets",
+      "min": 1,
+      "within_ms": 5000,
+      "label": "learning rank 9 tells the client that the lower ranks are superseded"
+    },
+    {
+      "action": "assert",
+      "actor": "knight",
+      "metric": "server_packet_u32",
+      "opcode": 2356,
+      "row": 49970,
+      "index": 8,
+      "equals": 0,
+      "within_ms": 5000,
+      "label": "rank 9 no longer names a missing next rank"
+    }
+  ]
+}

@@ -33,7 +33,14 @@ constexpr uint32 SPELL_HARVESTING_GROUNDS = 705413;
 constexpr uint32 SPELL_HARVESTING_GROUNDS_PULL = 707231;
 constexpr uint32 SPELL_HARVESTING_GROUNDS_SLOW = 707591;
 constexpr uint32 NPC_HARVESTING_GROUNDS = 300662;
-constexpr uint32 SPELL_LIMBO = 800845;
+constexpr uint32 SPELL_REAPER_PASSIVE = 805684;
+constexpr uint32 SPELL_SOUL_FRAGMENT = 805077;
+constexpr uint32 SPELL_ANIMA_AMBUSH = 705425;
+constexpr uint32 SPELL_SOULROT_MURDER_BONUS = 807085;
+constexpr uint32 SPELL_SPECTRAL_SWEEP = 500486;
+constexpr uint32 SPELL_SCYTHE_SWEEP = 500489;
+constexpr uint32 SPELL_SPECTRAL_SMASH = 500492;
+constexpr std::array<uint32, 6> ResolvedHealSpells = {500522, 504306, 504565, 520419, 807420, 807545};
 constexpr uint32 SPELL_SINISTER_LITANY = 805185;
 constexpr uint32 SPELL_RELIQUARY_SOUL_BOLT = 500627;
 constexpr std::array<uint32, 3> ReliquaryProjectiles = {500635, 500636, 500637};
@@ -43,6 +50,7 @@ constexpr uint32 SPELL_DECIMATE = 500523;
 constexpr uint32 SPELL_WRAITHBLADE = 805258;
 constexpr uint32 SPELL_GHOST_FORM = 561083;
 constexpr std::array<uint32, 3> BattlegroundFlagAuras = {23333, 23335, 34976};
+constexpr std::array<uint32, 4> GhastlyScreechRanks = {806146, 807719, 807720, 807721};
 
 class reaper_spell_contracts : public GlobalScript
 {
@@ -54,6 +62,13 @@ public:
     {
         if (!info || info->SpellFamilyName != 36)
             return;
+
+        if (std::find(GhastlyScreechRanks.begin(), GhastlyScreechRanks.end(), info->Id) != GhastlyScreechRanks.end() &&
+            info->Mechanic == MECHANIC_SILENCE &&
+            info->Effects[EFFECT_0].Effect == SPELL_EFFECT_INTERRUPT_CAST &&
+            info->Effects[EFFECT_0].Mechanic == MECHANIC_INTERRUPT &&
+            info->Effects[EFFECT_1].Mechanic == MECHANIC_SILENCE)
+            info->Mechanic = MECHANIC_NONE;
 
         if (sSpellMgr->GetFirstSpellInChain(info->Id) == SPELL_WRAITHBLADE)
             info->AscensionIgnoreAbsorbAndResistance = true;
@@ -78,8 +93,67 @@ public:
             info->Effects[EFFECT_0].Effect == SPELL_EFFECT_SCHOOL_DAMAGE)
         {
             info->AscensionInheritsResolvedAmount = true;
-            info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
+            info->AscensionInheritsPowerScaling = true;
+            info->AttributesEx |= SPELL_ATTR1_NO_REFLECTION;
+            info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
+            info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS | SPELL_ATTR3_SUPPRESS_CASTER_PROCS;
+            info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
+            info->AttributesEx5 |= SPELL_ATTR5_NO_PARTIAL_RESISTS;
+            info->AttributesEx7 |= SPELL_ATTR7_NO_ATTACK_MISS | SPELL_ATTR7_NO_ATTACK_DODGE |
+                SPELL_ATTR7_NO_ATTACK_PARRY;
         }
+
+        if (info->Id == SPELL_ANIMA_AMBUSH &&
+            info->Effects[EFFECT_0].IsAura(SPELL_AURA_PERIODIC_DAMAGE))
+        {
+            info->AscensionInheritsResolvedAmount = true;
+            info->AscensionInheritsPowerScaling = true;
+            info->AttributesEx |= SPELL_ATTR1_NO_REFLECTION;
+            info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
+            info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS | SPELL_ATTR3_SUPPRESS_CASTER_PROCS;
+            info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
+            info->AttributesEx5 |= SPELL_ATTR5_NO_PARTIAL_RESISTS;
+            info->AttributesEx7 |= SPELL_ATTR7_NO_ATTACK_MISS | SPELL_ATTR7_NO_ATTACK_DODGE |
+                SPELL_ATTR7_NO_ATTACK_PARRY;
+        }
+
+        if (info->Id == SPELL_SOULROT_MURDER_BONUS &&
+            info->Effects[EFFECT_0].Effect == SPELL_EFFECT_SCHOOL_DAMAGE)
+        {
+            info->AscensionInheritsResolvedAmount = true;
+            info->AscensionInheritsPowerScaling = true;
+            info->AttributesEx |= SPELL_ATTR1_NO_REFLECTION;
+            info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
+            info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS | SPELL_ATTR3_SUPPRESS_CASTER_PROCS;
+            info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
+            info->AttributesEx5 |= SPELL_ATTR5_NO_PARTIAL_RESISTS;
+            info->AttributesEx7 |= SPELL_ATTR7_NO_ATTACK_MISS | SPELL_ATTR7_NO_ATTACK_DODGE |
+                SPELL_ATTR7_NO_ATTACK_PARRY;
+        }
+
+        if (info->Id == SPELL_SOULROT_MURDER_BONUS &&
+            info->Effects[EFFECT_1].Effect == SPELL_EFFECT_TRIGGER_SPELL &&
+            info->Effects[EFFECT_1].TriggerSpell == SPELL_SOUL_FRAGMENT)
+        {
+            info->Effects[EFFECT_1].Effect = 0;
+            info->Effects[EFFECT_1].TriggerSpell = 0;
+        }
+
+        if (std::find(ResolvedHealSpells.begin(), ResolvedHealSpells.end(), info->Id) != ResolvedHealSpells.end() &&
+            info->Effects[EFFECT_0].Effect == SPELL_EFFECT_HEAL)
+            info->AscensionInheritsPowerScaling = true;
+
+        if (info->Id == SPELL_REAPER_PASSIVE &&
+            info->Effects[EFFECT_0].Effect == SPELL_EFFECT_APPLY_AURA &&
+            info->Effects[EFFECT_0].ApplyAuraName == SPELL_AURA_DUMMY &&
+            info->Effects[EFFECT_0].MiscValue == SPELL_SCHOOL_MASK_MAGIC)
+        {
+            info->Attributes |= SPELL_ATTR0_PASSIVE;
+            info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_MOD_INCREASES_SPELL_PCT_TO_HIT;
+        }
+
+        if (info->Id == SPELL_SPECTRAL_SWEEP || info->Id == SPELL_SCYTHE_SWEEP || info->Id == SPELL_SPECTRAL_SMASH)
+            info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
 
         if (info->Id == SPELL_APPARITION &&
             info->Effects[EFFECT_1].ApplyAuraName == SPELL_AURA_ADD_PCT_MODIFIER &&
@@ -94,9 +168,6 @@ public:
             info->Effects[EFFECT_1].TargetA.GetTarget() == TARGET_UNIT_CONE_ENEMY_54 &&
             info->Effects[EFFECT_0].RadiusEntry && !info->Effects[EFFECT_1].RadiusEntry)
             info->Effects[EFFECT_1].RadiusEntry = info->Effects[EFFECT_0].RadiusEntry;
-
-        if (info->Id == SPELL_LIMBO && info->Effects[EFFECT_0].Effect == SPELL_EFFECT_DUMMY)
-            info->Effects[EFFECT_0].Effect = SPELL_EFFECT_HEAL_PCT;
 
         if (std::find(ReliquaryProjectiles.begin(), ReliquaryProjectiles.end(), info->Id) !=
                 ReliquaryProjectiles.end() &&

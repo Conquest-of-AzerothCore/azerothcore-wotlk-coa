@@ -13,6 +13,7 @@
 #include "TemporarySummon.h"
 #include "WorldPacket.h"
 #include <algorithm>
+#include <vector>
 namespace AscensionVenomancer
 {
 namespace
@@ -24,6 +25,12 @@ constexpr uint32 MushroomEntry = 506018;
 constexpr uint32 BroodTrapEntry = 52121;
 constexpr uint32 SpiderlingEntry = 999298;
 constexpr uint32 ScarabEntry = 999299;
+constexpr uint32 CloudOfRotSpell = 652702;
+float SummonLevelScale(uint8 level)
+{
+    double value = level;
+    return float(.0267291844060354 + .0048541098014737 * value + .0001859597762293 * value * value);
+}
 Unit* OwnerTarget(Player* player)
 {
     if (Unit* victim = player->GetVictim(); victim && victim->IsAlive() && player->IsValidAttackTarget(victim) &&
@@ -122,6 +129,7 @@ void ExitParasite(Player* player)
     WorldPacket packet;
     player->BuildCooldownPacket(packet,SPELL_COOLDOWN_FLAG_NONE,800921,cooldown);
     player->SendDirectMessage(&packet);
+    player->SendCooldownEvent(info,0,nullptr,false);
     player->removeSpell(803537,SPEC_MASK_ALL,true);
     state.parasiteExit = false;
 }
@@ -135,7 +143,7 @@ struct npc_ascension_venomancer_summon : public ScriptedAI
     ObjectGuid owner, command;
     EventMap timers;
     uint32 coefficient = 2500;
-    bool big = false, activated = false, swarm = false;
+    bool big = false, activated = false, swarm = false, enraged = false;
     float weaponMinimum = 1, weaponMaximum = 2;
     void IsSummonedBy(WorldObject* summoner) override
     {
@@ -154,8 +162,27 @@ struct npc_ascension_venomancer_summon : public ScriptedAI
         me->SetCombatMovement(!stationary);
         if (me->GetEntry() == MushroomEntry)
             me->SetUnitFlag(UNIT_FLAG_NON_ATTACKABLE);
-        weaponMinimum = std::max(1.0f,player->GetTotalAttackPowerValue(BASE_ATTACK)*.05f);
-        weaponMaximum = std::max(2.0f,player->GetTotalAttackPowerValue(BASE_ATTACK)*.075f);
+        float scale = SummonLevelScale(player->GetLevel());
+        float ap = player->GetTotalAttackPowerValue(BASE_ATTACK);
+        float sp = float(std::max(0, player->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_NATURE)));
+        if (me->GetEntry() == FungarianEntry)
+        {
+            float base = 35.0f * scale;
+            weaponMinimum = std::max(1.0f, base + sp * .11f);
+            weaponMaximum = std::max(2.0f, base * 1.25f + sp * .14f);
+        }
+        else if (me->GetEntry() == SpiderlingEntry)
+        {
+            float power = std::max(ap, sp * 1.4f);
+            float floor = 15.0f * scale;
+            weaponMinimum = std::max(1.0f, floor + power * .05f);
+            weaponMaximum = std::max(2.0f, floor * 1.25f + power * .075f);
+        }
+        else
+        {
+            weaponMinimum = std::max(1.0f, ap * .05f);
+            weaponMaximum = std::max(2.0f, ap * .075f);
+        }
         me->SetBaseWeaponDamage(BASE_ATTACK,MINDAMAGE,weaponMinimum);
         me->SetBaseWeaponDamage(BASE_ATTACK,MAXDAMAGE,weaponMaximum);
         me->UpdateDamagePhysical(BASE_ATTACK);
@@ -187,6 +214,7 @@ struct npc_ascension_venomancer_summon : public ScriptedAI
         }
         timers.Update(diff);
         bool enabled = player->HasAura(704264) && player->HasAura(Beetle) && player->HasAura(560247);
+        bool refreshCloud = false;
         if (swarm != enabled && me->GetEntry() != MushroomEntry && me->GetEntry() != BroodTrapEntry)
         {
             swarm = enabled;
@@ -195,6 +223,17 @@ struct npc_ascension_venomancer_summon : public ScriptedAI
             me->SetBaseWeaponDamage(BASE_ATTACK,MINDAMAGE,weaponMinimum * factor);
             me->SetBaseWeaponDamage(BASE_ATTACK,MAXDAMAGE,weaponMaximum * factor);
             me->UpdateDamagePhysical(BASE_ATTACK);
+            if (me->GetEntry() == FungarianEntry)
+                refreshCloud = true;
+        }
+        if (me->GetEntry() == FungarianEntry)
+        {
+            bool rage = me->HasAura(805431);
+            if (enraged != rage)
+            {
+                enraged = rage;
+                refreshCloud = true;
+            }
         }
         if (uint32 event = timers.ExecuteEvent())
         {
@@ -237,17 +276,44 @@ struct npc_ascension_venomancer_summon : public ScriptedAI
                 (me->GetEntry() != FungarianEntry || me->CanSeeOrDetect(target)))
             {
                 AttackStart(target);
-                if (me->GetEntry() == FungarianEntry && me->IsWithinMeleeRange(target))
-                    Cast(me,target,503929);
+                if (me->GetEntry() == FungarianEntry && !me->GetOwnedAura(CloudOfRotSpell, me->GetGUID()))
+                    Cast(me, me, CloudOfRotSpell);
             }
             else
             {
                 me->AttackStop();
-                me->GetMotionMaster()->MoveFollow(player,3,0);
+                if (me->GetEntry() == FungarianEntry)
+                    if (Aura* cloud = me->GetOwnedAura(CloudOfRotSpell, me->GetGUID()))
+                        cloud->Remove();
+                me->GetMotionMaster()->MoveFollow(player, 3, 0);
             }
-            timers.ScheduleEvent(Pulse,Milliseconds(me->GetEntry() == FungarianEntry ? me->GetAttackTime(BASE_ATTACK) : 1000));
+            timers.ScheduleEvent(Pulse, Milliseconds(me->GetEntry() == FungarianEntry ? 500 : 1000));
         }
-        if (me->GetEntry() != MushroomEntry && me->GetEntry() != BroodTrapEntry && me->GetEntry() != FungarianEntry)
+        if (me->GetEntry() == FungarianEntry)
+        {
+            if (Unit* victim = me->GetVictim(); victim && !me->CanSeeOrDetect(victim))
+                me->AttackStop();
+            if (Aura* cloud = me->GetOwnedAura(CloudOfRotSpell, me->GetGUID()))
+            {
+                if (refreshCloud)
+                    if (AuraEffect* effect = cloud->GetEffect(EFFECT_0))
+                    {
+                        effect->CalculatePeriodicData();
+                        effect->RecalculateAmount(me);
+                    }
+                std::vector<ObjectGuid> hidden;
+                for (auto const& [guid, app] : cloud->GetApplicationMap())
+                {
+                    Unit* victim = app ? app->GetTarget() : nullptr;
+                    if (!victim || !me->CanSeeOrDetect(victim))
+                        hidden.push_back(guid);
+                }
+                for (ObjectGuid guid : hidden)
+                    if (Unit* victim = ObjectAccessor::GetUnit(*me, guid))
+                        victim->RemoveAura(CloudOfRotSpell, me->GetGUID());
+            }
+        }
+        if (me->GetEntry() != MushroomEntry && me->GetEntry() != BroodTrapEntry)
             DoMeleeAttackIfReady();
     }
     ~npc_ascension_venomancer_summon() override

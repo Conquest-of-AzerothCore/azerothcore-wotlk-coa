@@ -28,7 +28,7 @@ inline std::uint32_t MechanicCount(std::uint32_t base, std::uint32_t participant
     return base + (std::max(participants, minParticipants) - minParticipants) / playersPerExtra;
 }
 
-constexpr std::uint32_t MaxBlizzardZones = 5;
+constexpr std::uint32_t MaxBlizzardZones = 4;
 
 inline std::uint32_t BlizzardZones(std::uint32_t participants, std::uint32_t minParticipants = MinParticipants)
 {
@@ -37,9 +37,9 @@ inline std::uint32_t BlizzardZones(std::uint32_t participants, std::uint32_t min
 
 constexpr std::uint32_t WinterspringZone = 618;
 
-inline bool IsEligible(std::uint8_t level, bool hasDamaged, std::uint32_t zoneId)
+inline bool IsEligible(std::uint8_t level, bool hasHelped, std::uint32_t zoneId)
 {
-    return level >= 60 && hasDamaged && zoneId == WinterspringZone;
+    return level >= 60 && hasHelped && zoneId == WinterspringZone;
 }
 
 struct ArenaRadii

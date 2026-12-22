@@ -1,0 +1,493 @@
+{
+  "schema": 1,
+  "name": "Witch Hunter Houndmaster parity fixes: Shadow Rage modifiers, Call crit, and Rampaging Hounds Physical cleave",
+  "contract": [
+    "Verifies Houndmaster parity fixes against Ascension live logs:",
+    "1. Shadow Rage (567570) drops SPELL_ATTR3_IGNORE_CASTER_MODIFIERS, SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS,",
+    "   SPELL_ATTR0_CU_IGNORE_ARMOR, and spell_ascension_witch_hunter_copy's SetHitDamage overwrite; hound procs",
+    "   attribute to the hound so Decimate (804194, +30%), Dark Ranger rank 2 (707861, +10% Shadow), and Curse of",
+    "   the Elements (47865, +13%) all apply in both unit calculations and live combat hits (1.6159x combined).",
+    "2. Rampaging Hounds cleave (562030) carries the copy-damage suppression flags (verified against Physical",
+    "   damage-taken debuff Savage Combat 58683 +4% with control spell Pommel Smash 680515), casts as Physical",
+    "   (school_mask 1), and normalizes post-crit primary melee swings so it rolls an independent 2x crit instead",
+    "   of double-critting for 4x.",
+    "3. Houndmaster's Call (706332) from both permanent Shadowhound (50124) and Lesser Shadowhound (50224) and",
+    "   Rampaging Hounds (562030) inherit owner ranged crit chance."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "wh",
+      "race": 1,
+      "class": 15,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "crit_wh",
+      "race": 1,
+      "class": 15,
+      "level": 60,
+      "ranged_crit_rating": 100000,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "enemy_player",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "wh",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 12
+    },
+    {
+      "id": "dummy_buffed",
+      "owner": "wh",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 13
+    },
+    {
+      "id": "crit_primary",
+      "owner": "crit_wh",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 3
+    },
+    {
+      "id": "crit_cleave",
+      "owner": "crit_wh",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 4
+    }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "learn", "actor": "wh", "spell": 801343 },
+    { "action": "learn", "actor": "wh", "spell": 804194 },
+    { "action": "learn", "actor": "wh", "spell": 705455 },
+    { "action": "learn", "actor": "wh", "spell": 804191 },
+    { "action": "cast", "actor": "wh", "spell": 801343 },
+    {
+      "action": "assert",
+      "label": "SETUP: permanent Shadowhound summoned",
+      "actor": "wh",
+      "metric": "pet_entry",
+      "equals": 50124,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_done",
+      "spell": 567570,
+      "pet": true,
+      "target": "dummy",
+      "base": 1000,
+      "save_as": "sr_base_done"
+    },
+    {
+      "action": "snapshot",
+      "actor": "enemy_player",
+      "metric": "spell_damage_taken",
+      "spell": 567570,
+      "target": "wh",
+      "base": 1000,
+      "save_as": "sr_base_taken"
+    },
+    {
+      "action": "snapshot",
+      "actor": "enemy_player",
+      "metric": "spell_damage_taken",
+      "spell": 680515,
+      "target": "wh",
+      "base": 1000,
+      "save_as": "phys_base_taken"
+    },
+    { "action": "set_aura", "actor": "enemy_player", "spell": 47865, "stacks": 1 },
+    { "action": "set_aura", "actor": "enemy_player", "spell": 58683, "stacks": 1 },
+    {
+      "action": "assert",
+      "label": "Shadow Rage 567570 benefits from target magic damage-taken debuff (Curse of the Elements +13%)",
+      "actor": "enemy_player",
+      "metric": "spell_damage_taken",
+      "spell": 567570,
+      "target": "wh",
+      "base": 1000,
+      "ratio_to": "sr_base_taken",
+      "min": 1.12,
+      "max": 1.14
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Physical Pommel Smash 680515 scales by +4% under Savage Combat 58683",
+      "actor": "enemy_player",
+      "metric": "spell_damage_taken",
+      "spell": 680515,
+      "target": "wh",
+      "base": 1000,
+      "ratio_to": "phys_base_taken",
+      "min": 1.035,
+      "max": 1.045
+    },
+    {
+      "action": "assert",
+      "label": "Rampaging Hounds cleave 562030 suppresses Physical target damage-taken modifiers (Savage Combat 58683)",
+      "actor": "enemy_player",
+      "metric": "spell_damage_taken",
+      "spell": 562030,
+      "target": "wh",
+      "base": 1000,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Rampaging Hounds cleave 562030 suppresses caster modifiers to avoid double-dipping",
+      "actor": "wh",
+      "metric": "spell_damage_done",
+      "spell": 562030,
+      "pet": true,
+      "target": "dummy",
+      "base": 1000,
+      "equals": 1000
+    },
+    { "action": "set_aura", "actor": "wh", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "wh", "pet": true, "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "wh", "pet": true, "spell": 984948, "stacks": 1 },
+    { "action": "set_power", "actor": "wh", "power": 1, "value": 1000 },
+    { "action": "cast", "actor": "wh", "spell": 804191, "target": "dummy" },
+    {
+      "action": "assert",
+      "label": "SETUP: Shadow Rage active on baseline hound",
+      "actor": "wh",
+      "metric": "pet_aura_stacks",
+      "spell": 804192,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    { "action": "attack", "actor": "wh", "target": "dummy", "pet": true },
+    { "action": "wait", "ms": 10000 },
+    { "action": "set_power", "actor": "wh", "power": 1, "value": 1000 },
+    { "action": "cast", "actor": "wh", "spell": 804191, "target": "dummy" },
+    {
+      "action": "assert",
+      "label": "SETUP: baseline live non-crit Shadow Rage hits landed on dummy",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 567570,
+      "pet": true,
+      "target": "dummy",
+      "critical": false,
+      "min": 2,
+      "within_ms": 14000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 567570,
+      "pet": true,
+      "target": "dummy",
+      "critical": false,
+      "save_as": "sr_live_base_count"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 567570,
+      "pet": true,
+      "target": "dummy",
+      "critical": false,
+      "ratio_to": "sr_live_base_count",
+      "save_as": "sr_live_base_mean"
+    },
+    { "action": "learn", "actor": "wh", "spell": 707861 },
+    { "action": "wait", "ms": 1500 },
+    {
+      "action": "assert",
+      "label": "Shadow Rage 567570 gains +10% Shadow damage from Dark Ranger rank 2 on the hound",
+      "actor": "wh",
+      "metric": "spell_damage_done",
+      "spell": 567570,
+      "pet": true,
+      "target": "dummy",
+      "base": 1000,
+      "ratio_to": "sr_base_done",
+      "min": 1.09,
+      "max": 1.11
+    },
+    { "action": "cast", "actor": "wh", "spell": 804194 },
+    {
+      "action": "assert",
+      "label": "SETUP: Decimate active on Shadowhound",
+      "actor": "wh",
+      "metric": "pet_aura_stacks",
+      "spell": 804194,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Shadow Rage 567570 stacks Dark Ranger (+10%) and Decimate (+30%) on the hound (1.43x)",
+      "actor": "wh",
+      "metric": "spell_damage_done",
+      "spell": 567570,
+      "pet": true,
+      "target": "dummy",
+      "base": 1000,
+      "ratio_to": "sr_base_done",
+      "min": 1.42,
+      "max": 1.44
+    },
+    {
+      "action": "assert",
+      "label": "Rampaging Hounds cleave 562030 still ignores caster modifiers during Decimate",
+      "actor": "wh",
+      "metric": "spell_damage_done",
+      "spell": 562030,
+      "pet": true,
+      "target": "dummy",
+      "base": 1000,
+      "equals": 1000
+    },
+    { "action": "learn", "actor": "wh", "spell": 47865 },
+    { "action": "cast", "actor": "wh", "spell": 47865, "target": "dummy_buffed" },
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "wh", "power": 1, "value": 1000 },
+    { "action": "cast", "actor": "wh", "spell": 804191, "target": "dummy_buffed" },
+    { "action": "attack", "actor": "wh", "target": "dummy_buffed", "pet": true },
+    { "action": "wait", "ms": 8000 },
+    { "action": "set_power", "actor": "wh", "power": 1, "value": 1000 },
+    { "action": "cast", "actor": "wh", "spell": 804191, "target": "dummy_buffed" },
+    {
+      "action": "assert",
+      "label": "SETUP: buffed live non-crit Shadow Rage hits landed on dummy_buffed",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 567570,
+      "pet": true,
+      "target": "dummy_buffed",
+      "critical": false,
+      "min": 2,
+      "within_ms": 8000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 567570,
+      "pet": true,
+      "target": "dummy_buffed",
+      "critical": false,
+      "ratio_to": "sr_live_base_mean",
+      "save_as": "sr_live_hits_x_ratio"
+    },
+    {
+      "action": "assert",
+      "label": "Live combat Shadow Rage 567570 hits retain Dark Ranger (+10%), Decimate (+30%), and CoE (+13%) (1 / 1.6159)",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 567570,
+      "pet": true,
+      "target": "dummy_buffed",
+      "critical": false,
+      "ratio_to": "sr_live_hits_x_ratio",
+      "min": 0.59,
+      "max": 0.65
+    },
+    { "action": "learn", "actor": "crit_wh", "spell": 801343 },
+    { "action": "learn", "actor": "crit_wh", "spell": 802273 },
+    { "action": "learn", "actor": "crit_wh", "spell": 807918 },
+    { "action": "learn", "actor": "crit_wh", "spell": 570726 },
+    { "action": "cast", "actor": "crit_wh", "spell": 801343 },
+    {
+      "action": "assert",
+      "label": "SETUP: crit Shadowhound summoned",
+      "actor": "crit_wh",
+      "metric": "pet_entry",
+      "equals": 50124,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Rampaging Frenzy active on crit Shadowhound",
+      "actor": "crit_wh",
+      "metric": "pet_aura_stacks",
+      "spell": 562027,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "set_aura", "actor": "crit_wh", "pet": true, "spell": 984948, "stacks": 1 },
+    {
+      "action": "set_aura",
+      "label": "Ice Lock stuns crit_primary so it cannot block",
+      "actor": "crit_wh",
+      "target": "crit_primary",
+      "spell": 22856,
+      "stacks": 1
+    },
+    { "action": "attack", "actor": "crit_wh", "target": "crit_primary", "pet": true },
+    { "action": "wait", "ms": 2000 },
+    { "action": "set_power", "actor": "crit_wh", "power": 1, "value": 1000 },
+    { "action": "cast", "actor": "crit_wh", "spell": 807918 },
+    {
+      "action": "assert",
+      "label": "SETUP: Lesser Shadowhound summoned via Unleash the Hounds",
+      "actor": "crit_wh",
+      "metric": "owned_creature_count",
+      "entry": 50224,
+      "min": 1,
+      "within_ms": 3000
+    },
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "crit_wh", "power": 1, "value": 1000 },
+    { "action": "cast", "actor": "crit_wh", "spell": 802273, "target": "crit_primary" },
+    { "action": "wait", "ms": 7000 },
+    {
+      "action": "assert",
+      "label": "Permanent Shadowhound Houndmaster's Call inherits owner ranged crit",
+      "actor": "crit_wh",
+      "metric": "spell_damage_count",
+      "spell": 706332,
+      "pet": true,
+      "target": "crit_primary",
+      "critical": true,
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "No permanent Shadowhound Houndmaster's Call lands non-crit with capped owner ranged crit",
+      "actor": "crit_wh",
+      "metric": "spell_damage_count",
+      "spell": 706332,
+      "pet": true,
+      "target": "crit_primary",
+      "critical": false,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Lesser Shadowhound Houndmaster's Call inherits owner ranged crit",
+      "actor": "crit_wh",
+      "metric": "spell_damage_count",
+      "spell": 706332,
+      "entry": 50224,
+      "target": "crit_primary",
+      "critical": true,
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "No Lesser Shadowhound Houndmaster's Call lands non-crit with capped owner ranged crit",
+      "actor": "crit_wh",
+      "metric": "spell_damage_count",
+      "spell": 706332,
+      "entry": 50224,
+      "target": "crit_primary",
+      "critical": false,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Rampaging Hounds cleave 562030 lands as Physical crits with capped owner ranged crit",
+      "actor": "crit_wh",
+      "metric": "spell_damage_count",
+      "spell": 562030,
+      "pet": true,
+      "target": "crit_cleave",
+      "school_mask": 1,
+      "critical": true,
+      "min": 2
+    },
+    {
+      "action": "assert",
+      "label": "No Rampaging Hounds cleave 562030 lands non-crit with capped owner ranged crit",
+      "actor": "crit_wh",
+      "metric": "spell_damage_count",
+      "spell": 562030,
+      "pet": true,
+      "target": "crit_cleave",
+      "school_mask": 1,
+      "critical": false,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Permanent Shadowhound primary melee swings crit from owner ranged crit inheritance",
+      "actor": "crit_wh",
+      "metric": "pet_melee_crits",
+      "min": 2
+    },
+    {
+      "action": "assert",
+      "label": "No permanent Shadowhound primary melee swing lands non-crit without 984954",
+      "actor": "crit_wh",
+      "metric": "pet_melee_plain_count",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "crit_wh",
+      "metric": "pet_melee_crits",
+      "save_as": "primary_crits"
+    },
+    {
+      "action": "snapshot",
+      "actor": "crit_wh",
+      "metric": "pet_melee_crit_damage",
+      "ratio_to": "primary_crits",
+      "save_as": "primary_crit_mean"
+    },
+    {
+      "action": "snapshot",
+      "actor": "crit_wh",
+      "metric": "spell_damage_total",
+      "spell": 562030,
+      "pet": true,
+      "target": "crit_cleave",
+      "school_mask": 1,
+      "critical": true,
+      "ratio_to": "primary_crit_mean",
+      "save_as": "cleave_hits_x_ratio"
+    },
+    {
+      "action": "assert",
+      "label": "Rampaging Hounds cleave 562030 does not double-crit (cleave crit matches ~1.0x primary melee crit, not 2.0x)",
+      "actor": "crit_wh",
+      "metric": "spell_damage_count",
+      "spell": 562030,
+      "pet": true,
+      "target": "crit_cleave",
+      "school_mask": 1,
+      "critical": true,
+      "ratio_to": "cleave_hits_x_ratio",
+      "min": 0.85,
+      "max": 1.15
+    }
+  ]
+}

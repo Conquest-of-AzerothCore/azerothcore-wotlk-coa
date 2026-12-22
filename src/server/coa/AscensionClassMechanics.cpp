@@ -55,12 +55,8 @@
 #include "AscensionWarcraftRebornRogue.h"
 #include "AscensionWarcraftRebornWarlock.h"
 #include "AscensionWarcraftRebornWarrior.h"
-#include "Cell.h"
-#include "CellImpl.h"
 #include "ClientDBC.h"
 #include "DBCStores.h"
-#include "GridNotifiers.h"
-#include "GridNotifiersImpl.h"
 #include "Item.h"
 #include "Log.h"
 #include "Player.h"
@@ -148,10 +144,6 @@ constexpr uint32 GUARDIAN_FORCEFUL_IMPACT_EXTENSION_MS = 1000;
 constexpr uint32 GUARDIAN_KINGS_GUARD_ICD_MS = 1000;
 constexpr uint8 GUARDIAN_GUARDBREAKER_CHANCE = 20;
 constexpr uint8 GUARDIAN_KINGS_GUARD_CHANCE = 10;
-constexpr float GUARDIAN_CENTURION_POLEARM_DEPTH = 5.0f;
-constexpr float GUARDIAN_CENTURION_POLEARM_HALF_WIDTH = 2.5f;
-constexpr uint32 GUARDIAN_CENTURION_DAMAGE_EFFECT_MASK =
-    (1u << EFFECT_0) | (1u << EFFECT_2);
 
 constexpr uint32 SPELL_RANGER_ADVANTAGE = 804329;
 constexpr uint32 SPELL_RANGER_ADVANTAGE_DECREMENT = 520618;
@@ -391,50 +383,6 @@ void RemoveGuardianCenturionWeaponEffects(Player* player)
 {
     player->RemoveAurasDueToSpell(SPELL_GUARDIAN_CENTURION_AXE_EFFECTS);
     player->RemoveAurasDueToSpell(SPELL_GUARDIAN_CENTURION_MACE_EFFECTS);
-}
-
-void AddGuardianCenturionPolearmTargets(Spell* spell, Player* player)
-{
-    Unit* primary = spell->GetOriginalTarget();
-    if (!primary || primary == player)
-        return;
-
-    float directionX = primary->GetPositionX() - player->GetPositionX();
-    float directionY = primary->GetPositionY() - player->GetPositionY();
-    float directionLength = std::hypot(directionX, directionY);
-    if (directionLength <= 0.001f)
-        return;
-
-    directionX /= directionLength;
-    directionY /= directionLength;
-
-    float searchRange = directionLength + GUARDIAN_CENTURION_POLEARM_DEPTH;
-    std::list<Unit*> candidates;
-    Acore::AnyUnfriendlyUnitInObjectRangeCheck check(player, player, searchRange);
-    Acore::UnitListSearcher<Acore::AnyUnfriendlyUnitInObjectRangeCheck> searcher(
-        player, candidates, check);
-    Cell::VisitObjects(player, searcher, searchRange);
-
-    for (Unit* candidate : candidates)
-    {
-        if (!candidate || candidate == primary || !candidate->IsAlive() ||
-            !player->IsValidAttackTarget(candidate, spell->GetSpellInfo()) ||
-            !player->IsWithinLOSInMap(candidate))
-            continue;
-
-        float relativeX = candidate->GetPositionX() - primary->GetPositionX();
-        float relativeY = candidate->GetPositionY() - primary->GetPositionY();
-        float depth = relativeX * directionX + relativeY * directionY;
-        float lateral = std::abs(relativeX * directionY - relativeY * directionX);
-        if (depth <= 0.0f || depth > GUARDIAN_CENTURION_POLEARM_DEPTH ||
-            lateral > GUARDIAN_CENTURION_POLEARM_HALF_WIDTH + candidate->GetCombatReach() ||
-            std::abs(candidate->GetPositionZ() - primary->GetPositionZ()) >
-                GUARDIAN_CENTURION_POLEARM_DEPTH)
-            continue;
-
-        spell->AddUnitTargetForScript(candidate,
-            GUARDIAN_CENTURION_DAMAGE_EFFECT_MASK, true, true);
-    }
 }
 
 bool IsRangerWildStrike(uint32 spellId)
@@ -923,22 +871,33 @@ int32 RangerSearingQuiverBasePoints(Player const* player, Unit const* target,
         double(std::numeric_limits<int32>::max())));
 }
 
-void HandleRangerQuiverHit(Player* player, Unit* target,
+void HandleRangerQuiverHit(Spell* spell, Player* player, Unit* target,
     SpellInfo const* spellInfo, uint32 damage)
 {
     if (spellInfo->DmgClass != SPELL_DAMAGE_CLASS_RANGED)
         return;
 
     if (AuraEffect const* searing = player->GetAuraEffect(
-            SPELL_RANGER_SEARING_QUIVER, EFFECT_0); searing && damage)
+            SPELL_RANGER_SEARING_QUIVER, EFFECT_0);
+        searing && !spell->GetScriptValue(SPELL_RANGER_SEARING_QUIVER_DAMAGE))
     {
-        SpellInfo const* quiver = searing->GetSpellInfo();
-        float const pct = player->ApplyEffectModifiers(quiver, EFFECT_0,
-            float(quiver->Effects[EFFECT_0].CalcValue()));
-        int32 fireDamage = RangerSearingQuiverBasePoints(player, target,
-            damage, pct);
-        player->CastCustomSpell(target, SPELL_RANGER_SEARING_QUIVER_DAMAGE,
-            &fireDamage, nullptr, nullptr, true, nullptr, searing);
+        uint32 const shownDamage = AscensionRangerShownDamage(spell, player, target, damage);
+        Unit* quiverTarget = spell->m_targets.GetUnitTarget();
+        if (!quiverTarget || quiverTarget == player || !quiverTarget->IsAlive() ||
+            !player->IsValidAttackTarget(quiverTarget))
+            quiverTarget = (target && target != player && target->IsAlive() &&
+                player->IsValidAttackTarget(target)) ? target : nullptr;
+        if (shownDamage && quiverTarget)
+        {
+            spell->SetScriptValue(SPELL_RANGER_SEARING_QUIVER_DAMAGE, 1);
+            SpellInfo const* quiver = searing->GetSpellInfo();
+            float const pct = player->ApplyEffectModifiers(quiver, EFFECT_0,
+                float(quiver->Effects[EFFECT_0].CalcValue()));
+            int32 fireDamage = RangerSearingQuiverBasePoints(player, quiverTarget,
+                shownDamage, pct);
+            player->CastCustomSpell(quiverTarget, SPELL_RANGER_SEARING_QUIVER_DAMAGE,
+                &fireDamage, nullptr, nullptr, true, nullptr, searing);
+        }
     }
 
     if (AuraEffect const* poison = player->GetAuraEffect(
@@ -1309,12 +1268,23 @@ void SynchronizeAscensionClassMechanics(Player* player)
 
 void PrepareAscensionClassMechanicsCast(Spell* spell)
 {
-    if (!spell || spell->IsTriggered())
+    if (!spell)
         return;
 
     Player* player = spell->GetCaster()->ToPlayer();
-    if (!player || player->getClass() != CLASS_GUARDIAN ||
-        !IsGuardianCenturionStrike(spell->GetSpellInfo()->Id))
+    if (!player || player->getClass() != CLASS_GUARDIAN)
+        return;
+
+    uint32 spellId = spell->GetSpellInfo()->Id;
+    if (spellId == 803906)
+    {
+        if (Unit* primary = spell->GetOriginalTarget();
+            primary && primary != player && primary->IsAlive() && player->IsValidAttackTarget(primary))
+            spell->AddUnitTargetForScript(primary, 1u << EFFECT_0, true, true);
+        return;
+    }
+
+    if (spell->IsTriggered() || !IsGuardianCenturionStrike(spellId))
         return;
 
     RemoveGuardianCenturionWeaponEffects(player);
@@ -1323,8 +1293,6 @@ void PrepareAscensionClassMechanicsCast(Spell* spell)
         player->CastSpell(player, SPELL_GUARDIAN_CENTURION_AXE_EFFECTS, true);
     else if (IsMaceSubclass(weaponSubclass))
         player->CastSpell(player, SPELL_GUARDIAN_CENTURION_MACE_EFFECTS, true);
-    else if (weaponSubclass == ITEM_SUBCLASS_WEAPON_POLEARM)
-        AddGuardianCenturionPolearmTargets(spell, player);
 }
 
 void HandleAscensionClassMechanicsCalculatedTarget(Spell* spell, Player* player,
@@ -1359,7 +1327,7 @@ void HandleAscensionClassMechanicsHit(Spell* spell, Player* player,
     {
         HandleRangerBountyHunterHit(player, target, spellId, damage);
         if (spellId == SPELL_RANGER_QUICK_WITTED_STAB && spell->IsTriggered())
-            HandleRangerQuiverHit(player, target, spell->GetSpellInfo(), damage);
+            HandleRangerQuiverHit(spell, player, target, spell->GetSpellInfo(), damage);
     }
 
     if (spell->IsTriggered())
@@ -1381,12 +1349,9 @@ void HandleAscensionClassMechanicsHit(Spell* spell, Player* player,
             target == spell->GetOriginalTarget() &&
             spell->TryMarkScriptEventHandled(GUARDIAN_CENTURION_POLEARM_EVENT))
         {
-            SpellInfo const* centurion = spell->GetSpellInfo();
-            uint32 const struck = Unit::DealDamage(player, target, damage,
-                nullptr, SPELL_DIRECT_DAMAGE, centurion->GetSchoolMask(),
-                centurion, false);
-            player->SendSpellNonMeleeDamageLog(target, centurion, struck,
-                centurion->GetSchoolMask(), 0, 0, true, 0, critical);
+            player->CastCustomSpell(803906, SPELLVALUE_BASE_POINT0,
+                int32(std::min<std::uint32_t>(damage, std::numeric_limits<int32>::max())),
+                target->IsAlive() ? target : player, TRIGGERED_FULL_MASK);
         }
 
         if (!damage)
@@ -1428,7 +1393,7 @@ void HandleAscensionClassMechanicsHit(Spell* spell, Player* player,
     if (player->getClass() != CLASS_RANGER)
         return;
 
-    HandleRangerQuiverHit(player, target, spell->GetSpellInfo(), damage);
+    HandleRangerQuiverHit(spell, player, target, spell->GetSpellInfo(), damage);
 
     if (IsRangerQuickShot(spellId) && critical && player->HasAura(SPELL_RANGER_ARCHERY_MASTER) &&
         spell->TryMarkScriptEventHandled(RANGER_ARCHERY_MASTER_EVENT))

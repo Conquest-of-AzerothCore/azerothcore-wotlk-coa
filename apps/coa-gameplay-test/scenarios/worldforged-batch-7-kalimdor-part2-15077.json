@@ -44,10 +44,10 @@
     { "action": "assert", "label": "#15404: Bravecrest Chain offers loot", "actor": "p", "metric": "loot_count", "min": 1, "within_ms": 3000 },
     { "action": "close_loot", "actor": "p" },
 
-    { "action": "teleport", "actor": "p", "map": 1, "x": -1406.2, "y": 1490.6, "z": 61.498, "o": 0 },
+    { "action": "teleport", "actor": "p", "map": 1, "x": -1408.161, "y": 1486.106, "z": 61.409, "o": 0 },
     { "action": "wait", "ms": 2500 },
     { "action": "assert", "label": "#13739: Caravan Guard's Supplies (254274) is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 254274, "equals": 1 },
-    { "action": "assert", "label": "#13739: Caravan Guard's Supplies stands at z 61.198", "actor": "p", "metric": "spawn_distance", "guid": 6941532, "spawn_type": "gameobject", "x": -1407.0, "y": 1490.6, "z": 61.198, "max": 0.2 },
+    { "action": "assert", "label": "#13739: Caravan Guard's Supplies stands at its Desolace batch spot", "actor": "p", "metric": "spawn_distance", "guid": 6941532, "spawn_type": "gameobject", "x": -1408.961, "y": 1486.106, "z": 61.109, "max": 0.2 },
     { "action": "assert", "label": "#13739: Caravan Guard's Supplies rests on terrain", "actor": "p", "metric": "spawn_ground_gap", "guid": 6941532, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
     { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
     { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 254274 },

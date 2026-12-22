@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "name": "Barman Shanker's bleed scales with attack power and spell power (#15249)",
+  "contract": [
+    "#15249: Barman Shanker (218525) procs Shanked! 13318: 'Wounds the target causing them to bleed for",
+    "${($M1+$PL*0.4286+$AP*0.13+$SP*0.2)*10} damage over 30 sec', ten 3 s ticks. The level term is the effect's own",
+    "EffectRealPointsPerLevel, but no spell_bonus_data row carried the 0.13 attack power and 0.2 spell power per tick, so both",
+    "were lost. The query takes a tick of base 1000 through Unit::SpellDamageBonusDone as a DoT: 1000 attack power must add 130",
+    "and 1000 spell power 200. The aura's own amount at level 60 is 1 + int(59 * 0.4286) = 26 before the coefficients; the first",
+    "query shows that the level 60 rogue's own attack power adds 40, so an unbuffed tick is 66."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "base",
+      "race": 1,
+      "class": 4,
+      "level": 60
+    },
+    {
+      "id": "ap",
+      "race": 1,
+      "class": 4,
+      "level": 60,
+      "attack_power": 1000
+    },
+    {
+      "id": "sp",
+      "race": 1,
+      "class": 4,
+      "level": 60,
+      "spell_power": 1000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d_base",
+      "owner": "base",
+      "entry": 299,
+      "level": 60,
+      "distance": 3,
+      "health": 1000000,
+      "stationary": true
+    },
+    {
+      "id": "d_ap",
+      "owner": "ap",
+      "entry": 299,
+      "level": 60,
+      "distance": 3,
+      "health": 1000000,
+      "stationary": true
+    },
+    {
+      "id": "d_sp",
+      "owner": "sp",
+      "entry": 299,
+      "level": 60,
+      "distance": 3,
+      "health": 1000000,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login and spawn AI settle",
+      "ms": 4000
+    },
+    {
+      "action": "snapshot",
+      "label": "The hit from a base of 1000 without bonus stats",
+      "actor": "base",
+      "metric": "spell_damage_done",
+      "spell": 13318,
+      "target": "d_base",
+      "save_as": "plain",
+      "periodic": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 1000 attack power adds 130",
+      "actor": "ap",
+      "metric": "spell_damage_done",
+      "spell": 13318,
+      "target": "d_ap",
+      "relative_to": "plain",
+      "min": 129,
+      "max": 131,
+      "periodic": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 1000 spell power adds 200",
+      "actor": "sp",
+      "metric": "spell_damage_done",
+      "spell": 13318,
+      "target": "d_sp",
+      "relative_to": "plain",
+      "min": 199,
+      "max": 201,
+      "periodic": true
+    },
+    {
+      "action": "set_aura",
+      "label": "Put the bleed on the wolf",
+      "actor": "base",
+      "target": "d_base",
+      "caster": "base",
+      "spell": 13318,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the applied tick is 26 from the level and 40 from the rogue's own attack power",
+      "actor": "d_base",
+      "metric": "aura_amount",
+      "spell": 13318,
+      "equals": 66,
+      "within_ms": 1000
+    }
+  ]
+}

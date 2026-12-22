@@ -359,7 +359,7 @@ class RunnerTests(unittest.TestCase):
         self.assert_step_validates(step)
         self.assert_step_validates({**step, 'percent': -100})
         self.assert_step_validates({**step, 'percent': 10000})
-        for change in ({'percent': 0}, {'percent': -101}, {'percent': 10001}, {'percent': 99.5}, {'op': 32},
+        for change in ({'percent': 0}, {'percent': -101}, {'percent': 10001}, {'percent': 99.5}, {'op': 47},
                        {'op': -1}, {'spell': 0}, {'actor': 'target'}, {'factor': 2.0}):
             self.assert_step_rejected({**step, **change})
         self.assert_step_rejected({key: value for key, value in step.items() if key != 'percent'})

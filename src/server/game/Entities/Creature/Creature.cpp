@@ -3050,6 +3050,9 @@ bool Creature::CanCreatureAttack(Unit const* victim, bool skipDistCheck) const
         if (!IsWithinDist(victim, visibility))
             return false;
 
+        if (!skipDistCheck && HasLeftLeashZone())
+            return false;
+
         // pussywizard: don't check distance to home position if recently damaged (allow kiting away from spawnpoint!)
         // xinef: this should include taunt auras
         if (!isWorldBoss() && (GetLastLeashExtensionTime() + GetLeashTimer() > GameTime::GetGameTime().count() || HasTauntAura()))
@@ -3085,6 +3088,25 @@ bool Creature::IsWithinLeashArea() const
         return IsInDist2d(x, y, dist);
     else
         return IsInDist2d(&m_homePosition, dist);
+}
+
+// CoA: keeps strong creatures from being kited out of the zone they were pulled in
+bool Creature::HasLeftLeashZone() const
+{
+    uint32 const mode = sWorld->getIntConfig(CONFIG_CREATURE_ZONE_LEASH);
+    uint32 const rank = GetCreatureTemplate()->rank;
+    if (!mode || (mode == 1 && (rank == CREATURE_ELITE_NORMAL || rank == CREATURE_UNKNOWN)))
+        return false;
+
+    // CoA: many town guards lack the guard flag, but their factions assist players or attack players who fight in PvP
+    constexpr uint32 guardFactionFlags =
+        FACTION_TEMPLATE_FLAG_ASSIST_PLAYERS | FACTION_TEMPLATE_FLAG_ATTACK_PVP_ACTIVE_PLAYERS;
+    FactionTemplateEntry const* faction = GetFactionTemplateEntry();
+    if (IsGuard() || (faction && (faction->factionFlags & guardFactionFlags)) || (IsAIEnabled && AI()->IsEscorted()))
+        return false;
+
+    uint32 const zoneId = GetZoneId();
+    return m_leashZoneId && zoneId && zoneId != m_leashZoneId && !IsWithinLeashArea();
 }
 
 bool Creature::IsNpcFightingMe(Unit const* who) const
@@ -3251,6 +3273,7 @@ void Creature::SetInCombatWithZone()
 void Creature::AtEngage(Unit* target)
 {
     Unit::AtEngage(target);
+    m_leashZoneId = GetZoneId();
 
     if (!IsStandState())
         SetStandState(UNIT_STAND_STATE_STAND);
@@ -3305,6 +3328,7 @@ void Creature::AtEngage(Unit* target)
 void Creature::AtDisengage()
 {
     Unit::AtDisengage();
+    m_leashZoneId = 0;
 
     ClearUnitState(UNIT_STATE_ATTACK_PLAYER);
     if (IsAlive() && HasDynamicFlag(UNIT_DYNFLAG_TAPPED))
@@ -4417,6 +4441,10 @@ bool Creature::IsUpdateNeeded()
         return true;
 
     if (m_formation && m_formation->GetLeader() != this)
+        return true;
+
+    // The open roll on this corpse is closed by its own update
+    if (m_groupLootTimer && getDeathState() == DeathState::Corpse)
         return true;
 
     return false;

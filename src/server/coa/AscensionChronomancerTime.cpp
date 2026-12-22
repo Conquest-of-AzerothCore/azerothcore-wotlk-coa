@@ -482,10 +482,7 @@ void ApplyTimeContracts(SpellInfo* info)
     if (info->SpellFamilyName != 28)
         return;
     if (info->Id == SingularityCoreTrigger && info->Effects[EFFECT_0].Effect == SPELL_EFFECT_NORMALIZED_WEAPON_DMG)
-    {
         info->RangeEntry = sSpellRangeStore.LookupEntry(SpellRangeThirtyYards);
-        info->AscensionFlatAfterWeaponPercent = true;
-    }
     if (IsRank(info->Id, Fortify))
         info->Effects[EFFECT_1].Effect = 0;
     if (IsRank(info->Id, ReverseWound) && info->Effects[EFFECT_1].Effect == SPELL_EFFECT_TRIGGER_SPELL &&
@@ -538,7 +535,6 @@ void ApplyTimeContracts(SpellInfo* info)
         info->Effects[EFFECT_0].MiscValue = SPELLMOD_BONUS_MULTIPLIER;
     if (info->Id == RapidAccelerationHeal)
     {
-        info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
         info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
         info->Effects[EFFECT_0].RealPointsPerLevel = 0.0f;
         info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
@@ -563,27 +559,6 @@ class spell_ascension_time_is_a_circle : public SpellScript
     {
         OnEffectHitTarget += SpellEffectFn(spell_ascension_time_is_a_circle::ExtendContinuumSpells,
             EFFECT_ALL, SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION);
-    }
-};
-
-class chronomancer_time_scaling : public UnitScript
-{
-public:
-    chronomancer_time_scaling() : UnitScript("chronomancer_time_scaling", true,
-        {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE}) { }
-
-    void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
-    {
-        Player* player = caster && caster->IsPlayer() ? caster->GetSpellModOwner() : nullptr;
-        if (!player || player->getClass() != CLASS_CHRONOMANCER || !info ||
-            info->Id != SingularityCoreTrigger || index != EFFECT_0 ||
-            info->Effects[EFFECT_0].Effect != SPELL_EFFECT_NORMALIZED_WEAPON_DMG)
-            return;
-        AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
-        float const sp = float(std::max(0, terms.SpellPower(info->GetSchoolMask())));
-        float const rap = std::max(0.0f, terms.AttackPower(RANGED_ATTACK));
-        value += sp * 0.25f + rap * 0.12f;
-        value = std::clamp(value, 0.0f, float(std::numeric_limits<int32>::max() / 2));
     }
 };
 
@@ -661,6 +636,10 @@ public:
             for (SpellEffectInfo& effect : info->Effects)
                 if (effect.Effect == SPELL_EFFECT_REMOVE_AURA && effect.TriggerSpell == ThreadOfEternity)
                     effect.Effect = 0;
+        if (info->Id == ThreadFluxEmitterExplosion)
+            info->AscensionInheritsPowerScaling = true;
+        if (IsRank(info->Id, WandOfTime) && info->Effects[EFFECT_1].Effect == SPELL_EFFECT_SCHOOL_DAMAGE)
+            info->Effects[EFFECT_1].BonusMultiplier = 3.0f / 3.5f;
     }
 };
 
@@ -741,7 +720,6 @@ public:
 void AddSC_AscensionChronomancerTime()
 {
     new chronomancer_time_casts();
-    new chronomancer_time_scaling();
     new chronomancer_time_contracts();
     new chronomancer_threads_of_eternity();
     new chronomancer_thread_contracts();

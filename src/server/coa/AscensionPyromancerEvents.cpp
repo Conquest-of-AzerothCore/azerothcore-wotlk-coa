@@ -189,13 +189,21 @@ class aura_ascension_pyromancer_event : public AuraScript
                 ally->CastSpell(target, 680366, true, nullptr, GetEffect(EFFECT_2), ally->GetGUID());
             break;
         case 538441:
+        {
+            int32 const bonus = std::max(0, Amount(538442));
+            Aura* existing = player->GetAura(800103);
+            int32 const oldDuration = existing ? existing->GetDuration() : 0;
+            int32 const oldMax = existing ? existing->GetMaxDuration() : 0;
             Cast(player, player, 800103);
             if (Aura* aura = player->GetAura(800103))
             {
-                aura->SetMaxDuration(Amount(538442));
-                aura->SetDuration(Amount(538442));
+                int32 const nextDuration = std::max(oldDuration, bonus);
+                int32 const nextMax = std::max(oldMax, nextDuration);
+                aura->SetMaxDuration(nextMax);
+                aura->SetDuration(nextDuration);
             }
             break;
+        }
         case 572582:
             Cast(player, target, 572626);
             break;

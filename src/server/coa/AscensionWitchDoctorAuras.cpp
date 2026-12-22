@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionWitchDoctorCompletion.h"
+#include "ObjectAccessor.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
@@ -14,11 +15,56 @@
 
 namespace AscensionWitchDoctor
 {
+static bool HasSpellOnActionBar(Player* player, uint32 spellId)
+{
+    for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
+    {
+        ActionButton const* action = player->GetActionButton(button);
+        if (action && action->GetType() == ACTION_BUTTON_SPELL && action->GetAction() == spellId)
+            return true;
+    }
+    return false;
+}
+
+static uint32 SortRanks(Player* player, std::vector<uint32>& ranks)
+{
+    std::stable_sort(ranks.begin(), ranks.end(), [](uint32 a, uint32 b)
+    {
+        return sSpellMgr->GetSpellRank(a) < sSpellMgr->GetSpellRank(b);
+    });
+    uint32 top = 0;
+    for (uint32 rank : ranks)
+        if (player->HasActiveSpell(rank))
+            top = rank;
+    return top;
+}
+
+static void ReplaceRanks(Player* player, std::vector<uint32> const& ranks, uint32 top, uint32 child, bool redirect)
+{
+    std::vector<Player::TemporarySpellReplacementChange> batch;
+    batch.reserve(ranks.size());
+    for (uint32 rank : ranks)
+    {
+        if (!child || !player->HasActiveSpell(rank))
+        {
+            batch.push_back({ rank, 0, true, true, 0 });
+            continue;
+        }
+        bool const alreadyClientSwapped = player->GetTemporarySpellReplacement(rank) == child &&
+                                          !player->IsTemporarySpellReplacementServerOnly(rank);
+        bool const clientSwap = rank == top || alreadyClientSwapped || HasSpellOnActionBar(player, rank);
+        batch.push_back({ rank, child, redirect, clientSwap, redirect || rank == top ? 0u : top });
+    }
+    player->SetTemporarySpellReplacements(batch);
+}
+
 void SyncReplacements(Player* player)
 {
     if (!player->HasAura(MassAllcureTalent) && player->HasSpell(MassAllcure))
         player->removeSpell(MassAllcure, SPEC_MASK_ALL, false);
     std::vector<uint32> known;
+    std::vector<uint32> reclamationRanks;
+    std::vector<uint32> bottleRanks;
     for (auto const& [id, state] : player->GetSpellMap())
         if (state->State != PLAYERSPELL_REMOVED)
             known.push_back(id);
@@ -29,12 +75,15 @@ void SyncReplacements(Player* player)
         bool selected = false;
         if (Family(info, 1, 4) && id != Volley)
         {
-            selected = true;
-            if ((player->HasAura(VolleyReady) || (player->HasAura(Gift) && HasSummon(player, NpcMimic))) &&
-                id == KnownRank(player, id))
-                child = Volley;
+            reclamationRanks.push_back(id);
+            continue;
         }
-        else if (IsHex(info))
+        if (IsBottle(info))
+        {
+            bottleRanks.push_back(id);
+            continue;
+        }
+        if (IsHex(info))
         {
             selected = true;
             if (player->HasAura(UmbralReady) && id == KnownRank(player, id))
@@ -57,12 +106,6 @@ void SyncReplacements(Player* player)
                 }
             }
         }
-        else if (IsBottle(info))
-        {
-            selected = true;
-            if (player->HasAura(TikiTalent) && (player->HasAura(Crystal) || player->HasAura(Beast)))
-                child = Tiki;
-        }
         else if (id == CallSseratusChannel)
         {
             selected = true;
@@ -79,7 +122,25 @@ void SyncReplacements(Player* player)
             continue;
         if (child && !player->HasSpell(child))
             player->learnSpell(child, true);
-        player->SetTemporarySpellReplacement(id, child, child != Volley && child != Umbral);
+        player->SetTemporarySpellReplacement(id, child, child != Umbral);
+    }
+    if (!bottleRanks.empty())
+    {
+        uint32 const top = SortRanks(player, bottleRanks);
+        bool const tikiActive = top && player->HasAura(TikiTalent) &&
+            (player->HasAura(Crystal) || player->HasAura(Beast));
+        if (tikiActive && !player->HasSpell(Tiki))
+            player->learnSpell(Tiki, true);
+        ReplaceRanks(player, bottleRanks, top, tikiActive ? Tiki : 0, true);
+    }
+    if (!reclamationRanks.empty())
+    {
+        uint32 const top = SortRanks(player, reclamationRanks);
+        bool const volleyActive = top &&
+            (player->HasAura(VolleyReady) || (player->HasAura(Gift) && HasSummon(player, NpcMimic)));
+        if (volleyActive && !player->HasSpell(Volley))
+            player->learnSpell(Volley, true);
+        ReplaceRanks(player, reclamationRanks, top, volleyActive ? Volley : 0, false);
     }
 }
 }
@@ -294,6 +355,11 @@ class aura_ascension_witch_doctor_lifecycle : public AuraScript
             player->CastCustomSpell(EclipseHit, SPELLVALUE_BASE_POINT0, effect->GetAmount(), GetTarget(), true, nullptr,
                                     effect);
             uint32 hits = 0;
+            if (player->IsValidAttackTarget(GetTarget()))
+            {
+                Copy(player, GetTarget(), EclipseSplash, _splash);
+                ++hits;
+            }
             for (Unit* enemy : Nearby(GetTarget(), Radius(EclipseSplash)))
                 if (enemy != GetTarget() && player->IsValidAttackTarget(enemy))
                 {
@@ -408,12 +474,7 @@ class aura_ascension_witch_doctor_lifecycle : public AuraScript
         if (GetTargetApplication()->GetRemoveMode() == AURA_REMOVE_BY_EXPIRE)
         {
             if (Family(GetSpellInfo(), 0, 33554432) && player->HasAura(Godslayer))
-            {
                 Cast(player, GetTarget(), GlaiveExplosion);
-                for (Unit* enemy : Nearby(GetTarget(), Radius(GlaiveExplosion)))
-                    if (enemy != GetTarget() && player->IsValidAttackTarget(enemy))
-                        Cast(player, enemy, GlaiveExplosion);
-            }
             if (id == Avatar && player->HasAura(Residual))
                 Cast(player, player, LesserAvatar);
         }
@@ -465,7 +526,36 @@ void SyncBackCauldron(Player* player)
 class witch_doctor_update : public UnitScript
 {
   public:
-    witch_doctor_update() : UnitScript("witch_doctor_update", true, {UNITHOOK_ON_UNIT_UPDATE}) {}
+    witch_doctor_update()
+        : UnitScript("witch_doctor_update", true,
+                     {UNITHOOK_ON_UNIT_UPDATE, UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE})
+    {
+    }
+    void OnAuraApply(Unit* unit, Aura* aura) override
+    {
+        if (!aura || aura->GetId() != VolleyReady)
+            return;
+        Player* player = Owner(unit);
+        if (player && player == unit && player->IsInWorld() && !State(player).deferReplacementSync)
+            SyncReplacements(player);
+    }
+    void OnAuraRemove(Unit* unit, AuraApplication* aurApp, AuraRemoveMode mode) override
+    {
+        if (!aurApp || !aurApp->GetBase() || aurApp->GetBase()->GetId() != VolleyReady)
+            return;
+        Player* player = Owner(unit);
+        if (!player || player != unit)
+            return;
+        if (player->HasAura(VolleyRequirement))
+            player->m_Events.AddEventAtOffset([guid = player->GetGUID()]()
+            {
+                if (Player* target = ObjectAccessor::FindPlayer(guid))
+                    if (!target->HasAura(VolleyReady))
+                        target->RemoveAurasDueToSpell(VolleyRequirement);
+            }, 1ms);
+        if (mode != AURA_REMOVE_BY_DEATH && player->IsInWorld() && !State(player).deferReplacementSync)
+            SyncReplacements(player);
+    }
     void OnUnitUpdate(Unit* unit, uint32 diff) override
     {
         Player* player = Owner(unit);

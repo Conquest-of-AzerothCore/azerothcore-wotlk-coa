@@ -76,7 +76,10 @@ class aura_ascension_templar_lifecycle : public AuraScript
             if (AuraEffect const* source = player->GetAuraEffect(301310, EFFECT_2))
                 amount = -int32(source->GetAmount() * player->GetStat(STAT_INTELLECT) / 100.f);
         if (id == 803237)
+        {
+            amount = 0;
             recalculate = false;
+        }
         if (id == 801205 && index == 1 && player->HasAura(807004))
             GetAura()->SetScriptValue(807004, 1);
         if (Named(GetSpellInfo(), 805409) && index == 0)
@@ -85,6 +88,7 @@ class aura_ascension_templar_lifecycle : public AuraScript
             for (uint32 oath : {804904, 804922, 804924, 805332})
                 if (AuraEffect const* breaker = player->GetAuraEffect(oath, EFFECT_2))
                     bonus += std::max(0, breaker->GetAmount());
+            bonus += OathHolyCleaveBreakerBonus(player);
             GetAura()->SetScriptValue(805409, uint64(bonus));
         }
     }
@@ -142,9 +146,6 @@ class aura_ascension_templar_lifecycle : public AuraScript
         }
         if (id == 805390)
         {
-            uint64 duration = GetAura()->GetScriptValue(805390);
-            if (duration)
-                GetAura()->SetDuration(std::min(GetAura()->GetDuration(), int32(duration)));
             if (GetAura()->GetStackAmount() >= 6 && !player->HasAura(806517))
                 Cast(player, player, 806517);
         }
@@ -185,10 +186,19 @@ class aura_ascension_templar_lifecycle : public AuraScript
             uint32 ticks = later < 0 ? 1 : 2 + later / std::max(1, effect->GetAmplitude());
             uint32 amount = remaining - (ticks - 1) * (remaining / ticks);
             const_cast<AuraEffect*>(effect)->ChangeAmount(remaining - amount);
-            uint32 applied =
-                Unit::DealDamage(player, player, amount, nullptr, DOT, SPELL_SCHOOL_MASK_NORMAL, GetSpellInfo(), false);
-            player->SendSpellNonMeleeDamageLog(player, GetSpellInfo(), applied, SPELL_SCHOOL_MASK_NORMAL, 0, 0, false,
-                                               0);
+            DamageInfo dmgInfo(player, player, amount, GetSpellInfo(), SPELL_SCHOOL_MASK_NORMAL, DOT);
+            Unit::CalcAbsorbResist(dmgInfo);
+            uint32 absorb = dmgInfo.GetAbsorb();
+            uint32 resist = dmgInfo.GetResist();
+            uint32 damage = dmgInfo.GetDamage();
+            Unit::DealDamageMods(player, damage, &absorb);
+            int32 overkill = int32(damage) - int32(player->GetHealth());
+            if (overkill < 0)
+                overkill = 0;
+            SpellPeriodicAuraLogInfo pInfo(effect, damage, overkill, absorb, resist, 0.0f, false);
+            player->SendPeriodicAuraLog(&pInfo);
+            if (damage)
+                Unit::DealDamage(player, player, damage, nullptr, DOT, SPELL_SCHOOL_MASK_NORMAL, GetSpellInfo(), false);
         }
         if (id == 527270 && effect->GetEffIndex() == EFFECT_2)
         {

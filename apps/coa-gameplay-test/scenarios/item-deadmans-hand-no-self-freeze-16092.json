@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "name": "Deadman's Hand never freezes its wearer for his own buffs (#16092)",
+  "contract": [
+    "Deadman's Hand 34227, Freeze 27867: 'When struck in combat has a chance of freezing the attacker in place'. The",
+    "Starcaller's Cycle of the Moon casts Full Moon 800393 on himself; that aura carries the debuff attribute, so the",
+    "engine reports a hostile magic spell taken with the wearer as its caster, and Freeze then rooted the wearer.",
+    "aura_proc_rate replays the native proc decision, roll and conditions included, 40000 times. At 5% the standard",
+    "deviation is 0.11 points, so the 4 to 6 window cannot fail by chance; the self-cast events must read exactly 0",
+    "(about 5 before the fix)."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "wearer",
+      "race": 4,
+      "class": 26,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "attacker",
+      "owner": "wearer",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 4
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "wearer",
+      "item": 34227
+    },
+    {
+      "action": "equip",
+      "actor": "wearer",
+      "item": 34227,
+      "slot": 10
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the item's passive is on the wearer",
+      "actor": "wearer",
+      "metric": "aura",
+      "spell": 27867,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Full Moon (800393) cast on oneself never procs Freeze",
+      "actor": "wearer",
+      "metric": "aura_proc_rate",
+      "spell": 27867,
+      "target": "wearer",
+      "incoming": true,
+      "trigger_spell": 800393,
+      "type_mask": 131072,
+      "spell_type_mask": 4,
+      "phase_mask": 2,
+      "hit_mask": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a melee-class spell cast on oneself never procs Freeze",
+      "actor": "wearer",
+      "metric": "aura_proc_rate",
+      "spell": 27867,
+      "target": "wearer",
+      "incoming": true,
+      "type_mask": 32,
+      "phase_mask": 2,
+      "hit_mask": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a creature's melee hit still procs Freeze at 5%",
+      "actor": "wearer",
+      "metric": "aura_proc_rate",
+      "spell": 27867,
+      "target": "attacker",
+      "incoming": true,
+      "type_mask": 8,
+      "hit_mask": 1,
+      "min": 4,
+      "max": 6
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a creature's hostile spell still procs Freeze at 5%",
+      "actor": "wearer",
+      "metric": "aura_proc_rate",
+      "spell": 27867,
+      "target": "attacker",
+      "incoming": true,
+      "trigger_spell": 589,
+      "type_mask": 131072,
+      "phase_mask": 2,
+      "hit_mask": 1,
+      "min": 4,
+      "max": 6
+    }
+  ]
+}

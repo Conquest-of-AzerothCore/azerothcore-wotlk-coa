@@ -78,8 +78,6 @@ class aura_ascension_cultist_lifecycle : public AuraScript
                 for (uint32 other : family)
                     if (other != id)
                         target->RemoveAurasDueToSpell(other, player->GetGUID());
-        if (id == BlackBlood && GetEffect(EFFECT_0))
-            Copy(player, target, 570263, std::max(0, GetEffect(EFFECT_0)->GetAmount()));
         if (id == 800432)
         {
             Cast(player, target, 802789);
@@ -91,9 +89,6 @@ class aura_ascension_cultist_lifecycle : public AuraScript
             Cast(player, target, 520498);
         if (id == 807216)
             Cast(player, target, 807854);
-        if (id == 520450 || id == 520497)
-            if (AuraEffect* tick = GetEffect(EFFECT_0))
-                tick->SetCritChance(player->GetFloatValue(PLAYER_SPELL_CRIT_PERCENTAGE1 + SPELL_SCHOOL_SHADOW));
         if (id == 806039)
             Cast(player, target, 520418);
         if (id == 582591 && (mode & AURA_EFFECT_HANDLE_REAPPLY))

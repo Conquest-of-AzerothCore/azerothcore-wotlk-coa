@@ -1201,6 +1201,11 @@ float AuraEffect::CalcPeriodicCritChance(Unit const* caster, Unit const* target)
                     if (GetSpellInfo()->SpellFamilyFlags[0] & 0x100000)
                         critChance = modOwner->SpellDoneCritChance(nullptr, GetSpellInfo(), GetSpellInfo()->GetSchoolMask(), BASE_ATTACK, true);
                     break;
+                case 38:
+                    if (GetSpellInfo()->Id == 653210 || GetSpellInfo()->Id == 520097)
+                        critChance = modOwner->SpellDoneCritChance(nullptr, GetSpellInfo(),
+                            GetSpellInfo()->GetSchoolMask(), BASE_ATTACK, true);
+                    break;
             }
         }
     }
@@ -1314,6 +1319,10 @@ bool AuraEffect::CheckEffectProc(AuraApplication* aurApp, ProcEventInfo& eventIn
     switch (GetAuraType())
     {
         case SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT:
+            // Charred Barrel: the wearer's own damaging auto shots
+            if (GetSpellInfo()->Effects[GetEffIndex()].TriggerSpell == 201122)
+                return eventInfo.GetActor() == aurApp->GetTarget() && eventInfo.GetDamageInfo() &&
+                    eventInfo.GetDamageInfo()->GetDamage();
             if (GetId() == 277785 || GetId() == 280375 || GetId() == 277082 || GetId() == 280220 ||
                 GetId() == 280225 || GetId() == 280365 || GetId() == 281050 || GetId() == 289261 ||
                 GetId() == 707615)
@@ -7299,7 +7308,7 @@ void AuraEffect::HandleAscensionPercentEventProc(AuraApplication* aurApp, ProcEv
 {
     if (GetId() != 277785 && GetId() != 280375 && GetId() != 277082 && GetId() != 280220 &&
         GetId() != 280225 && GetId() != 280365 && GetId() != 281050 && GetId() != 289261 &&
-        GetId() != 707615)
+        GetId() != 707615 && GetSpellInfo()->Effects[GetEffIndex()].TriggerSpell != 201122)
         return;
     Unit* owner = aurApp->GetTarget();
     Unit* target = (GetId() == 280225 || GetId() == 280365 || GetId() == 289261) ? owner :

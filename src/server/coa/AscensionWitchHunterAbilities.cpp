@@ -35,6 +35,8 @@ enum WitchHunterCastSpells
     SPELL_SHADOW_RAGE_TALENT = 705455,
     SPELL_SHADOW_RAGE_PET = 804192,
     SPELL_SHADOW_RAGE_DAMAGE = 567570,
+    SPELL_SHADOWHOUND_STRIKE = 706332,
+    SPELL_RAMPAGING_HOUNDS_CLEAVE = 562030,
     SPELL_SHARPSHOOTER = 705456,
     SPELL_SHARPSHOOTER_ENERGIZE = 704385,
     SPELL_DEAL_WITH_THE_DEVIL = 680255,
@@ -335,18 +337,24 @@ class witch_hunter_casts : public AllSpellScript
         return true;
     }
 
-    void OnSpellCritChance(Spell* spell, Unit* target, float& chance) override
+    void OnSpellCritChance(Spell* spell, Unit*, float& chance) override
     {
         Unit* striker = spell->GetCaster();
         Player* player = striker ? Owner(striker->GetCharmerOrOwnerPlayerOrPlayerItself()) : nullptr;
-        if (player && striker == player && Quickdraw(spell->GetSpellInfo()) &&
+        if (!player)
+            return;
+        uint32 const id = spell->GetSpellInfo()->Id;
+        if (striker == player && Quickdraw(spell->GetSpellInfo()) &&
             player->HasAura(SPELL_DEAL_WITH_THE_DEVIL, player->GetGUID()))
             chance = 100.0f;
-        if (player && spell->GetSpellInfo()->Id == SPELL_SHADOW_RAGE_DAMAGE)
+        if (id == SPELL_SHADOW_RAGE_DAMAGE ||
+            ((id == SPELL_SHADOWHOUND_STRIKE || id == SPELL_RAMPAGING_HOUNDS_CLEAVE) && striker != player))
         {
             float const ranged = player->GetFloatValue(PLAYER_RANGED_CRIT_PERCENTAGE);
-            chance = striker == player ? ranged :
-                     striker->GetUnitCriticalChance(BASE_ATTACK, target) + std::max(0.0f, ranged - 5.0f);
+            if (striker == player)
+                chance = ranged;
+            else if (striker->GetEntry() == NPC_SHADOWHOUND || striker->GetEntry() == NPC_LESSER_SHADOWHOUND)
+                chance += std::max(0.0f, ranged - 5.0f);
         }
     }
 

@@ -12,9 +12,9 @@
     "Barbarian holding the Etching keep the Etching without Brutal Shout. Inspiration on a Guardian holding Battle",
     "Screech reaches the party member with nothing, not the member holding Song of Steel; the Guardian keeps Battle",
     "Screech and gets no Inspiration application (design review C1: the area aura is not deleted for the whole",
-    "group). CONTROL (owner ruling, 2026-12-16, Q4): the always-on aura category 2113011 keeps stack rule 1, so",
-    "Rejuvenating Shadows 704623 (+6% healing taken) replaces Sun Disc 560547 even when Sun Disc's amount is raised",
-    "to 50."
+    "group). CONTROL (owner ruling, 2026-12-16, Q4; ADR 1713): the always-on aura category 2113015 keeps stack rule",
+    "1, so N'zoth's Cunning 300888 replaces Vigil of the Watchers 680709 even when Vigil of the Watchers' amount is",
+    "raised to 50."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -312,16 +312,16 @@
     {
       "action": "set_aura",
       "actor": "aura_owner",
-      "spell": 560547,
+      "spell": 680709,
       "stacks": 1,
       "amount": 50
     },
     {
       "action": "assert",
-      "label": "CONTROL SETUP: Sun Disc is raised to 50",
+      "label": "CONTROL SETUP: Vigil of the Watchers is raised to 50",
       "actor": "aura_owner",
       "metric": "aura_amount",
-      "spell": 560547,
+      "spell": 680709,
       "effect": 0,
       "equals": 50,
       "within_ms": 1000
@@ -329,24 +329,24 @@
     {
       "action": "set_aura",
       "actor": "aura_owner",
-      "spell": 704623,
+      "spell": 300888,
       "stacks": 1
     },
     {
       "action": "assert",
-      "label": "CONTROL (Q4): the always-on aura category keeps rule 1, so Rejuvenating Shadows lands",
+      "label": "CONTROL (Q4): the always-on crit aura category 2113015 keeps rule 1, so N'zoth's Cunning lands",
       "actor": "aura_owner",
       "metric": "aura",
-      "spell": 704623,
+      "spell": 300888,
       "equals": 1,
       "within_ms": 1000
     },
     {
       "action": "assert",
-      "label": "CONTROL (Q4): it replaced the stronger Sun Disc",
+      "label": "CONTROL (Q4): it replaced the stronger Vigil of the Watchers",
       "actor": "aura_owner",
       "metric": "aura",
-      "spell": 560547,
+      "spell": 680709,
       "equals": 0
     }
   ]

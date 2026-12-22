@@ -42,6 +42,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0033](0033-venomancer-brood-mark-spenders-require-spider-form.md) | Brood Mark spenders require Spider Form | accepted |
 | [0034](0034-venomancer-client-texts-o25.md) | Venomancer client texts aligned under O-25 and lab render verification | accepted |
 | [0035](0035-venomancer-beetle-slime-entries-measure-the-carapace-crash-pool.md) | Beetle Slime entries measure the Carapace Crash pool | proposed; regression setup, amends ADR 0018 |
+| [0036](0036-venomancer-stalking-rot-live-parity.md) | Stalking and Rot Venomancer live parity | accepted; updates three Fungarian observers |
 
 ## Count of record
 
