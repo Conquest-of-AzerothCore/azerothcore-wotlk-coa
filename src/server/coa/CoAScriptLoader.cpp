@@ -488,6 +488,7 @@ void AddSC_AscensionReaperTalents();
 void AddSC_AscensionReaperSecondary();
 void AddSC_AscensionReaperReliquary();
 void AddSC_AscensionReaperGhostClaw();
+void AddSC_AscensionHighRiskWeaponEnchants();
 void AddSC_AscensionReaperAnimaAmbusher();
 void AddSC_AscensionReaperMindScreech();
 void AddSC_AscensionReaperBloodBinding();
@@ -820,6 +821,7 @@ void AddCoAScripts()
     AddSC_AscensionReaperSecondary();
     AddSC_AscensionReaperReliquary();
     AddSC_AscensionReaperGhostClaw();
+    AddSC_AscensionHighRiskWeaponEnchants();
     AddSC_AscensionReaperAnimaAmbusher();
     AddSC_AscensionReaperMindScreech();
     AddSC_AscensionReaperBloodBinding();
