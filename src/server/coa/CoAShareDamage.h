@@ -1,0 +1,91 @@
+#ifndef COA_SHARE_DAMAGE_H
+#define COA_SHARE_DAMAGE_H
+
+#include "EventProcessor.h"
+#include "ObjectAccessor.h"
+#include "Player.h"
+#include "SpellInfo.h"
+#include "SpellMgr.h"
+#include "Unit.h"
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+
+namespace CoADamage
+{
+    constexpr float BaselineHealth = 5000.0f;
+    constexpr uint32 SpreadTicks = 3;
+
+    inline float BaselineShare(float damage)
+    {
+        return std::max(5.0f, std::round(damage / BaselineHealth * 20.0f) * 5.0f);
+    }
+
+    inline void Deal(Unit* source, Unit* target, SpellInfo const* info, uint32 amount, SpellSchoolMask school,
+        bool raw)
+    {
+        SpellNonMeleeDamage damage(source, target, info, school);
+        if (raw)
+            damage.damage = amount;
+        else
+            source->CalculateSpellDamageTaken(&damage,
+                int32(target->SpellDamageBonusTaken(source, info, amount, SPELL_DIRECT_DAMAGE)), info);
+        Unit::DealDamageMods(target, damage.damage, &damage.absorb);
+        source->SendSpellNonMeleeDamageLog(&damage);
+        source->DealSpellDamage(&damage, true);
+    }
+
+    inline void Share(Unit* source, Unit* target, uint32 spellId, float percent,
+        SpellSchoolMask school = SPELL_SCHOOL_MASK_NONE)
+    {
+        SpellInfo const* info = sSpellMgr->GetSpellInfo(spellId);
+        if (!info || !source || !target || !target->IsAlive())
+            return;
+        if (school == SPELL_SCHOOL_MASK_NONE)
+            school = info->GetSchoolMask();
+        if (target->IsImmunedToDamageOrSchool(school))
+            return;
+
+        SpellNonMeleeDamage damage(source, target, info, school);
+        damage.damage = target->SpellDamageBonusTaken(source, info, target->CountPctFromMaxHealth(int32(percent)),
+            SPELL_DIRECT_DAMAGE);
+        DamageInfo mitigated(damage, SPELL_DIRECT_DAMAGE, BASE_ATTACK, SPELL_MISS_NONE);
+        Unit::CalcAbsorbResist(mitigated);
+        damage.damage = mitigated.GetDamage();
+        damage.absorb = mitigated.GetAbsorb();
+        damage.resist = mitigated.GetResist();
+        Unit::DealDamageMods(target, damage.damage, &damage.absorb);
+        source->SendSpellNonMeleeDamageLog(&damage);
+        source->DealSpellDamage(&damage, true);
+    }
+
+    inline void Spread(Unit* source, Unit* target, uint32 spellId, uint32 total,
+        SpellSchoolMask school = SPELL_SCHOOL_MASK_NONE, bool raw = false)
+    {
+        SpellInfo const* info = sSpellMgr->GetSpellInfo(spellId);
+        if (!info || !source || !target || !target->IsAlive())
+            return;
+        if (school == SPELL_SCHOOL_MASK_NONE)
+            school = info->GetSchoolMask();
+
+        ObjectGuid const sourceGuid = source->GetGUID();
+        uint32 const instance = target->GetInstanceId();
+        for (uint32 tick = 1; tick <= SpreadTicks; ++tick)
+        {
+            uint32 const amount = total / SpreadTicks + (tick == SpreadTicks ? total % SpreadTicks : 0);
+            target->m_Events.AddEventAtOffset([target, sourceGuid, spellId, instance, amount, school, raw]
+            {
+                SpellInfo const* spell = sSpellMgr->GetSpellInfo(spellId);
+                if (!spell || !target->IsAlive() || !target->IsInWorld() || target->GetInstanceId() != instance)
+                    return;
+                Unit* caster = ObjectAccessor::GetUnit(*target, sourceGuid);
+                if (!caster || !caster->IsAlive() || !caster->IsInCombat()
+                    || target->IsImmunedToDamageOrSchool(school))
+                    return;
+                Deal(caster, target, spell, amount, school, raw);
+            }, std::chrono::seconds(tick));
+        }
+    }
+}
+
+#endif

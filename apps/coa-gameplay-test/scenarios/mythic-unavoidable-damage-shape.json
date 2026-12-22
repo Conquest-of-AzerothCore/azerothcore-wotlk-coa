@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "name": "Mythic dungeons: group hits are a health share, big hits arrive over three seconds",
+  "contract": [
+    "Wrath of Arugal and Galgann's keg explosion land in three ticks over three seconds.",
+    "Noxxion's Caustic Vapor deals 30% of the target's maximum health before resistance."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "arugal",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "keg",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "vapor",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "arugal",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "arugal",
+      "map": 33,
+      "x": -84.99,
+      "y": 2151.01,
+      "z": 155.62,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic",
+      "actor": "arugal",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "arugal",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "summon",
+      "actor": "arugal",
+      "entry": 8891,
+      "as": "caster",
+      "distance": 4,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "actor": "caster",
+      "target": "arugal"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "target": "arugal",
+      "spell": 2102677,
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "actor": "arugal",
+      "label": "Wrath of Arugal does not land at once",
+      "caster_entry": 8891,
+      "target": "arugal",
+      "spell": 2102677,
+      "metric": "spell_damage_count",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "arugal",
+      "label": "It lands in three parts",
+      "caster_entry": 8891,
+      "target": "arugal",
+      "spell": 2102677,
+      "metric": "spell_damage_count",
+      "equals": 3
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "keg",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "keg",
+      "map": 70,
+      "x": -235.673,
+      "y": 309.639,
+      "z": -47.5976,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic",
+      "actor": "keg",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "keg",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "summon",
+      "actor": "keg",
+      "entry": 7291,
+      "as": "galgann",
+      "distance": 3
+    },
+    {
+      "action": "creature_attack",
+      "actor": "galgann",
+      "target": "keg"
+    },
+    {
+      "action": "assert",
+      "actor": "keg",
+      "label": "The keg explosion arrives in three parts",
+      "caster_entry": 7291,
+      "target": "keg",
+      "spell": 9985010,
+      "metric": "spell_damage_count",
+      "equals": 3,
+      "within_ms": 45000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "keg",
+      "label": "No single part carries the whole explosion",
+      "caster_entry": 7291,
+      "target": "keg",
+      "spell": 9985010,
+      "metric": "spell_damage_max",
+      "min": 1,
+      "max": 1500
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "vapor",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "vapor",
+      "map": 349,
+      "x": 1019.69,
+      "y": -458.31,
+      "z": -43.43,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic",
+      "actor": "vapor",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "vapor",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "summon",
+      "actor": "vapor",
+      "entry": 13282,
+      "as": "noxxion",
+      "distance": 3
+    },
+    {
+      "action": "creature_attack",
+      "actor": "noxxion",
+      "target": "vapor"
+    },
+    {
+      "action": "assert",
+      "actor": "vapor",
+      "label": "Noxxion releases Caustic Vapor",
+      "caster_entry": 13282,
+      "target": "vapor",
+      "spell": 9985220,
+      "metric": "spell_damage_count",
+      "min": 1,
+      "within_ms": 45000
+    },
+    {
+      "action": "assert",
+      "actor": "vapor",
+      "label": "Caustic Vapor takes 30 percent of maximum health",
+      "caster_entry": 13282,
+      "target": "vapor",
+      "spell": 9985220,
+      "metric": "spell_damage_total",
+      "min": 22000,
+      "max": 30000
+    }
+  ]
+}

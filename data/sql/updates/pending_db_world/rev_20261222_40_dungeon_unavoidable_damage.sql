@@ -1,0 +1,4 @@
+-- Wrath of Arugal (Mythic) lands over three seconds instead of at once.
+DELETE FROM `spell_script_names` WHERE `spell_id` = 2102677 AND `ScriptName` = 'spell_coa_sfk_wrath_of_arugal';
+INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES
+(2102677, 'spell_coa_sfk_wrath_of_arugal');

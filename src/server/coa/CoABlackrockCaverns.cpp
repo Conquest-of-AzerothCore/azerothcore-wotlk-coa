@@ -3,6 +3,7 @@
  */
 
 #include "CoAOtherSideDamage.h"
+#include "CoAShareDamage.h"
 #include "CellImpl.h"
 #include "Containers.h"
 #include "GridNotifiers.h"
@@ -2374,6 +2375,12 @@ class spell_coa_brc_damage : public SpellScript
         {
             Aura const* armor = caster->GetAura(SPELL_SUPERHEATED_ARMOR);
             float const value = HeatWavePerStack * ((armor ? armor->GetStackAmount() : 1) + HeatWaveBaseStacks);
+            if (caster->GetMap()->GetDifficulty() == DUNGEON_DIFFICULTY_EPIC)
+            {
+                SetHitDamage(0);
+                CoADamage::Share(caster, target, id, CoADamage::BaselineShare(value));
+                return;
+            }
             float const heat = caster->GetMap()->GetDifficulty() == REGULAR_DIFFICULTY
                 ? CoAOtherSide::Unscaled(caster, target, value, GetSpellInfo()) : value;
             SetHitDamage(std::max(1, int32(heat * frand(0.95f, 1.05f))));
