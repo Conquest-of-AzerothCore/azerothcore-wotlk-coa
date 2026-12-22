@@ -11447,8 +11447,30 @@ class spell_coa_dm_call_of_the_grave : public AuraScript
     }
 };
 
+class spell_coa_dm_tsuzee_sinister_strike : public SpellScript
+{
+    PrepareSpellScript(spell_coa_dm_tsuzee_sinister_strike);
+
+    void HandleHit()
+    {
+        Unit* caster = GetCaster();
+        Unit* target = GetHitUnit();
+        if (!caster || !target || caster->GetEntry() != 11467
+            || caster->GetMap()->GetSpawnMode() != DungeonMode::SpawnModeMythic)
+            return;
+        SetHitDamage(0);
+        CoADamage::Share(caster, target, GetSpellInfo()->Id, 15.0f);
+    }
+
+    void Register() override
+    {
+        OnHit += SpellHitFn(spell_coa_dm_tsuzee_sinister_strike::HandleHit);
+    }
+};
+
 void AddCoAMythicClassicDungeonsScripts()
 {
+    RegisterSpellScript(spell_coa_dm_tsuzee_sinister_strike);
     RegisterSpellScript(spell_coa_dm_call_of_the_grave);
     new CoAMythicExtrasConfig();
     new CoAMythicDebugSpeed();

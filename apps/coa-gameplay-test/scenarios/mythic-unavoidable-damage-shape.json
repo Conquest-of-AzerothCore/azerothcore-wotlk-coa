@@ -4,7 +4,8 @@
   "contract": [
     "Wrath of Arugal and Galgann's keg explosion land in three ticks over three seconds.",
     "Noxxion's Caustic Vapor deals 25% of the target's maximum health before resistance.",
-    "Call of the Grave takes 15% of maximum health."
+    "Call of the Grave takes 15% of maximum health.",
+    "Tsu'zee's Sinister Strike takes 15% of maximum health."
   ],
   "timeout_ms": 300000,
   "location": {
@@ -37,6 +38,13 @@
     },
     {
       "id": "grave",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "strike",
       "race": 1,
       "class": 1,
       "level": 60,
@@ -348,6 +356,66 @@
       "min": 10000,
       "max": 15000,
       "within_ms": 70000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "strike",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "strike",
+      "map": 429,
+      "x": 356.795,
+      "y": 258.306,
+      "z": 11.6538,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic",
+      "actor": "strike",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "strike",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "summon",
+      "actor": "strike",
+      "entry": 11467,
+      "as": "tsuzee",
+      "distance": 3
+    },
+    {
+      "action": "creature_attack",
+      "actor": "tsuzee",
+      "target": "strike"
+    },
+    {
+      "action": "assert",
+      "actor": "strike",
+      "label": "Sinister Strike takes its share",
+      "caster_entry": 11467,
+      "target": "strike",
+      "spell": 2100169,
+      "metric": "spell_damage_max",
+      "min": 10000,
+      "max": 16000,
+      "within_ms": 45000
     }
   ]
 }
