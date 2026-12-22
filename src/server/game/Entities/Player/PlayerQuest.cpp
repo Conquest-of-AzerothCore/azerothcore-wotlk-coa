@@ -1496,8 +1496,16 @@ bool Player::GiveQuestSourceItem(Quest const* quest)
         if (count <= 0)
             count = 1;
 
+        uint32 noSpaceForCount = 0;
         ItemPosCountVec dest;
-        InventoryResult msg = CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, srcitem, count);
+        InventoryResult msg = CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, srcitem, count, &noSpaceForCount);
+        if (msg == EQUIP_ERR_CANT_CARRY_MORE_OF_THIS && noSpaceForCount < count && !dest.empty())
+        {
+            // player holds part of the source items, give only the missing ones
+            count -= noSpaceForCount;
+            msg = EQUIP_ERR_OK;
+        }
+
         if (msg == EQUIP_ERR_OK)
         {
             Item* item = StoreNewItem(dest, srcitem, true);
