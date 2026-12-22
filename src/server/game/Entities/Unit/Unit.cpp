@@ -13621,7 +13621,12 @@ void Unit::ModSpellCastTime(SpellInfo const* spellInfo, int32& castTime, Spell* 
                 castTime = 500;
             break;
         case SPELL_DAMAGE_CLASS_MELEE:
-            break; // no known cases
+            // Ascension: the client hastes these casts too unless they are abilities or tradeskills (Malevolence).
+            if (IsPlayer() && !spellInfo->HasAttribute(SPELL_ATTR0_IS_ABILITY) &&
+                !spellInfo->HasAttribute(SPELL_ATTR0_IS_TRADESKILL) &&
+                !spellInfo->HasAttribute(SPELL_ATTR3_IGNORE_CASTER_MODIFIERS))
+                castTime = int32(float(castTime) * GetFloatValue(UNIT_MOD_CAST_SPEED));
+            break;
         case SPELL_DAMAGE_CLASS_MAGIC:
             castTime = CanInstantCast() ? 0 : int32(float(castTime) * GetFloatValue(UNIT_MOD_CAST_SPEED));
             break;
