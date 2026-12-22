@@ -8073,7 +8073,9 @@ void Player::CastItemCombatSpell(Unit* target, WeaponAttackType attType, uint32 
             // weapons (Worldforged, Bloodforged copies) store 100 there, stock uses 101
             else if (chance >= 100.0f)
             {
-                chance = GetWeaponProcChance();
+                // every auto shot restarts the melee swing timers, which GetWeaponProcChance needs ready
+                chance = attType == RANGED_ATTACK ? GetAttackTime(RANGED_ATTACK) * 1.8f / 1000.0f :
+                    GetWeaponProcChance();
             }
 
             if (roll_chance_f(chance) && sScriptMgr->OnCastItemCombatSpell(this, target, spellInfo, item))
