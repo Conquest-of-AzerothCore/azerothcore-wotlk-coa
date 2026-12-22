@@ -1,0 +1,293 @@
+{
+  "schema": 1,
+  "name": "BRD: rapid sub-threshold casts from two creatures share one Mythic healing window",
+  "contract": [
+    "Two Anvilrage Guardsmen cast six individually safe Chain Lightnings at one player. Heroic keeps the original burst. Base Mythic applies a shared initial limit and returns the remainder over time.",
+    "Both casters are unowned, with no boss-specific Chain Lightning multipliers."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "heroic",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "teleport",
+      "actor": "heroic",
+      "map": 230,
+      "x": 384.186,
+      "y": -82.2529,
+      "z": -64.1439
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "heroic BRD",
+      "actor": "heroic",
+      "metric": "map_difficulty",
+      "equals": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "heroic",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "entry": 8891,
+      "as": "heroic0",
+      "distance": 4
+    },
+    {
+      "action": "creature_attack",
+      "actor": "heroic0",
+      "target": "heroic"
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "entry": 8891,
+      "as": "heroic1",
+      "distance": 5
+    },
+    {
+      "action": "creature_attack",
+      "actor": "heroic1",
+      "target": "heroic"
+    },
+    {
+      "action": "cast",
+      "actor": "heroic0",
+      "target": "heroic",
+      "spell": 2100078,
+      "triggered": true
+    },
+    {
+      "action": "cast",
+      "actor": "heroic1",
+      "target": "heroic",
+      "spell": 2100078,
+      "triggered": true
+    },
+    {
+      "action": "cast",
+      "actor": "heroic0",
+      "target": "heroic",
+      "spell": 2100078,
+      "triggered": true
+    },
+    {
+      "action": "cast",
+      "actor": "heroic1",
+      "target": "heroic",
+      "spell": 2100078,
+      "triggered": true
+    },
+    {
+      "action": "cast",
+      "actor": "heroic0",
+      "target": "heroic",
+      "spell": 2100078,
+      "triggered": true
+    },
+    {
+      "action": "cast",
+      "actor": "heroic1",
+      "target": "heroic",
+      "spell": 2100078,
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "assert",
+      "actor": "heroic",
+      "label": "Heroic retains the burst from both casters",
+      "caster_entry": 8891,
+      "target": "heroic",
+      "spell": 2100078,
+      "metric": "spell_damage_total",
+      "min": 3001,
+      "max": 6600
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 230,
+      "x": 384.186,
+      "y": -82.2529,
+      "z": -64.1439
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "mythic BRD",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 8891,
+      "as": "mythic0",
+      "distance": 4
+    },
+    {
+      "action": "creature_attack",
+      "actor": "mythic0",
+      "target": "mythic"
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 8891,
+      "as": "mythic1",
+      "distance": 5
+    },
+    {
+      "action": "creature_attack",
+      "actor": "mythic1",
+      "target": "mythic"
+    },
+    {
+      "action": "cast",
+      "actor": "mythic0",
+      "target": "mythic",
+      "spell": 2100079,
+      "triggered": true
+    },
+    {
+      "action": "cast",
+      "actor": "mythic1",
+      "target": "mythic",
+      "spell": 2100079,
+      "triggered": true
+    },
+    {
+      "action": "cast",
+      "actor": "mythic0",
+      "target": "mythic",
+      "spell": 2100079,
+      "triggered": true
+    },
+    {
+      "action": "cast",
+      "actor": "mythic1",
+      "target": "mythic",
+      "spell": 2100079,
+      "triggered": true
+    },
+    {
+      "action": "cast",
+      "actor": "mythic0",
+      "target": "mythic",
+      "spell": 2100079,
+      "triggered": true
+    },
+    {
+      "action": "cast",
+      "actor": "mythic1",
+      "target": "mythic",
+      "spell": 2100079,
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "assert",
+      "actor": "mythic",
+      "label": "The two casters share one budget on Mythic",
+      "caster_entry": 8891,
+      "target": "mythic",
+      "spell": 2100079,
+      "metric": "spell_damage_total",
+      "min": 1,
+      "max": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "mythic",
+      "label": "No individual cast needed the single-hit cap",
+      "caster_entry": 8891,
+      "target": "mythic",
+      "spell": 2100079,
+      "metric": "spell_damage_max",
+      "min": 1,
+      "max": 1400
+    },
+    {
+      "action": "wait",
+      "ms": 6800
+    },
+    {
+      "action": "assert",
+      "actor": "mythic",
+      "label": "The overflow is paid back after the reaction window",
+      "caster_entry": 8891,
+      "target": "mythic",
+      "spell": 2100079,
+      "metric": "spell_damage_total",
+      "min": 3001,
+      "max": 8400
+    }
+  ]
+}
