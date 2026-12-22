@@ -11468,8 +11468,33 @@ class spell_coa_dm_tsuzee_sinister_strike : public SpellScript
     }
 };
 
+class spell_coa_zf_antusul_chain_lightning : public SpellScript
+{
+    PrepareSpellScript(spell_coa_zf_antusul_chain_lightning);
+
+    void HandleHit()
+    {
+        Unit* caster = GetCaster();
+        Unit* target = GetHitUnit();
+        if (!caster || !target || caster->GetEntry() != 8127
+            || caster->GetMap()->GetSpawnMode() != DungeonMode::SpawnModeMythic)
+            return;
+        SetHitDamage(0);
+        CoADamage::Share(caster, target, GetSpellInfo()->Id, _share);
+        _share *= GetSpellInfo()->Effects[EFFECT_0].DamageMultiplier;
+    }
+
+    float _share = 50.0f;
+
+    void Register() override
+    {
+        OnHit += SpellHitFn(spell_coa_zf_antusul_chain_lightning::HandleHit);
+    }
+};
+
 void AddCoAMythicClassicDungeonsScripts()
 {
+    RegisterSpellScript(spell_coa_zf_antusul_chain_lightning);
     RegisterSpellScript(spell_coa_dm_tsuzee_sinister_strike);
     RegisterSpellScript(spell_coa_dm_call_of_the_grave);
     new CoAMythicExtrasConfig();

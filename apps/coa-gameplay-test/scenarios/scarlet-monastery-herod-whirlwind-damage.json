@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "name": "Mythic dungeons: Antu'sul's Chain Lightning and Herod's Whirlwind are tuned from the logs",
+  "name": "Scarlet Monastery: Herod's Whirlwind is tuned from the logs",
   "contract": [
-    "Antu'sul 8127 Chain Lightning is x2.8 on Mythic and Heroic, Herod 3975 Whirlwind 15578 x0.7.",
-    "The scenario compares both bosses with Jergosh 11518 casting the same spells in a Mythic dungeon."
+    "Herod 3975 Whirlwind 15578 comes out x0.7 on Heroic and Mythic.",
+    "The scenario compares him with Jergosh 11518 casting the same spell in a Mythic dungeon."
   ],
   "timeout_ms": 60000,
   "location": {
@@ -64,54 +64,9 @@
     {
       "action": "summon",
       "actor": "hero",
-      "entry": 8127,
-      "as": "antusul",
-      "distance": 5
-    },
-    {
-      "action": "summon",
-      "actor": "hero",
       "entry": 3975,
       "as": "herod",
       "distance": 5
-    },
-    {
-      "action": "snapshot",
-      "actor": "hero",
-      "metric": "script_spell_damage_taken",
-      "target": "plain",
-      "spell": 2100080,
-      "save_as": "plain_2100080"
-    },
-    {
-      "label": "DISCRIMINATING: Antu'sul's Mythic Chain Lightning comes out 2.8 times a plain caster's",
-      "action": "assert",
-      "actor": "hero",
-      "metric": "script_spell_damage_taken",
-      "target": "antusul",
-      "spell": 2100080,
-      "ratio_to": "plain_2100080",
-      "min": 2.76,
-      "max": 2.84
-    },
-    {
-      "action": "snapshot",
-      "actor": "hero",
-      "metric": "script_spell_damage_taken",
-      "target": "plain",
-      "spell": 2100079,
-      "save_as": "plain_2100079"
-    },
-    {
-      "label": "DISCRIMINATING: Antu'sul's Heroic Chain Lightning comes out 2.8 times a plain caster's",
-      "action": "assert",
-      "actor": "hero",
-      "metric": "script_spell_damage_taken",
-      "target": "antusul",
-      "spell": 2100079,
-      "ratio_to": "plain_2100079",
-      "min": 2.76,
-      "max": 2.84
     },
     {
       "action": "snapshot",

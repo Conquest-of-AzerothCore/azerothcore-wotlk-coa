@@ -5,7 +5,8 @@
     "Wrath of Arugal and Galgann's keg explosion land in three ticks over three seconds.",
     "Noxxion's Caustic Vapor deals 25% of the target's maximum health before resistance.",
     "Call of the Grave takes 15% of maximum health.",
-    "Tsu'zee's Sinister Strike takes 15% of maximum health."
+    "Tsu'zee's Sinister Strike takes 15% of maximum health.",
+    "Antu'sul's Chain Lightning takes at most 50% of maximum health."
   ],
   "timeout_ms": 300000,
   "location": {
@@ -45,6 +46,13 @@
     },
     {
       "id": "strike",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "chain",
       "race": 1,
       "class": 1,
       "level": 60,
@@ -415,6 +423,66 @@
       "metric": "spell_damage_max",
       "min": 10000,
       "max": 16000,
+      "within_ms": 45000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "chain",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "chain",
+      "map": 209,
+      "x": 1213.52,
+      "y": 841.59,
+      "z": 8.93,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic",
+      "actor": "chain",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "chain",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "summon",
+      "actor": "chain",
+      "entry": 8127,
+      "as": "antusul",
+      "distance": 3
+    },
+    {
+      "action": "creature_attack",
+      "actor": "antusul",
+      "target": "chain"
+    },
+    {
+      "action": "assert",
+      "actor": "chain",
+      "label": "Chain Lightning takes at most half the maximum health",
+      "caster_entry": 8127,
+      "target": "chain",
+      "spell": 2100080,
+      "metric": "spell_damage_max",
+      "min": 30000,
+      "max": 50000,
       "within_ms": 45000
     }
   ]
