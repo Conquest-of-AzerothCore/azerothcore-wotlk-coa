@@ -667,9 +667,10 @@ and counts how many rows the client's spellbook holds for it: the client appends
 its highest-rank view hides a spell that has ranks, so an unranked spell announced twice (a learned-spell packet
 beside the superseded one that delivers it) is listed twice on screen.
 `client_cooldown_ready` requires `spell` and is 1 unless the client still shows it cooling down. The client
-starts its own cooldown when SMSG_SPELL_GO reports its own cast of a spell in its spellbook (the longer of the
-DBC recovery and category recovery times, shared with the spell's category) and drops it only on an
-SMSG_CLEAR_COOLDOWN for that spell that arrives later, so a clear sent before the cast's SMSG_SPELL_GO is lost.
+starts its own cooldown when SMSG_SPELL_GO reports its own cast of any spell, triggered spells outside its
+spellbook included (the longer of the DBC recovery and category recovery times, shared with the spell's category),
+and drops it only on an SMSG_CLEAR_COOLDOWN for that spell that arrives later, so a clear sent before the cast's
+SMSG_SPELL_GO is lost.
 `client_cooldown_clears` requires `spell` and counts the SMSG_CLEAR_COOLDOWN packets for it that ended a
 cooldown the client was still showing. That includes a clear that a later SMSG_SPELL_GO of the same cast
 restarts at once, so it does not prove the player saw a reset.

@@ -1910,7 +1910,7 @@ void ObserveSpellCasts(Actor& actor, WorldPacket const& packet)
     response >> event.spell;
     event.atMs = GameNowMs();
     actor.spellCasts.push_back(event);
-    if (event.caster != actor.guid || !actor.clientSpells.count(event.spell))
+    if (event.caster != actor.guid)
         return;
     SpellInfo const* info = sSpellMgr->GetSpellInfo(event.spell);
     if (!info)
