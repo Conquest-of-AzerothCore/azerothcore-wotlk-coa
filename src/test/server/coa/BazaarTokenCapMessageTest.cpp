@@ -17,6 +17,14 @@ TEST(BazaarTokenCapMessage, LongerWindowNamesItsOwnLength)
         "You have reached the limit of 1250 Bazaar Tokens per 90 minutes. You can earn Bazaar Tokens again in 62 min.");
 }
 
+TEST(BazaarTokenCapMessage, WindowWithoutWholeMinutesReadsInSeconds)
+{
+    EXPECT_EQ(AscensionBazaarTokenCap::LimitMessage(10, 30, 1),
+        "You have reached the limit of 10 Bazaar Tokens per 30 seconds. You can earn Bazaar Tokens again in 1 min.");
+    EXPECT_EQ(AscensionBazaarTokenCap::LimitMessage(10, 90, 2),
+        "You have reached the limit of 10 Bazaar Tokens per 90 seconds. You can earn Bazaar Tokens again in 2 min.");
+}
+
 TEST(BazaarTokenCapMessage, RemainingTimeIsAtLeastOneMinute)
 {
     EXPECT_EQ(AscensionBazaarTokenCap::LimitMessage(10, 60, 0),

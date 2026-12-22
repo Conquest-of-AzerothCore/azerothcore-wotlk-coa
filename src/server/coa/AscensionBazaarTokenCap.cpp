@@ -46,7 +46,11 @@ uint32 WindowSeconds()
 
 std::string WindowText(uint32 windowSeconds)
 {
-    uint32 const minutes = (windowSeconds + 59) / 60;
+    if (windowSeconds == 1)
+        return "second";
+    if (windowSeconds % 60)
+        return Acore::StringFormat("{} seconds", windowSeconds);
+    uint32 const minutes = windowSeconds / 60;
     if (minutes == 60)
         return "hour";
     if (minutes == 1)
