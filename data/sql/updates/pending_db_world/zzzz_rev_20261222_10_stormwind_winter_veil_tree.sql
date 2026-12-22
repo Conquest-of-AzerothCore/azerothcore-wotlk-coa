@@ -25,3 +25,5 @@ INSERT INTO `game_event_gameobject` (`eventEntry`, `guid`) VALUES
 (2, 15390038),
 (2, 15390039),
 (2, 15390040);
+
+UPDATE `gameobject` SET `position_x` = -8807.6865, `position_y` = 622.6060, `position_z` = 94.5860, `orientation` = 3.1075, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.999855, `rotation3` = 0.017061 WHERE `guid` = 7905410 AND `id` = 323232;
