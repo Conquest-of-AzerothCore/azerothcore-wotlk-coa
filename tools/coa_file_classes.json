@@ -396,6 +396,7 @@
     "src/server/coa/CoADungeonTuning.cpp",
     "src/server/coa/CoADungeonTuning.h",
     "src/server/coa/CoADungeonTuningPolicy.h",
+    "src/server/coa/CoAShareDamage.h",
     "src/server/coa/CoAFierceBlow.cpp",
     "src/server/coa/CoAGameObjectScale.cpp",
     "src/server/coa/CoAGameplayClock.cpp",
