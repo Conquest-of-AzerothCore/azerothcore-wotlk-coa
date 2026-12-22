@@ -18,6 +18,8 @@ namespace
 {
 using namespace AscensionCultist;
 constexpr uint32 selected[] = {502133, 301186, 561288, 301259, 806250, 255070, 681794, 300605};
+constexpr int32 MinimumGlobalCooldownMs = 1000;
+constexpr int32 MaximumGlobalCooldownMs = 1500;
 bool Select(uint32 id, SpellInfo const* info)
 {
     switch (id)
@@ -73,7 +75,23 @@ class cultist_spells : public AllSpellScript
 public:
     cultist_spells() : AllSpellScript("cultist_spells",
         {ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_CAST,
-         ALLSPELLHOOK_ON_CRIT_CHANCE, ALLSPELLHOOK_ON_HIT_RESULT, ALLSPELLHOOK_ON_CALC_MAX_DURATION}) { }
+         ALLSPELLHOOK_ON_CRIT_CHANCE, ALLSPELLHOOK_ON_HIT_RESULT, ALLSPELLHOOK_ON_CALC_MAX_DURATION,
+         ALLSPELLHOOK_ON_GLOBAL_COOLDOWN}) { }
+    void OnSpellGlobalCooldown(Spell* spell, int32& duration) override
+    {
+        Player* player = Owner(spell->GetCaster());
+        SpellInfo const* info = spell->GetSpellInfo();
+        if (!player || player != spell->GetCaster() || spell->IsTriggered() || info->SpellFamilyName != 31 ||
+            info->StartRecoveryCategory != 133 || info->StartRecoveryTime != MaximumGlobalCooldownMs ||
+            duration <= MinimumGlobalCooldownMs)
+            return;
+        bool const skippedByCoreHaste = info->DmgClass == SPELL_DAMAGE_CLASS_MELEE ||
+            info->DmgClass == SPELL_DAMAGE_CLASS_RANGED || info->HasAttribute(SPELL_ATTR0_USES_RANGED_SLOT) ||
+            info->HasAttribute(SPELL_ATTR0_IS_ABILITY);
+        if (skippedByCoreHaste)
+            duration = std::clamp(int32(float(duration) * player->GetFloatValue(UNIT_MOD_CAST_SPEED)),
+                MinimumGlobalCooldownMs, MaximumGlobalCooldownMs);
+    }
     void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
     {
         Player* player = Owner(spell->GetCaster());
