@@ -125,24 +125,31 @@ public:
     }
 };
 
-class stormbringer_stormflow_blessing : public UnitScript
+class aura_ascension_blessing_of_lei_shen : public AuraScript
 {
-public:
-    stormbringer_stormflow_blessing() : UnitScript("stormbringer_stormflow_blessing", true,
-        {UNITHOOK_ON_PERIODIC_DAMAGE_RESULT}) { }
+    PrepareAuraScript(aura_ascension_blessing_of_lei_shen);
 
-    void OnPeriodicDamageResult(Unit*, Unit* caster, uint32 damage, SpellInfo const* info) override
+    bool Validate(SpellInfo const*) override { return ValidateSpellInfo({SPELL_BLESSING_OF_LEI_SHEN_HEAL}); }
+
+    bool CheckProc(ProcEventInfo& eventInfo)
     {
-        if (!caster || !damage || !IsStormflow(info))
-            return;
-        Player* owner = caster->ToPlayer();
-        if (!owner || owner->getClass() != CLASS_STORMBRINGER || !owner->IsAlive())
-            return;
-        AuraEffect const* blessing = owner->GetAuraEffect(SPELL_BLESSING_OF_LEI_SHEN, EFFECT_0);
-        if (!blessing)
-            return;
-        owner->CastCustomSpell(SPELL_BLESSING_OF_LEI_SHEN_HEAL, SPELLVALUE_BASE_POINT0,
-            int32(CalculatePct(damage, blessing->GetAmount())), owner, true);
+        DamageInfo const* damageInfo = eventInfo.GetDamageInfo();
+        return damageInfo && damageInfo->GetDamage() && IsStormflow(eventInfo.GetSpellInfo()) &&
+            GetTarget()->IsAlive();
+    }
+
+    void HandleProc(AuraEffect const* blessing, ProcEventInfo& eventInfo)
+    {
+        PreventDefaultAction();
+        GetTarget()->CastCustomSpell(SPELL_BLESSING_OF_LEI_SHEN_HEAL, SPELLVALUE_BASE_POINT0,
+            int32(CalculatePct(eventInfo.GetDamageInfo()->GetDamage(), blessing->GetAmount())), GetTarget(), true);
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_blessing_of_lei_shen::CheckProc);
+        OnEffectProc += AuraEffectProcFn(aura_ascension_blessing_of_lei_shen::HandleProc,
+            EFFECT_0, SPELL_AURA_DUMMY);
     }
 };
 
@@ -230,8 +237,8 @@ void AddSC_AscensionStormbringerStormflow()
 {
     new stormbringer_stormflow_contracts();
     new stormbringer_unbridled_flow();
-    new stormbringer_stormflow_blessing();
     new stormbringer_stormflow_hits();
+    RegisterSpellScript(aura_ascension_blessing_of_lei_shen);
     RegisterSpellScript(aura_ascension_stormflow);
     RegisterSpellScript(aura_ascension_unstable);
 }
