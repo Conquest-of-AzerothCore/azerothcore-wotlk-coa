@@ -95,42 +95,42 @@
       "action": "cast",
       "actor": "heroic0",
       "target": "heroic",
-      "spell": 2100078,
+      "spell": 2100079,
       "triggered": true
     },
     {
       "action": "cast",
       "actor": "heroic1",
       "target": "heroic",
-      "spell": 2100078,
+      "spell": 2100079,
       "triggered": true
     },
     {
       "action": "cast",
       "actor": "heroic0",
       "target": "heroic",
-      "spell": 2100078,
+      "spell": 2100079,
       "triggered": true
     },
     {
       "action": "cast",
       "actor": "heroic1",
       "target": "heroic",
-      "spell": 2100078,
+      "spell": 2100079,
       "triggered": true
     },
     {
       "action": "cast",
       "actor": "heroic0",
       "target": "heroic",
-      "spell": 2100078,
+      "spell": 2100079,
       "triggered": true
     },
     {
       "action": "cast",
       "actor": "heroic1",
       "target": "heroic",
-      "spell": 2100078,
+      "spell": 2100079,
       "triggered": true
     },
     {
@@ -143,7 +143,7 @@
       "label": "Heroic retains the burst from both casters",
       "caster_entry": 8891,
       "target": "heroic",
-      "spell": 2100078,
+      "spell": 2100079,
       "metric": "spell_damage_total",
       "min": 3001,
       "max": 6600
@@ -210,42 +210,42 @@
       "action": "cast",
       "actor": "mythic0",
       "target": "mythic",
-      "spell": 2100079,
+      "spell": 2100080,
       "triggered": true
     },
     {
       "action": "cast",
       "actor": "mythic1",
       "target": "mythic",
-      "spell": 2100079,
+      "spell": 2100080,
       "triggered": true
     },
     {
       "action": "cast",
       "actor": "mythic0",
       "target": "mythic",
-      "spell": 2100079,
+      "spell": 2100080,
       "triggered": true
     },
     {
       "action": "cast",
       "actor": "mythic1",
       "target": "mythic",
-      "spell": 2100079,
+      "spell": 2100080,
       "triggered": true
     },
     {
       "action": "cast",
       "actor": "mythic0",
       "target": "mythic",
-      "spell": 2100079,
+      "spell": 2100080,
       "triggered": true
     },
     {
       "action": "cast",
       "actor": "mythic1",
       "target": "mythic",
-      "spell": 2100079,
+      "spell": 2100080,
       "triggered": true
     },
     {
@@ -258,7 +258,7 @@
       "label": "The two casters share one budget on Mythic",
       "caster_entry": 8891,
       "target": "mythic",
-      "spell": 2100079,
+      "spell": 2100080,
       "metric": "spell_damage_total",
       "min": 1,
       "max": 3000
@@ -269,7 +269,7 @@
       "label": "No individual cast needed the single-hit cap",
       "caster_entry": 8891,
       "target": "mythic",
-      "spell": 2100079,
+      "spell": 2100080,
       "metric": "spell_damage_max",
       "min": 1,
       "max": 1400
@@ -284,7 +284,7 @@
       "label": "The overflow is paid back after the reaction window",
       "caster_entry": 8891,
       "target": "mythic",
-      "spell": 2100079,
+      "spell": 2100080,
       "metric": "spell_damage_total",
       "min": 3001,
       "max": 8400
