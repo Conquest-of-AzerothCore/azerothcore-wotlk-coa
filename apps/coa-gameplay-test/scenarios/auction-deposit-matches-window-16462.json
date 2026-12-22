@@ -4,9 +4,9 @@
   "contract": [
     "#16462: the auction window showed a 2 copper deposit and the server took 1 silver. The client's own formula is vendor",
     "price * count * 8% (AuctionHouse.dbc deposit rate) * 3 per 12 hours, rounded down, never below 1 copper; the server",
-    "used the same formula with a minimum of 100 copper. Expected with Rate.Auction.Deposit 1: 2 Simple Wood (4470, 6",
-    "copper each) for 12 hours cost 2 copper (2.88); a Strange Dust (10940, no vendor price) costs 1 copper; 20 Linen",
-    "Cloth (2589, 9 copper each) for 48 hours cost 172 copper (172.8), above the old minimum and unchanged."
+    "used the same formula with a minimum of 100 copper. Expected with Rate.Auction.Deposit 1: 2 Dalaran Sharp (414, 6",
+    "copper each) for 12 hours cost 2 copper (2.88); a Strange Dust (10940, no vendor price) costs 1 copper; 20 Ice Cold",
+    "Milk (1179, 6 copper each) for 48 hours cost 115 copper (115.2), above the old minimum and unchanged."
   ],
   "timeout_ms": 60000,
   "two_side": {
@@ -50,7 +50,7 @@
     {
       "action": "add_item",
       "actor": "seller",
-      "item": 4470,
+      "item": 414,
       "count": 2
     },
     {
@@ -61,7 +61,7 @@
     {
       "action": "add_item",
       "actor": "seller",
-      "item": 2589,
+      "item": 1179,
       "count": 20
     },
     {
@@ -72,7 +72,7 @@
     },
     {
       "action": "client_packet",
-      "label": "List 2 of item 4470 for 12 hours",
+      "label": "List 2 of item 414 for 12 hours",
       "actor": "seller",
       "opcode": 598,
       "consumed": false,
@@ -84,7 +84,7 @@
           "u32": 1
         },
         {
-          "item_guid": 4470
+          "item_guid": 414
         },
         {
           "u32": 2
@@ -102,16 +102,16 @@
     },
     {
       "action": "assert",
-      "label": "Item 4470 left the bags",
+      "label": "Item 414 left the bags",
       "actor": "seller",
       "metric": "item_count",
-      "item": 4470,
+      "item": 414,
       "equals": 0,
       "within_ms": 1000
     },
     {
       "action": "assert",
-      "label": "Two Simple Wood cost 2 copper, as the auction window shows",
+      "label": "Two Dalaran Sharp cost 2 copper, as the auction window shows",
       "actor": "seller",
       "metric": "carried_money",
       "relative_to": "purse1",
@@ -178,7 +178,7 @@
     },
     {
       "action": "client_packet",
-      "label": "List 20 of item 2589 for 48 hours",
+      "label": "List 20 of item 1179 for 48 hours",
       "actor": "seller",
       "opcode": 598,
       "consumed": false,
@@ -190,7 +190,7 @@
           "u32": 1
         },
         {
-          "item_guid": 2589
+          "item_guid": 1179
         },
         {
           "u32": 20
@@ -208,10 +208,10 @@
     },
     {
       "action": "assert",
-      "label": "Item 2589 left the bags",
+      "label": "Item 1179 left the bags",
       "actor": "seller",
       "metric": "item_count",
-      "item": 2589,
+      "item": 1179,
       "equals": 0,
       "within_ms": 1000
     },
@@ -221,7 +221,7 @@
       "actor": "seller",
       "metric": "carried_money",
       "relative_to": "purse3",
-      "equals": -172
+      "equals": -115
     }
   ]
 }
