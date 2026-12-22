@@ -465,7 +465,7 @@ namespace
                 float const distance = std::min(50.0f, boss->GetExactDist(player));
                 player->SendPlaySpellVisual(KitJudgementImpact);
                 CoADamage::Share(boss, player, SpellJudgement,
-                    CoADamage::BaselineShare(1534.0f + 1497.0f * distance / 50.0f));
+                    CoADamage::BaselineShare(1534.0f + 1497.0f * distance / 50.0f) - 5.0f);
             }
         });
     }
@@ -485,7 +485,7 @@ namespace
                 for (Player* player : players)
                 {
                     player->SendPlaySpellVisual(KitScreechImpact);
-                    CoADamage::Share(boss, player, SpellPiercingScreech, 30.0f);
+                    CoADamage::Share(boss, player, SpellPiercingScreech, 25.0f);
                     Apply(boss, player, SpellLocated, 2000);
                     Located[player->GetGUID()] = { KeyOf(boss), Now() + 2000 };
                 }
@@ -711,7 +711,7 @@ namespace
                 {
                     player->SendPlaySpellVisual(KitShadowImpact);
                     player->SendPlaySpellVisual(KitShadowNovaImpact);
-                    CoADamage::Share(boss, player, SpellShadowNova, 40.0f);
+                    CoADamage::Share(boss, player, SpellShadowNova, 35.0f);
                 }
             });
         }

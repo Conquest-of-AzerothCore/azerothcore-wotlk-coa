@@ -21,6 +21,29 @@ namespace CoADamage
         return std::max(5.0f, std::round(damage / BaselineHealth * 20.0f) * 5.0f);
     }
 
+    inline uint32 SpreadDebuff(uint32 spellId)
+    {
+        switch (spellId)
+        {
+            case 9985028:
+                return 9985450;
+            case 9985125:
+                return 9985451;
+            case 9985010:
+                return 9985452;
+            case 9985054:
+                return 9985453;
+            case 9985235:
+                return 9985454;
+            case 9985317:
+                return 9985455;
+            case 2102677:
+                return 9985456;
+            default:
+                return 0;
+        }
+    }
+
     inline void Deal(Unit* source, Unit* target, SpellInfo const* info, uint32 amount, SpellSchoolMask school,
         bool raw)
     {
@@ -72,6 +95,9 @@ namespace CoADamage
             return;
         if (school == SPELL_SCHOOL_MASK_NONE)
             school = info->GetSchoolMask();
+
+        if (uint32 const debuff = SpreadDebuff(spellId))
+            source->AddAura(debuff, target);
 
         ObjectGuid const sourceGuid = source->GetGUID();
         uint32 const instance = target->GetInstanceId();

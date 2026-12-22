@@ -3,9 +3,10 @@
   "name": "Mythic dungeons: group hits are a health share, big hits arrive over three seconds",
   "contract": [
     "Wrath of Arugal and Galgann's keg explosion land in three ticks over three seconds.",
-    "Noxxion's Caustic Vapor deals 30% of the target's maximum health before resistance."
+    "Noxxion's Caustic Vapor deals 25% of the target's maximum health before resistance.",
+    "Call of the Grave takes 15% of maximum health."
   ],
-  "timeout_ms": 180000,
+  "timeout_ms": 300000,
   "location": {
     "map": 0,
     "x": -8914.0,
@@ -29,6 +30,13 @@
     },
     {
       "id": "vapor",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "grave",
       "race": 1,
       "class": 1,
       "level": 60,
@@ -95,6 +103,15 @@
     {
       "action": "wait",
       "ms": 700
+    },
+    {
+      "action": "assert",
+      "actor": "arugal",
+      "label": "The debuff shows while the hit is arriving",
+      "metric": "aura",
+      "spell": 9985456,
+      "equals": 1,
+      "within_ms": 1500
     },
     {
       "action": "assert",
@@ -256,13 +273,81 @@
     {
       "action": "assert",
       "actor": "vapor",
-      "label": "Caustic Vapor takes 30 percent of maximum health",
+      "label": "Caustic Vapor takes 25 percent of maximum health",
       "caster_entry": 13282,
       "target": "vapor",
       "spell": 9985220,
       "metric": "spell_damage_total",
-      "min": 22000,
-      "max": 30000
+      "min": 18000,
+      "max": 25000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "grave",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "grave",
+      "map": 33,
+      "x": -84.99,
+      "y": 2151.01,
+      "z": 155.62,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic",
+      "actor": "grave",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "grave",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "summon",
+      "actor": "grave",
+      "entry": 8891,
+      "as": "spirit",
+      "distance": 4,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "actor": "spirit",
+      "target": "grave"
+    },
+    {
+      "action": "cast",
+      "actor": "spirit",
+      "target": "grave",
+      "spell": 387251,
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "actor": "grave",
+      "label": "Call of the Grave takes its share",
+      "caster_entry": 8891,
+      "target": "grave",
+      "spell": 387251,
+      "metric": "spell_damage_total",
+      "min": 10000,
+      "max": 15000,
+      "within_ms": 70000
     }
   ]
 }

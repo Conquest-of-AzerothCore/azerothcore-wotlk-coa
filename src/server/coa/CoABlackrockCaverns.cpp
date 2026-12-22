@@ -2378,7 +2378,7 @@ class spell_coa_brc_damage : public SpellScript
             if (caster->GetMap()->GetDifficulty() == DUNGEON_DIFFICULTY_EPIC)
             {
                 SetHitDamage(0);
-                CoADamage::Share(caster, target, id, CoADamage::BaselineShare(value));
+                CoADamage::Share(caster, target, id, std::max(5.0f, CoADamage::BaselineShare(value) - 5.0f));
                 return;
             }
             float const heat = caster->GetMap()->GetDifficulty() == REGULAR_DIFFICULTY
