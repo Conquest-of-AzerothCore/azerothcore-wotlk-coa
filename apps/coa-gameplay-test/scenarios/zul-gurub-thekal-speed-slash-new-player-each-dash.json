@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: Thekal's Speed Slash dashes to a different player each time",
+  "contract": [
+    "Round-17 tester: in his tiger form High Priest Thekal (14509) kept dashing after the second player of his",
+    "Speed Slash (2118232) instead of random ones. Every 2 s the slash sends him to a random non-tank player;",
+    "the next dash never goes back to the player the last one went to while another non-tank player is",
+    "there. A tank holds him between two raiders standing 24 yards apart, so every dash has to switch",
+    "raider: after he first reaches the east raider he must reach west, east, west and east in turn, each",
+    "within 3 s (a dash every 2 s, under a second of travel). A pick that may repeat the last target passes",
+    "these four switches only one time in 16."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "east",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "west",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "east",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "west",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "group",
+      "actor": "hero",
+      "target": "east"
+    },
+    {
+      "action": "group",
+      "actor": "hero",
+      "target": "west"
+    },
+    {
+      "action": "teleport",
+      "label": "The tank stands between the two raiders",
+      "actor": "hero",
+      "map": 309,
+      "x": -11700.8,
+      "y": -1998.94,
+      "z": 62.42,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "label": "One raider 12 yards east of the tank",
+      "actor": "east",
+      "map": 309,
+      "x": -11688.8,
+      "y": -1998.94,
+      "z": 62.42,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "label": "The other raider 12 yards west of the tank",
+      "actor": "west",
+      "map": 309,
+      "x": -11712.8,
+      "y": -1998.94,
+      "z": 62.42,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 14509,
+      "as": "thekal",
+      "distance": 4
+    },
+    {
+      "action": "attack",
+      "actor": "hero",
+      "target": "thekal"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Thekal fights",
+      "actor": "thekal",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "hero",
+      "entry": 14509,
+      "pct": 45
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: below half health he takes his tiger form",
+      "actor": "thekal",
+      "metric": "aura",
+      "spell": 2118223,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_health_pct",
+      "label": "Both raiders join the threat list",
+      "actor": "east",
+      "entry": 14509,
+      "pct": 44
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "west",
+      "entry": 14509,
+      "pct": 43
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: his War Stomp leads into Speed Slash",
+      "actor": "thekal",
+      "metric": "aura",
+      "spell": 2118232,
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: one of his first two dashes reaches the east raider",
+      "actor": "thekal",
+      "metric": "distance",
+      "target": "east",
+      "max": 4,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: dash 1 after it goes to the other raider, the west one",
+      "actor": "thekal",
+      "metric": "distance",
+      "target": "west",
+      "max": 4,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: dash 2 after it goes to the other raider, the east one",
+      "actor": "thekal",
+      "metric": "distance",
+      "target": "east",
+      "max": 4,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: dash 3 after it goes to the other raider, the west one",
+      "actor": "thekal",
+      "metric": "distance",
+      "target": "west",
+      "max": 4,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: dash 4 after it goes to the other raider, the east one",
+      "actor": "thekal",
+      "metric": "distance",
+      "target": "east",
+      "max": 4,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the tank keeps his threat through the slash",
+      "actor": "thekal",
+      "metric": "victim",
+      "target": "hero",
+      "equals": 1
+    }
+  ]
+}

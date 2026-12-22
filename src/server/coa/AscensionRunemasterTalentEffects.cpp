@@ -16,7 +16,8 @@ enum RunemasterTalentEffectSpells : uint32
     SPELL_EARTH_WIND_AND_FIRE = 706531,
     SPELL_WILD_STEAM = 803737,
     SPELL_FRACTURE = 803018,
-    SPELL_HARNESSED_LEYLINES = 804316
+    SPELL_HARNESSED_LEYLINES = 804316,
+    SPELL_LEYFROST_BUFF = 712464
 };
 
 constexpr std::size_t WILD_STEAM_STRUCK_ENEMIES = 5;
@@ -49,7 +50,7 @@ class spell_ascension_runemaster_earth_wind_and_fire : public SpellScript
         Unit* target = GetHitUnit();
         if (!target || target == caster || caster->IsFriendlyTo(target) || !_struck.insert(target->GetGUID()).second)
             return;
-        if (_struck.size() == WILD_STEAM_STRUCK_ENEMIES && caster->IsAlive() &&
+        if (_struck.size() % WILD_STEAM_STRUCK_ENEMIES == 0 && caster->IsAlive() &&
             caster->HasAura(SPELL_EARTH_WIND_AND_FIRE, caster->GetGUID()))
             caster->CastSpell(caster, SPELL_WILD_STEAM, TRIGGERED_FULL_MASK);
     }
@@ -131,7 +132,7 @@ public:
         Unit* caster = spell->GetCaster();
         if (info->Id != SPELL_FRACTURE || !target || !IsRunemaster(caster) || hit.missCondition != SPELL_MISS_NONE ||
             !info->IsCritCapable() || info->HasAttribute(SPELL_ATTR2_CANT_CRIT) ||
-            !target->HasAuraState(AURA_STATE_FROZEN, info, caster))
+            (!spell->GetScriptValue(SPELL_LEYFROST_BUFF) && !target->HasAuraState(AURA_STATE_FROZEN, info, caster)))
             return;
         hit.crit = true;
     }

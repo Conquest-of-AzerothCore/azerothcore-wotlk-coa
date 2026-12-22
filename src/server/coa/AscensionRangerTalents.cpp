@@ -18,7 +18,9 @@
 #include "TemporarySummon.h"
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <limits>
+#include <vector>
 
 namespace
 {
@@ -52,6 +54,8 @@ enum RangerTalentSpells : uint32
     SPELL_BARBED_QUILLS_EXTEND = 561161,
     SPELL_RAPID_STRIKES = 560341,
     SPELL_RAPID_STRIKE = 560342,
+    SPELL_PECKING_TALENT = 570737,
+    SPELL_PECKING_PROC = 570749,
     SPELL_SKYDIVER = 800684,
     SPELL_BACKSTEP = 800685
 };
@@ -203,39 +207,173 @@ class aura_ascension_ranger_barbed_quills : public AuraScript
     }
 };
 
+struct WingmanSyncState final : DataMap::Base
+{
+    float InheritedApDelta = 0.0f;
+    float InheritedAttackSpeedPct = 1.0f;
+    float InheritedMeleeHit = 0.0f;
+    float InheritedSpellHit = 0.0f;
+    uint32 SyncTimerMs = 0;
+};
+
+float WingmanAttackTimeModPct(float speed)
+{
+    return (1.0f / speed - 1.0f) * 100.0f;
+}
+
+bool IsWingmanCompanionCreature(Creature const* creature)
+{
+    if (!creature)
+        return false;
+
+    for (WingmanCompanion const& companion : WingmanCompanions)
+        if (creature->GetEntry() == companion.Entry)
+            return true;
+    return false;
+}
+
+void SyncWingmanCompanionStats(Player* player, Creature* companion)
+{
+    if (!player || player->getClass() != CLASS_RANGER || !companion || !companion->IsAlive() ||
+        !IsWingmanCompanionCreature(companion))
+        return;
+
+    CreatureTemplate const* info = companion->GetCreatureTemplate();
+    if (!info)
+        return;
+    CreatureBaseStats const* stats = sObjectMgr->GetCreatureBaseStats(companion->GetLevel(), info->unit_class);
+    if (!stats)
+        return;
+
+    float const baseDamage = stats->GenerateBaseDamage(info);
+    float const ownerAp = std::max(0.0f, std::max(player->GetTotalAttackPowerValue(BASE_ATTACK),
+        player->GetTotalAttackPowerValue(RANGED_ATTACK)));
+    float weaponMin = baseDamage;
+    float targetAp = float(stats->AttackPower);
+    switch (companion->GetEntry())
+    {
+        case NPC_WAR_FALCON_FALCONS_CALL:
+            weaponMin = baseDamage * 3.5f;
+            targetAp = 0.0f;
+            break;
+        case NPC_WAR_FALCON:
+            targetAp = float(stats->AttackPower) + ownerAp * 0.22f;
+            break;
+        case NPC_DRAGONHAWK:
+            targetAp = float(stats->AttackPower) + ownerAp * 0.28f;
+            break;
+        default:
+            return;
+    }
+
+    for (WeaponAttackType attack : {BASE_ATTACK, OFF_ATTACK, RANGED_ATTACK})
+    {
+        companion->SetBaseWeaponDamage(attack, MINDAMAGE, weaponMin);
+        companion->SetBaseWeaponDamage(attack, MAXDAMAGE, weaponMin * 1.5f);
+    }
+
+    auto* state = companion->CustomData.GetDefault<WingmanSyncState>("ranger_wingman_sync");
+    float const meleeHit = std::max(0.0f, std::max(player->m_modMeleeHitChance, player->m_modRangedHitChance));
+    float const spellHit = std::max(meleeHit, player->m_modSpellHitChance);
+    companion->m_modMeleeHitChance += meleeHit - state->InheritedMeleeHit;
+    state->InheritedMeleeHit = meleeHit;
+    companion->m_modSpellHitChance += spellHit - state->InheritedSpellHit;
+    state->InheritedSpellHit = spellHit;
+
+    float const speed = std::clamp(player->m_modAttackSpeedPct[BASE_ATTACK], 0.1f, 1.0f);
+    if (std::abs(speed - state->InheritedAttackSpeedPct) > 0.0001f)
+    {
+        if (state->InheritedAttackSpeedPct != 1.0f)
+            companion->ApplyAttackTimePercentMod(BASE_ATTACK,
+                WingmanAttackTimeModPct(state->InheritedAttackSpeedPct), false);
+        if (speed != 1.0f)
+            companion->ApplyAttackTimePercentMod(BASE_ATTACK, WingmanAttackTimeModPct(speed), true);
+        state->InheritedAttackSpeedPct = speed;
+    }
+
+    state->SyncTimerMs = uint32(WINGMAN_REFRESH_MS);
+    companion->UpdateAttackPowerAndDamage();
+    float const nativeBaseAp = 2.0f * companion->GetCreateStat(STAT_STRENGTH) - 20.0f;
+    float const desiredApDelta = targetAp - nativeBaseAp;
+    if (std::abs(desiredApDelta - state->InheritedApDelta) > 0.01f)
+    {
+        companion->HandleStatFlatModifier(UNIT_MOD_ATTACK_POWER, TOTAL_VALUE,
+            desiredApDelta - state->InheritedApDelta, true);
+        state->InheritedApDelta = desiredApDelta;
+    }
+}
+
 class ranger_wingman_companions : public PlayerScript
 {
 public:
     ranger_wingman_companions() : PlayerScript("ranger_wingman_companions",
-        {PLAYERHOOK_ON_AFTER_GUARDIAN_INIT_STATS_FOR_LEVEL}) { }
+        {PLAYERHOOK_ON_AFTER_GUARDIAN_INIT_STATS_FOR_LEVEL, PLAYERHOOK_ON_UPDATE}) { }
 
     void OnPlayerAfterGuardianInitStatsForLevel(Player* player, Guardian* guardian) override
     {
-        if (!player || player->getClass() != CLASS_RANGER || !IsWingmanCompanion(guardian))
+        if (!player || player->getClass() != CLASS_RANGER || !IsWingmanCompanionCreature(guardian))
             return;
 
-        CreatureTemplate const* info = guardian->GetCreatureTemplate();
-        CreatureBaseStats const* stats = sObjectMgr->GetCreatureBaseStats(guardian->GetLevel(), info->unit_class);
-        float const damage = stats->GenerateBaseDamage(info);
-        for (WeaponAttackType attack : {BASE_ATTACK, OFF_ATTACK, RANGED_ATTACK})
-        {
-            guardian->SetBaseWeaponDamage(attack, MINDAMAGE, damage);
-            guardian->SetBaseWeaponDamage(attack, MAXDAMAGE, damage * 1.5f);
-        }
-        guardian->SetStatFlatModifier(UNIT_MOD_ATTACK_POWER, BASE_VALUE, float(stats->AttackPower));
-        guardian->SetStatFlatModifier(UNIT_MOD_ATTACK_POWER_RANGED, BASE_VALUE, float(stats->RangedAttackPower));
         guardian->UpdateAllStats();
+        SyncWingmanCompanionStats(player, guardian);
     }
 
-    static bool IsWingmanCompanion(Creature const* creature)
+    void OnPlayerUpdate(Player* player, uint32 diff) override
     {
-        if (!creature)
-            return false;
+        if (!player || player->getClass() != CLASS_RANGER || player->m_Controlled.empty())
+            return;
 
-        for (WingmanCompanion const& companion : WingmanCompanions)
-            if (creature->GetEntry() == companion.Entry)
-                return true;
-        return false;
+        std::vector<Creature*> companions;
+        for (Unit* controlled : player->m_Controlled)
+        {
+            Creature* creature = controlled ? controlled->ToCreature() : nullptr;
+            if (!creature || !creature->IsAlive() || !creature->IsInWorld() ||
+                creature->GetOwnerGUID() != player->GetGUID() || !IsWingmanCompanionCreature(creature))
+                continue;
+            auto* state = creature->CustomData.GetDefault<WingmanSyncState>("ranger_wingman_sync");
+            if (state->SyncTimerMs > diff)
+            {
+                state->SyncTimerMs -= diff;
+                continue;
+            }
+            companions.push_back(creature);
+        }
+        for (Creature* companion : companions)
+            SyncWingmanCompanionStats(player, companion);
+    }
+};
+
+class aura_ascension_ranger_pecking : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_ranger_pecking);
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        return spellInfo->Id == SPELL_PECKING_TALENT && ValidateSpellInfo({ SPELL_PECKING_PROC });
+    }
+
+    bool CheckProc(ProcEventInfo& eventInfo)
+    {
+        Unit* pet = GetTarget();
+        Unit* victim = eventInfo.GetActionTarget();
+        return pet && victim && victim != pet && victim->IsAlive() && eventInfo.GetActor() == pet &&
+            !eventInfo.GetSpellInfo() && (eventInfo.GetTypeMask() & PROC_FLAG_DONE_MELEE_AUTO_ATTACK) != 0;
+    }
+
+    void HandleProc(AuraEffect const* aurEff, ProcEventInfo& eventInfo)
+    {
+        PreventDefaultAction();
+        Unit* pet = GetTarget();
+        Unit* victim = eventInfo.GetActionTarget();
+        if (pet && victim && victim->IsAlive())
+            pet->CastSpell(victim, SPELL_PECKING_PROC, true, nullptr, aurEff, pet->GetGUID());
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_ranger_pecking::CheckProc);
+        OnEffectProc += AuraEffectProcFn(aura_ascension_ranger_pecking::HandleProc,
+            EFFECT_0, SPELL_AURA_PROC_TRIGGER_SPELL);
     }
 };
 
@@ -675,6 +813,13 @@ void ApplyAscensionRangerTalentContracts(SpellInfo* info)
     {
         info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
         info->AscensionInheritsResolvedAmount = true;
+        info->AscensionInheritsPowerScaling = true;
+    }
+    if (info->Id == SPELL_RAPID_STRIKE && info->SpellFamilyName == 27)
+    {
+        info->AttributesCu |= SPELL_ATTR0_CU_IGNORE_ARMOR;
+        info->AscensionInheritsResolvedAmount = true;
+        info->AscensionInheritsPowerScaling = true;
     }
     if (info->Id == SPELL_KNOCKOUT_INCAPACITATE && info->SpellFamilyName == 27)
         info->AuraInterruptFlags |= AURA_INTERRUPT_FLAG_TAKE_DAMAGE;
@@ -699,6 +844,7 @@ void AddSC_AscensionRangerTalents()
     RegisterSpellScript(aura_ascension_ranger_rapid_strikes);
     RegisterSpellScript(aura_ascension_ranger_guidance);
     RegisterSpellScript(aura_ascension_ranger_barbed_quills);
+    RegisterSpellScript(aura_ascension_ranger_pecking);
     new ranger_wingman_companions();
     new ranger_swiftshot_hits();
 }

@@ -24,23 +24,32 @@ the Scourgebane identity for Eonar. These temporary bonuses do not join the main
 Completed player casts of Lunge, Cleave, Condemn and Vindication/Divine Fury grant the corresponding
 Oath. The chain (`704576`) caps at ten stacks and keeps its fixed duration window (15-second base, +5 s
 from Deep Meditation `300522`, +20% from Oath Flow `705283`, and +3 s per Titanstrike `806521`/`806834`/`806835`
-cast below 35% health); subsequent Follow Up grants preserve `Oath Chain`'s remaining duration and keep held Oaths aligned via `SyncOaths` ([ADR 1537](../adr/1537-templar-oath-chain-fixed-duration-without-grant-refresh.md), superseding the refresh-on-grant clause of [ADR 1536](../adr/1536-templar-oath-breaker-additive-modifiers-and-independent-oath-stacking.md)).
-Every Oath kind stacks independently up to its own `Spell.dbc` `StackAmount` (10 for Lunge, Cleave,
+cast below 35% health); for Zealot and Crusader (without `Keeping the Oath`), subsequent Follow Up grants
+preserve `Oath Chain`'s remaining duration and keep held Oaths aligned via `SyncOaths` ([ADR 1537](../adr/1537-templar-oath-chain-fixed-duration-without-grant-refresh.md), superseding the refresh-on-grant clause of [ADR 1536](../adr/1536-templar-oath-breaker-additive-modifiers-and-independent-oath-stacking.md)).
+For Oathkeeper (under `Keeping the Oath` `92109`/`803149`), grants 1 through 10 refresh `Oath Chain` to
+at least its max duration and sync held Oaths; once `Oath Chain` reaches 10 combined stacks, `GrantOath`
+stops granting further Oaths and stops refreshing `Oath Chain` until it expires
+([ADR 1714](../adr/1714-templar-oathkeeper-oath-chain-refresh-and-ten-stack-cap.md), owner ruling of
+2026-12-19).
+Without `Keeping the Oath`, every Oath kind stacks independently up to its own `Spell.dbc` `StackAmount` (10 for Lunge, Cleave,
 Condemn and Retribution; 11 for Vindication) even when total combined Oaths exceed ten (#4152). The earlier
 one-kind limit, raised to two by legacy passive 707755, is gone: no player can acquire 707755, so everyone
 was capped at one kind and Condemn removed Lunge's Oath. The current texts treat Oaths as a set — Breakers
 consume "your Oaths" and Flaming Blade gains the Oaths of each Follow Up in the chain — and only Graceful
 Fighter's stale aura tooltip still reads "up to 2 Oaths".
 
-Damage-bearing Oath effects (`804904` e0+e2, `804922`/`804924`/`805332` e2) and Righteous Upheaval's Zealotry
+Damage-bearing Oath effects (`804903`'s hidden companion `805136`, `804904` e0+e2, `804922`/`804924`/`805332` e2) and Righteous Upheaval's Zealotry
 stacks (`807764`) sum additively inside Templar's aggregated Oath Breaker `SPELLMOD_DAMAGE` modifiers
-([ADR 1536](../adr/1536-templar-oath-breaker-additive-modifiers-and-independent-oath-stacking.md)), instead of
+([ADR 1536](../adr/1536-templar-oath-breaker-additive-modifiers-and-independent-oath-stacking.md),
+[ADR 1712](../adr/1712-templar-oathkeeper-live-parity.md)), instead of
 multiplying across distinct Oaths and `807764` in stock `Player::ApplySpellMod`.
 
 Breakers consume the chain unless Keeping the Oath is active. Chain expiry clears the Oaths and the
 Zealotry contribution to Upheaval. Aggramar refreshes owned Blade of Faith at ten chain stacks.
-Tempest snapshots the four damage-bearing Oath types before consumption, including 30% per stack;
-Cleave's utility Oath retains its additional-target effect. Blade of Faith's ticks gain each held Lunge and
+Tempest snapshots all five damage-bearing Oath types before consumption (`804903` via `805136`,
+`804904`, `804922`, `804924`, and `805332`), including 30% per stack (+36% per stack for `805136`
+under Combat Training `706320`); Cleave's utility Oath also retains its additional-target effect.
+Blade of Faith's ticks gain each held Lunge and
 Retribution Oath's own 30% per stack, additive; Condemn and Vindication reach them through aura 271 and Holy
 Cleave's Oath through its flat periodic modifier
 ([ADR 1010](../adr/1010-blade-of-faith-ticks-gain-the-oaths-own-thirty-percent-per-stack.md)). Fervent Castigation
@@ -62,13 +71,18 @@ Champion stacks; its selected Chastise consumes only the stacks captured for tha
 
 Keeping the Oath absorbs 40% of remaining direct damage into an eight-second debt pool. Periodic damage,
 self damage and a duplicate legacy identity are excluded. Adding debt preserves the next scheduled tick.
-Ticks use rounded-up remaining debt divided by remaining ticks, conserve the full amount and do not
-apply a second armor/resistance pass. Holy Books removes 70%; Sacred Oath removes one tick's share;
+Ticks use rounded-up remaining debt divided by remaining ticks, conserve the full amount, retain native
+`SPELL_AURA_PERIODIC_DAMAGE` to emit `SendPeriodicAuraLog`, pass through `CalcAbsorbResist` so player and
+healer absorb shields absorb stagger ticks (including breaking Staffguard for Armor of Faith), and do not
+apply a second armor/resistance/Tenacity pass ([ADR 1712](../adr/1712-templar-oathkeeper-live-parity.md)).
+Holy Books removes 70%; Sacred Oath removes one tick's share;
 the selected Tome Barrier removes the full debt. The debt amount is stored in the aura for persistence.
 
 Actual damage/healing events drive Deliverance, Retribution, Uther, Sacred Defense, Zealotry, Scourgebane,
 Chakras, Libram helpers, Scarlet Champion, Parry Dance and the other explicitly routed talents. Misses,
-zero effective healing and foreign ownership are filtered as appropriate. Helper recursion is bounded.
+zero effective healing (except Disciplined Blows `680397` and Binding Scripture `801457`, which also trigger
+on pure overheals per [ADR 1712](../adr/1712-templar-oathkeeper-live-parity.md), while Untainted `705298`
+keeps its effective-self-heal requirement) and foreign ownership are filtered as appropriate. Helper recursion is bounded.
 Libram of Consecration adds its Holy damage to every damaging, non-periodic ability hit and to every Zealotry hit,
 including Zealotry cast from another Templar event, with no internal cooldown; auto attacks never trigger it
 ([ADR 1011](../adr/1011-zealotry-hits-proc-libram-of-consecration.md)).
@@ -91,7 +105,7 @@ flat reduction and adds the described Stamina term.
 Explicit local choices where the recovered description omits a coefficient:
 
 - Staffguard: 125 + 30% Stamina + 25% combined raw dodge/parry rating.
-- Mending Ward: its native base + 25% Stamina + 25% raw parry rating per consumed stack.
+- Mending Ward: consumes all held stacks into a single `806352` heal scaled by stack count using `806353` `EFFECT_0`'s base (`395`) + 25% Stamina + 25% raw parry rating per consumed stack ([ADR 1712](../adr/1712-templar-oathkeeper-live-parity.md)).
 - Improved Benediction: Agility + Stamina armor for 15 seconds, gated to the talent at LAUNCH_TARGET.
 - Interdict's additional target: one valid nearby enemy within eight yards and line of sight.
 - Hope copies: owner level, half maximum health and half weapon damage, owner armor and attack speed.
@@ -104,8 +118,10 @@ Choices behind the 2026-09-17 audit fixes, where the shutdown tooltip names more
 - Norgannon's Wrath's blast takes Chastise's family bit ("scales with modifiers to Chastise"), debuffs every enemy
   it hits and ignores absorbs and resistances (tooltip, and the client SpellCustomAttr bit shared with Dragon's
   Wrath). A missed primary hit roll still cancels the blast.
-- Devotion of Khaz'goroth refunds 0.5 sec on every Libram rank (tooltip and 2025-08-04 changelog) instead of its
-  helper's per-spell values. Aggramar's Rage's crit is a Holy-school crit chance aura (tooltip "Holy critical
+- Devotion of Khaz'goroth refunds 0.5 sec on Libram of Consecration (`560097` `EFFECT_0`) and 2.0 sec on Libram of
+  Fervor, Grace, Zeal and Tenacity (`560097` `EFFECT_1`) per owner ruling of 2026-12-18 (live logs override the
+  tooltip; [ADR 1711](../adr/1711-templar-zealot-live-parity-procs-divine-fury-heavens-finest-devotion.md),
+  superseding the 2026-09-17 0.5 sec uniform choice). Aggramar's Rage's crit is a Holy-school crit chance aura (tooltip "Holy critical
   strike chance", owner ruling of 2026-11-10), so every Holy ability gains it, melee or magic, and Physical abilities
   such as Blade of Faith do not; the 2026-01-07 changelog's extra Chastise damage has no shutdown data and is not
   implemented.
@@ -134,6 +150,30 @@ the game disagree, the ruling governs the server data, scripts, conformance clas
   Agility + Stamina.
 - Heaven's Finest hits do not refresh The Finest of Heaven ("Additional applications do not refresh the
   duration.").
+- Owner rulings and live-log parity of 2026-12-18
+  ([ADR 1711](../adr/1711-templar-zealot-live-parity-procs-divine-fury-heavens-finest-devotion.md)): Oath: Vindication
+  (`805332`) also rolls Zealotry on periodic ticks of Condemn and Blade of Faith within melee range; Divine Fury's
+  `563270` continues stacking while `563269` is active and casting `500689` removes only `563269`; Deliverance
+  (`704116`) copies `500689` crits; Heaven's Finest (`805390`) refreshes its 12 s duration while `806517` stays
+  non-refreshing; landed zero-direct-damage casts of Condemn and Blade of Faith trigger `806516` and (for Condemn)
+  `804932`, while Libram procs remain direct-damage-only; Blessing of Aggramar (`300502`) refreshes and re-snapshots
+  owned Blade of Faith auras in-place (timers, amounts, periodic crit and tick rate) before Oaths clear; Unbroken
+  Creed (`807648`) continues to consume stacks on Oath Breaker and Divine Fury casts.
+- Oathkeeper live-log parity of 2026-12-19
+  ([ADR 1712](../adr/1712-templar-oathkeeper-live-parity.md)): Oath: Holy Cleave (`804903`) contributes its hidden
+  companion `805136` (+30%/stack, +36%/stack with Combat Training `706320`) additively to Oath Breakers and
+  Righteous Tempest snapshots (`#16041`, while Blade of Faith stays on ADR 1010's +25 flat modifier); Oathkeeper
+  (`803237`) stagger ticks stay `SPELL_AURA_PERIODIC_DAMAGE`, pass through `CalcAbsorbResist` (so Staffguard,
+  Tome of Light, and healer shields absorb them and Staffguard breaks trigger Armor of Faith), and emit
+  `SendPeriodicAuraLog`; Disciplined Blows (`680397`) and Binding Scripture (`801457`) trigger on landed healing
+  including pure overheals (`#15584`), while Untainted (`705298`) stays effective-heal-only; Mending Ward
+  (`806353` -> `806352`) consumes all stacks into one combined heal using `806353` `EFFECT_0`'s base (`395`).
+- Owner ruling of 2026-12-19
+  ([ADR 1714](../adr/1714-templar-oathkeeper-oath-chain-refresh-and-ten-stack-cap.md)): intentional divergence
+  from Ascension live parity for Oathkeeper only (under `Keeping the Oath` `92109`/`803149`). `Oath Chain`
+  (`704576`) refreshes to `std::max(remaining, chain->GetMaxDuration())` on Oath grants 1 through 10 combined
+  and locks at 10 stacks without granting further Oaths or refreshing its timer until expiry. Zealot and
+  Crusader retain ADR 1536 and ADR 1537 unchanged.
 - Owner ruling of 2026-11-11 ([ADR 0130](../adr/0130-a-scourgebane-strike-never-triggers-scourgebane.md)), replacing
   the eight-strike chain cap of 2026-11-10: a Scourgebane strike never triggers Scourgebane again; the chance is 20%
   per direct-damage event, weapon hits and direct-damage abilities alike, and a strike never chains

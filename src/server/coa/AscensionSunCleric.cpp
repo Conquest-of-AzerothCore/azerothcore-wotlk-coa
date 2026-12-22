@@ -210,9 +210,9 @@ Spell* Origin(Player* player, Spell* spell)
     if (!spell || spell->GetCaster() != player)
         return spell;
     uint32 id = spell->GetSpellInfo()->Id;
-    if (id == 807058 || id == 805639)
+    if (id == 807058)
         if (Spell* channel = player->GetCurrentSpell(CURRENT_CHANNELED_SPELL))
-            if (Named(channel->GetSpellInfo(), id == 807058 ? 806060 : 805629))
+            if (Named(channel->GetSpellInfo(), 806060))
                 return channel;
     if (Spell* parent = player->GetCurrentSpell(CURRENT_GENERIC_SPELL);
         parent && parent != spell && parent->GetSpellInfo()->SpellFamilyName == 33)
@@ -282,6 +282,21 @@ void StackWithoutRefresh(Player* player, uint32 id)
     else
         Cast(player, player, id);
 }
+void StackDuality(Player* player, uint32 schoolMask)
+{
+    if (!player || !player->HasAura(806116))
+        return;
+    if (player->HasAura(Sunset) && (schoolMask & SPELL_SCHOOL_MASK_HOLY))
+    {
+        player->RemoveAurasDueToSpell(807077);
+        Cast(player, player, 807061);
+    }
+    else if (player->HasAura(Sunrise) && (schoolMask & SPELL_SCHOOL_MASK_FIRE))
+    {
+        player->RemoveAurasDueToSpell(807061);
+        Cast(player, player, 807077);
+    }
+}
 bool Resource(Player* player, uint32 id, int32 delta)
 {
     if (!player || player->getClass() != CLASS_SUN_CLERIC || id != SolarPower)
@@ -301,6 +316,8 @@ bool Resource(Player* player, uint32 id, int32 delta)
 void ActivateDawn(Player* player)
 {
     Resource(player, SolarPower, -20);
+    player->RemoveAurasDueToSpell(Sunrise);
+    player->RemoveAurasDueToSpell(Sunset);
     Cast(player, player, Dawn);
     if (Aura* aura = player->GetAura(Dawn))
         aura->SetCharges(aura->CalcMaxCharges());
@@ -415,6 +432,17 @@ void MapButtons(Player* player, uint32 from, uint32 to)
         player->SendActionButtons(1);
 }
 }
+void SyncVowOfDawnChain(Player* player, bool vowActive, bool dawnActive)
+{
+    bool const active = player->IsAlive() && vowActive;
+    SetHelper(player, 803492, active);
+    if (active)
+        SetAmount(player, 803492, EFFECT_0, Amount(803492) * (dawnActive ? 2 : 1));
+}
+void SyncVowOfDawnChain(Player* player)
+{
+    SyncVowOfDawnChain(player, player->HasAura(803491), player->HasAura(Dawn));
+}
 void Refresh(Player* player)
 {
     auto& state = State(player);
@@ -453,8 +481,9 @@ void Refresh(Player* player)
     SetAmount(player, 707776, 0, int32(player->GetStat(STAT_INTELLECT)));
     SetAmount(player, 561023, 2, int32(player->GetItemArmorBySubclass(ITEM_SUBCLASS_ARMOR_SHIELD)));
     SetAmount(player, 680639, 1, int32(5 * player->GetStat(STAT_INTELLECT)));
-    for (uint32 id : {803500, 803492, 807750, 807751, 807752, 807446, 805481, 805491, 681471})
+    for (uint32 id : {803500, 807750, 807751, 807752, 807446, 805481, 805491, 681471})
         player->RemoveAurasDueToSpell(id);
+    SyncVowOfDawnChain(player);
     uint32 sunflare = Highest(player, 800231);
     bool replacement = player->IsAlive() && player->HasAura(803238) && player->HasSpell(sunflare);
     if (replacement && !player->HasSpell(504764))

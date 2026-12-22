@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "name": "Lord Melenas respawns alive after every kill (#16512)",
+  "contract": [
+    "Twisted Hatred 932 needs Lord Melenas 2038 in Fel Rock. Since #16051 pool 387 holds his one spawn 49850 with a 120 s respawn time, so every respawn roll picks the member that just died.",
+    "The roll loads the member while its old respawn time is still stored, so it loads as a dead creature that queues another respawn and disappears, every few seconds and without end. The stored time has to be removed before the roll.",
+    "The hero kills him twice. CONTROL: he is up at first and gone after each kill. DISCRIMINATING: he is alive on the map again after each respawn time. The timeouts cover the 120 s respawn with a margin and no step depends on chance."
+  ],
+  "timeout_ms": 420000,
+  "location": { "map": 1, "x": 10110.4, "y": 1156.79, "z": 1313.28, "o": 0 },
+  "players": [ { "id": "hero", "race": 4, "class": 1, "level": 10 } ],
+  "steps": [
+    { "action": "set_phase", "label": "SETUP: join the world phase Lord Melenas lives in", "actor": "hero", "value": 1 },
+    { "action": "wait", "label": "Let the Fel Rock grid load", "ms": 3000 },
+    { "action": "set_health", "actor": "hero", "maximum": 100000, "value": 100000 },
+    {
+      "action": "assert", "label": "CONTROL: one Lord Melenas is up", "actor": "hero",
+      "metric": "map_creature_count", "entry": 2038, "equals": 1, "within_ms": 10000
+    },
+    { "action": "attack_nearby", "label": "First kill", "actor": "hero", "entry": 2038, "radius": 80, "kill": true },
+    {
+      "action": "assert", "label": "CONTROL: he is dead", "actor": "hero",
+      "metric": "map_creature_count", "entry": 2038, "equals": 0, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: he is alive again after his respawn time", "actor": "hero",
+      "metric": "map_creature_count", "entry": 2038, "equals": 1, "within_ms": 180000
+    },
+    { "action": "attack_nearby", "label": "Second kill", "actor": "hero", "entry": 2038, "radius": 80, "kill": true },
+    {
+      "action": "assert", "label": "CONTROL: he is dead again", "actor": "hero",
+      "metric": "map_creature_count", "entry": 2038, "equals": 0, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "The second respawn works as the first", "actor": "hero",
+      "metric": "map_creature_count", "entry": 2038, "equals": 1, "within_ms": 180000
+    }
+  ]
+}

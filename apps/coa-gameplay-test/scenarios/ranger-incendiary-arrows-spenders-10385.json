@@ -10,14 +10,14 @@
     "ranger_archery_hits ran, stealing and erasing Emerald Arrow's saved damage so Emerald Arrow neither exploded nor",
     "spent a charge; (2) landedDamage was never cleared on normal hits and recorded Incendiary Shot itself while",
     "IsIncendiarySpender omitted a direct-damage check, so casting a DoT-only Advantage spender (Serrated Shot 500073)",
-    "popped stale damage and falsely exploded; (3) Assault (503105) triggers Assaulted (582830) during HandleLaunchPhase",
-    "before Assault's own DoAllEffectOnTarget, so when 582830 kills a low-HP enemy, Assault exits early at Spell.cpp:2671",
-    "without invoking OnSpellHitResult and no explosion or charge consumption occurs. Phase 1 (DISCRIMINATING) hits mob",
-    "with Incendiary Shot then casts Serrated Shot 500073: charges must stay at 3 with 0 explosions on mob_near. Phase 2",
-    "(DISCRIMINATING) refreshes Incendiary Arrows and casts Emerald Arrow 806925 on training dummy 32666: tdummy_near",
-    "must take 1 Incendiary Explosion (570182) and charges must drop 3 -> 2. Phase 3 (DISCRIMINATING) sets lowhp to",
-    "10 HP (below 20%) and kills it with Assault 503105 via 582830: melee_near must take 1 Incendiary Explosion (570182)",
-    "and charges must drop 2 -> 1."
+    "popped stale damage and falsely exploded; (3) Assault (503105) previously triggered Assaulted (582830) during",
+    "HandleLaunchPhase before Assault's own DoAllEffectOnTarget, exiting early at Spell.cpp:2671 without invoking",
+    "OnSpellHitResult; Ranger ADR 0049 later neutralized legacy 582830 so Phase 3 now tests a lethal direct Assault",
+    "(503105) kill. Phase 1 (DISCRIMINATING) hits mob with Incendiary Shot then casts Serrated Shot 500073: charges",
+    "must stay at 3 with 0 explosions on mob_near. Phase 2 (DISCRIMINATING) refreshes Incendiary Arrows and casts",
+    "Emerald Arrow 806925 on training dummy 32666: tdummy_near must take 1 Incendiary Explosion (570182) and charges",
+    "must drop 3 -> 2. Phase 3 (DISCRIMINATING) sets lowhp to 10 HP (below 20%) and kills it directly with Assault",
+    "503105: melee_near must take 1 Incendiary Explosion (570182) and charges must drop 2 -> 1."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -170,7 +170,7 @@
     { "action": "snapshot", "actor": "ranger", "metric": "spell_damage_count", "spell": 570182, "target": "melee_near", "save_as": "exp_melee_before" },
     { "action": "set_power", "actor": "ranger", "power": 2, "value": 100 },
     { "action": "set_aura", "actor": "ranger", "spell": 804329, "stacks": 1 },
-    { "action": "cast", "label": "Phase 3: Lethal Assault killing lowhp via Assaulted 582830", "actor": "ranger", "spell": 503105, "target": "lowhp" },
+    { "action": "cast", "label": "Phase 3: Lethal Assault killing lowhp directly", "actor": "ranger", "spell": 503105, "target": "lowhp" },
     {
       "action": "assert",
       "label": "SETUP: lowhp died from Assault",

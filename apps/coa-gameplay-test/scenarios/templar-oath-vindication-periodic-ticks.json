@@ -1,0 +1,394 @@
+{
+  "schema": 1,
+  "name": "Oath: Vindication procs Zealotry on Condemn and Blade of Faith periodic ticks within melee range",
+  "contract": [
+    "Oath: Vindication 805332 rolls Effect[0] (+20% per stack; 5 stacks = 100%) on damaging periodic ticks of Templar Ability spells (Condemn 567539 and Blade of Faith 803880) when within melee range, triggering Zealotry 801450 (ADR 1711).",
+    "Without 805332, Condemn ticks trigger 0 Zealotry casts. With 5 stacks of 805332 in melee range, both Condemn and Blade of Faith ticks deterministically trigger Zealotry. Moving out of melee range suppresses the periodic proc."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "t_cond",
+      "race": 1,
+      "class": 19,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "t_bof",
+      "race": 1,
+      "class": 19,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d_cond",
+      "owner": "t_cond",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "d_bof",
+      "owner": "t_bof",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 4000
+    },
+    {
+      "action": "learn",
+      "actor": "t_cond",
+      "spell": 201
+    },
+    {
+      "action": "learn",
+      "actor": "t_cond",
+      "spell": 674
+    },
+    {
+      "action": "add_item",
+      "actor": "t_cond",
+      "item": 2027,
+      "count": 2
+    },
+    {
+      "action": "equip",
+      "actor": "t_cond",
+      "item": 2027,
+      "slot": 15
+    },
+    {
+      "action": "equip",
+      "actor": "t_cond",
+      "item": 2027,
+      "slot": 16
+    },
+    {
+      "action": "learn",
+      "actor": "t_cond",
+      "spell": 567539
+    },
+    {
+      "action": "learn",
+      "actor": "t_bof",
+      "spell": 201
+    },
+    {
+      "action": "learn",
+      "actor": "t_bof",
+      "spell": 674
+    },
+    {
+      "action": "add_item",
+      "actor": "t_bof",
+      "item": 2027,
+      "count": 2
+    },
+    {
+      "action": "equip",
+      "actor": "t_bof",
+      "item": 2027,
+      "slot": 15
+    },
+    {
+      "action": "equip",
+      "actor": "t_bof",
+      "item": 2027,
+      "slot": 16
+    },
+    {
+      "action": "learn",
+      "actor": "t_bof",
+      "spell": 803880
+    },
+    {
+      "action": "set_power",
+      "actor": "t_cond",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "t_cond",
+      "spell": 567539,
+      "target": "d_cond",
+      "label": "Apply Condemn without Oath: Vindication"
+    },
+    {
+      "action": "assert",
+      "actor": "d_cond",
+      "metric": "aura",
+      "spell": 567539,
+      "caster": "t_cond",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "t_bof",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "actor": "t_bof",
+      "spell": 704576,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "t_bof",
+      "spell": 803880,
+      "target": "d_bof",
+      "label": "Apply Blade of Faith"
+    },
+    {
+      "action": "assert",
+      "actor": "d_bof",
+      "metric": "aura",
+      "spell": 803880,
+      "caster": "t_bof",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Control tick for Condemn (no 805332) and first melee tick for Blade of Faith (no 805332)",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "Control: Condemn tick landed",
+      "actor": "t_cond",
+      "metric": "spell_damage_count",
+      "spell": 567539,
+      "target": "d_cond",
+      "periodic": true,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "Control: no Zealotry without Oath: Vindication",
+      "actor": "t_cond",
+      "metric": "spell_cast_count",
+      "spell": 801450,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Control: Blade of Faith tick landed",
+      "actor": "t_bof",
+      "metric": "spell_damage_count",
+      "spell": 803880,
+      "target": "d_bof",
+      "periodic": true,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "Control: no Zealotry on Blade of Faith without Oath: Vindication",
+      "actor": "t_bof",
+      "metric": "spell_cast_count",
+      "spell": 801450,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "t_cond",
+      "metric": "spell_damage_count",
+      "spell": 567539,
+      "target": "d_cond",
+      "periodic": true,
+      "save_as": "cond_ticks_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "t_bof",
+      "metric": "spell_damage_count",
+      "spell": 803880,
+      "target": "d_bof",
+      "periodic": true,
+      "save_as": "bof_ticks_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "t_cond",
+      "metric": "spell_cast_count",
+      "spell": 801450,
+      "save_as": "cond_zeal_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "t_bof",
+      "metric": "spell_cast_count",
+      "spell": 801450,
+      "save_as": "bof_zeal_before"
+    },
+    {
+      "action": "set_aura",
+      "actor": "t_cond",
+      "spell": 704576,
+      "stacks": 5
+    },
+    {
+      "action": "set_aura",
+      "actor": "t_cond",
+      "spell": 805332,
+      "stacks": 5
+    },
+    {
+      "action": "set_aura",
+      "actor": "t_bof",
+      "spell": 704576,
+      "stacks": 5
+    },
+    {
+      "action": "set_aura",
+      "actor": "t_bof",
+      "spell": 805332,
+      "stacks": 5
+    },
+    {
+      "action": "wait",
+      "label": "Allow one periodic tick of both DoTs with 5 stacks of Oath: Vindication",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "Condemn tick landed with 805332",
+      "actor": "t_cond",
+      "metric": "spell_damage_count",
+      "spell": 567539,
+      "target": "d_cond",
+      "periodic": true,
+      "relative_to": "cond_ticks_before",
+      "min": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "t_cond",
+      "metric": "spell_damage_count",
+      "spell": 567539,
+      "target": "d_cond",
+      "periodic": true,
+      "relative_to": "cond_ticks_before",
+      "save_as": "cond_ticks_delta"
+    },
+    {
+      "action": "assert",
+      "label": "Condemn periodic ticks triggered exactly one Zealotry per tick",
+      "actor": "t_cond",
+      "metric": "spell_cast_count",
+      "spell": 801450,
+      "relative_to": "cond_zeal_before",
+      "ratio_to": "cond_ticks_delta",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "Blade of Faith tick landed with 805332",
+      "actor": "t_bof",
+      "metric": "spell_damage_count",
+      "spell": 803880,
+      "target": "d_bof",
+      "periodic": true,
+      "relative_to": "bof_ticks_before",
+      "min": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "t_bof",
+      "metric": "spell_damage_count",
+      "spell": 803880,
+      "target": "d_bof",
+      "periodic": true,
+      "relative_to": "bof_ticks_before",
+      "save_as": "bof_ticks_delta"
+    },
+    {
+      "action": "assert",
+      "label": "Blade of Faith periodic ticks triggered exactly one Zealotry per tick",
+      "actor": "t_bof",
+      "metric": "spell_cast_count",
+      "spell": 801450,
+      "relative_to": "bof_zeal_before",
+      "ratio_to": "bof_ticks_delta",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "relocate",
+      "actor": "t_cond",
+      "dx": -20.0,
+      "label": "Move out of melee range"
+    },
+    {
+      "action": "assert",
+      "actor": "t_cond",
+      "metric": "distance",
+      "target": "d_cond",
+      "min": 15
+    },
+    {
+      "action": "snapshot",
+      "actor": "t_cond",
+      "metric": "spell_damage_count",
+      "spell": 567539,
+      "target": "d_cond",
+      "periodic": true,
+      "save_as": "cond_far_ticks"
+    },
+    {
+      "action": "snapshot",
+      "actor": "t_cond",
+      "metric": "spell_cast_count",
+      "spell": 801450,
+      "save_as": "zeal_far_before"
+    },
+    {
+      "action": "wait",
+      "label": "Allow one out-of-range Condemn tick",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "Out-of-range Condemn tick landed",
+      "actor": "t_cond",
+      "metric": "spell_damage_count",
+      "spell": 567539,
+      "target": "d_cond",
+      "periodic": true,
+      "relative_to": "cond_far_ticks",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "Out-of-range Condemn tick did not trigger Zealotry",
+      "actor": "t_cond",
+      "metric": "spell_cast_count",
+      "spell": 801450,
+      "relative_to": "zeal_far_before",
+      "equals": 0
+    }
+  ]
+}

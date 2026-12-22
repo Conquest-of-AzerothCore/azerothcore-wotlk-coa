@@ -1,0 +1,664 @@
+{
+  "schema": 1,
+  "name": "Cultist: live-parity fixes for Malevolence, Blade of Yogg-Saron, Unrelenting Void, Void Drain, and Rift miss",
+  "contract": [
+    "Verifies Cultist ADR 0039 mechanics at level 60:",
+    "1) Malevolence 502241 applies Black Blood 804153 to injured allies with 0 spurious Dark Infusion 570263 heals,",
+    "and heals via 804153 periodic ticks (with stunned dummy and full hit/expertise rating).",
+    "2) Blade of Yogg-Saron 500748 produces 0 critical heals across 4 Blade of the Empire hits at >=100% spell crit.",
+    "3) Unrelenting Void 706908 (5 stacks from caster) increases Tentacle of C'Thun 804999 damage by +10%",
+    "(ratio in [1.08, 1.12]).",
+    "4) Manifestation of Y'Shaarj 397771 casts 681275 Void Drain for exact 70 HP (5% base HP) even under active",
+    "Herald of the Depths 520326, and Vision of Doom 520498 blocks 681275 healing on the Cultist.",
+    "5) On a separate cultist_miss actor, Rift 806250 is preserved when Hammer of Twilight 806830 is blocked by",
+    "Divine Shield 642 on the dummy (0% RNG, Insanity 60 -> 20), then fires 807083 and consumes 806250 on the next",
+    "landing Hammer hit once Divine Shield is removed."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "cultist",
+      "race": 1,
+      "class": 25,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "cultist_miss",
+      "race": 1,
+      "class": 25,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login and spawns settle",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "cultist",
+      "target": "ally"
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist",
+      "item": 2531
+    },
+    {
+      "action": "equip",
+      "actor": "cultist",
+      "item": 2531,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "cultist",
+      "skill": 172,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "target": "dummy",
+      "spell": 22856,
+      "stacks": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "cultist",
+      "value": 500,
+      "maximum": 2278
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 2000,
+      "maximum": 100000
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 502241
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 502241,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Black Blood 804153 applied to ally",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 804153,
+      "caster": "cultist",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Black Blood 804153 ticks on ally",
+      "actor": "cultist",
+      "metric": "spell_heal_count",
+      "spell": 804153,
+      "target": "ally",
+      "min": 1,
+      "within_ms": 4500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Malevolence triggers zero spurious Dark Infusion 570263 heals",
+      "actor": "cultist",
+      "metric": "spell_heal_count",
+      "spell": 570263,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 500720
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 525078
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 984954,
+      "stacks": 1,
+      "effect": 1,
+      "amount": 220
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 500720,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "restore_charges",
+      "actor": "cultist",
+      "spell": 500720
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 500720,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "restore_charges",
+      "actor": "cultist",
+      "spell": 500720
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 500720,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "restore_charges",
+      "actor": "cultist",
+      "spell": 500720
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 500720,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Blade of Yogg-Saron 500748 healed 4 times",
+      "actor": "cultist",
+      "metric": "spell_heal_count",
+      "spell": 500748,
+      "equals": 4,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Blade of Yogg-Saron 500748 produces 0 critical heals at >=100% crit",
+      "actor": "cultist",
+      "metric": "spell_heal_count",
+      "spell": 500748,
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 984954,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "target": "dummy",
+      "spell": 30321,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 801153
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 70
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 680603,
+      "stacks": 1
+    },
+    {
+      "action": "select",
+      "actor": "cultist",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 801153,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Tentacle of C'Thun landed tick 1 without Unrelenting Void",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 804999,
+      "caster_entry": 50272,
+      "target": "dummy",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "snapshot",
+      "actor": "cultist",
+      "metric": "spell_damage_total",
+      "spell": 804999,
+      "caster_entry": 50272,
+      "target": "dummy",
+      "save_as": "tent_base"
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "target": "dummy",
+      "caster": "cultist",
+      "spell": 706908,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Unrelenting Void has 5 stacks on dummy",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 706908,
+      "caster": "cultist",
+      "equals": 5,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Tentacle of C'Thun landed tick 2 with 5 stacks of Unrelenting Void",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 804999,
+      "caster_entry": 50272,
+      "target": "dummy",
+      "equals": 2,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 5 stacks of Unrelenting Void amplify Tentacle of C'Thun 804999 by +10%",
+      "actor": "cultist",
+      "metric": "spell_damage_total",
+      "spell": 804999,
+      "caster_entry": 50272,
+      "target": "dummy",
+      "relative_to": "tent_base",
+      "ratio_to": "tent_base",
+      "min": 1.08,
+      "max": 1.12
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 681425
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 520326,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 984954,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 200
+    },
+    {
+      "action": "set_health",
+      "actor": "cultist",
+      "value": 500,
+      "maximum": 2278
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "restore_charges",
+      "actor": "cultist",
+      "spell": 500720
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 500720,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Manifestation 397771 hits dummy under active Herald 520326",
+      "actor": "cultist",
+      "metric": "owned_creature_damage_count",
+      "entry": 397771,
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Void Drain 681275 fired from Manifestation 397771",
+      "actor": "cultist",
+      "metric": "spell_heal_count",
+      "spell": 681275,
+      "caster_entry": 397771,
+      "target": "cultist",
+      "min": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Void Drain 681275 heals exact 70 HP under Herald 520326 (not 80)",
+      "actor": "cultist",
+      "metric": "spell_heal_max",
+      "spell": 681275,
+      "caster_entry": 397771,
+      "target": "cultist",
+      "equals": 70
+    },
+    {
+      "action": "snapshot",
+      "actor": "cultist",
+      "metric": "owned_creature_damage_count",
+      "entry": 397771,
+      "save_as": "manifest_hits_before_block"
+    },
+    {
+      "action": "snapshot",
+      "actor": "cultist",
+      "metric": "spell_heal_total",
+      "spell": 681275,
+      "caster_entry": 397771,
+      "target": "cultist",
+      "save_as": "void_drain_before_block"
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 520498,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Manifestation 397771 lands another hit while 520498 is active on cultist",
+      "actor": "cultist",
+      "metric": "owned_creature_damage_count",
+      "entry": 397771,
+      "relative_to": "manifest_hits_before_block",
+      "min": 1,
+      "within_ms": 2800
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Vision of Doom 520498 remained active during the Manifestation hit",
+      "actor": "cultist",
+      "metric": "aura",
+      "spell": 520498,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Vision of Doom 520498 blocks Void Drain 681275 healing on cultist",
+      "actor": "cultist",
+      "metric": "spell_heal_total",
+      "spell": 681275,
+      "caster_entry": 397771,
+      "target": "cultist",
+      "relative_to": "void_drain_before_block",
+      "equals": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_miss",
+      "item": 2531
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_miss",
+      "item": 2531,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "cultist_miss",
+      "skill": 172,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "cultist_miss",
+      "spell": 806250
+    },
+    {
+      "action": "learn",
+      "actor": "cultist_miss",
+      "spell": 806830
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist_miss",
+      "target": "dummy",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: dummy carries Divine Shield 642",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist_miss",
+      "spell": 500706,
+      "stacks": 60
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist_miss",
+      "spell": 680602,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "cultist_miss",
+      "spell": 806250,
+      "target": "cultist_miss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "cultist_miss",
+      "spell": 806830,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Hammer of Twilight blocked by Divine Shield 642",
+      "actor": "cultist_miss",
+      "metric": "spell_damage_count",
+      "spell": 806830,
+      "target": "dummy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rift 806250 is preserved when Hammer of Twilight is blocked",
+      "actor": "cultist_miss",
+      "metric": "aura",
+      "spell": 806250,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rift 807083 does not fire on blocked Hammer of Twilight",
+      "actor": "cultist_miss",
+      "metric": "spell_damage_count",
+      "spell": 807083,
+      "target": "dummy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Insanity was spent (60 -> 20) on blocked Hammer of Twilight",
+      "actor": "cultist_miss",
+      "metric": "aura_stacks",
+      "spell": 500706,
+      "equals": 20
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist_miss",
+      "target": "dummy",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist_miss",
+      "target": "dummy",
+      "spell": 22856,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist_miss",
+      "spell": 500706,
+      "stacks": 60
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist_miss",
+      "spell": 680602,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist_miss",
+      "spell": 806830
+    },
+    {
+      "action": "cast",
+      "actor": "cultist_miss",
+      "spell": 806830,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: follow-up Hammer of Twilight hit dummy",
+      "actor": "cultist_miss",
+      "metric": "spell_damage_count",
+      "spell": 806830,
+      "target": "dummy",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: preserved Rift 806250 triggers 807083 on next landing Hammer hit",
+      "actor": "cultist_miss",
+      "metric": "spell_damage_count",
+      "spell": 807083,
+      "target": "dummy",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: preserved Rift 806250 is consumed on next landing Hammer hit",
+      "actor": "cultist_miss",
+      "metric": "aura",
+      "spell": 806250,
+      "equals": 0,
+      "within_ms": 1000
+    }
+  ]
+}

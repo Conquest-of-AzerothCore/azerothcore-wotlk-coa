@@ -1,0 +1,5159 @@
+{
+  "schema": 2,
+  "name": "Zul'Gurub flex loot: a 15-player Mythic raid gets an extra Mythic Zandalar piece",
+  "contract": [
+    "At 15-19 players the seven Zandalar set-pool bosses add one extra Zandalar piece, drawn from the pieces",
+    "of the instance's own tier: each tier has its own item ids (Normal 19822..20034, Mythic +1300000).",
+    "Here 15 warriors form a raid on Mythic (raid difficulty 2) and High Priest Venoxis (14507) dies 15 times,",
+    "each corpse looted by a different member: every kill holds at least one Mythic Zandalar piece, no piece",
+    "twice and no Normal piece. Today's rows alone give a piece in about 60% of kills, so a raid without the",
+    "extra piece passes all 15 kills with probability 4.7e-04."
+  ],
+  "timeout_ms": 600000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "raider",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "member1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "member2",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "member3",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "member4",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "member5",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "member6",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "member7",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "member8",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "member9",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "member10",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "member11",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "member12",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "member13",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "member14",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "member1",
+      "label": "15 players form one raid with free-for-all loot",
+      "loot_method": 0,
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "member2"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "member3"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "member4"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "member5"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "member6"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "member7"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "member8"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "member9"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "member10"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "member11"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "member12"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "member13"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "member14"
+    },
+    {
+      "action": "raid_difficulty_packet",
+      "actor": "raider",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the raider create the instance first",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "member1",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "member2",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "member3",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "member4",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "member5",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "member6",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "member7",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "member8",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "member9",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "member10",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "member11",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "member12",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "member13",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "member14",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the last member shares the instance",
+      "actor": "member14",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "label": "Let every transfer finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the raider is in Zul'Gurub",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the instance difficulty",
+      "actor": "raider",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "set_health",
+      "actor": "raider",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "member1",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "member2",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "member3",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "member4",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "member5",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "member6",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "member7",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "member8",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "member9",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "member10",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "member11",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "member12",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "member13",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "member14",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the raider carries no Zandalar piece",
+      "actor": "raider",
+      "metric": "item_count",
+      "items": [
+        1319822,
+        1319823,
+        1319824,
+        1319825,
+        1319826,
+        1319827,
+        1319828,
+        1319829,
+        1319830,
+        1319831,
+        1319832,
+        1319833,
+        1319834,
+        1319835,
+        1319836,
+        1319838,
+        1319839,
+        1319840,
+        1319841,
+        1319842,
+        1319843,
+        1319845,
+        1319846,
+        1319848,
+        1319849,
+        1320033,
+        1320034
+      ],
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 14507,
+      "as": "venoxis1",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 14507,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Venoxis 1 dies",
+      "actor": "venoxis1",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: looter 1 is alive",
+      "actor": "raider",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "loot_creature",
+      "actor": "raider",
+      "target": "venoxis1"
+    },
+    {
+      "action": "collect_loot",
+      "actor": "raider",
+      "target": "venoxis1",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "raider"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 1 drops at least 1 Mythic Zandalar pieces",
+      "actor": "raider",
+      "metric": "item_count",
+      "items": [
+        1319822,
+        1319823,
+        1319824,
+        1319825,
+        1319826,
+        1319827,
+        1319828,
+        1319829,
+        1319830,
+        1319831,
+        1319832,
+        1319833,
+        1319834,
+        1319835,
+        1319836,
+        1319838,
+        1319839,
+        1319840,
+        1319841,
+        1319842,
+        1319843,
+        1319845,
+        1319846,
+        1319848,
+        1319849,
+        1320033,
+        1320034
+      ],
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 1 drops no Normal Zandalar piece",
+      "actor": "raider",
+      "metric": "item_count",
+      "items": [
+        19822,
+        19823,
+        19824,
+        19825,
+        19826,
+        19827,
+        19828,
+        19829,
+        19830,
+        19831,
+        19832,
+        19833,
+        19834,
+        19835,
+        19836,
+        19838,
+        19839,
+        19840,
+        19841,
+        19842,
+        19843,
+        19845,
+        19846,
+        19848,
+        19849,
+        20033,
+        20034
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 1 drops no piece twice",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319822,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319823,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319824,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319825,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319826,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319827,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319828,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319829,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319830,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319831,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319832,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319833,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319834,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319835,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319836,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319838,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319839,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319840,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319841,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319842,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319843,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319845,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319846,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319848,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1319849,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1320033,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1320034,
+      "max": 1
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 14507,
+      "as": "venoxis2",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 14507,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Venoxis 2 dies",
+      "actor": "venoxis2",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: looter 2 is alive",
+      "actor": "member1",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "loot_creature",
+      "actor": "member1",
+      "target": "venoxis2"
+    },
+    {
+      "action": "collect_loot",
+      "actor": "member1",
+      "target": "venoxis2",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "member1"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 2 drops at least 1 Mythic Zandalar pieces",
+      "actor": "member1",
+      "metric": "item_count",
+      "items": [
+        1319822,
+        1319823,
+        1319824,
+        1319825,
+        1319826,
+        1319827,
+        1319828,
+        1319829,
+        1319830,
+        1319831,
+        1319832,
+        1319833,
+        1319834,
+        1319835,
+        1319836,
+        1319838,
+        1319839,
+        1319840,
+        1319841,
+        1319842,
+        1319843,
+        1319845,
+        1319846,
+        1319848,
+        1319849,
+        1320033,
+        1320034
+      ],
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 2 drops no Normal Zandalar piece",
+      "actor": "member1",
+      "metric": "item_count",
+      "items": [
+        19822,
+        19823,
+        19824,
+        19825,
+        19826,
+        19827,
+        19828,
+        19829,
+        19830,
+        19831,
+        19832,
+        19833,
+        19834,
+        19835,
+        19836,
+        19838,
+        19839,
+        19840,
+        19841,
+        19842,
+        19843,
+        19845,
+        19846,
+        19848,
+        19849,
+        20033,
+        20034
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 2 drops no piece twice",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319822,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319823,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319824,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319825,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319826,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319827,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319828,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319829,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319830,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319831,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319832,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319833,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319834,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319835,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319836,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319838,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319839,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319840,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319841,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319842,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319843,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319845,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319846,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319848,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1319849,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1320033,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member1",
+      "metric": "item_count",
+      "item": 1320034,
+      "max": 1
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 14507,
+      "as": "venoxis3",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 14507,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Venoxis 3 dies",
+      "actor": "venoxis3",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: looter 3 is alive",
+      "actor": "member2",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "loot_creature",
+      "actor": "member2",
+      "target": "venoxis3"
+    },
+    {
+      "action": "collect_loot",
+      "actor": "member2",
+      "target": "venoxis3",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "member2"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 3 drops at least 1 Mythic Zandalar pieces",
+      "actor": "member2",
+      "metric": "item_count",
+      "items": [
+        1319822,
+        1319823,
+        1319824,
+        1319825,
+        1319826,
+        1319827,
+        1319828,
+        1319829,
+        1319830,
+        1319831,
+        1319832,
+        1319833,
+        1319834,
+        1319835,
+        1319836,
+        1319838,
+        1319839,
+        1319840,
+        1319841,
+        1319842,
+        1319843,
+        1319845,
+        1319846,
+        1319848,
+        1319849,
+        1320033,
+        1320034
+      ],
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 3 drops no Normal Zandalar piece",
+      "actor": "member2",
+      "metric": "item_count",
+      "items": [
+        19822,
+        19823,
+        19824,
+        19825,
+        19826,
+        19827,
+        19828,
+        19829,
+        19830,
+        19831,
+        19832,
+        19833,
+        19834,
+        19835,
+        19836,
+        19838,
+        19839,
+        19840,
+        19841,
+        19842,
+        19843,
+        19845,
+        19846,
+        19848,
+        19849,
+        20033,
+        20034
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 3 drops no piece twice",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319822,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319823,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319824,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319825,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319826,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319827,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319828,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319829,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319830,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319831,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319832,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319833,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319834,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319835,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319836,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319838,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319839,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319840,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319841,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319842,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319843,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319845,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319846,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319848,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1319849,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1320033,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member2",
+      "metric": "item_count",
+      "item": 1320034,
+      "max": 1
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 14507,
+      "as": "venoxis4",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 14507,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Venoxis 4 dies",
+      "actor": "venoxis4",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: looter 4 is alive",
+      "actor": "member3",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "loot_creature",
+      "actor": "member3",
+      "target": "venoxis4"
+    },
+    {
+      "action": "collect_loot",
+      "actor": "member3",
+      "target": "venoxis4",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "member3"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 4 drops at least 1 Mythic Zandalar pieces",
+      "actor": "member3",
+      "metric": "item_count",
+      "items": [
+        1319822,
+        1319823,
+        1319824,
+        1319825,
+        1319826,
+        1319827,
+        1319828,
+        1319829,
+        1319830,
+        1319831,
+        1319832,
+        1319833,
+        1319834,
+        1319835,
+        1319836,
+        1319838,
+        1319839,
+        1319840,
+        1319841,
+        1319842,
+        1319843,
+        1319845,
+        1319846,
+        1319848,
+        1319849,
+        1320033,
+        1320034
+      ],
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 4 drops no Normal Zandalar piece",
+      "actor": "member3",
+      "metric": "item_count",
+      "items": [
+        19822,
+        19823,
+        19824,
+        19825,
+        19826,
+        19827,
+        19828,
+        19829,
+        19830,
+        19831,
+        19832,
+        19833,
+        19834,
+        19835,
+        19836,
+        19838,
+        19839,
+        19840,
+        19841,
+        19842,
+        19843,
+        19845,
+        19846,
+        19848,
+        19849,
+        20033,
+        20034
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 4 drops no piece twice",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319822,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319823,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319824,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319825,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319826,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319827,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319828,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319829,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319830,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319831,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319832,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319833,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319834,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319835,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319836,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319838,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319839,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319840,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319841,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319842,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319843,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319845,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319846,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319848,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1319849,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1320033,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member3",
+      "metric": "item_count",
+      "item": 1320034,
+      "max": 1
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 14507,
+      "as": "venoxis5",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 14507,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Venoxis 5 dies",
+      "actor": "venoxis5",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: looter 5 is alive",
+      "actor": "member4",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "loot_creature",
+      "actor": "member4",
+      "target": "venoxis5"
+    },
+    {
+      "action": "collect_loot",
+      "actor": "member4",
+      "target": "venoxis5",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "member4"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 5 drops at least 1 Mythic Zandalar pieces",
+      "actor": "member4",
+      "metric": "item_count",
+      "items": [
+        1319822,
+        1319823,
+        1319824,
+        1319825,
+        1319826,
+        1319827,
+        1319828,
+        1319829,
+        1319830,
+        1319831,
+        1319832,
+        1319833,
+        1319834,
+        1319835,
+        1319836,
+        1319838,
+        1319839,
+        1319840,
+        1319841,
+        1319842,
+        1319843,
+        1319845,
+        1319846,
+        1319848,
+        1319849,
+        1320033,
+        1320034
+      ],
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 5 drops no Normal Zandalar piece",
+      "actor": "member4",
+      "metric": "item_count",
+      "items": [
+        19822,
+        19823,
+        19824,
+        19825,
+        19826,
+        19827,
+        19828,
+        19829,
+        19830,
+        19831,
+        19832,
+        19833,
+        19834,
+        19835,
+        19836,
+        19838,
+        19839,
+        19840,
+        19841,
+        19842,
+        19843,
+        19845,
+        19846,
+        19848,
+        19849,
+        20033,
+        20034
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 5 drops no piece twice",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319822,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319823,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319824,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319825,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319826,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319827,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319828,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319829,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319830,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319831,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319832,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319833,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319834,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319835,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319836,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319838,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319839,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319840,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319841,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319842,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319843,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319845,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319846,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319848,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1319849,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1320033,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member4",
+      "metric": "item_count",
+      "item": 1320034,
+      "max": 1
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 14507,
+      "as": "venoxis6",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 14507,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Venoxis 6 dies",
+      "actor": "venoxis6",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: looter 6 is alive",
+      "actor": "member5",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "loot_creature",
+      "actor": "member5",
+      "target": "venoxis6"
+    },
+    {
+      "action": "collect_loot",
+      "actor": "member5",
+      "target": "venoxis6",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "member5"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 6 drops at least 1 Mythic Zandalar pieces",
+      "actor": "member5",
+      "metric": "item_count",
+      "items": [
+        1319822,
+        1319823,
+        1319824,
+        1319825,
+        1319826,
+        1319827,
+        1319828,
+        1319829,
+        1319830,
+        1319831,
+        1319832,
+        1319833,
+        1319834,
+        1319835,
+        1319836,
+        1319838,
+        1319839,
+        1319840,
+        1319841,
+        1319842,
+        1319843,
+        1319845,
+        1319846,
+        1319848,
+        1319849,
+        1320033,
+        1320034
+      ],
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 6 drops no Normal Zandalar piece",
+      "actor": "member5",
+      "metric": "item_count",
+      "items": [
+        19822,
+        19823,
+        19824,
+        19825,
+        19826,
+        19827,
+        19828,
+        19829,
+        19830,
+        19831,
+        19832,
+        19833,
+        19834,
+        19835,
+        19836,
+        19838,
+        19839,
+        19840,
+        19841,
+        19842,
+        19843,
+        19845,
+        19846,
+        19848,
+        19849,
+        20033,
+        20034
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 6 drops no piece twice",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319822,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319823,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319824,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319825,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319826,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319827,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319828,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319829,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319830,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319831,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319832,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319833,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319834,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319835,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319836,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319838,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319839,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319840,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319841,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319842,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319843,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319845,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319846,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319848,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1319849,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1320033,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member5",
+      "metric": "item_count",
+      "item": 1320034,
+      "max": 1
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 14507,
+      "as": "venoxis7",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 14507,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Venoxis 7 dies",
+      "actor": "venoxis7",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: looter 7 is alive",
+      "actor": "member6",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "loot_creature",
+      "actor": "member6",
+      "target": "venoxis7"
+    },
+    {
+      "action": "collect_loot",
+      "actor": "member6",
+      "target": "venoxis7",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "member6"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 7 drops at least 1 Mythic Zandalar pieces",
+      "actor": "member6",
+      "metric": "item_count",
+      "items": [
+        1319822,
+        1319823,
+        1319824,
+        1319825,
+        1319826,
+        1319827,
+        1319828,
+        1319829,
+        1319830,
+        1319831,
+        1319832,
+        1319833,
+        1319834,
+        1319835,
+        1319836,
+        1319838,
+        1319839,
+        1319840,
+        1319841,
+        1319842,
+        1319843,
+        1319845,
+        1319846,
+        1319848,
+        1319849,
+        1320033,
+        1320034
+      ],
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 7 drops no Normal Zandalar piece",
+      "actor": "member6",
+      "metric": "item_count",
+      "items": [
+        19822,
+        19823,
+        19824,
+        19825,
+        19826,
+        19827,
+        19828,
+        19829,
+        19830,
+        19831,
+        19832,
+        19833,
+        19834,
+        19835,
+        19836,
+        19838,
+        19839,
+        19840,
+        19841,
+        19842,
+        19843,
+        19845,
+        19846,
+        19848,
+        19849,
+        20033,
+        20034
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 7 drops no piece twice",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319822,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319823,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319824,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319825,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319826,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319827,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319828,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319829,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319830,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319831,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319832,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319833,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319834,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319835,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319836,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319838,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319839,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319840,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319841,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319842,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319843,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319845,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319846,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319848,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1319849,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1320033,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member6",
+      "metric": "item_count",
+      "item": 1320034,
+      "max": 1
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 14507,
+      "as": "venoxis8",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 14507,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Venoxis 8 dies",
+      "actor": "venoxis8",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: looter 8 is alive",
+      "actor": "member7",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "loot_creature",
+      "actor": "member7",
+      "target": "venoxis8"
+    },
+    {
+      "action": "collect_loot",
+      "actor": "member7",
+      "target": "venoxis8",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "member7"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 8 drops at least 1 Mythic Zandalar pieces",
+      "actor": "member7",
+      "metric": "item_count",
+      "items": [
+        1319822,
+        1319823,
+        1319824,
+        1319825,
+        1319826,
+        1319827,
+        1319828,
+        1319829,
+        1319830,
+        1319831,
+        1319832,
+        1319833,
+        1319834,
+        1319835,
+        1319836,
+        1319838,
+        1319839,
+        1319840,
+        1319841,
+        1319842,
+        1319843,
+        1319845,
+        1319846,
+        1319848,
+        1319849,
+        1320033,
+        1320034
+      ],
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 8 drops no Normal Zandalar piece",
+      "actor": "member7",
+      "metric": "item_count",
+      "items": [
+        19822,
+        19823,
+        19824,
+        19825,
+        19826,
+        19827,
+        19828,
+        19829,
+        19830,
+        19831,
+        19832,
+        19833,
+        19834,
+        19835,
+        19836,
+        19838,
+        19839,
+        19840,
+        19841,
+        19842,
+        19843,
+        19845,
+        19846,
+        19848,
+        19849,
+        20033,
+        20034
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 8 drops no piece twice",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319822,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319823,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319824,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319825,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319826,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319827,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319828,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319829,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319830,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319831,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319832,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319833,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319834,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319835,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319836,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319838,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319839,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319840,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319841,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319842,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319843,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319845,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319846,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319848,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1319849,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1320033,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member7",
+      "metric": "item_count",
+      "item": 1320034,
+      "max": 1
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 14507,
+      "as": "venoxis9",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 14507,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Venoxis 9 dies",
+      "actor": "venoxis9",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: looter 9 is alive",
+      "actor": "member8",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "loot_creature",
+      "actor": "member8",
+      "target": "venoxis9"
+    },
+    {
+      "action": "collect_loot",
+      "actor": "member8",
+      "target": "venoxis9",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "member8"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 9 drops at least 1 Mythic Zandalar pieces",
+      "actor": "member8",
+      "metric": "item_count",
+      "items": [
+        1319822,
+        1319823,
+        1319824,
+        1319825,
+        1319826,
+        1319827,
+        1319828,
+        1319829,
+        1319830,
+        1319831,
+        1319832,
+        1319833,
+        1319834,
+        1319835,
+        1319836,
+        1319838,
+        1319839,
+        1319840,
+        1319841,
+        1319842,
+        1319843,
+        1319845,
+        1319846,
+        1319848,
+        1319849,
+        1320033,
+        1320034
+      ],
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 9 drops no Normal Zandalar piece",
+      "actor": "member8",
+      "metric": "item_count",
+      "items": [
+        19822,
+        19823,
+        19824,
+        19825,
+        19826,
+        19827,
+        19828,
+        19829,
+        19830,
+        19831,
+        19832,
+        19833,
+        19834,
+        19835,
+        19836,
+        19838,
+        19839,
+        19840,
+        19841,
+        19842,
+        19843,
+        19845,
+        19846,
+        19848,
+        19849,
+        20033,
+        20034
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 9 drops no piece twice",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319822,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319823,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319824,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319825,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319826,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319827,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319828,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319829,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319830,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319831,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319832,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319833,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319834,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319835,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319836,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319838,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319839,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319840,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319841,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319842,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319843,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319845,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319846,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319848,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1319849,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1320033,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member8",
+      "metric": "item_count",
+      "item": 1320034,
+      "max": 1
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 14507,
+      "as": "venoxis10",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 14507,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Venoxis 10 dies",
+      "actor": "venoxis10",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: looter 10 is alive",
+      "actor": "member9",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "loot_creature",
+      "actor": "member9",
+      "target": "venoxis10"
+    },
+    {
+      "action": "collect_loot",
+      "actor": "member9",
+      "target": "venoxis10",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "member9"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 10 drops at least 1 Mythic Zandalar pieces",
+      "actor": "member9",
+      "metric": "item_count",
+      "items": [
+        1319822,
+        1319823,
+        1319824,
+        1319825,
+        1319826,
+        1319827,
+        1319828,
+        1319829,
+        1319830,
+        1319831,
+        1319832,
+        1319833,
+        1319834,
+        1319835,
+        1319836,
+        1319838,
+        1319839,
+        1319840,
+        1319841,
+        1319842,
+        1319843,
+        1319845,
+        1319846,
+        1319848,
+        1319849,
+        1320033,
+        1320034
+      ],
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 10 drops no Normal Zandalar piece",
+      "actor": "member9",
+      "metric": "item_count",
+      "items": [
+        19822,
+        19823,
+        19824,
+        19825,
+        19826,
+        19827,
+        19828,
+        19829,
+        19830,
+        19831,
+        19832,
+        19833,
+        19834,
+        19835,
+        19836,
+        19838,
+        19839,
+        19840,
+        19841,
+        19842,
+        19843,
+        19845,
+        19846,
+        19848,
+        19849,
+        20033,
+        20034
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 10 drops no piece twice",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319822,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319823,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319824,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319825,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319826,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319827,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319828,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319829,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319830,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319831,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319832,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319833,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319834,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319835,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319836,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319838,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319839,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319840,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319841,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319842,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319843,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319845,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319846,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319848,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1319849,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1320033,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member9",
+      "metric": "item_count",
+      "item": 1320034,
+      "max": 1
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 14507,
+      "as": "venoxis11",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 14507,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Venoxis 11 dies",
+      "actor": "venoxis11",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: looter 11 is alive",
+      "actor": "member10",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "loot_creature",
+      "actor": "member10",
+      "target": "venoxis11"
+    },
+    {
+      "action": "collect_loot",
+      "actor": "member10",
+      "target": "venoxis11",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "member10"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 11 drops at least 1 Mythic Zandalar pieces",
+      "actor": "member10",
+      "metric": "item_count",
+      "items": [
+        1319822,
+        1319823,
+        1319824,
+        1319825,
+        1319826,
+        1319827,
+        1319828,
+        1319829,
+        1319830,
+        1319831,
+        1319832,
+        1319833,
+        1319834,
+        1319835,
+        1319836,
+        1319838,
+        1319839,
+        1319840,
+        1319841,
+        1319842,
+        1319843,
+        1319845,
+        1319846,
+        1319848,
+        1319849,
+        1320033,
+        1320034
+      ],
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 11 drops no Normal Zandalar piece",
+      "actor": "member10",
+      "metric": "item_count",
+      "items": [
+        19822,
+        19823,
+        19824,
+        19825,
+        19826,
+        19827,
+        19828,
+        19829,
+        19830,
+        19831,
+        19832,
+        19833,
+        19834,
+        19835,
+        19836,
+        19838,
+        19839,
+        19840,
+        19841,
+        19842,
+        19843,
+        19845,
+        19846,
+        19848,
+        19849,
+        20033,
+        20034
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 11 drops no piece twice",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319822,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319823,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319824,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319825,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319826,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319827,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319828,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319829,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319830,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319831,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319832,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319833,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319834,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319835,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319836,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319838,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319839,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319840,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319841,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319842,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319843,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319845,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319846,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319848,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1319849,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1320033,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member10",
+      "metric": "item_count",
+      "item": 1320034,
+      "max": 1
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 14507,
+      "as": "venoxis12",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 14507,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Venoxis 12 dies",
+      "actor": "venoxis12",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: looter 12 is alive",
+      "actor": "member11",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "loot_creature",
+      "actor": "member11",
+      "target": "venoxis12"
+    },
+    {
+      "action": "collect_loot",
+      "actor": "member11",
+      "target": "venoxis12",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "member11"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 12 drops at least 1 Mythic Zandalar pieces",
+      "actor": "member11",
+      "metric": "item_count",
+      "items": [
+        1319822,
+        1319823,
+        1319824,
+        1319825,
+        1319826,
+        1319827,
+        1319828,
+        1319829,
+        1319830,
+        1319831,
+        1319832,
+        1319833,
+        1319834,
+        1319835,
+        1319836,
+        1319838,
+        1319839,
+        1319840,
+        1319841,
+        1319842,
+        1319843,
+        1319845,
+        1319846,
+        1319848,
+        1319849,
+        1320033,
+        1320034
+      ],
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 12 drops no Normal Zandalar piece",
+      "actor": "member11",
+      "metric": "item_count",
+      "items": [
+        19822,
+        19823,
+        19824,
+        19825,
+        19826,
+        19827,
+        19828,
+        19829,
+        19830,
+        19831,
+        19832,
+        19833,
+        19834,
+        19835,
+        19836,
+        19838,
+        19839,
+        19840,
+        19841,
+        19842,
+        19843,
+        19845,
+        19846,
+        19848,
+        19849,
+        20033,
+        20034
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 12 drops no piece twice",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319822,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319823,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319824,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319825,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319826,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319827,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319828,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319829,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319830,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319831,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319832,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319833,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319834,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319835,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319836,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319838,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319839,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319840,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319841,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319842,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319843,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319845,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319846,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319848,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1319849,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1320033,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member11",
+      "metric": "item_count",
+      "item": 1320034,
+      "max": 1
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 14507,
+      "as": "venoxis13",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 14507,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Venoxis 13 dies",
+      "actor": "venoxis13",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: looter 13 is alive",
+      "actor": "member12",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "loot_creature",
+      "actor": "member12",
+      "target": "venoxis13"
+    },
+    {
+      "action": "collect_loot",
+      "actor": "member12",
+      "target": "venoxis13",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "member12"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 13 drops at least 1 Mythic Zandalar pieces",
+      "actor": "member12",
+      "metric": "item_count",
+      "items": [
+        1319822,
+        1319823,
+        1319824,
+        1319825,
+        1319826,
+        1319827,
+        1319828,
+        1319829,
+        1319830,
+        1319831,
+        1319832,
+        1319833,
+        1319834,
+        1319835,
+        1319836,
+        1319838,
+        1319839,
+        1319840,
+        1319841,
+        1319842,
+        1319843,
+        1319845,
+        1319846,
+        1319848,
+        1319849,
+        1320033,
+        1320034
+      ],
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 13 drops no Normal Zandalar piece",
+      "actor": "member12",
+      "metric": "item_count",
+      "items": [
+        19822,
+        19823,
+        19824,
+        19825,
+        19826,
+        19827,
+        19828,
+        19829,
+        19830,
+        19831,
+        19832,
+        19833,
+        19834,
+        19835,
+        19836,
+        19838,
+        19839,
+        19840,
+        19841,
+        19842,
+        19843,
+        19845,
+        19846,
+        19848,
+        19849,
+        20033,
+        20034
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 13 drops no piece twice",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319822,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319823,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319824,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319825,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319826,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319827,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319828,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319829,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319830,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319831,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319832,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319833,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319834,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319835,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319836,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319838,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319839,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319840,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319841,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319842,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319843,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319845,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319846,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319848,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1319849,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1320033,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member12",
+      "metric": "item_count",
+      "item": 1320034,
+      "max": 1
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 14507,
+      "as": "venoxis14",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 14507,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Venoxis 14 dies",
+      "actor": "venoxis14",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: looter 14 is alive",
+      "actor": "member13",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "loot_creature",
+      "actor": "member13",
+      "target": "venoxis14"
+    },
+    {
+      "action": "collect_loot",
+      "actor": "member13",
+      "target": "venoxis14",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "member13"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 14 drops at least 1 Mythic Zandalar pieces",
+      "actor": "member13",
+      "metric": "item_count",
+      "items": [
+        1319822,
+        1319823,
+        1319824,
+        1319825,
+        1319826,
+        1319827,
+        1319828,
+        1319829,
+        1319830,
+        1319831,
+        1319832,
+        1319833,
+        1319834,
+        1319835,
+        1319836,
+        1319838,
+        1319839,
+        1319840,
+        1319841,
+        1319842,
+        1319843,
+        1319845,
+        1319846,
+        1319848,
+        1319849,
+        1320033,
+        1320034
+      ],
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 14 drops no Normal Zandalar piece",
+      "actor": "member13",
+      "metric": "item_count",
+      "items": [
+        19822,
+        19823,
+        19824,
+        19825,
+        19826,
+        19827,
+        19828,
+        19829,
+        19830,
+        19831,
+        19832,
+        19833,
+        19834,
+        19835,
+        19836,
+        19838,
+        19839,
+        19840,
+        19841,
+        19842,
+        19843,
+        19845,
+        19846,
+        19848,
+        19849,
+        20033,
+        20034
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 14 drops no piece twice",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319822,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319823,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319824,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319825,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319826,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319827,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319828,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319829,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319830,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319831,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319832,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319833,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319834,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319835,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319836,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319838,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319839,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319840,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319841,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319842,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319843,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319845,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319846,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319848,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1319849,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1320033,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member13",
+      "metric": "item_count",
+      "item": 1320034,
+      "max": 1
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 14507,
+      "as": "venoxis15",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 14507,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Venoxis 15 dies",
+      "actor": "venoxis15",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: looter 15 is alive",
+      "actor": "member14",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "loot_creature",
+      "actor": "member14",
+      "target": "venoxis15"
+    },
+    {
+      "action": "collect_loot",
+      "actor": "member14",
+      "target": "venoxis15",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "member14"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 15 drops at least 1 Mythic Zandalar pieces",
+      "actor": "member14",
+      "metric": "item_count",
+      "items": [
+        1319822,
+        1319823,
+        1319824,
+        1319825,
+        1319826,
+        1319827,
+        1319828,
+        1319829,
+        1319830,
+        1319831,
+        1319832,
+        1319833,
+        1319834,
+        1319835,
+        1319836,
+        1319838,
+        1319839,
+        1319840,
+        1319841,
+        1319842,
+        1319843,
+        1319845,
+        1319846,
+        1319848,
+        1319849,
+        1320033,
+        1320034
+      ],
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 15 drops no Normal Zandalar piece",
+      "actor": "member14",
+      "metric": "item_count",
+      "items": [
+        19822,
+        19823,
+        19824,
+        19825,
+        19826,
+        19827,
+        19828,
+        19829,
+        19830,
+        19831,
+        19832,
+        19833,
+        19834,
+        19835,
+        19836,
+        19838,
+        19839,
+        19840,
+        19841,
+        19842,
+        19843,
+        19845,
+        19846,
+        19848,
+        19849,
+        20033,
+        20034
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: kill 15 drops no piece twice",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319822,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319823,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319824,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319825,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319826,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319827,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319828,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319829,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319830,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319831,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319832,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319833,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319834,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319835,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319836,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319838,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319839,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319840,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319841,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319842,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319843,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319845,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319846,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319848,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1319849,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1320033,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "actor": "member14",
+      "metric": "item_count",
+      "item": 1320034,
+      "max": 1
+    }
+  ]
+}

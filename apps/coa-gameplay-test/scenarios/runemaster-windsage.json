@@ -12,7 +12,8 @@
     "The 3 in the tooltip is the buff's charge count; each Runeblade hit consumes one and adds one strike.",
     "Each strike deals 75% of that hit's damage, so the strikes' total is 72-76% of Runeblade's total.",
     "A fourth Runeblade adds nothing, and a Runemaster without the talent gains no Windsage from Smolder.",
-    "Smolder requires a two-handed weapon (subclass mask 1378 includes staves); skill 227 is fixture setup."
+    "Smolder requires a two-handed weapon (subclass mask 1378 includes staves); skill 227 is fixture setup.",
+    "CoA.MonsterResistance (Enable=1 since #8888) partially resists Nature strikes 706457 on the level-80 Harvest Golem, so rm carries 823764 (beeg spellpen) to keep the 75% ratio deterministic."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -31,6 +32,7 @@
   ],
   "steps": [
     {"action": "wait", "label": "Let spawn AI and the characters settle", "ms": 5000},
+    {"action": "set_aura", "label": "Neutralize CoA.MonsterResistance", "actor": "rm", "spell": 823764, "stacks": 1},
     {"action": "learn", "actor": "rm", "spell": 227},
     {"action": "learn", "actor": "rm", "spell": 801087},
     {"action": "learn", "actor": "rm", "spell": 707141},

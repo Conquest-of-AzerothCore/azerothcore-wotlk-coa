@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "name": "Auction deposit: cheap items cost the deposit the auction window shows (#16462)",
+  "contract": [
+    "#16462: the auction window showed a 2 copper deposit and the server took 1 silver. The client's own formula is vendor",
+    "price * count * 8% (AuctionHouse.dbc deposit rate) * 3 per 12 hours, rounded down, never below 1 copper; the server",
+    "used the same formula with a minimum of 100 copper. Expected with Rate.Auction.Deposit 1: 2 Dalaran Sharp (414, 6",
+    "copper each) for 12 hours cost 2 copper (2.88); a Strange Dust (10940, no vendor price) costs 1 copper; 20 Ice Cold",
+    "Milk (1179, 6 copper each) for 48 hours cost 115 copper (115.2), above the old minimum and unchanged."
+  ],
+  "timeout_ms": 60000,
+  "two_side": {
+    "auction": true
+  },
+  "players": [
+    {
+      "id": "seller",
+      "race": 1,
+      "class": 1,
+      "level": 20
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -9465,
+    "y": 64,
+    "z": 56,
+    "o": 0
+  },
+  "creatures": [
+    {
+      "id": "auctioneer",
+      "owner": "seller",
+      "entry": 8719,
+      "faction": 35,
+      "distance": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "money",
+      "label": "fixture: the deposits",
+      "actor": "seller",
+      "copper": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "seller",
+      "item": 414,
+      "count": 2
+    },
+    {
+      "action": "add_item",
+      "actor": "seller",
+      "item": 10940
+    },
+    {
+      "action": "add_item",
+      "actor": "seller",
+      "item": 1179,
+      "count": 20
+    },
+    {
+      "action": "snapshot",
+      "actor": "seller",
+      "metric": "carried_money",
+      "save_as": "purse1"
+    },
+    {
+      "action": "client_packet",
+      "label": "List 2 of item 414 for 12 hours",
+      "actor": "seller",
+      "opcode": 598,
+      "consumed": false,
+      "fields": [
+        {
+          "actor_guid": "auctioneer"
+        },
+        {
+          "u32": 1
+        },
+        {
+          "item_guid": 414
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 1000
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u32": 720
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "Item 414 left the bags",
+      "actor": "seller",
+      "metric": "item_count",
+      "item": 414,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Two Dalaran Sharp cost 2 copper, as the auction window shows",
+      "actor": "seller",
+      "metric": "carried_money",
+      "relative_to": "purse1",
+      "equals": -2
+    },
+    {
+      "action": "snapshot",
+      "actor": "seller",
+      "metric": "carried_money",
+      "save_as": "purse2"
+    },
+    {
+      "action": "client_packet",
+      "label": "List 1 of item 10940 for 12 hours",
+      "actor": "seller",
+      "opcode": 598,
+      "consumed": false,
+      "fields": [
+        {
+          "actor_guid": "auctioneer"
+        },
+        {
+          "u32": 1
+        },
+        {
+          "item_guid": 10940
+        },
+        {
+          "u32": 1
+        },
+        {
+          "u32": 1000
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u32": 720
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "Item 10940 left the bags",
+      "actor": "seller",
+      "metric": "item_count",
+      "item": 10940,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "An item without a vendor price costs 1 copper",
+      "actor": "seller",
+      "metric": "carried_money",
+      "relative_to": "purse2",
+      "equals": -1
+    },
+    {
+      "action": "snapshot",
+      "actor": "seller",
+      "metric": "carried_money",
+      "save_as": "purse3"
+    },
+    {
+      "action": "client_packet",
+      "label": "List 20 of item 1179 for 48 hours",
+      "actor": "seller",
+      "opcode": 598,
+      "consumed": false,
+      "fields": [
+        {
+          "actor_guid": "auctioneer"
+        },
+        {
+          "u32": 1
+        },
+        {
+          "item_guid": 1179
+        },
+        {
+          "u32": 20
+        },
+        {
+          "u32": 1000
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u32": 2880
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "Item 1179 left the bags",
+      "actor": "seller",
+      "metric": "item_count",
+      "item": 1179,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a deposit above 1 silver is unchanged",
+      "actor": "seller",
+      "metric": "carried_money",
+      "relative_to": "purse3",
+      "equals": -115
+    }
+  ]
+}

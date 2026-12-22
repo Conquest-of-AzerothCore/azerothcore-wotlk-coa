@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "name": "World bosses drop the classic recipes of Azuregos' vanilla table",
+  "contract": [
+    "Every world boss rolls Titanic Leggings (22388) and a recipe of the second pool (Elixir of Dream Vision, 9297).",
+    "Kazzak keeps his own Lionheart Helm and Setis keeps his Potion of Lightning Reflexes."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "opener",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {"action": "wait", "ms": 2000},
+    {"action": "assert", "label": "CONTROL: Kazzak still drops his Lionheart Helm plan", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 12397, "item": 12717, "rolls": 100000, "min": 0.02},
+    {"action": "assert", "label": "CONTROL: Setis keeps his own Recipe: Potion of Lightning Reflexes", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 64600, "item": 6001, "rolls": 20000, "min": 0.3},
+    {"action": "assert", "label": "CONTROL: Azuregos still never drops the Sack of Gems", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 6109, "item": 11938, "equals": 0},
+    {"action": "assert", "label": "Azuregos 6109 drops Titanic Leggings", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 6109, "item": 22388, "rolls": 20000, "min": 2},
+    {"action": "assert", "label": "Azuregos 64601 drops Titanic Leggings", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 64601, "item": 22388, "rolls": 20000, "min": 2},
+    {"action": "assert", "label": "Setis drops Titanic Leggings", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 64600, "item": 22388, "rolls": 20000, "min": 2},
+    {"action": "assert", "label": "Soggoth drops Titanic Leggings", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 64605, "item": 22388, "rolls": 20000, "min": 2},
+    {"action": "assert", "label": "Kaldros drops Titanic Leggings", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 978080, "item": 22388, "rolls": 20000, "min": 2},
+    {"action": "assert", "label": "Atal'zul drops Titanic Leggings", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 67532, "item": 22388, "rolls": 20000, "min": 2},
+    {"action": "assert", "label": "Snowgrave drops Titanic Leggings", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 64627, "item": 22388, "rolls": 20000, "min": 2},
+    {"action": "assert", "label": "Azuregos drops a recipe of the second pool", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 64601, "item": 9297, "rolls": 20000, "min": 0.3},
+    {"action": "assert", "label": "Azuregos drops no gear from the vanilla pools",
+     "actor": "opener", "metric": "creature_loot_item_rate", "entry": 64601, "item": 13000, "equals": 0}
+  ]
+}

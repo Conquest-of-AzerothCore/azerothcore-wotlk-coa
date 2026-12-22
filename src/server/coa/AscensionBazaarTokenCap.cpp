@@ -44,6 +44,22 @@ uint32 WindowSeconds()
     return std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.BazaarTokens.HourlyCap.WindowSeconds", 3600));
 }
 
+std::string WindowText(uint32 windowSeconds)
+{
+    if (windowSeconds == 1)
+        return "second";
+    if (windowSeconds % 60)
+        return Acore::StringFormat("{} seconds", windowSeconds);
+    uint32 const minutes = windowSeconds / 60;
+    if (minutes == 60)
+        return "hour";
+    if (minutes == 1)
+        return "minute";
+    if (minutes % 60)
+        return Acore::StringFormat("{} minutes", minutes);
+    return Acore::StringFormat("{} hours", minutes / 60);
+}
+
 CharacterDatabasePreparedStatement* SelectWindow(uint32 accountId)
 {
     auto* stmt = CharacterDatabase.GetPreparedStatement(CHAR_SEL_BAZAAR_TOKEN_HOURLY_CAP);
@@ -172,9 +188,7 @@ uint32 AscensionBazaarTokenCap::ClaimForAccount(uint32 accountId, Player* player
     }
 
     if (notify)
-        ChatHandler(player->GetSession()).PSendSysMessage(
-            "You have reached the limit of {} Bazaar Tokens per hour. You can earn Bazaar Tokens again in {} min.",
-            cap, std::max<uint32>(1, minutesLeft));
+        ChatHandler(player->GetSession()).SendSysMessage(LimitMessage(cap, WindowSeconds(), minutesLeft));
 
     if (player && (allowed || notify))
         SendClientState(player);
@@ -240,6 +254,13 @@ uint32 AscensionBazaarTokenCap::Give(Player* player, uint32 count)
     return count;
 }
 
+std::string AscensionBazaarTokenCap::LimitMessage(uint32 cap, uint32 windowSeconds, uint32 minutesLeft)
+{
+    return Acore::StringFormat(
+        "You have reached the limit of {} Bazaar Tokens per {}. You can earn Bazaar Tokens again in {} min.",
+        cap, WindowText(windowSeconds), std::max<uint32>(1, minutesLeft));
+}
+
 std::string AscensionBazaarTokenCap::Describe(uint32 accountId)
 {
     uint32 const cap = GetCap();
@@ -250,10 +271,11 @@ std::string AscensionBazaarTokenCap::Describe(uint32 accountId)
     std::unique_lock<std::mutex> guard(capLock);
     Window const& window = WindowRef(accountId, guard);
     if (Expired(window, now))
-        return Acore::StringFormat("Bazaar Tokens this hour: 0 of {}. The hour starts with the next token earned.", cap);
+        return Acore::StringFormat("Bazaar Tokens per {}: 0 of {}. The time starts with the next token earned.",
+            WindowText(WindowSeconds()), cap);
 
-    return Acore::StringFormat("Bazaar Tokens this hour: {} of {}. The hour ends in {} min.",
-        std::min(window.earned, cap), cap, std::max<uint32>(1, MinutesLeft(window, now)));
+    return Acore::StringFormat("Bazaar Tokens per {}: {} of {}. The time ends in {} min.",
+        WindowText(WindowSeconds()), std::min(window.earned, cap), cap, std::max<uint32>(1, MinutesLeft(window, now)));
 }
 
 void AscensionBazaarTokenCap::Set(uint32 accountId, uint32 earned, uint32 secondsAgo)

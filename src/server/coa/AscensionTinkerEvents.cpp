@@ -22,6 +22,18 @@ void PetCast(Player* player, Unit* target, uint32 spell, bool turret)
             Cast(device,target ? target : device,spell);
         }
 }
+void ApplyNapalm(Player* player, Unit* target)
+{
+    if (!player || !target || !player->IsValidAttackTarget(target))
+        return;
+    uint32 before = 0;
+    if (Aura* aura = target->GetAura(Napalm,player->GetGUID()))
+        before = aura->GetStackAmount();
+    Cast(player,target,Napalm);
+    if (Aura* aura = target->GetAura(Napalm,player->GetGUID()); aura && before < 5 &&
+        aura->GetStackAmount() >= 5 && player->HasAura(707240))
+        player->RestoreSpellCharge(500600);
+}
 void DeviceEvent(Player* player, Creature* device, Unit* target, SpellInfo const* info,
                  uint32 damage, uint32 healing, bool critical, bool periodic)
 {
@@ -37,6 +49,13 @@ void DeviceEvent(Player* player, Creature* device, Unit* target, SpellInfo const
             Copy(player,ally,561267,damage);
     if (!damage)
         return;
+    if (info && (info->SchoolMask & SPELL_SCHOOL_MASK_FIRE))
+    {
+        if (!periodic && player->HasAura(92138))
+            ApplyNapalm(player,target);
+        if (Chance(player,705815))
+            Grant(player,537247);
+    }
     if (player->HasAura(Mechsuit) && Chance(player,807499))
     {
         Cast(player,player,707579);
@@ -163,16 +182,8 @@ class aura_ascension_tinker_event : public AuraScript
                     event.GetTypeMask() & (PROC_FLAG_DONE_PERIODIC | PROC_FLAG_TAKEN_PERIODIC));
                 break;
             case 92138:
-            {
-                uint32 before = 0;
-                if (Aura* aura = target->GetAura(Napalm,player->GetGUID()))
-                    before = aura->GetStackAmount();
-                Cast(player,target,Napalm);
-                if (Aura* aura = target->GetAura(Napalm,player->GetGUID()); aura && before < 5 &&
-                    aura->GetStackAmount() >= 5 && player->HasAura(707240))
-                    player->RestoreSpellCharge(500600);
+                ApplyNapalm(player,target);
                 break;
-            }
             case 707239: Cast(player,target,Napalm); break;
             case 704107: Cast(player,target,653254); break;
             case 705846:

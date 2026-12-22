@@ -3383,7 +3383,7 @@
           [
             705109,
             0,
-            -100
+            -5
           ]
         ]
       },
@@ -3406,7 +3406,7 @@
           [
             705109,
             0,
-            -100
+            -5
           ]
         ],
         "casts": [
@@ -3417,7 +3417,7 @@
           }
         ]
       },
-      "expected_source": "706877 BasePoints 5 + 1 = 6 ($s1), scripted in AscensionPyromancerAbilities.cpp OnSpellCritChance. Both arms learn the talent, natural crit is forced to 0 (705109 at -100), only the treatment arm puts Blaze on the dummy before each Lava Shard."
+      "expected_source": "706877 BasePoints 5 + 1 = 6 ($s1), scripted in AscensionPyromancerAbilities.cpp OnSpellCritChance. Both arms learn the talent; Lava Shard transfers Fire spell crit (whose player field has no floor, so -100 would hide the +6% bonus), so 705109 at -5 leaves 0.8781% base crit in both arms (matching burning_crit_heal) and only the treatment arm puts Blaze on the dummy before each Lava Shard."
     },
     {
       "spell": 503237,
@@ -33093,7 +33093,7 @@
       "variant": "rate_neltharion",
       "label_suffix": "rate_neltharion",
       "quote": "Damage dealt by Echo of Nozdormu and Flames of Neltharion now has a $h% chance to cast an additional time for $s1% of the damage dealt.",
-      "chance_pct": 33,
+      "chance_pct": 44.89,
       "talents": [
         504750
       ],
@@ -33140,7 +33140,7 @@
         }
       ],
       "cast_power": 1213,
-      "observe_source": "DBC 504750 ProcChance 33 ($h): trials are the Flames of Neltharion and 504751 hits (a copy rolls again, the fourth does not: 0.8% of trials). Invoke 573284 makes each cast instant."
+      "observe_source": "DBC 504750 ProcChance 33 ($h) on the primary hit plus the shared 3-secondary-aura pool (Pyromancer ADR 0058): each 572622 cast averages 0.814701 copies of 504751, giving events / (572622 + 504751 hits) = 44.89%. Invoke 573284 makes each cast instant."
     },
     {
       "spell": 504750,
@@ -49621,7 +49621,7 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 99,
+      "expected": 605,
       "target": "dummy",
       "phase_auras": [
         [
@@ -49665,11 +49665,11 @@
           -100
         ]
       ],
-      "after_at_least": 99,
-      "after_at_most": 116,
+      "after_at_least": 605,
+      "after_at_most": 747,
       "cast_in_before": false,
       "expire_ms": 500,
-      "observe_source": "807410 e0 BP 122 + 1d20 + 2 levels x 0.723 = 124..144, x0.8; e1 BP 630 + 1d157 + 2 x 1.326 = 633..790, x0.8; SP .3124 / .34364."
+      "observe_source": "Primary target takes e0 + e1 summed into one hit (Pyromancer ADR 0057): e0 BP 122 + 1d20 + 2 levels x 0.723 = 124..144, e1 BP 630 + 1d157 + 2 x 1.326 = 633..790; (757..934) x 0.8 = 605..747."
     },
     {
       "spell": 807410,
@@ -49685,7 +49685,7 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 349,
+      "expected": 1130,
       "target": "dummy",
       "phase_auras": [
         [
@@ -49733,11 +49733,11 @@
         "amount": 1000,
         "hit_arm": true
       },
-      "after_at_least": 349,
-      "after_at_most": 366,
+      "after_at_least": 1130,
+      "after_at_most": 1272,
       "cast_in_before": false,
       "expire_ms": 500,
-      "observe_source": "807410 e0 BP 122 + 1d20 + 2 levels x 0.723 = 124..144, x0.8; e1 BP 630 + 1d157 + 2 x 1.326 = 633..790, x0.8; SP .3124 / .34364."
+      "observe_source": "Primary target takes e0 + e1 summed into one hit (Pyromancer ADR 0057): (757..934 + (0.3124 + 0.34364) x 1000) x 0.8 = 1130..1272."
     },
     {
       "spell": 807410,
@@ -50718,14 +50718,11 @@
           100
         ]
       ],
-      "learn": [
-        807509
-      ],
       "after_at_least": 2100,
       "after_at_most": 2220,
       "cast_in_before": false,
       "expire_ms": 500,
-      "observe_source": "The derived copy does not crit: crit forced, same flat total."
+      "observe_source": "Without Lighting the Fuse (807509), the derived Pyroclasm periodic copy does not crit even at +100% crit, producing the flat total; Lighting the Fuse enables its periodic critical strikes."
     },
     {
       "spell": 520019,

@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "name": "Morphaz and Hazzas share one loot roll on Mythic",
+  "contract": "Morphaz (5719) and Hazzas (5722) in the Sunken Temple share one Heroic/Mythic gear pool. The first of the two to die drops no gear from it; the second drops exactly one item of the pool, so the pair gives one piece instead of two.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 230,
+      "x": 730.85,
+      "y": -68.85,
+      "z": -72.0
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: on Mythic (Blackrock Depths, the Sunken Temple hides its dragons until Hakkar dies)",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 5719,
+      "as": "morphaz",
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 5722,
+      "as": "hazzas",
+      "distance": 12
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "mythic",
+      "entry": 5719,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Morphaz, first of the pair dies",
+      "actor": "morphaz",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "mythic",
+      "target": "morphaz"
+    },
+    {
+      "action": "assert",
+      "label": "Morphaz, first of the pair: 0 epic item(s) on the corpse",
+      "actor": "mythic",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "mythic"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "mythic",
+      "entry": 5722,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Hazzas, second of the pair dies",
+      "actor": "hazzas",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "mythic",
+      "target": "hazzas"
+    },
+    {
+      "action": "assert",
+      "label": "Hazzas, second of the pair: 1 epic item(s) on the corpse",
+      "actor": "mythic",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Hazzas, second of the pair: it is a Mythic item of the shared pool (item level 64)",
+      "actor": "mythic",
+      "metric": "loot_gear_item_level",
+      "equals": 64
+    },
+    {
+      "action": "close_loot",
+      "actor": "mythic"
+    }
+  ]
+}

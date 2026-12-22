@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "name": "Bloodmage: Vampyr's Kiss replicates only the caster's own single-target Shadow DoTs",
+  "contract": [
+    "Bloodmage ADR 0043 (coa-log-history logs 1, 56, 85, 86, 88, 92, 177, 179, 180, and 269):",
+    "Vampyr's Kiss replication (504785) fires only on periodic Shadow damage dealt by the casting",
+    "Bloodmage's own single-target DoTs (e.g. Taldaram's Torment 802580), at 25% of tick damage.",
+    "It must NOT replicate: (1) Vampyr's Kiss (504281) itself, (2) Physical bleeds (Mortal Wounds",
+    "504291), (3) AoE Shadow DoTs (Crimson Tide 504134), (4) another player's Shadow DoT (Warlock",
+    "Corruption 172), (5) another Bloodmage's Shadow DoT (bm2 Taldaram's Torment 802580), (6) the",
+    "AoE-sourced Cursed Ground DoT (561303), or (7) Cardiac Arrest periodic leech (806946)."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "bm", "race": 1, "class": 20, "level": 80, "spell_hit_rating": 10000 },
+    { "id": "ally", "race": 1, "class": 9, "level": 80, "spell_hit_rating": 10000 },
+    { "id": "bm2", "race": 1, "class": 20, "level": 80, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "d", "owner": "bm", "entry": 36, "level": 80, "health": 5000000, "distance": 5, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI settle", "ms": 4000 },
+    { "action": "learn", "actor": "bm", "spell": 504281 },
+    { "action": "learn", "actor": "bm", "spell": 504292 },
+    { "action": "learn", "actor": "bm", "spell": 578305 },
+    { "action": "learn", "actor": "bm", "spell": 504134 },
+    { "action": "learn", "actor": "bm", "spell": 802580 },
+    { "action": "learn", "actor": "bm", "spell": 572795 },
+    { "action": "learn", "actor": "bm", "spell": 806944 },
+    { "action": "learn", "actor": "ally", "spell": 172 },
+    { "action": "learn", "actor": "bm2", "spell": 802580 },
+    { "action": "set_aura", "actor": "bm", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "bm", "spell": 16255, "stacks": 1, "effect": 0, "amount": -100 },
+    { "action": "set_aura", "actor": "ally", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "ally", "spell": 16255, "stacks": 1, "effect": 0, "amount": -100 },
+    { "action": "set_aura", "actor": "bm2", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "bm2", "spell": 16255, "stacks": 1, "effect": 0, "amount": -100 },
+
+    { "action": "set_health", "actor": "bm", "value": 20000, "maximum": 20000 },
+    { "action": "cast", "label": "Apply Vampyr's Kiss 504281", "actor": "bm", "spell": 504281, "target": "d", "ignore_gcd": true },
+    { "action": "assert", "label": "SETUP: Vampyr's Kiss ticked at least once", "actor": "bm", "metric": "spell_damage_count", "spell": 504281, "target": "d", "periodic": true, "min": 1, "within_ms": 6500 },
+    { "action": "assert", "label": "DISCRIMINATING: Vampyr's Kiss does not self-replicate", "actor": "bm", "metric": "spell_damage_count", "spell": 504785, "target": "d", "equals": 0 },
+
+    { "action": "set_aura", "actor": "bm", "spell": 16255, "stacks": 0 },
+    { "action": "set_aura", "actor": "bm", "spell": 503747, "stacks": 1 },
+    { "action": "set_power", "actor": "bm", "power": 1, "value": 1000 },
+    { "action": "cast", "label": "Crit Bloodbolt to apply Mortal Wounds bleed 504291", "actor": "bm", "spell": 578305, "target": "d", "ignore_gcd": true },
+    { "action": "assert", "label": "SETUP: Mortal Wounds bleed ticked", "actor": "bm", "metric": "spell_damage_count", "spell": 504291, "target": "d", "periodic": true, "min": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: Physical bleed Mortal Wounds does not replicate via 504785", "actor": "bm", "metric": "spell_damage_count", "spell": 504785, "target": "d", "equals": 0 },
+    { "action": "set_aura", "actor": "bm", "spell": 503747, "stacks": 0 },
+    { "action": "set_aura", "actor": "bm", "spell": 16255, "stacks": 1, "effect": 0, "amount": -100 },
+    { "action": "set_aura", "actor": "bm", "target": "d", "caster": "bm", "spell": 504291, "stacks": 0 },
+
+    { "action": "set_power", "actor": "bm", "power": 1, "value": 1000 },
+    { "action": "cast", "label": "Cast AoE Shadow DoT Crimson Tide 504134", "actor": "bm", "spell": 504134, "target": "d", "ignore_gcd": true },
+    { "action": "assert", "label": "SETUP: Crimson Tide ticked", "actor": "bm", "metric": "spell_damage_count", "spell": 504134, "target": "d", "periodic": true, "min": 1, "within_ms": 4500 },
+    { "action": "assert", "label": "DISCRIMINATING: AoE Shadow DoT Crimson Tide does not replicate via 504785", "actor": "bm", "metric": "spell_damage_count", "spell": 504785, "target": "d", "equals": 0 },
+    { "action": "set_aura", "actor": "bm", "target": "d", "caster": "bm", "spell": 504134, "stacks": 0 },
+
+    { "action": "cast", "label": "Ally Warlock applies Corruption 172", "actor": "ally", "spell": 172, "target": "d", "ignore_gcd": true },
+    { "action": "assert", "label": "SETUP: Ally Corruption ticked", "actor": "ally", "metric": "spell_damage_count", "spell": 172, "target": "d", "periodic": true, "min": 1, "within_ms": 4500 },
+    { "action": "assert", "label": "DISCRIMINATING: Another player's Shadow DoT does not trigger Bloodmage's 504785", "actor": "bm", "metric": "spell_damage_count", "spell": 504785, "target": "d", "equals": 0 },
+    { "action": "set_aura", "actor": "ally", "target": "d", "caster": "ally", "spell": 172, "stacks": 0 },
+
+    { "action": "set_health", "actor": "bm", "value": 20000, "maximum": 20000 },
+    { "action": "reset_cooldown", "actor": "bm", "spell": 504281 },
+    { "action": "cast", "label": "Refresh Vampyr's Kiss before Bloodmage2/Cursed Ground/Cardiac Arrest controls", "actor": "bm", "spell": 504281, "target": "d", "ignore_gcd": true },
+    { "action": "set_health", "actor": "bm2", "value": 20000, "maximum": 20000 },
+    { "action": "cast", "label": "Second Bloodmage applies Taldaram's Torment 802580", "actor": "bm2", "spell": 802580, "target": "d", "ignore_gcd": true },
+    { "action": "assert", "label": "SETUP: Second Bloodmage Taldaram's Torment ticked", "actor": "bm2", "metric": "spell_damage_count", "spell": 802580, "target": "d", "periodic": true, "min": 1, "within_ms": 4500 },
+    { "action": "assert", "label": "DISCRIMINATING: Another Bloodmage's Shadow DoT does not trigger bm's 504785", "actor": "bm", "metric": "spell_damage_count", "spell": 504785, "target": "d", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: Another Bloodmage's Shadow DoT does not trigger bm2's 504785 from bm's Vampyr's Kiss", "actor": "bm2", "metric": "spell_damage_count", "spell": 504785, "target": "d", "equals": 0 },
+    { "action": "set_aura", "actor": "bm2", "target": "d", "caster": "bm2", "spell": 802580, "stacks": 0 },
+
+    { "action": "set_aura", "label": "Apply AoE-sourced Cursed Ground 561303 from bm", "actor": "bm", "target": "d", "caster": "bm", "spell": 561303, "stacks": 1 },
+    { "action": "assert", "label": "SETUP: Cursed Ground 561303 ticked", "actor": "bm", "metric": "spell_damage_count", "spell": 561303, "target": "d", "periodic": true, "min": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: Cursed Ground 561303 does not replicate via 504785", "actor": "bm", "metric": "spell_damage_count", "spell": 504785, "target": "d", "equals": 0 },
+    { "action": "set_aura", "actor": "bm", "target": "d", "caster": "bm", "spell": 561303, "stacks": 0 },
+
+    { "action": "set_health", "actor": "bm", "value": 20000, "maximum": 20000 },
+    { "action": "cast", "label": "Cast Valanar's Vengeance to apply Cardiac Arrest 806946", "actor": "bm", "spell": 572795, "target": "d", "ignore_gcd": true },
+    { "action": "assert", "label": "SETUP: Cardiac Arrest 806946 ticked", "actor": "bm", "metric": "spell_damage_count", "spell": 806946, "target": "d", "min": 1, "within_ms": 9000 },
+    { "action": "assert", "label": "DISCRIMINATING: Cardiac Arrest 806946 does not replicate via 504785", "actor": "bm", "metric": "spell_damage_count", "spell": 504785, "target": "d", "equals": 0 },
+    { "action": "set_aura", "actor": "bm", "target": "d", "caster": "bm", "spell": 806946, "stacks": 0 },
+
+    { "action": "set_health", "actor": "bm", "value": 20000, "maximum": 20000 },
+    { "action": "reset_cooldown", "actor": "bm", "spell": 504281 },
+    { "action": "cast", "label": "Refresh Vampyr's Kiss before positive control", "actor": "bm", "spell": 504281, "target": "d", "ignore_gcd": true },
+    { "action": "wait", "ms": 200 },
+    { "action": "cast", "label": "Apply caster's single-target Shadow DoT Taldaram's Torment 802580", "actor": "bm", "spell": 802580, "target": "d", "ignore_gcd": true },
+    { "action": "assert", "label": "SETUP: Taldaram's Torment ticked once", "actor": "bm", "metric": "spell_damage_count", "spell": 802580, "target": "d", "periodic": true, "equals": 1, "within_ms": 4500 },
+    { "action": "set_aura", "actor": "bm", "target": "d", "caster": "bm", "spell": 802580, "stacks": 0 },
+    { "action": "wait", "ms": 300 },
+    { "action": "snapshot", "actor": "bm", "metric": "spell_damage_total", "spell": 802580, "target": "d", "periodic": true, "save_as": "torment_tick" },
+    { "action": "assert", "label": "POSITIVE CONTROL: Taldaram's Torment replicated once via 504785", "actor": "bm", "metric": "spell_damage_count", "spell": 504785, "target": "d", "equals": 1 },
+    { "action": "assert", "label": "POSITIVE CONTROL: 504785 equals 25% of Taldaram's Torment tick", "actor": "bm", "metric": "spell_damage_total", "spell": 504785, "target": "d", "ratio_to": "torment_tick", "min": 0.23, "max": 0.27 }
+  ]
+}

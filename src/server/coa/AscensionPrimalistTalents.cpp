@@ -1,6 +1,8 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionPrimalistEarthshaping.h"
+#include "AscensionPvEInstance.h"
+#include "AscensionSpecialization.h"
 #include "Pet.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -125,7 +127,23 @@ class primalist_talent_casts : public AllSpellScript
 {
 public:
     primalist_talent_casts() : AllSpellScript("primalist_talent_casts",
-        {ALLSPELLHOOK_ON_CRIT_CHANCE, ALLSPELLHOOK_ON_HIT_RESULT}) { }
+        {ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_CRIT_CHANCE, ALLSPELLHOOK_ON_HIT_RESULT}) { }
+
+    void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
+    {
+        Player* player = Primalist(spell->GetCaster());
+        if (!player || result != SPELL_CAST_OK || spell->IsTriggered() || spell->GetSpellInfo()->Id != 500615)
+            return;
+        uint32 const spec = GetAscensionActiveSpecialization(player);
+        if (spec != 58 && spec != 60)
+            return;
+        if (!AscensionPvE::IsPvEInstance(player->FindMap()))
+            result = SPELL_FAILED_NOT_HERE;
+        else if (Unit* target = spell->m_targets.GetUnitTarget();
+                 target && (target->IsPlayer() || target->IsControlledByPlayer() ||
+                            target->GetOwnerGUID().IsPlayer()))
+            result = SPELL_FAILED_BAD_TARGETS;
+    }
 
     void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32, uint32, bool) override
     {

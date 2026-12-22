@@ -1,0 +1,319 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: Blizzard rhythm, frost ring and falling ice",
+  "contract": "Pitho 12-17: the Greench drops at most four Blizzard zones at a time. They last 8 seconds and are followed by 8 seconds without Blizzard before the next ones land. While a zone is down a frost ring marks it on the ground and the ice keeps falling every second, so players can see it.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p3",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p4",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p5",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p6",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p7",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p8",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune minplayers 1",
+      "restore": ".greench tune minplayers 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 0",
+      "restore": ".greench tune spells 100"
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p3",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p4",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p5",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p6",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p7",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p8",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Greench board his sleigh on his first update",
+      "ms": 500
+    },
+    {
+      "action": "encounter_start",
+      "actor": "p1",
+      "boss_entry": 9426000
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: ten seconds after Greatfather Winter's call the Greench pulls the raid in",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "CONTROL: four Blizzards land for eight players",
+      "metric": "dynamic_object_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "within_ms": 15000,
+      "equals": 4
+    },
+    {
+      "action": "snapshot",
+      "actor": "p1",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426016,
+      "save_as": "first_round"
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "DISCRIMINATING: a frost ring marks the Blizzard on the ground",
+      "metric": "nearest_creature_distance",
+      "entry": 9426017,
+      "radius": 60,
+      "min": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Past the first second of the zones",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the ice falls again a second after the zones land",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017,
+      "min": 4
+    },
+    {
+      "action": "snapshot",
+      "actor": "p1",
+      "save_as": "ice_1",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017
+    },
+    {
+      "action": "wait",
+      "label": "Another second",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: and again in the next second",
+      "relative_to": "ice_1",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017,
+      "min": 4
+    },
+    {
+      "action": "snapshot",
+      "actor": "p1",
+      "save_as": "ice_2",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017
+    },
+    {
+      "action": "wait",
+      "label": "Another second",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: and again in the second after that",
+      "relative_to": "ice_2",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017,
+      "min": 4
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "CONTROL: the zones end after 8 seconds",
+      "metric": "dynamic_object_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "equals": 0,
+      "within_ms": 7000
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "DISCRIMINATING: the frost ring leaves with its zone",
+      "metric": "nearest_creature_distance",
+      "entry": 9426017,
+      "radius": 60,
+      "equals": -1,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "To the end of the 8-second pause",
+      "ms": 7400
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "DISCRIMINATING: no Blizzard is down at the end of the pause",
+      "metric": "dynamic_object_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: no new Blizzard is cast during the pause",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426016,
+      "relative_to": "first_round",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "DISCRIMINATING: the next Blizzards land right after the pause",
+      "metric": "dynamic_object_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "min": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the rounds start 16 seconds apart",
+      "metric": "timeline_interval_max_ms",
+      "event": "cast",
+      "spell": 9426016,
+      "min": 15900,
+      "max": 16500
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "DISCRIMINATING: never more than four zones at once",
+      "metric": "dynamic_object_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "max": 4
+    }
+  ]
+}

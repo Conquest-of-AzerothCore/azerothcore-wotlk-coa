@@ -25,12 +25,14 @@ class aura_ascension_templar_event : public AuraScript
         SpellInfo const* info = event.GetSpellInfo();
         bool outgoing = event.GetActor() == player;
         uint32 damage = event.GetDamageInfo() ? event.GetDamageInfo()->GetDamage() : 0;
-        bool heal = event.GetHealInfo() && event.GetHealInfo()->GetEffectiveHeal();
+        bool anyHeal = event.GetHealInfo() && event.GetHealInfo()->GetHeal();
+        bool effectiveHeal = event.GetHealInfo() && event.GetHealInfo()->GetEffectiveHeal();
         bool periodic = event.GetTypeMask() & (PROC_FLAG_DONE_PERIODIC | PROC_FLAG_TAKEN_PERIODIC);
         bool crit = event.GetHitMask() & PROC_HIT_CRITICAL;
         bool melee = event.GetTypeMask() & (PROC_FLAG_DONE_MELEE_AUTO_ATTACK | PROC_FLAG_DONE_SPELL_MELEE_DMG_CLASS);
         uint32 id = GetId();
-        bool const legacyHeal = (id == 680397 && heal) || (id == 705298 && info && info->Id == 707302);
+        bool const legacyHeal = ((id == 680397 || id == 801457) && anyHeal) ||
+                                (id == 705298 && effectiveHeal && info && info->Id == 707302);
         bool const consecratedZealotry = (id == 801441 || (id >= 803890 && id <= 803893)) && info && info->Id == 801450;
         if (State(player).event && !legacyHeal && !consecratedZealotry)
             return false;
@@ -61,7 +63,7 @@ class aura_ascension_templar_event : public AuraScript
                    (id == 520007 || roll_chance_f(chance));
         }
         case 704116:
-            return damage && crit && (Named(info, 801443) || Named(info, 801446));
+            return damage && crit && (Named(info, 801443) || Named(info, 801446) || (info && info->Id == 500689));
         case 706385:
             return damage && periodic && Named(info, 804906);
         case 707391:
@@ -69,13 +71,14 @@ class aura_ascension_templar_event : public AuraScript
         case 560648:
             return damage && melee && !periodic;
         case 680397:
-            return heal && (event.GetTypeMask() & DONE_HIT_PROC_FLAG_MASK) &&
+            return anyHeal && (event.GetTypeMask() & DONE_HIT_PROC_FLAG_MASK) &&
                    !State(player).cooldowns.HasTimeUntilEvent(id);
         case 705298:
-            return heal && event.GetActionTarget() == player && (event.GetTypeMask() & DONE_HIT_PROC_FLAG_MASK) &&
+            return effectiveHeal && event.GetActionTarget() == player &&
+                   (event.GetTypeMask() & DONE_HIT_PROC_FLAG_MASK) &&
                    !State(player).cooldowns.HasTimeUntilEvent(id);
         case 801457:
-            return heal && event.GetActionTarget() != player && player->IsInRaidWith(event.GetActionTarget());
+            return anyHeal && event.GetActionTarget() != player && player->IsInRaidWith(event.GetActionTarget());
         case 803158:
             return damage && melee && !periodic;
         case 706325:
@@ -98,9 +101,12 @@ class aura_ascension_templar_event : public AuraScript
         case 803893:
         case 801463:
         case 801466:
+            return damage && !periodic && (Ability(info) || consecratedZealotry);
         case 804932:
         case 806516:
-            return damage && !periodic && (Ability(info) || consecratedZealotry);
+            return !periodic && Ability(info) &&
+                   (damage || ((Named(info, 804906) || Named(info, 803872)) &&
+                               (event.GetHitMask() & (PROC_HIT_NORMAL | PROC_HIT_CRITICAL))));
         default:
             return false;
         }
@@ -188,8 +194,13 @@ class aura_ascension_templar_event : public AuraScript
         case 806353: {
             uint32 stacks = GetStackAmount();
             GetAura()->Remove();
-            for (uint32 i = 0; i < stacks; ++i)
+            if (stacks)
+            {
+                uint32 prev = State(player).mendingWardStacks;
+                State(player).mendingWardStacks = stacks;
                 Cast(player, player, 806352);
+                State(player).mendingWardStacks = prev;
+            }
             break;
         }
         case 801441:
@@ -210,8 +221,6 @@ class aura_ascension_templar_event : public AuraScript
                 Cast(player, player, 807648);
             break;
         case 806516:
-            if (Aura* aura = player->GetAura(805390))
-                aura->SetScriptValue(805390, std::max(0, aura->GetDuration()));
             Cast(player, player, 805390);
             break;
         default:

@@ -14,9 +14,15 @@
     "repeatedly to make the false-failure probability negligible (spell_cast_count is used rather than",
     "spell_proc_count because PreventDefaultAction() in the script means the native proc-cast-count never",
     "attributes the cast to the aura, per the gameplay-test README's own guidance for that case).",
-    "#16020: when the real 180s cooldown is already running, the triggered cast still restarts the client's",
-    "local 180s swipe, so the proc must resend the remaining server cooldown with SMSG_SPELL_COOLDOWN;",
-    "the last packet for 680421 therefore carries less than the full 180000 ms."
+    "#16020: when the real 180s cooldown is already running, the client's SpellHistory appends a fresh",
+    "180s entry from SMSG_SPELL_GO and takes the latest end time across entries, so SMSG_SPELL_COOLDOWN",
+    "alone cannot shorten it. The proc must emit SMSG_CLEAR_COOLDOWN (478) after SMSG_SPELL_GO without",
+    "removing the server cooldown and immediately follow with SMSG_SPELL_COOLDOWN carrying the real",
+    "server remainder. After a 5s wait, client_cooldown_clears increments, client_cooldown_ready equals 1",
+    "(proving the clear came after the proc's SMSG_SPELL_GO), and spell_cooldown_packet_ms stays between",
+    "1 and 176000 ms while server cooldown_ms keeps ticking down.",
+    "The harness client model ignores SMSG_SPELL_COOLDOWN, so the replacement packet's order after",
+    "SMSG_CLEAR_COOLDOWN is not observed separately; the server sends it directly after the clear."
   ],
   "timeout_ms": 480000,
   "players": [
@@ -2015,6 +2021,32 @@
       "equals": 0
     },
     {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "server_packets",
+      "opcode": 478,
+      "row": 680421,
+      "save_as": "clear_before_real_cd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "client_cooldown_clears",
+      "spell": 680421,
+      "save_as": "client_clears_before_real_cd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "cooldown_ms",
+      "spell": 680421,
+      "save_as": "cooldown_before_real_cd"
+    },
+    {
       "action": "snapshot",
       "actor": "primalist",
       "metric": "spell_cast_count",
@@ -3824,6 +3856,10 @@
       "target": "target"
     },
     {
+      "action": "wait",
+      "ms": 500
+    },
+    {
       "action": "assert",
       "label": "DISCRIMINATING: Mountain Avatar procs again while the real cooldown is active (106 attempts, ~0.4% false-failure chance)",
       "actor": "primalist",
@@ -3842,12 +3878,48 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING (#16020): the proc resends the remaining real cooldown instead of leaving the client's restarted 180s swipe",
+      "label": "DISCRIMINATING (#16020): the server cooldown keeps ticking down and is not reset to 180s",
+      "actor": "primalist",
+      "metric": "cooldown_ms",
+      "spell": 680421,
+      "relative_to": "cooldown_before_real_cd",
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#16020): the proc emits SMSG_CLEAR_COOLDOWN for 680421 during the active real cooldown",
+      "actor": "primalist",
+      "metric": "server_packets",
+      "opcode": 478,
+      "row": 680421,
+      "relative_to": "clear_before_real_cd",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#16020): the clear lands on the active client cooldown timer",
+      "actor": "primalist",
+      "metric": "client_cooldown_clears",
+      "spell": 680421,
+      "relative_to": "client_clears_before_real_cd",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#16020): the clear follows the proc's SMSG_SPELL_GO",
+      "actor": "primalist",
+      "metric": "client_cooldown_ready",
+      "spell": 680421,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#16020): SMSG_SPELL_COOLDOWN resends the reduced real server remainder after the 5s wait",
       "actor": "primalist",
       "metric": "spell_cooldown_packet_ms",
       "spell": 680421,
       "min": 1,
-      "max": 179999
+      "max": 176000
     }
   ]
 }

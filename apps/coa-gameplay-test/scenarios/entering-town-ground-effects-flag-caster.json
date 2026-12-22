@@ -1,0 +1,362 @@
+{
+  "schema": 1,
+  "name": "Entering Town: a ground effect that hits a flagged player flags its unflagged caster",
+  "contract": [
+    "The PR author's ruling (2026-12-21): an unflagged War Mode or High-Risk player's area spells hit PvP",
+    "flagged players, and the hit flags the attacker again, so the player who is hit can fight back. A ground",
+    "effect can be cast before anyone is there. Blizzard 10 hits with the triggered area spell 42208, which",
+    "flags its caster like any spell hit. Consecration 26573 damages through an aura on the ground, which flags",
+    "nobody by itself, so its caster could damage an invader who cannot attack back. Two level 60 War Mode",
+    "Humans in turn wait in Sentinel Hill until Entering Town 999119 unflags them and cast on empty ground,",
+    "which must flag nobody, also after 1.5 s of ticks. A PvE Mode Orc, flagged by the enemy town, then enters",
+    "the effect: it must take damage, the caster must be flagged and the Orc must be able to attack it. Both",
+    "casters have capped spell hit."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -10235.2,
+    "y": 1222.47,
+    "z": 43.6252,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "ground",
+      "race": 1,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "channel",
+      "race": 1,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "invader",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ground",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ground",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ground",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "ground",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "channel",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "channel",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "channel",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "channel",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "invader",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "invader",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "invader",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "invader",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "learn",
+      "actor": "ground",
+      "spell": 26573
+    },
+    {
+      "action": "learn",
+      "actor": "channel",
+      "spell": 10
+    },
+    {
+      "action": "teleport",
+      "label": "The Consecration caster enters Sentinel Hill",
+      "actor": "ground",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Entering Town unflags the Consecration caster",
+      "actor": "ground",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 9000
+    },
+    {
+      "action": "set_power",
+      "actor": "ground",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "label": "It casts Consecration on empty ground",
+      "actor": "ground",
+      "spell": 26573
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Consecration is on the ground",
+      "actor": "ground",
+      "metric": "dynamic_object",
+      "equals": 1,
+      "spell": 26573,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Let the ground effect tick with nobody in it",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and ticking on empty ground flags nobody",
+      "actor": "ground",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "label": "The PvE Mode Orc runs into it",
+      "actor": "invader",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the enemy town flags the Orc",
+      "actor": "invader",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Consecration damages the Orc",
+      "actor": "ground",
+      "metric": "spell_damage_count",
+      "spell": 26573,
+      "target": "invader",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and flags its caster",
+      "actor": "ground",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: so the Orc can fight back",
+      "actor": "invader",
+      "metric": "can_attack",
+      "equals": 1,
+      "target": "ground"
+    },
+    {
+      "action": "teleport",
+      "label": "The Orc leaves",
+      "actor": "invader",
+      "map": 0,
+      "x": -10235.2,
+      "y": 1222.47,
+      "z": 43.6252,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let Consecration end",
+      "ms": 8000
+    },
+    {
+      "action": "teleport",
+      "label": "Its caster leaves too",
+      "actor": "ground",
+      "map": 0,
+      "x": -10235.2,
+      "y": 1222.47,
+      "z": 43.6252,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "The Blizzard caster enters Sentinel Hill",
+      "actor": "channel",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Entering Town unflags the Blizzard caster",
+      "actor": "channel",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 9000
+    },
+    {
+      "action": "set_power",
+      "actor": "channel",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "label": "It casts Blizzard on empty ground",
+      "actor": "channel",
+      "spell": 10,
+      "destination": {
+        "x": -10624.5,
+        "y": 1096.66,
+        "z": 33.7641
+      }
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Blizzard is on the ground",
+      "actor": "channel",
+      "metric": "dynamic_object",
+      "equals": 1,
+      "spell": 10,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Let the ground effect tick with nobody in it",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and ticking on empty ground flags nobody",
+      "actor": "channel",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "label": "The PvE Mode Orc runs into it",
+      "actor": "invader",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the enemy town flags the Orc",
+      "actor": "invader",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Blizzard damages the Orc",
+      "actor": "channel",
+      "metric": "spell_damage_count",
+      "spell": 42208,
+      "target": "invader",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and flags its caster",
+      "actor": "channel",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: so the Orc can fight back",
+      "actor": "invader",
+      "metric": "can_attack",
+      "equals": 1,
+      "target": "channel"
+    },
+    {
+      "action": "teleport",
+      "label": "The Orc leaves",
+      "actor": "invader",
+      "map": 0,
+      "x": -10235.2,
+      "y": 1222.47,
+      "z": 43.6252,
+      "o": 0
+    }
+  ]
+}

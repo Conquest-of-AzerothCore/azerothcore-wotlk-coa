@@ -163,10 +163,12 @@ class aura_ascension_runemaster_air_engraving : public AuraScript
         PreventDefaultAction();
         uint64 const damage = uint64(eventInfo.GetDamageInfo()->GetDamage()) *
             std::clamp(ReplicaPercent(effect, eventInfo.GetActionTarget()), 0, 100) / 100;
-        if (damage)
+        int32 copied = int32(std::min<uint64>(damage, std::numeric_limits<int32>::max()));
+        if (Player* player = GetTarget()->ToPlayer())
+            player->ApplySpellMod(SPELL_ENGRAVING_AIR, SPELLMOD_DAMAGE, copied);
+        if (copied > 0)
             GetTarget()->CastCustomSpell(SPELL_ENGRAVING_AIR, SPELLVALUE_BASE_POINT0,
-                int32(std::min<uint64>(damage, std::numeric_limits<int32>::max())), eventInfo.GetActionTarget(),
-                TRIGGERED_FULL_MASK, nullptr, effect);
+                copied, eventInfo.GetActionTarget(), TRIGGERED_FULL_MASK, nullptr, effect);
     }
 
     void Register() override
@@ -539,10 +541,14 @@ public:
             if (info->Id == SPELL_ENGRAVING_ARCANE)
                 info->ProcFlags = PROC_FLAG_TAKEN_SPELL_NONE_DMG_CLASS_POS |
                     PROC_FLAG_TAKEN_SPELL_MAGIC_DMG_CLASS_POS | PROC_FLAG_TAKEN_PERIODIC;
+            if (info->Id == SPELL_LEYFROST_BUFF &&
+                info->Effects[EFFECT_0].IsAura(SPELL_AURA_ABILITY_IGNORE_AURASTATE))
+                info->Effects[EFFECT_0].SpellClassMask[2] |= 0x04000000;
             if (info->Id == SPELL_ICEBOUND_MOMENTUM_DAMAGE || info->Id == SPELL_WATER_ENGRAVING_FROST ||
                 info->Id == SPELL_ARCANE_ENGRAVING_DETONATION)
             {
                 info->AscensionInheritsResolvedAmount = true;
+                info->AscensionInheritsPowerScaling = true;
                 info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
                 if (info->Id != SPELL_ICEBOUND_MOMENTUM_DAMAGE)
                     info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;

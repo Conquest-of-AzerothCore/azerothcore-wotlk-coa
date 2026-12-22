@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "name": "Manastorm Zul'Farrak: the portal opens only after both Chief Ukorz and Ruuzlu die (#14713)",
+  "contract": [
+    "#14713: the Zul'Farrak stage asks to defeat 'Chief Ukorz Sandscalp & Ruuzlu' (DungeonEncounter 600), but the portal",
+    "opened as soon as Ukorz (7267) died, with Ruuzlu (7797) alive. Expected: the second kill of the pair completes the",
+    "floor, in either order. The first player kills Ukorz first: no completion while Ruuzlu lives, then Ruuzlu's death",
+    "completes the floor. The second player kills Ruuzlu first: no completion, then Ukorz's death completes it.",
+    "Segment 696 is the normal stage; the endgame segment 695 uses the same check."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "ukorzfirst",
+      "race": 5,
+      "class": 23,
+      "level": 60,
+      "security": 3
+    },
+    {
+      "id": "ruuzlufirst",
+      "race": 5,
+      "class": 23,
+      "level": 60,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "command",
+      "actor": "ukorzfirst",
+      "command": ".cheat god on"
+    },
+    {
+      "action": "command",
+      "actor": "ukorzfirst",
+      "command": ".manastorm segment test 696"
+    },
+    {
+      "action": "assert",
+      "label": "ukorzfirst entered the private Ukorz stage",
+      "actor": "ukorzfirst",
+      "metric": "private_instance",
+      "within_ms": 10000,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let a failed bootstrap end the run",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The Ukorz stage did not end at the bootstrap",
+      "actor": "ukorzfirst",
+      "metric": "private_instance",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "ukorzfirst",
+      "metric": "map_id",
+      "equals": 209
+    },
+    {
+      "action": "set_phase",
+      "label": "Match the native phase 1 Manastorm room so the bosses are visible to this lane",
+      "actor": "ukorzfirst",
+      "value": 1
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "ukorzfirst",
+      "guid": 37996
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player left the entrance protection",
+      "actor": "ukorzfirst",
+      "metric": "aura",
+      "spell": 93307,
+      "within_ms": 3000,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ukorz is here",
+      "actor": "ukorzfirst",
+      "metric": "nearest_creature_distance",
+      "entry": 7267,
+      "min": 0,
+      "max": 30,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ruuzlu is here",
+      "actor": "ukorzfirst",
+      "metric": "nearest_creature_distance",
+      "entry": 7797,
+      "min": 0,
+      "max": 30,
+      "within_ms": 3000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ukorzfirst",
+      "entry": 7267,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "label": "Longer than the asynchronous completion takes",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ukorz is dead",
+      "actor": "ukorzfirst",
+      "metric": "map_creature_count",
+      "entry": 7267,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ruuzlu is alive",
+      "actor": "ukorzfirst",
+      "metric": "map_creature_count",
+      "entry": 7797,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Ukorz's death alone does not complete the floor",
+      "actor": "ukorzfirst",
+      "metric": "system_message_contains",
+      "text": "Manastorm: objective complete.",
+      "equals": 0
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ukorzfirst",
+      "entry": 7797,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Ruuzlu's death completes the floor",
+      "actor": "ukorzfirst",
+      "metric": "system_message_contains",
+      "text": "Manastorm: objective complete.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "command",
+      "actor": "ruuzlufirst",
+      "command": ".cheat god on"
+    },
+    {
+      "action": "command",
+      "actor": "ruuzlufirst",
+      "command": ".manastorm segment test 696"
+    },
+    {
+      "action": "assert",
+      "label": "ruuzlufirst entered the private Ukorz stage",
+      "actor": "ruuzlufirst",
+      "metric": "private_instance",
+      "within_ms": 10000,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let a failed bootstrap end the run",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The Ukorz stage did not end at the bootstrap",
+      "actor": "ruuzlufirst",
+      "metric": "private_instance",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "ruuzlufirst",
+      "metric": "map_id",
+      "equals": 209
+    },
+    {
+      "action": "set_phase",
+      "label": "Match the native phase 1 Manastorm room so the bosses are visible to this lane",
+      "actor": "ruuzlufirst",
+      "value": 1
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "ruuzlufirst",
+      "guid": 37996
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player left the entrance protection",
+      "actor": "ruuzlufirst",
+      "metric": "aura",
+      "spell": 93307,
+      "within_ms": 3000,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ukorz is here",
+      "actor": "ruuzlufirst",
+      "metric": "nearest_creature_distance",
+      "entry": 7267,
+      "min": 0,
+      "max": 30,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ruuzlu is here",
+      "actor": "ruuzlufirst",
+      "metric": "nearest_creature_distance",
+      "entry": 7797,
+      "min": 0,
+      "max": 30,
+      "within_ms": 3000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ruuzlufirst",
+      "entry": 7797,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "label": "Longer than the asynchronous completion takes",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ruuzlu is dead",
+      "actor": "ruuzlufirst",
+      "metric": "map_creature_count",
+      "entry": 7797,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ukorz is alive",
+      "actor": "ruuzlufirst",
+      "metric": "map_creature_count",
+      "entry": 7267,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Ruuzlu's death alone does not complete the floor",
+      "actor": "ruuzlufirst",
+      "metric": "system_message_contains",
+      "text": "Manastorm: objective complete.",
+      "equals": 0
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ruuzlufirst",
+      "entry": 7267,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Ukorz's death completes the floor",
+      "actor": "ruuzlufirst",
+      "metric": "system_message_contains",
+      "text": "Manastorm: objective complete.",
+      "equals": 1,
+      "within_ms": 5000
+    }
+  ]
+}

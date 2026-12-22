@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionFelsworn.h"
+#include "AscensionPvEInstance.h"
 #include "GameObject.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -179,6 +180,8 @@ class felsworn_casts : public AllSpellScript
             spell->SetScriptValue(560087, State(player).spenderCrit);
         if (Triggered(spell))
             return;
+        if (info->Id == 805235)
+            State(player).activeWhispers = spell;
         if (info->Id == 804216)
         {
             spell->SetScriptValue(800058, Fury(player));
@@ -208,6 +211,9 @@ class felsworn_casts : public AllSpellScript
         AddVictimAttackPower(spell, target, hit);
         Player* player = Owner(spell->GetCaster());
         SpellInfo const* info = spell->GetSpellInfo();
+        if (player && target && info->Id == 805235 && !Triggered(spell) && hit.missCondition == SPELL_MISS_NONE &&
+            AscensionPvE::IsPvEInstanceNpcTarget(player, target))
+            Cast(player, target, 32747);
         if (!player || !target || hit.damage <= 0 || hit.missCondition != SPELL_MISS_NONE || Derived(info))
             return;
         if (Direct(info))
@@ -225,21 +231,30 @@ class felsworn_casts : public AllSpellScript
             !info->HasAttribute(SPELL_ATTR2_CANT_CRIT))
             hit.crit = true;
         float factor = 1;
-        if (info->Id == 803715 && player->HasAura(805236) && spell->GetScriptValue(804216) && hit.crit)
-            factor *= 1.0f + Amount(807427) / 100.0f * std::min<uint64>(10, spell->GetScriptValue(800206));
-        if (Named(info, 801312))
-        {
-            uint32 index = 0;
-            for (auto const& row : *spell->GetUniqueTargetInfo())
+        if (info->Id == 803715 && player->HasAura(805236) && hit.crit)
+            if (SpellInfo const* folly = sSpellMgr->GetSpellInfo(807427))
             {
-                if (row.targetGUID == target->GetGUID())
-                    break;
-                if (row.effectMask & 1)
-                    ++index;
+                uint64 const steps = std::min<uint64>(10, spell->GetScriptValue(800206));
+                uint64 const stacks = std::min<uint64>(folly->StackAmount, steps * folly->StackAmount / 10);
+                factor *= 1.0f + folly->Effects[EFFECT_0].CalcValue() / 100.0f * float(stacks);
             }
-            factor *= std::max(.20f, 1.0f - .10f * index);
+        float damageFactor = factor;
+        if (info->Id == 712399)
+        {
+            uint32 count = 0;
+            for (auto const& row : *spell->GetUniqueTargetInfo())
+                if (row.effectMask & 1)
+                    ++count;
+            if (count > 1)
+            {
+                uint32 const total = uint32(spell->GetUniqueTargetInfo()->size());
+                damageFactor = total > 10
+                                   ? (count == total ? factor / 10.0f : factor * float(total) / (10.0f * float(count)))
+                                   : factor / float(count);
+                factor /= float(count);
+            }
         }
-        hit.damage = int32(hit.damage * factor);
+        hit.damage = int32(hit.damage * damageFactor);
         hit.damageBeforeTakenMods = int32(hit.damageBeforeTakenMods * factor);
     }
     void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* info, bool) override
@@ -269,6 +284,12 @@ class felsworn_casts : public AllSpellScript
             State(player).spenderCrit = uint32(previous - 1);
         if (uint32 refund = spell->GetScriptValue(800355))
             player->EnergizeBySpell(player, 800355, refund, POWER_ENERGY);
+        if (info->Id == 805235)
+        {
+            State(player).activeWhispers = nullptr;
+            if (spell->GetScriptValue(805235))
+                AscensionPvE::CapSpellCooldown(player, 805235, 25000);
+        }
         if (Spender(info) || info->Id == 804216)
         {
             talent(807431, 521234);
@@ -428,8 +449,15 @@ class felsworn_casts : public AllSpellScript
     }
     void OnSpellSuccessfulInterrupt(Spell* spell, Unit* target) override
     {
-        if (Player* player = Owner(spell->GetCaster()); player && spell->GetSpellInfo()->Id == 800203)
+        Player* player = Owner(spell->GetCaster());
+        if (!player)
+            return;
+        uint32 const id = spell->GetSpellInfo()->Id;
+        if (id == 800203)
             Cast(player, target, 804809);
+        else if (id == 32747 && !spell->GetTriggeredByAuraSpellInfo() && State(player).activeWhispers &&
+                 AscensionPvE::IsPvEInstanceNpcTarget(player, target))
+            State(player).activeWhispers->SetScriptValue(805235, 1);
     }
     void OnSpellSuccessfulSteal(Spell* spell, Unit* target, uint32) override
     {
@@ -463,18 +491,22 @@ class spell_ascension_felsworn_ability : public SpellScript
             uint32 map = player->GetMapId();
             uint32 phase = player->GetPhaseMask();
             uint32 bonus = uint32(GetSpell()->GetScriptValue(560087));
-            for (uint32 index = 0; index < 3; ++index)
-            {
-                float const distance = 4.0f + 7.0f * index;
+            auto place = [player](float distance) {
                 Position position = player->GetPosition();
                 if (player->IsInWater())
                 {
                     position.RelocateOffset(Position(distance, 0, 0, 0));
                     Acore::NormalizeMapCoord(position.m_positionX);
                     Acore::NormalizeMapCoord(position.m_positionY);
+                    return position;
                 }
-                else
-                    position = player->GetNearPosition(distance, 0);
+                return player->GetNearPosition(distance, 0);
+            };
+            Position const patch = place(6.2f);
+            player->CastSpell(patch.GetPositionX(), patch.GetPositionY(), patch.GetPositionZ(), 556503, true);
+            for (uint32 index = 0; index < 3; ++index)
+            {
+                Position const position = place(2.2f + 4.0f * index);
                 State(player).scheduler.Schedule(
                     Milliseconds(index * 300), [guid, position, map, phase, bonus](TaskContext) {
                         Player* player = ObjectAccessor::FindPlayer(guid);
@@ -486,8 +518,6 @@ class spell_ascension_felsworn_ability : public SpellScript
                             player->CastSpell(position.GetPositionX(), position.GetPositionY(), position.GetPositionZ(),
                                               712399, true);
                             State(player).spenderCrit = previous;
-                            player->CastSpell(position.GetPositionX(), position.GetPositionY(), position.GetPositionZ(),
-                                              556503, true);
                         }
                     });
             }

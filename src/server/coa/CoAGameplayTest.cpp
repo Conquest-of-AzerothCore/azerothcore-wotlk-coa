@@ -9,6 +9,7 @@
 #include "ArenaTeam.h"
 #include "ArenaTeamMgr.h"
 #include "AscensionBattlegroundCatchUp.h"
+#include "AscensionWorldBossLoot.h"
 #include "AscensionBattlegroundCombat.h"
 #include "AscensionCacheRewards.h"
 #include "AscensionClassTuningConfig.h"
@@ -725,6 +726,94 @@ private:
     }
 
     std::map<ServerConfigs, bool> _original;
+};
+
+class CreatureLootRows
+{
+public:
+    explicit CreatureLootRows(boost::property_tree::ptree const& rows)
+    {
+        for (auto const& [key, row] : rows)
+        {
+            uint32 const entry = row.get<uint32>("entry");
+            uint32 const item = row.get<uint32>("item");
+            Require(sObjectMgr->GetItemTemplate(item), "Unknown loot row item");
+            Require(!WorldDatabase.Query("SELECT 1 FROM `creature_loot_template` WHERE `Entry` = {} AND `Item` = {}",
+                entry, item), "The loot row already exists");
+            _rows.emplace_back(entry, item);
+        }
+        try
+        {
+            WorldDatabaseTransaction trans = WorldDatabase.BeginTransaction();
+            for (auto const& [entry, item] : _rows)
+                trans->Append("INSERT INTO `creature_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, "
+                    "`QuestRequired`, `LootMode`, `GroupId`, `MinCount`, `MaxCount`) "
+                    "VALUES ({}, {}, 0, 100, 0, 1, 0, 1, 1)", entry, item);
+            WorldDatabase.DirectCommitTransaction(trans);
+            for (auto const& [entry, item] : _rows)
+                Require(bool(WorldDatabase.Query("SELECT 1 FROM `creature_loot_template` "
+                    "WHERE `Entry` = {} AND `Item` = {}", entry, item)), "The loot row was not written");
+            Reload();
+        }
+        catch (...)
+        {
+            Remove();
+            throw;
+        }
+    }
+
+    CreatureLootRows(CreatureLootRows const&) = delete;
+    CreatureLootRows& operator=(CreatureLootRows const&) = delete;
+
+    ~CreatureLootRows()
+    {
+        Remove();
+        try
+        {
+            Reload();
+        }
+        catch (std::exception const& error)
+        {
+            LOG_ERROR("coa.gameplay_test", "Could not restore creature loot: {}", error.what());
+        }
+    }
+
+private:
+    void Remove()
+    {
+        for (auto const& [entry, item] : _rows)
+            WorldDatabase.DirectExecute("DELETE FROM `creature_loot_template` WHERE `Entry` = {} AND `Item` = {}",
+                entry, item);
+    }
+
+    static void Reload()
+    {
+        std::string output;
+        Require(RunConsoleCommand("reload creature_loot_template", output),
+            "Could not reload creature loot");
+    }
+
+    std::vector<std::pair<uint32, uint32>> _rows;
+};
+
+class ClassModelConfig
+{
+public:
+    explicit ClassModelConfig(std::string model)
+        : _original(AscensionWorldBossLoot::SetClassModelOverride(std::move(model)))
+    {
+    }
+
+    ClassModelConfig(ClassModelConfig const&) = delete;
+    ClassModelConfig& operator=(ClassModelConfig const&) = delete;
+
+    ~ClassModelConfig()
+    {
+        AscensionWorldBossLoot::SetClassModelOverride(_original);
+    }
+
+private:
+    std::string _original;
 };
 
 class ChatLogConfig
@@ -1699,6 +1788,7 @@ struct Actor
     std::map<uint32, uint32> clientAttributes;
     std::map<uint32, uint32> clientSpellTargets;
     std::map<uint32, int32> spellStartUnitTarget;
+    std::map<uint32, int64> spellStartMechanicImmunity;
     std::map<uint32, uint32> questQueryFlags;
     std::map<uint32, uint32> questQueryFirstChoiceItem;
     std::map<uint32, std::string> questQueryResponse;
@@ -1790,7 +1880,11 @@ void ObserveSpellStartTarget(Actor& actor, WorldPacket const& packet)
     start >> itemOrCaster.ReadAsPacked() >> caster.ReadAsPacked();
     start.read_skip<uint8>();
     start >> spell;
-    start.read_skip<uint32>();
+    uint32 castFlags;
+    start >> castFlags;
+    actor.spellStartMechanicImmunity[spell] = -1;
+    if ((castFlags & CAST_FLAG_IMMUNITY) && !(castFlags & CAST_FLAG_UNKNOWN_23) && packet.size() >= 8)
+        actor.spellStartMechanicImmunity[spell] = packet.read<uint32>(packet.size() - 4);
     start.read_skip<int32>();
     start >> targetMask;
     ObjectGuid target;
@@ -2085,7 +2179,7 @@ void ObserveExtensionPacket(Actor& actor, WorldPacket const& packet)
         packet.GetOpcode() != SMSG_AUCTION_LIST_RESULT && packet.GetOpcode() != SMSG_SPELLLOGEXECUTE &&
         packet.GetOpcode() != SMSG_LOOT_START_ROLL && packet.GetOpcode() != SMSG_LOOT_ROLL &&
         packet.GetOpcode() != SMSG_GUILD_BANK_LIST && packet.GetOpcode() != SMSG_TAXINODE_STATUS &&
-        packet.GetOpcode() != SMSG_LFG_PLAYER_REWARD)
+        packet.GetOpcode() != SMSG_LFG_PLAYER_REWARD && packet.GetOpcode() != SMSG_SEND_UNLEARN_SPELLS)
         return;
 
     ++actor.extensionPackets[packet.GetOpcode()];
@@ -3012,6 +3106,10 @@ public:
         }
         if (auto twoSide = _scenario.get_child_optional("two_side"))
             _twoSide.emplace(*twoSide);
+        if (auto classModel = _scenario.get_optional<std::string>("class_model"))
+            _classModel.emplace(*classModel);
+        if (auto lootRows = _scenario.get_child_optional("creature_loot_rows"))
+            _creatureLootRows.emplace(*lootRows);
         if (_scenario.get<bool>("chat_log", false))
         {
             auto const maxPending = _scenario.get_optional<uint32>("chat_log_max_pending");
@@ -3405,6 +3503,7 @@ public:
 
     bool Dismiss(bool leaveGroups)
     {
+        _creatureLootRows.reset();
         if (EncounterActive())
         {
             TimelineRecorder::End();
@@ -4355,8 +4454,11 @@ private:
         return nullptr;
     }
 
-    WorldObject* GetQuestGiver(Player* player, Tree const& step)
+    Object* GetQuestGiver(Player* player, Tree const& step)
     {
+        if (auto const item = step.get_optional<uint32>("item"))
+            return player->GetItemByEntry(*item);
+
         if (auto const entry = step.get_optional<uint32>("gameobject"))
         {
             std::list<GameObject*> objects;
@@ -4993,6 +5095,16 @@ private:
             Actor& actor = _actors.at(step.get<std::string>("actor"));
             auto itr = actor.spellStartUnitTarget.find(step.get<uint32>("spell"));
             return itr == actor.spellStartUnitTarget.end() ? -1 : itr->second;
+        }
+        if (metric == "spell_start_mechanic_immune")
+        {
+            Actor& actor = _actors.at(step.get<std::string>("actor"));
+            auto itr = actor.spellStartMechanicImmunity.find(step.get<uint32>("spell"));
+            if (itr == actor.spellStartMechanicImmunity.end())
+                return -1;
+            if (itr->second < 0)
+                return 0;
+            return (itr->second & step.get<uint32>("mask")) != 0;
         }
         if (metric == "client_spell_targets")
         {
@@ -7125,7 +7237,7 @@ private:
         if (metric == "permanent_instance_bind")
         {
             InstancePlayerBind const* bind = sInstanceSaveMgr->PlayerGetBoundInstance(player->GetGUID(),
-                step.get<uint32>("id"), RAID_DIFFICULTY_10MAN_NORMAL);
+                step.get<uint32>("id"), Difficulty(step.get<uint32>("difficulty", RAID_DIFFICULTY_10MAN_NORMAL)));
             return bind && bind->perm;
         }
         if (metric == "instance_binds_listed")
@@ -8280,8 +8392,10 @@ private:
             {
                 uint32 cache = step.get<uint32>("cache");
                 std::string table = step.get<std::string>("table", "prestigious");
-                Require(table == "callboard" || table == "prestigious" || table == "loot",
+                Require(table == "callboard" || table == "prestigious" || table == "loot" || table == "fire_lord",
                     "Unknown cache reward table");
+                Require(table != "fire_lord" || cache == 2400040,
+                    "The fire_lord table holds Cache of the Fire Lord only");
                 uint32 const reference = step.get<uint32>("reference", 0);
                 std::string key = table + ":" + std::to_string(cache) + ":" + std::to_string(reference);
                 auto found = pools.find(key);
@@ -8292,6 +8406,8 @@ private:
                     std::string query = reference
                         ? "SELECT `Item` FROM `reference_loot_template` WHERE `Reference` = 0 AND `Entry` = " +
                             std::to_string(reference)
+                        : table == "fire_lord"
+                        ? std::string("SELECT `ItemEntry` FROM `coa_mc_fire_lord_cache_pool`")
                         : table == "loot"
                         ? "SELECT `Item` FROM `item_loot_template` WHERE `Reference` = 0 AND `Entry` = " + entry +
                             " UNION SELECT `r`.`Item` FROM `reference_loot_template` `r` JOIN `item_loot_template` `i`"
@@ -9825,6 +9941,15 @@ private:
             record.put("cast_result", uint32(player->CastSpell(target, spell, TRIGGERED_FULL_MASK)));
             return;
         }
+        if (action == "instance_lock_response")
+        {
+            WorldPacket packet(CMSG_INSTANCE_LOCK_RESPONSE, 1);
+            packet << uint8(step.get<bool>("accept") ? 1 : 0);
+            WorldPackets::Instance::InstanceLockResponse request(std::move(packet));
+            request.Read();
+            player->GetSession()->HandleInstanceLockResponse(request);
+            return;
+        }
         if (action == "set_moving")
         {
             std::string const direction = step.get<std::string>("flag", "forward");
@@ -11348,7 +11473,7 @@ private:
             uint32 quest = step.get<uint32>("quest");
             Require(sObjectMgr->GetQuestTemplate(quest) != nullptr, "Unknown quest");
 
-            WorldObject* giver = GetQuestGiver(player, step);
+            Object* giver = GetQuestGiver(player, step);
             Require(giver != nullptr, "No giver of that entry is within reach of the player");
 
             if (action == "quest_turn_in")
@@ -11560,6 +11685,8 @@ private:
     std::optional<PtrCharacterCopy::TestOverride> _ptrCharacterCopy;
     std::optional<AscensionVanityOwnership::TestOverride> _vanityOwnership;
     std::optional<TwoSideConfig> _twoSide;
+    std::optional<ClassModelConfig> _classModel;
+    std::optional<CreatureLootRows> _creatureLootRows;
     std::optional<ChatLogConfig> _chatLog;
     std::optional<AscensionPingConfig::TestOverride> _pingConfig;
     std::optional<BattlegroundKillXpConfig> _battlegroundKillXp;

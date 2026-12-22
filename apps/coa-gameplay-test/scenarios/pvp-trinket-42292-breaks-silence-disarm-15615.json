@@ -1,0 +1,304 @@
+{
+  "schema": 1,
+  "name": "Insignias on PvP Trinket 42292 remove silences and disarms (#15615)",
+  "contract": [
+    "PvP Trinket 42292: 'Removes all movement impairing effects, disarms, silences and all effects which cause loss of",
+    "control of your character.' It is the same text as 1142292, which #14752 repaired, but 42292 kept the stock mask",
+    "without the silence (9) and disarm (3) mechanics. Most Insignias use it: 1118863, the level 58 ones such as 18854",
+    "and the Inherited Insignias (#15611, a Templar's Interdict 560116). Expected: once the 30 s equip cooldown has",
+    "passed, using one removes Silence 15487, Interdict 560116 and Disarm 676."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8771.9,
+    "y": 412.5,
+    "z": 103.921,
+    "o": 1.57
+  },
+  "players": [
+    {
+      "id": "human",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "veteran",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "orc",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "add_item",
+      "actor": "human",
+      "item": 1118863
+    },
+    {
+      "action": "equip",
+      "actor": "human",
+      "item": 1118863,
+      "slot": 12
+    },
+    {
+      "action": "add_item",
+      "actor": "veteran",
+      "item": 18854
+    },
+    {
+      "action": "equip",
+      "actor": "veteran",
+      "item": 18854,
+      "slot": 12
+    },
+    {
+      "action": "add_item",
+      "actor": "orc",
+      "item": 44097
+    },
+    {
+      "action": "equip",
+      "actor": "orc",
+      "item": 44097,
+      "slot": 12
+    },
+    {
+      "action": "wait",
+      "label": "Equip cooldown",
+      "ms": 30500
+    },
+    {
+      "action": "set_aura",
+      "actor": "human",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: human carries 15487",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "human",
+      "spell": 676,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: human carries 676",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 676,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "human",
+      "spell": 560116,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: human carries 560116",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 560116,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "veteran",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: veteran carries 15487",
+      "actor": "veteran",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "veteran",
+      "spell": 676,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: veteran carries 676",
+      "actor": "veteran",
+      "metric": "aura",
+      "spell": 676,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "veteran",
+      "spell": 560116,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: veteran carries 560116",
+      "actor": "veteran",
+      "metric": "aura",
+      "spell": 560116,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "orc",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: orc carries 15487",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "orc",
+      "spell": 676,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: orc carries 676",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 676,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "orc",
+      "spell": 560116,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: orc carries 560116",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 560116,
+      "equals": 1
+    },
+    {
+      "action": "use_item",
+      "actor": "human",
+      "item": 1118863,
+      "spell": 42292
+    },
+    {
+      "action": "use_item",
+      "actor": "veteran",
+      "item": 18854,
+      "spell": 42292
+    },
+    {
+      "action": "use_item",
+      "actor": "orc",
+      "item": 44097,
+      "spell": 42292
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Insignia of the Alliance 1118863 removes Silence",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Insignia of the Alliance 1118863 removes Interdict",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 560116,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Insignia of the Alliance 1118863 removes Disarm",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 676,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the level 58 Insignia of the Alliance 18854 removes Silence",
+      "actor": "veteran",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the level 58 Insignia of the Alliance 18854 removes Interdict",
+      "actor": "veteran",
+      "metric": "aura",
+      "spell": 560116,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the level 58 Insignia of the Alliance 18854 removes Disarm",
+      "actor": "veteran",
+      "metric": "aura",
+      "spell": 676,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Inherited Insignia of the Horde 44097 removes Silence",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Inherited Insignia of the Horde 44097 removes Interdict",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 560116,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Inherited Insignia of the Horde 44097 removes Disarm",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 676,
+      "equals": 0,
+      "within_ms": 1000
+    }
+  ]
+}

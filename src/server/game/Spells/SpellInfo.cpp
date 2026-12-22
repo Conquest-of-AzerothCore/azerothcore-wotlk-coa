@@ -1574,6 +1574,11 @@ bool SpellInfo::IsAffectedBySpellMod(SpellModifier const* mod) const
         mod->spellId == 805750 && mod->op == SPELLMOD_JUMP_TARGETS && mod->type == SPELLMOD_FLAT &&
         mod->mask == flag96(0, 0x40000, 0);
 
+    bool const airEngravingMods = Id == 653226 && SpellFamilyName == 38 && mod->type == SPELLMOD_PCT &&
+        ((mod->op == SPELLMOD_ALL_EFFECTS &&
+          (mod->spellId == 705543 || mod->spellId == 706525 || mod->spellId == 712859)) ||
+         (mod->op == SPELLMOD_DAMAGE && mod->spellId == 807379));
+
     bool const bloodFueledAbsorb = Id == 560361 && mod->spellId == 705416 && mod->op == SPELLMOD_EFFECT1 &&
         mod->type == SPELLMOD_PCT;
 
@@ -1582,9 +1587,16 @@ bool SpellInfo::IsAffectedBySpellMod(SpellModifier const* mod) const
     bool const bwonsamdisEdgeSplash = Id == 802712 && mod->spellId == 712435 && mod->op == SPELLMOD_DAMAGE &&
         mod->type == SPELLMOD_PCT;
 
+    // Pyroclasm's copied DoT ignores caster damage modifiers so consumed burns are not
+    // double-dipped, but Ember spender crit talents (Pyromaniac, Arsonist) still apply
+    // when Lighting the Fuse enables its periodic critical strikes.
+    bool const pyroclasmCritMods = Id == 520826 && SpellFamilyName == 30 &&
+        ((mod->spellId == 500166 && mod->op == SPELLMOD_CRITICAL_CHANCE && mod->type == SPELLMOD_FLAT) ||
+         (mod->spellId == 301286 && mod->op == SPELLMOD_CRIT_DAMAGE_BONUS && mod->type == SPELLMOD_PCT));
+
     // xinef: dont check duration mod
-    if (mod->op != SPELLMOD_DURATION && !bandageGunTargets && !windSurgeTargets &&
-        !bloodFueledAbsorb && !bwonsamdisEdgeSplash)
+    if (mod->op != SPELLMOD_DURATION && !bandageGunTargets && !windSurgeTargets && !airEngravingMods &&
+        !bloodFueledAbsorb && !bwonsamdisEdgeSplash && !pyroclasmCritMods)
         if (!IsAffectedBySpellMods())
             return false;
 
@@ -1646,6 +1658,7 @@ bool SpellInfo::IsAffectedBySpellMod(SpellModifier const* mod) const
             case 807299: return root == 500146;
             case 800601: return root == 800357;
             case 680639: return Id == 680700;
+            case 803492: return mod->op == SPELLMOD_JUMP_TARGETS ? (root == 805629 || Id == 805639) : Id == 805639;
             default: break;
         }
     }
@@ -2781,7 +2794,6 @@ void SpellInfo::_LoadImmunityInfo()
                 {
                     case 34471: // The Beast Within
                     case 19574: // Bestial Wrath
-                    case 42292: // PvP trinket
                     case 46227: // Medallion of Immunity
                     case 59752: // Every Man for Himself
                     case 53490: // Bullheaded
@@ -2792,7 +2804,8 @@ void SpellInfo::_LoadImmunityInfo()
                     case 208683: // Gladiator's Medallion
                         mechanicImmunityMask |= IMMUNE_TO_MOVEMENT_IMPAIRMENT_AND_LOSS_CONTROL_MASK;
                         break;
-                    case 1142292: // PvP Trinket (Ascension): its tooltip also names disarms and silences
+                    case 42292: // PvP Trinket: Ascension's tooltip also names disarms and silences
+                    case 1142292: // PvP Trinket (Ascension)
                         mechanicImmunityMask |= IMMUNE_TO_MOVEMENT_IMPAIRMENT_AND_LOSS_CONTROL_MASK |
                             (1ULL << MECHANIC_SILENCE) | (1ULL << MECHANIC_DISARM);
                         break;

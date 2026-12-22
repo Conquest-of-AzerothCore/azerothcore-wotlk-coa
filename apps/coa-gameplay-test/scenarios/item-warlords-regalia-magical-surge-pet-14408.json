@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "name": "Warlord's Regalia: a pet's spell does not spend its owner's Magical Surge (#14408)",
+  "contract": [
+    "#14408: the 6-piece bonus 954160 reads 'Reduces the cast time of your next direct damage spell by 20%', so only",
+    "the wearer's own cast may use Magical Surge 954172. A permanent pet's casts read its owner's spell modifiers. The",
+    "Stormbringer's Air Elemental (500941) casts Windpelt 806016, a 2 s SCHOOL_DAMAGE spell; without the caster check its",
+    "first cast takes the charge and starts the 15 s cooldown. The owner casts nothing."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "s",
+      "race": 1,
+      "class": 16,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "e",
+      "owner": "s",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 20
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn and level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "s",
+      "spell": 804019
+    },
+    {
+      "action": "cast",
+      "actor": "s",
+      "spell": 804019
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Air Elemental is out",
+      "actor": "s",
+      "metric": "pet_entry",
+      "equals": 500941,
+      "within_ms": 24000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Air Elemental knows Windpelt",
+      "actor": "s",
+      "metric": "pet_knows_spell",
+      "spell": 806016,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "s",
+      "spell": 9078
+    },
+    {
+      "action": "add_item",
+      "actor": "s",
+      "item": 862106
+    },
+    {
+      "action": "equip",
+      "actor": "s",
+      "item": 862106,
+      "slot": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "s",
+      "item": 862109
+    },
+    {
+      "action": "equip",
+      "actor": "s",
+      "item": 862109,
+      "slot": 2
+    },
+    {
+      "action": "add_item",
+      "actor": "s",
+      "item": 862108
+    },
+    {
+      "action": "equip",
+      "actor": "s",
+      "item": 862108,
+      "slot": 4
+    },
+    {
+      "action": "add_item",
+      "actor": "s",
+      "item": 862110
+    },
+    {
+      "action": "equip",
+      "actor": "s",
+      "item": 862110,
+      "slot": 6
+    },
+    {
+      "action": "add_item",
+      "actor": "s",
+      "item": 862107
+    },
+    {
+      "action": "equip",
+      "actor": "s",
+      "item": 862107,
+      "slot": 9
+    },
+    {
+      "action": "add_item",
+      "actor": "s",
+      "item": 862111
+    },
+    {
+      "action": "equip",
+      "actor": "s",
+      "item": 862111,
+      "slot": 7
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Magical Surge appears",
+      "actor": "s",
+      "metric": "aura",
+      "spell": 954172,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "pet_autocast",
+      "actor": "s",
+      "spell": 806016,
+      "enabled": true,
+      "label": "Windpelt on autocast"
+    },
+    {
+      "action": "attack",
+      "actor": "s",
+      "target": "e",
+      "pet": true,
+      "label": "Send the Air Elemental to attack"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Air Elemental lands two Windpelts",
+      "actor": "s",
+      "metric": "spell_damage_count",
+      "spell": 806016,
+      "pet": true,
+      "target": "e",
+      "min": 2,
+      "within_ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pet's casts left Magical Surge to its owner",
+      "actor": "s",
+      "metric": "aura",
+      "spell": 954172,
+      "equals": 1
+    }
+  ]
+}

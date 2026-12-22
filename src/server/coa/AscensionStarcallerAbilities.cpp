@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionBattlegroundCombat.h"
+#include "AscensionPvEInstance.h"
 #include "AscensionStarcaller.h"
 #include "AscensionStarcallerData.h"
 #include "ObjectAccessor.h"
@@ -148,10 +149,13 @@ void ExtraTargets(Player* player, Spell* spell, uint32 count)
                 break;
         }
 }
-void Warden(Player* player, Unit* target)
+void Warden(Player* player, Unit* target, AuraEffect const* triggeredByAura = nullptr)
 {
     if (player->HasAura(801128))
-        Cast(player, target, 805511);
+    {
+        if (target && target->IsAlive() && player->IsInWorld())
+            player->CastSpell(target, 805511, TRIGGERED_FULL_MASK, nullptr, triggeredByAura);
+    }
     else if (player->HasAura(801123))
         Cast(player, target, 807195);
     else if (player->HasAura(805356))
@@ -175,7 +179,7 @@ bool BurningBonus(Player* player, Unit* target, SpellInfo const* info)
         return true;
     if (!player->HasAura(707751))
         return false;
-    if (Named(info, 801978))
+    if (IsStarfireShot(info))
         return true;
     return std::find(std::begin(StarcallerTrueshotHelpers), std::end(StarcallerTrueshotHelpers), info->Id) !=
            std::end(StarcallerTrueshotHelpers);
@@ -187,7 +191,7 @@ class starcaller_spells : public AllSpellScript
         : AllSpellScript("starcaller_spells",
                          {ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_CAST,
                           ALLSPELLHOOK_ON_CALCULATED_TARGET, ALLSPELLHOOK_ON_HIT_RESULT, ALLSPELLHOOK_ON_CRIT_CHANCE,
-                          ALLSPELLHOOK_ON_CALC_MAX_DURATION})
+                          ALLSPELLHOOK_ON_CALC_MAX_DURATION, ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT})
     {
     }
     void OnSpellCheckCast(Spell* spell, bool strict, SpellCastResult& result) override
@@ -196,13 +200,31 @@ class starcaller_spells : public AllSpellScript
         if (!player || result != SPELL_CAST_OK || (spell->IsTriggered() && !IsLunarEclipseActivation(spell)))
             return;
         uint32 id = spell->GetSpellInfo()->Id;
+        if (id == 805432)
+        {
+            if (!AscensionPvE::IsPvEInstance(player->FindMap()))
+                result = SPELL_FAILED_NOT_HERE;
+            else if (Unit* target = spell->m_targets.GetUnitTarget();
+                     target && (target->IsPlayer() || target->IsControlledByPlayer() ||
+                                target->GetOwnerGUID().IsPlayer()))
+                result = SPELL_FAILED_BAD_TARGETS;
+        }
         if (id == 800386 && (Count(player, 802985) < LunarPhaseThreshold || player->HasAura(800386)))
             result = SPELL_FAILED_CASTER_AURASTATE;
         if ((id == 801125 && !player->HasAura(802681)) || (id == 802682 && !player->HasAura(572319)))
             result = SPELL_FAILED_CASTER_AURASTATE;
-        if (strict && Named(spell->GetSpellInfo(), 801978))
+        if (strict && Any(spell->GetSpellInfo(), {801978, 520590}))
             if (Unit* target = spell->m_targets.GetUnitTarget(); !target || !target->HasAura(804378))
                 result = SPELL_FAILED_TARGET_AURASTATE;
+    }
+    void OnSpellSuccessfulInterrupt(Spell* spell, Unit* target) override
+    {
+        Player* player = Owner(spell->GetCaster());
+        if (!player || spell->GetSpellInfo()->Id != HaltSilence || spell->GetScriptValue(807741) ||
+            !AscensionPvE::IsPvEInstanceNpcTarget(player, target))
+            return;
+        spell->SetScriptValue(807741, 1);
+        AscensionPvE::CapSpellCooldown(player, 807741, 24000);
     }
     void OnCalcMaxDuration(Aura const* aura, int32& duration) override
     {
@@ -315,14 +337,28 @@ class starcaller_spells : public AllSpellScript
                 Stars(player, target, (Named(info, 680703) && player->HasAura(680708)) ? 2 : 1);
             if (Named(info, 680220) && spell->GetScriptValue(800386))
                 Stars(player, target, 2);
-            if (Named(info, 801978) && spell->GetScriptValue(800386) && player->HasAura(500205))
+            if (IsStarfireShot(info) && spell->GetScriptValue(800386) && player->HasAura(500205))
                 Cast(player, target, 561122);
             if (Named(info, 800496))
                 Cast(player, player, 562714);
             if (Named(info, 801181))
                 Mana(player, player->GetMaxPower(POWER_MANA) / 50, 805989);
             if (Named(info, 805508))
-                Warden(player, target);
+            {
+                bool restore = player->HasAura(801128);
+                bool fromMandate =
+                    spell->GetTriggeredByAuraSpellInfo() && spell->GetTriggeredByAuraSpellInfo()->Id == 805439;
+                AuraEffect const* mandateEff = fromMandate ? player->GetAuraEffect(805439, EFFECT_2) : nullptr;
+                bool oldMandate = State(player).mandate;
+                if (fromMandate)
+                    State(player).mandate = true;
+                if (restore)
+                    State(player).event = old;
+                Warden(player, target, mandateEff);
+                if (restore)
+                    State(player).event = true;
+                State(player).mandate = oldMandate;
+            }
             if (Named(info, 680703) && player->HasAura(680711))
             {
                 Cast(player, target, 680710);
@@ -340,15 +376,23 @@ class starcaller_spells : public AllSpellScript
                 if (player->HasAura(504004))
                     Cast(player, target, 504005);
             }
-            if (Named(info, 801978))
+            if (IsStarfireShot(info))
             {
                 if (player->HasAura(504006))
                     Cast(player, target, 680811);
                 if (!old && Chance(player, 704740))
+                {
+                    State(player).event = old;
                     Cast(player, target, Highest(player, 680220));
+                    State(player).event = true;
+                }
             }
             if (Named(info, 680220) && player->HasAura(520481))
+            {
+                State(player).event = old;
                 Cast(player, target, 805548);
+                State(player).event = true;
+            }
             if (Named(info, 800497) && player->HasSpell(520481))
                 Reduce(player, 520481, 2000);
             if (Any(info, {680220, 800497}) && player->HasAura(801975))
@@ -408,7 +452,7 @@ class starcaller_spells : public AllSpellScript
         if (Named(info, 801972) && player->HasAura(704764))
             for (uint32 root : {801987, 575030, 801231})
                 Reduce(player, root, root == 801987 ? 3000 : 2000);
-        if (!spell->IsTriggered() && Named(info, 801978) && !player->HasAura(801975) &&
+        if (!spell->IsTriggered() && IsStarfireShot(info) && !player->HasAura(801975) &&
             Chance(player, 707639))
         {
             bool const cooling = player->HasSpellCooldown(801975);
@@ -419,7 +463,19 @@ class starcaller_spells : public AllSpellScript
         if (Named(info, 805508))
         {
             if (player->HasAura(680212))
-                Cast(player, spell->m_targets.GetUnitTarget(), 680213);
+                if (Unit* target = spell->m_targets.GetUnitTarget())
+                {
+                    int32 timer = 0;
+                    if (Aura* existing = target->GetAura(680213, player->GetGUID()))
+                        if (AuraEffect* eff = existing->GetEffect(EFFECT_0))
+                            timer = eff->GetPeriodicTimer();
+                    Cast(player, target, 680213);
+                    if (timer > 0)
+                        if (Aura* refreshed = target->GetAura(680213, player->GetGUID()))
+                            if (AuraEffect* eff = refreshed->GetEffect(EFFECT_0);
+                                eff && timer < eff->GetAmplitude())
+                                eff->SetPeriodicTimer(timer);
+                }
             if (player->HasAura(805437))
             {
                 player->RemoveAurasDueToSpell(805436);

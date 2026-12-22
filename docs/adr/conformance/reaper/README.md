@@ -42,6 +42,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0033](0033-backswing-reaches-only-reap-and-dirge.md) | Backswing raises the Runic Power of Reap and Dirge only | accepted (owner ruling) |
 | [0034](0034-reap-energizes-through-355461.md) | Reap energizes through Energize Runic Power 355461 | accepted (owner ruling) |
 | [0035](0035-reaper-client-texts-state-the-server-values.md) | Reaper client texts state the server values | accepted (owner ruling) |
+| [0036](0036-reaper-live-parity-fixes.md) | Reaper live-parity fixes | accepted |
 
 ## Count of record
 

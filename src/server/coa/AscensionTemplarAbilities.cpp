@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionPvEInstance.h"
 #include "AscensionTemplar.h"
 #include "Containers.h"
 #include "DBCStores.h"
@@ -13,6 +14,7 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <utility>
 
 namespace
 {
@@ -74,6 +76,22 @@ void ConsumeSelected(Player* player, Spell* spell)
                 if (aura->GetScriptValue(704576) == sequence)
                     aura->DropCharge(AURA_REMOVE_BY_EXPIRE);
 }
+struct ScopedInterdictInterrupt
+{
+    TemplarState& state;
+    Spell* previous;
+
+    ScopedInterdictInterrupt(TemplarState& s, Spell* spell) : state(s), previous(s.interdictSpell)
+    {
+        state.interdictSpell = spell;
+    }
+
+    ~ScopedInterdictInterrupt()
+    {
+        state.interdictSpell = previous;
+    }
+};
+
 class templar_casts : public AllSpellScript
 {
   public:
@@ -81,7 +99,7 @@ class templar_casts : public AllSpellScript
         : AllSpellScript("templar_casts",
                          {ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_CAST,
                           ALLSPELLHOOK_ON_CALCULATED_TARGET, ALLSPELLHOOK_ON_HIT_RESULT,
-                          ALLSPELLHOOK_ON_CALC_MAX_DURATION})
+                          ALLSPELLHOOK_ON_CALC_MAX_DURATION, ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT})
     {
     }
     void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
@@ -136,6 +154,12 @@ class templar_casts : public AllSpellScript
         if (!player || !target)
             return;
         SpellInfo const* info = spell->GetSpellInfo();
+        if (info->Id == 560116 && !spell->IsTriggered() && hit.missCondition == SPELL_MISS_NONE &&
+            AscensionPvE::IsPvEInstanceNpcTarget(player, target))
+        {
+            ScopedInterdictInterrupt guard(State(player), spell);
+            Cast(player, target, 32747);
+        }
         if (info->Id == 561309 && target->GetCreatureType() != CREATURE_TYPE_UNDEAD &&
             target->GetCreatureType() != CREATURE_TYPE_DEMON)
             hit.missCondition = SPELL_MISS_IMMUNE;
@@ -197,16 +221,21 @@ class templar_casts : public AllSpellScript
             SyncOaths(player);
         if (Breaker(info))
         {
-            if (player->HasAura(300502) && spell->GetScriptValue(704576) >= 10)
+            if (player->HasAura(300502) && !Named(info, 803872) && spell->GetScriptValue(704576) >= 10)
+            {
+                std::vector<std::pair<Unit*, Aura*>> blades;
                 for (Unit* enemy : Nearby(player, 40.0f))
                     for (auto const& pair : enemy->GetAppliedAuras())
                         if (Aura* aura = pair.second->GetBase();
                             Named(aura->GetSpellInfo(), 803872) && aura->GetCasterGUID() == player->GetGUID())
-                        {
-                            aura->SetDuration(aura->GetMaxDuration());
-                            if (AuraEffect* dot = aura->GetEffect(EFFECT_0))
-                                dot->ResetTicks();
-                        }
+                            blades.emplace_back(enemy, aura);
+                for (auto [enemy, aura] : blades)
+                {
+                    aura->RefreshTimers(false);
+                    aura->RecalculateAmountOfEffects();
+                    GrantBladeOfFaithPeriodicCrit(enemy, aura);
+                }
+            }
             if (!player->HasAura(92109) && !player->HasAura(803149) && !Named(info, 805409))
                 ClearOaths(player);
             if (Named(info, 501562))
@@ -245,6 +274,8 @@ class templar_casts : public AllSpellScript
             ReduceDebt(player, 100);
         if (info->Id == 560116 && player->HasAura(712678))
             player->ModifySpellCooldown(info->Id, Amount(712678, EFFECT_1));
+        if (info->Id == 560116 && spell->GetScriptValue(560116))
+            AscensionPvE::CapSpellCooldown(player, info->Id, 25000);
         if (Libram(info) && player->HasAura(706468))
             ReduceDebt(player, 70);
         if (Named(info, 801448))
@@ -276,7 +307,6 @@ class templar_casts : public AllSpellScript
         if (info->Id == 500689)
         {
             State(player).zealotry = 0;
-            player->RemoveAurasDueToSpell(563270);
             player->RemoveAurasDueToSpell(563269);
         }
         if (Named(info, 804929) || info->Id == 807035)
@@ -290,6 +320,12 @@ class templar_casts : public AllSpellScript
             if (player->IsFriendlyTo(target))
                 target->RemoveAurasDueToSpell(SPELL_SACRED_RESTRAINT);
         }
+    }
+    void OnSpellSuccessfulInterrupt(Spell* spell, Unit*) override
+    {
+        Player* player = Owner(spell->GetCaster());
+        if (player && spell->GetSpellInfo()->Id == 32747 && State(player).interdictSpell)
+            State(player).interdictSpell->SetScriptValue(560116, 1);
     }
     void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32 damage, uint32 healing, bool) override
     {
@@ -316,11 +352,18 @@ class templar_casts : public AllSpellScript
                 player->AddAura(803372, target);
             return;
         }
+        if (info->Id == 560116 && !spell->IsTriggered() &&
+            (miss == SPELL_MISS_IMMUNE || miss == SPELL_MISS_IMMUNE2) &&
+            AscensionPvE::IsPvEInstanceNpcTarget(player, target))
+        {
+            ScopedInterdictInterrupt guard(State(player), spell);
+            Cast(player, target, 32747);
+        }
         if (!hit || !damage || !player->IsValidAttackTarget(target))
             return;
         if (info->Id == 801450)
         {
-            if (player->HasAura(504107) && !player->HasAura(563269))
+            if (player->HasAura(504107))
                 Cast(player, player, 563270);
             if (player->HasAura(504561))
                 Cast(player, player, 504809);
@@ -420,8 +463,13 @@ class spell_ascension_templar_ability : public SpellScript
     void Devotion(SpellEffIndex effect)
     {
         PreventHitDefaultEffect(effect);
-        if (Player* player = Owner(GetCaster()); player && effect == EFFECT_0)
-            ReduceLibrams(player, std::abs(GetEffectValue()));
+        Player* player = Owner(GetCaster());
+        if (!player || effect != EFFECT_0)
+            return;
+        Reduce(player, 801441, std::abs(GetEffectValue()));
+        int32 const otherReduction = std::abs(Amount(560097, EFFECT_1, player));
+        for (uint32 sid : {801461u, 801463u, 801466u, 805423u})
+            Reduce(player, sid, otherReduction);
     }
     void Absolve()
     {

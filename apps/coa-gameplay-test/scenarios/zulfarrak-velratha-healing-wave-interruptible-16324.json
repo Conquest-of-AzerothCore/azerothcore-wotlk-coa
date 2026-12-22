@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "name": "Zul'Farrak: Hydromancer Velratha's Healing Wave can be interrupted on every difficulty (#16324)",
+  "contract": "Hydromancer Velratha (Normal 7795, Heroic 107795, Mythic 207795) used creature immunity -325, whose mechanic mask includes INTERRUPT, so Counterspell 2139 and every other interrupt was immune and her Healing Wave 12491 always finished. CoA live combat logs from 2026-08-20 and 2026-08-21 show Throat Clamp and Spellburn interrupting her casts. Each template now uses -254, the same mask without INTERRUPT. For the Normal and Mythic template a mage with 10000 spell hit rating, so the interrupt cannot be resisted, Counterspells a Healing Wave in progress: the cast must stop within 500 ms and her Nature school must be locked, which only happens when the interrupt lands.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 2090.68,
+    "y": -4663.18,
+    "z": 47.4153,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "mage",
+      "race": 2,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "mage2",
+      "race": 2,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "normal",
+      "owner": "mage",
+      "entry": 7795,
+      "distance": 15
+    },
+    {
+      "id": "mythic",
+      "owner": "mage2",
+      "entry": 207795,
+      "distance": 15
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the fixtures settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "mage",
+      "spell": 2139
+    },
+    {
+      "action": "learn",
+      "actor": "mage2",
+      "spell": 2139
+    },
+    {
+      "action": "assert",
+      "label": "Normal Velratha is not immune to Counterspell",
+      "actor": "normal",
+      "metric": "spell_immune",
+      "spell": 2139,
+      "target": "mage",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Velratha is not immune to Counterspell",
+      "actor": "mythic",
+      "metric": "spell_immune",
+      "spell": 2139,
+      "target": "mage2",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Normal Velratha starts Healing Wave",
+      "actor": "normal",
+      "spell": 12491,
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Normal Healing Wave is in progress",
+      "actor": "normal",
+      "metric": "cast_remaining_ms",
+      "spell": 12491,
+      "min": 1
+    },
+    {
+      "action": "cast",
+      "label": "Counterspell Normal Velratha",
+      "actor": "mage",
+      "spell": 2139,
+      "target": "normal"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Counterspell was not refused",
+      "actor": "mage",
+      "metric": "cast_failure",
+      "spell": 2139,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Counterspell went off",
+      "actor": "mage",
+      "metric": "spell_cast_count",
+      "spell": 2139,
+      "min": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Normal Healing Wave was interrupted",
+      "actor": "normal",
+      "metric": "cast_remaining_ms",
+      "spell": 12491,
+      "equals": 0,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Normal Velratha's Nature school is locked",
+      "actor": "normal",
+      "metric": "school_prohibited",
+      "school_mask": 8,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "Mythic Velratha starts Healing Wave",
+      "actor": "mythic",
+      "spell": 12491,
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Mythic Healing Wave is in progress",
+      "actor": "mythic",
+      "metric": "cast_remaining_ms",
+      "spell": 12491,
+      "min": 1
+    },
+    {
+      "action": "cast",
+      "label": "Counterspell Mythic Velratha",
+      "actor": "mage2",
+      "spell": 2139,
+      "target": "mythic"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Counterspell was not refused",
+      "actor": "mage2",
+      "metric": "cast_failure",
+      "spell": 2139,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Counterspell went off",
+      "actor": "mage2",
+      "metric": "spell_cast_count",
+      "spell": 2139,
+      "min": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mythic Healing Wave was interrupted",
+      "actor": "mythic",
+      "metric": "cast_remaining_ms",
+      "spell": 12491,
+      "equals": 0,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mythic Velratha's Nature school is locked",
+      "actor": "mythic",
+      "metric": "school_prohibited",
+      "school_mask": 8,
+      "equals": 1
+    }
+  ]
+}

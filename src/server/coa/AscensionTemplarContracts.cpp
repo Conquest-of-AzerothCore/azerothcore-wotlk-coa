@@ -4,6 +4,7 @@
 #include "AscensionTemplarData.h"
 #include "DBCStores.h"
 #include "Player.h"
+#include "Random.h"
 #include "ScriptMgr.h"
 #include "SpellAuraEffects.h"
 #include "SpellAuras.h"
@@ -136,8 +137,7 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 803237)
     {
-        info->Effects[0].ApplyAuraName = SPELL_AURA_PERIODIC_DUMMY;
-        info->Effects[0].BasePoints = -1;
+        info->Effects[0].BasePoints = 0;
         info->Attributes |= SPELL_ATTR0_AURA_IS_DEBUFF;
     }
     if (id == 801482)
@@ -320,21 +320,6 @@ constexpr uint32 SPELL_TRANQUIL_STATE = 850010;
 constexpr int32 TRANQUIL_STATE_PLAYER_DURATION = 8000;
 constexpr std::array<uint32, 9> BLADE_OF_FAITH_RANKS = {803872, 803873, 803874, 803875, 803876,
                                                          803877, 803878, 803879, 803880};
-void GrantBladeOfFaithPeriodicCrit(Unit* target, Aura* aura)
-{
-    if (std::find(BLADE_OF_FAITH_RANKS.begin(), BLADE_OF_FAITH_RANKS.end(), aura->GetId()) ==
-        BLADE_OF_FAITH_RANKS.end())
-        return;
-    Unit* caster = aura->GetCaster();
-    AuraEffect* effect = aura->GetEffect(EFFECT_0);
-    if (!caster || !effect || effect->GetAuraType() != SPELL_AURA_PERIODIC_DAMAGE)
-        return;
-    SpellInfo const* info = aura->GetSpellInfo();
-    float chance = caster->SpellDoneCritChance(nullptr, info, info->GetSchoolMask(), BASE_ATTACK, true);
-    if (chance > 0.0f)
-        chance = target->SpellTakenCritChance(caster, info, info->GetSchoolMask(), chance, BASE_ATTACK, true);
-    effect->SetCritChance(std::max(0.0f, chance));
-}
 constexpr std::array<uint32, 2> BLADE_OF_FAITH_UNREACHED_OATHS = {804904, 804924};
 void AddBladeOfFaithUnreachedOathBonus(AuraEffect const* effect, Unit* caster, int32& amount)
 {
@@ -358,9 +343,19 @@ class templar_scaling : public UnitScript
         : UnitScript("templar_scaling", true,
                      {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN,
                       UNITHOOK_MODIFY_MELEE_DAMAGE, UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK,
-                      UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE,
+                      UNITHOOK_ON_PERIODIC_DAMAGE_RESULT, UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE,
                       UNITHOOK_ON_AFTER_AURA_EFFECT_CALCULATE_AMOUNT})
     {
+    }
+    void OnPeriodicDamageResult(Unit* target, Unit* attacker, uint32 damage, SpellInfo const* info) override
+    {
+        Player* player = Owner(attacker);
+        if (!player || !target || !damage || !info || info->SpellFamilyName != 25 || !Ability(info) ||
+            !player->IsValidAttackTarget(target))
+            return;
+        if (AuraEffect const* oath = player->GetAuraEffect(805332, EFFECT_0))
+            if (oath->GetAmount() > 0 && player->IsWithinMeleeRange(target) && roll_chance_i(oath->GetAmount()))
+                Zealotry(player, target);
     }
     void OnAfterAuraEffectCalculateAmount(AuraEffect const* effect, Unit* caster, int32& amount) override
     {
@@ -413,6 +408,9 @@ class templar_scaling : public UnitScript
         }
         if (info->Id == 803160 && index == 0)
             value = float(Amount(player->HasAura(803844) ? 803844 : 803159, 0, player));
+        uint32 const mendingStacks = (info->Id == 806352 && index == 0) ? State(player).mendingWardStacks : 0;
+        if (mendingStacks)
+            value = float(Amount(806353, EFFECT_0, player));
         for (auto const& row : TemplarCoefficients)
             if (row.spell == info->Id && row.effect == index)
             {
@@ -426,7 +424,11 @@ class templar_scaling : public UnitScript
                 value = std::clamp(value, 0.0f, float(INT32_MAX / 2));
             }
         if (info->Id == 806352 && index == 0)
+        {
             value += .25f * player->GetUInt32Value(PLAYER_FIELD_COMBAT_RATING_1 + CR_PARRY);
+            if (mendingStacks)
+                value = std::clamp(value * float(mendingStacks), 0.0f, float(INT32_MAX / 2));
+        }
     }
     void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const* info) override
     {
@@ -456,6 +458,24 @@ class templar_scaling : public UnitScript
                 damage = uint32(damage * std::max(0.0f, 1.0f + float(ward->GetAmount()) / 100.0f));
     }
 };
+}
+namespace AscensionTemplar
+{
+void GrantBladeOfFaithPeriodicCrit(Unit* target, Aura* aura)
+{
+    if (std::find(BLADE_OF_FAITH_RANKS.begin(), BLADE_OF_FAITH_RANKS.end(), aura->GetId()) ==
+        BLADE_OF_FAITH_RANKS.end())
+        return;
+    Unit* caster = aura->GetCaster();
+    AuraEffect* effect = aura->GetEffect(EFFECT_0);
+    if (!caster || !effect || effect->GetAuraType() != SPELL_AURA_PERIODIC_DAMAGE)
+        return;
+    SpellInfo const* info = aura->GetSpellInfo();
+    float chance = caster->SpellDoneCritChance(nullptr, info, info->GetSchoolMask(), BASE_ATTACK, true);
+    if (chance > 0.0f)
+        chance = target->SpellTakenCritChance(caster, info, info->GetSchoolMask(), chance, BASE_ATTACK, true);
+    effect->SetCritChance(std::max(0.0f, chance));
+}
 }
 void AddSC_AscensionTemplarContracts()
 {

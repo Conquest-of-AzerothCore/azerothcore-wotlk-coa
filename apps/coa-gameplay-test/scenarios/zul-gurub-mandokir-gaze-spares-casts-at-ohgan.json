@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: Bloodlord Mandokir does not sentence a gazed player for a cast at Ohgan",
+  "contract": [
+    "The round-17 tester: Decapitate must not come when the gazed player deals no damage to Mandokir; a player",
+    "who hit Ohgan (14988) under Threatening Gaze was decapitated. The two Decapitates (2118410) in the live",
+    "combat log of 2026-08-02 both follow casts at Mandokir. Mandokir (11382) gazes his only enemy 15 s into the",
+    "fight and turns it into Menacing Gaze (2118423) 4 s later; the hero then casts Fire Blast (2136), which",
+    "costs mana and triggers the GCD, at an Ohgan standing beside him. The old script counted any hostile cast",
+    "and Sentenced the hero to Die (2118424); a cast aimed at another enemy now leaves the gaze in place. The",
+    "existing gaze scenario keeps a Fire Blast at Mandokir sentencing the caster. The hero's 10000 spell hit",
+    "rating lifts the hit chance to 100 %, so Fire Blast cannot miss."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "learn",
+      "actor": "hero",
+      "spell": 2136
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 309,
+      "x": -12246.7,
+      "y": -1924.7,
+      "z": 131.5,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub on Normal",
+      "actor": "hero",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 11382,
+      "as": "mandokir",
+      "distance": 3
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 14988,
+      "as": "ohgan",
+      "distance": 6
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack",
+      "label": "Engage Mandokir",
+      "actor": "hero",
+      "target": "mandokir"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mandokir fights",
+      "actor": "mandokir",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mandokir stares at the hero with Threatening Gaze 15 s into the fight",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 2118422,
+      "equals": 1,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: 4 s later the stare turns into Menacing Gaze",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 2118423,
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "set_health",
+      "label": "Restore the test health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "cast",
+      "label": "The gazed hero casts Fire Blast at Ohgan",
+      "actor": "hero",
+      "spell": 2136,
+      "target": "ohgan"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Fire Blast hit Ohgan",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 2136,
+      "target": "ohgan",
+      "min": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Give a wrong sentence time to land",
+      "ms": 800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a cast at Ohgan sentences no one",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 2118424,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Menacing Gaze is still on the hero, so the cast came while it lasted",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 2118423,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is alive",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 1
+    }
+  ]
+}

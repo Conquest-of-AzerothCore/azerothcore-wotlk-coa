@@ -120,9 +120,15 @@ class spell_ascension_primal_rush_pet : public SpellScript
         pet->GetMotionMaster()->MoveCharge(position.GetPositionX(), position.GetPositionY(), position.GetPositionZ());
     }
 
+    void NoteEnemiesInLine(std::list<WorldObject*>& targets)
+    {
+        _enemiesInLine = !targets.empty();
+    }
+
     void SkipFlatRage(SpellEffIndex effIndex)
     {
-        PreventHitDefaultEffect(effIndex);
+        if (_enemiesInLine)
+            PreventHitDefaultEffect(effIndex);
     }
 
     void GrantRagePerEnemyHit(SpellEffIndex)
@@ -144,11 +150,15 @@ class spell_ascension_primal_rush_pet : public SpellScript
         AfterCast += SpellCastFn(spell_ascension_primal_rush_pet::EnterCombatOnCast);
         OnEffectLaunch += SpellEffectFn(spell_ascension_primal_rush_pet::RushPet, EFFECT_1,
             SPELL_EFFECT_CHARGE_DEST);
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_ascension_primal_rush_pet::NoteEnemiesInLine,
+            EFFECT_2, TARGET_UNIT_CONE_ENEMY_24);
         OnEffectHitTarget += SpellEffectFn(spell_ascension_primal_rush_pet::SkipFlatRage, EFFECT_0,
             SPELL_EFFECT_ENERGIZE);
         OnEffectHitTarget += SpellEffectFn(spell_ascension_primal_rush_pet::GrantRagePerEnemyHit, EFFECT_2,
             SPELL_EFFECT_SCHOOL_DAMAGE);
     }
+
+    bool _enemiesInLine = false;
 };
 
 class primalist_rylaks_bite_metadata : public GlobalScript

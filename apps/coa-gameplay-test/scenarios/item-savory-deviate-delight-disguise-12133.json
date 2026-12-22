@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "name": "Savory Deviate Delight turns the eater into a ninja or a pirate (#12133)",
+  "contract": [
+    "Savory Deviate Delight 6657 casts 553042 'Cooked Deviate Fish' ('Eat me.' / 'You feel funny.'), a dummy copy of",
+    "the stock spell 8213. The stock script picks Flip Out (8219, assassin) or Yaaarrrr (8221, pirate) for a man at",
+    "random. Before the fix 553042 had no script row, so eating the fish did nothing. Exactly one of the two auras",
+    "must be on the eater, whichever is drawn; their looks are displays 4617 to 4620."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "eater",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "eater",
+      "item": 6657
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the eater looks like himself first",
+      "actor": "eater",
+      "metric": "carried_aura_count",
+      "spells": [
+        8219,
+        8221
+      ],
+      "equals": 0
+    },
+    {
+      "action": "use_item",
+      "label": "Eat the fish",
+      "actor": "eater",
+      "item": 6657,
+      "spell": 553042
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: one of the two disguises is on the eater",
+      "actor": "eater",
+      "metric": "carried_aura_count",
+      "spells": [
+        8219,
+        8221
+      ],
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the eater looks like a ninja or a pirate",
+      "actor": "eater",
+      "metric": "display_id",
+      "min": 4617,
+      "max": 4620,
+      "within_ms": 3000
+    }
+  ]
+}

@@ -88,6 +88,8 @@ void Synchronize(Player* player)
         if (player->GetTemporarySpellReplacement(id) != replacement)
             player->SetTemporarySpellReplacement(id, 0);
     }
+    if (player->HasAura(803432))
+        desired.insert(802629);
     std::vector<uint32> candidates(Conqueror.begin(), Conqueror.end());
     candidates.insert(candidates.end(), Dragonslayer.begin(), Dragonslayer.end());
     candidates.push_back(802629);

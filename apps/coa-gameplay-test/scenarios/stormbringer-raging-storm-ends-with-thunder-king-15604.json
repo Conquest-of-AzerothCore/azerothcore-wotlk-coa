@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "name": "Raging Storm ends together with Thunder King (#15604)",
+  "contract": [
+    "Thunder King 804591 lasts 20000 ms (DurationIndex 18) and reads 'While active, damaging critical strikes deal",
+    "bonus Spellstorm Damage scaling with your spell power, and grant Raging Storm.' Raging Storm 800014 (3% spell",
+    "haste, 10 stacks) has DurationIndex 21, which is unlimited, so nothing ended it on the server. Every Thunder King",
+    "in the realm combat logs of 2026-08-01 to 2026-08-19 shows SPELL_AURA_REMOVED for 804591 and 800014 at the same",
+    "time. Spell crit rating 100000 makes every hit critical. Expected: a critical Call Lightning grants a stack, the",
+    "stack is still there while Thunder King runs, and it is gone once Thunder King has expired."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0 },
+  "players": [
+    {
+      "id": "storm", "race": 1, "class": 16, "level": 80, "spell_hit_rating": 10000, "spell_crit_rating": 100000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy", "owner": "storm", "entry": 36, "level": 80, "health": 1000000, "distance": 3, "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "storm", "spell": 804591 },
+    { "action": "learn", "actor": "storm", "spell": 501398 },
+    { "action": "cast", "label": "Thunder King", "actor": "storm", "spell": 804591 },
+    {
+      "action": "assert", "label": "SETUP: Thunder King is up", "actor": "storm", "metric": "aura", "spell": 804591,
+      "equals": 1, "within_ms": 3000
+    },
+    { "action": "wait", "label": "Clear the global cooldown", "ms": 1700 },
+    {
+      "action": "set_aura", "label": "Static for Call Lightning's 50 stack cost", "actor": "storm", "spell": 803102,
+      "stacks": 50
+    },
+    { "action": "cast", "label": "Critical Call Lightning", "actor": "storm", "spell": 501398, "target": "dummy" },
+    {
+      "action": "assert", "label": "SETUP: the critical hit granted Raging Storm", "actor": "storm",
+      "metric": "aura_stacks", "spell": 800014, "min": 1, "within_ms": 6000
+    },
+    { "action": "wait", "label": "Later in Thunder King's 20 seconds", "ms": 5000 },
+    {
+      "action": "assert", "label": "SETUP: Thunder King is still running", "actor": "storm", "metric": "aura",
+      "spell": 804591, "equals": 1
+    },
+    {
+      "action": "assert", "label": "CONTROL: Raging Storm stays while Thunder King runs", "actor": "storm",
+      "metric": "aura_stacks", "spell": 800014, "min": 1
+    },
+    {
+      "action": "assert", "label": "SETUP: Thunder King expires", "actor": "storm", "metric": "aura",
+      "spell": 804591, "equals": 0, "within_ms": 20000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: Raging Storm ends with Thunder King", "actor": "storm", "metric": "aura",
+      "spell": 800014, "equals": 0, "within_ms": 500
+    }
+  ]
+}

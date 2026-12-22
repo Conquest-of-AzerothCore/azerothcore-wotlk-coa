@@ -1,0 +1,739 @@
+{
+  "schema": 1,
+  "name": "Molten Core: Cache of the Fire Lord rolls its whole pool, not the opener's specialization",
+  "contract": [
+    "Cache of the Fire Lord (2400040) keeps the plain equal-chance roll over its raid tier's pool, as Cache of",
+    "the Blood God does (tester, 2026-12-19). PR #16295 had moved it to the specialization pick of Dungeon Spoils,",
+    "which only offers gear in the opener's best armor class and profile. A level 60 Mage opens 30 caches outside",
+    "Molten Core, so each rolls the Normal pool of 70 items. 31 of them are leather, mail, plate, shields or",
+    "weapons a Mage has no skill for, so a plain roll misses all of them in about 2.4 runs out of 10^8; the",
+    "specialization pick never gives one."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "mage",
+      "race": 1,
+      "class": 8,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "label": "Equip a 16-slot bag",
+      "actor": "mage",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 14156,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "label": "Equip an 18-slot bag",
+      "actor": "mage",
+      "item": 14156,
+      "slot": 20
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 1",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 1 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 2",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 2 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 3",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 3 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 4",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 4 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 5",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 5 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 6",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 6 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 7",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 7 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 8",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 8 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 9",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 9 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 10",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 10 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 11",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 11 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 12",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 12 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 13",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 13 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 14",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 14 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 15",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 15 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 16",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 16 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 17",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 17 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 18",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 18 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 19",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 19 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 20",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 20 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 21",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 21 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 22",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 22 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 23",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 23 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 24",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 24 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 25",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 25 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 26",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 26 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 27",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 27 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 28",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 28 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 29",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 29 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 2400040,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Open cache 30",
+      "actor": "mage",
+      "item": 2400040,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache 30 is used up",
+      "actor": "mage",
+      "metric": "item_count",
+      "item": 2400040,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the 30 caches gave 30 items of the Fire Lord pool",
+      "actor": "mage",
+      "metric": "carried_pool_item_count",
+      "cache": 2400040,
+      "table": "fire_lord",
+      "equals": 30
+    },
+    {
+      "action": "assert",
+      "label": "Some of them are gear a Mage cannot use: the roll covers the whole pool",
+      "actor": "mage",
+      "metric": "carried_pool_item_count",
+      "cache": 2400040,
+      "table": "fire_lord",
+      "unwearable": true,
+      "min": 1
+    }
+  ]
+}

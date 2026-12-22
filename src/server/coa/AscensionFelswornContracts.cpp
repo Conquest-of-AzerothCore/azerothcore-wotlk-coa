@@ -322,9 +322,11 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[0].TriggerSpell = 0;
     }
     if (id == 712399)
-    {
-        info->AttributesCu |= SPELL_ATTR0_CU_SHARE_DAMAGE;
         info->Effects[1].Effect = 0;
+    if (id == 556503)
+    {
+        info->MaxAffectedTargets = 0;
+        info->Effects[EFFECT_0].RadiusEntry = sSpellRadiusStore.LookupEntry(13);
     }
     if (id == 560284)
         info->Effects[2].Effect = 0;
@@ -334,8 +336,6 @@ void ApplyContracts(SpellInfo* info)
             info->Effects[i].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_TARGET_ENEMY);
             info->Effects[i].TargetB = SpellImplicitTargetInfo();
         }
-    if (id == 555742)
-        info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
     if (id == 805235 || id == 807590)
         info->AuraInterruptFlags |= AURA_INTERRUPT_FLAG_TAKE_DAMAGE;
     if (id == Unphased)
@@ -571,9 +571,11 @@ class felsworn_scaling : public UnitScript
             value += terms.Stat(STAT_AGILITY) * 2.5f;
         if (player->HasAura(574146) && index == 0 && Named(info, 802060))
             value += terms.Stat(STAT_AGILITY);
-        if (player->HasAura(574146) && index == 0 && Twin(info))
+        bool const twinStrike =
+            index == 0 && Twin(info) && info->Effects[EFFECT_0].Effect == SPELL_EFFECT_NORMALIZED_WEAPON_DMG;
+        if (player->HasAura(574146) && twinStrike)
             value += terms.Stat(STAT_AGILITY) * .5f;
-        if (player->HasAura(574145) && index == 0 && (Named(info, 802060) || Twin(info)))
+        if (player->HasAura(574145) && ((index == 0 && Named(info, 802060)) || twinStrike))
             value += terms.Stat(STAT_AGILITY) * .15f;
         if (Named(info, HATEFORGED_BARRIER) && index == 0 && player->HasAura(PURE_HATRED))
         {
@@ -595,6 +597,9 @@ class felsworn_scaling : public UnitScript
             factor *= .95f;
         if (Player* player = Owner(attacker))
         {
+            if (target && !info)
+                if (AuraEffect const* expose = target->GetAuraEffect(300475, EFFECT_0, player->GetGUID()))
+                    factor *= 1.0f + float(expose->GetAmount()) / 100.0f;
             if (target && target->IsCreature() && !target->IsControlledByPlayer() && player->HasAura(807727))
                 factor *= .90f;
             if (player->HasAura(300470) && player->GetHealthPct() > 75)

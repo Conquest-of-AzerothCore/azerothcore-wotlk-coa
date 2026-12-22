@@ -1,6 +1,8 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionPooledVitality.h"
+#include "AscensionPvEInstance.h"
 #include "AscensionSmartHeal.h"
+#include "AscensionSpecialization.h"
 #include "Containers.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -41,6 +43,7 @@ enum BloodmageSecondarySpells : uint32
     SPELL_ACCURSED_FORM = 562572,
     SPELL_VAMPYRS_KISS = 504275,
     SPELL_VAMPYRS_KISS_COPY = 504785,
+    SPELL_CURSED_GROUND_BLEED = 561303,
     SPELL_BLACK_HEART = 680731,
     SPELL_BLACK_HEART_ENERGIZE = 681031,
     SPELL_NIGHT_HUNTER = 704659,
@@ -273,9 +276,26 @@ class bloodmage_secondary_casts : public AllSpellScript
 {
 public:
     bloodmage_secondary_casts() : AllSpellScript("bloodmage_secondary_casts",
-        {ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_CAST, ALLSPELLHOOK_ON_CALCULATED_TARGET,
-            ALLSPELLHOOK_ON_CRIT_CHANCE, ALLSPELLHOOK_ON_HIT_RESULT, ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT,
-            ALLSPELLHOOK_ON_GLOBAL_COOLDOWN}) { }
+        {ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_CAST,
+            ALLSPELLHOOK_ON_CALCULATED_TARGET, ALLSPELLHOOK_ON_CRIT_CHANCE, ALLSPELLHOOK_ON_HIT_RESULT,
+            ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT, ALLSPELLHOOK_ON_GLOBAL_COOLDOWN}) { }
+
+    void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
+    {
+        Player* player = Bloodmage(spell);
+        if (!player || result != SPELL_CAST_OK || spell->IsTriggered() ||
+            spell->GetSpellInfo()->Id != SPELL_ANEURYSM)
+            return;
+        uint32 const spec = GetAscensionActiveSpecialization(player);
+        if (spec != 25 && spec != 27 && spec != 99)
+            return;
+        if (!AscensionPvE::IsPvEInstance(player->FindMap()))
+            result = SPELL_FAILED_NOT_HERE;
+        else if (Unit* target = spell->m_targets.GetUnitTarget();
+                 target && (target->IsPlayer() || target->IsControlledByPlayer() ||
+                            target->GetOwnerGUID().IsPlayer()))
+            result = SPELL_FAILED_BAD_TARGETS;
+    }
 
     void OnSpellBeforeEffects(Spell* spell, Unit*, SpellInfo const* info) override
     {
@@ -303,6 +323,9 @@ public:
         Player* player = Bloodmage(spell);
         if (!player || spell->GetSpellInfo()->Id != SPELL_ANEURYSM ||
             spell->GetScriptValue(SPELL_ANEURYSM_HEAL))
+            return;
+        uint32 const spec = GetAscensionActiveSpecialization(player);
+        if (spec == 25 || spec == 27 || spec == 99)
             return;
         spell->SetScriptValue(SPELL_ANEURYSM_HEAL, 1);
         player->CastSpell(player, SPELL_ANEURYSM_HEAL, true);
@@ -483,24 +506,29 @@ public:
     bloodmage_kiss_periodic() : UnitScript("bloodmage_kiss_periodic", true,
         {UNITHOOK_ON_PERIODIC_DAMAGE_RESULT}) { }
 
-    void OnPeriodicDamageResult(Unit* target, Unit*, uint32 damage, SpellInfo const*) override
+    void OnPeriodicDamageResult(Unit* target, Unit* attacker, uint32 damage, SpellInfo const* spellInfo) override
     {
-        if (!target || !target->IsAlive() || !damage)
+        if (!target || !attacker || !target->IsAlive() || !damage || !spellInfo)
             return;
-        std::vector<ObjectGuid> owners;
+        Player* player = attacker->ToPlayer();
+        if (!player || player->getClass() != CLASS_SON_OF_ARUGAL || !player->IsAlive() || !player->IsInWorld() ||
+            !player->InSamePhase(target) || !player->IsValidAttackTarget(target))
+            return;
+        if (!(spellInfo->GetSchoolMask() & SPELL_SCHOOL_MASK_SHADOW) ||
+            RankOf(spellInfo->Id, SPELL_VAMPYRS_KISS) || spellInfo->Id == SPELL_VAMPYRS_KISS_COPY ||
+            spellInfo->Id == SPELL_CURSED_GROUND_BLEED ||
+            spellInfo->HasAttribute(SPELL_ATTR3_SUPPRESS_CASTER_PROCS) ||
+            spellInfo->IsAffectingArea())
+            return;
         for (auto const& pair : target->GetAppliedAuras())
         {
             Aura* aura = pair.second->GetBase();
-            if (RankOf(aura->GetId(), SPELL_VAMPYRS_KISS) &&
-                std::find(owners.begin(), owners.end(), aura->GetCasterGUID()) == owners.end())
-                owners.push_back(aura->GetCasterGUID());
+            if (RankOf(aura->GetId(), SPELL_VAMPYRS_KISS) && aura->GetCasterGUID() == player->GetGUID())
+            {
+                CopyDamage(player, target, SPELL_VAMPYRS_KISS_COPY, damage / 4);
+                return;
+            }
         }
-        for (ObjectGuid const& guid : owners)
-            if (Unit* unit = ObjectAccessor::GetUnit(*target, guid))
-                if (Player* player = unit->ToPlayer(); player && player->getClass() == CLASS_SON_OF_ARUGAL &&
-                    player->IsAlive() && player->IsInWorld() && player->InSamePhase(target) && target->IsAlive() &&
-                    player->IsValidAttackTarget(target))
-                    CopyDamage(player, target, SPELL_VAMPYRS_KISS_COPY, damage / 4);
     }
 };
 
@@ -523,7 +551,10 @@ public:
             info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
             info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
             info->AscensionInheritsResolvedAmount = true;
+            info->AscensionInheritsPowerScaling = true;
             info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
+            if (info->Id == SPELL_VAMPYRS_KISS_COPY)
+                info->AttributesEx3 |= SPELL_ATTR3_SUPPRESS_CASTER_PROCS;
         }
         if (info->Id == SPELL_CURSED_BLOOD)
         {

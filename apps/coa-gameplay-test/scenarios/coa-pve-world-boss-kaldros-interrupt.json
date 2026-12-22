@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "name": "Instanced world boss Depthbreaker's Hollow (map 884) enables Layer 2 PvE interrupts",
+  "contract": "Map 884 (Depthbreaker's Hollow, RaidRelease::MapKaldros) has InstanceType 0 (MAP_COMMON) in Map.dbc, so AscensionPvE::IsPvEInstance must recognize it explicitly without relying on g_worldBossCheckpoints. A Moon Guard Starcaller (spec 100) casting Halt 805432 on an NPC channeling Evocation 12051 inside map 884 must interrupt the cast and set the 24s cooldown. The caster holds spell penetration aura 823764 to neutralize CoA.MonsterResistance binary resists for deterministic assertions.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 884,
+    "x": -4645.0,
+    "y": 2388.0,
+    "z": -82.43,
+    "o": 0,
+    "ignore_access": true
+  },
+  "players": [
+    { "id": "star_mg", "race": 1, "class": 26, "level": 60, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "target", "owner": "star_mg", "entry": 16800, "faction": 14, "level": 60, "health": 1000000, "dx": 10, "dy": 0 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login scripts and spawn AI settle", "ms": 4000 },
+    { "action": "set_money", "actor": "star_mg", "value": 1000000 },
+    { "action": "specialization", "actor": "star_mg", "id": 100 },
+    { "action": "set_aura", "label": "Neutralize CoA.MonsterResistance on star_mg", "actor": "star_mg", "spell": 823764, "stacks": 1 },
+    { "action": "assert", "label": "Moon Guard knows 805432", "actor": "star_mg", "metric": "knows_spell", "spell": 805432, "equals": 1 },
+    { "action": "cast", "actor": "target", "spell": 12051 },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "SETUP: target channels Evocation in map 884", "actor": "target", "metric": "casting", "equals": 1 },
+    { "action": "cast", "actor": "star_mg", "spell": 805432, "target": "target" },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "Halt 805432 interrupts target in Depthbreaker's Hollow (map 884)", "actor": "target", "metric": "casting", "equals": 0 },
+    { "action": "assert", "label": "Halt 805432 applies 24s cooldown in map 884", "actor": "star_mg", "metric": "cooldown_ms", "spell": 805432, "min": 22000, "max": 24500 }
+  ]
+}

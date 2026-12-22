@@ -1,0 +1,684 @@
+{
+  "schema": 1,
+  "name": "Entering Town: an unflagged War Mode or High-Risk player's area spells hit flagged players",
+  "contract": [
+    "The PR author's ruling (2026-12-21): a War Mode 1004119 or High-Risk 1004019 player whose PvP flag",
+    "Entering Town 999119 removed can hit a PvP flagged player with area spells as well as with single-target",
+    "attacks. The core refuses any area spell between players while its caster is not PvP flagged, so in their",
+    "own towns these players could only reach an invader, for example a PvE Mode 9931032 player flagged by an",
+    "enemy capital, with single-target attacks. PvE Mode is unchanged: its players stay protected outside enemy",
+    "towns and cannot attack players from their own, and a player without a ruleset keeps the stock rule. Level",
+    "60 players in Orgrimmar: a War Mode Troll Mage, a High-Risk Orc Warlock with its Imp and a War Mode Orc",
+    "wait until Entering Town unflags them, then a PvE Mode Human and a War Mode Human arrive flagged. Arcane",
+    "Explosion 1449, Blizzard 10 (a ground effect) and Flamestrike 2120 are valid against them for the",
+    "unflagged Mage, and Arcane Explosion for the Warlock and its Imp, but not for a Mage without a ruleset or",
+    "a PvE Mode Mage. A cast Arcane Explosion damages both Humans, flags its caster and misses the unflagged",
+    "Orc and the PvE Mode Mage; the PvE Mode Mage's own cast damages nobody. Both casters have 2000 spell hit",
+    "rating, so a miss cannot decide the result. In Durotar the PvE Mode Human is unflagged and the War Mode",
+    "Mage can hit it with neither."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 1,
+    "x": 1007.78,
+    "y": -4446.22,
+    "z": 11.2022,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "war",
+      "race": 8,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 2000
+    },
+    {
+      "id": "risk",
+      "race": 2,
+      "class": 9,
+      "level": 60
+    },
+    {
+      "id": "bystander",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "plain",
+      "race": 8,
+      "class": 8,
+      "level": 60
+    },
+    {
+      "id": "pve_mage",
+      "race": 5,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 2000
+    },
+    {
+      "id": "pve_human",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "war_human",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "risk",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "risk",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "risk",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "bystander",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "bystander",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "bystander",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_mage",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_mage",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_mage",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_human",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_human",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_human",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_human",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_human",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_human",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "war",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "risk",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "bystander",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "war_human",
+      "enabled": true
+    },
+    {
+      "action": "learn",
+      "actor": "war",
+      "spell": 1449
+    },
+    {
+      "action": "learn",
+      "actor": "pve_mage",
+      "spell": 1449
+    },
+    {
+      "action": "teleport",
+      "label": "The Horde players enter Orgrimmar",
+      "actor": "war",
+      "map": 1,
+      "x": 1629.85,
+      "y": -4373.64,
+      "z": 31.5573,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "risk",
+      "map": 1,
+      "x": 1629.85,
+      "y": -4373.64,
+      "z": 31.5573,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "bystander",
+      "map": 1,
+      "x": 1629.85,
+      "y": -4373.64,
+      "z": 31.5573,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "plain",
+      "map": 1,
+      "x": 1629.85,
+      "y": -4373.64,
+      "z": 31.5573,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_mage",
+      "map": 1,
+      "x": 1629.85,
+      "y": -4373.64,
+      "z": 31.5573,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the War Mode Mage gets Entering Town",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 999119,
+      "within_ms": 3000,
+      "equals": 1
+    },
+    {
+      "action": "learn",
+      "label": "The High-Risk Warlock summons its Imp",
+      "actor": "risk",
+      "spell": 688
+    },
+    {
+      "action": "set_power",
+      "actor": "risk",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "risk",
+      "spell": 688
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Imp is out",
+      "actor": "risk",
+      "metric": "pet_entry",
+      "within_ms": 15000,
+      "equals": 416
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Entering Town unflags the War Mode Mage",
+      "actor": "war",
+      "metric": "pvp_flagged",
+      "within_ms": 10000,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Entering Town unflags the High-Risk Warlock",
+      "actor": "risk",
+      "metric": "pvp_flagged",
+      "within_ms": 10000,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Entering Town unflags the War Mode Orc",
+      "actor": "bystander",
+      "metric": "pvp_flagged",
+      "within_ms": 10000,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mage without a ruleset is unflagged",
+      "actor": "plain",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "label": "A PvE Mode Human and a War Mode Human enter Orgrimmar",
+      "actor": "pve_human",
+      "map": 1,
+      "x": 1629.85,
+      "y": -4373.64,
+      "z": 31.5573,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "war_human",
+      "map": 1,
+      "x": 1629.85,
+      "y": -4373.64,
+      "z": 31.5573,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the enemy capital flags the PvE Mode Human",
+      "actor": "pve_human",
+      "metric": "pvp_flagged",
+      "within_ms": 3000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the War Mode Human is flagged",
+      "actor": "war_human",
+      "metric": "pvp_flagged",
+      "within_ms": 3000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the War Mode Mage is still unflagged",
+      "actor": "war",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a single-target attack on the PvE Mode Human was already allowed",
+      "actor": "war",
+      "metric": "can_attack",
+      "target": "pve_human",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Arcane Explosion can hit the PvE Mode Human",
+      "actor": "war",
+      "metric": "can_attack",
+      "target": "pve_human",
+      "spell": 1449,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: so can Blizzard, a ground effect",
+      "actor": "war",
+      "metric": "can_attack",
+      "target": "pve_human",
+      "spell": 10,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and Flamestrike",
+      "actor": "war",
+      "metric": "can_attack",
+      "target": "pve_human",
+      "spell": 2120,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Arcane Explosion can hit the War Mode Human",
+      "actor": "war",
+      "metric": "can_attack",
+      "target": "war_human",
+      "spell": 1449,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the unflagged High-Risk Warlock's area spells can hit the PvE Mode Human",
+      "actor": "risk",
+      "metric": "can_attack",
+      "target": "pve_human",
+      "spell": 1449,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and so can its Imp's",
+      "actor": "risk",
+      "metric": "can_attack",
+      "pet": true,
+      "target": "pve_human",
+      "spell": 1449,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Mage without a ruleset can attack the PvE Mode Human",
+      "actor": "plain",
+      "metric": "can_attack",
+      "target": "pve_human",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: but its area spells keep the stock rule",
+      "actor": "plain",
+      "metric": "can_attack",
+      "target": "pve_human",
+      "spell": 1449,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the PvE Mode Mage cannot attack the PvE Mode Human",
+      "actor": "pve_mage",
+      "metric": "can_attack",
+      "target": "pve_human",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: nor hit it with an area spell",
+      "actor": "pve_mage",
+      "metric": "can_attack",
+      "target": "pve_human",
+      "spell": 1449,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: nor hit the War Mode Human with one",
+      "actor": "pve_mage",
+      "metric": "can_attack",
+      "target": "war_human",
+      "spell": 1449,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the War Mode Human's area spells cannot hit the unflagged War Mode Orc",
+      "actor": "war_human",
+      "metric": "can_attack",
+      "target": "bystander",
+      "spell": 1449,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "pve_mage",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "The PvE Mode Mage casts Arcane Explosion next to both Humans",
+      "actor": "pve_mage",
+      "spell": 1449
+    },
+    {
+      "action": "wait",
+      "label": "Let it land",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: it does not hit the PvE Mode Human",
+      "actor": "pve_mage",
+      "metric": "spell_damage_count",
+      "spell": 1449,
+      "target": "pve_human",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: it does not hit the War Mode Human",
+      "actor": "pve_mage",
+      "metric": "spell_damage_count",
+      "spell": 1449,
+      "target": "war_human",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the PvE Mode Mage stays unflagged",
+      "actor": "pve_mage",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: nobody has flagged the War Mode Mage",
+      "actor": "war",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "war",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "The unflagged War Mode Mage casts Arcane Explosion",
+      "actor": "war",
+      "spell": 1449
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: it hits the PvE Mode Human",
+      "actor": "war",
+      "metric": "spell_damage_count",
+      "spell": 1449,
+      "target": "pve_human",
+      "within_ms": 3000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: it hits the War Mode Human",
+      "actor": "war",
+      "metric": "spell_damage_count",
+      "spell": 1449,
+      "target": "war_human",
+      "within_ms": 3000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The hit flags the War Mode Mage again",
+      "actor": "war",
+      "metric": "pvp_flagged",
+      "within_ms": 3000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: it does not hit the unflagged War Mode Orc",
+      "actor": "war",
+      "metric": "spell_damage_count",
+      "spell": 1449,
+      "target": "bystander",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: nor the PvE Mode Mage",
+      "actor": "war",
+      "metric": "spell_damage_count",
+      "spell": 1449,
+      "target": "pve_mage",
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "label": "The War Mode Human leaves for Elwynn Forest",
+      "actor": "war_human",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "The PvE Mode Human steps out into Durotar",
+      "actor": "pve_human",
+      "map": 1,
+      "x": 1007.78,
+      "y": -4446.22,
+      "z": 11.2022,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "The PvE Mode Human is unflagged outside the capital",
+      "actor": "pve_human",
+      "metric": "pvp_flagged",
+      "within_ms": 3000,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The War Mode Mage's Entering Town runs again once it is out of combat",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 999119,
+      "within_ms": 20000,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "label": "The War Mode Mage follows into Durotar",
+      "actor": "war",
+      "map": 1,
+      "x": 1007.78,
+      "y": -4446.22,
+      "z": 11.2022,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the War Mode Mage is flagged in Durotar",
+      "actor": "war",
+      "metric": "pvp_flagged",
+      "within_ms": 3000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: PvE Mode protects the Human from attacks there",
+      "actor": "war",
+      "metric": "can_attack",
+      "target": "pve_human",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and from area spells",
+      "actor": "war",
+      "metric": "can_attack",
+      "target": "pve_human",
+      "spell": 1449,
+      "equals": 0
+    }
+  ]
+}
