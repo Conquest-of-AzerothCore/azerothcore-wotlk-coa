@@ -2,6 +2,7 @@
  * Copyright (C) 2016+ AzerothCore <www.azerothcore.org>, released under GNU AGPL v3 license: https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
  */
 
+#include "CoADungeonTuning.h"
 #include "CoAOtherSideDamage.h"
 #include "CoAShareDamage.h"
 #include "CellImpl.h"
@@ -321,7 +322,7 @@ void DealUnmitigatedDamage(Unit* caster, Unit* target, uint32 spellId, uint32 va
     if (!info || !value)
         return;
     SpellNonMeleeDamage damage(caster, target, info, SPELL_SCHOOL_MASK_NORMAL);
-    damage.damage = value;
+    damage.damage = DungeonTuning::HealCheckDamage(caster, target, info, damage.schoolMask, value);
     Unit::DealDamageMods(target, damage.damage, &damage.absorb);
     caster->DealSpellDamage(&damage, true);
     caster->SendSpellNonMeleeDamageLog(&damage);

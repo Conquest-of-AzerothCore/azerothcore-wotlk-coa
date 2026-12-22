@@ -10,9 +10,14 @@
 #include <optional>
 
 class Map;
+class SpellInfo;
+class Unit;
 
 namespace DungeonTuning
 {
+bool UseHealChecks(Map const* map);
+std::uint32_t HealCheckDamage(Unit* attacker, Unit* victim, SpellInfo const* spell, std::uint32_t school, std::uint32_t damage);
+
 struct TierPercentages
 {
     float health = 100.0f;

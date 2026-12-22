@@ -15,6 +15,45 @@ bool Near(float a, float b)
 int main()
 {
     using namespace DungeonTuning;
+    SpellBurstWindow crystals;
+    auto first = crystals.Resolve(0, 6000, 3928, 0);
+    auto second = crystals.Resolve(0, 6000, 3928, first.deferred);
+    assert(first.immediate == 1500 && second.immediate == 1500);
+    assert(first.deferred + second.deferred == 4856);
+    assert(crystals.Available(999, 3000) == 0);
+    assert(crystals.Available(1000, 3000) == 3000);
+    std::uint32_t total = 3000;
+    for (std::uint32_t ticks = 4; ticks; --ticks)
+    {
+        std::uint32_t budget = 1500;
+        for (auto hit : { &first, &second })
+        {
+            auto amount = SpellBurstWindow::Portion(hit->deferred, ticks, budget);
+            assert(amount == 607);
+            hit->deferred -= amount;
+            budget -= amount;
+            total += amount;
+        }
+    }
+    assert(total == 7856);
+
+    SpellBurstWindow rapid;
+    assert(rapid.Resolve(0, 6000, 1800, 0).immediate == 1800);
+    auto combo = rapid.Resolve(750, 6000, 1900, 0);
+    assert(combo.immediate == 1200 && combo.deferred == 700);
+    assert(rapid.Available(1000, 3000) == 1800);
+    assert(rapid.Available(1749, 3000) == 1800);
+    assert(rapid.Available(1750, 3000) == 3000);
+    assert(rapid.Resolve(1750, 6000, 3000, 0).immediate == 3000);
+
+    SpellBurstWindow lethal;
+    auto skullcracker = lethal.Resolve(0, 5000, 50000, 0);
+    assert(skullcracker.immediate + skullcracker.deferred == 6000);
+    assert(lethal.Resolve(1, 5000, 50000, 9000).deferred == 0);
+    assert(SpellBurstWindow::Limit(3000) == 1950);
+    assert(SpellBurstWindow::Portion(1, 4, 1500) == 1);
+    assert(SpellBurstWindow::Portion(5000, 1, 1500) == 1500);
+
 
     assert(ClampPercent(4.0f) == 5.0f && ClampPercent(1101.0f) == 1100.0f && ClampPercent(150.0f) == 150.0f);
     assert(ClampTrashSpellCap(-10) == 0 && ClampTrashSpellCap(-1) == 0 && ClampTrashSpellCap(0) == 0);

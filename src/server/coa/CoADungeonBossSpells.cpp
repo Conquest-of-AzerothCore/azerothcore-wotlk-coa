@@ -2,6 +2,7 @@
  * Copyright (C) 2016+ AzerothCore <www.azerothcore.org>, released under GNU AGPL v3 license: https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
  */
 
+#include "CoADungeonTuning.h"
 #include "Creature.h"
 #include "Map.h"
 #include "CellImpl.h"
@@ -365,7 +366,7 @@ namespace
                 if (!player->IsAlive() || player->IsGameMaster() || !_hit->insert(player->GetGUID()).second)
                     continue;
                 SpellNonMeleeDamage log(_owner, player, sSpellMgr->GetSpellInfo(SpellOverrunTrample), SPELL_SCHOOL_MASK_NORMAL);
-                log.damage = damage;
+                log.damage = DungeonTuning::HealCheckDamage(_owner, player, log.spellInfo, log.schoolMask, damage);
                 Unit::DealDamageMods(player, log.damage, &log.absorb);
                 _owner->SendSpellNonMeleeDamageLog(&log);
                 _owner->DealSpellDamage(&log, true);

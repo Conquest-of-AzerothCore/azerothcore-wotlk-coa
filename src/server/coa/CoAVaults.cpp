@@ -2,6 +2,7 @@
  * Copyright (C) 2016+ AzerothCore <www.azerothcore.org>, released under GNU AGPL v3 license: https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
  */
 
+#include "CoADungeonTuning.h"
 #include "AscensionDungeonRelease.h"
 #include "CoAOtherSideDamage.h"
 #include "Containers.h"
@@ -2181,7 +2182,7 @@ class spell_coa_custom_dungeon_fierce_blow : public SpellScript
         DamageInfo absorb(caster, target, mitigated, GetSpellInfo(), SPELL_SCHOOL_MASK_NORMAL, SPELL_DIRECT_DAMAGE, blow - mitigated);
         Unit::CalcAbsorbResist(absorb);
         SpellNonMeleeDamage damage(caster, target, GetSpellInfo(), SPELL_SCHOOL_MASK_NORMAL);
-        damage.damage = absorb.GetDamage();
+        damage.damage = DungeonTuning::HealCheckDamage(caster, target, GetSpellInfo(), damage.schoolMask, absorb.GetDamage());
         damage.absorb = absorb.GetAbsorb();
         damage.resist = absorb.GetResist();
         damage.cleanDamage = blow - mitigated;

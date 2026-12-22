@@ -1,3 +1,4 @@
+#include "CoADungeonTuning.h"
 #include "AllCreatureScript.h"
 #include "AllSpellScript.h"
 #include "CellImpl.h"
@@ -828,7 +829,10 @@ namespace
         {
             if (servant->GetExactDist(target) <= 1.5f)
             {
-                Unit::DealDamage(servant, target, target->GetHealth());
+                if (DungeonTuning::UseHealChecks(owner->GetMap()))
+                    Hit(owner, target, SpellWailOfSouls, target->CountPctFromMaxHealth(120));
+                else
+                    Unit::DealDamage(servant, target, target->GetHealth());
                 servant->KillSelf();
                 minion.done = true;
                 return;
