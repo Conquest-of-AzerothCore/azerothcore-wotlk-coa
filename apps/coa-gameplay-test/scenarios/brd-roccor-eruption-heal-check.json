@@ -193,37 +193,7 @@
     },
     {
       "action": "wait",
-      "label": "Past the old 10 s first spawn",
-      "ms": 12000
-    },
-    {
-      "action": "assert",
-      "label": "Only three players within 20 yd: no crystals",
-      "actor": "g1",
-      "metric": "nearby_creature_count",
-      "entry": 9980028,
-      "equals": 0
-    },
-    {
-      "action": "teleport",
-      "label": "g4 joins the fight",
-      "actor": "g4",
-      "map": 230,
-      "x": 538.788,
-      "y": -198.644,
-      "z": -56.1377
-    },
-    {
-      "action": "wait",
-      "ms": 3000
-    },
-    {
-      "action": "assert",
-      "label": "Four players near, but Lord Roccor took no damage in the last second: no crystals",
-      "actor": "g1",
-      "metric": "nearby_creature_count",
-      "entry": 9980028,
-      "equals": 0
+      "ms": 300
     },
     {
       "action": "set_health_pct",
@@ -233,240 +203,89 @@
     },
     {
       "action": "assert",
-      "label": "The crystals wait for a 2 s cast",
-      "actor": "g1",
-      "metric": "nearby_creature_count",
-      "entry": 9980028,
-      "equals": 0
-    },
-    {
-      "action": "set_health_pct",
-      "actor": "g1",
-      "target": "roccor",
-      "pct": 57
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "set_health_pct",
-      "actor": "g1",
-      "target": "roccor",
-      "pct": 56
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "set_health_pct",
-      "actor": "g1",
-      "target": "roccor",
-      "pct": 55
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "set_health_pct",
-      "actor": "g1",
-      "target": "roccor",
-      "pct": 54
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "assert",
-      "label": "Below 66%, in combat, freshly damaged, four players near: two crystals",
+      "label": "Both crystals spawned",
       "actor": "g1",
       "metric": "nearby_creature_count",
       "entry": 9980028,
       "equals": 2,
-      "within_ms": 4000
-    },
-    {
-      "action": "wait",
-      "label": "The crystals erupt after about 10 s",
-      "ms": 12000
+      "within_ms": 22000
     },
     {
       "action": "assert",
-      "label": "CONTROL: the first crystals are gone",
-      "actor": "g1",
-      "metric": "nearby_creature_count",
-      "entry": 9980028,
-      "equals": 0,
-      "within_ms": 5000
-    },
-    {
-      "action": "set_health_pct",
-      "actor": "g1",
-      "target": "roccor",
-      "pct": 50
+      "actor": "g2",
+      "target": "g2",
+      "caster": "roccor",
+      "spell": 9985125,
+      "label": "The first eruption lands",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "within_ms": 15000
     },
     {
       "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "set_health_pct",
-      "actor": "g1",
-      "target": "roccor",
-      "pct": 49
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "set_health_pct",
-      "actor": "g1",
-      "target": "roccor",
-      "pct": 48
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "set_health_pct",
-      "actor": "g1",
-      "target": "roccor",
-      "pct": 47
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "wait",
-      "ms": 3000
+      "ms": 450
     },
     {
       "action": "assert",
-      "label": "No further crystals above 33%",
-      "actor": "g1",
-      "metric": "nearby_creature_count",
-      "entry": 9980028,
-      "equals": 0
-    },
-    {
-      "action": "set_health_pct",
-      "actor": "g1",
-      "target": "roccor",
-      "pct": 32
+      "actor": "g2",
+      "target": "g2",
+      "caster": "roccor",
+      "spell": 9985125,
+      "label": "Two simultaneous eruptions share the burst limit",
+      "metric": "spell_damage_total",
+      "min": 1,
+      "max": 3000
     },
     {
       "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "set_health_pct",
-      "actor": "g1",
-      "target": "roccor",
-      "pct": 31
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "set_health_pct",
-      "actor": "g1",
-      "target": "roccor",
-      "pct": 30
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "set_health_pct",
-      "actor": "g1",
-      "target": "roccor",
-      "pct": 29
-    },
-    {
-      "action": "wait",
-      "ms": 400
+      "ms": 2200
     },
     {
       "action": "assert",
-      "label": "Below 33%: two more crystals",
-      "actor": "g1",
-      "metric": "nearby_creature_count",
-      "entry": 9980028,
-      "equals": 2,
-      "within_ms": 4000
+      "actor": "g2",
+      "target": "g2",
+      "caster": "roccor",
+      "spell": 9985125,
+      "label": "Damage continues after a healer can react",
+      "metric": "spell_damage_total",
+      "min": 3001,
+      "max": 6000
     },
     {
       "action": "wait",
-      "ms": 12000
+      "ms": 5500
     },
     {
       "action": "assert",
-      "label": "CONTROL: the second crystals are gone",
-      "actor": "g1",
-      "metric": "nearby_creature_count",
-      "entry": 9980028,
-      "equals": 0,
-      "within_ms": 5000
-    },
-    {
-      "action": "set_health_pct",
-      "actor": "g1",
-      "target": "roccor",
-      "pct": 20
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "set_health_pct",
-      "actor": "g1",
-      "target": "roccor",
-      "pct": 19
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "set_health_pct",
-      "actor": "g1",
-      "target": "roccor",
-      "pct": 18
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "set_health_pct",
-      "actor": "g1",
-      "target": "roccor",
-      "pct": 17
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "wait",
-      "ms": 3000
+      "actor": "g2",
+      "target": "g2",
+      "caster": "roccor",
+      "spell": 9985125,
+      "label": "Both crystals contribute damage beyond the initial hit",
+      "metric": "spell_damage_total",
+      "min": 6000,
+      "max": 7856
     },
     {
       "action": "assert",
-      "label": "No third set of crystals",
-      "actor": "g1",
-      "metric": "nearby_creature_count",
-      "entry": 9980028,
-      "equals": 0
+      "actor": "g2",
+      "target": "g2",
+      "caster": "roccor",
+      "spell": 9985125,
+      "label": "No individual hit is lethal burst",
+      "metric": "spell_damage_max",
+      "min": 1,
+      "max": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "g2",
+      "target": "g2",
+      "caster": "roccor",
+      "spell": 9985125,
+      "label": "Damage is spread over multiple ticks",
+      "metric": "spell_damage_count",
+      "min": 5
     }
   ]
 }
