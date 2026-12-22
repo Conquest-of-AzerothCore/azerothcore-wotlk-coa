@@ -5,10 +5,10 @@ maps 960 and 968. The Faire's world data is in the world database updates.
 
 ## Layout
 
-`src/` holds the Faire-wide code: the portal switch, the candy, the `.azzar` command root, the shared mini-game
-framework (`AzzarFaireGame`), the instance scripts of maps 960 and 968 that host one game session each, and the shared
-exit portal (creatures 9997810 and 99652) and return spell (255753). Each mini-game has its own folder, `src/<Game>/`
-and `tests/<Game>/`.
+`src/` holds the Faire-wide code: the portal switch, the candy, the Raffle Stand purchase credit, the `.azzar` command
+root, the shared mini-game framework (`AzzarFaireGame`), the instance scripts of maps 960 and 968 that host one game
+session each, and the shared exit portal (creatures 9997810 and 99652) and return spell (255753). Each mini-game has
+its own folder, `src/<Game>/` and `tests/<Game>/`.
 
 ## Configuration
 

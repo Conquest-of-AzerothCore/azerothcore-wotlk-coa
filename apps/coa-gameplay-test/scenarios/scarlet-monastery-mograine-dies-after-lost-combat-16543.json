@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "name": "Scarlet Monastery: a resurrected Mograine dies although he lost combat during his staged death (#16543)",
+  "contract": [
+    "Scarlet Commander Mograine 3976 cannot drop below 1 health until High Inquisitor Whitemane 3977 has resurrected him: his On Aggro row 9 sets the floor and his On Reached Point 1 row 19 removes it.",
+    "Row 9 ran on every aggro. When everyone who fought him dies while he lies in his staged death he leaves combat without a reset, so the next attack after the resurrection is a new aggro that set the floor again with nothing left to remove it. Row 9 now runs once per life or reset.",
+    "Tank p1 stages Mograine's death. p2 joins from another phase, takes Whitemane and p1 dies. CONTROL: Mograine is out of combat while he still lies there. p2 brings Whitemane under 50 %, she resurrects him, p2 engages him and lands a killing blow. DISCRIMINATING: he dies and leaves a corpse; before the fix he stays at 1 health."
+  ],
+  "timeout_ms": 180000,
+  "location": { "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6, "o": 0.0 },
+  "players": [
+    { "id": "p1", "race": 1, "class": 1, "level": 60 },
+    { "id": "p2", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "group", "actor": "p1", "target": "p2" },
+    { "action": "teleport", "actor": "p1", "map": 189, "x": 1165.0, "y": 1398.6, "z": 32.2, "o": 0.0 },
+    { "action": "assert", "label": "SETUP: p1 is in the Cathedral", "actor": "p1", "metric": "map_id", "equals": 189, "within_ms": 15000 },
+    { "action": "teleport", "actor": "p2", "map": 189, "x": 1165.0, "y": 1398.6, "z": 32.2, "o": 0.0 },
+    { "action": "assert", "label": "SETUP: p2 is in the Cathedral", "actor": "p2", "metric": "map_id", "equals": 189, "within_ms": 15000 },
+    { "action": "set_health", "actor": "p1", "value": 100000000, "maximum": 100000000 },
+    { "action": "set_health", "actor": "p2", "value": 100000000, "maximum": 100000000 },
+    { "action": "set_phase", "label": "Only p1 joins the bosses' phase", "actor": "p1", "value": 1 },
+    { "action": "wait", "label": "Let the grid activate", "ms": 2500 },
+    { "action": "bind_nearby", "actor": "p1", "as": "mograine", "entry": 3976 },
+    { "action": "attack_nearby", "label": "p1 pulls Mograine", "actor": "p1", "entry": 3976, "damage_pct": 10 },
+    { "action": "assert", "label": "CONTROL: Mograine fights p1", "actor": "mograine", "metric": "combat", "equals": 1, "within_ms": 3000 },
+    { "action": "set_health_pct", "label": "Bring Mograine to his staged death", "actor": "p1", "entry": 3976, "pct": 1 },
+    { "action": "assert", "label": "CONTROL: Mograine lies in his staged death", "actor": "p1", "metric": "nearby_creature_selectable", "entry": 3976, "equals": 0, "within_ms": 5000 },
+    { "action": "set_phase", "label": "p2 joins after the pull", "actor": "p2", "value": 1 },
+    { "action": "wait", "ms": 2000 },
+    { "action": "set_health_pct", "label": "p2 takes Whitemane", "actor": "p2", "entry": 3977, "pct": 60 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "die", "label": "Mograine's only attacker dies", "actor": "p1" },
+    { "action": "assert", "label": "CONTROL: Mograine left combat during his staged death", "actor": "mograine", "metric": "combat", "equals": 0, "within_ms": 5000 },
+    { "action": "assert", "label": "CONTROL: he still waits for his resurrection", "actor": "p2", "metric": "nearby_creature_selectable", "entry": 3976, "equals": 0 },
+    { "action": "set_health_pct", "label": "Bring Whitemane under 50 %", "actor": "p2", "entry": 3977, "pct": 40 },
+    { "action": "assert", "label": "CONTROL: Whitemane resurrected Mograine", "actor": "p2", "metric": "nearby_creature_selectable", "entry": 3976, "equals": 1, "within_ms": 45000 },
+    { "action": "attack_nearby", "label": "p2 engages the resurrected Mograine", "actor": "p2", "entry": 3976, "radius": 60, "damage_pct": 10 },
+    { "action": "assert", "label": "CONTROL: Mograine fights p2", "actor": "mograine", "metric": "combat", "equals": 1, "within_ms": 3000 },
+    { "action": "wait", "label": "Let his aggro rows run", "ms": 1500 },
+    { "action": "attack_nearby", "label": "DISCRIMINATING: the killing blow kills him", "actor": "p2", "entry": 3976, "radius": 60, "kill": true },
+    { "action": "assert", "label": "He left a corpse", "actor": "p2", "metric": "nearby_creature_count", "entry": 3976, "dead": true, "equals": 1, "within_ms": 2000 }
+  ]
+}

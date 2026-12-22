@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "name": "Draconic Infused Emblem: 100 spell power at level 60, and the client text says so (#12631)",
+  "contract": [
+    "#12631: Draconic Infused Emblem (22268, Heroic 102339) reads 'Increases your spell power by 5 for 15 sec'. Chromatic",
+    "Infusion 27675 has BasePoints 4 + 1 die and 1.61017 per level from level 1 to 60, so the server gives 5 + int(59 * 1.61017)",
+    "= 100 at level 60. Only the client text ${$m1+0} left the level term out; coa_client_spell_description restates it as",
+    "${$m1+$ppl1}. No metric reads the text; the scenario proves that the server sends a row for the spell (none was sent",
+    "before) and pins the 100 the new text states."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "m",
+      "race": 1,
+      "class": 8,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login and the spell patch stream settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the client gets a corrected Chromatic Infusion row",
+      "actor": "m",
+      "metric": "client_spell_field",
+      "spell": 27675,
+      "field": 0,
+      "equals": 27675,
+      "within_ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "m",
+      "item": 22268
+    },
+    {
+      "action": "equip",
+      "actor": "m",
+      "item": 22268,
+      "slot": 12
+    },
+    {
+      "action": "wait",
+      "label": "Equip cooldown of the trinket",
+      "ms": 31000
+    },
+    {
+      "action": "snapshot",
+      "label": "Spell power with the emblem equipped, before the use",
+      "actor": "m",
+      "metric": "spell_power",
+      "school": 2,
+      "save_as": "sp"
+    },
+    {
+      "action": "use_item",
+      "label": "Use the emblem",
+      "actor": "m",
+      "item": 22268,
+      "spell": 27675
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the use gives 100 spell power at level 60",
+      "actor": "m",
+      "metric": "spell_power",
+      "school": 2,
+      "relative_to": "sp",
+      "equals": 100,
+      "within_ms": 2000
+    }
+  ]
+}

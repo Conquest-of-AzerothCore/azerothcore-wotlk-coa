@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "name": "Azzar Faire crab, moss, torch and Pipa achievements count (#16557, #16558, #16559, #16571)",
+  "contract": [
+    "Issues #16557, #16559, #16558 and #16571: achievements 90088 Crab Exterminator, 90089 Mossling Hater, 90086 Playing with Magical Fire and 90065 Befriending the One True Owner never advance.",
+    "Achievement_Criteria.dbc: 60163 kill Azzar Crawler 372016 (400), 60164 kill Moss Elemental 372015 (500), 60161 cast Labley Torch 255790 (100), 60107 do text emote 58 KISS (1), described as 'Throw Pipa a kiss'. The server advances these criteria types only when they have achievement_criteria_data.",
+    "One kill of each creature, one Labley's Magic Torch 558516 thrown at another player and one kiss for Pipa, Queen of Diamonds 371928 each count once. The kiss completes its achievement, which resets the counter, so the test reads the achievement; a kiss for the other player before that does not earn it."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8816.5,
+    "y": 627.0,
+    "z": 94.1,
+    "o": 3.8
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "friend",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the fixture settle",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "No crab counted yet",
+      "actor": "hero",
+      "metric": "achievement_criteria_progress",
+      "criteria": 60163,
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "as": "crab",
+      "entry": 372016,
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 372016,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "An Azzar Crawler counts for Crab Exterminator",
+      "actor": "hero",
+      "metric": "achievement_criteria_progress",
+      "criteria": 60163,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "No moss counted yet",
+      "actor": "hero",
+      "metric": "achievement_criteria_progress",
+      "criteria": 60164,
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "as": "moss",
+      "entry": 372015,
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 372015,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "A Moss Elemental counts for Mossling Hater",
+      "actor": "hero",
+      "metric": "achievement_criteria_progress",
+      "criteria": 60164,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "No torch counted yet",
+      "actor": "hero",
+      "metric": "achievement_criteria_progress",
+      "criteria": 60161,
+      "equals": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 558516,
+      "count": 2
+    },
+    {
+      "action": "use_item",
+      "label": "Throw a torch at the friend",
+      "actor": "hero",
+      "item": 558516,
+      "spell": 255790,
+      "target": "friend"
+    },
+    {
+      "action": "assert",
+      "label": "The torch counts for Playing with Magical Fire",
+      "actor": "hero",
+      "metric": "achievement_criteria_progress",
+      "criteria": 60161,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "client_packet",
+      "label": "Kiss the friend",
+      "actor": "hero",
+      "opcode": 260,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 58
+        },
+        {
+          "u32": 0
+        },
+        {
+          "actor_guid": "friend"
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "A kiss for someone else does not earn it",
+      "actor": "hero",
+      "metric": "has_achievement",
+      "achievement": 90065,
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "as": "pipa",
+      "entry": 371928,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "client_packet",
+      "label": "Kiss Pipa",
+      "actor": "hero",
+      "opcode": 260,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 58
+        },
+        {
+          "u32": 0
+        },
+        {
+          "actor_guid": "pipa"
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "Kissing Pipa earns Befriending the One True Owner",
+      "actor": "hero",
+      "metric": "has_achievement",
+      "achievement": 90065,
+      "equals": 1,
+      "within_ms": 3000
+    }
+  ]
+}

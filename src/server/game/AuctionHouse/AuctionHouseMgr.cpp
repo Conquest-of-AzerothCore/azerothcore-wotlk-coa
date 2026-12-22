@@ -30,9 +30,12 @@
 #include "UpdateTime.h"
 #include "World.h"
 #include "WorldPacket.h"
+#include <algorithm>
 #include <vector>
 
-constexpr auto AH_MINIMUM_DEPOSIT = 100;
+// The client clamps its deposit display to the same minimums: 1 copper, and 1 silver for vanity items.
+constexpr uint32 AH_MINIMUM_DEPOSIT = 1;
+constexpr uint32 AH_MINIMUM_VANITY_DEPOSIT = 100;
 
 AuctionHouseMgr::AuctionHouseMgr() : _auctionHouseSearcher(new AuctionHouseSearcher())
 {
@@ -110,22 +113,28 @@ uint32 AuctionHouseMgr::GetAuctionDeposit(AuctionHouseEntry const* entry, uint32
 {
     uint32 MSV = pItem->GetTemplate()->SellPrice;
 
+    float const rate = sWorld->getRate(RATE_AUCTION_DEPOSIT);
+    uint32 minimumDeposit = 0;
+    if (rate > 0.0f)
+    {
+        minimumDeposit = AH_MINIMUM_DEPOSIT;
+        if (pItem->GetTemplate()->Quality == ITEM_QUALITY_ARTIFACT)
+            minimumDeposit = std::max(minimumDeposit, uint32(AH_MINIMUM_VANITY_DEPOSIT * rate));
+    }
+
     if (MSV <= 0)
-        return AH_MINIMUM_DEPOSIT * sWorld->getRate(RATE_AUCTION_DEPOSIT);
+        return minimumDeposit;
 
     float multiplier = CalculatePct(float(entry->depositPercent), 3);
     uint32 timeHr = (((time / 60) / 60) / 12);
-    uint32 deposit = uint32(((multiplier * MSV * count / 3) * timeHr * 3) * sWorld->getRate(RATE_AUCTION_DEPOSIT));
+    uint32 deposit = uint32(((multiplier * MSV * count / 3) * timeHr * 3) * rate);
 
     LOG_DEBUG("auctionHouse", "MSV:        {}", MSV);
     LOG_DEBUG("auctionHouse", "Items:      {}", count);
     LOG_DEBUG("auctionHouse", "Multiplier: {}", multiplier);
     LOG_DEBUG("auctionHouse", "Deposit:    {}", deposit);
 
-    if (deposit < AH_MINIMUM_DEPOSIT * sWorld->getRate(RATE_AUCTION_DEPOSIT))
-        return AH_MINIMUM_DEPOSIT * sWorld->getRate(RATE_AUCTION_DEPOSIT);
-    else
-        return deposit;
+    return std::max(deposit, minimumDeposit);
 }
 
 //does not clear ram
