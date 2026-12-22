@@ -30,6 +30,11 @@ namespace CoADamage
         else
             source->CalculateSpellDamageTaken(&damage,
                 int32(target->SpellDamageBonusTaken(source, info, amount, SPELL_DIRECT_DAMAGE)), info);
+        DamageInfo mitigated(damage, SPELL_DIRECT_DAMAGE, BASE_ATTACK, SPELL_MISS_NONE);
+        Unit::CalcAbsorbResist(mitigated);
+        damage.damage = mitigated.GetDamage();
+        damage.absorb = mitigated.GetAbsorb();
+        damage.resist = mitigated.GetResist();
         Unit::DealDamageMods(target, damage.damage, &damage.absorb);
         source->SendSpellNonMeleeDamageLog(&damage);
         source->DealSpellDamage(&damage, true);
