@@ -11447,55 +11447,70 @@ class spell_coa_dm_call_of_the_grave : public AuraScript
     }
 };
 
-class spell_coa_dm_tsuzee_sinister_strike : public SpellScript
+namespace
 {
-    PrepareSpellScript(spell_coa_dm_tsuzee_sinister_strike);
+    constexpr uint32 NpcTsuzee = 11467;
+    constexpr uint32 NpcRivendare = 10440;
+
+    struct HealthShare
+    {
+        uint32 entry;
+        uint32 spell;
+        float percent;
+        float jumpFactor;
+        bool sparesVictim;
+    };
+
+    constexpr HealthShare HealthShares[] =
+    {
+        { NpcAntusul, 2100080, 50.0f, 0.7f, false },
+        { NpcZumrah, 2090114, 40.0f, 1.0f, false },
+        { NpcVelratha, 2102544, 35.0f, 1.0f, false },
+        { NpcFallout, 2102617, 35.0f, 1.0f, false },
+        { NpcForresten, 49048, 40.0f, 1.0f, true },
+        { NpcRivendare, 17393, 45.0f, 1.0f, true },
+        { NpcTortheldrin, 2100050, 45.0f, 1.0f, true },
+        { NpcZevrim, 2100059, 40.0f, 0.7f, true },
+        { NpcTsuzee, 2100169, 15.0f, 1.0f, false }
+    };
+}
+
+class spell_coa_mythic_boss_health_share : public SpellScript
+{
+    PrepareSpellScript(spell_coa_mythic_boss_health_share);
 
     void HandleHit()
     {
         Unit* caster = GetCaster();
         Unit* target = GetHitUnit();
-        if (!caster || !target || caster->GetEntry() != 11467
-            || caster->GetMap()->GetSpawnMode() != DungeonMode::SpawnModeMythic)
+        if (!caster || !target || caster->GetMap()->GetSpawnMode() != DungeonMode::SpawnModeMythic)
             return;
-        SetHitDamage(0);
-        CoADamage::Share(caster, target, GetSpellInfo()->Id, 15.0f);
+        SpellInfo const* info = GetSpellInfo();
+        for (HealthShare const& share : HealthShares)
+        {
+            if (share.entry != caster->GetEntry() || share.spell != info->Id)
+                continue;
+            float const percent = share.percent * _falloff;
+            _falloff *= share.jumpFactor;
+            if (share.sparesVictim && target == caster->GetVictim())
+                return;
+            SetHitDamage(0);
+            CoADamage::Share(caster, target, info->Id, percent);
+            return;
+        }
     }
+
+    float _falloff = 1.0f;
 
     void Register() override
     {
-        OnHit += SpellHitFn(spell_coa_dm_tsuzee_sinister_strike::HandleHit);
-    }
-};
-
-class spell_coa_zf_antusul_chain_lightning : public SpellScript
-{
-    PrepareSpellScript(spell_coa_zf_antusul_chain_lightning);
-
-    void HandleHit()
-    {
-        Unit* caster = GetCaster();
-        Unit* target = GetHitUnit();
-        if (!caster || !target || caster->GetEntry() != 8127
-            || caster->GetMap()->GetSpawnMode() != DungeonMode::SpawnModeMythic)
-            return;
-        SetHitDamage(0);
-        CoADamage::Share(caster, target, GetSpellInfo()->Id, _share);
-        _share *= GetSpellInfo()->Effects[EFFECT_0].DamageMultiplier;
-    }
-
-    float _share = 50.0f;
-
-    void Register() override
-    {
-        OnHit += SpellHitFn(spell_coa_zf_antusul_chain_lightning::HandleHit);
+        OnHit += SpellHitFn(spell_coa_mythic_boss_health_share::HandleHit);
     }
 };
 
 void AddCoAMythicClassicDungeonsScripts()
 {
-    RegisterSpellScript(spell_coa_zf_antusul_chain_lightning);
-    RegisterSpellScript(spell_coa_dm_tsuzee_sinister_strike);
+    RegisterSpellScript(spell_coa_mythic_boss_health_share);
     RegisterSpellScript(spell_coa_dm_call_of_the_grave);
     new CoAMythicExtrasConfig();
     new CoAMythicDebugSpeed();
