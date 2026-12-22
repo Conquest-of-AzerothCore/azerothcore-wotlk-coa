@@ -1,38 +1,37 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "ScriptMgr.h"
-#include "Spell.h"
-#include "SpellAuraEffects.h"
-#include "SpellInfo.h"
+#include "SpellAuras.h"
+#include "SpellScript.h"
+#include "SpellScriptLoader.h"
 #include "Unit.h"
-#include <algorithm>
 
 namespace
 {
 constexpr uint32 SharedCooldownMarker = 985813;
 
-bool StartsSharedCooldown(SpellInfo const* info)
+class aura_ascension_high_risk_weapon_enchant : public AuraScript
 {
-    return std::any_of(info->Effects.begin(), info->Effects.end(), [](SpellEffectInfo const& effect)
-    {
-        return effect.TriggerSpell == SharedCooldownMarker;
-    });
-}
+    PrepareAuraScript(aura_ascension_high_risk_weapon_enchant);
 
-class high_risk_weapon_enchant_cooldown : public AllSpellScript
-{
-public:
-    high_risk_weapon_enchant_cooldown() : AllSpellScript("high_risk_weapon_enchant_cooldown",
-        {ALLSPELLHOOK_CAN_PREPARE}) { }
-
-    bool CanPrepare(Spell* spell, SpellCastTargets const*, AuraEffect const* triggeredByAura) override
+    bool Validate(SpellInfo const*) override
     {
-        return !triggeredByAura || !StartsSharedCooldown(triggeredByAura->GetSpellInfo()) ||
-            !spell->GetCaster()->HasAura(SharedCooldownMarker);
+        return ValidateSpellInfo({SharedCooldownMarker});
+    }
+
+    void RefuseDuringSharedCooldown(ProcEventInfo&)
+    {
+        if (GetTarget()->HasAura(SharedCooldownMarker))
+            PreventDefaultAction();
+    }
+
+    void Register() override
+    {
+        OnProc += AuraProcFn(aura_ascension_high_risk_weapon_enchant::RefuseDuringSharedCooldown);
     }
 };
 }
 
 void AddSC_AscensionHighRiskWeaponEnchants()
 {
-    new high_risk_weapon_enchant_cooldown();
+    RegisterSpellScript(aura_ascension_high_risk_weapon_enchant);
 }
