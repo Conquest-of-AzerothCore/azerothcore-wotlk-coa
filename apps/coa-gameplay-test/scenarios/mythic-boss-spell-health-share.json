@@ -113,7 +113,7 @@
     },
     {
       "action": "command",
-      "label": "SETUP: zumrah is hostile, as after the event that starts the fight",
+      "label": "SETUP: zumrah is hostile",
       "actor": "tank",
       "command": ".npc set faction temp 14"
     },
@@ -174,6 +174,17 @@
       "distance": 4
     },
     {
+      "action": "select",
+      "actor": "tank",
+      "target": "velratha"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: velratha is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
       "action": "wait",
       "ms": 300
     },
@@ -230,6 +241,17 @@
       "distance": 4
     },
     {
+      "action": "select",
+      "actor": "tank",
+      "target": "fallout"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: fallout is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
       "action": "wait",
       "ms": 300
     },
@@ -283,7 +305,7 @@
       "actor": "tank",
       "entry": 10558,
       "as": "forresten",
-      "distance": 4
+      "distance": 12
     },
     {
       "action": "select",
@@ -292,7 +314,7 @@
     },
     {
       "action": "command",
-      "label": "SETUP: forresten is hostile, as after the event that starts the fight",
+      "label": "SETUP: forresten is hostile",
       "actor": "tank",
       "command": ".npc set faction temp 14"
     },
@@ -302,8 +324,23 @@
       "target": "tank"
     },
     {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 10558,
+      "damage_pct": 10
+    },
+    {
       "action": "wait",
       "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: forresten fights the tank",
+      "actor": "forresten",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
     },
     {
       "action": "cast",
@@ -377,13 +414,39 @@
       "distance": 4
     },
     {
+      "action": "select",
+      "actor": "tank",
+      "target": "rivendare"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: rivendare is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
       "action": "creature_attack",
       "actor": "rivendare",
       "target": "tank"
     },
     {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 10440,
+      "damage_pct": 10
+    },
+    {
       "action": "wait",
       "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: rivendare fights the tank",
+      "actor": "rivendare",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
     },
     {
       "action": "cast",
@@ -463,7 +526,7 @@
     },
     {
       "action": "command",
-      "label": "SETUP: tortheldrin is hostile, as after the event that starts the fight",
+      "label": "SETUP: tortheldrin is hostile",
       "actor": "tank",
       "command": ".npc set faction temp 14"
     },
@@ -473,8 +536,23 @@
       "target": "tank"
     },
     {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 11486,
+      "damage_pct": 10
+    },
+    {
       "action": "wait",
       "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tortheldrin fights the tank",
+      "actor": "tortheldrin",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
     },
     {
       "action": "cast",
@@ -548,13 +626,39 @@
       "distance": 4
     },
     {
+      "action": "select",
+      "actor": "tank",
+      "target": "zevrim"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: zevrim is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
       "action": "creature_attack",
       "actor": "zevrim",
       "target": "tank"
     },
     {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 11490,
+      "damage_pct": 10
+    },
+    {
       "action": "wait",
       "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: zevrim fights the tank",
+      "actor": "zevrim",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
     },
     {
       "action": "cast",

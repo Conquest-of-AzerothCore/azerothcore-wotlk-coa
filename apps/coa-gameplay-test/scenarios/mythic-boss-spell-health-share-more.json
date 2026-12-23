@@ -2,8 +2,8 @@
   "schema": 1,
   "name": "Mythic bosses: more spells nobody can stop take a health share",
   "contract": [
-    "Razorclaw, Fairbanks, Voone, Serpentis, Illyanna, Balnazzar, Landslide, Aurius, Grimlok, Velratha, Electrocutioner and Roccor hit for a share of maximum health.",
-    "Agathelos, Rattlegore, Ghamoo-ra, Barthilas, Crowd Pummeler and Wyrmthalak do so for everyone but their current target, who keeps the plain hit."
+    "Razorclaw, Fairbanks, Voone, Serpentis, Illyanna, Balnazzar, Landslide, Grimlok, Velratha and Roccor hit for a share of maximum health.",
+    "Agathelos, Ghamoo-ra, Barthilas and Crowd Pummeler do so for everyone but their current target, who keeps the plain hit."
   ],
   "timeout_ms": 240000,
   "location": {
@@ -118,6 +118,17 @@
       "distance": 4
     },
     {
+      "action": "select",
+      "actor": "tank",
+      "target": "razorclaw"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: razorclaw is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
       "action": "wait",
       "ms": 300
     },
@@ -184,6 +195,17 @@
       "entry": 4542,
       "as": "fairbanks",
       "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "fairbanks"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: fairbanks is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
     },
     {
       "action": "wait",
@@ -254,6 +276,17 @@
       "distance": 4
     },
     {
+      "action": "select",
+      "actor": "tank",
+      "target": "voone"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: voone is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
       "action": "wait",
       "ms": 300
     },
@@ -322,6 +355,17 @@
       "distance": 4
     },
     {
+      "action": "select",
+      "actor": "tank",
+      "target": "serpentis"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: serpentis is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
       "action": "wait",
       "ms": 300
     },
@@ -388,6 +432,17 @@
       "entry": 11488,
       "as": "illyanna",
       "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "illyanna"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: illyanna is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
     },
     {
       "action": "wait",
@@ -489,6 +544,17 @@
       "distance": 4
     },
     {
+      "action": "select",
+      "actor": "tank",
+      "target": "balnazzar"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: balnazzar is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
       "action": "wait",
       "ms": 300
     },
@@ -557,6 +623,17 @@
       "distance": 4
     },
     {
+      "action": "select",
+      "actor": "tank",
+      "target": "landslide"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: landslide is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
       "action": "wait",
       "ms": 300
     },
@@ -620,88 +697,20 @@
     {
       "action": "summon",
       "actor": "tank",
-      "entry": 10917,
-      "as": "aurius",
+      "entry": 4854,
+      "as": "grimlok",
       "distance": 4
     },
     {
       "action": "select",
       "actor": "tank",
-      "target": "aurius"
+      "target": "grimlok"
     },
     {
       "action": "command",
-      "label": "SETUP: aurius is hostile, as after the event that starts the fight",
+      "label": "SETUP: grimlok is hostile",
       "actor": "tank",
       "command": ".npc set faction temp 14"
-    },
-    {
-      "action": "wait",
-      "ms": 300
-    },
-    {
-      "action": "set_health",
-      "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "set_health",
-      "actor": "tank",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "cast",
-      "actor": "aurius",
-      "spell": 17149,
-      "target": "dps",
-      "triggered": true
-    },
-    {
-      "action": "assert",
-      "label": "aurius: 17149 takes 40% of maximum health",
-      "actor": "dps",
-      "caster_entry": 10917,
-      "target": "dps",
-      "spell": 17149,
-      "metric": "spell_damage_max",
-      "min": 200000,
-      "max": 400000,
-      "within_ms": 5000
-    },
-    {
-      "action": "attack_nearby",
-      "actor": "tank",
-      "entry": 10917,
-      "kill": true
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: aurius is gone",
-      "actor": "aurius",
-      "metric": "alive",
-      "equals": 0,
-      "within_ms": 5000
-    },
-    {
-      "action": "set_health",
-      "actor": "tank",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "set_health",
-      "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "summon",
-      "actor": "tank",
-      "entry": 4854,
-      "as": "grimlok",
-      "distance": 4
     },
     {
       "action": "wait",
@@ -772,6 +781,17 @@
       "distance": 4
     },
     {
+      "action": "select",
+      "actor": "tank",
+      "target": "velratha"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: velratha is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
       "action": "wait",
       "ms": 300
     },
@@ -835,139 +855,20 @@
     {
       "action": "summon",
       "actor": "tank",
-      "entry": 6235,
-      "as": "electrocutioner",
-      "distance": 4
-    },
-    {
-      "action": "wait",
-      "ms": 300
-    },
-    {
-      "action": "set_health",
-      "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "set_health",
-      "actor": "tank",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "cast",
-      "actor": "electrocutioner",
-      "spell": 380502,
-      "target": "dps",
-      "triggered": true
-    },
-    {
-      "action": "assert",
-      "label": "electrocutioner: 380502 takes 25% of maximum health",
-      "actor": "dps",
-      "caster_entry": 6235,
-      "target": "dps",
-      "spell": 380502,
-      "metric": "spell_damage_max",
-      "min": 125000,
-      "max": 250000,
-      "within_ms": 5000
-    },
-    {
-      "action": "set_health",
-      "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "set_health",
-      "actor": "tank",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "cast",
-      "actor": "electrocutioner",
-      "spell": 2102791,
-      "target": "dps",
-      "triggered": true
-    },
-    {
-      "action": "assert",
-      "label": "electrocutioner: 2102791 takes 25% of maximum health",
-      "actor": "dps",
-      "caster_entry": 6235,
-      "target": "dps",
-      "spell": 2102791,
-      "metric": "spell_damage_max",
-      "min": 125000,
-      "max": 250000,
-      "within_ms": 5000
-    },
-    {
-      "action": "set_health",
-      "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "set_health",
-      "actor": "tank",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "cast",
-      "actor": "electrocutioner",
-      "spell": 380505,
-      "target": "dps",
-      "triggered": true
-    },
-    {
-      "action": "assert",
-      "label": "electrocutioner: 380505 takes 25% of maximum health",
-      "actor": "dps",
-      "caster_entry": 6235,
-      "target": "dps",
-      "spell": 380505,
-      "metric": "spell_damage_max",
-      "min": 125000,
-      "max": 250000,
-      "within_ms": 5000
-    },
-    {
-      "action": "attack_nearby",
-      "actor": "tank",
-      "entry": 6235,
-      "kill": true
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: electrocutioner is gone",
-      "actor": "electrocutioner",
-      "metric": "alive",
-      "equals": 0,
-      "within_ms": 5000
-    },
-    {
-      "action": "set_health",
-      "actor": "tank",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "set_health",
-      "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "summon",
-      "actor": "tank",
       "entry": 9025,
       "as": "roccor",
       "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "roccor"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: roccor is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
     },
     {
       "action": "wait",
@@ -1038,9 +939,26 @@
       "distance": 4
     },
     {
+      "action": "select",
+      "actor": "tank",
+      "target": "agathelos"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: agathelos is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
       "action": "creature_attack",
       "actor": "agathelos",
       "target": "tank"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 4422,
+      "damage_pct": 10
     },
     {
       "action": "wait",
@@ -1057,6 +975,15 @@
       "actor": "tank",
       "value": 1000000,
       "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: agathelos fights the tank",
+      "actor": "agathelos",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
     },
     {
       "action": "cast",
@@ -1125,101 +1052,20 @@
     {
       "action": "summon",
       "actor": "tank",
-      "entry": 11622,
-      "as": "rattlegore",
-      "distance": 4
-    },
-    {
-      "action": "creature_attack",
-      "actor": "rattlegore",
-      "target": "tank"
-    },
-    {
-      "action": "wait",
-      "ms": 300
-    },
-    {
-      "action": "set_health",
-      "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "set_health",
-      "actor": "tank",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "cast",
-      "actor": "rattlegore",
-      "spell": 16727,
-      "target": "dps",
-      "triggered": true
-    },
-    {
-      "action": "assert",
-      "label": "rattlegore: 16727 takes 40% of maximum health",
-      "actor": "dps",
-      "caster_entry": 11622,
-      "target": "dps",
-      "spell": 16727,
-      "metric": "spell_damage_max",
-      "min": 200000,
-      "max": 400000,
-      "within_ms": 5000
-    },
-    {
-      "action": "cast",
-      "actor": "rattlegore",
-      "spell": 16727,
-      "target": "tank",
-      "triggered": true
-    },
-    {
-      "action": "assert",
-      "label": "rattlegore: the tank keeps the plain hit of 16727",
-      "actor": "tank",
-      "caster_entry": 11622,
-      "target": "tank",
-      "spell": 16727,
-      "metric": "spell_damage_max",
-      "min": 1,
-      "max": 20000,
-      "within_ms": 5000
-    },
-    {
-      "action": "attack_nearby",
-      "actor": "tank",
-      "entry": 11622,
-      "kill": true
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: rattlegore is gone",
-      "actor": "rattlegore",
-      "metric": "alive",
-      "equals": 0,
-      "within_ms": 5000
-    },
-    {
-      "action": "set_health",
-      "actor": "tank",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "set_health",
-      "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "summon",
-      "actor": "tank",
       "entry": 4887,
       "as": "ghamoora",
       "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "ghamoora"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: ghamoora is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
     },
     {
       "action": "creature_attack",
@@ -1227,6 +1073,12 @@
       "target": "tank"
     },
     {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 4887,
+      "damage_pct": 10
+    },
+    {
       "action": "wait",
       "ms": 300
     },
@@ -1241,6 +1093,15 @@
       "actor": "tank",
       "value": 1000000,
       "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: ghamoora fights the tank",
+      "actor": "ghamoora",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
     },
     {
       "action": "cast",
@@ -1314,9 +1175,26 @@
       "distance": 4
     },
     {
+      "action": "select",
+      "actor": "tank",
+      "target": "barthilas"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: barthilas is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
       "action": "creature_attack",
       "actor": "barthilas",
       "target": "tank"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 10435,
+      "damage_pct": 10
     },
     {
       "action": "wait",
@@ -1333,6 +1211,15 @@
       "actor": "tank",
       "value": 1000000,
       "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: barthilas fights the tank",
+      "actor": "barthilas",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
     },
     {
       "action": "cast",
@@ -1406,9 +1293,26 @@
       "distance": 4
     },
     {
+      "action": "select",
+      "actor": "tank",
+      "target": "pummeler"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: pummeler is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
       "action": "creature_attack",
       "actor": "pummeler",
       "target": "tank"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 6229,
+      "damage_pct": 10
     },
     {
       "action": "wait",
@@ -1425,6 +1329,15 @@
       "actor": "tank",
       "value": 1000000,
       "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: pummeler fights the tank",
+      "actor": "pummeler",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
     },
     {
       "action": "cast",
@@ -1474,148 +1387,6 @@
       "action": "assert",
       "label": "CONTROL: pummeler is gone",
       "actor": "pummeler",
-      "metric": "alive",
-      "equals": 0,
-      "within_ms": 5000
-    },
-    {
-      "action": "set_health",
-      "actor": "tank",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "set_health",
-      "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "summon",
-      "actor": "tank",
-      "entry": 9568,
-      "as": "wyrmthalak",
-      "distance": 4
-    },
-    {
-      "action": "creature_attack",
-      "actor": "wyrmthalak",
-      "target": "tank"
-    },
-    {
-      "action": "wait",
-      "ms": 300
-    },
-    {
-      "action": "set_health",
-      "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "set_health",
-      "actor": "tank",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "cast",
-      "actor": "wyrmthalak",
-      "spell": 380550,
-      "target": "dps",
-      "triggered": true
-    },
-    {
-      "action": "assert",
-      "label": "wyrmthalak: 380550 takes 35% of maximum health",
-      "actor": "dps",
-      "caster_entry": 9568,
-      "target": "dps",
-      "spell": 380550,
-      "metric": "spell_damage_max",
-      "min": 175000,
-      "max": 350000,
-      "within_ms": 5000
-    },
-    {
-      "action": "cast",
-      "actor": "wyrmthalak",
-      "spell": 380550,
-      "target": "tank",
-      "triggered": true
-    },
-    {
-      "action": "assert",
-      "label": "wyrmthalak: the tank keeps the plain hit of 380550",
-      "actor": "tank",
-      "caster_entry": 9568,
-      "target": "tank",
-      "spell": 380550,
-      "metric": "spell_damage_max",
-      "min": 1,
-      "max": 20000,
-      "within_ms": 5000
-    },
-    {
-      "action": "set_health",
-      "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "set_health",
-      "actor": "tank",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "cast",
-      "actor": "wyrmthalak",
-      "spell": 20686,
-      "target": "dps",
-      "triggered": true
-    },
-    {
-      "action": "assert",
-      "label": "wyrmthalak: 20686 takes 35% of maximum health",
-      "actor": "dps",
-      "caster_entry": 9568,
-      "target": "dps",
-      "spell": 20686,
-      "metric": "spell_damage_max",
-      "min": 175000,
-      "max": 350000,
-      "within_ms": 5000
-    },
-    {
-      "action": "cast",
-      "actor": "wyrmthalak",
-      "spell": 20686,
-      "target": "tank",
-      "triggered": true
-    },
-    {
-      "action": "assert",
-      "label": "wyrmthalak: the tank keeps the plain hit of 20686",
-      "actor": "tank",
-      "caster_entry": 9568,
-      "target": "tank",
-      "spell": 20686,
-      "metric": "spell_damage_max",
-      "min": 1,
-      "max": 20000,
-      "within_ms": 5000
-    },
-    {
-      "action": "attack_nearby",
-      "actor": "tank",
-      "entry": 9568,
-      "kill": true
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: wyrmthalak is gone",
-      "actor": "wyrmthalak",
       "metric": "alive",
       "equals": 0,
       "within_ms": 5000

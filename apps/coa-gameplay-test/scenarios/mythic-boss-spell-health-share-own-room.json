@@ -1,0 +1,594 @@
+{
+  "schema": 1,
+  "name": "Mythic bosses: health share spells in the bosses' own rooms",
+  "contract": [
+    "Electrocutioner 6000, Rattlegore and Overlord Wyrmthalak are hidden outside their rooms, so they are tested in their dungeons.",
+    "Electrocutioner hits everyone for a share of maximum health.",
+    "Rattlegore and Wyrmthalak do so for everyone but their current target, who keeps the plain hit."
+  ],
+  "timeout_ms": 240000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    },
+    {
+      "id": "dps",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "dps"
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 289,
+      "x": 137.1,
+      "y": 175.7,
+      "z": 96.0,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "dps",
+      "map": 289,
+      "x": 137.1,
+      "y": 175.7,
+      "z": 96.0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank is on Mythic map 289",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: dps is on Mythic map 289",
+      "actor": "dps",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 11622,
+      "as": "rattlegore",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "rattlegore"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: rattlegore is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "creature_attack",
+      "actor": "rattlegore",
+      "target": "tank"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 11622,
+      "damage_pct": 10
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: rattlegore fights the tank",
+      "actor": "rattlegore",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "actor": "rattlegore",
+      "spell": 16727,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "rattlegore: 16727 takes 40% of maximum health",
+      "actor": "dps",
+      "caster_entry": 11622,
+      "target": "dps",
+      "spell": 16727,
+      "metric": "spell_damage_max",
+      "min": 200000,
+      "max": 400000,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "actor": "rattlegore",
+      "spell": 16727,
+      "target": "tank",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "rattlegore: the tank keeps the plain hit of 16727",
+      "actor": "tank",
+      "caster_entry": 11622,
+      "target": "tank",
+      "spell": 16727,
+      "metric": "spell_damage_max",
+      "min": 1,
+      "max": 20000,
+      "within_ms": 5000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 11622,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: rattlegore is gone",
+      "actor": "rattlegore",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 229,
+      "x": -26.6,
+      "y": -486.2,
+      "z": 90.8,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "dps",
+      "map": 229,
+      "x": -26.6,
+      "y": -486.2,
+      "z": 90.8,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank is on Mythic map 229",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: dps is on Mythic map 229",
+      "actor": "dps",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 9568,
+      "as": "wyrmthalak",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "wyrmthalak"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: wyrmthalak is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "creature_attack",
+      "actor": "wyrmthalak",
+      "target": "tank"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 9568,
+      "damage_pct": 10
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: wyrmthalak fights the tank",
+      "actor": "wyrmthalak",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "actor": "wyrmthalak",
+      "spell": 380550,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "wyrmthalak: 380550 takes 35% of maximum health",
+      "actor": "dps",
+      "caster_entry": 9568,
+      "target": "dps",
+      "spell": 380550,
+      "metric": "spell_damage_max",
+      "min": 175000,
+      "max": 350000,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "actor": "wyrmthalak",
+      "spell": 380550,
+      "target": "tank",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "wyrmthalak: the tank keeps the plain hit of 380550",
+      "actor": "tank",
+      "caster_entry": 9568,
+      "target": "tank",
+      "spell": 380550,
+      "metric": "spell_damage_max",
+      "min": 1,
+      "max": 20000,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "wyrmthalak",
+      "spell": 20686,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "wyrmthalak: 20686 takes 35% of maximum health",
+      "actor": "dps",
+      "caster_entry": 9568,
+      "target": "dps",
+      "spell": 20686,
+      "metric": "spell_damage_max",
+      "min": 175000,
+      "max": 350000,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "actor": "wyrmthalak",
+      "spell": 20686,
+      "target": "tank",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "wyrmthalak: the tank keeps the plain hit of 20686",
+      "actor": "tank",
+      "caster_entry": 9568,
+      "target": "tank",
+      "spell": 20686,
+      "metric": "spell_damage_max",
+      "min": 1,
+      "max": 20000,
+      "within_ms": 5000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 9568,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: wyrmthalak is gone",
+      "actor": "wyrmthalak",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 90,
+      "x": -552.0,
+      "y": 506.9,
+      "z": -216.7,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "dps",
+      "map": 90,
+      "x": -552.0,
+      "y": 506.9,
+      "z": -216.7,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank is on Mythic map 90",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: dps is on Mythic map 90",
+      "actor": "dps",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 6235,
+      "as": "electrocutioner",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "electrocutioner"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: electrocutioner is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "electrocutioner",
+      "spell": 2102791,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "electrocutioner: 2102791 takes 25% of maximum health, up to 30% with its own stacking debuffs",
+      "actor": "dps",
+      "caster_entry": 6235,
+      "target": "dps",
+      "spell": 2102791,
+      "metric": "spell_damage_max",
+      "min": 125000,
+      "max": 300000,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "electrocutioner",
+      "spell": 380505,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "electrocutioner: 380505 takes 25% of maximum health, up to 30% with its own stacking debuffs",
+      "actor": "dps",
+      "caster_entry": 6235,
+      "target": "dps",
+      "spell": 380505,
+      "metric": "spell_damage_max",
+      "min": 125000,
+      "max": 300000,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "electrocutioner",
+      "spell": 380502,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "electrocutioner: 380502 takes 25% of maximum health, up to 30% with its own stacking debuffs",
+      "actor": "dps",
+      "caster_entry": 6235,
+      "target": "dps",
+      "spell": 380502,
+      "metric": "spell_damage_max",
+      "min": 125000,
+      "max": 300000,
+      "within_ms": 5000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 6235,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: electrocutioner is gone",
+      "actor": "electrocutioner",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    }
+  ]
+}

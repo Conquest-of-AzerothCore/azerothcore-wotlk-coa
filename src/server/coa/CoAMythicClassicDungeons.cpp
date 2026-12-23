@@ -11454,7 +11454,6 @@ namespace
     constexpr uint32 NpcRazorclaw = 3886;
     constexpr uint32 NpcBalnazzar = 10813;
     constexpr uint32 NpcLandslide = 12203;
-    constexpr uint32 NpcAurius = 10917;
     constexpr uint32 NpcBarthilas = 10435;
 
     struct HealthShare
@@ -11484,7 +11483,6 @@ namespace
         { NpcIllyanna, 2100050, 35.0f, 1.0f, false },
         { NpcBalnazzar, 17399, 35.0f, 1.0f, false },
         { NpcLandslide, 2100734, 35.0f, 1.0f, false },
-        { NpcAurius, 17149, 40.0f, 1.0f, false },
         { NpcGrimlok, 377712, 35.0f, 0.7f, false },
         { NpcVelratha, 2090114, 30.0f, 1.0f, false },
         { NpcElectrocutioner, 380502, 25.0f, 1.0f, false },
