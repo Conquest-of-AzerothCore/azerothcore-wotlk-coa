@@ -80,8 +80,9 @@ namespace
             || !spellInfo->HasAttribute(SPELL_ATTR0_SCALES_WITH_CREATURE_LEVEL))
             return 1.0f;
         uint8 const expansion = caster->GetCreatureTemplate()->expansion;
-        float const own = sObjectMgr->GetCreatureBaseStats(caster->GetLevel(), caster->getClass())->BaseDamage[expansion];
-        float const base = sObjectMgr->GetCreatureBaseStats(spellInfo->SpellLevel, caster->getClass())->BaseDamage[expansion];
+        uint8 const unitClass = caster->getClass();
+        float const own = sObjectMgr->GetCreatureBaseStats(caster->GetLevel(), unitClass)->BaseDamage[expansion];
+        float const base = sObjectMgr->GetCreatureBaseStats(spellInfo->SpellLevel, unitClass)->BaseDamage[expansion];
         return own > 0.0f && base > 0.0f ? own / base : 1.0f;
     }
 
