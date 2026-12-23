@@ -222,6 +222,7 @@ namespace
         NpcJergosh = 11518,
         NpcBazzalan = 11519,
         NpcTaragaman = 11520,
+        NpcTsuzee = 11467,
         NpcPusillin = 14354,
         NpcZevrim = 11490,
         NpcHydrospawn = 13280,
@@ -11452,7 +11453,6 @@ class spell_coa_dm_call_of_the_grave : public AuraScript
 
 namespace
 {
-    constexpr uint32 NpcTsuzee = 11467;
     constexpr uint32 NpcRivendare = 10440;
     constexpr uint32 NpcRazorclaw = 3886;
     constexpr uint32 NpcBalnazzar = 10813;
