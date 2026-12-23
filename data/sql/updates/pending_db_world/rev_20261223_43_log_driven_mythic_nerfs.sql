@@ -8,7 +8,7 @@ INSERT INTO `coa_dungeon_creature_damage` (`entry`, `spell_id`, `modes`, `multip
 
 -- Boss spells that cannot be interrupted or avoided take a health share on Mythic.
 DELETE FROM `spell_script_names` WHERE `ScriptName` = 'spell_coa_mythic_boss_health_share' AND `spell_id` IN
-(2100080, 2090114, 2102544, 2102617, 49048, 17393, 2100050, 2100059, 2102653, 2100702, 385035, 22940, 17399, 2100734, 377712, 380502, 2102791, 380505, 383148, 377705, 16727, 2102619, 380307, 380550, 20686);
+(2100080, 2090114, 2102544, 2102617, 49048, 17393, 2100050, 2100059, 2102653, 2100702, 385035, 22940, 17399, 2100734, 377712, 380502, 2102791, 380505, 383148, 377705, 16727, 2102619, 380307);
 INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES
 (2100080, 'spell_coa_mythic_boss_health_share'),
 (2090114, 'spell_coa_mythic_boss_health_share'),
@@ -32,6 +32,4 @@ INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES
 (377705, 'spell_coa_mythic_boss_health_share'),
 (16727, 'spell_coa_mythic_boss_health_share'),
 (2102619, 'spell_coa_mythic_boss_health_share'),
-(380307, 'spell_coa_mythic_boss_health_share'),
-(380550, 'spell_coa_mythic_boss_health_share'),
-(20686, 'spell_coa_mythic_boss_health_share');
+(380307, 'spell_coa_mythic_boss_health_share');

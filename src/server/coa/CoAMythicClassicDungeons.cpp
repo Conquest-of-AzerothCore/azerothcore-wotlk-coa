@@ -11494,8 +11494,6 @@ namespace
         { NpcGhamoora, 2102619, 40.0f, 1.0f, true },
         { NpcBarthilas, 380307, 40.0f, 1.0f, true },
         { NpcPummeler, 380307, 40.0f, 1.0f, true },
-        { NpcWyrmthalak, 380550, 35.0f, 1.0f, true },
-        { NpcWyrmthalak, 20686, 35.0f, 1.0f, true },
         { NpcTsuzee, 2100169, 15.0f, 1.0f, false }
     };
 }
