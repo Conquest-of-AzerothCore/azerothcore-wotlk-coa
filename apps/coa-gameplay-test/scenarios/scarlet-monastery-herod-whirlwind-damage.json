@@ -62,11 +62,21 @@
       "distance": 5
     },
     {
+      "action": "creature_attack",
+      "actor": "plain",
+      "target": "hero"
+    },
+    {
       "action": "summon",
       "actor": "hero",
       "entry": 3975,
       "as": "herod",
       "distance": 5
+    },
+    {
+      "action": "creature_attack",
+      "actor": "herod",
+      "target": "hero"
     },
     {
       "action": "snapshot",

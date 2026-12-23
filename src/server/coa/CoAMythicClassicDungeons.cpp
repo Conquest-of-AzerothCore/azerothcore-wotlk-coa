@@ -5316,7 +5316,7 @@ namespace
                 if (Player* player = ObjectAccessor::GetPlayer(*boss, guid); player && player->IsAlive())
                 {
                     SendCastGo(boss, SpellMassPenance, player, { player });
-                    Hit(boss, player, SpellMassPenance, 1083, SPELL_SCHOOL_MASK_HOLY);
+                    CoADamage::Share(boss, player, SpellMassPenance, 15.0f, SPELL_SCHOOL_MASK_HOLY);
                 }
             return true;
         });
@@ -7742,7 +7742,7 @@ namespace
             Player* target = ObjectAccessor::GetPlayer(*boss, strike.target);
             if (!target || !target->IsAlive())
                 return;
-            Hit(boss, target, SpellRavenousPounce, 3191, SPELL_SCHOOL_MASK_NORMAL);
+            CoADamage::Share(boss, target, SpellRavenousPounce, 45.0f, SPELL_SCHOOL_MASK_NORMAL);
             CastAura(boss, target, SpellPounceKnockdown, 1000);
             if (CastAura(boss, target, SpellMauled))
                 state.afflicted.push_back(target->GetGUID());
@@ -11451,6 +11451,11 @@ namespace
 {
     constexpr uint32 NpcTsuzee = 11467;
     constexpr uint32 NpcRivendare = 10440;
+    constexpr uint32 NpcRazorclaw = 3886;
+    constexpr uint32 NpcBalnazzar = 10813;
+    constexpr uint32 NpcLandslide = 12203;
+    constexpr uint32 NpcAurius = 10917;
+    constexpr uint32 NpcBarthilas = 10435;
 
     struct HealthShare
     {
@@ -11471,6 +11476,28 @@ namespace
         { NpcRivendare, 17393, 45.0f, 1.0f, true },
         { NpcTortheldrin, 2100050, 45.0f, 1.0f, true },
         { NpcZevrim, 2100059, 40.0f, 0.7f, true },
+        { NpcRazorclaw, 2102653, 40.0f, 1.0f, false },
+        { NpcFairbanks, 2100702, 35.0f, 1.0f, false },
+        { NpcVoone, 385035, 35.0f, 1.0f, false },
+        { NpcSerpentis, 2102617, 35.0f, 1.0f, false },
+        { NpcIllyanna, 22940, 35.0f, 1.0f, false },
+        { NpcIllyanna, 2100050, 35.0f, 1.0f, false },
+        { NpcBalnazzar, 17399, 35.0f, 1.0f, false },
+        { NpcLandslide, 2100734, 35.0f, 1.0f, false },
+        { NpcAurius, 17149, 40.0f, 1.0f, false },
+        { NpcGrimlok, 377712, 35.0f, 0.7f, false },
+        { NpcVelratha, 2090114, 30.0f, 1.0f, false },
+        { NpcElectrocutioner, 380502, 25.0f, 1.0f, false },
+        { NpcElectrocutioner, 2102791, 25.0f, 1.0f, false },
+        { NpcElectrocutioner, 380505, 25.0f, 1.0f, false },
+        { NpcRoccor, 383148, 35.0f, 1.0f, false },
+        { NpcAgathelos, 377705, 40.0f, 1.0f, true },
+        { NpcRattlegore, 16727, 40.0f, 1.0f, true },
+        { NpcGhamoora, 2102619, 40.0f, 1.0f, true },
+        { NpcBarthilas, 380307, 40.0f, 1.0f, true },
+        { NpcPummeler, 380307, 40.0f, 1.0f, true },
+        { NpcWyrmthalak, 380550, 35.0f, 1.0f, true },
+        { NpcWyrmthalak, 20686, 35.0f, 1.0f, true },
         { NpcTsuzee, 2100169, 15.0f, 1.0f, false }
     };
 }

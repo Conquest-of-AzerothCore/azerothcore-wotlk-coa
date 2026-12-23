@@ -222,6 +222,11 @@
       "distance": 5
     },
     {
+      "action": "creature_attack",
+      "actor": "phalanx_mythic",
+      "target": "mythic"
+    },
+    {
       "action": "summon",
       "actor": "mythic",
       "entry": 8891,

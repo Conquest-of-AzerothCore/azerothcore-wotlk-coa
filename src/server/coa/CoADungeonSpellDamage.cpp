@@ -12,7 +12,10 @@
 #include "QueryResult.h"
 #include "Log.h"
 #include "Map.h"
+#include "Player.h"
+#include "SpellAuraDefines.h"
 #include "SpellInfo.h"
+#include "TemporarySummon.h"
 #include "UnitScript.h"
 #include "WorldScript.h"
 #include <algorithm>
@@ -85,6 +88,19 @@ namespace
             return 1.0f;
         auto itr = Multipliers.find(spellInfo->Id);
         return itr == Multipliers.end() ? 1.0f : itr->second;
+    }
+
+    constexpr uint32 MapVaultsOfInquisition = 936;
+    constexpr uint32 MapRoadToDeOtherSide = 937;
+    constexpr float ReferenceHealth = 6000.0f;
+    constexpr float HighestReferenceHealth = 20000.0f;
+
+    float HealthFactor(Unit const* target, Unit const* attacker)
+    {
+        if (!DungeonSpellDamage::IsMythicBossSpell(target, attacker)
+            || DungeonSpellDamage::MythicBossBehind(attacker)->GetVictim() == target)
+            return 1.0f;
+        return std::min(float(target->GetMaxHealth()), HighestReferenceHealth) / ReferenceHealth;
     }
 
     float ForMode(std::vector<ModeMultiplier> const& rows, uint8 mode)
@@ -221,19 +237,23 @@ public:
             damage = uint32(damage * multiplier);
     }
 
-    void ModifySpellDamageTaken(Unit*, Unit* attacker, int32& damage, SpellInfo const* spellInfo) override
+    void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const* spellInfo) override
     {
-        if (float multiplier = Multiplier(attacker, spellInfo) * CreatureMultiplier(attacker, spellInfo);
-            multiplier != 1.0f)
+        float multiplier = Multiplier(attacker, spellInfo) * CreatureMultiplier(attacker, spellInfo);
+        if (!DungeonSpellDamage::IsHealthShare(spellInfo))
+            multiplier *= HealthFactor(target, attacker);
+        if (multiplier != 1.0f)
             damage = int32(damage * multiplier);
         if (int32 cap = TrashCap(attacker, spellInfo); cap && damage > cap)
             damage = cap + (damage - cap) / 20;
     }
 
-    void ModifyPeriodicDamageAurasTick(Unit*, Unit* attacker, uint32& damage, SpellInfo const* spellInfo) override
+    void ModifyPeriodicDamageAurasTick(Unit* target, Unit* attacker, uint32& damage, SpellInfo const* spellInfo) override
     {
-        if (float multiplier = Multiplier(attacker, spellInfo) * CreatureMultiplier(attacker, spellInfo);
-            multiplier != 1.0f)
+        float multiplier = Multiplier(attacker, spellInfo) * CreatureMultiplier(attacker, spellInfo);
+        if (spellInfo && !spellInfo->HasAura(SPELL_AURA_PERIODIC_DAMAGE_PERCENT))
+            multiplier *= HealthFactor(target, attacker);
+        if (multiplier != 1.0f)
             damage = uint32(damage * multiplier);
     }
 };
@@ -255,6 +275,38 @@ DungeonSpellDamage::TestOverride::~TestOverride()
 bool DungeonSpellDamage::IsDungeonBossEntry(std::uint32_t entry)
 {
     return Bosses.count(entry) != 0;
+}
+
+bool DungeonSpellDamage::IsHealthShare(SpellInfo const* spellInfo)
+{
+    if (!spellInfo)
+        return false;
+    for (SpellEffectInfo const& effect : spellInfo->Effects)
+        if (effect.Effect == 174 && effect.MiscValue != 1)
+            return true;
+    return false;
+}
+
+Creature const* DungeonSpellDamage::MythicBossBehind(Unit const* attacker)
+{
+    Creature const* creature = attacker ? attacker->ToCreature() : nullptr;
+    if (!creature || creature->IsControlledByPlayer())
+        return nullptr;
+    Map const* map = creature->FindMap();
+    if (!map || !map->IsNonRaidDungeon() || map->GetDifficulty() != DUNGEON_DIFFICULTY_EPIC
+        || map->GetId() == MapVaultsOfInquisition || map->GetId() == MapRoadToDeOtherSide)
+        return nullptr;
+    if (Bosses.count(creature->GetEntry()))
+        return creature;
+    TempSummon const* summon = creature->ToTempSummon();
+    Unit const* summoner = summon ? summon->GetSummonerUnit() : nullptr;
+    Creature const* boss = summoner ? summoner->ToCreature() : nullptr;
+    return boss && Bosses.count(boss->GetEntry()) ? boss : nullptr;
+}
+
+bool DungeonSpellDamage::IsMythicBossSpell(Unit const* target, Unit const* attacker)
+{
+    return target && target->IsPlayer() && MythicBossBehind(attacker);
 }
 
 void AddSC_CoADungeonSpellDamage()

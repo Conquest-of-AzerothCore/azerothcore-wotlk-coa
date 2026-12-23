@@ -404,16 +404,6 @@ namespace
         ApplyCreateHealth(creature, std::max<uint32>(1, uint32(creature->GetCreateHealth() * factor)));
     }
 
-    bool IsHealthShare(SpellInfo const* spellInfo)
-    {
-        if (!spellInfo)
-            return false;
-        for (SpellEffectInfo const& effect : spellInfo->Effects)
-            if (effect.Effect == 174 && effect.MiscValue != 1)
-                return true;
-        return false;
-    }
-
     float DamageFactor(Unit const* attacker, bool physical)
     {
         Creature const* creature = attacker ? attacker->ToCreature() : nullptr;
@@ -491,7 +481,7 @@ public:
 
     void ModifySpellDamageTaken(Unit*, Unit* attacker, int32& damage, SpellInfo const* spellInfo) override
     {
-        if (IsHealthShare(spellInfo))
+        if (DungeonSpellDamage::IsHealthShare(spellInfo))
             return;
         if (float f = DamageFactor(attacker, IsPhysical(spellInfo)); f != 1.0f)
             damage = int32(damage * f);

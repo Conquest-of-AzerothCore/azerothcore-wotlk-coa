@@ -8,6 +8,10 @@
 #include <cstdint>
 #include <optional>
 
+class Creature;
+class SpellInfo;
+class Unit;
+
 namespace DungeonSpellDamage
 {
 struct TrashCaps
@@ -26,6 +30,9 @@ public:
 };
 
 bool IsDungeonBossEntry(std::uint32_t entry);
+bool IsHealthShare(SpellInfo const* spellInfo);
+Creature const* MythicBossBehind(Unit const* attacker);
+bool IsMythicBossSpell(Unit const* target, Unit const* attacker);
 }
 
 #endif

@@ -38,6 +38,7 @@
     { "action": "assert", "label": "CONTROL: second player's instance is Heroic", "actor": "hero",
       "metric": "map_difficulty", "equals": 1 },
     { "action": "summon", "actor": "mythic", "entry": 1720, "as": "bruegal", "distance": 30, "unowned": true },
+    { "action": "creature_attack", "actor": "bruegal", "target": "mythic" },
     { "action": "summon", "actor": "mythic", "entry": 1720, "as": "owned", "distance": 35 },
     { "action": "bind_nearby", "actor": "mythic", "entry": 1706, "as": "mythic_prisoner", "radius": 60 },
     { "action": "summon", "actor": "hero", "entry": 1720, "as": "hero_bruegal", "distance": 30, "unowned": true },

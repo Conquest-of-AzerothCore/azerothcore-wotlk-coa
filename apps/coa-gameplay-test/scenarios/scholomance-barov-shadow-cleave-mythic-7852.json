@@ -80,6 +80,11 @@
       "distance": 4
     },
     {
+      "action": "creature_attack",
+      "actor": "barov",
+      "target": "hero"
+    },
+    {
       "action": "assert",
       "label": "CONTROL: the summoned Barov uses the Mythic difficulty template",
       "actor": "hero",

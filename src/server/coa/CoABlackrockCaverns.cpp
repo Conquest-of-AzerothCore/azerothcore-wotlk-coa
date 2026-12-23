@@ -2296,8 +2296,13 @@ private:
         for (Player* player : PlayersNear(me, 200.0f))
             if (player->GetExactDist2d(pos.GetPositionX(), pos.GetPositionY()) <= FireZoneRadius &&
                 std::fabs(player->GetPositionZ() - pos.GetPositionZ()) < 6.0f)
-                DealDamage(
-                    me, player, SPELL_LOBBED_FIREBALL, player->GetMaxHealth() * pct / 100, SPELL_SCHOOL_MASK_FIRE);
+            {
+                if (me->GetMap()->GetDifficulty() == DUNGEON_DIFFICULTY_EPIC)
+                    CoADamage::Share(me, player, SPELL_LOBBED_FIREBALL, float(pct), SPELL_SCHOOL_MASK_FIRE);
+                else
+                    DealDamage(
+                        me, player, SPELL_LOBBED_FIREBALL, player->GetMaxHealth() * pct / 100, SPELL_SCHOOL_MASK_FIRE);
+            }
     }
 
     static void ShowZone(Creature* marker, uint32 spellId)
