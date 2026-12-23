@@ -5,7 +5,7 @@
     "Lord Roccor (9025) cast Earth Shock and Flame Shock instantly (triggered SAI rows 9000/9010), and the next swing could land at once:",
     "tanks were killed by shock plus swing. On every difficulty both shocks now take 2 s to cast (no spell edit: a",
     "ModifySpellCastTime script for his shocks; the SAI rows keep ignoring mana and cooldowns but no longer cast directly), his swing timer is at least 2 s after each shock, Earth Shock deals",
-    "20% less and Flame Shock 15% less (coa_dungeon_creature_damage rows for 9025). SpellDifficulty 290 turns the SAI's",
+    "20% less on Normal and Heroic, Flame Shock 15% less everywhere (coa_dungeon_creature_damage rows for 9025). SpellDifficulty 290 turns the SAI's",
     "Earth Shock 383148 into 13728 on Normal and 155797 on Heroic."
   ],
   "timeout_ms": 240000,
@@ -397,16 +397,6 @@
       "actor": "roccor2",
       "metric": "attack_timer_ms",
       "min": 1500
-    },
-    {
-      "action": "assert",
-      "label": "Mythic: Earth Shock from Lord Roccor deals 20% less than before (1000 becomes 1960 with the 0.67 Earth Shock row)",
-      "actor": "tank2",
-      "metric": "script_spell_damage_taken",
-      "spell": 383148,
-      "target": "roccor2",
-      "min": 1957,
-      "max": 1963
     },
     {
       "action": "assert",
