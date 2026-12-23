@@ -149,6 +149,48 @@
       "caster": "ysondre",
       "target": "tank",
       "spell": 37841
+    },
+    {
+      "action": "assert",
+      "actor": "left",
+      "label": "Three overlapping hits for left",
+      "metric": "spell_damage_count",
+      "equals": 3,
+      "within_ms": 3500,
+      "caster": "ysondre",
+      "target": "left",
+      "spell": 37841
+    },
+    {
+      "action": "assert",
+      "actor": "left",
+      "label": "Each impact splits 20000 across three players for left",
+      "metric": "spell_damage_with_resist_total",
+      "equals": 19998,
+      "caster": "ysondre",
+      "target": "left",
+      "spell": 37841
+    },
+    {
+      "action": "assert",
+      "actor": "right",
+      "label": "Three overlapping hits for right",
+      "metric": "spell_damage_count",
+      "equals": 3,
+      "within_ms": 3500,
+      "caster": "ysondre",
+      "target": "right",
+      "spell": 37841
+    },
+    {
+      "action": "assert",
+      "actor": "right",
+      "label": "Each impact splits 20000 across three players for right",
+      "metric": "spell_damage_with_resist_total",
+      "equals": 19998,
+      "caster": "ysondre",
+      "target": "right",
+      "spell": 37841
     }
   ]
 }

@@ -398,6 +398,8 @@ SHIPPED_EXCLUSIVE = {'personal-bank-gold-refund-mail', 'personal-bank-gold-refun
                      'azuregos-world-boss-lock-accepted', 'treasures-of-azeroth-follows-release-stage',
                      'setis-world-boss-flex-health', 'kaldros-world-boss-instance', 'kaldros-weekly-respawn',
                      'soggoth-world-boss-instance', 'kazzak-world-boss-instance',
+                     'emeriss-world-boss-instance', 'lethon-world-boss-instance',
+                     'taerar-world-boss-instance', 'ysondre-world-boss-instance',
                      'snowgrave-world-boss-instance', 'lfg-mythic-dungeons-follow-release-stage',
                      'kazzak-throne-follows-release-stage', 'ascension-reward-items',
                      'battleground-spirit-guide-queue-follows-range',
