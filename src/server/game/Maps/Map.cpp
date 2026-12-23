@@ -17,6 +17,7 @@
 
 #include "Map.h"
 #include "AscensionWorldBossMap.h"
+#include "WorldBossKill.h"
 #include "Battleground.h"
 #include "CellImpl.h"
 #include "Chat.h"
@@ -2590,7 +2591,10 @@ void Map::SaveCreatureRespawnTime(ObjectGuid::LowType spawnId, time_t& respawnTi
     stmt->SetData(1, uint32(respawnTime));
     stmt->SetData(2, GetId());
     stmt->SetData(3, GetInstanceId());
-    CharacterDatabase.Execute(stmt);
+    if (WorldBossKill* kill = WorldBossKill::Find(this, spawnId); kill && kill->transaction)
+        kill->transaction->Append(stmt);
+    else
+        CharacterDatabase.Execute(stmt);
 }
 
 void Map::RemoveCreatureRespawnTime(ObjectGuid::LowType spawnId)

@@ -173,22 +173,97 @@
       "equals": 0
     },
     {
-      "action": "summon",
-      "label": "Emeriss in the test's phase",
-      "actor": "raider",
-      "entry": 14889,
-      "as": "emeriss",
-      "distance": 4
+      "action": "summon_gameobject",
+      "actor": "mate1",
+      "entry": 978120,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "mate1",
+      "entry": 978120,
+      "label": "Second raider: use_gameobject"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "mate1",
+      "option": 0,
+      "label": "Second raider: Challenge Emeriss"
+    },
+    {
+      "action": "assert",
+      "label": "Second raider: The shrine takes the player into his map",
+      "actor": "mate1",
+      "metric": "map_id",
+      "equals": 885,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "Second raider: Entering alone does not lock the raid",
+      "actor": "mate1",
+      "metric": "permanent_instance_bind",
+      "id": 885,
+      "equals": 0,
+      "within_ms": 3000
     },
     {
       "action": "wait",
-      "ms": 500
+      "ms": 2500
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 885,
+      "x": 3179.31,
+      "y": -3606.37,
+      "z": 130.35
+    },
+    {
+      "action": "set_phase",
+      "actor": "raider",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "mate1",
+      "map": 885,
+      "x": 3179.31,
+      "y": -3606.37,
+      "z": 130.35
+    },
+    {
+      "action": "set_phase",
+      "actor": "mate1",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "nearby_creature_count",
+      "entry": 14889,
+      "equals": 1,
+      "within_ms": 5000,
+      "label": "CONTROL: the persistent dragon is present"
     },
     {
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 14889,
       "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "metric": "spawn_respawn_remaining",
+      "spawn": 9781202,
+      "min": 604700,
+      "within_ms": 5000,
+      "label": "The persistent spawn has a raid respawn timer"
     },
     {
       "action": "assert",
@@ -234,6 +309,41 @@
       "action": "assert",
       "label": "A Treasures of Azeroth chest",
       "actor": "raider",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Second raider: Permanent Normal bind after the kill",
+      "actor": "mate1",
+      "metric": "permanent_instance_bind",
+      "id": 885,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Second raider: 250 Runes of Ascension",
+      "actor": "mate1",
+      "metric": "item_count",
+      "item": 375250,
+      "equals": 250,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Second raider: 100 to 150 Bazaar Tokens",
+      "actor": "mate1",
+      "metric": "item_count",
+      "item": 975001,
+      "min": 100,
+      "max": 152
+    },
+    {
+      "action": "assert",
+      "label": "Second raider: A Treasures of Azeroth chest",
+      "actor": "mate1",
       "metric": "item_count",
       "item": 1615011,
       "equals": 1

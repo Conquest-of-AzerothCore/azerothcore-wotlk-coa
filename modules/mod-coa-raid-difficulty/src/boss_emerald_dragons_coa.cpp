@@ -183,7 +183,14 @@ namespace
 
     struct emerald_dragon_coa : public ScriptedAI
     {
-        emerald_dragon_coa(Creature* creature, uint32 block) : ScriptedAI(creature), _block(block) { }
+        emerald_dragon_coa(Creature* creature, uint32 block) : ScriptedAI(creature), _block(block)
+        {
+            if (!me->GetSpawnId() || me->GetMap()->IsScriptedPrivateInstance())
+                return;
+            for (auto const* config : { &EmerissInstance, &TaerarInstance, &YsondreInstance, &LethonInstance })
+                if (me->GetMapId() == config->bossMap && me->GetEntry() == config->bossEntry)
+                    me->GetMap()->CustomData.GetDefault<WorldBossKill>(WorldBossKill::Key)->spawnId = me->GetSpawnId();
+        }
 
         uint32 S(uint32 offset) const { return _block + offset; }
 
