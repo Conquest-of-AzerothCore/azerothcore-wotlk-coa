@@ -2753,6 +2753,13 @@ float MythicPlusHealthFactor(Map* map)
     return run && run->state == STATE_RUNNING ? run->scaling.health : 1.0f;
 }
 
+uint32 MythicPlusKeystoneLevel(Map* map)
+{
+    std::lock_guard<std::recursive_mutex> guard(g_lock);
+    Run* run = RunFor(map);
+    return run && run->Scaled() ? run->level : 0;
+}
+
 std::vector<Player*> BoonTargets(Player* user);
 
 class npc_coa_mythic_boon : public CreatureScript
@@ -3537,6 +3544,7 @@ void AddCoaMythicPlusScripts()
     new coa_mythic_plus_boss_kills();
     new coa_mythic_plus_keystone_use();
     CoAMythicExtrasSetHealthFactorSource(MythicPlusHealthFactor);
+    DungeonSpellDamage::SetKeystoneLevelSource(MythicPlusKeystoneLevel);
     RegisterSpellScript(spell_coa_mythic_life_steal);
     RegisterSpellScript(spell_coa_mythic_horde);
 }

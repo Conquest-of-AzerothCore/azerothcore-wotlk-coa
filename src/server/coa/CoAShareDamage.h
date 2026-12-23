@@ -1,6 +1,7 @@
 #ifndef COA_SHARE_DAMAGE_H
 #define COA_SHARE_DAMAGE_H
 
+#include "CoADungeonSpellDamage.h"
 #include "EventProcessor.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -64,7 +65,7 @@ namespace CoADamage
     }
 
     inline void Share(Unit* source, Unit* target, uint32 spellId, float percent,
-        SpellSchoolMask school = SPELL_SCHOOL_MASK_NONE)
+        SpellSchoolMask school = SPELL_SCHOOL_MASK_NONE, bool grows = true)
     {
         SpellInfo const* info = sSpellMgr->GetSpellInfo(spellId);
         if (!info || !source || !target || !target->IsAlive())
@@ -74,9 +75,11 @@ namespace CoADamage
         if (target->IsImmunedToDamageOrSchool(school))
             return;
 
+        float share = float(target->GetMaxHealth()) * percent / 100.0f;
+        if (grows)
+            share = DungeonSpellDamage::GrowWithKeystone(source, target, share);
         SpellNonMeleeDamage damage(source, target, info, school);
-        damage.damage = target->SpellDamageBonusTaken(source, info, target->CountPctFromMaxHealth(int32(percent)),
-            SPELL_DIRECT_DAMAGE);
+        damage.damage = target->SpellDamageBonusTaken(source, info, uint32(share), SPELL_DIRECT_DAMAGE);
         DamageInfo mitigated(damage, SPELL_DIRECT_DAMAGE, BASE_ATTACK, SPELL_MISS_NONE);
         Unit::CalcAbsorbResist(mitigated);
         damage.damage = mitigated.GetDamage();
@@ -98,6 +101,8 @@ namespace CoADamage
 
         if (uint32 const debuff = SpreadDebuff(spellId))
             source->AddAura(debuff, target);
+        if (raw)
+            total = uint32(DungeonSpellDamage::GrowWithKeystone(source, target, float(total)));
 
         ObjectGuid const sourceGuid = source->GetGUID();
         uint32 const instance = target->GetInstanceId();

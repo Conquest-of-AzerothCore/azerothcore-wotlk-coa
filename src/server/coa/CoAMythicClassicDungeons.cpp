@@ -2242,7 +2242,8 @@ namespace
             state.stunEnd = Now() + 1000;
             Apply(boss, boss, SpellHiddenStun, 1000);
             uint32 const maxHealth = unit->GetMaxHealth();
-            Hit(boss, unit, SpellJawbreaker, maxHealth / 4, SPELL_SCHOOL_MASK_NORMAL, true);
+            Hit(boss, unit, SpellJawbreaker, uint32(DungeonSpellDamage::GrowWithKeystone(boss, unit, maxHealth / 4.0f)),
+                SPELL_SCHOOL_MASK_NORMAL, true);
             if (unit->IsAlive())
                 if (Aura* absorb = Apply(boss, unit, SpellNecroticAbsorb, 20000))
                     if (AuraEffect* effect = absorb->GetEffect(EFFECT_1))
@@ -4211,7 +4212,9 @@ namespace
             return;
         CastAura(boss, target, SpellShrinkRay, 8000);
         CastAura(boss, target, SpellStompTarget, 7000);
-        Hit(boss, target, SpellShrinkRay, target->CountPctFromMaxHealth(30), SPELL_SCHOOL_MASK_ARCANE, true);
+        Hit(boss, target, SpellShrinkRay,
+            uint32(DungeonSpellDamage::GrowWithKeystone(boss, target, target->GetMaxHealth() * 0.3f)),
+            SPELL_SCHOOL_MASK_ARCANE, true);
         boss->TextEmote("Mekgineer Thermaplugg shrinks " + target->GetName() + " and gets ready to stomp them!", target,
             true);
         state.jumpTarget = target->GetGUID();
@@ -11463,11 +11466,12 @@ namespace
         float percent;
         float jumpFactor;
         bool sparesVictim;
+        bool grows = true;
     };
 
     constexpr HealthShare HealthShares[] =
     {
-        { NpcAntusul, 2100080, 50.0f, 0.7f, false },
+        { NpcAntusul, 2100080, 50.0f, 0.7f, false, false },
         { NpcZumrah, 2090114, 40.0f, 1.0f, false },
         { NpcVelratha, 2102544, 35.0f, 1.0f, false },
         { NpcFallout, 2102617, 35.0f, 1.0f, false },
@@ -11518,7 +11522,7 @@ class spell_coa_mythic_boss_health_share : public SpellScript
             if (share.sparesVictim && target == caster->GetVictim())
                 return;
             SetHitDamage(0);
-            CoADamage::Share(caster, target, info->Id, percent);
+            CoADamage::Share(caster, target, info->Id, percent, SPELL_SCHOOL_MASK_NONE, share.grows);
             return;
         }
     }

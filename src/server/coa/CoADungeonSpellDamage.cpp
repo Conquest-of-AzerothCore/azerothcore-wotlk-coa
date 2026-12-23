@@ -3,6 +3,7 @@
  */
 
 #include "CoADungeonSpellDamage.h"
+#include "CoAShareDamage.h"
 #include "CoADungeonTuningPolicy.h"
 #include "Config.h"
 #include "Creature.h"
@@ -90,6 +91,8 @@ namespace
         return itr == Multipliers.end() ? 1.0f : itr->second;
     }
 
+    std::atomic<uint32 (*)(Map*)> KeystoneLevelSource{ nullptr };
+
     constexpr uint32 MapVaultsOfInquisition = 936;
     constexpr uint32 MapRoadToDeOtherSide = 937;
     constexpr float ReferenceHealth = 6000.0f;
@@ -101,6 +104,16 @@ namespace
             || DungeonSpellDamage::MythicBossBehind(attacker)->GetVictim() == target)
             return 1.0f;
         return std::min(float(target->GetMaxHealth()), HighestReferenceHealth) / ReferenceHealth;
+    }
+
+    float GrownBossSpell(Unit const* target, Unit const* attacker, SpellInfo const* spellInfo, float damage)
+    {
+        if (!spellInfo || DungeonSpellDamage::IsHealthShare(spellInfo)
+            || !DungeonSpellDamage::IsMythicBossSpell(target, attacker))
+            return damage;
+        float const cap = CoADamage::SpreadDebuff(spellInfo->Id)
+            ? DungeonSpellDamage::KeystoneHitCap / CoADamage::SpreadTicks : DungeonSpellDamage::KeystoneHitCap;
+        return DungeonSpellDamage::GrowWithKeystone(attacker, target, damage, cap);
     }
 
     float ForMode(std::vector<ModeMultiplier> const& rows, uint8 mode)
@@ -242,8 +255,8 @@ public:
         float multiplier = Multiplier(attacker, spellInfo) * CreatureMultiplier(attacker, spellInfo);
         if (!DungeonSpellDamage::IsHealthShare(spellInfo))
             multiplier *= HealthFactor(target, attacker);
-        if (multiplier != 1.0f)
-            damage = int32(damage * multiplier);
+        if (float const dealt = GrownBossSpell(target, attacker, spellInfo, damage * multiplier); dealt != float(damage))
+            damage = int32(dealt);
         if (int32 cap = TrashCap(attacker, spellInfo); cap && damage > cap)
             damage = cap + (damage - cap) / 20;
     }
@@ -253,8 +266,8 @@ public:
         float multiplier = Multiplier(attacker, spellInfo) * CreatureMultiplier(attacker, spellInfo);
         if (spellInfo && !spellInfo->HasAura(SPELL_AURA_PERIODIC_DAMAGE_PERCENT))
             multiplier *= HealthFactor(target, attacker);
-        if (multiplier != 1.0f)
-            damage = uint32(damage * multiplier);
+        if (float const dealt = GrownBossSpell(target, attacker, spellInfo, damage * multiplier); dealt != float(damage))
+            damage = uint32(dealt);
     }
 };
 
@@ -307,6 +320,24 @@ Creature const* DungeonSpellDamage::MythicBossBehind(Unit const* attacker)
 bool DungeonSpellDamage::IsMythicBossSpell(Unit const* target, Unit const* attacker)
 {
     return target && target->IsPlayer() && MythicBossBehind(attacker);
+}
+
+void DungeonSpellDamage::SetKeystoneLevelSource(std::uint32_t (*source)(Map*))
+{
+    KeystoneLevelSource = source;
+}
+
+float DungeonSpellDamage::GrowWithKeystone(Unit const* attacker, Unit const* target, float damage, float cap)
+{
+    uint32 (*source)(Map*) = KeystoneLevelSource;
+    Map* map = attacker ? attacker->FindMap() : nullptr;
+    if (!source || !map || !target || damage <= 0.0f)
+        return damage;
+    uint32 const level = source(map);
+    if (!level)
+        return damage;
+    float const grown = damage * (1.0f + KeystoneGrowthPerLevel * float(level));
+    return std::max(damage, std::min(grown, float(target->GetMaxHealth()) * cap));
 }
 
 void AddSC_CoADungeonSpellDamage()

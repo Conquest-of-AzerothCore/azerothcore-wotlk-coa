@@ -9,6 +9,7 @@
 #include <optional>
 
 class Creature;
+class Map;
 class SpellInfo;
 class Unit;
 
@@ -33,6 +34,12 @@ bool IsDungeonBossEntry(std::uint32_t entry);
 bool IsHealthShare(SpellInfo const* spellInfo);
 Creature const* MythicBossBehind(Unit const* attacker);
 bool IsMythicBossSpell(Unit const* target, Unit const* attacker);
+
+constexpr float KeystoneGrowthPerLevel = 0.02f;
+constexpr float KeystoneHitCap = 0.6f;
+
+void SetKeystoneLevelSource(std::uint32_t (*source)(Map*));
+float GrowWithKeystone(Unit const* attacker, Unit const* target, float damage, float cap = KeystoneHitCap);
 }
 
 #endif
