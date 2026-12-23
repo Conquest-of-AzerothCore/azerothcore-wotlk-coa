@@ -229,6 +229,30 @@
       "equals": 0
     },
     {
+      "action": "set_health",
+      "actor": "g1",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "g2",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "g3",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "g4",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
       "action": "set_health_pct",
       "actor": "g1",
       "target": "roccor",
@@ -306,6 +330,30 @@
       "within_ms": 5000
     },
     {
+      "action": "set_health",
+      "actor": "g1",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "g2",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "g3",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "g4",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
       "action": "set_health_pct",
       "actor": "g1",
       "target": "roccor",
@@ -356,6 +404,30 @@
       "metric": "nearby_creature_count",
       "entry": 9980028,
       "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "g1",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "g2",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "g3",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "g4",
+      "value": 100000000,
+      "maximum": 100000000
     },
     {
       "action": "set_health_pct",
@@ -418,6 +490,30 @@
       "entry": 9980028,
       "equals": 0,
       "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "g1",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "g2",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "g3",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "g4",
+      "value": 100000000,
+      "maximum": 100000000
     },
     {
       "action": "set_health_pct",
