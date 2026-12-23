@@ -307,6 +307,36 @@
       "ms": 400
     },
     {
+      "action": "set_health_pct",
+      "actor": "g1",
+      "target": "roccor",
+      "pct": 53
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "g1",
+      "target": "roccor",
+      "pct": 52
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "g1",
+      "target": "roccor",
+      "pct": 51
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
       "action": "assert",
       "label": "Below 66%, in combat, freshly damaged, four players near: two crystals",
       "actor": "g1",
@@ -464,6 +494,66 @@
       "actor": "g1",
       "target": "roccor",
       "pct": 29
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "g1",
+      "target": "roccor",
+      "pct": 28
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "g1",
+      "target": "roccor",
+      "pct": 27
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "g1",
+      "target": "roccor",
+      "pct": 26
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "g1",
+      "target": "roccor",
+      "pct": 25
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "g1",
+      "target": "roccor",
+      "pct": 24
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "g1",
+      "target": "roccor",
+      "pct": 23
     },
     {
       "action": "wait",
