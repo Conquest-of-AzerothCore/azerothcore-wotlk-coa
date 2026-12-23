@@ -19,6 +19,10 @@ constexpr std::uint32_t MapAzuregos = 881;
 constexpr std::uint32_t MapLordKazzak = 882;
 constexpr std::uint32_t MapWillOfSoggoth = 883;
 constexpr std::uint32_t MapKaldros = 884;
+constexpr std::uint32_t MapEmeriss = 885;
+constexpr std::uint32_t MapTaerar = 886;
+constexpr std::uint32_t MapYsondre = 887;
+constexpr std::uint32_t MapLethon = 888;
 constexpr std::uint32_t MapKorrimSnowgrave = 889;
 constexpr std::uint32_t MapAtalzul = 890;
 
@@ -44,7 +48,7 @@ struct RaidStage
     std::uint32_t stage;
 };
 
-constexpr std::array<RaidStage, 13> RaidStages = {{
+constexpr std::array<RaidStage, 17> RaidStages = {{
     { MapSetis, StageMythicDungeons },
     { MapAzuregos, StageMythicDungeons },
     { MapZulGurub, StageZulGurub },
@@ -56,6 +60,10 @@ constexpr std::array<RaidStage, 13> RaidStages = {{
     { MapKaldros, StageMoltenCore },
     { MapOnyxiasLair, StageOnyxiasLair },
     { MapBlackwingLair, StageBlackwingLair },
+    { MapEmeriss, StageBlackwingLair },
+    { MapTaerar, StageBlackwingLair },
+    { MapYsondre, StageBlackwingLair },
+    { MapLethon, StageBlackwingLair },
     { MapRuinsOfAhnQiraj, StageAhnQiraj },
     { MapTempleOfAhnQiraj, StageAhnQiraj }
 }};

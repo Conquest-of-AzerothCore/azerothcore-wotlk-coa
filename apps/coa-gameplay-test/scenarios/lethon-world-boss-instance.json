@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "name": "lethon-world-boss-instance",
+  "contract": [
+    "Lethon opens at Blackwing Lair. Entry alone grants no save. A kill binds map 888 and awards",
+    "250 Runes of Ascension, 100 to 150 Bazaar Tokens and one Treasures of Azeroth chest."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -10401.3,
+    "y": -375.872,
+    "z": 48.5314
+  },
+  "players": [
+    {
+      "id": "raider",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "mate1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate2",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate3",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate4",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate5",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "raider",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "raid_difficulty_packet",
+      "actor": "raider",
+      "value": 0
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate1",
+      "label": "Back on Normal, the raider leads a raid group, as his map takes only raids",
+      "loot_method": 0
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate2"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate3"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate4"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate5"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "raider",
+      "entry": 978126,
+      "distance": 2
+    },
+    {
+      "action": "console",
+      "label": "SETUP: the realm is at the Onyxia release stage, before Blackwing Lair",
+      "command": "raidphase set 5",
+      "restore": "raidphase clear"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "raider",
+      "entry": 978126
+    },
+    {
+      "action": "gossip_select",
+      "actor": "raider",
+      "option": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: before the Blackwing Lair stage his map stays closed",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 0
+    },
+    {
+      "action": "console",
+      "label": "SETUP: the realm reaches the Blackwing Lair release stage",
+      "command": "raidphase set 6"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "raider",
+      "entry": 978126
+    },
+    {
+      "action": "gossip_select",
+      "actor": "raider",
+      "option": 0,
+      "label": "Challenge Lethon"
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the player into his map",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 888,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "Entering alone does not lock the raid",
+      "actor": "raider",
+      "metric": "permanent_instance_bind",
+      "id": 888,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the map is on the normal difficulty",
+      "actor": "raider",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "label": "Lethon in the test's phase",
+      "actor": "raider",
+      "entry": 14888,
+      "as": "lethon",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 14888,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "He dies",
+      "actor": "raider",
+      "metric": "nearby_creature_count",
+      "entry": 14888,
+      "equals": 0,
+      "within_ms": 20000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Permanent Normal bind after the kill",
+      "actor": "raider",
+      "metric": "permanent_instance_bind",
+      "id": 888,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "250 Runes of Ascension",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 375250,
+      "equals": 250,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "100 to 150 Bazaar Tokens",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 975001,
+      "min": 100,
+      "max": 152
+    },
+    {
+      "action": "assert",
+      "label": "A Treasures of Azeroth chest",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 1
+    },
+    {
+      "action": "console",
+      "label": "CLEANUP: the release stage returns to the configured one",
+      "command": "raidphase clear"
+    }
+  ]
+}

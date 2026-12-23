@@ -16,15 +16,15 @@
  *   Noxious Breath         first 10s, every 15s: 2s cast, six pulses in a
  *                          30-yard cone, each leaving Lingering Corruption (a
  *                          DoT, +1s on every cooldown)
- *   Dream Fog              first 20s, every 30s: 2s cast, a drifting cloud at a
- *                          player for 30s; whoever it touches falls asleep until
+ *   Dream Fog              first 20s, every 30s: 2s cast, a cloud follows its
+ *                          chosen player for 30s; anyone it touches sleeps until
  *                          damaged, then is immune for 4s (Insomnia)
  *   Mark of Nightmares     whoever dies is marked; a marked player the dragon
  *                          hits falls into a Dreamless Sleep nothing wakes
  *
  * At 75, 50 and 25% each dragon calls its own nightmare:
  *   Ysondre  Awaken the Sleepers (5s cast): demented druid spirits join, casting
- *            Dreamfire and Silence. Lightning Wave every 12s: a chain, +20% per
+ *            Curse of Thorns on arrival, then Dreamfire and Silence. Lightning Wave every 12s: a chain, +20% per
  *            leap.
  *   Taerar   Split the Nightmare (5s cast): three shades fight while he is
  *            banished (up to 60s, until they die); the shades breathe acid and
@@ -42,14 +42,16 @@
  *
  * Decided here, not in the data: every timer except the three strikes, six
  * breath pulses, fog lasting 30s, how far the dragons' tails reach, the
- * druids' two spells, and the health. Curse of Thorns (a chance-on-hit dummy)
- * is left out.
+ * druids' casting schedule, and the health.
  */
 
 #include "Containers.h"
 #include "CreatureScript.h"
 #include "ScriptedCreature.h"
 #include "SpellAuraEffects.h"
+#include "SpellScript.h"
+#include "SpellScriptLoader.h"
+#include "WorldBossInstance.h"
 #include "zg_coa_common.h"
 
 #include <map>
@@ -74,6 +76,7 @@ namespace
         OFF_MARK            = 12,
         OFF_DREAMLESS       = 13,
         OFF_FOG             = 14,
+        OFF_FOG_STATE       = 16,
         OFF_SLEEP           = 19,
         OFF_INSOMNIA        = 20,
     };
@@ -82,8 +85,12 @@ namespace
     {
         // Ysondre
         SPELL_LIGHTNING_WAVE     = 2119425,
+        SPELL_METEOR_MARK        = 2119015,
+        SPELL_LIGHTNING_STRIKE   = 37841,
         SPELL_LIGHTNING_WAVE_HIT = 2119426,
         SPELL_AWAKEN_SLEEPERS    = 2119427,
+        SPELL_CURSE_OF_THORNS    = 2119428,
+        SPELL_THORNS_DAMAGE      = 2119429,
         SPELL_DREAMFIRE          = 2119430,
         SPELL_SILENCE            = 2119431,
         SPELL_SUMMON_DRUIDS      = 24795,
@@ -94,6 +101,8 @@ namespace
         SPELL_BELLOWING_FEAR     = 2119524,
         SPELL_SPLIT              = 2119525,
         SPELL_BANISHED           = 2119526,
+        SPELL_PHYSICAL_IMMUNITY  = 17674,
+        SPELL_MAGIC_IMMUNITY     = 6356,
         SPELL_ACID_BREATH        = 2119551,
         SPELL_ACID_BREATH_HIT    = 2119553,
         SPELL_ACID_BREATH_DOT    = 2119554,
@@ -111,7 +120,6 @@ namespace
         SPELL_VOLATILE_AURA      = 2119722,
         SPELL_CORRUPTION_EARTH   = 2119724,
         SPELL_CORRUPTION_AURA    = 2119725,
-        SPELL_CORRUPTION_HIT     = 2119726,
         SPELL_SPORE_CLOUD        = 2119729,
         SPELL_SPORE_BURST        = 2119730,
     };
@@ -128,11 +136,17 @@ namespace
         NPC_WORLD_TRIGGER  = 12999,
     };
 
+    enum DragonText : uint8
+    {
+        SAY_AGGRO = 0,
+        SAY_NIGHTMARE = 1,
+    };
+
     enum Events
     {
         EV_STRIKE = 1, EV_CLEAVE, EV_FIERCE, EV_TAIL, EV_BREATH, EV_FOG, EV_SECOND,
         EV_OWN_1, EV_OWN_2, EV_OWN_3,
-        TK_BREATH, TK_BOLTS, TK_CORRUPTION,
+        TK_BREATH, TK_BOLTS, TK_METEOR_MARK, TK_METEOR_IMPACT,
     };
 
     constexpr float BREATH_RANGE = 30.0f;
@@ -140,7 +154,32 @@ namespace
     constexpr float TAIL_RANGE   = 20.0f;
     constexpr float TAIL_SAFE_ARC = float(M_PI) * 1.5f;
     constexpr float FOG_RADIUS   = 5.0f;
+    constexpr uint32 LIGHTNING_IMPACT_KIT = 283; // Lightning Strike, SpellVisual 857
     constexpr uint8 BREATH_PULSES = 6;
+
+    coa_world_boss_instance::Config const EmerissInstance = {
+        "Emeriss", NPC_EMERISS, RaidRelease::MapEmeriss,
+        { 3270.86f, -3730.45f, 125.108f, 0.0f }, 978120, 1,
+        { 3270.86f, -3730.45f, 125.108f, 0.0f }
+    };
+
+    coa_world_boss_instance::Config const TaerarInstance = {
+        "Taerar", NPC_TAERAR, RaidRelease::MapTaerar,
+        { -2855.81f, 1784.38f, 29.9513f, 0.0f }, 978122, 1,
+        { -2855.81f, 1784.38f, 29.9513f, 0.0f }
+    };
+
+    coa_world_boss_instance::Config const YsondreInstance = {
+        "Ysondre", NPC_YSONDRE, RaidRelease::MapYsondre,
+        { 699.752f, -4090.8f, 100.715f, 0.0f }, 978124, 0,
+        { 699.752f, -4090.8f, 100.715f, 0.0f }
+    };
+
+    coa_world_boss_instance::Config const LethonInstance = {
+        "Lethon", NPC_LETHON, RaidRelease::MapLethon,
+        { -10401.3f, -377.872f, 48.5314f, 0.0f }, 978126, 0,
+        { -10401.3f, -377.872f, 48.5314f, 0.0f }
+    };
 
     struct emerald_dragon_coa : public ScriptedAI
     {
@@ -160,6 +199,7 @@ namespace
 
         void JustEngagedWith(Unit* /*who*/) override
         {
+            Talk(SAY_AGGRO);
             CoaApplyWorldHealth(me);
             _events.ScheduleEvent(EV_STRIKE, 1s);
             _events.ScheduleEvent(EV_CLEAVE, 8s);
@@ -200,6 +240,7 @@ namespace
             {
                 ++_stage;
                 me->InterruptNonMeleeSpells(false);
+                Talk(SAY_NIGHTMARE);
                 Nightmare();
             }
         }
@@ -223,8 +264,12 @@ namespace
             if (Creature* fog = me->SummonCreature(NPC_WORLD_TRIGGER, target->GetPosition(), TEMPSUMMON_TIMED_DESPAWN, 30000))
             {
                 fog->SetFaction(me->GetFaction());
-                fog->CastSpell(fog, S(OFF_FOG) + 3, true);   // the visible cloud
-                fog->GetMotionMaster()->MoveRandom(10.0f);
+                // The state places the visual at the moving trigger. Follow keeps the original
+                // player even when Feign Death or another ability clears their threat.
+                fog->CastSpell(fog, S(OFF_FOG_STATE), true);
+                fog->SetWalk(true);
+                fog->SetSpeed(MOVE_WALK, 0.75f);
+                fog->GetMotionMaster()->MoveFollow(target, 0.02f, 0.0f, MOTION_SLOT_ACTIVE, false, false);
                 _fogs.push_back(fog->GetGUID());
             }
         }
@@ -234,7 +279,7 @@ namespace
         {
             for (ObjectGuid const& guid : _fogs)
                 if (Creature* fog = ObjectAccessor::GetCreature(*me, guid))
-                    for (Player* p : Players(me, [&](Player* x) { return fog->IsWithinDist(x, FOG_RADIUS); }))
+                    for (Player* p : PlayersWithin(fog, FOG_RADIUS))
                         if (!p->HasAura(S(OFF_INSOMNIA)) && !p->HasAura(S(OFF_SLEEP)))
                         {
                             me->AddAura(S(OFF_SLEEP), p);
@@ -358,7 +403,58 @@ namespace
     {
         boss_ysondre_coa(Creature* creature) : emerald_dragon_coa(creature, 2119400) { }
 
-        void ScheduleOwn() override { _events.ScheduleEvent(EV_OWN_1, 12s); }
+        GuidVector _meteorTargets;
+
+        void ScheduleOwn() override
+        {
+            _events.ScheduleEvent(EV_OWN_1, 12s);
+            _clock.ScheduleEvent(TK_METEOR_MARK, 32s);
+        }
+
+        void OwnTick(uint32 tick) override
+        {
+            if (tick == TK_METEOR_MARK)
+            {
+                _meteorTargets.clear();
+                auto targets = PlayersWithin(me, 100.0f);
+                Acore::Containers::RandomResize(targets, 3);
+                for (Player* target : targets)
+                {
+                    _meteorTargets.push_back(target->GetGUID());
+                    me->CastSpell(target, SPELL_METEOR_MARK, true);
+                }
+                _clock.ScheduleEvent(TK_METEOR_IMPACT, 4s);
+                _clock.ScheduleEvent(TK_METEOR_MARK, 32s);
+                return;
+            }
+            if (tick != TK_METEOR_IMPACT)
+                return;
+
+            // Snapshot all three groups before a lethal hit can change another split.
+            std::vector<std::vector<Player*>> impacts;
+            for (ObjectGuid guid : _meteorTargets)
+            {
+                Player* target = ObjectAccessor::GetPlayer(*me, guid);
+                if (!target || !target->IsAlive() || !me->InSamePhase(target))
+                    continue;
+                target->RemoveAurasDueToSpell(SPELL_METEOR_MARK, me->GetGUID());
+                me->SendPlaySpellImpact(guid, LIGHTNING_IMPACT_KIT);
+                impacts.push_back(Players(me, [&](Player* player)
+                {
+                    return target->InSamePhase(player) && target->GetExactDist(player) <= 10.0f &&
+                        !player->IsImmunedToDamageOrSchool(SPELL_SCHOOL_MASK_NATURE);
+                }));
+            }
+            for (auto const& group : impacts)
+            {
+                if (group.empty())
+                    continue;
+                // Setis scaling, applied independently to each electric impact.
+                uint32 const total = std::min(18000u + 1000u * (uint32(group.size()) - 1), 25000u);
+                for (Player* player : group)
+                    SpellDamage(me, player, SPELL_LIGHTNING_STRIKE, total / uint32(group.size()), SPELL_SCHOOL_MASK_NATURE);
+            }
+        }
 
         void Own(uint32 eventId) override
         {
@@ -374,13 +470,25 @@ namespace
 
         void Nightmare() override { DoCastSelf(SPELL_AWAKEN_SLEEPERS); }
 
+        void JustSummoned(Creature* summon) override
+        {
+            if (summon->GetEntry() != NPC_DEMENTED_DRUID)
+                return;
+
+            if (Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 0.0f, true))
+            {
+                summon->AI()->AttackStart(target);
+                summon->CastSpell(target, SPELL_CURSE_OF_THORNS, false);
+            }
+        }
+
         void OnSpellCast(SpellInfo const* spell) override
         {
             emerald_dragon_coa::OnSpellCast(spell);
             if (spell->Id == SPELL_AWAKEN_SLEEPERS)
             {
                 // From stock: one spirit for every two players, at most 15.
-                size_t const raid = Players(me, [this](Player* x) { return me->IsWithinDist(x, 100.0f); }).size();
+                size_t const raid = PlayersWithin(me, 100.0f).size();
                 uint8 const count = uint8(std::clamp<size_t>(raid / 2, 1, 15));
                 for (uint8 i = 0; i < count; ++i)
                     DoCastSelf(SPELL_SUMMON_DRUIDS, true);
@@ -398,6 +506,29 @@ namespace
                     current = NextInChain(me, current, 10.0f, hit);
                 }
             }
+        }
+    };
+
+    class spell_ysondre_curse_of_thorns_coa : public AuraScript
+    {
+        PrepareAuraScript(spell_ysondre_curse_of_thorns_coa);
+
+        bool CheckProc(ProcEventInfo& eventInfo)
+        {
+            return eventInfo.GetActor() == GetTarget() && eventInfo.GetActionTarget() != GetTarget()
+                && eventInfo.GetDamageInfo() && eventInfo.GetDamageInfo()->GetDamage() > 0;
+        }
+
+        void HandleProc(AuraEffect const* /*effect*/, ProcEventInfo& /*eventInfo*/)
+        {
+            PreventDefaultAction();
+            GetTarget()->CastSpell(GetTarget(), SPELL_THORNS_DAMAGE, true);
+        }
+
+        void Register() override
+        {
+            DoCheckProc += AuraCheckProcFn(spell_ysondre_curse_of_thorns_coa::CheckProc);
+            OnEffectProc += AuraEffectProcFn(spell_ysondre_curse_of_thorns_coa::HandleProc, EFFECT_0, SPELL_AURA_DUMMY);
         }
     };
 
@@ -505,6 +636,7 @@ namespace
                     break;
                 case SPELL_SPLIT:
                     _shades = 3;
+                    _shadeIndex = 0;
                     for (uint32 summon : { SPELL_SUMMON_SHADE_1, SPELL_SUMMON_SHADE_2, SPELL_SUMMON_SHADE_3 })
                         DoCastSelf(summon, true);
                     me->AddAura(SPELL_BANISHED, me);
@@ -521,7 +653,13 @@ namespace
         void JustSummoned(Creature* summon) override
         {
             if (summon->GetEntry() == NPC_SHADE_OF_TAERAR)
+            {
+                // The stage advances before the split, so stages 2 and 4 are 75% and 25%.
+                uint8 const index = _shadeIndex++;
+                bool const physical = index == 0 || (index == 2 && _stage % 2 == 0);
+                summon->AddAura(physical ? SPELL_PHYSICAL_IMMUNITY : SPELL_MAGIC_IMMUNITY, summon);
                 summon->SetInCombatWithZone();
+            }
         }
 
         void SummonedCreatureDies(Creature* summon, Unit* /*killer*/) override
@@ -540,6 +678,7 @@ namespace
 
     private:
         uint8 _shades = 0;
+        uint8 _shadeIndex = 0;
     };
 
     // Taerar's shades: acid and toxic clouds.
@@ -629,9 +768,11 @@ namespace
             }
             else if (spell->Id == SPELL_DREAM_EATER)
             {
-                // A shade from every player walks to him (stock Spirit Shade: it heals him on arrival).
-                for (Player* p : Players(me, [this](Player* x) { return me->IsWithinDist(x, 100.0f); }))
-                    me->SummonCreature(NPC_SPIRIT_SHADE, p->GetPosition(), TEMPSUMMON_TIMED_DESPAWN_OUT_OF_COMBAT, 50000);
+                // The shade heals Lethon for its remaining health on arrival.
+                for (Player* p : PlayersWithin(me, 100.0f))
+                    if (Creature* shade = me->SummonCreature(NPC_SPIRIT_SHADE, p->GetPosition(),
+                            TEMPSUMMON_TIMED_DESPAWN_OUT_OF_COMBAT, 50000))
+                        shade->SetRegeneratingHealth(false);
             }
         }
 
@@ -640,7 +781,7 @@ namespace
         {
             if (tick != TK_BOLTS)
                 return;
-            for (Player* p : Players(me, [this](Player* x) { return me->IsWithinDist(x, 100.0f); }))
+            for (Player* p : PlayersWithin(me, 100.0f))
             {
                 float const rel = Position::NormalizeOrientation(me->GetAngle(p) - me->GetOrientation());
                 bool const left = rel > 0.0f && rel < float(M_PI);
@@ -689,22 +830,10 @@ namespace
             }
             else if (spell->Id == SPELL_CORRUPTION_EARTH)
             {
+                // The aura triggers 2119726 every two seconds for 20% of maximum health.
                 for (Player* p : PlayersWithin(me, 100.0f))
                     me->AddAura(SPELL_CORRUPTION_AURA, p);
-                _corruptionTicks = 5;
-                _clock.ScheduleEvent(TK_CORRUPTION, 2s);
             }
-        }
-
-        // 20% of maximum health every 2 seconds, five times.
-        void OwnTick(uint32 tick) override
-        {
-            if (tick != TK_CORRUPTION)
-                return;
-            for (Player* p : Players(me, [](Player* x) { return x->HasAura(SPELL_CORRUPTION_AURA); }))
-                SpellDamage(me, p, SPELL_CORRUPTION_HIT, p->CountPctFromMaxHealth(20), SPELL_SCHOOL_MASK_SHADOW);
-            if (--_corruptionTicks)
-                _clock.ScheduleEvent(TK_CORRUPTION, 2s);
         }
 
         // Whoever dies grows a Putrid Mushroom.
@@ -721,8 +850,6 @@ namespace
             }
         }
 
-    private:
-        uint8 _corruptionTicks = 0;
     };
 
     template <class AI>
@@ -736,6 +863,15 @@ namespace
 
 void AddCoaEmeraldDragonScripts()
 {
+    RegisterSpellScript(spell_ysondre_curse_of_thorns_coa);
+    coa_world_boss_instance::AddScripts("go_emeriss_altar_coa", "go_emeriss_leave_coa",
+        "emeriss_instance_death_coa", EmerissInstance);
+    coa_world_boss_instance::AddScripts("go_taerar_altar_coa", "go_taerar_leave_coa",
+        "taerar_instance_death_coa", TaerarInstance);
+    coa_world_boss_instance::AddScripts("go_ysondre_altar_coa", "go_ysondre_leave_coa",
+        "ysondre_instance_death_coa", YsondreInstance);
+    coa_world_boss_instance::AddScripts("go_lethon_altar_coa", "go_lethon_leave_coa",
+        "lethon_instance_death_coa", LethonInstance);
     new dragon_script<boss_ysondre_coa>("boss_ysondre_coa");
     new dragon_script<boss_taerar_coa>("boss_taerar_coa");
     new dragon_script<boss_lethon_coa>("boss_lethon_coa");
