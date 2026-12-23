@@ -64,21 +64,11 @@
       "distance": 5
     },
     {
-      "action": "creature_attack",
-      "actor": "taragaman",
-      "target": "hero"
-    },
-    {
       "action": "summon",
       "actor": "hero",
       "entry": 11518,
       "as": "jergosh",
       "distance": 5
-    },
-    {
-      "action": "creature_attack",
-      "actor": "jergosh",
-      "target": "hero"
     },
     {
       "label": "CONTROL: on Mythic Taragaman's Fire Nova is cast as 381390",
@@ -97,6 +87,12 @@
       "target": "taragaman",
       "spell": 2102516,
       "equals": 2102518
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 6000,
+      "maximum": 6000
     },
     {
       "action": "snapshot",

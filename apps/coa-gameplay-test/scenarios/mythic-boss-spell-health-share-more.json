@@ -18,7 +18,8 @@
       "race": 1,
       "class": 1,
       "level": 60,
-      "allow_regeneration": false
+      "allow_regeneration": false,
+      "security": 3
     },
     {
       "id": "dps",
@@ -117,11 +118,6 @@
       "distance": 4
     },
     {
-      "action": "creature_attack",
-      "actor": "razorclaw",
-      "target": "tank"
-    },
-    {
       "action": "wait",
       "ms": 300
     },
@@ -188,11 +184,6 @@
       "entry": 4542,
       "as": "fairbanks",
       "distance": 4
-    },
-    {
-      "action": "creature_attack",
-      "actor": "fairbanks",
-      "target": "tank"
     },
     {
       "action": "wait",
@@ -263,11 +254,6 @@
       "distance": 4
     },
     {
-      "action": "creature_attack",
-      "actor": "voone",
-      "target": "tank"
-    },
-    {
       "action": "wait",
       "ms": 300
     },
@@ -336,11 +322,6 @@
       "distance": 4
     },
     {
-      "action": "creature_attack",
-      "actor": "serpentis",
-      "target": "tank"
-    },
-    {
       "action": "wait",
       "ms": 300
     },
@@ -407,11 +388,6 @@
       "entry": 11488,
       "as": "illyanna",
       "distance": 4
-    },
-    {
-      "action": "creature_attack",
-      "actor": "illyanna",
-      "target": "tank"
     },
     {
       "action": "wait",
@@ -513,11 +489,6 @@
       "distance": 4
     },
     {
-      "action": "creature_attack",
-      "actor": "balnazzar",
-      "target": "tank"
-    },
-    {
       "action": "wait",
       "ms": 300
     },
@@ -584,11 +555,6 @@
       "entry": 12203,
       "as": "landslide",
       "distance": 4
-    },
-    {
-      "action": "creature_attack",
-      "actor": "landslide",
-      "target": "tank"
     },
     {
       "action": "wait",
@@ -659,9 +625,15 @@
       "distance": 4
     },
     {
-      "action": "creature_attack",
-      "actor": "aurius",
-      "target": "tank"
+      "action": "select",
+      "actor": "tank",
+      "target": "aurius"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: aurius is hostile, as after the event that starts the fight",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
     },
     {
       "action": "wait",
@@ -732,11 +704,6 @@
       "distance": 4
     },
     {
-      "action": "creature_attack",
-      "actor": "grimlok",
-      "target": "tank"
-    },
-    {
       "action": "wait",
       "ms": 300
     },
@@ -805,11 +772,6 @@
       "distance": 4
     },
     {
-      "action": "creature_attack",
-      "actor": "velratha",
-      "target": "tank"
-    },
-    {
       "action": "wait",
       "ms": 300
     },
@@ -876,11 +838,6 @@
       "entry": 6235,
       "as": "electrocutioner",
       "distance": 4
-    },
-    {
-      "action": "creature_attack",
-      "actor": "electrocutioner",
-      "target": "tank"
     },
     {
       "action": "wait",
@@ -1011,11 +968,6 @@
       "entry": 9025,
       "as": "roccor",
       "distance": 4
-    },
-    {
-      "action": "creature_attack",
-      "actor": "roccor",
-      "target": "tank"
     },
     {
       "action": "wait",

@@ -19,7 +19,8 @@
       "race": 1,
       "class": 1,
       "level": 60,
-      "allow_regeneration": false
+      "allow_regeneration": false,
+      "security": 3
     },
     {
       "id": "dps",
@@ -106,9 +107,15 @@
       "distance": 4
     },
     {
-      "action": "creature_attack",
-      "actor": "zumrah",
-      "target": "tank"
+      "action": "select",
+      "actor": "tank",
+      "target": "zumrah"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: zumrah is hostile, as after the event that starts the fight",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
     },
     {
       "action": "wait",
@@ -167,11 +174,6 @@
       "distance": 4
     },
     {
-      "action": "creature_attack",
-      "actor": "velratha",
-      "target": "tank"
-    },
-    {
       "action": "wait",
       "ms": 300
     },
@@ -228,11 +230,6 @@
       "distance": 4
     },
     {
-      "action": "creature_attack",
-      "actor": "fallout",
-      "target": "tank"
-    },
-    {
       "action": "wait",
       "ms": 300
     },
@@ -287,6 +284,17 @@
       "entry": 10558,
       "as": "forresten",
       "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "forresten"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: forresten is hostile, as after the event that starts the fight",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
     },
     {
       "action": "creature_attack",
@@ -447,6 +455,17 @@
       "entry": 11486,
       "as": "tortheldrin",
       "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "tortheldrin"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: tortheldrin is hostile, as after the event that starts the fight",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
     },
     {
       "action": "creature_attack",
