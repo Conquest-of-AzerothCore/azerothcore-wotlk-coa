@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "name": "Manastorm Scarlet Monastery Whitemane: clicking the open Chapel Door does not shut it (#14238)",
+  "contract": [
+    "#14238: in the Manastorm Herod stage the door to Herod shut and the player could not reach the objective. The",
+    "stage opened the door by setting only its state, so the object was still ready for use. The first click switched it",
+    "to closed, and as the door has no auto-close time it then stayed activated and ignored every later click. The stage",
+    "now opens the door as a click does, so it stands open and later clicks change nothing, as in the normal dungeon",
+    "(#12067). The Whitemane stage opens the Chapel Door with the same code and has its own scenario."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "n",
+      "race": 5,
+      "class": 23,
+      "level": 60,
+      "security": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "command",
+      "actor": "n",
+      "command": ".manastorm segment test 528"
+    },
+    {
+      "action": "assert",
+      "label": "The player entered a private Manastorm instance",
+      "actor": "n",
+      "metric": "private_instance",
+      "within_ms": 10000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the stage is in Scarlet Monastery",
+      "actor": "n",
+      "metric": "map_id",
+      "equals": 189
+    },
+    {
+      "action": "set_phase",
+      "label": "Match the native phase 1 stage",
+      "actor": "n",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "label": "The player stands at the Chapel Door",
+      "actor": "n",
+      "map": 189,
+      "x": 1065.0,
+      "y": 1399.1,
+      "z": 30.8,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "the Chapel Door stands open when the player reaches it",
+      "actor": "n",
+      "metric": "nearby_gameobject_state",
+      "entry": 104591,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "label": "The player clicks the Chapel Door",
+      "actor": "n",
+      "entry": 104591
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the click does not shut the Chapel Door",
+      "actor": "n",
+      "metric": "nearby_gameobject_state",
+      "entry": 104591,
+      "equals": 0
+    }
+  ]
+}
