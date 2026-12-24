@@ -1,0 +1,546 @@
+{
+  "schema": 1,
+  "name": "Deep Slumber protects from Eranikus's Mythic miasma and essence (#16599, #16725)",
+  "contract": "#16599, #16725: the Shade of Eranikus's Deep Slumber (12890) stuns its target and makes it immune to every school, but on Mythic his Shadow Miasma (9985037) and the Corrupted Essence (9985036) kept damaging sleeping players, because both apply their damage directly without asking for immunities. A sleeping player takes no damage from either; an awake player still does. Needs CoA.Mythic.ExtraAbilities.Enable = 1 (environment AC_CO_A_MYTHIC_EXTRA_ABILITIES_ENABLE=1). Eranikus also casts Deep Slumber on his own timer, so the awake phases remove it every second.",
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "p",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 109,
+      "x": -466.795,
+      "y": 272.863,
+      "z": -90.447
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Sunken Temple on Mythic",
+      "actor": "p",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "summon",
+      "label": "Summon the Avatar of Hakkar, one of the seven whose deaths wake Eranikus",
+      "actor": "p",
+      "as": "avatar",
+      "entry": 8443,
+      "distance": 4
+    },
+    {
+      "action": "cast",
+      "label": "the Avatar of Hakkar casts Suicide (7) on itself",
+      "actor": "avatar",
+      "spell": 7
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Avatar of Hakkar dies",
+      "actor": "avatar",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "summon",
+      "label": "Summon Jammal'an the Prophet, one of the seven whose deaths wake Eranikus",
+      "actor": "p",
+      "as": "jammalan",
+      "entry": 5710,
+      "distance": 4
+    },
+    {
+      "action": "cast",
+      "label": "Jammal'an the Prophet casts Suicide (7) on itself",
+      "actor": "jammalan",
+      "spell": 7
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Jammal'an the Prophet dies",
+      "actor": "jammalan",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "summon",
+      "label": "Summon Ogom the Wretched, one of the seven whose deaths wake Eranikus",
+      "actor": "p",
+      "as": "ogom",
+      "entry": 5711,
+      "distance": 4
+    },
+    {
+      "action": "cast",
+      "label": "Ogom the Wretched casts Suicide (7) on itself",
+      "actor": "ogom",
+      "spell": 7
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ogom the Wretched dies",
+      "actor": "ogom",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "summon",
+      "label": "Summon Dreamscythe, one of the seven whose deaths wake Eranikus",
+      "actor": "p",
+      "as": "dreamscythe",
+      "entry": 5721,
+      "distance": 4
+    },
+    {
+      "action": "cast",
+      "label": "Dreamscythe casts Suicide (7) on itself",
+      "actor": "dreamscythe",
+      "spell": 7
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Dreamscythe dies",
+      "actor": "dreamscythe",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "summon",
+      "label": "Summon Weaver, one of the seven whose deaths wake Eranikus",
+      "actor": "p",
+      "as": "weaver",
+      "entry": 5720,
+      "distance": 4
+    },
+    {
+      "action": "cast",
+      "label": "Weaver casts Suicide (7) on itself",
+      "actor": "weaver",
+      "spell": 7
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Weaver dies",
+      "actor": "weaver",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "summon",
+      "label": "Summon Hazzas, one of the seven whose deaths wake Eranikus",
+      "actor": "p",
+      "as": "hazzas",
+      "entry": 5722,
+      "distance": 4
+    },
+    {
+      "action": "cast",
+      "label": "Hazzas casts Suicide (7) on itself",
+      "actor": "hazzas",
+      "spell": 7
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Hazzas dies",
+      "actor": "hazzas",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "summon",
+      "label": "Summon Morphaz, one of the seven whose deaths wake Eranikus",
+      "actor": "p",
+      "as": "morphaz",
+      "entry": 5719,
+      "distance": 4
+    },
+    {
+      "action": "cast",
+      "label": "Morphaz casts Suicide (7) on itself",
+      "actor": "morphaz",
+      "spell": 7
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Morphaz dies",
+      "actor": "morphaz",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 5709,
+      "as": "eranikus",
+      "distance": 5
+    },
+    {
+      "action": "wait",
+      "label": "His script drops his out-of-combat immunity after 5 seconds",
+      "ms": 7000
+    },
+    {
+      "action": "set_health",
+      "label": "Fixture: enough health to outlast the pools",
+      "actor": "p",
+      "value": 200000,
+      "maximum": 200000
+    },
+    {
+      "action": "creature_attack",
+      "actor": "eranikus",
+      "target": "p"
+    },
+    {
+      "action": "set_aura",
+      "label": "Keep the player awake, second 1: Eranikus casts Deep Slumber himself after 7 to 14 seconds",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Keep the player awake, second 2: Eranikus casts Deep Slumber himself after 7 to 14 seconds",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Keep the player awake, second 3: Eranikus casts Deep Slumber himself after 7 to 14 seconds",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Keep the player awake, second 4: Eranikus casts Deep Slumber himself after 7 to 14 seconds",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Keep the player awake, second 5: Eranikus casts Deep Slumber himself after 7 to 14 seconds",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Keep the player awake, second 6: Eranikus casts Deep Slumber himself after 7 to 14 seconds",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Keep the player awake, second 7: Eranikus casts Deep Slumber himself after 7 to 14 seconds",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Keep the player awake, second 8: Eranikus casts Deep Slumber himself after 7 to 14 seconds",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Keep the player awake, second 9: Eranikus casts Deep Slumber himself after 7 to 14 seconds",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Keep the player awake, second 10: Eranikus casts Deep Slumber himself after 7 to 14 seconds",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Keep the player awake, second 11: Eranikus casts Deep Slumber himself after 7 to 14 seconds",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Keep the player awake, second 12: Eranikus casts Deep Slumber himself after 7 to 14 seconds",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Keep the player awake, second 13: Eranikus casts Deep Slumber himself after 7 to 14 seconds",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Keep the player awake, second 14: Eranikus casts Deep Slumber himself after 7 to 14 seconds",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Keep the player awake, second 15: Eranikus casts Deep Slumber himself after 7 to 14 seconds",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Keep the player awake, second 16: Eranikus casts Deep Slumber himself after 7 to 14 seconds",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Corrupted Essence hurts an awake player",
+      "actor": "p",
+      "metric": "spell_damage_total",
+      "min": 1,
+      "spell": 9985036,
+      "caster": "eranikus",
+      "target": "p"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Shadow Miasma hurts an awake player standing in it",
+      "actor": "p",
+      "metric": "spell_damage_total",
+      "min": 1,
+      "spell": 9985037,
+      "caster": "eranikus",
+      "target": "p"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "caster": "eranikus",
+      "spell": 12890,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "metric": "spell_damage_total",
+      "save_as": "essence",
+      "spell": 9985036,
+      "caster": "eranikus",
+      "target": "p"
+    },
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "metric": "spell_damage_total",
+      "save_as": "miasma",
+      "spell": 9985037,
+      "caster": "eranikus",
+      "target": "p"
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player is still in Deep Slumber",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 12890,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The miasma deals no damage to a sleeping player",
+      "actor": "p",
+      "metric": "spell_damage_total",
+      "relative_to": "miasma",
+      "equals": 0,
+      "spell": 9985037,
+      "caster": "eranikus",
+      "target": "p"
+    },
+    {
+      "action": "assert",
+      "label": "The Corrupted Essence deals no damage to a sleeping player",
+      "actor": "p",
+      "metric": "spell_damage_total",
+      "relative_to": "essence",
+      "equals": 0,
+      "spell": 9985036,
+      "caster": "eranikus",
+      "target": "p"
+    },
+    {
+      "action": "set_aura",
+      "label": "Wake the player in the miasma, second 1",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Wake the player in the miasma, second 2",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Wake the player in the miasma, second 3",
+      "actor": "p",
+      "spell": 12890,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the miasma hurts again once the player wakes in it",
+      "actor": "p",
+      "metric": "spell_damage_total",
+      "relative_to": "miasma",
+      "min": 1,
+      "spell": 9985037,
+      "caster": "eranikus",
+      "target": "p"
+    }
+  ]
+}

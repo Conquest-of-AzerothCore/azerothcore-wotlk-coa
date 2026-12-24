@@ -1520,7 +1520,7 @@ namespace
             {
                 if (zone.debuff)
                     CastAura(boss, player, zone.debuff, zone.debuffDuration);
-                if (zone.amount)
+                if (zone.amount && !player->IsImmunedToDamage(boss, sSpellMgr->GetSpellInfo(zone.spell)))
                     Hit(boss, player, zone.spell, zone.amount);
                 if (zone.slow)
                     Slow(boss, player, zone.slow, 1500);
@@ -4530,7 +4530,8 @@ namespace
         std::vector<Player*> players = PlayersNear(boss);
         SendCastGo(essence, SpellCorruptedEssence, nullptr, AsUnits(players));
         for (Player* player : players)
-            Hit(boss, player, SpellCorruptedEssence, 258, SPELL_SCHOOL_MASK_SHADOW);
+            if (!player->IsImmunedToDamage(SPELL_SCHOOL_MASK_SHADOW))
+                Hit(boss, player, SpellCorruptedEssence, 258, SPELL_SCHOOL_MASK_SHADOW);
     }
 
     void RainOfBlood(Creature* boss, BossState& state, uint32 count)
