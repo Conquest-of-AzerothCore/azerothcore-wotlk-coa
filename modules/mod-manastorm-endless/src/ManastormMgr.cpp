@@ -184,25 +184,10 @@ namespace
             bonusControl = player->GetPlayerSetting("core.destiny_weaver", 1).value == 1;
 #endif
 
-        bool const recruitAFriend = player->GetsRecruitAFriendBonus(true);
         double external = 1.0;
         if (!bonusControl)
-        {
-            constexpr int32 XP_SOURCE_MASK_KILL = 1;
-            external *= player->GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_PCT,
-                [recruitAFriend](AuraEffect const* effect)
-                {
-                    if (effect->GetAmount() <= 0)
-                        return false;
-                    if ((effect->GetMiscValue() & XP_SOURCE_MASK_KILL) == 0)
-                        return false;
-                    if (effect->GetId() == 818059 && recruitAFriend)
-                        return false;
-                    return true;
-                });
-            if (recruitAFriend)
-                external *= 1.5;
-        }
+            external = double(player->GetXPBonusAuraMultiplier(XPSOURCE_KILL)) *
+                player->GetRecruitAFriendXPMultiplier(XPSOURCE_KILL);
 
 #if __has_include("CoA.Prestige.API.h") && __has_include("CoA.Challenges.Review.h")
         constexpr uint32 SPELL_PRESTIGE_CHALLENGE = 9930831;

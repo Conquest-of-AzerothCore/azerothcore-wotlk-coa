@@ -1671,12 +1671,7 @@ namespace
             ObjectGuid const guid = player->GetGUID();
             uint32 const instanceId = run.encounter->instanceId;
             uint32 const depth = run.encounter->depth;
-            bool const recruitAFriend = player->GetsRecruitAFriendBonus(true);
-            float const xpMultiplier = player->GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_PCT,
-                [recruitAFriend](AuraEffect const* effect)
-                {
-                    return effect->GetId() != 818059 || !recruitAFriend;
-                });
+            float const xpMultiplier = player->GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_PCT);
             uint32 const xp = mode < 4 ? uint32(sObjectMgr->GetXPForLevel(player->GetLevel()) *
                 (first ? 0.075f : 0.06f) * xpMultiplier) : 0;
             uint64 const token = run.token;

@@ -249,7 +249,7 @@ void WorldConfig::BuildConfigCache()
 
     SetConfigValue<float>(CONFIG_GROUP_XP_DISTANCE, "MaxGroupXPDistance", 74.0f);
     SetConfigValue<float>(CONFIG_MAX_RECRUIT_A_FRIEND_DISTANCE, "MaxRecruitAFriendBonusDistance", 100.0f);
-    SetConfigValue<float>(CONFIG_MAX_RECRUIT_A_FRIEND_XP_DISTANCE, "MaxRecruitAFriendXPDistance", 200.0f);
+    SetConfigValue<float>(CONFIG_MAX_RECRUIT_A_FRIEND_XP_DISTANCE, "MaxRecruitAFriendXPDistance", 300.0f);
 
     SetConfigValue<float>(CONFIG_SIGHT_MONSTER, "MonsterSight", 50.0f);
 
@@ -347,6 +347,7 @@ void WorldConfig::BuildConfigCache()
     }
 
     SetConfigValue<uint32>(CONFIG_RECRUIT_A_FRIEND_SHARED_ADDRESS_LINKS, "RecruitAFriend.SharedAddressLinks", 2);
+    SetConfigValue<uint32>(CONFIG_RECRUIT_A_FRIEND_XP_BONUS, "RecruitAFriend.XPBonus", 200);
 
     SetConfigValue<bool>(CONFIG_ALL_TAXI_PATHS, "AllFlightPaths", false);
     SetConfigValue<uint32>(CONFIG_INSTANT_TAXI, "InstantFlightPaths", 0);

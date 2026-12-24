@@ -1,0 +1,654 @@
+{
+  "schema": 1,
+  "name": "Recruit-A-Friend and Aura of Experience add up for a group of five",
+  "contract": [
+    "Five level-50 characters share the XP of equal-level kills. One member's Aura of Experience (818059) raises the kill XP of",
+    "every member to 1.5 times the base. With RecruitAFriend.XPBonus 200 a linked recruiter and recruit earn 3 times the base, and",
+    "3.5 times with the aura: both bonuses are taken from the base XP. The three members without a link stay at 1.5 times with",
+    "the aura and at the base XP without it. Integer rounding of each award is allowed for."
+  ],
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "host",
+      "race": 1,
+      "class": 22,
+      "level": 50,
+      "name": "Rafauhost",
+      "address": "198.51.100.31",
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "friend",
+      "race": 1,
+      "class": 22,
+      "level": 50,
+      "name": "Rafaufriend",
+      "address": "203.0.113.32",
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "bearer",
+      "race": 1,
+      "class": 22,
+      "level": 50,
+      "name": "Rafaubearer",
+      "address": "203.0.113.33",
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "plain",
+      "race": 1,
+      "class": 22,
+      "level": 50,
+      "name": "Rafauplain",
+      "address": "203.0.113.34",
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "other",
+      "race": 1,
+      "class": 22,
+      "level": 50,
+      "name": "Rafauother",
+      "address": "203.0.113.35",
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "kill_base",
+      "owner": "host",
+      "entry": 3098,
+      "level": 50,
+      "health": 1,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "kill_aura",
+      "owner": "host",
+      "entry": 3098,
+      "level": 50,
+      "health": 1,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "kill_aura_raf",
+      "owner": "host",
+      "entry": 3098,
+      "level": 50,
+      "health": 1,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "kill_raf",
+      "owner": "host",
+      "entry": 3098,
+      "level": 50,
+      "health": 1,
+      "distance": 2,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 3000
+    },
+    {
+      "action": "command",
+      "actor": "host",
+      "command": ".xp 1"
+    },
+    {
+      "action": "command",
+      "actor": "friend",
+      "command": ".xp 1"
+    },
+    {
+      "action": "command",
+      "actor": "bearer",
+      "command": ".xp 1"
+    },
+    {
+      "action": "command",
+      "actor": "plain",
+      "command": ".xp 1"
+    },
+    {
+      "action": "command",
+      "actor": "other",
+      "command": ".xp 1"
+    },
+    {
+      "action": "group",
+      "actor": "host",
+      "target": "friend"
+    },
+    {
+      "action": "group",
+      "actor": "host",
+      "target": "bearer"
+    },
+    {
+      "action": "group",
+      "actor": "host",
+      "target": "plain"
+    },
+    {
+      "action": "group",
+      "actor": "host",
+      "target": "other"
+    },
+    {
+      "action": "assert",
+      "label": "host starts without experience",
+      "actor": "host",
+      "metric": "xp",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "friend starts without experience",
+      "actor": "friend",
+      "metric": "xp",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "bearer starts without experience",
+      "actor": "bearer",
+      "metric": "xp",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "plain starts without experience",
+      "actor": "plain",
+      "metric": "xp",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "other starts without experience",
+      "actor": "other",
+      "metric": "xp",
+      "equals": 0
+    },
+    {
+      "action": "attack",
+      "actor": "host",
+      "target": "kill_base"
+    },
+    {
+      "action": "assert",
+      "label": "host gains base kill XP",
+      "actor": "host",
+      "metric": "xp",
+      "min": 50,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "friend gains base kill XP",
+      "actor": "friend",
+      "metric": "xp",
+      "min": 50,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "bearer gains base kill XP",
+      "actor": "bearer",
+      "metric": "xp",
+      "min": 50,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "plain gains base kill XP",
+      "actor": "plain",
+      "metric": "xp",
+      "min": 50,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "other gains base kill XP",
+      "actor": "other",
+      "metric": "xp",
+      "min": 50,
+      "within_ms": 8000
+    },
+    {
+      "action": "snapshot",
+      "actor": "host",
+      "metric": "xp",
+      "save_as": "host_base"
+    },
+    {
+      "action": "snapshot",
+      "actor": "friend",
+      "metric": "xp",
+      "save_as": "friend_base"
+    },
+    {
+      "action": "snapshot",
+      "actor": "bearer",
+      "metric": "xp",
+      "save_as": "bearer_base"
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain",
+      "metric": "xp",
+      "save_as": "plain_base"
+    },
+    {
+      "action": "snapshot",
+      "actor": "other",
+      "metric": "xp",
+      "save_as": "other_base"
+    },
+    {
+      "action": "set_aura",
+      "actor": "bearer",
+      "spell": 818059,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "host holds the party aura",
+      "actor": "host",
+      "metric": "aura",
+      "spell": 818059,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "friend holds the party aura",
+      "actor": "friend",
+      "metric": "aura",
+      "spell": 818059,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "bearer holds the party aura",
+      "actor": "bearer",
+      "metric": "aura",
+      "spell": 818059,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "plain holds the party aura",
+      "actor": "plain",
+      "metric": "aura",
+      "spell": 818059,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "other holds the party aura",
+      "actor": "other",
+      "metric": "aura",
+      "spell": 818059,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "host",
+      "metric": "xp",
+      "save_as": "host_aura_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "friend",
+      "metric": "xp",
+      "save_as": "friend_aura_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "bearer",
+      "metric": "xp",
+      "save_as": "bearer_aura_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain",
+      "metric": "xp",
+      "save_as": "plain_aura_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "other",
+      "metric": "xp",
+      "save_as": "other_aura_before"
+    },
+    {
+      "action": "attack",
+      "actor": "host",
+      "target": "kill_aura"
+    },
+    {
+      "action": "assert",
+      "label": "host: 1.5 times the base kill XP (aura)",
+      "actor": "host",
+      "metric": "xp",
+      "relative_to": "host_aura_before",
+      "ratio_to": "host_base",
+      "min": 1.45,
+      "max": 1.53,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "friend: 1.5 times the base kill XP (aura)",
+      "actor": "friend",
+      "metric": "xp",
+      "relative_to": "friend_aura_before",
+      "ratio_to": "friend_base",
+      "min": 1.45,
+      "max": 1.53,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "bearer: 1.5 times the base kill XP (aura)",
+      "actor": "bearer",
+      "metric": "xp",
+      "relative_to": "bearer_aura_before",
+      "ratio_to": "bearer_base",
+      "min": 1.45,
+      "max": 1.53,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "plain: 1.5 times the base kill XP (aura)",
+      "actor": "plain",
+      "metric": "xp",
+      "relative_to": "plain_aura_before",
+      "ratio_to": "plain_base",
+      "min": 1.45,
+      "max": 1.53,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "other: 1.5 times the base kill XP (aura)",
+      "actor": "other",
+      "metric": "xp",
+      "relative_to": "other_aura_before",
+      "ratio_to": "other_base",
+      "min": 1.45,
+      "max": 1.53,
+      "within_ms": 8000
+    },
+    {
+      "action": "command",
+      "actor": "host",
+      "command": ".raf Rafaufriend"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "friend",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "actor": "friend",
+      "label": "the friend is recruited",
+      "metric": "system_message_contains",
+      "text": "Your account is now permanently recruited.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "host",
+      "metric": "xp",
+      "save_as": "host_aura_raf_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "friend",
+      "metric": "xp",
+      "save_as": "friend_aura_raf_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "bearer",
+      "metric": "xp",
+      "save_as": "bearer_aura_raf_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain",
+      "metric": "xp",
+      "save_as": "plain_aura_raf_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "other",
+      "metric": "xp",
+      "save_as": "other_aura_raf_before"
+    },
+    {
+      "action": "attack",
+      "actor": "host",
+      "target": "kill_aura_raf"
+    },
+    {
+      "action": "assert",
+      "label": "host: 3.5 times the base kill XP (aura_raf)",
+      "actor": "host",
+      "metric": "xp",
+      "relative_to": "host_aura_raf_before",
+      "ratio_to": "host_base",
+      "min": 3.45,
+      "max": 3.53,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "friend: 3.5 times the base kill XP (aura_raf)",
+      "actor": "friend",
+      "metric": "xp",
+      "relative_to": "friend_aura_raf_before",
+      "ratio_to": "friend_base",
+      "min": 3.45,
+      "max": 3.53,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "bearer: 1.5 times the base kill XP (aura_raf)",
+      "actor": "bearer",
+      "metric": "xp",
+      "relative_to": "bearer_aura_raf_before",
+      "ratio_to": "bearer_base",
+      "min": 1.45,
+      "max": 1.53,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "plain: 1.5 times the base kill XP (aura_raf)",
+      "actor": "plain",
+      "metric": "xp",
+      "relative_to": "plain_aura_raf_before",
+      "ratio_to": "plain_base",
+      "min": 1.45,
+      "max": 1.53,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "other: 1.5 times the base kill XP (aura_raf)",
+      "actor": "other",
+      "metric": "xp",
+      "relative_to": "other_aura_raf_before",
+      "ratio_to": "other_base",
+      "min": 1.45,
+      "max": 1.53,
+      "within_ms": 8000
+    },
+    {
+      "action": "set_aura",
+      "actor": "bearer",
+      "spell": 818059,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "host lost the party aura",
+      "actor": "host",
+      "metric": "aura",
+      "spell": 818059,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "friend lost the party aura",
+      "actor": "friend",
+      "metric": "aura",
+      "spell": 818059,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "bearer lost the party aura",
+      "actor": "bearer",
+      "metric": "aura",
+      "spell": 818059,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "plain lost the party aura",
+      "actor": "plain",
+      "metric": "aura",
+      "spell": 818059,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "other lost the party aura",
+      "actor": "other",
+      "metric": "aura",
+      "spell": 818059,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "host",
+      "metric": "xp",
+      "save_as": "host_raf_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "friend",
+      "metric": "xp",
+      "save_as": "friend_raf_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "bearer",
+      "metric": "xp",
+      "save_as": "bearer_raf_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain",
+      "metric": "xp",
+      "save_as": "plain_raf_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "other",
+      "metric": "xp",
+      "save_as": "other_raf_before"
+    },
+    {
+      "action": "attack",
+      "actor": "host",
+      "target": "kill_raf"
+    },
+    {
+      "action": "assert",
+      "label": "host: 3.0 times the base kill XP (raf)",
+      "actor": "host",
+      "metric": "xp",
+      "relative_to": "host_raf_before",
+      "ratio_to": "host_base",
+      "min": 2.95,
+      "max": 3.03,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "friend: 3.0 times the base kill XP (raf)",
+      "actor": "friend",
+      "metric": "xp",
+      "relative_to": "friend_raf_before",
+      "ratio_to": "friend_base",
+      "min": 2.95,
+      "max": 3.03,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "bearer: 1.0 times the base kill XP (raf)",
+      "actor": "bearer",
+      "metric": "xp",
+      "relative_to": "bearer_raf_before",
+      "ratio_to": "bearer_base",
+      "min": 0.95,
+      "max": 1.03,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "plain: 1.0 times the base kill XP (raf)",
+      "actor": "plain",
+      "metric": "xp",
+      "relative_to": "plain_raf_before",
+      "ratio_to": "plain_base",
+      "min": 0.95,
+      "max": 1.03,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "other: 1.0 times the base kill XP (raf)",
+      "actor": "other",
+      "metric": "xp",
+      "relative_to": "other_raf_before",
+      "ratio_to": "other_base",
+      "min": 0.95,
+      "max": 1.03,
+      "within_ms": 8000
+    }
+  ]
+}

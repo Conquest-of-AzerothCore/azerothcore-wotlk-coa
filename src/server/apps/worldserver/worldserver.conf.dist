@@ -4922,11 +4922,20 @@ RecruitAFriend.SharedAddressLinks = 2
 
 MaxRecruitAFriendBonusDistance = 100
 
+#    RecruitAFriend.XPBonus
+#        Description: Bonus experience in percent for linked group members, from kills, quests,
+#                     exploration and battlegrounds. It adds to experience auras instead of
+#                     multiplying with them: 200 with a 50% aura is 3.5 times the base experience.
+#        Default:     200 - (Triple experience)
+#                     0   - (Disabled)
+
+RecruitAFriend.XPBonus = 200
+
 #    MaxRecruitAFriendXPDistance
 #        Description: Max distance between linked group members for the Recruit-A-Friend XP bonus.
-#        Default:     200
+#        Default:     300
 
-MaxRecruitAFriendXPDistance = 200
+MaxRecruitAFriendXPDistance = 300
 
 #
 ###################################################################################################
