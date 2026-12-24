@@ -1,0 +1,452 @@
+{
+  "schema": 1,
+  "name": "Upper Blackrock Spire health follows the rules of a Mythic dungeon",
+  "contract": "Upper Blackrock Spire is a regular Mythic dungeon like Lower Blackrock Spire, not a 15-player raid (#14422 is reverted). On Normal its bosses have their own health modifiers times the map 229 multiplier (4.0): Rend and The Beast 349,596, General Drakkisath 388,440, Pyroguard Emberseer 354,032. On Heroic and Mythic they have the dungeon health model every LBRS boss has: 377,077 / 490,200, the final boss Drakkisath 412,231 / 535,900. The creatures the encounters summon get model rows like the trash: Solakar Flamewreath 377,077 / 490,200, Rookery Hatchers 48,855 / 63,512 (before: 30,215 on both, the raw level-60 template health).",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "normal",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "heroic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "normal",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "normal",
+      "value": 0
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_phase",
+      "actor": "normal",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "label": "normal goes to The Beast",
+      "actor": "normal",
+      "map": 229,
+      "x": 124.21,
+      "y": -563.799,
+      "z": 107.425,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Spire on Normal",
+      "actor": "normal",
+      "metric": "map_difficulty",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "The Beast has 349596 health on Normal like Rend (15-player raid: 504001, before: 809250)",
+      "actor": "normal",
+      "metric": "nearby_creature_max_health",
+      "entry": 10430,
+      "equals": 349596,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "normal goes to General Drakkisath",
+      "actor": "normal",
+      "map": 229,
+      "x": 36.4509,
+      "y": -285.994,
+      "z": 111.036,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "General Drakkisath has 388440 health on Normal (15-player raid: 504001, before: 809250)",
+      "actor": "normal",
+      "metric": "nearby_creature_max_health",
+      "entry": 10363,
+      "min": 387663,
+      "max": 389217,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "normal goes to Pyroguard Emberseer",
+      "actor": "normal",
+      "map": 229,
+      "x": 144.438,
+      "y": -258.034,
+      "z": 96.4066,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "Pyroguard Emberseer has 354032 health on Normal (15-player raid: 459357)",
+      "actor": "normal",
+      "metric": "nearby_creature_max_health",
+      "entry": 9816,
+      "min": 353323,
+      "max": 354741,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "normal goes to Warchief Rend Blackhand",
+      "actor": "normal",
+      "map": 229,
+      "x": 159.276,
+      "y": -443.619,
+      "z": 122.059,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "Warchief Rend Blackhand has 349596 health on Normal (15-player raid: 504001)",
+      "actor": "normal",
+      "metric": "nearby_creature_max_health",
+      "entry": 10429,
+      "equals": 349596,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "heroic",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_phase",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "label": "heroic goes to The Beast",
+      "actor": "heroic",
+      "map": 229,
+      "x": 124.21,
+      "y": -563.799,
+      "z": 107.425,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Spire on Heroic",
+      "actor": "heroic",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "The Beast has 377077 health on Heroic (15-player raid: 672001)",
+      "actor": "heroic",
+      "metric": "nearby_creature_max_health",
+      "entry": 10430,
+      "min": 376322,
+      "max": 377832,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "heroic goes to General Drakkisath",
+      "actor": "heroic",
+      "map": 229,
+      "x": 36.4509,
+      "y": -285.994,
+      "z": 111.036,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "General Drakkisath has 412231 health on Heroic (15-player raid: 672001)",
+      "actor": "heroic",
+      "metric": "nearby_creature_max_health",
+      "entry": 10363,
+      "min": 411406,
+      "max": 413056,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "heroic goes to Pyroguard Emberseer",
+      "actor": "heroic",
+      "map": 229,
+      "x": 144.438,
+      "y": -258.034,
+      "z": 96.4066,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "Pyroguard Emberseer has 377077 health on Heroic (15-player raid: 612475)",
+      "actor": "heroic",
+      "metric": "nearby_creature_max_health",
+      "entry": 9816,
+      "min": 376322,
+      "max": 377832,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "heroic goes to Warchief Rend Blackhand",
+      "actor": "heroic",
+      "map": 229,
+      "x": 159.276,
+      "y": -443.619,
+      "z": 122.059,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "Warchief Rend Blackhand has 377077 health on Heroic (15-player raid: 672001)",
+      "actor": "heroic",
+      "metric": "nearby_creature_max_health",
+      "entry": 10429,
+      "min": 376322,
+      "max": 377832,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "heroic goes to the Father Flame's rookery",
+      "actor": "heroic",
+      "map": 229,
+      "x": 80.0,
+      "y": -260.0,
+      "z": 93.0,
+      "ignore_access": true
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "heroic10264",
+      "entry": 10264,
+      "distance": 4,
+      "unowned": true
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "heroic10683",
+      "entry": 10683,
+      "distance": 8,
+      "unowned": true
+    },
+    {
+      "action": "assert",
+      "label": "Solakar Flamewreath, summoned by the Father Flame event, has 377077 health on Heroic (was 612475)",
+      "actor": "heroic",
+      "metric": "nearby_creature_max_health",
+      "entry": 10264,
+      "min": 376322,
+      "max": 377832,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Rookery Hatcher, summoned by the Father Flame event, has 48855 health on Heroic (was 30215)",
+      "actor": "heroic",
+      "metric": "nearby_creature_max_health",
+      "entry": 10683,
+      "min": 48757,
+      "max": 48953,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_phase",
+      "actor": "mythic",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "label": "mythic goes to The Beast",
+      "actor": "mythic",
+      "map": 229,
+      "x": 124.21,
+      "y": -563.799,
+      "z": 107.425,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Spire on Mythic",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "The Beast has 490200 health on Mythic (15-player raid: 1011362)",
+      "actor": "mythic",
+      "metric": "nearby_creature_max_health",
+      "entry": 10430,
+      "min": 489219,
+      "max": 491181,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "mythic goes to General Drakkisath",
+      "actor": "mythic",
+      "map": 229,
+      "x": 36.4509,
+      "y": -285.994,
+      "z": 111.036,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "General Drakkisath has 535900 health on Mythic (15-player raid: 1011362)",
+      "actor": "mythic",
+      "metric": "nearby_creature_max_health",
+      "entry": 10363,
+      "min": 534828,
+      "max": 536972,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "mythic goes to Pyroguard Emberseer",
+      "actor": "mythic",
+      "map": 229,
+      "x": 144.438,
+      "y": -258.034,
+      "z": 96.4066,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "Pyroguard Emberseer has 490200 health on Mythic (15-player raid: 921775)",
+      "actor": "mythic",
+      "metric": "nearby_creature_max_health",
+      "entry": 9816,
+      "min": 489219,
+      "max": 491181,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "mythic goes to Warchief Rend Blackhand",
+      "actor": "mythic",
+      "map": 229,
+      "x": 159.276,
+      "y": -443.619,
+      "z": 122.059,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "Warchief Rend Blackhand has 490200 health on Mythic (15-player raid: 1011362)",
+      "actor": "mythic",
+      "metric": "nearby_creature_max_health",
+      "entry": 10429,
+      "min": 489219,
+      "max": 491181,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "mythic goes to the Father Flame's rookery",
+      "actor": "mythic",
+      "map": 229,
+      "x": 80.0,
+      "y": -260.0,
+      "z": 93.0,
+      "ignore_access": true
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "mythic10264",
+      "entry": 10264,
+      "distance": 4,
+      "unowned": true
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "mythic10683",
+      "entry": 10683,
+      "distance": 8,
+      "unowned": true
+    },
+    {
+      "action": "assert",
+      "label": "Solakar Flamewreath, summoned by the Father Flame event, has 490200 health on Mythic (was 921775)",
+      "actor": "mythic",
+      "metric": "nearby_creature_max_health",
+      "entry": 10264,
+      "min": 489219,
+      "max": 491181,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Rookery Hatcher, summoned by the Father Flame event, has 63512 health on Mythic (was 30215)",
+      "actor": "mythic",
+      "metric": "nearby_creature_max_health",
+      "entry": 10683,
+      "min": 63384,
+      "max": 63640,
+      "within_ms": 5000
+    }
+  ]
+}
