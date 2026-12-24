@@ -101,6 +101,7 @@ void AddSC_CoAOtherSideDrakmath();
 void AddSC_CoAOtherSideEmbryo();
 void AddSC_CoAOtherSideTrash();
 void AddSC_CoAVaults();
+void AddSC_CoADungeonAchievements();
 void AddSC_CoABlackrockCaverns();
 void AddSC_CoADungeonCompletion();
 void AddSC_CoADungeonSpoils();
@@ -1020,6 +1021,7 @@ void AddCoAScripts()
     AddSC_CoAOtherSideEmbryo();
     AddSC_CoAOtherSideTrash();
     AddSC_CoAVaults();
+    AddSC_CoADungeonAchievements();
     AddSC_CoABlackrockCaverns();
     AddSC_CoADungeonCompletion();
     AddSC_CoADungeonSpoils();

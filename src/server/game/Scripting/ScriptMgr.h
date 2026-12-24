@@ -558,6 +558,7 @@ public: /* PlayerScript */
     void OnPlayerCoAPrestigeSaved(Player* player);
     void OnPlayerMasterLootItem(Player* player, Item* item, uint32 count, ObjectGuid lootguid);
     std::optional<uint32> OnPlayerGetGameModeMask(Player const* player);
+    void OnPlayerCreatureCredit(Player* player, uint32 entry, Creature* creature);
 
     // Anti cheat
     void AnticheatSetCanFlybyServer(Player* player, bool apply);
