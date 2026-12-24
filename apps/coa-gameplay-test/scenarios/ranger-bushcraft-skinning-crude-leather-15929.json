@@ -1,0 +1,3727 @@
+{
+  "schema": 1,
+  "name": "Rangers find Crude Leather while skinning Tirisfal beasts (#15929)",
+  "contract": "bushcraft_crude_leather gives a Ranger with Bushcraft (skill 505) a 25% chance of Crude Leather (2000155) on each skinned beast. 48 skinned Duskbats (1512) must give at least one; at 25% the chance of none is 0.75^48, about 1 in 1,000,000.",
+  "timeout_ms": 300000,
+  "players": [
+    {
+      "id": "ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "ranger",
+      "item": 7005
+    },
+    {
+      "action": "add_item",
+      "actor": "ranger",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "ranger",
+      "item": 14156,
+      "slot": 19
+    },
+    {
+      "action": "add_item",
+      "actor": "ranger",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "ranger",
+      "item": 14156,
+      "slot": 20
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 8613
+    },
+    {
+      "action": "set_skill",
+      "actor": "ranger",
+      "skill": 393,
+      "value": 75,
+      "maximum": 75
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Ranger holds no Crude Leather",
+      "actor": "ranger",
+      "metric": "item_count",
+      "item": 2000155,
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w0",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w0",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w0"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w0"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w1",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w1",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w1"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w1"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w2",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w2",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w2"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w2"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w3",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w3",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w3"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w3"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w4",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w4",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w4"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w4"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w5",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w5",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w5"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w5"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w6",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w6",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w6"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w6"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w7",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w7",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w7"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w7"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w8",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w8",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w8"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w8"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w9",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w9",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w9"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w9"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w10",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w10",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w10"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w10"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w11",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w11",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w11"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w11"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w12",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w12",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w12"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w12"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w13",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w13",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w13"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w13"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w14",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w14",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w14"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w14"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w15",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w15",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w15"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w15"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w16",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w16",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w16"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w16"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w17",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w17",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w17"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w17"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w18",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w18",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w18"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w18"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w19",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w19",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w19"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w19"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w20",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w20",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w20"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w20"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w21",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w21",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w21"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w21"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w22",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w22",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w22"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w22"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w23",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w23",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w23"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w23"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w24",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w24",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w24"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w24"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w25",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w25",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w25"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w25"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w26",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w26",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w26"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w26"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w27",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w27",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w27"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w27"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w28",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w28",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w28"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w28"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w29",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w29",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w29"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w29"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w30",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w30",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w30"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w30"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w31",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w31",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w31"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w31"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w32",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w32",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w32"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w32"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w33",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w33",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w33"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w33"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w34",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w34",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w34"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w34"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w35",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w35",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w35"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w35"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w36",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w36",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w36"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w36"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w37",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w37",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w37"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w37"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w38",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w38",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w38"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w38"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w39",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w39",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w39"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w39"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w40",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w40",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w40"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w40"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w41",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w41",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w41"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w41"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w42",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w42",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w42"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w42"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w43",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w43",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w43"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w43"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w44",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w44",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w44"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w44"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w45",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w45",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w45"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w45"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w46",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w46",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w46"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w46"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "w47",
+      "entry": 1512,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "ranger",
+      "entry": 1512,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "w47",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "ranger",
+      "target": "w47"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 8613,
+      "target": "w47"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: skinning beasts gave Crude Leather",
+      "actor": "ranger",
+      "metric": "item_count",
+      "item": 2000155,
+      "min": 1
+    }
+  ]
+}

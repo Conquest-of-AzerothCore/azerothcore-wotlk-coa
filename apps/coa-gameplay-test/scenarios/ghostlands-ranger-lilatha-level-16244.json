@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "Ghostlands: Ranger Lilatha is level 16 before and during her escort (#16244)",
+  "contract": "Ranger Lilatha (16295, template level 16) starts Escape from the Catacombs (9212, level 16). Her spawn must have level 16 and be sent to the player at level 16, and accepting the quest must not lower it.",
+  "timeout_ms": 60000,
+  "location": { "map": 530, "x": 7547.9, "y": -7360.0, "z": 162.5, "o": 3.1 },
+  "players": [
+    { "id": "hero", "race": 10, "class": 19, "level": 28 }
+  ],
+  "steps": [
+    { "action": "set_phase", "label": "Join world phase 1, where Lilatha is spawned", "actor": "hero", "value": 1 },
+    { "action": "wait", "label": "Let the grid load", "ms": 3000 },
+    { "action": "bind_nearby", "actor": "hero", "entry": 16295, "as": "lilatha" },
+    { "action": "assert", "label": "Lilatha has her template level", "actor": "lilatha", "metric": "level", "equals": 16 },
+    { "action": "assert", "label": "The client is sent level 16", "actor": "hero", "metric": "sent_level", "target": "lilatha", "equals": 16 },
+    { "action": "assert", "label": "Lilatha has more health than one weak hit", "actor": "lilatha", "metric": "max_health", "min": 300 },
+    { "action": "quest_accept", "actor": "hero", "quest": 9212, "entry": 16295 },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "The escort keeps her level", "actor": "lilatha", "metric": "level", "equals": 16 },
+    { "action": "assert", "label": "The client still sees level 16", "actor": "hero", "metric": "sent_level", "target": "lilatha", "equals": 16 },
+    { "action": "assert", "label": "Her health stays", "actor": "lilatha", "metric": "max_health", "min": 300 }
+  ]
+}
