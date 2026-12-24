@@ -3889,6 +3889,9 @@ void Player::removeSpell(uint32 spell_id, uint8 removeSpecMask, bool onlyTempora
             SetCanDualWield(false);
     }
 
+    if (getClass() == CLASS_HERO && spell_id == SPELL_TITANS_GRIP && !HasActiveSpell(SPELL_TITANS_GRIP))
+        SetCanTitanGrip(false);
+
     if (spell_id == SPELL_BURNING_COMMANDER || spell_id == SPELL_VALKYR_GRIP ||
         (getClass() == CLASS_HERO && spell_id == SPELL_TITANS_GRIP))
         AutoUnequipOffhandIfNeed();
