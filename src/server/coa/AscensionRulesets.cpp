@@ -5,7 +5,6 @@
 #include "Battlefield.h"
 #include "BattlefieldMgr.h"
 #include "Config.h"
-#include "DataMap.h"
 #include "LocalLevelScaling.h"
 #include "Map.h"
 #include "ObjectAccessor.h"
@@ -14,7 +13,6 @@
 #include "SpellScript.h"
 #include "WorldSession.h"
 #include <atomic>
-#include <string>
 #include <vector>
 
 namespace
@@ -31,15 +29,10 @@ enum RulesetSpells : uint32
 };
 
 constexpr char HighRiskSuspendedSetting[] = "core.ruleset.high_risk_suspended";
+constexpr char InstanceRulesetSetting[] = "core.ruleset.instance_selection";
 constexpr Milliseconds TEAM_BATTLE_RECHECK_DELAY = 1s;
 constexpr uint32 MAP_AZUREGOS_PVE = 881;
 constexpr uint32 MAP_LORD_KAZZAK_PVE = 882;
-std::string const InstanceRulesetKey = "ascension_instance_ruleset";
-
-struct InstanceRuleset final : DataMap::Base
-{
-    uint32 SelectionId = 0;
-};
 
 std::atomic<bool> pvpRulesetsDisableLevelScaling{false};
 std::vector<AscensionRulesets::Guard> rulesetGuards;
@@ -117,16 +110,22 @@ uint32 CurrentSelection(Player const* player)
     return player->HasAura(SPELL_WAR_MODE) ? SPELL_SELECT_WAR_MODE : 0;
 }
 
+uint32 StoredInstanceRuleset(Player const* player)
+{
+    PlayerSettingVector const* settings = player->FindPlayerSettings(InstanceRulesetSetting);
+    return settings && !settings->empty() ? settings->front().value : 0;
+}
+
 void RememberInstanceRuleset(Player* player)
 {
     Map const* map = player->FindMap();
-    if (!map || !map->IsDungeon())
-    {
-        player->CustomData.Erase(InstanceRulesetKey);
+    uint32 const current = CurrentSelection(player);
+    if (!map || !current)
         return;
-    }
-    if (uint32 const selectionId = CurrentSelection(player))
-        player->CustomData.GetDefault<InstanceRuleset>(InstanceRulesetKey)->SelectionId = selectionId;
+
+    uint32 const selectionId = map->IsDungeon() ? current : 0;
+    if (selectionId != StoredInstanceRuleset(player))
+        player->UpdatePlayerSetting(InstanceRulesetSetting, 0, selectionId);
 }
 
 void ApplyRuleset(Player* player, uint32 selectionId, bool forChallenge = false)
@@ -155,12 +154,9 @@ void ApplyRuleset(Player* player, uint32 selectionId, bool forChallenge = false)
 
 void RestoreInstanceRuleset(Player* player)
 {
-    InstanceRuleset const* remembered = player->CustomData.Get<InstanceRuleset>(InstanceRulesetKey);
-    if (!remembered || CurrentSelection(player) || AscensionRulesets::HighRiskSuspended(player))
-        return;
-
-    uint32 const selectionId = remembered->SelectionId;
-    ApplyRuleset(player, selectionId, true);
+    uint32 const selectionId = StoredInstanceRuleset(player);
+    if (selectionId && !CurrentSelection(player) && !AscensionRulesets::HighRiskSuspended(player))
+        ApplyRuleset(player, selectionId, true);
 }
 
 void RemovePveModeInWorldBossMap(Player* player)
