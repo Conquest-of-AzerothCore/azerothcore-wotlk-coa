@@ -8,9 +8,9 @@
     "casts Dominate Mind (377065) at SMART_TARGET_HOSTILE_RANDOM, which also picks the current victim. With the kit",
     "row on the native target, a solo fight has no Dominate Mind target: through his first two kit windows (13.8-15.8 s",
     "and 20-22 s later) no Dominate Mind goes off, the player is never charmed and Ragglesnout keeps fighting him.",
-    "CONTROL: the kit runs, because his instant kit Fierce Blow (975011, first after 7-9 s) goes off, and he holds the",
-    "30 mana Dominate Mind costs, so only the target choice can keep it from going off. A group fight, where a second",
-    "player can still be charmed, is not covered here."
+    "CONTROL: Normal Shadow Bolt (2102542) confirms the kit is running. A cast-time spell can interrupt a queued",
+    "Fierce Blow, so observe it across multiple swing windows. Ragglesnout must retain enough mana for Dominate",
+    "Mind. This scenario covers a lone player, not the group case."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -85,18 +85,27 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: Ragglesnout casts his kit Fierce Blow",
+      "label": "CONTROL: Ragglesnout casts the Normal rank of his kit Shadow Bolt",
       "actor": "hero",
       "metric": "spell_go_count",
       "entry": 7354,
-      "spell": 975011,
+      "spell": 2102542,
       "min": 1,
       "within_ms": 12000
     },
     {
       "action": "wait",
       "label": "Cover the first two kit Dominate Mind windows",
-      "ms": 35000
+      "ms": 45000
+    },
+    {
+      "action": "assert",
+      "label": "At least one Fierce Blow resolves on a melee swing during the fight",
+      "actor": "hero",
+      "metric": "spell_go_count",
+      "entry": 7354,
+      "spell": 975011,
+      "min": 1
     },
     {
       "action": "assert",
