@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "name": "Spooking Lost Scorpid Terrors at Mirage Raceway",
+  "contract": "Use the spell-click on six live, friendly creatures on the racetrack. Make sure each successful cast advances the counter by one and that the cache is awarded on return to Tibbi.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": -6372.94,
+    "y": -4139.78,
+    "z": -58.75,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 42
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254052 from 749263",
+      "quest": 254052,
+      "entry": 749263
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254052 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254052
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -6202.42,
+      "y": -4210.87,
+      "z": -59.655,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "spell_click_nearby",
+      "actor": "p",
+      "entry": 254997
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Scorpid 1 flees after the cast",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 5500,
+      "quest": 254052,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -5854.78,
+      "y": -4212.66,
+      "z": -59.356,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "spell_click_nearby",
+      "actor": "p",
+      "entry": 254997
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Scorpid 2 flees after the cast",
+      "metric": "quest_objective_count",
+      "equals": 2,
+      "within_ms": 5500,
+      "quest": 254052,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -5669.34,
+      "y": -4065.31,
+      "z": -58.752,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "spell_click_nearby",
+      "actor": "p",
+      "entry": 254997
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Scorpid 3 flees after the cast",
+      "metric": "quest_objective_count",
+      "equals": 3,
+      "within_ms": 5500,
+      "quest": 254052,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -6377.31,
+      "y": -3918.62,
+      "z": -60.683,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "spell_click_nearby",
+      "actor": "p",
+      "entry": 254997
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Scorpid 4 flees after the cast",
+      "metric": "quest_objective_count",
+      "equals": 4,
+      "within_ms": 5500,
+      "quest": 254052,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -6412.44,
+      "y": -4072.97,
+      "z": -58.733,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "spell_click_nearby",
+      "actor": "p",
+      "entry": 254997
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Scorpid 5 flees after the cast",
+      "metric": "quest_objective_count",
+      "equals": 5,
+      "within_ms": 5500,
+      "quest": 254052,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -6310.92,
+      "y": -4222.4,
+      "z": -61.582,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "spell_click_nearby",
+      "actor": "p",
+      "entry": 254997
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Scorpid 6 flees after the cast",
+      "metric": "quest_objective_count",
+      "equals": 6,
+      "within_ms": 5500,
+      "quest": 254052,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254052 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254052
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -6372.94,
+      "y": -4139.78,
+      "z": -58.75,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254052 in at 749263",
+      "quest": 254052,
+      "reward": 0,
+      "entry": 749263
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254052 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254052
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 1397885",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 1397885
+    }
+  ]
+}

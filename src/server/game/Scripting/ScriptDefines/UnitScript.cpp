@@ -65,6 +65,13 @@ void ScriptMgr::ModifyMeleeDamageRange(Unit* target, Unit* attacker, float& minD
     CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_MODIFY_MELEE_DAMAGE_RANGE, script->ModifyMeleeDamageRange(target, attacker, minDamage, maxDamage));
 }
 
+void ScriptMgr::ModifySpellBlockChance(Unit const* attacker, Unit const* victim,
+    SpellInfo const* spellInfo, float& blockChance)
+{
+    CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_MODIFY_SPELL_BLOCK_CHANCE,
+        script->ModifySpellBlockChance(attacker, victim, spellInfo, blockChance));
+}
+
 void ScriptMgr::OnUnitUpdateRunSpeed(Unit* unit, int32& mainSpeedMod, float& stackBonus, float& nonStackBonus)
 {
     CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_UPDATE_RUN_SPEED,

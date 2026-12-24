@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "name": "The paymaster\u2019s letter",
+  "contract": "Request page 14000 from the worldserver and check the wording and paragraph breaks.",
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -11872.1,
+    "y": -309.05,
+    "z": 11.61,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 8,
+      "class": 1,
+      "level": 45
+    },
+    {
+      "id": "buddy",
+      "race": 8,
+      "class": 1,
+      "level": 45
+    },
+    {
+      "id": "packed",
+      "race": 8,
+      "class": 1,
+      "level": 45
+    },
+    {
+      "id": "unassigned",
+      "race": 8,
+      "class": 1,
+      "level": 45
+    },
+    {
+      "id": "distant",
+      "race": 8,
+      "class": 1,
+      "level": 45
+    },
+    {
+      "id": "stranger",
+      "race": 8,
+      "class": 1,
+      "level": 45
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 90,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 14000
+        },
+        {
+          "u64": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Venture Co. Communications has the revised page",
+      "metric": "server_packet_contains",
+      "equals": 1,
+      "within_ms": 2500,
+      "opcode": 91,
+      "row": 14000,
+      "text": "Lady Sreth'je,$B$BYou've charged me for six men, but I only sent you five!$B$BFour of 'em are back at the rig, and one idiot keeps walking into the lake. Ask Zanzil how on Azeroth I'm supposed to fix him, and take one charge off my bill.$B$BPaymaster's Office$BLake Nazferiti$BVenture Company"
+    }
+  ]
+}

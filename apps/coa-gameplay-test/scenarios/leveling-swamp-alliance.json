@@ -1,0 +1,570 @@
+{
+  "schema": 1,
+  "name": "Gan'arg encampment and Ja'kani, Alliance",
+  "contract": "Clear the actual yard and prototypes. Keep up with the captive through the tunnel, meet him in town and take the final job. The two factions need their own fresh yard and prisoners.",
+  "timeout_ms": 310000,
+  "location": {
+    "map": 0,
+    "x": -10106.9,
+    "y": -2813.63,
+    "z": 22.091,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 55
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255064 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255064
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255065 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255065
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255066 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255066
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255061 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255061
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255060 from 17127",
+      "quest": 255060,
+      "entry": 17127
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255060 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255060
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -9770.73,
+      "y": -3515.12,
+      "z": 113.071,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255351,
+      "kill": true,
+      "all": true,
+      "radius": 83
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255352,
+      "kill": true,
+      "all": true,
+      "radius": 83
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255060 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255060
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -9724.6,
+      "y": -3514.0,
+      "z": 124.7,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255355,
+      "as": "guide"
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255062 from 255355",
+      "quest": 255062,
+      "entry": 255355
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255062 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255062
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -9719,
+      "y": -3535,
+      "z": 122,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "guide",
+      "max": 8,
+      "within_ms": 26000,
+      "label": "Ja'kani reached point 6 on foot"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -9701,
+      "y": -3554,
+      "z": 121.575,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "guide",
+      "max": 8,
+      "within_ms": 26000,
+      "label": "Ja'kani reached point 12 on foot"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -9687,
+      "y": -3578,
+      "z": 122.348,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "guide",
+      "max": 8,
+      "within_ms": 26000,
+      "label": "Ja'kani reached point 17 on foot"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -9671.5,
+      "y": -3608.75,
+      "z": 122.242,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255352,
+      "kill": true,
+      "all": true,
+      "radius": 62
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255351,
+      "kill": true,
+      "all": true,
+      "radius": 87
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "guide",
+      "max": 8,
+      "within_ms": 26000,
+      "label": "Ja'kani emerged from the tunnel"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -9661,
+      "y": -3629.6,
+      "z": 120.09,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "guide",
+      "max": 8,
+      "within_ms": 26000,
+      "label": "Ja'kani reached point 30 on foot"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -9657,
+      "y": -3654,
+      "z": 120.373,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "guide",
+      "max": 8,
+      "within_ms": 26000,
+      "label": "Ja'kani reached point 35 on foot"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -9664,
+      "y": -3686,
+      "z": 114.01,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "guide",
+      "max": 8,
+      "within_ms": 26000,
+      "label": "Ja'kani reached point 40 on foot"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -9641,
+      "y": -3705,
+      "z": 104.57,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "guide",
+      "max": 8,
+      "within_ms": 26000,
+      "label": "Ja'kani reached point 45 on foot"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -9614.636,
+      "y": -3722.545,
+      "z": 94.839,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "guide",
+      "max": 8,
+      "within_ms": 26000,
+      "label": "Ja'kani reached point 50 on foot"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -9598,
+      "y": -3739,
+      "z": 88.051,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "guide",
+      "max": 8,
+      "within_ms": 26000,
+      "label": "Ja'kani reached point 55 on foot"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -9592.09,
+      "y": -3755.52,
+      "z": 86.181,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Escort credited at the far end of the path",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 32000,
+      "quest": 255062
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -10106.9,
+      "y": -2813.63,
+      "z": 22.091,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255060 in at 17127",
+      "quest": 255060,
+      "reward": 0,
+      "entry": 17127
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255060 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255060
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -10117.2,
+      "y": -2788.97,
+      "z": 27.946,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255062 in at 1842202",
+      "quest": 255062,
+      "reward": 0,
+      "entry": 1842202
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255062 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255062
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255061 from 1842202",
+      "quest": 255061,
+      "entry": 1842202
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255061 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255061
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -9758.1,
+      "y": -3639.9,
+      "z": 126.604,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255353,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255061 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255061
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -10117.0,
+      "y": -2788.72,
+      "z": 27.945,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255061 in at 1842202",
+      "quest": 255061,
+      "reward": 0,
+      "entry": 1842202
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255061 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255061
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355170",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355170
+    }
+  ]
+}

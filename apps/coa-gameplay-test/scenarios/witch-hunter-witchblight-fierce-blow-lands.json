@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "name": "Witchblight does not make a creature's Fierce Blow miss",
+  "contract": [
+    "Witchblight (680494) makes the next damaging attack of the creature that carries it miss and then fades.",
+    "Fierce Blow (975011) carries SPELL_ATTR7_NO_ATTACK_MISS. It lands through Witchblight and consumes it.",
+    "A separate passive wolf casts Lightning Bolt without any white swings to consume its aura."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 10,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "wolf",
+      "owner": "hero",
+      "entry": 299,
+      "level": 10,
+      "health": 1000000,
+      "reaction": 2,
+      "distance": 2
+    },
+    {
+      "id": "control",
+      "owner": "hero",
+      "entry": 299,
+      "level": 10,
+      "health": 1000000,
+      "reaction": 0,
+      "distance": 8
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 200000,
+      "maximum": 200000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "creature_attack",
+      "actor": "wolf",
+      "target": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the wolf swings at the hero",
+      "actor": "hero",
+      "metric": "melee_attacks_taken",
+      "target": "wolf",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "label": "Witchblight on the wolf",
+      "actor": "hero",
+      "target": "wolf",
+      "spell": 680494,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the wolf carries Witchblight",
+      "actor": "wolf",
+      "metric": "aura",
+      "spell": 680494,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "The wolf queues Fierce Blow on its next swing",
+      "actor": "wolf",
+      "target": "hero",
+      "spell": 975011,
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the wolf casts Fierce Blow",
+      "actor": "hero",
+      "metric": "spell_go_count",
+      "caster": "wolf",
+      "spell": 975011,
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Fierce Blow lands on the hero through Witchblight",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 975011,
+      "caster": "wolf",
+      "target": "hero",
+      "min": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The landed blow consumes Witchblight",
+      "actor": "wolf",
+      "metric": "aura",
+      "spell": 680494,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Apply fresh Witchblight to the passive wolf",
+      "actor": "hero",
+      "target": "control",
+      "spell": 680494,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: passive wolf has Witchblight",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 680494,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "The wolf casts Lightning Bolt at the hero",
+      "actor": "control",
+      "target": "hero",
+      "spell": 403
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Lightning Bolt was cast",
+      "actor": "hero",
+      "metric": "spell_go_count",
+      "caster": "control",
+      "spell": 403,
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "caster": "control",
+      "target": "hero",
+      "spell": 403,
+      "equals": 0,
+      "label": "Lightning Bolt misses"
+    },
+    {
+      "action": "assert",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 680494,
+      "equals": 0,
+      "label": "Lightning Bolt consumes Witchblight"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "name": "Hunt map replies 1",
+  "contract": "Query several active quests in one packet and parse their counts across variable-length point lists.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -4630.5,
+    "y": -1326.3,
+    "z": 503.465,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "level": 60,
+      "class": 1
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 1340,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 51042,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85006,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85007,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85014,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85018,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85023,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 254049,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 254072,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 254075,
+      "complete": false
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 483,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 10
+        },
+        {
+          "u32": 1340
+        },
+        {
+          "u32": 51042
+        },
+        {
+          "u32": 85006
+        },
+        {
+          "u32": 85007
+        },
+        {
+          "u32": 85014
+        },
+        {
+          "u32": 85018
+        },
+        {
+          "u32": 85023
+        },
+        {
+          "u32": 254049
+        },
+        {
+          "u32": 254072
+        },
+        {
+          "u32": 254075
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "metric": "quest_poi_count",
+      "actor": "p",
+      "quest": 1340,
+      "equals": 2,
+      "within_ms": 2500,
+      "label": "1340 Fishing for the Heart returns every map region and pin"
+    },
+    {
+      "action": "assert",
+      "metric": "quest_poi_count",
+      "actor": "p",
+      "quest": 51042,
+      "equals": 3,
+      "within_ms": 2500,
+      "label": "51042 Befriend Flamecrest returns every map region and pin"
+    },
+    {
+      "action": "assert",
+      "metric": "quest_poi_count",
+      "actor": "p",
+      "quest": 85006,
+      "equals": 11,
+      "within_ms": 2500,
+      "label": "85006 Supplying the Faithful returns every map region and pin"
+    },
+    {
+      "action": "assert",
+      "metric": "quest_poi_count",
+      "actor": "p",
+      "quest": 85007,
+      "equals": 5,
+      "within_ms": 2500,
+      "label": "85007 The Missing Groundskeeper returns every map region and pin"
+    },
+    {
+      "action": "assert",
+      "metric": "quest_poi_count",
+      "actor": "p",
+      "quest": 85014,
+      "equals": 10,
+      "within_ms": 2500,
+      "label": "85014 Too Close for Comfort returns every map region and pin"
+    },
+    {
+      "action": "assert",
+      "metric": "quest_poi_count",
+      "actor": "p",
+      "quest": 85018,
+      "equals": 7,
+      "within_ms": 2500,
+      "label": "85018 Clearing the Crawlers returns every map region and pin"
+    },
+    {
+      "action": "assert",
+      "metric": "quest_poi_count",
+      "actor": "p",
+      "quest": 85023,
+      "equals": 5,
+      "within_ms": 2500,
+      "label": "85023 In Need of Focus returns every map region and pin"
+    },
+    {
+      "action": "assert",
+      "metric": "quest_poi_count",
+      "actor": "p",
+      "quest": 254049,
+      "equals": 2,
+      "within_ms": 2500,
+      "label": "254049 Parts and Payback returns every map region and pin"
+    },
+    {
+      "action": "assert",
+      "metric": "quest_poi_count",
+      "actor": "p",
+      "quest": 254072,
+      "equals": 3,
+      "within_ms": 2500,
+      "label": "254072 Once Beautiful returns every map region and pin"
+    },
+    {
+      "action": "assert",
+      "metric": "quest_poi_count",
+      "actor": "p",
+      "quest": 254075,
+      "equals": 11,
+      "within_ms": 2500,
+      "label": "254075 Conflict of Interest returns every map region and pin"
+    }
+  ]
+}

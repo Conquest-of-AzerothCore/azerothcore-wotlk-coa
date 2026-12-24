@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "name": "An existing blessing",
+  "contract": "An Alliance visitor has already received Divine Spirit. The caretaker leaves it alone.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 4657,
+    "y": -7057,
+    "z": 104.069,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85011
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 85011,
+      "choice": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 916188,
+      "radius": 12,
+      "as": "fixture_priestess"
+    },
+    {
+      "action": "cast",
+      "actor": "fixture_priestess",
+      "target": "p",
+      "spell": 27841,
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Divine Spirit in effect",
+      "metric": "aura",
+      "equals": 1,
+      "within_ms": 2500,
+      "spell": 27841
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "An existing blessing is protected",
+      "metric": "gossip_options",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No replacement aura was cast",
+      "metric": "aura",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 914752
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The first blessing is intact",
+      "metric": "aura",
+      "equals": 1,
+      "within_ms": 2500,
+      "spell": 27841
+    }
+  ]
+}

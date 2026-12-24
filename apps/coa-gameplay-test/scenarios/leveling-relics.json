@@ -1,0 +1,426 @@
+{
+  "schema": 1,
+  "name": "Relics of Isildien and Shalzaru's Lair",
+  "contract": "A night elf collects the statuette from the stone bench, defeats the spirit and musician for their relics and recovers the cache from the cave. Verify both turn-ins and the four removals.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": -4532.38,
+    "y": 1834.29,
+    "z": 93.655,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 4,
+      "class": 1,
+      "level": 59
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900461 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 900461
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 55000,
+      "maximum": 55000
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 900460 from 930005",
+      "quest": 900460,
+      "entry": 930005
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900460 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 900460
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -5491.81,
+      "y": 1126.93,
+      "z": 44.335,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 5241,
+      "kill": true,
+      "all": true,
+      "radius": 21
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The bench is clear",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 255051",
+      "entry": 255051,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 255051
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 255051 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 900560
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Survive the opening cast",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 900560",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 900560
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -5651.63,
+      "y": 1374.67,
+      "z": 78.446,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255428,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach Moonlight Echo alive",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "p",
+      "entry": 255428
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 900561
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 55000,
+      "maximum": 55000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -5507.93,
+      "y": 1045.38,
+      "z": 21.791,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reach the den alive",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 900751,
+      "kill": true
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "p",
+      "entry": 900751
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 900562
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900460 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900460
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -4532.38,
+      "y": 1834.29,
+      "z": 93.655,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 900460 in at 930005",
+      "quest": 900460,
+      "reward": 0,
+      "entry": 930005
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900460 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900460
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 900560",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 900560
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 900561",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 900561
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 900562",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 900562
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 900461 from 930005",
+      "quest": 900461,
+      "entry": 930005
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900461 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 900461
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -5575.96,
+      "y": 3512.62,
+      "z": 19.341,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 255058",
+      "entry": 255058,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 255058
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 255058 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 900563
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900461 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900461
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -4532.38,
+      "y": 1834.29,
+      "z": 93.655,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 900461 in at 930005",
+      "quest": 900461,
+      "reward": 0,
+      "entry": 930005
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900461 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900461
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 900563",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 900563
+    }
+  ]
+}

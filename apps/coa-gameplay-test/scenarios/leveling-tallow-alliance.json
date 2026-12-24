@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "name": "Alliance visitors can meet Farmer Sal directly",
+  "contract": "A dwarf cannot take Tallow's Horde introduction and can still take Sal's job.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -1848.54,
+    "y": -4093.68,
+    "z": 9.075,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 3,
+      "class": 1,
+      "level": 35
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255110 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255110
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255044 from 100202",
+      "quest": 255044,
+      "entry": 100202
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255044 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255044
+    }
+  ]
+}

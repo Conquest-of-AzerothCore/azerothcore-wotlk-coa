@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "name": "Brammuk at Highwind Hold",
+  "contract": "Start both errands separately. Loot one egg from the Consort and open the nest behind her for the last. Fixture grants the other eight eggs and the common Stag Meat. Turn both quests in.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 1509.88,
+    "y": 659.224,
+    "z": 172.819,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 6,
+      "class": 1,
+      "level": 30
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254078 from 991592",
+      "quest": 254078,
+      "entry": 991592
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254078 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254078
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254085 from 991592",
+      "quest": 254085,
+      "entry": 991592
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254085 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254085
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 6
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254085 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254085
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 354664,
+      "count": 8
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254078 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254078
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 1479.22,
+      "y": 764.63,
+      "z": 150.94,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4014,
+      "kill": true
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "p",
+      "entry": 4014
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 354664
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 9 of item 354664",
+      "metric": "item_count",
+      "equals": 9,
+      "within_ms": 2500,
+      "item": 354664
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Wyvern Eggs can be looted for the quest",
+      "metric": "nearby_gameobject_quest_active",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 254688
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 254688
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open the nest with lock type 13",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 354664
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254078 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254078
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 1509.88,
+      "y": 659.224,
+      "z": 172.819,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254078 in at 991592",
+      "quest": 254078,
+      "reward": 0,
+      "entry": 991592
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254078 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254078
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254085 in at 991592",
+      "quest": 254085,
+      "reward": 0,
+      "entry": 991592
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254085 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254085
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 5471",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 5471
+    }
+  ]
+}

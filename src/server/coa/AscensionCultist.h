@@ -15,6 +15,7 @@ class Unit;
 class Aura;
 namespace AscensionCultist
 {
+constexpr uint32 EntropicSlam = 804152;
 constexpr uint32 Insanity = 500706;
 constexpr uint32 VoidRune = 800431;
 constexpr uint32 Madness = 803061;
