@@ -9644,17 +9644,7 @@ namespace
         for (std::size_t i = 0; i < books.size(); ++i)
         {
             Player* anchor = picks[i % picks.size()];
-            float const angle = anchor->GetOrientation() + float(M_PI);
-            float distance = 5.0f;
-            Position pos(anchor->GetPositionX() + std::cos(angle) * distance,
-                anchor->GetPositionY() + std::sin(angle) * distance, anchor->GetPositionZ());
-            if (!anchor->IsWithinLOS(pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ() + 2.0f))
-            {
-                distance = 2.5f;
-                pos = Position(anchor->GetPositionX() + std::cos(angle) * distance,
-                    anchor->GetPositionY() + std::sin(angle) * distance, anchor->GetPositionZ());
-            }
-            pos = OnGround(boss, pos);
+            Position pos = OnGround(boss, anchor->GetFirstCollisionPosition(5.0f, float(M_PI)));
             pos.m_positionZ += 2.5f;
             TempSummon* book = SummonObject(boss, state, books[i], pos, 30000);
             if (!book)
