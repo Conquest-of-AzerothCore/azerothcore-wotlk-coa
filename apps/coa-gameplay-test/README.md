@@ -1110,7 +1110,8 @@ for the actor and reports the percentage of fills holding an item of at least `q
 10000 times for the actor and reports the percentage of fills holding `item`; `items` instead of `item` counts fills
 holding any of the listed items.
 `creature_loot_item_rate` requires `entry` (a creature loot id) and `item`, fills that template `rolls` times
-(default 10000) for the actor and reports the percentage of fills holding `item`.
+(default 10000) for the actor and reports the percentage of fills holding `item`. With `quest_loot: true` it counts
+only quest-required rows the actor may loot, so an actor without the quest reports zero.
 `fishing_loot_item_rate` requires `entry` (a fishing loot area or zone id) and `item`, fills that template `rolls` times
 (default 10000) for the actor and reports the percentage of fills holding `item`.
 `gameobject_loot_item_rate` does the same for a gameobject loot id (a chest's loot `entry`) and `item`, so script

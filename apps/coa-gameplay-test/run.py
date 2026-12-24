@@ -330,7 +330,7 @@ METRIC_FIELDS = {'actor', 'metric', 'notice', 'spell', 'power', 'field', 'mask',
                  'economy_item_of',
                   'guid', 'spawn_type', 'tolerance', 'map', 'z', 'glancing', 'blocked', 'resisted', 'victim_state',
                   'school_mask', 'rolls', 'stacks', 'target_entry', 'owned_entry', 'triggered', 'cumulative',
-                  'block_kind', 'bank_kind', 'owner_id'} \
+                  'quest_loot', 'block_kind', 'bank_kind', 'owner_id'} \
     | TIMELINE_FIELDS | EVENT_TIME_FIELDS
 ACTIONS = {
     'stop_attack': ({'actor'}, {'actor'}),
@@ -2126,6 +2126,9 @@ def validate(scenario, clock=REAL_CLOCK):
                 require(metric in {'creature_loot_item_rate', 'creature_loot_quality_rate', 'fishing_loot_item_rate'},
                         f'{where}: rolls applies only to loot rates')
                 number(step['rolls'], f'{where}.rolls', 1, 1000000, True)
+            if 'quest_loot' in step:
+                require(metric == 'creature_loot_item_rate' and isinstance(step['quest_loot'], bool),
+                        f'{where}.quest_loot must be a boolean on creature_loot_item_rate')
             if 'quality' in step:
                 require(metric in {'loot_count', 'loot_entry', 'loot_required_level', 'loot_item_level', 'loot_bloodforged',
                                    'carried_pool_item_count'},

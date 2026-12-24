@@ -6048,15 +6048,17 @@ private:
             uint32 const wanted = step.get<uint32>("item");
             uint32 const rolls = step.get<uint32>("rolls", 10000);
             Require(LootTemplates_Creature.HaveLootFor(lootId), "Unknown creature loot template");
+            bool const questLoot = step.get<bool>("quest_loot", false);
             Require(rolls != 0, "creature_loot_item_rate needs rolls");
             uint32 hits = 0;
             for (uint32 roll = 0; roll < rolls; ++roll)
             {
                 Loot loot;
                 loot.FillLoot(lootId, LootTemplates_Creature, player, true, true);
-                hits += std::any_of(loot.items.begin(), loot.items.end(), [wanted](LootItem const& item)
+                std::vector<LootItem> const& dropped = questLoot ? loot.quest_items : loot.items;
+                hits += std::any_of(dropped.begin(), dropped.end(), [wanted, questLoot, player](LootItem const& item)
                 {
-                    return item.itemid == wanted;
+                    return item.itemid == wanted && (!questLoot || item.AllowedForPlayer(player, ObjectGuid::Empty));
                 });
             }
             return 100.0 * hits / rolls;
