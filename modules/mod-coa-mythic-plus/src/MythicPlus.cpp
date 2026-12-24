@@ -72,6 +72,7 @@
 #include "AscensionDungeonRelease.h"
 #include "AscensionSpecLoot.h"
 #include "CoADungeonCompletion.h"
+#include "CoADungeonSpellDamage.h"
 #include "CoADungeonTuning.h"
 #include "CoAMythicExtras.h"
 #include "CoAEconomyLog.h"
@@ -1810,7 +1811,7 @@ public:
             damage = 0;
             return;
         }
-        if (IsHealthShare(spellInfo))
+        if (DungeonSpellDamage::IsHealthShare(spellInfo) || DungeonSpellDamage::IsMythicBossSpell(target, attacker))
             return;
         if (float f = Factor(attacker, IsPhysical(spellInfo)); f != 1.0f)
             damage = int32(damage * f);
@@ -1823,6 +1824,8 @@ public:
             damage = 0;
             return;
         }
+        if (DungeonSpellDamage::IsMythicBossSpell(target, attacker))
+            return;
         if (float f = Factor(attacker, IsPhysical(spellInfo)); f != 1.0f)
             damage = uint32(damage * f);
     }
@@ -1920,20 +1923,6 @@ private:
     static bool IsPhysical(SpellInfo const* spellInfo)
     {
         return !spellInfo || (spellInfo->GetSchoolMask() & SPELL_SCHOOL_MASK_NORMAL);
-    }
-
-    // Ascension effect 174 with MiscValue other than 1 deals a share of the
-    // target's maximum health (Life Steal: 2 %); that share must not grow with
-    // the key level. MiscValue 1 is a share of the caster's melee damage and
-    // scales like melee.
-    static bool IsHealthShare(SpellInfo const* spellInfo)
-    {
-        if (!spellInfo)
-            return false;
-        for (SpellEffectInfo const& effect : spellInfo->Effects)
-            if (effect.Effect == 174 && effect.MiscValue != 1)
-                return true;
-        return false;
     }
 
     // Damage done BY the dungeon's creatures during a run.
@@ -2764,6 +2753,13 @@ float MythicPlusHealthFactor(Map* map)
     return run && run->state == STATE_RUNNING ? run->scaling.health : 1.0f;
 }
 
+uint32 MythicPlusKeystoneLevel(Map* map)
+{
+    std::lock_guard<std::recursive_mutex> guard(g_lock);
+    Run* run = RunFor(map);
+    return run && run->Scaled() ? run->level : 0;
+}
+
 std::vector<Player*> BoonTargets(Player* user);
 
 class npc_coa_mythic_boon : public CreatureScript
@@ -3548,6 +3544,7 @@ void AddCoaMythicPlusScripts()
     new coa_mythic_plus_boss_kills();
     new coa_mythic_plus_keystone_use();
     CoAMythicExtrasSetHealthFactorSource(MythicPlusHealthFactor);
+    DungeonSpellDamage::SetKeystoneLevelSource(MythicPlusKeystoneLevel);
     RegisterSpellScript(spell_coa_mythic_life_steal);
     RegisterSpellScript(spell_coa_mythic_horde);
 }

@@ -237,6 +237,12 @@
       "save_as": "plain_mythic"
     },
     {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 6000,
+      "maximum": 6000
+    },
+    {
       "label": "DISCRIMINATING: on Mythic Phalanx' Fireball Volley comes out x6.58, the sheet's 2880 plus 20 % against the measured volley",
       "action": "assert",
       "actor": "mythic",
@@ -246,6 +252,12 @@
       "ratio_to": "plain_mythic",
       "min": 6.448,
       "max": 6.712
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 10000000,
+      "maximum": 10000000
     },
     {
       "action": "teleport",

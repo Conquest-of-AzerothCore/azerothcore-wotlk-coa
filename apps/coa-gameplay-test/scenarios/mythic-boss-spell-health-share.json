@@ -1,0 +1,716 @@
+{
+  "schema": 1,
+  "name": "Mythic bosses: spells nobody can stop take a health share",
+  "contract": [
+    "Zum'rah, Velratha, Viscous Fallout, Forresten, Rivendare, Tortheldrin and Zevrim cast these spells without a way to stop them.",
+    "Each hit takes its share of maximum health instead of a flat amount.",
+    "Forresten, Rivendare, Tortheldrin and Zevrim keep the plain hit on their current target, because a share would hit a tank harder."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    },
+    {
+      "id": "dps",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "dps"
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 389,
+      "x": -244.743,
+      "y": 150.085,
+      "z": -18.7494,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "dps",
+      "map": 389,
+      "x": -244.743,
+      "y": 150.085,
+      "z": -18.7494,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank is in Mythic Ragefire Chasm",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: dps is in Mythic Ragefire Chasm",
+      "actor": "dps",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 7271,
+      "as": "zumrah",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "zumrah"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: zumrah is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "zumrah",
+      "spell": 2090114,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "zumrah: 2090114 takes 40% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 2090114,
+      "metric": "spell_damage_with_resist_total",
+      "min": 319999,
+      "max": 320001,
+      "within_ms": 5000,
+      "caster": "zumrah"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 7271,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: zumrah is gone",
+      "actor": "zumrah",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 7795,
+      "as": "velratha",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "velratha"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: velratha is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "velratha",
+      "spell": 2102544,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "velratha: 2102544 takes 35% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 2102544,
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "velratha"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 7795,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: velratha is gone",
+      "actor": "velratha",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 7079,
+      "as": "fallout",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "fallout"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: fallout is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "fallout",
+      "spell": 2102617,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "fallout: 2102617 takes 35% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 2102617,
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "fallout"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 7079,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: fallout is gone",
+      "actor": "fallout",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 10558,
+      "as": "forresten",
+      "distance": 12
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "forresten"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: forresten is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "creature_attack",
+      "actor": "forresten",
+      "target": "tank"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 10558,
+      "damage_pct": 10
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: forresten fights the tank",
+      "actor": "forresten",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "actor": "forresten",
+      "spell": 49048,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "forresten: 49048 takes 40% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 49048,
+      "metric": "spell_damage_with_resist_total",
+      "min": 319999,
+      "max": 320001,
+      "within_ms": 5000,
+      "caster": "forresten"
+    },
+    {
+      "action": "cast",
+      "actor": "forresten",
+      "spell": 49048,
+      "target": "tank",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "forresten: the tank keeps the plain hit",
+      "actor": "tank",
+      "caster_entry": 10558,
+      "target": "tank",
+      "spell": 49048,
+      "metric": "spell_damage_max",
+      "min": 1,
+      "max": 20000,
+      "within_ms": 5000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 10558,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: forresten is gone",
+      "actor": "forresten",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 10440,
+      "as": "rivendare",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "rivendare"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: rivendare is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "creature_attack",
+      "actor": "rivendare",
+      "target": "tank"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 10440,
+      "damage_pct": 10
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: rivendare fights the tank",
+      "actor": "rivendare",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "actor": "rivendare",
+      "spell": 17393,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "rivendare: 17393 takes 45% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 17393,
+      "metric": "spell_damage_with_resist_total",
+      "min": 359999,
+      "max": 360001,
+      "within_ms": 5000,
+      "caster": "rivendare"
+    },
+    {
+      "action": "cast",
+      "actor": "rivendare",
+      "spell": 17393,
+      "target": "tank",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "rivendare: the tank keeps the plain hit",
+      "actor": "tank",
+      "caster_entry": 10440,
+      "target": "tank",
+      "spell": 17393,
+      "metric": "spell_damage_max",
+      "min": 1,
+      "max": 20000,
+      "within_ms": 5000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 10440,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: rivendare is gone",
+      "actor": "rivendare",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 11486,
+      "as": "tortheldrin",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "tortheldrin"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: tortheldrin is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "creature_attack",
+      "actor": "tortheldrin",
+      "target": "tank"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 11486,
+      "damage_pct": 10
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tortheldrin fights the tank",
+      "actor": "tortheldrin",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "actor": "tortheldrin",
+      "spell": 2100050,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "tortheldrin: 2100050 takes 45% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 2100050,
+      "metric": "spell_damage_with_resist_total",
+      "min": 359999,
+      "max": 360001,
+      "within_ms": 5000,
+      "caster": "tortheldrin"
+    },
+    {
+      "action": "cast",
+      "actor": "tortheldrin",
+      "spell": 2100050,
+      "target": "tank",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "tortheldrin: the tank keeps the plain hit",
+      "actor": "tank",
+      "caster_entry": 11486,
+      "target": "tank",
+      "spell": 2100050,
+      "metric": "spell_damage_max",
+      "min": 1,
+      "max": 20000,
+      "within_ms": 5000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 11486,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tortheldrin is gone",
+      "actor": "tortheldrin",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 11490,
+      "as": "zevrim",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "zevrim"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: zevrim is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "creature_attack",
+      "actor": "zevrim",
+      "target": "tank"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 11490,
+      "damage_pct": 10
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: zevrim fights the tank",
+      "actor": "zevrim",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "actor": "zevrim",
+      "spell": 2100059,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "zevrim: 2100059 takes 40% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 2100059,
+      "metric": "spell_damage_with_resist_total",
+      "min": 319999,
+      "max": 320001,
+      "within_ms": 5000,
+      "caster": "zevrim"
+    },
+    {
+      "action": "cast",
+      "actor": "zevrim",
+      "spell": 2100059,
+      "target": "tank",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "zevrim: the tank keeps the plain hit",
+      "actor": "tank",
+      "caster_entry": 11490,
+      "target": "tank",
+      "spell": 2100059,
+      "metric": "spell_damage_max",
+      "min": 1,
+      "max": 20000,
+      "within_ms": 5000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 11490,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: zevrim is gone",
+      "actor": "zevrim",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    }
+  ]
+}

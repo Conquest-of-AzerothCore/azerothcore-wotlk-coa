@@ -3,6 +3,7 @@
  */
 
 #include "CoAOtherSideDamage.h"
+#include "CoAShareDamage.h"
 #include "CellImpl.h"
 #include "Containers.h"
 #include "GridNotifiers.h"
@@ -2295,8 +2296,13 @@ private:
         for (Player* player : PlayersNear(me, 200.0f))
             if (player->GetExactDist2d(pos.GetPositionX(), pos.GetPositionY()) <= FireZoneRadius &&
                 std::fabs(player->GetPositionZ() - pos.GetPositionZ()) < 6.0f)
-                DealDamage(
-                    me, player, SPELL_LOBBED_FIREBALL, player->GetMaxHealth() * pct / 100, SPELL_SCHOOL_MASK_FIRE);
+            {
+                if (me->GetMap()->GetDifficulty() == DUNGEON_DIFFICULTY_EPIC)
+                    CoADamage::Share(me, player, SPELL_LOBBED_FIREBALL, float(pct), SPELL_SCHOOL_MASK_FIRE);
+                else
+                    DealDamage(
+                        me, player, SPELL_LOBBED_FIREBALL, player->GetMaxHealth() * pct / 100, SPELL_SCHOOL_MASK_FIRE);
+            }
     }
 
     static void ShowZone(Creature* marker, uint32 spellId)
@@ -2374,6 +2380,12 @@ class spell_coa_brc_damage : public SpellScript
         {
             Aura const* armor = caster->GetAura(SPELL_SUPERHEATED_ARMOR);
             float const value = HeatWavePerStack * ((armor ? armor->GetStackAmount() : 1) + HeatWaveBaseStacks);
+            if (caster->GetMap()->GetDifficulty() == DUNGEON_DIFFICULTY_EPIC)
+            {
+                SetHitDamage(0);
+                CoADamage::Share(caster, target, id, std::max(5.0f, CoADamage::BaselineShare(value) - 5.0f));
+                return;
+            }
             float const heat = caster->GetMap()->GetDifficulty() == REGULAR_DIFFICULTY
                 ? CoAOtherSide::Unscaled(caster, target, value, GetSpellInfo()) : value;
             SetHitDamage(std::max(1, int32(heat * frand(0.95f, 1.05f))));

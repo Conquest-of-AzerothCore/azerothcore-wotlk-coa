@@ -27,6 +27,7 @@
     { "action": "summon", "actor": "mythic", "entry": 1720, "as": "bruegal", "distance": 30, "unowned": true },
     { "action": "bind_nearby", "actor": "mythic", "entry": 1706, "as": "prisoner", "radius": 60 },
     { "action": "wait", "ms": 300 },
+    { "action": "set_health", "actor": "mythic", "value": 6000, "maximum": 6000 },
     { "action": "assert", "label": "Mythic Bruegal keeps his coa_dungeon_health value", "actor": "bruegal",
       "metric": "max_health", "equals": 490200 },
     { "action": "assert", "label": "Mythic melee damage is unchanged", "actor": "mythic",

@@ -43,6 +43,7 @@
     { "action": "summon", "actor": "hero", "entry": 1720, "as": "hero_bruegal", "distance": 30, "unowned": true },
     { "action": "bind_nearby", "actor": "hero", "entry": 1706, "as": "hero_prisoner", "radius": 60 },
     { "action": "wait", "ms": 300 },
+    { "action": "set_health", "actor": "mythic", "value": 6000, "maximum": 6000 },
     { "action": "assert", "label": "Mythic Bruegal spawns with 150% health", "actor": "bruegal",
       "metric": "max_health", "equals": 735300 },
     { "action": "assert", "label": "Mythic melee deals 200%", "actor": "mythic",

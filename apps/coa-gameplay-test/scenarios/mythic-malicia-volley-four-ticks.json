@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "name": "Scholomance (Mythic): Instructor Malicia's volley burns for four ticks",
+  "contract": [
+    "The volley takes 35% of maximum health and then 5% a second for four seconds."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    },
+    {
+      "id": "dps",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "dps"
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 289,
+      "x": 137.1,
+      "y": 175.7,
+      "z": 96.0,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "dps",
+      "map": 289,
+      "x": 137.1,
+      "y": 175.7,
+      "z": 96.0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank is on a Mythic map",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: dps is on a Mythic map",
+      "actor": "dps",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 10505,
+      "as": "malicia",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "malicia"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: malicia is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "creature_attack",
+      "actor": "malicia",
+      "target": "tank"
+    },
+    {
+      "action": "assert",
+      "label": "The volley lands",
+      "actor": "dps",
+      "caster": "malicia",
+      "target": "dps",
+      "spell": 9985225,
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 40000
+    },
+    {
+      "action": "wait",
+      "ms": 4600
+    },
+    {
+      "action": "assert",
+      "label": "All four ticks of the volley land",
+      "actor": "dps",
+      "caster_entry": 10505,
+      "target": "dps",
+      "spell": 9985226,
+      "metric": "spell_damage_count",
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "Each tick takes 5% of maximum health",
+      "actor": "dps",
+      "caster": "malicia",
+      "target": "dps",
+      "spell": 9985226,
+      "metric": "spell_damage_with_resist_total",
+      "min": 159996,
+      "max": 160004
+    }
+  ]
+}

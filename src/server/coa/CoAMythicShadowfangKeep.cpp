@@ -1,6 +1,7 @@
 #include "AllCreatureScript.h"
 #include "CellImpl.h"
 #include "CoAMythicExtras.h"
+#include "CoAShareDamage.h"
 #include "Creature.h"
 #include "DungeonModePolicy.h"
 #include "GameTime.h"
@@ -16,6 +17,7 @@
 #include "SpellAuras.h"
 #include "SpellInfo.h"
 #include "SpellMgr.h"
+#include "SpellScript.h"
 #include "TemporarySummon.h"
 #include "UnitScript.h"
 #include "WorldPacket.h"
@@ -462,7 +464,8 @@ namespace
             {
                 float const distance = std::min(50.0f, boss->GetExactDist(player));
                 player->SendPlaySpellVisual(KitJudgementImpact);
-                Hit(boss, player, SpellJudgement, uint32(1534.0f + 1497.0f * distance / 50.0f));
+                CoADamage::Share(boss, player, SpellJudgement,
+                    CoADamage::BaselineShare(1534.0f + 1497.0f * distance / 50.0f) - 5.0f);
             }
         });
     }
@@ -482,7 +485,7 @@ namespace
                 for (Player* player : players)
                 {
                     player->SendPlaySpellVisual(KitScreechImpact);
-                    Hit(boss, player, SpellPiercingScreech, 1534);
+                    CoADamage::Share(boss, player, SpellPiercingScreech, 25.0f);
                     Apply(boss, player, SpellLocated, 2000);
                     Located[player->GetGUID()] = { KeyOf(boss), Now() + 2000 };
                 }
@@ -708,7 +711,7 @@ namespace
                 {
                     player->SendPlaySpellVisual(KitShadowImpact);
                     player->SendPlaySpellVisual(KitShadowNovaImpact);
-                    Hit(boss, player, SpellShadowNova, 2058);
+                    CoADamage::Share(boss, player, SpellShadowNova, 35.0f);
                 }
             });
         }
@@ -926,8 +929,39 @@ public:
     }
 };
 
+class spell_coa_sfk_wrath_of_arugal : public SpellScript
+{
+    PrepareSpellScript(spell_coa_sfk_wrath_of_arugal);
+
+    void RememberRoll(SpellEffIndex)
+    {
+        _roll = uint32(std::max(0, GetEffectValue()));
+    }
+
+    void SpreadDamage()
+    {
+        Unit* caster = GetCaster();
+        Unit* target = GetHitUnit();
+        if (!caster || !target || GetHitDamage() <= 0
+            || caster->GetMap()->GetSpawnMode() != DungeonMode::SpawnModeMythic)
+            return;
+        SetHitDamage(0);
+        CoADamage::Spread(caster, target, GetSpellInfo()->Id, _roll);
+    }
+
+    uint32 _roll = 0;
+
+    void Register() override
+    {
+        OnEffectHitTarget += SpellEffectFn(
+            spell_coa_sfk_wrath_of_arugal::RememberRoll, EFFECT_0, SPELL_EFFECT_SCHOOL_DAMAGE);
+        OnHit += SpellHitFn(spell_coa_sfk_wrath_of_arugal::SpreadDamage);
+    }
+};
+
 void AddCoAMythicShadowfangKeepScripts()
 {
+    RegisterSpellScript(spell_coa_sfk_wrath_of_arugal);
     new CoAMythicShadowfangKeepCreatures();
     new CoAMythicShadowfangKeepUnits();
     new CoAMythicShadowfangKeepPlayers();
