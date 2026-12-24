@@ -121,35 +121,12 @@
       "ms": 300
     },
     {
-      "action": "set_health",
-      "actor": "dps",
-      "value": 800000,
-      "maximum": 800000
-    },
-    {
-      "action": "set_health",
-      "actor": "tank",
-      "value": 1000000,
-      "maximum": 1000000
-    },
-    {
-      "action": "cast",
-      "actor": "electrocutioner",
-      "spell": 2102791,
-      "target": "dps",
-      "triggered": true
-    },
-    {
       "action": "assert",
-      "label": "electrocutioner: 2102791 takes 25% of their own maximum health, up to 30% with its own stacking debuffs",
+      "label": "CONTROL: no debuff yet",
       "actor": "dps",
-      "target": "dps",
+      "metric": "aura_stacks",
       "spell": 2102791,
-      "metric": "spell_damage_with_resist_total",
-      "min": 199999,
-      "max": 240001,
-      "within_ms": 5000,
-      "caster": "electrocutioner"
+      "equals": 0
     },
     {
       "action": "set_health",
@@ -172,15 +149,107 @@
     },
     {
       "action": "assert",
-      "label": "electrocutioner: 380505 takes 25% of their own maximum health, up to 30% with its own stacking debuffs",
+      "label": "Chain Bolt without his debuffs takes exactly 25% of their own maximum health: one hit",
       "actor": "dps",
       "target": "dps",
       "spell": 380505,
+      "caster_entry": 6235,
+      "metric": "spell_damage_count",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Chain Bolt without his debuffs takes exactly 25% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 380505,
+      "caster": "electrocutioner",
       "metric": "spell_damage_with_resist_total",
       "min": 199999,
-      "max": 240001,
-      "within_ms": 5000,
-      "caster": "electrocutioner"
+      "max": 200001
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "electrocutioner",
+      "spell": 2102791,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "Mega Volt: one hit",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 2102791,
+      "caster_entry": 6235,
+      "metric": "spell_damage_count",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Mega Volt takes 25%, x1.05 from its own debuff",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 2102791,
+      "caster": "electrocutioner",
+      "metric": "spell_damage_with_resist_total",
+      "min": 209998,
+      "max": 210002
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "electrocutioner",
+      "spell": 380505,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "Chain Bolt under Mega Volt: one more hit",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 380505,
+      "caster_entry": 6235,
+      "metric": "spell_damage_count",
+      "equals": 2,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Chain Bolt under Mega Volt adds 25% x1.05 to the first 25%",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 380505,
+      "caster": "electrocutioner",
+      "metric": "spell_damage_with_resist_total",
+      "min": 409998,
+      "max": 410002
     },
     {
       "action": "set_health",
@@ -203,15 +272,25 @@
     },
     {
       "action": "assert",
-      "label": "electrocutioner: 380502 takes 25% of their own maximum health, up to 30% with its own stacking debuffs",
+      "label": "Megavolt: one hit",
       "actor": "dps",
       "target": "dps",
       "spell": 380502,
+      "caster_entry": 6235,
+      "metric": "spell_damage_count",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Megavolt takes 25%, x1.05 from Mega Volt and x1.1 from its own debuff",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 380502,
+      "caster": "electrocutioner",
       "metric": "spell_damage_with_resist_total",
-      "min": 199999,
-      "max": 240001,
-      "within_ms": 5000,
-      "caster": "electrocutioner"
+      "min": 230998,
+      "max": 231002
     },
     {
       "action": "attack_nearby",
