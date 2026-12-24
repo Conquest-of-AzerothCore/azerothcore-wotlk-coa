@@ -23,6 +23,8 @@ mmapsConfig:
   #   end        - World position where the connection ends.
   #   size       - Effective radius of the connection (agent clearance / usability width).
   offmeshConnections:
+    # Silverpine, Night of the Eclipse: connect the foot of Lilly's stairs to the first landing.
+    - "0 28,31 (201.0 1617.0 138.07) (202.8 1619.3 140.51) 1.0"
     # Make Blades Edge Arena Ropes wider
     - "562 31,20 (6234.474121 256.563721 11.063726) (6230.162598 251.681976 11.199670) 2.1"
     - "562 31,20 (6242.273926 266.697540 11.090456) (6246.688965 272.064819 11.235604) 2.1"

@@ -1,0 +1,1174 @@
+{
+  "schema": 1,
+  "name": "Two visitors at the moonwells",
+  "contract": "Group two Horde players. Only the carrier receives delivery credit, and each visitor must pray. Retake Duties after all four errands and check the memorials-first order.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 4657,
+    "y": -7057,
+    "z": 104.069,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w",
+      "race": 8,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "actor": "w",
+      "action": "set_phase",
+      "value": 1
+    },
+    {
+      "actor": "w",
+      "action": "add_item",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "actor": "w",
+      "action": "equip",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "group",
+      "actor": "p",
+      "target": "w"
+    },
+    {
+      "actor": "p",
+      "action": "set_health",
+      "maximum": 155000,
+      "value": 155000
+    },
+    {
+      "actor": "p",
+      "action": "relocate_to_creature",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "actor": "p",
+      "action": "quest_accept",
+      "quest": 85003,
+      "entry": 916188
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p accepted 85003",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 4000,
+      "quest": 85003
+    },
+    {
+      "actor": "w",
+      "action": "set_health",
+      "maximum": 155000,
+      "value": 155000
+    },
+    {
+      "actor": "w",
+      "action": "relocate_to_creature",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "actor": "w",
+      "action": "quest_accept",
+      "quest": 85003,
+      "entry": 916188
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w accepted 85003",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 4000,
+      "quest": 85003
+    },
+    {
+      "actor": "p",
+      "action": "teleport",
+      "map": 1,
+      "x": 4530.38,
+      "y": -6822.97,
+      "z": 140.833,
+      "o": 0
+    },
+    {
+      "actor": "w",
+      "action": "teleport",
+      "map": 1,
+      "x": 4530.38,
+      "y": -6822.97,
+      "z": 140.833,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 950
+    },
+    {
+      "actor": "p",
+      "action": "quest_accept",
+      "quest": 85004,
+      "entry": 916182
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p accepted 85004",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85004
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p has 0 for 85003 objective 3",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "quest": 85003,
+      "index": 3
+    },
+    {
+      "actor": "w",
+      "action": "quest_accept",
+      "quest": 85004,
+      "entry": 916182
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w accepted 85004",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85004
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w has 0 for 85003 objective 3",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "quest": 85003,
+      "index": 3
+    },
+    {
+      "actor": "p",
+      "action": "teleport",
+      "map": 1,
+      "x": 4466.42,
+      "y": -6965.2,
+      "z": 110.013,
+      "o": 0
+    },
+    {
+      "actor": "w",
+      "action": "teleport",
+      "map": 1,
+      "x": 4466.42,
+      "y": -6965.2,
+      "z": 110.013,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 950
+    },
+    {
+      "actor": "p",
+      "action": "quest_turn_in",
+      "quest": 85004,
+      "entry": 916181,
+      "reward": 0
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p turned in 85004",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85004
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p has 1 for 85003 objective 3",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85003,
+      "index": 3
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w has 0 for 85003 objective 3",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "quest": 85003,
+      "index": 3
+    },
+    {
+      "actor": "w",
+      "action": "quest_turn_in",
+      "quest": 85004,
+      "entry": 916181,
+      "reward": 0
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w turned in 85004",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85004
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w has 1 for 85003 objective 3",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85003,
+      "index": 3
+    },
+    {
+      "actor": "p",
+      "action": "quest_abandon",
+      "quest": 85003
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p abandoned Duties",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 4000,
+      "quest": 85003
+    },
+    {
+      "actor": "p",
+      "action": "prepare_quest",
+      "quest": 85005
+    },
+    {
+      "actor": "p",
+      "action": "reward_quest",
+      "quest": 85005,
+      "choice": 0
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p finished prior task 85005",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85005
+    },
+    {
+      "actor": "p",
+      "action": "prepare_quest",
+      "quest": 85006
+    },
+    {
+      "actor": "p",
+      "action": "reward_quest",
+      "quest": 85006,
+      "choice": 0
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p finished prior task 85006",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85006
+    },
+    {
+      "actor": "p",
+      "action": "prepare_quest",
+      "quest": 85008
+    },
+    {
+      "actor": "p",
+      "action": "reward_quest",
+      "quest": 85008,
+      "choice": 0
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p finished prior task 85008",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85008
+    },
+    {
+      "actor": "w",
+      "action": "quest_abandon",
+      "quest": 85003
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w abandoned Duties",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 4000,
+      "quest": 85003
+    },
+    {
+      "actor": "w",
+      "action": "prepare_quest",
+      "quest": 85005
+    },
+    {
+      "actor": "w",
+      "action": "reward_quest",
+      "quest": 85005,
+      "choice": 0
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w finished prior task 85005",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85005
+    },
+    {
+      "actor": "w",
+      "action": "prepare_quest",
+      "quest": 85006
+    },
+    {
+      "actor": "w",
+      "action": "reward_quest",
+      "quest": 85006,
+      "choice": 0
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w finished prior task 85006",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85006
+    },
+    {
+      "actor": "w",
+      "action": "prepare_quest",
+      "quest": 85008
+    },
+    {
+      "actor": "w",
+      "action": "reward_quest",
+      "quest": 85008,
+      "choice": 0
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w finished prior task 85008",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85008
+    },
+    {
+      "actor": "p",
+      "action": "teleport",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "actor": "w",
+      "action": "teleport",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 950
+    },
+    {
+      "actor": "p",
+      "action": "relocate_to_creature",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "actor": "p",
+      "action": "quest_accept",
+      "quest": 85003,
+      "entry": 916188
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p accepted 85003",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85003
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p has 1 for 85003 objective 0",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85003,
+      "index": 0
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p has 1 for 85003 objective 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85003,
+      "index": 1
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p has 1 for 85003 objective 2",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85003,
+      "index": 2
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p has 1 for 85003 objective 3",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85003,
+      "index": 3
+    },
+    {
+      "actor": "p",
+      "action": "relocate_to_creature",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "actor": "p",
+      "action": "quest_turn_in",
+      "quest": 85003,
+      "entry": 916188,
+      "reward": 0
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p turned in 85003",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85003
+    },
+    {
+      "actor": "p",
+      "action": "prepare_quest",
+      "quest": 85012
+    },
+    {
+      "actor": "p",
+      "action": "reward_quest",
+      "quest": 85012,
+      "choice": 0
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p finished prior task 85012",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85012
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p still needs the prayers for Shadows",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 4000,
+      "quest": 85017
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p still needs the prayers for the satyr branch",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 4000,
+      "quest": 85013
+    },
+    {
+      "actor": "p",
+      "action": "relocate_to_creature",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "actor": "p",
+      "action": "quest_accept",
+      "quest": 85011,
+      "entry": 916188
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p accepted 85011",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 4000,
+      "quest": 85011
+    },
+    {
+      "actor": "w",
+      "action": "relocate_to_creature",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "actor": "w",
+      "action": "quest_accept",
+      "quest": 85003,
+      "entry": 916188
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w accepted 85003",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85003
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w has 1 for 85003 objective 0",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85003,
+      "index": 0
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w has 1 for 85003 objective 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85003,
+      "index": 1
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w has 1 for 85003 objective 2",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85003,
+      "index": 2
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w has 1 for 85003 objective 3",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85003,
+      "index": 3
+    },
+    {
+      "actor": "w",
+      "action": "relocate_to_creature",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "actor": "w",
+      "action": "quest_turn_in",
+      "quest": 85003,
+      "entry": 916188,
+      "reward": 0
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w turned in 85003",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85003
+    },
+    {
+      "actor": "w",
+      "action": "prepare_quest",
+      "quest": 85012
+    },
+    {
+      "actor": "w",
+      "action": "reward_quest",
+      "quest": 85012,
+      "choice": 0
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w finished prior task 85012",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85012
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w still needs the prayers for Shadows",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 4000,
+      "quest": 85017
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w still needs the prayers for the satyr branch",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 4000,
+      "quest": 85013
+    },
+    {
+      "actor": "w",
+      "action": "relocate_to_creature",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "actor": "w",
+      "action": "quest_accept",
+      "quest": 85011,
+      "entry": 916188
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w accepted 85011",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 4000,
+      "quest": 85011
+    },
+    {
+      "actor": "p",
+      "action": "teleport",
+      "map": 1,
+      "x": 4656.997,
+      "y": -7024.314,
+      "z": 104.606,
+      "o": 0
+    },
+    {
+      "actor": "w",
+      "action": "teleport",
+      "map": 1,
+      "x": 4656.997,
+      "y": -7024.314,
+      "z": 104.606,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 950
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p has 0 for 85011 objective 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "quest": 85011,
+      "index": 0
+    },
+    {
+      "actor": "p",
+      "action": "client_packet",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 74
+        },
+        {
+          "u32": 0
+        },
+        {
+          "nearest_creature_guid": 916180
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p has 1 for 85011 objective 0",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85011,
+      "index": 0
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w has 0 for 85011 objective 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "quest": 85011,
+      "index": 0
+    },
+    {
+      "actor": "w",
+      "action": "client_packet",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 74
+        },
+        {
+          "u32": 0
+        },
+        {
+          "nearest_creature_guid": 916180
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w has 1 for 85011 objective 0",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85011,
+      "index": 0
+    },
+    {
+      "actor": "p",
+      "action": "teleport",
+      "map": 1,
+      "x": 4620.002,
+      "y": -6791.766,
+      "z": 214.902,
+      "o": 0
+    },
+    {
+      "actor": "w",
+      "action": "teleport",
+      "map": 1,
+      "x": 4620.002,
+      "y": -6791.766,
+      "z": 214.902,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 950
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p has 0 for 85011 objective 1",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "quest": 85011,
+      "index": 1
+    },
+    {
+      "actor": "p",
+      "action": "client_packet",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 74
+        },
+        {
+          "u32": 0
+        },
+        {
+          "nearest_creature_guid": 916179
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p has 1 for 85011 objective 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85011,
+      "index": 1
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w has 0 for 85011 objective 1",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "quest": 85011,
+      "index": 1
+    },
+    {
+      "actor": "w",
+      "action": "client_packet",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 74
+        },
+        {
+          "u32": 0
+        },
+        {
+          "nearest_creature_guid": 916179
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w has 1 for 85011 objective 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85011,
+      "index": 1
+    },
+    {
+      "actor": "p",
+      "action": "teleport",
+      "map": 1,
+      "x": 4354.494,
+      "y": -7079.927,
+      "z": 132.62,
+      "o": 0
+    },
+    {
+      "actor": "w",
+      "action": "teleport",
+      "map": 1,
+      "x": 4354.494,
+      "y": -7079.927,
+      "z": 132.62,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 950
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p has 0 for 85011 objective 2",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "quest": 85011,
+      "index": 2
+    },
+    {
+      "actor": "p",
+      "action": "client_packet",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 74
+        },
+        {
+          "u32": 0
+        },
+        {
+          "nearest_creature_guid": 916178
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p has 1 for 85011 objective 2",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85011,
+      "index": 2
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w has 0 for 85011 objective 2",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "quest": 85011,
+      "index": 2
+    },
+    {
+      "actor": "w",
+      "action": "client_packet",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 74
+        },
+        {
+          "u32": 0
+        },
+        {
+          "nearest_creature_guid": 916178
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w has 1 for 85011 objective 2",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85011,
+      "index": 2
+    },
+    {
+      "actor": "p",
+      "action": "teleport",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "actor": "w",
+      "action": "teleport",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 950
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p needs a personal prayer hand-in",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 4000,
+      "quest": 85017
+    },
+    {
+      "actor": "p",
+      "action": "relocate_to_creature",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "actor": "p",
+      "action": "quest_turn_in",
+      "quest": 85011,
+      "entry": 916188,
+      "reward": 0
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p turned in 85011",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85011
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p can take 85013",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85013
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "label": "Visitor p can take 85017",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85017
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w needs a personal prayer hand-in",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 4000,
+      "quest": 85017
+    },
+    {
+      "actor": "w",
+      "action": "relocate_to_creature",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "actor": "w",
+      "action": "quest_turn_in",
+      "quest": 85011,
+      "entry": 916188,
+      "reward": 0
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w turned in 85011",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85011
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w can take 85013",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85013
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "label": "Visitor w can take 85017",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 4000,
+      "quest": 85017
+    }
+  ]
+}

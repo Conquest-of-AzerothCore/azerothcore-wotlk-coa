@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "name": "The elixir spoils",
+  "contract": "An Alliance visitor goes directly to Aerithel. Let the first elixir expire, abandon the failed delivery, try again and give the fresh elixir to Filaria.",
+  "timeout_ms": 270000,
+  "location": {
+    "map": 1,
+    "x": 4656.98,
+    "y": -7059.57,
+    "z": 104.145,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 47
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "p",
+      "guid": 12840011
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85003 from 916188",
+      "quest": 85003,
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85003 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85003
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85001 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85001
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4530.38,
+      "y": -6822.97,
+      "z": 140.833,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85004 from 916182",
+      "quest": 85004,
+      "entry": 916182
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85004 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85004
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 916001",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 916001
+    },
+    {
+      "action": "wait",
+      "ms": 172000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 916001",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 916001
+    },
+    {
+      "action": "wait",
+      "ms": 11250
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The timed errand failed",
+      "metric": "quest_status",
+      "equals": 5,
+      "within_ms": 2500,
+      "quest": 85004
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 916001",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 916001
+    },
+    {
+      "action": "quest_abandon",
+      "actor": "p",
+      "quest": 85004
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85004 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85004
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85004 from 916182",
+      "quest": 85004,
+      "entry": 916182
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85004 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85004
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4466.42,
+      "y": -6965.2,
+      "z": 110.013,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 85004 in at 916181",
+      "quest": 85004,
+      "reward": 0,
+      "entry": 916181
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85004 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85004
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85003, objective 3 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4800,
+      "quest": 85003,
+      "index": 3
+    }
+  ]
+}

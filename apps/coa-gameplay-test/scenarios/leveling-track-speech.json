@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "name": "Mirage Raceway, ambient car voices",
+  "contract": "Visit the pits together, then leave them empty. Two listeners on different bends hear exactly two monster messages while an observer outside Mirage Raceway hears none. Run on a fresh map without a player race.",
+  "timeout_ms": 154000,
+  "location": {
+    "map": 1,
+    "x": -6262,
+    "y": -3853,
+    "z": -58.75,
+    "o": 5.3
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 8,
+      "class": 29,
+      "level": 60,
+      "ascension_client": true
+    },
+    {
+      "id": "w",
+      "race": 2,
+      "class": 1,
+      "level": 60,
+      "ascension_client": true
+    },
+    {
+      "id": "out",
+      "race": 2,
+      "class": 1,
+      "level": 60,
+      "ascension_client": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "w",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "out",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The parked gnome is present in the paddock",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "entry": 4946,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No player needs to start the race",
+      "metric": "quest_status",
+      "equals": 0,
+      "quest": 661105
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The listener is on foot",
+      "metric": "vehicle_base_entry",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -5650,
+      "y": -4031,
+      "z": -61.125,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 1,
+      "x": -5691,
+      "y": -3848,
+      "z": -60.764,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "out",
+      "map": 1,
+      "x": -5460,
+      "y": -3850,
+      "z": -58.75,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1250
+    },
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "metric": "monster_chat_count",
+      "save_as": "basep"
+    },
+    {
+      "action": "snapshot",
+      "actor": "w",
+      "metric": "monster_chat_count",
+      "save_as": "basew"
+    },
+    {
+      "action": "snapshot",
+      "actor": "out",
+      "metric": "monster_chat_count",
+      "save_as": "baseout"
+    },
+    {
+      "action": "wait",
+      "ms": 14000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No immediate chatter on the first stretch",
+      "metric": "monster_chat_count",
+      "equals": 0,
+      "relative_to": "basep",
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "label": "A second listener does not schedule another exchange",
+      "metric": "monster_chat_count",
+      "equals": 0,
+      "relative_to": "basew",
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "First remark reaches the listener around the bend",
+      "metric": "monster_chat_count",
+      "equals": 1,
+      "relative_to": "basep",
+      "within_ms": 33000
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "label": "Second listener hears the same opening remark",
+      "metric": "monster_chat_count",
+      "equals": 1,
+      "relative_to": "basew",
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "out",
+      "label": "The exchange stays out of the Shimmering Flats",
+      "metric": "monster_chat_count",
+      "equals": 0,
+      "relative_to": "baseout",
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Second remark reaches the distant track",
+      "metric": "monster_chat_count",
+      "equals": 2,
+      "relative_to": "basep",
+      "within_ms": 45500
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "label": "Second listener hears one reply",
+      "metric": "monster_chat_count",
+      "equals": 2,
+      "relative_to": "basew",
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "out",
+      "label": "The reply also stays inside Mirage Raceway",
+      "metric": "monster_chat_count",
+      "equals": 0,
+      "relative_to": "baseout",
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 34000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The pair ends without a third line",
+      "metric": "monster_chat_count",
+      "equals": 2,
+      "relative_to": "basep",
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "label": "No multiplied chat with multiple listeners",
+      "metric": "monster_chat_count",
+      "equals": 2,
+      "relative_to": "basew",
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "out",
+      "label": "No spill into the neighboring subarea",
+      "metric": "monster_chat_count",
+      "equals": 0,
+      "relative_to": "baseout",
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The race remains unaccepted",
+      "metric": "quest_status",
+      "equals": 0,
+      "quest": 661105
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No vehicle has been assigned",
+      "metric": "vehicle_base_entry",
+      "equals": 0
+    }
+  ]
+}

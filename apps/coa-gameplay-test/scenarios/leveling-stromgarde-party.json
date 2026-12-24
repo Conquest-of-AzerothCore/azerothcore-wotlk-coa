@@ -1,0 +1,1320 @@
+{
+  "schema": 1,
+  "name": "Valorcall’s request for companions and recovery at the throne",
+  "contract": "Walk with Lionel as a group. The leader and accompanying quest holder should both receive letters. Exclude a bystander and distant member. An idle member can retry.",
+  "timeout_ms": 297000,
+  "location": {
+    "map": 0,
+    "x": -1528.2,
+    "y": -1887.99,
+    "z": 70.304,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 54
+    },
+    {
+      "id": "w",
+      "race": 3,
+      "class": 1,
+      "level": 54
+    },
+    {
+      "id": "v",
+      "race": 3,
+      "class": 1,
+      "level": 54
+    },
+    {
+      "id": "d",
+      "race": 3,
+      "class": 1,
+      "level": 54
+    },
+    {
+      "id": "i",
+      "race": 3,
+      "class": 1,
+      "level": 54
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 105000,
+      "value": 105000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 255090
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 255090,
+      "choice": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor p has prerequisite 255090",
+      "quest": 255090
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 255095
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 255095,
+      "choice": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor p has prerequisite 255095",
+      "quest": 255095
+    },
+    {
+      "action": "set_phase",
+      "actor": "w",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "w",
+      "maximum": 105000,
+      "value": 105000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "w",
+      "quest": 255090
+    },
+    {
+      "action": "reward_quest",
+      "actor": "w",
+      "quest": 255090,
+      "choice": 0
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor w has prerequisite 255090",
+      "quest": 255090
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "w",
+      "quest": 255095
+    },
+    {
+      "action": "reward_quest",
+      "actor": "w",
+      "quest": 255095,
+      "choice": 2
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor w has prerequisite 255095",
+      "quest": 255095
+    },
+    {
+      "action": "set_phase",
+      "actor": "v",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "v",
+      "maximum": 105000,
+      "value": 105000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "v",
+      "quest": 255090
+    },
+    {
+      "action": "reward_quest",
+      "actor": "v",
+      "quest": 255090,
+      "choice": 0
+    },
+    {
+      "action": "assert",
+      "actor": "v",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor v has prerequisite 255090",
+      "quest": 255090
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "v",
+      "quest": 255095
+    },
+    {
+      "action": "reward_quest",
+      "actor": "v",
+      "quest": 255095,
+      "choice": 2
+    },
+    {
+      "action": "assert",
+      "actor": "v",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor v has prerequisite 255095",
+      "quest": 255095
+    },
+    {
+      "action": "set_phase",
+      "actor": "d",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "d",
+      "maximum": 105000,
+      "value": 105000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "d",
+      "quest": 255090
+    },
+    {
+      "action": "reward_quest",
+      "actor": "d",
+      "quest": 255090,
+      "choice": 0
+    },
+    {
+      "action": "assert",
+      "actor": "d",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor d has prerequisite 255090",
+      "quest": 255090
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "d",
+      "quest": 255095
+    },
+    {
+      "action": "reward_quest",
+      "actor": "d",
+      "quest": 255095,
+      "choice": 2
+    },
+    {
+      "action": "assert",
+      "actor": "d",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor d has prerequisite 255095",
+      "quest": 255095
+    },
+    {
+      "action": "set_phase",
+      "actor": "i",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "i",
+      "maximum": 105000,
+      "value": 105000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "i",
+      "quest": 255090
+    },
+    {
+      "action": "reward_quest",
+      "actor": "i",
+      "quest": 255090,
+      "choice": 0
+    },
+    {
+      "action": "assert",
+      "actor": "i",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor i has prerequisite 255090",
+      "quest": 255090
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "i",
+      "quest": 255095
+    },
+    {
+      "action": "reward_quest",
+      "actor": "i",
+      "quest": 255095,
+      "choice": 2
+    },
+    {
+      "action": "assert",
+      "actor": "i",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor i has prerequisite 255095",
+      "quest": 255095
+    },
+    {
+      "action": "group",
+      "actor": "p",
+      "target": "w"
+    },
+    {
+      "action": "group",
+      "actor": "p",
+      "target": "v"
+    },
+    {
+      "action": "group",
+      "actor": "p",
+      "target": "d"
+    },
+    {
+      "action": "group",
+      "actor": "p",
+      "target": "i"
+    },
+    {
+      "action": "wait",
+      "ms": 9400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The regent is back at his post",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 45000,
+      "entry": 255414
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The regent has arrived",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255414
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255096 from 255414",
+      "quest": 255096,
+      "entry": 255414
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255096 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255096
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "w",
+      "quest": 255096,
+      "complete": false
+    },
+    {
+      "action": "destroy_item",
+      "actor": "w",
+      "item": 355134
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "d",
+      "quest": 255096,
+      "complete": false
+    },
+    {
+      "action": "destroy_item",
+      "actor": "d",
+      "item": 355134
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "i",
+      "quest": 255096,
+      "complete": false
+    },
+    {
+      "action": "destroy_item",
+      "actor": "i",
+      "item": 355134
+    },
+    {
+      "action": "teleport",
+      "actor": "d",
+      "map": 0,
+      "x": -1274.69,
+      "y": -2516.63,
+      "z": 21.4792,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2300
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "label": "Visitor p has 0 letters",
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 4000,
+      "label": "Visitor p is in the expected state before the walk",
+      "quest": 255096
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "label": "Visitor w has 0 letters",
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 4000,
+      "label": "Visitor w is in the expected state before the walk",
+      "quest": 255096
+    },
+    {
+      "action": "assert",
+      "actor": "v",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "label": "Visitor v has 0 letters",
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "v",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 4000,
+      "label": "Visitor v is in the expected state before the walk",
+      "quest": 255096
+    },
+    {
+      "action": "assert",
+      "actor": "d",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "label": "Visitor d has 0 letters",
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "d",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 4000,
+      "label": "Visitor d is in the expected state before the walk",
+      "quest": 255096
+    },
+    {
+      "action": "assert",
+      "actor": "i",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "label": "Visitor i has 0 letters",
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "i",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 4000,
+      "label": "Visitor i is in the expected state before the walk",
+      "quest": 255096
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1528.3,
+      "y": -1878.0,
+      "z": 69.61,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -1528.3,
+      "y": -1878.0,
+      "z": 69.61,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "v",
+      "map": 0,
+      "x": -1528.3,
+      "y": -1878.0,
+      "z": 69.61,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 7650
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1528.3,
+      "y": -1860.2,
+      "z": 69.6,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -1528.3,
+      "y": -1860.2,
+      "z": 69.6,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "v",
+      "map": 0,
+      "x": -1528.3,
+      "y": -1860.2,
+      "z": 69.6,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 5850
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1537.3,
+      "y": -1852.5,
+      "z": 67.7,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -1537.3,
+      "y": -1852.5,
+      "z": 67.7,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "v",
+      "map": 0,
+      "x": -1537.3,
+      "y": -1852.5,
+      "z": 67.7,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 7350
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1549.1,
+      "y": -1864.8,
+      "z": 67.4,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -1549.1,
+      "y": -1864.8,
+      "z": 67.4,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "v",
+      "map": 0,
+      "x": -1549.1,
+      "y": -1864.8,
+      "z": 67.4,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 6450
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1549.2,
+      "y": -1880.0,
+      "z": 67.65,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -1549.2,
+      "y": -1880.0,
+      "z": 67.65,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "v",
+      "map": 0,
+      "x": -1549.2,
+      "y": -1880.0,
+      "z": 67.65,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 7350
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1549.4,
+      "y": -1897.0,
+      "z": 67.84,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -1549.4,
+      "y": -1897.0,
+      "z": 67.84,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "v",
+      "map": 0,
+      "x": -1549.4,
+      "y": -1897.0,
+      "z": 67.84,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 8150
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1549.6,
+      "y": -1917.0,
+      "z": 68.47,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -1549.6,
+      "y": -1917.0,
+      "z": 68.47,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "v",
+      "map": 0,
+      "x": -1549.6,
+      "y": -1917.0,
+      "z": 68.47,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 7150
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1549.6,
+      "y": -1931.0,
+      "z": 62.97,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -1549.6,
+      "y": -1931.0,
+      "z": 62.97,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "v",
+      "map": 0,
+      "x": -1549.6,
+      "y": -1931.0,
+      "z": 62.97,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 5850
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1556.0,
+      "y": -1939.3,
+      "z": 57.3,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -1556.0,
+      "y": -1939.3,
+      "z": 57.3,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "v",
+      "map": 0,
+      "x": -1556.0,
+      "y": -1939.3,
+      "z": 57.3,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 5450
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1564.3,
+      "y": -1933.0,
+      "z": 51.72,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -1564.3,
+      "y": -1933.0,
+      "z": 51.72,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "v",
+      "map": 0,
+      "x": -1564.3,
+      "y": -1933.0,
+      "z": 51.72,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2050
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1564.3,
+      "y": -1920.0,
+      "z": 47.15,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "v",
+      "map": 0,
+      "x": -1564.3,
+      "y": -1920.0,
+      "z": 47.15,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2050
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1564.31,
+      "y": -1909.34,
+      "z": 47.338,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "v",
+      "map": 0,
+      "x": -1564.31,
+      "y": -1909.34,
+      "z": 47.338,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1250
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearest_creature_distance",
+      "entry": 255414,
+      "min": 0,
+      "max": 0.35,
+      "within_ms": 17000,
+      "label": "Lionel arrives at the last waypoint"
+    },
+    {
+      "action": "wait",
+      "ms": 2250
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "label": "Visitor p has 0 letters",
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "label": "Visitor w has 0 letters",
+      "item": 355134
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -1564.3,
+      "y": -1920.0,
+      "z": 47.15,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "nearest_creature_distance",
+      "entry": 255414,
+      "min": 10,
+      "max": 11,
+      "within_ms": 1500,
+      "label": "A late companion comes down the stairs while Lionel waits"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Lionel reached the crypt with his companions",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 22000,
+      "quest": 255096
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor p has 1 letters",
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor p has first walk state 1",
+      "quest": 255096
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor w has 1 letters",
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor w has first walk state 1",
+      "quest": 255096
+    },
+    {
+      "action": "assert",
+      "actor": "v",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "label": "Visitor v has 0 letters",
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "v",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 4000,
+      "label": "Visitor v has first walk state 0",
+      "quest": 255096
+    },
+    {
+      "action": "assert",
+      "actor": "d",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "label": "Visitor d has 0 letters",
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "d",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 4000,
+      "label": "Visitor d has first walk state 3",
+      "quest": 255096
+    },
+    {
+      "action": "assert",
+      "actor": "i",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "label": "Visitor i has 0 letters",
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "i",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 4000,
+      "label": "Visitor i has first walk state 3",
+      "quest": 255096
+    },
+    {
+      "action": "leave_group",
+      "actor": "i"
+    },
+    {
+      "action": "wait",
+      "ms": 9300
+    },
+    {
+      "action": "assert",
+      "actor": "i",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "entry": 255414,
+      "label": "Lionel has returned to the waiting player",
+      "within_ms": 45000
+    },
+    {
+      "action": "wait",
+      "ms": 1350
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "i",
+      "entry": 255414
+    },
+    {
+      "action": "assert",
+      "actor": "i",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor i can resume at the throne without abandoning"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "i",
+      "option": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2900
+    },
+    {
+      "action": "assert",
+      "actor": "i",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "label": "Visitor i has 0 letters",
+      "item": 355134
+    },
+    {
+      "action": "teleport",
+      "actor": "i",
+      "map": 0,
+      "x": -1528.3,
+      "y": -1878.0,
+      "z": 69.61,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 7650
+    },
+    {
+      "action": "teleport",
+      "actor": "i",
+      "map": 0,
+      "x": -1528.3,
+      "y": -1860.2,
+      "z": 69.6,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 5850
+    },
+    {
+      "action": "teleport",
+      "actor": "i",
+      "map": 0,
+      "x": -1537.3,
+      "y": -1852.5,
+      "z": 67.7,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 7350
+    },
+    {
+      "action": "teleport",
+      "actor": "i",
+      "map": 0,
+      "x": -1549.1,
+      "y": -1864.8,
+      "z": 67.4,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 6450
+    },
+    {
+      "action": "teleport",
+      "actor": "i",
+      "map": 0,
+      "x": -1549.2,
+      "y": -1880.0,
+      "z": 67.65,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 7350
+    },
+    {
+      "action": "teleport",
+      "actor": "i",
+      "map": 0,
+      "x": -1549.4,
+      "y": -1897.0,
+      "z": 67.84,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 8150
+    },
+    {
+      "action": "teleport",
+      "actor": "i",
+      "map": 0,
+      "x": -1549.6,
+      "y": -1917.0,
+      "z": 68.47,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 7150
+    },
+    {
+      "action": "teleport",
+      "actor": "i",
+      "map": 0,
+      "x": -1549.6,
+      "y": -1931.0,
+      "z": 62.97,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 5850
+    },
+    {
+      "action": "teleport",
+      "actor": "i",
+      "map": 0,
+      "x": -1556.0,
+      "y": -1939.3,
+      "z": 57.3,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 5450
+    },
+    {
+      "action": "teleport",
+      "actor": "i",
+      "map": 0,
+      "x": -1564.3,
+      "y": -1933.0,
+      "z": 51.72,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 5550
+    },
+    {
+      "action": "teleport",
+      "actor": "i",
+      "map": 0,
+      "x": -1564.3,
+      "y": -1920.0,
+      "z": 47.15,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 5250
+    },
+    {
+      "action": "teleport",
+      "actor": "i",
+      "map": 0,
+      "x": -1564.31,
+      "y": -1909.34,
+      "z": 47.338,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1250
+    },
+    {
+      "action": "assert",
+      "actor": "i",
+      "metric": "quest_status",
+      "equals": 1,
+      "quest": 255096,
+      "label": "The second walk delivers the missing request",
+      "within_ms": 22000
+    },
+    {
+      "action": "assert",
+      "actor": "i",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor i has 1 letters",
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor p has 1 letters",
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor w has 1 letters",
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "v",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "label": "Visitor v has 0 letters",
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "d",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "label": "Visitor d has 0 letters",
+      "item": 355134
+    },
+    {
+      "action": "teleport",
+      "actor": "i",
+      "map": 0,
+      "x": -8364.71,
+      "y": 230.885,
+      "z": 156.99,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "i",
+      "quest": 255096,
+      "entry": 29611,
+      "reward": 0
+    },
+    {
+      "action": "assert",
+      "actor": "i",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 4000,
+      "label": "Visitor i delivers the request to Varian after the retry",
+      "quest": 255096
+    },
+    {
+      "action": "assert",
+      "actor": "i",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 4000,
+      "label": "Visitor i has 0 letters",
+      "item": 355134
+    }
+  ]
+}

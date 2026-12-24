@@ -1,0 +1,377 @@
+{
+  "schema": 1,
+  "name": "Stromgarde smith and Worldforged pickups",
+  "contract": "Both smith phases are within reach from the clear aisle. Verify his reply, quest credit and all four Worldforged loot windows from the walking surface.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -1643.27,
+    "y": -1659.31,
+    "z": 69.676,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 54
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The smith trains at the furnace",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "entry": 255347,
+      "within_ms": 5200
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 255090
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 255090,
+      "choice": 0
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 255091,
+      "complete": false
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1643.27,
+      "y": -1659.31,
+      "z": 69.676,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255416 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255416
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 255416
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Single conversation option from 255416",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Recorded reply 58513 exists",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 58513
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255091 objective 3 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 255091,
+      "index": 3
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1549.12,
+      "y": -1659.6,
+      "z": 73.483,
+      "o": 2.321
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "95839 at corrected origin",
+      "metric": "spawn_distance",
+      "spawn_type": "gameobject",
+      "guid": 6941170,
+      "x": -1550.587,
+      "y": -1658.026,
+      "z": 74.097,
+      "max": 0.02
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95839
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Can open 95839",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Shows loot for 95839",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1574.65,
+      "y": -1910.25,
+      "z": 47.338,
+      "o": 1.5708
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "95840 at corrected origin",
+      "metric": "spawn_distance",
+      "spawn_type": "gameobject",
+      "guid": 6940218,
+      "x": -1574.65,
+      "y": -1907.825,
+      "z": 48.63,
+      "max": 0.02
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95840
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Can open 95840",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Shows loot for 95840",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1694.44,
+      "y": -1839.44,
+      "z": 81.658,
+      "o": 0.7854
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "95844 at corrected origin",
+      "metric": "spawn_distance",
+      "spawn_type": "gameobject",
+      "guid": 6940779,
+      "x": -1693,
+      "y": -1838,
+      "z": 81.857,
+      "max": 0.02
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95844
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Can open 95844",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Shows loot for 95844",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1595.37,
+      "y": -1833.83,
+      "z": 68.466,
+      "o": 3.6091
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "95838 at corrected origin",
+      "metric": "spawn_distance",
+      "spawn_type": "gameobject",
+      "guid": 6941171,
+      "x": -1596.602,
+      "y": -1834.452,
+      "z": 69.321,
+      "max": 0.02
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95838
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Can open 95838",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Shows loot for 95838",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}

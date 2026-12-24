@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "name": "An unfriendly destination",
+  "contract": "The shipwreck cannot send a Horde character to a hostile historian.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -10374.58,
+    "y": 2193.88,
+    "z": 20.27,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 8,
+      "class": 1,
+      "level": 24
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -9780.66,
+      "y": 1818.06,
+      "z": -7.61,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 17009
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 17009,
+      "choice": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 157017",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 157017
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 17010 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 17010
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 157017
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p",
+      "entry": 96005
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 157017",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 157017
+    }
+  ]
+}

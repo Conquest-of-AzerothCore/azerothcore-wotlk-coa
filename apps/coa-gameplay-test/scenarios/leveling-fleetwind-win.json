@@ -1,0 +1,410 @@
+{
+  "schema": 1,
+  "name": "The Felwood Sprint, from the roadside to the bridge",
+  "contract": "A Horde runner sees the private race. A group member on the same bridge sees no personal actors. The owner crosses the line, waits for Fleetwind and claims only the two CoA rewards.",
+  "timeout_ms": 150000,
+  "location": {
+    "map": 1,
+    "x": 4133.294,
+    "y": -968.471,
+    "z": 277.781,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 52
+    },
+    {
+      "id": "w",
+      "race": 2,
+      "class": 1,
+      "level": 52
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_phase",
+      "actor": "w",
+      "value": 1
+    },
+    {
+      "action": "group",
+      "actor": "p",
+      "target": "w"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 775155 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 775155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Fleetwind stands beside the road before acceptance",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 1800,
+      "entry": 764717
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Fleetwind uses the native Tauren model",
+      "metric": "nearby_creature_display",
+      "equals": 21139,
+      "within_ms": 2500,
+      "entry": 764717
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Fleetwind is friendly",
+      "metric": "nearby_creature_can_attack",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 764717
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 1,
+      "x": 4248.019,
+      "y": -874.386,
+      "z": 284.566,
+      "o": 0.715585
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "label": "Crossing without accepting does nothing",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 1500,
+      "quest": 775155
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "entry": 764717,
+      "quest": 775155,
+      "label": "Accept the sprint at the roadside"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Personal race is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 1500,
+      "quest": 775155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The race is visible in the native log and starts with no credit",
+      "metric": "quest_log_client_count",
+      "equals": 0,
+      "within_ms": 1800,
+      "quest": 775155,
+      "index": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The home actor gives way to the running copy for the racer",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 1800,
+      "entry": 764717
+    },
+    {
+      "action": "wait",
+      "ms": 4650
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4196.58,
+      "y": -917.8,
+      "z": 283.168,
+      "o": 0.715585
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Only the running Fleetwind occupies the middle of the course",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2200,
+      "entry": 764717
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The runner sees Fleetwind on the road",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 1800,
+      "entry": 764717
+    },
+    {
+      "action": "wait",
+      "ms": 3950
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4243.642,
+      "y": -876.972,
+      "z": 283.924,
+      "o": 0.715585
+    },
+    {
+      "action": "wait",
+      "ms": 950
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The chequered finish appears for the runner",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 1800,
+      "entry": 765131
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "label": "The finish is private even within the party",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 1800,
+      "entry": 765131
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The checkered model marks the bridge",
+      "metric": "nearby_creature_display",
+      "equals": 411146,
+      "within_ms": 2500,
+      "entry": 765131
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The banner requires no interaction",
+      "metric": "nearby_creature_selectable",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 765131
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "label": "The accompanying player cannot see the runner copy",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 1800,
+      "entry": 764717
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The road immediately short of the line cannot give credit",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 1500,
+      "quest": 775155
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4248.019,
+      "y": -874.386,
+      "z": 284.566,
+      "o": 0.715585
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crossing the wooden bridge before Fleetwind wins",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 3000,
+      "quest": 775155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "One personal victory in the native quest log",
+      "metric": "quest_log_client_count",
+      "equals": 1,
+      "within_ms": 1800,
+      "quest": 775155,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "label": "No party credit for a bystander",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 1500,
+      "quest": 775155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The winner can inspect the CoA rewards before hand-in",
+      "metric": "quest_rewarded",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 775155
+    },
+    {
+      "action": "wait",
+      "ms": 7100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Winning before the deadline survives the runner crossing",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 1500,
+      "quest": 775155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The temporary finish disappears after the race",
+      "metric": "nearby_creature_count",
+      "equals": 0,
+      "within_ms": 4300,
+      "entry": 765131
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Fleetwind remains to offer the reward",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 1800,
+      "entry": 764717
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 775155 in at 764717",
+      "quest": 775155,
+      "reward": 0,
+      "entry": 764717
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 775155 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 775155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 775155 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 775155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 1397885",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 1397885
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 200 of item 375250",
+      "metric": "item_count",
+      "equals": 200,
+      "within_ms": 2500,
+      "item": 375250
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 200090",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 200090
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The Jaedenar chain is untouched",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 5157
+    }
+  ]
+}
