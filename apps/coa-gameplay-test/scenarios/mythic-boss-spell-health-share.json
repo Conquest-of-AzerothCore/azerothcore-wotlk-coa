@@ -96,8 +96,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -130,15 +130,15 @@
     },
     {
       "action": "assert",
-      "label": "zumrah: 2090114 takes 40% of maximum health",
+      "label": "zumrah: 2090114 takes 40% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 7271,
       "target": "dps",
       "spell": 2090114,
-      "metric": "spell_damage_max",
-      "min": 200000,
-      "max": 400000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 319999,
+      "max": 320001,
+      "within_ms": 5000,
+      "caster": "zumrah"
     },
     {
       "action": "attack_nearby",
@@ -163,8 +163,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -197,15 +197,15 @@
     },
     {
       "action": "assert",
-      "label": "velratha: 2102544 takes 35% of maximum health",
+      "label": "velratha: 2102544 takes 35% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 7795,
       "target": "dps",
       "spell": 2102544,
-      "metric": "spell_damage_max",
-      "min": 175000,
-      "max": 350000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "velratha"
     },
     {
       "action": "attack_nearby",
@@ -230,8 +230,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -264,15 +264,15 @@
     },
     {
       "action": "assert",
-      "label": "fallout: 2102617 takes 35% of maximum health",
+      "label": "fallout: 2102617 takes 35% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 7079,
       "target": "dps",
       "spell": 2102617,
-      "metric": "spell_damage_max",
-      "min": 175000,
-      "max": 350000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "fallout"
     },
     {
       "action": "attack_nearby",
@@ -297,8 +297,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -351,15 +351,15 @@
     },
     {
       "action": "assert",
-      "label": "forresten: 49048 takes 40% of maximum health",
+      "label": "forresten: 49048 takes 40% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 10558,
       "target": "dps",
       "spell": 49048,
-      "metric": "spell_damage_max",
-      "min": 200000,
-      "max": 400000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 319999,
+      "max": 320001,
+      "within_ms": 5000,
+      "caster": "forresten"
     },
     {
       "action": "cast",
@@ -403,8 +403,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -457,15 +457,15 @@
     },
     {
       "action": "assert",
-      "label": "rivendare: 17393 takes 45% of maximum health",
+      "label": "rivendare: 17393 takes 45% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 10440,
       "target": "dps",
       "spell": 17393,
-      "metric": "spell_damage_max",
-      "min": 225000,
-      "max": 450000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 359999,
+      "max": 360001,
+      "within_ms": 5000,
+      "caster": "rivendare"
     },
     {
       "action": "cast",
@@ -509,8 +509,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -563,15 +563,15 @@
     },
     {
       "action": "assert",
-      "label": "tortheldrin: 2100050 takes 45% of maximum health",
+      "label": "tortheldrin: 2100050 takes 45% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 11486,
       "target": "dps",
       "spell": 2100050,
-      "metric": "spell_damage_max",
-      "min": 225000,
-      "max": 450000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 359999,
+      "max": 360001,
+      "within_ms": 5000,
+      "caster": "tortheldrin"
     },
     {
       "action": "cast",
@@ -615,8 +615,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -669,15 +669,15 @@
     },
     {
       "action": "assert",
-      "label": "zevrim: 2100059 takes 40% of maximum health",
+      "label": "zevrim: 2100059 takes 40% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 11490,
       "target": "dps",
       "spell": 2100059,
-      "metric": "spell_damage_max",
-      "min": 200000,
-      "max": 400000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 319999,
+      "max": 320001,
+      "within_ms": 5000,
+      "caster": "zevrim"
     },
     {
       "action": "cast",

@@ -95,8 +95,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -123,8 +123,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -141,21 +141,21 @@
     },
     {
       "action": "assert",
-      "label": "electrocutioner: 2102791 takes 25% of maximum health, up to 30% with its own stacking debuffs",
+      "label": "electrocutioner: 2102791 takes 25% of their own maximum health, up to 30% with its own stacking debuffs",
       "actor": "dps",
-      "caster_entry": 6235,
       "target": "dps",
       "spell": 2102791,
-      "metric": "spell_damage_max",
-      "min": 125000,
-      "max": 300000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 199999,
+      "max": 240001,
+      "within_ms": 5000,
+      "caster": "electrocutioner"
     },
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -172,21 +172,21 @@
     },
     {
       "action": "assert",
-      "label": "electrocutioner: 380505 takes 25% of maximum health, up to 30% with its own stacking debuffs",
+      "label": "electrocutioner: 380505 takes 25% of their own maximum health, up to 30% with its own stacking debuffs",
       "actor": "dps",
-      "caster_entry": 6235,
       "target": "dps",
       "spell": 380505,
-      "metric": "spell_damage_max",
-      "min": 125000,
-      "max": 300000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 199999,
+      "max": 240001,
+      "within_ms": 5000,
+      "caster": "electrocutioner"
     },
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -203,15 +203,15 @@
     },
     {
       "action": "assert",
-      "label": "electrocutioner: 380502 takes 25% of maximum health, up to 30% with its own stacking debuffs",
+      "label": "electrocutioner: 380502 takes 25% of their own maximum health, up to 30% with its own stacking debuffs",
       "actor": "dps",
-      "caster_entry": 6235,
       "target": "dps",
       "spell": 380502,
-      "metric": "spell_damage_max",
-      "min": 125000,
-      "max": 300000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 199999,
+      "max": 240001,
+      "within_ms": 5000,
+      "caster": "electrocutioner"
     },
     {
       "action": "attack_nearby",

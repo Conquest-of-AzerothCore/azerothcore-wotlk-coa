@@ -95,8 +95,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -107,8 +107,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -135,8 +135,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -153,15 +153,15 @@
     },
     {
       "action": "assert",
-      "label": "razorclaw: 2102653 takes 40% of maximum health",
+      "label": "razorclaw: 2102653 takes 40% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 3886,
       "target": "dps",
       "spell": 2102653,
-      "metric": "spell_damage_max",
-      "min": 200000,
-      "max": 400000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 319999,
+      "max": 320001,
+      "within_ms": 5000,
+      "caster": "razorclaw"
     },
     {
       "action": "attack_nearby",
@@ -186,8 +186,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -214,8 +214,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -232,15 +232,15 @@
     },
     {
       "action": "assert",
-      "label": "fairbanks: 2100702 takes 35% of maximum health",
+      "label": "fairbanks: 2100702 takes 35% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 4542,
       "target": "dps",
       "spell": 2100702,
-      "metric": "spell_damage_max",
-      "min": 175000,
-      "max": 350000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "fairbanks"
     },
     {
       "action": "attack_nearby",
@@ -265,8 +265,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -293,8 +293,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -311,15 +311,15 @@
     },
     {
       "action": "assert",
-      "label": "voone: 385035 takes 35% of maximum health",
+      "label": "voone: 385035 takes 35% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 9237,
       "target": "dps",
       "spell": 385035,
-      "metric": "spell_damage_max",
-      "min": 175000,
-      "max": 350000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "voone"
     },
     {
       "action": "attack_nearby",
@@ -344,8 +344,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -372,8 +372,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -390,15 +390,15 @@
     },
     {
       "action": "assert",
-      "label": "serpentis: 2102617 takes 35% of maximum health",
+      "label": "serpentis: 2102617 takes 35% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 3673,
       "target": "dps",
       "spell": 2102617,
-      "metric": "spell_damage_max",
-      "min": 175000,
-      "max": 350000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "serpentis"
     },
     {
       "action": "attack_nearby",
@@ -423,8 +423,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -451,8 +451,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -469,21 +469,21 @@
     },
     {
       "action": "assert",
-      "label": "illyanna: 22940 takes 35% of maximum health",
+      "label": "illyanna: 22940 takes 35% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 11488,
       "target": "dps",
       "spell": 22940,
-      "metric": "spell_damage_max",
-      "min": 175000,
-      "max": 350000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "illyanna"
     },
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -500,15 +500,15 @@
     },
     {
       "action": "assert",
-      "label": "illyanna: 2100050 takes 35% of maximum health",
+      "label": "illyanna: 2100050 takes 35% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 11488,
       "target": "dps",
       "spell": 2100050,
-      "metric": "spell_damage_max",
-      "min": 175000,
-      "max": 350000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "illyanna"
     },
     {
       "action": "attack_nearby",
@@ -533,8 +533,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -561,8 +561,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -579,15 +579,15 @@
     },
     {
       "action": "assert",
-      "label": "balnazzar: 17399 takes 35% of maximum health",
+      "label": "balnazzar: 17399 takes 35% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 10813,
       "target": "dps",
       "spell": 17399,
-      "metric": "spell_damage_max",
-      "min": 175000,
-      "max": 350000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "balnazzar"
     },
     {
       "action": "attack_nearby",
@@ -612,8 +612,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -640,8 +640,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -658,15 +658,15 @@
     },
     {
       "action": "assert",
-      "label": "landslide: 2100734 takes 35% of maximum health",
+      "label": "landslide: 2100734 takes 35% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 12203,
       "target": "dps",
       "spell": 2100734,
-      "metric": "spell_damage_max",
-      "min": 175000,
-      "max": 350000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "landslide"
     },
     {
       "action": "attack_nearby",
@@ -691,8 +691,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -719,8 +719,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -737,15 +737,15 @@
     },
     {
       "action": "assert",
-      "label": "grimlok: 377712 takes 35% of maximum health",
+      "label": "grimlok: 377712 takes 35% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 4854,
       "target": "dps",
       "spell": 377712,
-      "metric": "spell_damage_max",
-      "min": 175000,
-      "max": 350000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "grimlok"
     },
     {
       "action": "attack_nearby",
@@ -770,8 +770,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -798,8 +798,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -816,15 +816,15 @@
     },
     {
       "action": "assert",
-      "label": "velratha: 2090114 takes 30% of maximum health",
+      "label": "velratha: 2090114 takes 30% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 7795,
       "target": "dps",
       "spell": 2090114,
-      "metric": "spell_damage_max",
-      "min": 150000,
-      "max": 300000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 239999,
+      "max": 240001,
+      "within_ms": 5000,
+      "caster": "velratha"
     },
     {
       "action": "attack_nearby",
@@ -849,8 +849,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -877,8 +877,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -895,15 +895,15 @@
     },
     {
       "action": "assert",
-      "label": "roccor: 383148 takes 35% of maximum health",
+      "label": "roccor: 383148 takes 35% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 9025,
       "target": "dps",
       "spell": 383148,
-      "metric": "spell_damage_max",
-      "min": 175000,
-      "max": 350000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "roccor"
     },
     {
       "action": "attack_nearby",
@@ -928,8 +928,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -967,8 +967,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -994,15 +994,15 @@
     },
     {
       "action": "assert",
-      "label": "agathelos: 377705 takes 40% of maximum health",
+      "label": "agathelos: 377705 takes 40% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 4422,
       "target": "dps",
       "spell": 377705,
-      "metric": "spell_damage_max",
-      "min": 200000,
-      "max": 400000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 319999,
+      "max": 320001,
+      "within_ms": 5000,
+      "caster": "agathelos"
     },
     {
       "action": "cast",
@@ -1046,8 +1046,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -1085,8 +1085,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -1112,15 +1112,15 @@
     },
     {
       "action": "assert",
-      "label": "ghamoora: 2102619 takes 40% of maximum health",
+      "label": "ghamoora: 2102619 takes 40% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 4887,
       "target": "dps",
       "spell": 2102619,
-      "metric": "spell_damage_max",
-      "min": 200000,
-      "max": 400000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 319999,
+      "max": 320001,
+      "within_ms": 5000,
+      "caster": "ghamoora"
     },
     {
       "action": "cast",
@@ -1164,8 +1164,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -1203,8 +1203,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -1230,15 +1230,15 @@
     },
     {
       "action": "assert",
-      "label": "barthilas: 380307 takes 40% of maximum health",
+      "label": "barthilas: 380307 takes 40% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 10435,
       "target": "dps",
       "spell": 380307,
-      "metric": "spell_damage_max",
-      "min": 200000,
-      "max": 400000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 319999,
+      "max": 320001,
+      "within_ms": 5000,
+      "caster": "barthilas"
     },
     {
       "action": "cast",
@@ -1282,8 +1282,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -1321,8 +1321,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -1348,15 +1348,15 @@
     },
     {
       "action": "assert",
-      "label": "pummeler: 380307 takes 40% of maximum health",
+      "label": "pummeler: 380307 takes 40% of their own maximum health",
       "actor": "dps",
-      "caster_entry": 6229,
       "target": "dps",
       "spell": 380307,
-      "metric": "spell_damage_max",
-      "min": 200000,
-      "max": 400000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 319999,
+      "max": 320001,
+      "within_ms": 5000,
+      "caster": "pummeler"
     },
     {
       "action": "cast",

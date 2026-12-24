@@ -40,7 +40,8 @@
     },
     {
       "action": "console",
-      "command": "mythic week 39"
+      "command": "mythic week 39",
+      "restore": "mythic week"
     },
     {
       "action": "wait",

@@ -95,8 +95,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "summon",
@@ -134,8 +134,8 @@
     {
       "action": "set_health",
       "actor": "dps",
-      "value": 1000000,
-      "maximum": 1000000
+      "value": 800000,
+      "maximum": 800000
     },
     {
       "action": "set_health",
@@ -161,15 +161,15 @@
     },
     {
       "action": "assert",
-      "label": "rattlegore: 16727 takes 40% of maximum health, up to 52% with the 30% physical debuff of his room",
+      "label": "rattlegore: 16727 takes 40% of their own maximum health, up to 52% with the 30% physical debuff of his room",
       "actor": "dps",
-      "caster_entry": 11622,
       "target": "dps",
       "spell": 16727,
-      "metric": "spell_damage_max",
-      "min": 200000,
-      "max": 520000,
-      "within_ms": 5000
+      "metric": "spell_damage_with_resist_total",
+      "min": 319999,
+      "max": 416001,
+      "within_ms": 5000,
+      "caster": "rattlegore"
     },
     {
       "action": "cast",
