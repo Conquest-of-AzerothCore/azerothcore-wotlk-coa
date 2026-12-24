@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "name": "Zul'Farrak: Chief Ukorz Sandscalp and Ruuzlu cleave their current target, not a player behind them (#16724)",
+  "contract": [
+    "Report #16724: Ukorz (7267) and Ruuzlu (7797) cleave players who stand behind them. Their Ascension kit rows cast",
+    "Cleave (384916) at a random player on the threat list. In live CoA combat logs from 2026-08-11 and 2026-08-14 all 23",
+    "of these casts were at the boss's current target. SpellDifficulty 308 turns 384916 into 15496 on Normal, a cone in",
+    "front of the caster. One player holds the threat, a second player on the threat list stands 3 yards behind. In 45",
+    "seconds each boss casts Cleave at least five times. The tank is hit and the player behind never. Ukorz's own Hate to",
+    "Zero (11838) wipes the threat of the player he hits, so it is removed first to keep one current target.",
+    "Heroic and Mythic use a Cleave that also jumps to a second target within 10 yards; this scenario covers Normal."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 1,
+    "x": -6801.0,
+    "y": -2890.0,
+    "z": 8.9
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 50,
+      "allow_regeneration": false,
+      "security": 3
+    },
+    {
+      "id": "behind",
+      "race": 1,
+      "class": 1,
+      "level": 50,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "behind"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 209,
+      "x": 1883.82,
+      "y": 1200.83,
+      "z": 8.87,
+      "o": 1.32,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "teleport",
+      "actor": "behind",
+      "map": 209,
+      "x": 1883.82,
+      "y": 1200.83,
+      "z": 8.87,
+      "o": 1.32,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "behind",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "behind",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 7267,
+      "distance": 4,
+      "unowned": true,
+      "as": "ukorz"
+    },
+    {
+      "action": "select_nearby",
+      "actor": "tank",
+      "entry": 7267,
+      "radius": 60
+    },
+    {
+      "action": "command",
+      "label": "Remove Hate to Zero, so the tank keeps the threat",
+      "actor": "tank",
+      "command": ".unaura 11838"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The tank takes the threat of Ukorz",
+      "actor": "tank",
+      "entry": 7267,
+      "damage_pct": 20
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "behind",
+      "entry": 7267,
+      "radius": 60
+    },
+    {
+      "action": "relocate",
+      "label": "The second player stands behind Ukorz",
+      "actor": "behind",
+      "dx": 3
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The second player is on the threat list of Ukorz",
+      "actor": "behind",
+      "entry": 7267,
+      "damage_pct": 1
+    },
+    {
+      "action": "wait",
+      "ms": 45000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the tank still holds Ukorz",
+      "actor": "ukorz",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the second player is on the threat list of Ukorz",
+      "actor": "ukorz",
+      "metric": "threat",
+      "target": "behind",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the second player is still behind Ukorz, in melee range",
+      "actor": "behind",
+      "metric": "nearest_creature_distance",
+      "entry": 7267,
+      "min": 0,
+      "max": 8
+    },
+    {
+      "action": "assert",
+      "label": "Ukorz casts Cleave",
+      "actor": "ukorz",
+      "metric": "spell_cast_count",
+      "spell": 15496,
+      "min": 5
+    },
+    {
+      "action": "assert",
+      "label": "The tank takes the Cleaves of Ukorz",
+      "actor": "tank",
+      "metric": "spell_damage_count",
+      "spell": 15496,
+      "caster": "ukorz",
+      "target": "tank",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "No Cleave of Ukorz hits the player behind",
+      "actor": "behind",
+      "metric": "spell_damage_count",
+      "spell": 15496,
+      "caster": "ukorz",
+      "target": "behind",
+      "equals": 0
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 7267,
+      "kill": true
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 7797,
+      "distance": 4,
+      "unowned": true,
+      "as": "ruuzlu"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The tank takes the threat of Ruuzlu",
+      "actor": "tank",
+      "entry": 7797,
+      "damage_pct": 30
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "behind",
+      "entry": 7797,
+      "radius": 60
+    },
+    {
+      "action": "relocate",
+      "label": "The second player stands behind Ruuzlu",
+      "actor": "behind",
+      "dx": 3
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The second player is on the threat list of Ruuzlu",
+      "actor": "behind",
+      "entry": 7797,
+      "damage_pct": 1
+    },
+    {
+      "action": "wait",
+      "ms": 45000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the tank still holds Ruuzlu",
+      "actor": "ruuzlu",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the second player is on the threat list of Ruuzlu",
+      "actor": "ruuzlu",
+      "metric": "threat",
+      "target": "behind",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the second player is still behind Ruuzlu, in melee range",
+      "actor": "behind",
+      "metric": "nearest_creature_distance",
+      "entry": 7797,
+      "min": 0,
+      "max": 8
+    },
+    {
+      "action": "assert",
+      "label": "Ruuzlu casts Cleave",
+      "actor": "ruuzlu",
+      "metric": "spell_cast_count",
+      "spell": 15496,
+      "min": 5
+    },
+    {
+      "action": "assert",
+      "label": "The tank takes the Cleaves of Ruuzlu",
+      "actor": "tank",
+      "metric": "spell_damage_count",
+      "spell": 15496,
+      "caster": "ruuzlu",
+      "target": "tank",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "No Cleave of Ruuzlu hits the player behind",
+      "actor": "behind",
+      "metric": "spell_damage_count",
+      "spell": 15496,
+      "caster": "ruuzlu",
+      "target": "behind",
+      "equals": 0
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 7797,
+      "kill": true
+    }
+  ]
+}
