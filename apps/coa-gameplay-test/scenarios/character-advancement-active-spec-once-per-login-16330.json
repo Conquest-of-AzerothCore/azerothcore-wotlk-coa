@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "name": "A map change does not announce the active specialization again (#16330)",
+  "contract": [
+    "#16330: gear swapped by itself whenever the player changed map. Every SMSG 0x0725 (u32 active spec, u32 spec",
+    "count) makes the client equip the equipment set linked to that specialization, also when the specialization is",
+    "unchanged, and the server sent it after every map change. The client keeps its Character Advancement record",
+    "across map changes, so it needs 0x0725 once per login. Expected: the first active mover (CMSG 0x026A) after",
+    "login brings one 0x0725 and one 0x0726 (known entries). After a move to another map the next active mover",
+    "brings only another 0x0726. A CoA class, a stock class and a second move back are covered."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "guardian", "race": 1, "class": 18, "level": 20 },
+    { "id": "warrior", "race": 1, "class": 1, "level": 20 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login settle", "ms": 1000 },
+    {"action": "client_packet", "label": "The guardian's client sets its active mover", "actor": "guardian", "opcode": 618, "fields": [{"actor_guid": "guardian"}], "early": false, "consumed": false},
+    {"action": "assert", "label": "The guardian has one active specialization packet after login", "actor": "guardian", "metric": "server_packets", "opcode": 1829, "equals": 1},
+    {"action": "assert", "label": "and 1 known-entries lists or more", "actor": "guardian", "metric": "server_packets", "opcode": 1830, "min": 1},
+    {"action": "client_packet", "label": "The warrior's client sets its active mover", "actor": "warrior", "opcode": 618, "fields": [{"actor_guid": "warrior"}], "early": false, "consumed": false},
+    {"action": "assert", "label": "The warrior has one active specialization packet after login", "actor": "warrior", "metric": "server_packets", "opcode": 1829, "equals": 1},
+    {"action": "assert", "label": "and 1 known-entries lists or more", "actor": "warrior", "metric": "server_packets", "opcode": 1830, "min": 1},
+    {"action": "teleport", "label": "Move the guardian to map 1", "actor": "guardian", "map": 1, "x": 2389.03, "y": -6608.37, "z": 125.192, "o": 0},
+    {"action": "teleport", "label": "Move the warrior to map 1", "actor": "warrior", "map": 1, "x": 2389.03, "y": -6608.37, "z": 125.192, "o": 0},
+    {"action": "wait", "label": "Let the map change settle", "ms": 3000},
+    {"action": "client_packet", "label": "The guardian's client sets its active mover", "actor": "guardian", "opcode": 618, "fields": [{"actor_guid": "guardian"}], "early": false, "consumed": false},
+    {"action": "assert", "label": "The guardian has one active specialization packet on the other map", "actor": "guardian", "metric": "server_packets", "opcode": 1829, "equals": 1},
+    {"action": "assert", "label": "and 2 known-entries lists or more", "actor": "guardian", "metric": "server_packets", "opcode": 1830, "min": 2},
+    {"action": "client_packet", "label": "The warrior's client sets its active mover", "actor": "warrior", "opcode": 618, "fields": [{"actor_guid": "warrior"}], "early": false, "consumed": false},
+    {"action": "assert", "label": "The warrior has one active specialization packet on the other map", "actor": "warrior", "metric": "server_packets", "opcode": 1829, "equals": 1},
+    {"action": "assert", "label": "and 2 known-entries lists or more", "actor": "warrior", "metric": "server_packets", "opcode": 1830, "min": 2},
+    {"action": "teleport", "label": "Move the guardian to map 0", "actor": "guardian", "map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
+    {"action": "teleport", "label": "Move the warrior to map 0", "actor": "warrior", "map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
+    {"action": "wait", "label": "Let the map change settle", "ms": 3000},
+    {"action": "client_packet", "label": "The guardian's client sets its active mover", "actor": "guardian", "opcode": 618, "fields": [{"actor_guid": "guardian"}], "early": false, "consumed": false},
+    {"action": "assert", "label": "The guardian has one active specialization packet after the way back", "actor": "guardian", "metric": "server_packets", "opcode": 1829, "equals": 1},
+    {"action": "assert", "label": "and 3 known-entries lists or more", "actor": "guardian", "metric": "server_packets", "opcode": 1830, "min": 3},
+    {"action": "client_packet", "label": "The warrior's client sets its active mover", "actor": "warrior", "opcode": 618, "fields": [{"actor_guid": "warrior"}], "early": false, "consumed": false},
+    {"action": "assert", "label": "The warrior has one active specialization packet after the way back", "actor": "warrior", "metric": "server_packets", "opcode": 1829, "equals": 1},
+    {"action": "assert", "label": "and 3 known-entries lists or more", "actor": "warrior", "metric": "server_packets", "opcode": 1830, "min": 3}
+  ]
+}

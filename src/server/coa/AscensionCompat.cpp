@@ -2182,27 +2182,34 @@ public:
     std::lock_guard<std::mutex> lock(_stateLock);
     _advancementPending.insert(player->GetGUID().GetCounter());
     _advancementSent.erase(player->GetGUID().GetCounter());
+    if (player->IsInWorld())
+      _clientActiveSpecs.erase(player->GetGUID().GetCounter());
   }
 
   void OnPlayerActiveMover(Player* player)
   {
+    bool activeSpecNeeded = false;
     {
       std::lock_guard<std::mutex> lock(_stateLock);
       if (!_advancementPending.erase(player->GetGUID().GetCounter()))
         return;
       _advancementSent.insert(player->GetGUID().GetCounter());
+      activeSpecNeeded = _clientActiveSpecs.insert(player->GetGUID().GetCounter()).second;
     }
-    SendCharacterAdvancementState(player);
+    SendCharacterAdvancementState(player, activeSpecNeeded);
   }
 
-  void SendCharacterAdvancementState(Player* player)
+  void SendCharacterAdvancementState(Player* player, bool activeSpecNeeded = true)
   {
-    WorldPacket packet(SMSG_CHARACTER_ADVANCEMENT_ACTIVE_SPEC, sizeof(uint32) * 2);
     bool const wildcard = AscensionWildcard::IsWildcardHero(player);
-    packet << (wildcard ? AscensionWildcard::ActiveSpec(player) : ActiveSlot(player))
-           << uint32(wildcard || IsAscensionCustomClass(player) || AscensionFreepick::HasFreepickBuild(player) ?
-        AscensionWildcard::SPECIALIZATION_COUNT : 1);
-    player->GetSession()->SendPacket(&packet);
+    if (activeSpecNeeded)
+    {
+      WorldPacket packet(SMSG_CHARACTER_ADVANCEMENT_ACTIVE_SPEC, sizeof(uint32) * 2);
+      packet << (wildcard ? AscensionWildcard::ActiveSpec(player) : ActiveSlot(player))
+             << uint32(wildcard || IsAscensionCustomClass(player) || AscensionFreepick::HasFreepickBuild(player) ?
+          AscensionWildcard::SPECIALIZATION_COUNT : 1);
+      player->GetSession()->SendPacket(&packet);
+    }
 
     uint32 const sent = SendKnownTalentEntries(player);
     if (wildcard)
@@ -3741,7 +3748,10 @@ public:
         {
             std::lock_guard<std::mutex> lock(_stateLock);
             if (!_advancementSent.count(player->GetGUID().GetCounter()))
+            {
+                _clientActiveSpecs.erase(player->GetGUID().GetCounter());
                 return;
+            }
         }
         WorldPacket packet(SMSG_CHARACTER_ADVANCEMENT_ACTIVE_SPEC, sizeof(uint32) * 2);
         packet << ActiveSlot(player) << uint32(AscensionWildcard::SPECIALIZATION_COUNT);
@@ -3841,6 +3851,7 @@ public:
     _proficiencySynchronizations.erase(player->GetGUID().GetCounter());
     _advancementPending.erase(player->GetGUID().GetCounter());
     _advancementSent.erase(player->GetGUID().GetCounter());
+    _clientActiveSpecs.erase(player->GetGUID().GetCounter());
     _unclaimedRankGains.erase(player->GetGUID().GetCounter());
     if (ReceivesClientRequests(player))
       _pendingTalentRequests.erase(player->GetSession()->GetAccountId());
@@ -4160,6 +4171,7 @@ private:
   std::unordered_set<uint32> _proficiencySynchronizations;
   std::unordered_set<uint32> _advancementPending;
   std::unordered_set<uint32> _advancementSent;
+  std::unordered_set<uint32> _clientActiveSpecs;
   std::unordered_map<uint32, std::unordered_set<uint32>> _unclaimedRankGains;
   struct TalentRequest
   {
