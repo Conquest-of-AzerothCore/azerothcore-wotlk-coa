@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "name": "Frostmane Novice attacks an Alliance player on sight (#16731)",
+  "contract": "#16731: the Frostmane Novice 946 of Coldridge Valley kept the passive faction 7 while its neighbours Frostmane Troll Whelp 706 and Grik'nir the Cold 808 use the hostile faction 14. Expected: the novice spawn 1497 attacks a level 4 dwarf who walks past, without being attacked first.",
+  "timeout_ms": 45000,
+  "location": {"map": 0, "x": -6581.86, "y": 319.8, "z": 387.0, "o": 0},
+  "players": [
+    {"id": "dwarf", "race": 3, "class": 1, "level": 4}
+  ],
+  "steps": [
+    {"action": "set_phase", "actor": "dwarf", "value": 1},
+    {"action": "teleport_to_spawn", "actor": "dwarf", "guid": 1497},
+    {"action": "bind_nearby", "actor": "dwarf", "as": "novice", "entry": 946, "radius": 5},
+    {"label": "let the 5 second spawn grace period pass", "action": "wait", "ms": 7000},
+    {"label": "the dwarf walks past the novice", "action": "relocate", "actor": "dwarf", "dx": 1},
+    {"label": "DISCRIMINATING: the novice attacks the dwarf unprovoked", "action": "assert", "actor": "novice",
+     "metric": "victim", "target": "dwarf", "equals": 1, "within_ms": 8000}
+  ]
+}
