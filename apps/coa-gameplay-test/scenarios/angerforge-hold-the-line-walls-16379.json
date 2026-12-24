@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "name": "General Angerforge's Hold the Line keeps players inside the room (#16379, #16717)",
+  "contract": "#16379, #16717: Mythic General Angerforge (9033) lined players up 5 yards in front of him without checking for walls, so a pull next to a wall put them inside it (x 647.39 here). His room's west wall is less than 5 yards from his spawn point; a second General is held in place there, facing it. The player starts at x 650.9 between him and that wall; the pull must move the player and stop on the room's side of the wall. The stun that comes with the pull is not asserted: it was not observed in every run, for a reason not established. Needs CoA.Mythic.ExtraAbilities.Enable = 1 (environment AC_CO_A_MYTHIC_EXTRA_ABILITIES_ENABLE=1).",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "hero",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 230,
+      "x": 650.9,
+      "y": 21.37,
+      "z": -59.9,
+      "o": 3.1416
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the dungeon is Mythic",
+      "actor": "hero",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "set_phase",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "hero",
+      "entry": 9033,
+      "as": "spawned",
+      "radius": 20
+    },
+    {
+      "action": "select",
+      "actor": "hero",
+      "target": "spawned"
+    },
+    {
+      "action": "command",
+      "actor": "hero",
+      "command": ".die"
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 9033,
+      "as": "angerforge",
+      "distance": 1.49
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_aura",
+      "actor": "hero",
+      "target": "angerforge",
+      "spell": 42716,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the General faces the wall",
+      "actor": "angerforge",
+      "metric": "position_o",
+      "min": 3.0,
+      "max": 3.3
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a wall stands less than 5 yards in front of the General",
+      "actor": "hero",
+      "metric": "point_line_of_sight",
+      "x": 647.39,
+      "y": 21.37,
+      "z": -57.9,
+      "equals": 0
+    },
+    {
+      "action": "attack",
+      "actor": "hero",
+      "target": "angerforge"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: General Angerforge is in combat",
+      "actor": "angerforge",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Hold the Line moves the player and stops at the wall",
+      "actor": "hero",
+      "metric": "position_x",
+      "min": 651.2,
+      "max": 652.39,
+      "within_ms": 25000
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "The player stays on the room's side of the wall",
+      "actor": "hero",
+      "metric": "position_x",
+      "min": 651.2,
+      "max": 652.39
+    },
+    {
+      "action": "assert",
+      "label": "The player still sees the General's place in the room",
+      "actor": "hero",
+      "metric": "point_line_of_sight",
+      "x": 652.39,
+      "y": 21.37,
+      "z": -57.9,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The player stands on the floor",
+      "actor": "hero",
+      "metric": "position_z",
+      "min": -61,
+      "max": -58
+    }
+  ]
+}

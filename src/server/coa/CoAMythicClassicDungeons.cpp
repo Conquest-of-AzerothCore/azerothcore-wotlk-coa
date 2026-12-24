@@ -6988,11 +6988,8 @@ namespace
         for (std::size_t i = 0; i < players.size(); ++i)
         {
             float const offset = (float(i) - (count - 1.0f) / 2.0f) * 2.5f;
-            Position pos(boss->GetPositionX() + std::cos(facing) * 5.0f
-                + std::cos(facing + float(M_PI) / 2.0f) * offset,
-                boss->GetPositionY() + std::sin(facing) * 5.0f + std::sin(facing + float(M_PI) / 2.0f) * offset,
-                    boss->GetPositionZ());
-            pos = OnGround(boss, pos);
+            Position const pos = OnGround(boss,
+                boss->GetFirstCollisionPosition(std::hypot(5.0f, offset), std::atan2(offset, 5.0f)));
             players[i]->NearTeleportTo(pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ() + 0.5f,
                 facing + float(M_PI));
             CastAura(boss, players[i], SpellLineStun, 3000);
