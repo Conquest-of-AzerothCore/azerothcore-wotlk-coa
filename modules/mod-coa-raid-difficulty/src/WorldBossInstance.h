@@ -21,6 +21,7 @@
 #include "SetisLoot.h"
 #include "UnitScript.h"
 #include "WorldPacket.h"
+#include "WorldBossKill.h"
 
 #include <cmath>
 #include <string>
@@ -75,7 +76,8 @@ namespace coa_world_boss_instance
         draft.SendMailTo(trans, MailReceiver(player), MailSender(MAIL_NORMAL, 0, MAIL_STATIONERY_GM));
     }
 
-    inline void RewardKill(Player* player, InstanceSave* save, std::string const& sender)
+    inline void RewardKill(Player* player, InstanceSave* save, std::string const& sender,
+        CharacterDatabaseTransaction trans = {})
     {
         if (player->HasPendingBind())
             return;
@@ -87,7 +89,9 @@ namespace coa_world_boss_instance
                 return;
         }
 
-        CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
+        bool const ownTransaction = !trans;
+        if (ownTransaction)
+            trans = CharacterDatabase.BeginTransaction();
         GiveOrMail(player, sender, ITEM_RUNE_OF_ASCENSION, RUNES, trans);
         GiveOrMail(player, sender, ITEM_BAZAAR_TOKEN, urand(TOKENS_MIN, TOKENS_MAX), trans);
         GiveOrMail(player, sender, ITEM_TREASURES_OF_AZEROTH, 1, trans);
@@ -99,7 +103,8 @@ namespace coa_world_boss_instance
             player->SendDirectMessage(&data);
             sInstanceSaveMgr->PlayerBindToInstance(player->GetGUID(), save, true, player, trans);
         }
-        CharacterDatabase.CommitTransaction(trans);
+        if (ownTransaction)
+            CharacterDatabase.CommitTransaction(trans);
     }
 
     inline bool IsNormalRaid(Player* player)
@@ -206,9 +211,10 @@ namespace coa_world_boss_instance
             std::string const sender = _config.boss;
             InstanceMap* instance = map->ToInstanceMap();
             InstanceSave* save = instance ? sInstanceSaveMgr->GetInstanceSave(instance->GetInstanceId()) : nullptr;
-            map->DoForAllPlayers([&sender, save](Player* player)
+            WorldBossKill* kill = WorldBossKill::Find(map, boss->GetSpawnId());
+            map->DoForAllPlayers([&sender, save, kill](Player* player)
             {
-                RewardKill(player, save, sender);
+                RewardKill(player, save, sender, kill ? kill->transaction : nullptr);
             });
         }
 

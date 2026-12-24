@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "name": "Ysondre druids open with Curse of Thorns",
+  "contract": [
+    "A single player triggers the first druid summon and is cursed on spawn."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 14887,
+      "distance": 4,
+      "as": "ysondre"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 14887
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "tank",
+      "target": "ysondre",
+      "pct": 74
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Awaken the Sleepers summons a druid",
+      "actor": "tank",
+      "metric": "nearby_creature_count",
+      "entry": 15260,
+      "min": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the druid curses the only raider on spawn",
+      "actor": "tank",
+      "metric": "aura",
+      "spell": 2119428,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "target": "ysondre",
+      "metric": "aura_proc_rate",
+      "spell": 2119428,
+      "type_mask": 4,
+      "min": 47,
+      "max": 53,
+      "label": "Curse of Thorns uses the client 50 percent chance on outgoing melee damage"
+    }
+  ]
+}

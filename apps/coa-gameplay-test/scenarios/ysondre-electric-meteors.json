@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "name": "Ysondre electric meteors",
+  "contract": [
+    "Three stacked players each receive a warning and share all three impacts."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "left",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "right",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "set_health",
+      "actor": "left",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "set_health",
+      "actor": "right",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 14887,
+      "distance": 4,
+      "as": "ysondre"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 14887
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "wait",
+      "ms": 30000
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "DISCRIMINATING: meteor warning on tank",
+      "metric": "aura",
+      "target": "tank",
+      "spell": 2119015,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "DISCRIMINATING: meteor warning on left",
+      "metric": "aura",
+      "target": "left",
+      "spell": 2119015,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "DISCRIMINATING: meteor warning on right",
+      "metric": "aura",
+      "target": "right",
+      "spell": 2119015,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "No premature impact",
+      "metric": "spell_damage_count",
+      "equals": 0,
+      "caster": "ysondre",
+      "target": "tank",
+      "spell": 37841
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "Three overlapping hits",
+      "metric": "spell_damage_count",
+      "equals": 3,
+      "within_ms": 3500,
+      "caster": "ysondre",
+      "target": "tank",
+      "spell": 37841
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "Each impact splits 20000 across three players",
+      "metric": "spell_damage_with_resist_total",
+      "equals": 19998,
+      "caster": "ysondre",
+      "target": "tank",
+      "spell": 37841
+    },
+    {
+      "action": "assert",
+      "actor": "left",
+      "label": "Three overlapping hits for left",
+      "metric": "spell_damage_count",
+      "equals": 3,
+      "within_ms": 3500,
+      "caster": "ysondre",
+      "target": "left",
+      "spell": 37841
+    },
+    {
+      "action": "assert",
+      "actor": "left",
+      "label": "Each impact splits 20000 across three players for left",
+      "metric": "spell_damage_with_resist_total",
+      "equals": 19998,
+      "caster": "ysondre",
+      "target": "left",
+      "spell": 37841
+    },
+    {
+      "action": "assert",
+      "actor": "right",
+      "label": "Three overlapping hits for right",
+      "metric": "spell_damage_count",
+      "equals": 3,
+      "within_ms": 3500,
+      "caster": "ysondre",
+      "target": "right",
+      "spell": 37841
+    },
+    {
+      "action": "assert",
+      "actor": "right",
+      "label": "Each impact splits 20000 across three players for right",
+      "metric": "spell_damage_with_resist_total",
+      "equals": 19998,
+      "caster": "ysondre",
+      "target": "right",
+      "spell": 37841
+    }
+  ]
+}
