@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "name": "Heroic Baron Rivendare earns his achievement",
+  "contract": [
+    "Stratholme Heroic: Baron Rivendare (18496) has no criterion in the client data. The server adds criterion 35696,",
+    "so a Heroic kill earns the achievement and does not earn the Mythic version (18892). A Normal kill earns neither."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "normal",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "heroic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {"action": "wait", "ms": 1000},
+    {"action": "set_health", "actor": "normal", "value": 50000000, "maximum": 50000000},
+    {"action": "set_phase", "label": "normal sees the placed bosses", "actor": "normal", "value": 1},
+    {"action": "teleport", "label": "normal goes to Stratholme", "actor": "normal", "map": 329, "x": 4035.83,
+      "y": -3336.31, "z": 115.14, "ignore_access": true},
+    {"action": "assert", "label": "SETUP: normal is in Stratholme", "actor": "normal", "metric": "map_id",
+      "equals": 329, "within_ms": 15000},
+    {"action": "assert", "label": "SETUP: Stratholme on Normal for normal", "actor": "normal",
+      "metric": "map_difficulty", "equals": 0, "within_ms": 5000},
+    {"action": "wait", "ms": 1500},
+    {"action": "assert", "label": "CONTROL: normal has no Baron Rivendare kill yet", "actor": "normal",
+      "metric": "achievement_criteria_progress", "criteria": 551, "equals": 0},
+    {"action": "attack_nearby", "label": "normal kills Baron Rivendare on Normal", "actor": "normal", "entry": 10440,
+      "kill": true},
+    {"action": "assert", "label": "SETUP: the Normal kill is credited to Stratholme (646)", "actor": "normal",
+      "metric": "achievement_criteria_progress", "criteria": 551, "equals": 1, "within_ms": 3000},
+    {"action": "assert", "label": "DISCRIMINATING: the Normal kill does not earn Heroic Baron Rivendare",
+      "actor": "normal", "metric": "has_achievement", "achievement": 18496, "equals": 0},
+    {"action": "assert", "label": "CONTROL: the Normal kill does not earn Mythic Baron Rivendare", "actor": "normal",
+      "metric": "has_achievement", "achievement": 18892, "equals": 0},
+    {"action": "dungeon_difficulty_packet", "actor": "heroic", "value": 1},
+    {"action": "wait", "ms": 250},
+    {"action": "set_health", "actor": "heroic", "value": 50000000, "maximum": 50000000},
+    {"action": "set_phase", "label": "heroic sees the placed bosses", "actor": "heroic", "value": 1},
+    {"action": "teleport", "label": "heroic goes to Stratholme", "actor": "heroic", "map": 329, "x": 4035.83,
+      "y": -3336.31, "z": 115.14, "ignore_access": true},
+    {"action": "assert", "label": "SETUP: heroic is in Stratholme", "actor": "heroic", "metric": "map_id",
+      "equals": 329, "within_ms": 15000},
+    {"action": "assert", "label": "SETUP: Stratholme on Heroic for heroic", "actor": "heroic",
+      "metric": "map_difficulty", "equals": 1, "within_ms": 5000},
+    {"action": "wait", "ms": 1500},
+    {"action": "assert", "label": "CONTROL: heroic has no Heroic Baron Rivendare yet", "actor": "heroic",
+      "metric": "has_achievement", "achievement": 18496, "equals": 0},
+    {"action": "attack_nearby", "label": "heroic kills Baron Rivendare on Heroic", "actor": "heroic", "entry": 10440,
+      "kill": true},
+    {"action": "assert", "label": "DISCRIMINATING: the Heroic kill earns Heroic Baron Rivendare", "actor": "heroic",
+      "metric": "has_achievement", "achievement": 18496, "equals": 1, "within_ms": 3000},
+    {"action": "assert", "label": "CONTROL: the Heroic kill does not earn Mythic Baron Rivendare", "actor": "heroic",
+      "metric": "has_achievement", "achievement": 18892, "equals": 0}
+  ]
+}
