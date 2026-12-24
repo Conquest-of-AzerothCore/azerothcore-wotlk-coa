@@ -22,6 +22,8 @@
     {"label": "the kodo follows to Smeed", "action": "assert", "actor": "hunter", "metric": "distance",
      "target": "kodo", "max": 8, "within_ms": 30000},
     {"action": "wait", "ms": 1500},
+    {"label": "still no credit before the talk", "action": "assert", "actor": "hunter",
+     "metric": "quest_objective_count", "quest": 5561, "equals": 0},
     {"label": "the hunter talks to the kodo", "action": "gossip_hello", "actor": "hunter", "target": "kodo"},
     {"label": "the talk gives one credit", "action": "assert", "actor": "hunter", "metric": "quest_objective_count",
      "quest": 5561, "equals": 1, "within_ms": 3000}
