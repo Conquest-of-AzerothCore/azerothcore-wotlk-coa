@@ -25,6 +25,7 @@ enum RulesetSpells : uint32
     SPELL_HIGH_RISK = 1004019,
     SPELL_WAR_MODE = 1004119,
     SPELL_PVE = 9931032,
+    SPELL_WORLD_BOSS_REMOVE_PVE = 22069,
     SPELL_MERCENARY = 9930874
 };
 
@@ -254,6 +255,8 @@ public:
     {
         if (info->Id == SPELL_HIGH_RISK || info->Id == SPELL_WAR_MODE || info->Id == SPELL_PVE)
             info->AttributesEx3 |= SPELL_ATTR3_ALLOW_AURA_WHILE_DEAD;
+        else if (info->Id == SPELL_WORLD_BOSS_REMOVE_PVE)
+            info->Effects[EFFECT_0].Effect = 0;
     }
 };
 

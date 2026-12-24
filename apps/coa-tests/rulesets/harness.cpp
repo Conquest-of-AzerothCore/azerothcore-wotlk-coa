@@ -15,9 +15,14 @@ using AuraRemoveMode = int;
 struct Player;
 struct Aura;
 struct AuraApplication;
+struct SpellEffectInfo
+{
+    uint32 Effect = 0;
+};
 struct SpellInfo
 {
     uint32 Id = 0, Attributes = 0, AttributesEx3 = 0, Stances = 0;
+    SpellEffectInfo Effects[3];
     bool HasAttribute(SpellAttr0 attr) const { return (Attributes & attr) != 0; }
     bool HasAttribute(SpellCustomAttributes) const { return false; }
     bool HasAttribute(SpellAttr7) const { return false; }
@@ -241,6 +246,16 @@ int main()
     ruleset_aura_metadata metadata;
     metadata.OnLoadSpellCustomAttr(&info);
     assert(info.AttributesEx3 == 0);
+    SpellInfo removal;
+    removal.Id = 22069;
+    removal.Effects[EFFECT_0].Effect = 164;
+    metadata.OnLoadSpellCustomAttr(&removal);
+    assert(removal.Effects[EFFECT_0].Effect == 0 && removal.AttributesEx3 == 0);
+    SpellInfo other;
+    other.Id = 22067;
+    other.Effects[EFFECT_0].Effect = 6;
+    metadata.OnLoadSpellCustomAttr(&other);
+    assert(other.Effects[EFFECT_0].Effect == 6);
     AddSC_AscensionRulesets();
     assert(LocalLevelScaling::RulesetBlocksOwner.load() == &RulesetBlocksLevelScaling);
     Map world;
