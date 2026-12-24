@@ -1,6 +1,7 @@
 -- Boss kill achievements 18002-18100 of the classic dungeons never advanced: their criteria need criteria data rows
 -- to count. 18039 does not exist. The Realm First! versions (from 18101) stay without rows.
-DELETE FROM `achievement_criteria_data` WHERE `criteria_id` BETWEEN 35202 AND 35300 AND `type` = 0;
+DELETE FROM `achievement_criteria_data` WHERE `criteria_id` BETWEEN 35202 AND 35300 AND `criteria_id` <> 35239
+    AND `type` = 0;
 INSERT INTO `achievement_criteria_data` (`criteria_id`, `type`, `value1`, `value2`, `ScriptName`) VALUES
 -- Blackrock Depths (18002-18020)
 (35202, 0, 0, 0, ''),
