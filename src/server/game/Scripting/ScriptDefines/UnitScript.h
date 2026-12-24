@@ -61,6 +61,7 @@ enum UnitHook
     UNITHOOK_DEAL_DAMAGE,
     UNITHOOK_ON_AURA_STACK_AMOUNT_CHANGE,
     UNITHOOK_CAN_UNFLAGGED_AREA_SPELL_HIT_PLAYER,
+    UNITHOOK_MODIFY_SPELL_BLOCK_CHANCE,
     UNITHOOK_END
 };
 
@@ -108,6 +109,10 @@ public:
 
     // Called with a melee swing's damage range before the roll
     virtual void ModifyMeleeDamageRange(Unit* /*target*/, Unit* /*attacker*/, float& /*minDamage*/, float& /*maxDamage*/) { }
+
+    // Called with the victim's chance in percent to block a physical spell before the roll
+    virtual void ModifySpellBlockChance(Unit const* /*attacker*/, Unit const* /*victim*/,
+        SpellInfo const* /*spellInfo*/, float& /*blockChance*/) { }
 
     // Called with the run speed modifiers before slows are applied
     virtual void OnUnitUpdateRunSpeed(Unit* /*unit*/, int32& /*mainSpeedMod*/, float& /*stackBonus*/,
