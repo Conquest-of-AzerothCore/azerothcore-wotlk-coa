@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "name": "Runemaster Etchings keep their Ancient Teachings amount when the recipient relogs away from the caster",
+  "contract": [
+    "Ancient Teachings 806797 raises Etching of the Leylines 561236 (effect 0) from 10% to 12% and Etching of the",
+    "Magi 560295 (effect 1) from -5% to -6% through the caster's own talent. At login Aura::SetLoadedState restores",
+    "the saved amount and then recalculates every recalculable effect with the caster it can find; a caster on",
+    "another map is not found, so the amount fell back to 10% and -5% until the Etching was cast again.",
+    "spell_ascension_runemaster_etching_cast_amount marks the boosted effects non-recalculable, so the saved",
+    "cast-time amount survives the load. Spell group 1140 keeps one Etching per caster on each recipient, so each",
+    "Etching goes to its own ally. Expected: after both allies relog while the Runemaster is on another map, their",
+    "Etchings from that Runemaster still read 12 and -6."
+  ],
+  "timeout_ms": 120000,
+  "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
+  "players": [
+    {"id": "rm", "race": 1, "class": 32, "level": 80},
+    {"id": "leylines", "race": 1, "class": 1, "level": 80},
+    {"id": "magi", "race": 1, "class": 1, "level": 80}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let the characters settle", "ms": 3000},
+    {"action": "learn", "actor": "rm", "spell": 561236},
+    {"action": "learn", "actor": "rm", "spell": 560295},
+    {"action": "learn", "actor": "rm", "spell": 806797},
+    {
+      "action": "assert", "label": "SETUP: Ancient Teachings is active", "actor": "rm", "metric": "aura",
+      "spell": 806797, "equals": 1, "within_ms": 2000
+    },
+    {"action": "set_power", "actor": "rm", "power": 0, "value": 2000},
+    {"action": "cast", "label": "Etching of the Leylines on the first ally", "actor": "rm", "spell": 561236,
+      "target": "leylines"},
+    {
+      "action": "assert", "label": "SETUP: the first ally's Leylines aura is 12%", "actor": "leylines",
+      "metric": "aura_amount", "spell": 561236, "caster": "rm", "effect": 0, "equals": 12, "within_ms": 3000
+    },
+    {"action": "wait", "label": "Let the global cooldown pass", "ms": 2500},
+    {"action": "cast", "label": "Etching of the Magi on the second ally", "actor": "rm", "spell": 560295,
+      "target": "magi"},
+    {
+      "action": "assert", "label": "SETUP: the second ally's Magi aura is -6%", "actor": "magi",
+      "metric": "aura_amount", "spell": 560295, "caster": "rm", "effect": 1, "equals": -6, "within_ms": 3000
+    },
+    {"action": "teleport", "label": "The Runemaster leaves for another map", "actor": "rm", "map": 1,
+      "x": -7179.5, "y": -3975.3, "z": 8.5, "o": 0},
+    {"action": "wait", "label": "Let the teleport finish", "ms": 2000},
+    {"action": "relog", "actor": "leylines"},
+    {"action": "relog", "actor": "magi"},
+    {
+      "action": "assert", "label": "SETUP: the Leylines aura is restored after the relog", "actor": "leylines",
+      "metric": "aura", "spell": 561236, "equals": 1, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "SETUP: the Magi aura is restored after the relog", "actor": "magi",
+      "metric": "aura", "spell": 560295, "equals": 1, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the restored Leylines aura stays 12% instead of 10%",
+      "actor": "leylines", "metric": "aura_amount", "spell": 561236, "caster": "rm", "effect": 0, "equals": 12
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the restored Magi aura stays -6% instead of -5%",
+      "actor": "magi", "metric": "aura_amount", "spell": 560295, "caster": "rm", "effect": 1, "equals": -6
+    }
+  ]
+}

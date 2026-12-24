@@ -59,6 +59,7 @@ void AddSC_AscensionResilientConstitution();
 void AddSC_AscensionPowerTooltips();
 void AddSC_AscensionTotemTooltipStrings();
 void AddSC_AscensionVanityCosmeticPreview();
+void AddSC_AscensionRunemasterAncientTeachingsTooltips();
 void AddSC_AscensionPvePower();
 void AddSC_AscensionItemPower();
 void AddSC_AscensionMountSpeed();
@@ -978,6 +979,7 @@ void AddCoAScripts()
     AddSC_AscensionPowerTooltips();
     AddSC_AscensionTotemTooltipStrings();
     AddSC_AscensionVanityCosmeticPreview();
+    AddSC_AscensionRunemasterAncientTeachingsTooltips();
     AddSC_AscensionPvePower();
     AddSC_AscensionItemPower();
     AddSC_AscensionMountSpeed();

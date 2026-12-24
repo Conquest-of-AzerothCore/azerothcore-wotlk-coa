@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "name": "Runemaster Ancient Teachings strengthens Etching of the Leylines and Etching of the Magi by 20%",
+  "contract": [
+    "Ancient Teachings 806797 (Talent 35789, CharacterAdvancement 29226): 'Increases the effectiveness of Etching of",
+    "the Dextrous by $s3%.' Effect[2] is SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 8 = SPELLMOD_ALL_EFFECTS,",
+    "BasePoints 19 + 1 = +20%, mask2 0x800 on family 38; only the Dextrous Etchings carry that family flag.",
+    "Design change: the same +20% also strengthens Etching of the Leylines 561236 and Greater 561242 (effect 0,",
+    "aura 137 MOD_TOTAL_STAT_PERCENTAGE, BasePoints 9 + 1 = 10% -> 12%) and Etching of the Magi 560295 and Greater",
+    "561243 (effect 1, aura 72 MOD_POWER_COST_SCHOOL_PCT, BasePoints -6 + 1 = -5% -> -6%). These four carry no",
+    "family flags and no free family 38 bit exists, so runemaster_ancient_teachings_etchings scales the effect base",
+    "value by the caster's own Ancient Teachings amount. A Runemaster without the talent keeps 10% and -5%.",
+    "The buff tooltips read $w1/$w2, filled by SMSG_ASCENSION_AURA_AMOUNT: sent_aura_amount proves the client is",
+    "told 12 for Greater Etching of the Leylines.",
+    "Spell tooltips come from the client DBC: at login a Runemaster is queued interface Lua",
+    "COA_RUNEMASTER_ANCIENT_TEACHINGS_TOOLTIPS, which names 'your Etchings' on Ancient Teachings and carries the",
+    "10% -> 12% and 5% -> 6% texts read from Spell.dbc. It must be registered after the hot-patch session hook, or",
+    "the login send finds no channel and is dropped; it arrives on 0x8F0 (2288) once the client announces 0x8F1",
+    "(2289). Another class is not sent it."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {"id": "rm", "race": 1, "class": 32, "level": 80, "ascension_client": true},
+    {"id": "plain", "race": 1, "class": 32, "level": 80},
+    {"id": "other", "race": 1, "class": 1, "level": 80}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let the characters settle", "ms": 3000},
+    {
+      "action": "assert", "label": "SETUP: no tooltip patch before the client announces the channel", "actor": "rm",
+      "metric": "server_packet_contains", "opcode": 2288, "text": "COA_RUNEMASTER_ANCIENT_TEACHINGS_TOOLTIPS",
+      "equals": 0
+    },
+    {"action": "client_packet", "label": "The Runemaster's client announces its hot-patch channel", "actor": "rm",
+      "opcode": 2289, "fields": [{"u32": 1}, {"u8": 0}]},
+    {"action": "client_packet", "label": "The other class's client announces its hot-patch channel",
+      "actor": "other", "opcode": 2289, "fields": [{"u32": 1}, {"u8": 0}]},
+    {
+      "action": "assert", "label": "CONTRACT: the login tooltip patch reaches the Runemaster once", "actor": "rm",
+      "metric": "server_packet_contains", "opcode": 2288, "text": "COA_RUNEMASTER_ANCIENT_TEACHINGS_TOOLTIPS",
+      "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: Ancient Teachings names your Etchings", "actor": "rm",
+      "metric": "server_packet_contains", "opcode": 2288, "text": "your |cFFFFFFFFEtchings|r by", "equals": 1
+    },
+    {
+      "action": "assert", "label": "CONTRACT: the Leylines tooltip text goes from 10% to 12%", "actor": "rm",
+      "metric": "server_packet_contains", "opcode": 2288, "text": "[561236] = { \"by 10%\", \"by 12%\" }",
+      "equals": 1
+    },
+    {
+      "action": "assert", "label": "CONTRACT: the Magi tooltip text goes from 5% to 6%", "actor": "rm",
+      "metric": "server_packet_contains", "opcode": 2288, "text": "[560295] = { \"by 5%\", \"by 6%\" }",
+      "equals": 1
+    },
+    {
+      "action": "assert", "label": "CONTRACT: the Etching texts follow the Character Advancement talent state",
+      "actor": "rm", "metric": "server_packet_contains", "opcode": 2288,
+      "text": "C_CharacterAdvancement.IsKnownSpellID(teachings)", "equals": 1
+    },
+    {
+      "action": "assert", "label": "SETUP: the other class's channel delivers its login patches", "actor": "other",
+      "metric": "server_packet_contains", "opcode": 2288, "text": "COA_VANITY_COSMETIC_PREVIEW", "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: another class is not sent the Runemaster tooltip patch",
+      "actor": "other", "metric": "server_packet_contains", "opcode": 2288,
+      "text": "COA_RUNEMASTER_ANCIENT_TEACHINGS_TOOLTIPS", "equals": 0
+    },
+    {"action": "learn", "actor": "rm", "spell": 561236},
+    {"action": "learn", "actor": "rm", "spell": 561242},
+    {"action": "learn", "actor": "rm", "spell": 560295},
+    {"action": "learn", "actor": "rm", "spell": 561243},
+    {"action": "learn", "actor": "plain", "spell": 561236},
+    {"action": "learn", "actor": "plain", "spell": 560295},
+    {
+      "action": "assert", "label": "SETUP: without the talent Etching of the Leylines is 10%", "actor": "rm",
+      "metric": "spell_effect_value", "spell": 561236, "effect": 0, "equals": 10
+    },
+    {
+      "action": "assert", "label": "SETUP: without the talent Etching of the Magi is -5%", "actor": "rm",
+      "metric": "spell_effect_value", "spell": 560295, "effect": 1, "equals": -5
+    },
+    {"action": "learn", "actor": "rm", "spell": 806797},
+    {
+      "action": "assert", "label": "CONTRACT: Ancient Teachings is active", "actor": "rm", "metric": "aura",
+      "spell": 806797, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: Etching of the Leylines becomes 12%", "actor": "rm",
+      "metric": "spell_effect_value", "spell": 561236, "effect": 0, "equals": 12
+    },
+    {
+      "action": "assert", "label": "CONTRACT: Greater Etching of the Leylines becomes 12%", "actor": "rm",
+      "metric": "spell_effect_value", "spell": 561242, "effect": 0, "equals": 12
+    },
+    {
+      "action": "assert", "label": "CONTRACT: Etching of the Magi becomes -6%", "actor": "rm",
+      "metric": "spell_effect_value", "spell": 560295, "effect": 1, "equals": -6
+    },
+    {
+      "action": "assert", "label": "CONTRACT: Greater Etching of the Magi becomes -6%", "actor": "rm",
+      "metric": "spell_effect_value", "spell": 561243, "effect": 1, "equals": -6
+    },
+    {
+      "action": "assert", "label": "CONTRACT: a Runemaster without the talent keeps 10%", "actor": "plain",
+      "metric": "spell_effect_value", "spell": 561236, "effect": 0, "equals": 10
+    },
+    {"action": "set_power", "actor": "rm", "power": 0, "value": 2000},
+    {"action": "set_power", "actor": "plain", "power": 0, "value": 2000},
+    {"action": "cast", "label": "Etching of the Leylines on the other Runemaster", "actor": "rm", "spell": 561236,
+      "target": "plain"},
+    {
+      "action": "assert", "label": "CONTRACT: the recipient's Leylines aura from the talented caster is 12%",
+      "actor": "plain", "metric": "aura_amount", "spell": 561236, "caster": "rm", "effect": 0, "equals": 12,
+      "within_ms": 3000
+    },
+    {"action": "wait", "label": "Let the global cooldown pass", "ms": 2500},
+    {"action": "cast", "label": "Etching of the Magi on the other Runemaster", "actor": "rm", "spell": 560295,
+      "target": "plain"},
+    {
+      "action": "assert", "label": "CONTRACT: the recipient's Magi aura from the talented caster is -6%",
+      "actor": "plain", "metric": "aura_amount", "spell": 560295, "caster": "rm", "effect": 1, "equals": -6,
+      "within_ms": 3000
+    },
+    {"action": "cast", "label": "The untalented Runemaster's own Etching of the Leylines", "actor": "plain",
+      "spell": 561236, "target": "plain"},
+    {
+      "action": "assert", "label": "CONTRACT: the untalented caster's Leylines aura stays 10%", "actor": "plain",
+      "metric": "aura_amount", "spell": 561236, "caster": "plain", "effect": 0, "equals": 10, "within_ms": 3000
+    },
+    {"action": "wait", "label": "Let the global cooldown pass", "ms": 2500},
+    {"action": "cast", "label": "Greater Etching of the Leylines", "actor": "rm", "spell": 561242},
+    {
+      "action": "assert", "label": "CONTRACT: Greater Etching of the Leylines on the caster is 12%", "actor": "rm",
+      "metric": "aura_amount", "spell": 561242, "caster": "rm", "effect": 0, "equals": 12, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: the caster's buff tooltip is sent 12", "actor": "rm",
+      "metric": "sent_aura_amount", "spell": 561242, "effect": 0, "equals": 12, "within_ms": 2000
+    }
+  ]
+}
