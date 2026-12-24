@@ -162,8 +162,11 @@ void RestoreInstanceRuleset(Player* player)
 void RemovePveModeInWorldBossMap(Player* player)
 {
     uint32 const mapId = player->GetMapId();
-    if (mapId == MAP_AZUREGOS_PVE || mapId == MAP_LORD_KAZZAK_PVE)
-        player->RemoveAurasDueToSpell(SPELL_PVE);
+    if ((mapId != MAP_AZUREGOS_PVE && mapId != MAP_LORD_KAZZAK_PVE) || !player->HasAura(SPELL_PVE))
+        return;
+
+    player->RemoveAurasDueToSpell(SPELL_WAR_MODE);
+    player->RemoveAurasDueToSpell(SPELL_PVE);
 }
 
 void SuspendHighRisk(Player* player)
