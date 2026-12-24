@@ -6,9 +6,10 @@
     "PvE Mode icon in Azshara and not two seconds later on arrival in Azuregos (PvE), before any fight. Reflection",
     "(22067) also triggers 22069, whose one effect is Remove Aura (164) on PvE Mode (9931032), so a player who has it",
     "again during the fight loses it. Logging in inside the map does not give it back. Project ruling: a player who",
-    "leaves has the ruleset they had before, without a resting area. War Mode and High-Risk are not removed."
+    "leaves has the ruleset they had before, without a resting area and whether or not they logged in inside, where",
+    "the login default would choose PvE Mode anyway. War Mode and High-Risk are not removed."
   ],
-  "timeout_ms": 240000,
+  "timeout_ms": 480000,
   "location": {
     "map": 1,
     "x": 2600.0,
@@ -263,6 +264,71 @@
       "metric": "aura",
       "spell": 1004019,
       "equals": 1
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "pve",
+      "entry": 978072,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "pve",
+      "entry": 978072
+    },
+    {
+      "action": "assert",
+      "label": "The PvE Mode player leaves without having logged in inside",
+      "actor": "pve",
+      "metric": "map_id",
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Leaving gives PvE Mode back without a login in between",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "pve",
+      "entry": 280139,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "pve",
+      "entry": 280139
+    },
+    {
+      "action": "gossip_select",
+      "actor": "pve",
+      "option": 0,
+      "label": "The PvE Mode player challenges Azuregos again"
+    },
+    {
+      "action": "assert",
+      "label": "The PvE Mode player is in the boss map again",
+      "actor": "pve",
+      "metric": "map_id",
+      "equals": 881,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "Entering his map again removes PvE Mode again",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0,
+      "within_ms": 3000
     },
     {
       "action": "relog",

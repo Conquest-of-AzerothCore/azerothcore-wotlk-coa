@@ -2,13 +2,14 @@
   "schema": 1,
   "name": "Lord Kazzak: PvE Mode goes on entering his map and comes back on leaving, War Mode and High-Risk stay",
   "contract": [
-    "Ascension footage (ERMuWlcnPgQ, reviewed by the PR author 2026-12-24) shows PvE Mode gone on entering the map of",
-    "Lord Kazzak, as for Azuregos. Shadow Bolt Volley (21341) also triggers 22069, whose one effect is Remove Aura",
-    "(164) on PvE Mode (9931032), so a player who has it again during the fight loses it. Logging in inside the map",
-    "does not give it back. Project ruling: a player who leaves has the ruleset they had before, without a resting",
-    "area. War Mode and High-Risk are not removed."
+    "Ascension footage (World Boss Kazzak QUICK GUIDE, ERMuWlcnPgQ, 0:17 and 0:19, reviewed 2026-12-24) shows the PvE",
+    "Mode icon in The Tainted Scar and not two seconds later in Throne of the Doom Lord, before any fight. Shadow",
+    "Bolt Volley (21341) also triggers 22069, whose one effect is Remove Aura (164) on PvE Mode (9931032), so a",
+    "player who has it again during the fight loses it. Logging in inside the map does not give it back. Project",
+    "ruling: a player who leaves has the ruleset they had before, without a resting area and whether or not they",
+    "logged in inside, where the login default would choose PvE Mode anyway. War Mode and High-Risk are not removed."
   ],
-  "timeout_ms": 240000,
+  "timeout_ms": 480000,
   "location": {
     "map": 0,
     "x": -11662.0,
@@ -263,6 +264,71 @@
       "metric": "aura",
       "spell": 1004019,
       "equals": 1
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "pve",
+      "entry": 978075,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "pve",
+      "entry": 978075
+    },
+    {
+      "action": "assert",
+      "label": "The PvE Mode player leaves without having logged in inside",
+      "actor": "pve",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Leaving gives PvE Mode back without a login in between",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "pve",
+      "entry": 280137,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "pve",
+      "entry": 280137
+    },
+    {
+      "action": "gossip_select",
+      "actor": "pve",
+      "option": 0,
+      "label": "The PvE Mode player challenges Lord Kazzak again"
+    },
+    {
+      "action": "assert",
+      "label": "The PvE Mode player is in the boss map again",
+      "actor": "pve",
+      "metric": "map_id",
+      "equals": 882,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "Entering his map again removes PvE Mode again",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0,
+      "within_ms": 3000
     },
     {
       "action": "relog",
