@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionXoroth.h"
+#include "Item.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -8,11 +9,15 @@
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
+#include "UnitScript.h"
 #include <algorithm>
 namespace
 {
 using namespace AscensionXoroth;
 constexpr uint32 SPELL_HELLWRATH = 804014;
+constexpr uint32 SPELL_HELLFIRE_FORGEMASTER = 560655;
+constexpr uint32 SPELL_FIERCE_BLOCK_INCREASE = 986051;
+constexpr uint32 SPELL_FIERCE_BLOW = 975011;
 bool First(AuraEffect const* effect)
 {
     for (uint8 i = 0; i < effect->GetEffIndex(); ++i)
@@ -226,10 +231,31 @@ class aura_ascension_xoroth_block : public AuraScript
         OnEffectAbsorb += AuraEffectAbsorbFn(aura_ascension_xoroth_block::Absorb, EFFECT_0);
     }
 };
+class ascension_xoroth_fierce_block : public UnitScript
+{
+public:
+    ascension_xoroth_fierce_block() : UnitScript("ascension_xoroth_fierce_block", true,
+        { UNITHOOK_MODIFY_SPELL_BLOCK_CHANCE }) { }
+    void ModifySpellBlockChance(Unit const*, Unit const* victim, SpellInfo const* spellInfo,
+        float& blockChance) override
+    {
+        if (!victim || !spellInfo || spellInfo->Id != SPELL_FIERCE_BLOW)
+            return;
+        Player const* knight = victim->ToPlayer();
+        if (!knight || !knight->HasAura(SPELL_HELLFIRE_FORGEMASTER) || !knight->CanBlock())
+            return;
+        Item const* shield = knight->GetShield(true);
+        if (!shield || shield->GetTemplate()->SubClass != ITEM_SUBCLASS_ARMOR_SHIELD || !shield->GetTemplate()->Block)
+            return;
+        if (SpellInfo const* bonus = sSpellMgr->GetSpellInfo(SPELL_FIERCE_BLOCK_INCREASE))
+            blockChance += float(bonus->Effects[EFFECT_0].CalcValue()) / 100.0f;
+    }
+};
 }
 void AddSC_AscensionXorothAuras()
 {
     RegisterSpellScript(aura_ascension_xoroth_lifecycle);
     RegisterSpellScript(aura_ascension_xoroth_hellknight);
     RegisterSpellScript(aura_ascension_xoroth_block);
+    new ascension_xoroth_fierce_block();
 }
