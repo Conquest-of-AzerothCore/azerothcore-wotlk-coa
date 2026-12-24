@@ -45,23 +45,38 @@ namespace CoADamage
         }
     }
 
-    inline void Deal(Unit* source, Unit* target, SpellInfo const* info, uint32 amount, SpellSchoolMask school,
-        bool raw)
+    inline void Land(Unit* source, Unit* target, SpellInfo const* info, SpellNonMeleeDamage& damage)
     {
-        SpellNonMeleeDamage damage(source, target, info, school);
-        if (raw)
-            damage.damage = amount;
-        else
-            source->CalculateSpellDamageTaken(&damage,
-                int32(target->SpellDamageBonusTaken(source, info, amount, SPELL_DIRECT_DAMAGE)), info);
+        Unit::DealDamageMods(target, damage.damage, &damage.absorb);
+        source->SendSpellNonMeleeDamageLog(&damage);
+        source->DealSpellDamage(&damage, true);
+        DamageInfo taken(damage, SPELL_DIRECT_DAMAGE, BASE_ATTACK, SPELL_MISS_NONE);
+        Unit::ProcSkillsAndAuras(source, target, PROC_FLAG_NONE, PROC_FLAG_TAKEN_DAMAGE, taken.GetHitMask(),
+            damage.damage, BASE_ATTACK, info, nullptr, -1, nullptr, &taken);
+    }
+
+    inline void Mitigate(SpellNonMeleeDamage& damage)
+    {
         DamageInfo mitigated(damage, SPELL_DIRECT_DAMAGE, BASE_ATTACK, SPELL_MISS_NONE);
         Unit::CalcAbsorbResist(mitigated);
         damage.damage = mitigated.GetDamage();
         damage.absorb = mitigated.GetAbsorb();
         damage.resist = mitigated.GetResist();
-        Unit::DealDamageMods(target, damage.damage, &damage.absorb);
-        source->SendSpellNonMeleeDamageLog(&damage);
-        source->DealSpellDamage(&damage, true);
+    }
+
+    inline void Deal(Unit* source, Unit* target, SpellInfo const* info, uint32 amount, SpellSchoolMask school,
+        bool raw)
+    {
+        SpellNonMeleeDamage damage(source, target, info, school);
+        if (raw)
+        {
+            damage.damage = amount;
+            Mitigate(damage);
+        }
+        else
+            source->CalculateSpellDamageTaken(&damage,
+                int32(target->SpellDamageBonusTaken(source, info, amount, SPELL_DIRECT_DAMAGE)), info);
+        Land(source, target, info, damage);
     }
 
     inline void Share(Unit* source, Unit* target, uint32 spellId, float percent,
@@ -80,14 +95,8 @@ namespace CoADamage
             share = DungeonSpellDamage::GrowWithKeystone(source, target, share);
         SpellNonMeleeDamage damage(source, target, info, school);
         damage.damage = target->SpellDamageBonusTaken(source, info, uint32(share), SPELL_DIRECT_DAMAGE);
-        DamageInfo mitigated(damage, SPELL_DIRECT_DAMAGE, BASE_ATTACK, SPELL_MISS_NONE);
-        Unit::CalcAbsorbResist(mitigated);
-        damage.damage = mitigated.GetDamage();
-        damage.absorb = mitigated.GetAbsorb();
-        damage.resist = mitigated.GetResist();
-        Unit::DealDamageMods(target, damage.damage, &damage.absorb);
-        source->SendSpellNonMeleeDamageLog(&damage);
-        source->DealSpellDamage(&damage, true);
+        Mitigate(damage);
+        Land(source, target, info, damage);
     }
 
     inline void Spread(Unit* source, Unit* target, uint32 spellId, uint32 total,
@@ -102,7 +111,8 @@ namespace CoADamage
         if (uint32 const debuff = SpreadDebuff(spellId))
             source->AddAura(debuff, target);
         if (raw)
-            total = uint32(DungeonSpellDamage::GrowWithKeystone(source, target, float(total)));
+            total = uint32(DungeonSpellDamage::GrowWithKeystone(source, target,
+                float(total) * DungeonSpellDamage::HealthFactor(target, source)));
 
         ObjectGuid const sourceGuid = source->GetGUID();
         uint32 const instance = target->GetInstanceId();

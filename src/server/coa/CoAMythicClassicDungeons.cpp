@@ -4981,7 +4981,8 @@ namespace
         std::vector<Player*> players = PlayersNear(orb);
         SendCastGo(orb, SpellSanguineDetonation, nullptr, AsUnits(players));
         for (Player* player : players)
-            CoADamage::Spread(boss ? static_cast<Unit*>(boss) : orb, player, SpellSanguineDetonation, 3928, SPELL_SCHOOL_MASK_SHADOW);
+            CoADamage::Spread(boss ? static_cast<Unit*>(boss) : orb, player, SpellSanguineDetonation, 3928,
+                SPELL_SCHOOL_MASK_SHADOW);
         if (BossState* state = boss ? StateOf(boss) : nullptr)
             AddZone(boss, *state, SpellSanguinePool, OnGround(boss, orb->GetPosition()), 5.0f, 3600000, 883);
         orb->DespawnOrUnsummon();
@@ -7569,14 +7570,15 @@ namespace
         if (state.counter == 1 && !Busy(state))
         {
             state.counter = 0;
-            Begin(boss, state, SpellMaliciaVolley, nullptr, 3000, true, false, [](Creature* boss, BossState& state, Unit*)
+            Begin(boss, state, SpellMaliciaVolley, nullptr, 3000, true, false,
+                [](Creature* boss, BossState& state, Unit*)
             {
                 std::vector<Player*> players = PlayersNear(boss);
                 SendCastGo(boss, SpellMaliciaVolley, nullptr, AsUnits(players));
                 for (Player* player : players)
                 {
                     CoADamage::Share(boss, player, SpellMaliciaVolley, 35.0f, SPELL_SCHOOL_MASK_SHADOW);
-                    Mark(boss, player, SpellMaliciaVolleyDot, 4000);
+                    Mark(boss, player, SpellMaliciaVolleyDot, 4500);
                     AddDot(state, player, SpellMaliciaVolleyDot, 0, 4);
                     state.dots.back().share = 5.0f;
                     state.dots.back().needAura = SpellMaliciaVolleyDot;
@@ -11447,7 +11449,8 @@ class spell_coa_dm_call_of_the_grave : public AuraScript
 
     void Register() override
     {
-        OnEffectPeriodic += AuraEffectPeriodicFn(spell_coa_dm_call_of_the_grave::HandleTick, EFFECT_0, SPELL_AURA_PERIODIC_DAMAGE);
+        OnEffectPeriodic += AuraEffectPeriodicFn(
+            spell_coa_dm_call_of_the_grave::HandleTick, EFFECT_0, SPELL_AURA_PERIODIC_DAMAGE);
     }
 };
 
@@ -11510,7 +11513,8 @@ class spell_coa_mythic_boss_health_share : public SpellScript
     {
         Unit* caster = GetCaster();
         Unit* target = GetHitUnit();
-        if (!caster || !target || caster->GetMap()->GetSpawnMode() != DungeonMode::SpawnModeMythic)
+        if (!caster || !target || GetHitDamage() <= 0
+            || caster->GetMap()->GetSpawnMode() != DungeonMode::SpawnModeMythic)
             return;
         SpellInfo const* info = GetSpellInfo();
         for (HealthShare const& share : HealthShares)

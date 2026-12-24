@@ -942,7 +942,8 @@ class spell_coa_sfk_wrath_of_arugal : public SpellScript
     {
         Unit* caster = GetCaster();
         Unit* target = GetHitUnit();
-        if (!caster || !target || caster->GetMap()->GetSpawnMode() != DungeonMode::SpawnModeMythic)
+        if (!caster || !target || GetHitDamage() <= 0
+            || caster->GetMap()->GetSpawnMode() != DungeonMode::SpawnModeMythic)
             return;
         SetHitDamage(0);
         CoADamage::Spread(caster, target, GetSpellInfo()->Id, _roll);
@@ -952,7 +953,8 @@ class spell_coa_sfk_wrath_of_arugal : public SpellScript
 
     void Register() override
     {
-        OnEffectHitTarget += SpellEffectFn(spell_coa_sfk_wrath_of_arugal::RememberRoll, EFFECT_0, SPELL_EFFECT_SCHOOL_DAMAGE);
+        OnEffectHitTarget += SpellEffectFn(
+            spell_coa_sfk_wrath_of_arugal::RememberRoll, EFFECT_0, SPELL_EFFECT_SCHOOL_DAMAGE);
         OnHit += SpellHitFn(spell_coa_sfk_wrath_of_arugal::SpreadDamage);
     }
 };

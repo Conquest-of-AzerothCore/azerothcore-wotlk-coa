@@ -98,14 +98,6 @@ namespace
     constexpr float ReferenceHealth = 6000.0f;
     constexpr float HighestReferenceHealth = 20000.0f;
 
-    float HealthFactor(Unit const* target, Unit const* attacker)
-    {
-        if (!DungeonSpellDamage::IsMythicBossSpell(target, attacker)
-            || DungeonSpellDamage::MythicBossBehind(attacker)->GetVictim() == target)
-            return 1.0f;
-        return std::min(float(target->GetMaxHealth()), HighestReferenceHealth) / ReferenceHealth;
-    }
-
     float GrownBossSpell(Unit const* target, Unit const* attacker, SpellInfo const* spellInfo, float damage)
     {
         if (!spellInfo || DungeonSpellDamage::IsHealthShare(spellInfo)
@@ -254,19 +246,22 @@ public:
     {
         float multiplier = Multiplier(attacker, spellInfo) * CreatureMultiplier(attacker, spellInfo);
         if (!DungeonSpellDamage::IsHealthShare(spellInfo))
-            multiplier *= HealthFactor(target, attacker);
-        if (float const dealt = GrownBossSpell(target, attacker, spellInfo, damage * multiplier); dealt != float(damage))
+            multiplier *= DungeonSpellDamage::HealthFactor(target, attacker);
+        float const dealt = GrownBossSpell(target, attacker, spellInfo, damage * multiplier);
+        if (dealt != float(damage))
             damage = int32(dealt);
         if (int32 cap = TrashCap(attacker, spellInfo); cap && damage > cap)
             damage = cap + (damage - cap) / 20;
     }
 
-    void ModifyPeriodicDamageAurasTick(Unit* target, Unit* attacker, uint32& damage, SpellInfo const* spellInfo) override
+    void ModifyPeriodicDamageAurasTick(
+        Unit* target, Unit* attacker, uint32& damage, SpellInfo const* spellInfo) override
     {
         float multiplier = Multiplier(attacker, spellInfo) * CreatureMultiplier(attacker, spellInfo);
         if (spellInfo && !spellInfo->HasAura(SPELL_AURA_PERIODIC_DAMAGE_PERCENT))
-            multiplier *= HealthFactor(target, attacker);
-        if (float const dealt = GrownBossSpell(target, attacker, spellInfo, damage * multiplier); dealt != float(damage))
+            multiplier *= DungeonSpellDamage::HealthFactor(target, attacker);
+        float const dealt = GrownBossSpell(target, attacker, spellInfo, damage * multiplier);
+        if (dealt != float(damage))
             damage = uint32(dealt);
     }
 };
@@ -320,6 +315,13 @@ Creature const* DungeonSpellDamage::MythicBossBehind(Unit const* attacker)
 bool DungeonSpellDamage::IsMythicBossSpell(Unit const* target, Unit const* attacker)
 {
     return target && target->IsPlayer() && MythicBossBehind(attacker);
+}
+
+float DungeonSpellDamage::HealthFactor(Unit const* target, Unit const* attacker)
+{
+    if (!IsMythicBossSpell(target, attacker) || MythicBossBehind(attacker)->GetVictim() == target)
+        return 1.0f;
+    return std::min(float(target->GetMaxHealth()), HighestReferenceHealth) / ReferenceHealth;
 }
 
 void DungeonSpellDamage::SetKeystoneLevelSource(std::uint32_t (*source)(Map*))
