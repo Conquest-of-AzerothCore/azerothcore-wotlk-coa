@@ -1,0 +1,704 @@
+{
+  "schema": 1,
+  "name": "Normal dungeons: boss kit spells of level 50+ casters count the creature level scaling once",
+  "contract": [
+    "On Normal a kit spell is cast as its Normal SpellDifficulty rank. That rank already grows with the caster's level in the core, and the Normal tuning raises it to 0.512 of the level-60 kit rank. The tuning has to start from the grown value: Pimgib's Fireball (2100165, spell level 10) reached the 40% health cap instead.",
+    "Fireball and Shadow Bolt Volley have two kit ranks each (Heroic 2100166/2100054, Mythic 2100167/2100055). The Heroic rank counts, whatever order the table loads in.",
+    "Real casts on a player with 1000000 health, before any cap: Pusillin's and Pimgib's Fireball and Lethtendris' Shadow Bolt Volley 672 (0.512 x 1312.5), Alzzin's Wrath 896 (0.512 x 1750). The Normal ranks roll +-9%. Void Bolt is its own Normal rank and stays near 1000."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "victim",
+      "race": 1,
+      "class": 1,
+      "level": 57,
+      "allow_regeneration": false,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "victim",
+      "value": 0
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "victim",
+      "map": 429,
+      "x": -5.45,
+      "y": -441.1,
+      "z": 16.42
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Dire Maul on Normal",
+      "actor": "victim",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "victim",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "summon",
+      "actor": "victim",
+      "entry": 14354,
+      "as": "pusillin",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "victim",
+      "target": "pusillin"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: pusillin is hostile",
+      "actor": "victim",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: pusillin is level 57",
+      "actor": "pusillin",
+      "metric": "level",
+      "equals": 57
+    },
+    {
+      "action": "cast",
+      "actor": "pusillin",
+      "spell": 2100165,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "pusillin",
+      "spell": 2100165,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "pusillin",
+      "spell": 2100165,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "pusillin",
+      "spell": 2100165,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "pusillin",
+      "spell": 2100165,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "pusillin",
+      "spell": 2100165,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: pusillin's 2100165 landed",
+      "actor": "victim",
+      "metric": "spell_damage_count",
+      "spell": 2100165,
+      "target": "victim",
+      "periodic": false,
+      "min": 2,
+      "within_ms": 3000,
+      "caster_entry": 14354
+    },
+    {
+      "action": "assert",
+      "label": "Pusillin's Fireball deals 672 at most",
+      "actor": "victim",
+      "metric": "spell_damage_max",
+      "spell": 2100165,
+      "target": "victim",
+      "periodic": false,
+      "min": 605,
+      "max": 740,
+      "caster_entry": 14354
+    },
+    {
+      "action": "assert",
+      "label": "Pusillin's Fireball deals 672 at least",
+      "actor": "victim",
+      "metric": "spell_damage_min",
+      "spell": 2100165,
+      "target": "victim",
+      "periodic": false,
+      "min": 605,
+      "max": 740,
+      "caster_entry": 14354
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "victim",
+      "entry": 14354,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: pusillin is gone",
+      "actor": "pusillin",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "summon",
+      "actor": "victim",
+      "entry": 14349,
+      "as": "pimgib",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "victim",
+      "target": "pimgib"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: pimgib is hostile",
+      "actor": "victim",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: pimgib is level 56",
+      "actor": "pimgib",
+      "metric": "level",
+      "equals": 56
+    },
+    {
+      "action": "cast",
+      "actor": "pimgib",
+      "spell": 2100165,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "pimgib",
+      "spell": 2100165,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "pimgib",
+      "spell": 2100165,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "pimgib",
+      "spell": 2100165,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "pimgib",
+      "spell": 2100165,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "pimgib",
+      "spell": 2100165,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: pimgib's 2100165 landed",
+      "actor": "victim",
+      "metric": "spell_damage_count",
+      "spell": 2100165,
+      "target": "victim",
+      "periodic": false,
+      "min": 2,
+      "within_ms": 3000,
+      "caster_entry": 14349
+    },
+    {
+      "action": "assert",
+      "label": "Pimgib's Fireball deals 672 at most",
+      "actor": "victim",
+      "metric": "spell_damage_max",
+      "spell": 2100165,
+      "target": "victim",
+      "periodic": false,
+      "min": 605,
+      "max": 740,
+      "caster_entry": 14349
+    },
+    {
+      "action": "assert",
+      "label": "Pimgib's Fireball deals 672 at least",
+      "actor": "victim",
+      "metric": "spell_damage_min",
+      "spell": 2100165,
+      "target": "victim",
+      "periodic": false,
+      "min": 605,
+      "max": 740,
+      "caster_entry": 14349
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "victim",
+      "entry": 14349,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: pimgib is gone",
+      "actor": "pimgib",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "summon",
+      "actor": "victim",
+      "entry": 14327,
+      "as": "lethtendris",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "victim",
+      "target": "lethtendris"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: lethtendris is hostile",
+      "actor": "victim",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: lethtendris is level 57",
+      "actor": "lethtendris",
+      "metric": "level",
+      "equals": 57
+    },
+    {
+      "action": "cast",
+      "actor": "lethtendris",
+      "spell": 2100053,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "lethtendris",
+      "spell": 2100053,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "lethtendris",
+      "spell": 2100053,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "lethtendris",
+      "spell": 2100053,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "lethtendris",
+      "spell": 2100053,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "lethtendris",
+      "spell": 2100053,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: lethtendris's 2100053 landed",
+      "actor": "victim",
+      "metric": "spell_damage_count",
+      "spell": 2100053,
+      "target": "victim",
+      "periodic": false,
+      "min": 2,
+      "within_ms": 3000,
+      "caster_entry": 14327
+    },
+    {
+      "action": "assert",
+      "label": "Lethtendris' Shadow Bolt Volley deals 672 at most",
+      "actor": "victim",
+      "metric": "spell_damage_max",
+      "spell": 2100053,
+      "target": "victim",
+      "periodic": false,
+      "min": 605,
+      "max": 740,
+      "caster_entry": 14327
+    },
+    {
+      "action": "assert",
+      "label": "Lethtendris' Shadow Bolt Volley deals 672 at least",
+      "actor": "victim",
+      "metric": "spell_damage_min",
+      "spell": 2100053,
+      "target": "victim",
+      "periodic": false,
+      "min": 605,
+      "max": 740,
+      "caster_entry": 14327
+    },
+    {
+      "action": "cast",
+      "actor": "lethtendris",
+      "spell": 22709,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "lethtendris",
+      "spell": 22709,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "lethtendris",
+      "spell": 22709,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "lethtendris",
+      "spell": 22709,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "lethtendris",
+      "spell": 22709,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "lethtendris",
+      "spell": 22709,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: lethtendris's 22709 landed",
+      "actor": "victim",
+      "metric": "spell_damage_count",
+      "spell": 22709,
+      "target": "victim",
+      "periodic": false,
+      "min": 2,
+      "within_ms": 3000,
+      "caster_entry": 14327
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Void Bolt keeps its own Normal damage at most",
+      "actor": "victim",
+      "metric": "spell_damage_max",
+      "spell": 22709,
+      "target": "victim",
+      "periodic": false,
+      "min": 900,
+      "max": 1100,
+      "caster_entry": 14327
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Void Bolt keeps its own Normal damage at least",
+      "actor": "victim",
+      "metric": "spell_damage_min",
+      "spell": 22709,
+      "target": "victim",
+      "periodic": false,
+      "min": 900,
+      "max": 1100,
+      "caster_entry": 14327
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "victim",
+      "entry": 14327,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: lethtendris is gone",
+      "actor": "lethtendris",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "summon",
+      "actor": "victim",
+      "entry": 11492,
+      "as": "alzzin",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "victim",
+      "target": "alzzin"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: alzzin is hostile",
+      "actor": "victim",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: alzzin is level 58",
+      "actor": "alzzin",
+      "metric": "level",
+      "equals": 58
+    },
+    {
+      "action": "cast",
+      "actor": "alzzin",
+      "spell": 2100280,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "alzzin",
+      "spell": 2100280,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "alzzin",
+      "spell": 2100280,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "alzzin",
+      "spell": 2100280,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "alzzin",
+      "spell": 2100280,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "alzzin",
+      "spell": 2100280,
+      "target": "victim"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: alzzin's 2100280 landed",
+      "actor": "victim",
+      "metric": "spell_damage_count",
+      "spell": 2100280,
+      "target": "victim",
+      "periodic": false,
+      "min": 2,
+      "within_ms": 3000,
+      "caster_entry": 11492
+    },
+    {
+      "action": "assert",
+      "label": "Alzzin's Wrath deals 896 at most",
+      "actor": "victim",
+      "metric": "spell_damage_max",
+      "spell": 2100280,
+      "target": "victim",
+      "periodic": false,
+      "min": 800,
+      "max": 990,
+      "caster_entry": 11492
+    },
+    {
+      "action": "assert",
+      "label": "Alzzin's Wrath deals 896 at least",
+      "actor": "victim",
+      "metric": "spell_damage_min",
+      "spell": 2100280,
+      "target": "victim",
+      "periodic": false,
+      "min": 800,
+      "max": 990,
+      "caster_entry": 11492
+    }
+  ]
+}
