@@ -33,6 +33,7 @@ enum RulesetSpells : uint32
 constexpr char HighRiskSuspendedSetting[] = "core.ruleset.high_risk_suspended";
 constexpr Milliseconds TEAM_BATTLE_RECHECK_DELAY = 1s;
 constexpr uint32 MAP_AZUREGOS_PVE = 881;
+constexpr uint32 MAP_LORD_KAZZAK_PVE = 882;
 std::string const InstanceRulesetKey = "ascension_instance_ruleset";
 
 struct InstanceRuleset final : DataMap::Base
@@ -162,9 +163,10 @@ void RestoreInstanceRuleset(Player* player)
     ApplyRuleset(player, selectionId, true);
 }
 
-void RemovePveModeInAzuregosMap(Player* player)
+void RemovePveModeInWorldBossMap(Player* player)
 {
-    if (player->GetMapId() == MAP_AZUREGOS_PVE)
+    uint32 const mapId = player->GetMapId();
+    if (mapId == MAP_AZUREGOS_PVE || mapId == MAP_LORD_KAZZAK_PVE)
         player->RemoveAurasDueToSpell(SPELL_PVE);
 }
 
@@ -329,7 +331,7 @@ public:
         SyncHighRisk(player);
         SyncRulesetPvP(player);
         RememberInstanceRuleset(player);
-        RemovePveModeInAzuregosMap(player);
+        RemovePveModeInWorldBossMap(player);
         if (pvpRulesetsDisableLevelScaling.load(std::memory_order_relaxed) && InPvPRuleset(player))
             player->RefreshQuestLogQueries();
     }
@@ -355,7 +357,7 @@ public:
             ApplyRuleset(player, SPELL_SELECT_PVE);
         else
             SyncRulesetPvP(player);
-        RemovePveModeInAzuregosMap(player);
+        RemovePveModeInWorldBossMap(player);
     }
 };
 
