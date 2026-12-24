@@ -1,18 +1,18 @@
 {
   "schema": 1,
-  "name": "Azuregos: a fight in his map leaves PvE Mode, War Mode and High-Risk on the players",
+  "name": "Lord Kazzak: a player who loses PvE Mode in his map has it back after leaving, War Mode and High-Risk stay",
   "contract": [
-    "Reflection (22067) of Azuregos triggers 22069 on its second effect.",
-    "Spell 22069 has one effect, Remove Aura (164) on PvE Mode (9931032), on enemies within 500 yards.",
-    "A ruleset is chosen in a resting area and lasts until the player changes it, so a boss fight takes none away:",
-    "PvE Mode, War Mode and High-Risk are all still active after the fight and after the shrine leads back out."
+    "Shadow Bolt Volley (21341) of Lord Kazzak triggers 22069 on its second effect. Spell 22069 has one effect, Remove Aura (164) on",
+    "PvE Mode (9931032), on enemies within 500 yards, so the PvE player has no ruleset for the rest of the fight.",
+    "Project ruling: a player who leaves the raid has the ruleset they had before it, without a visit to a resting",
+    "area. War Mode and High-Risk are not removed by the spell and must not turn into another ruleset."
   ],
   "timeout_ms": 240000,
   "location": {
-    "map": 1,
-    "x": 2600.0,
-    "y": -5990.0,
-    "z": 104.0
+    "map": 0,
+    "x": -11662.0,
+    "y": -2368.0,
+    "z": 1.0
   },
   "players": [
     {
@@ -135,8 +135,8 @@
     },
     {
       "action": "console",
-      "label": "SETUP: the realm is at the release stage that opens Azuregos",
-      "command": "raidphase set 2",
+      "label": "SETUP: the realm is at the release stage that opens Lord Kazzak",
+      "command": "raidphase set 4",
       "restore": "raidphase clear"
     },
     {
@@ -166,76 +166,76 @@
     {
       "action": "summon_gameobject",
       "actor": "pve",
-      "entry": 280139,
+      "entry": 280137,
       "distance": 2
     },
     {
       "action": "use_gameobject",
       "actor": "pve",
-      "entry": 280139
+      "entry": 280137
     },
     {
       "action": "gossip_select",
       "actor": "pve",
       "option": 0,
-      "label": "The PvE Mode player challenges Azuregos"
+      "label": "The PvE Mode player challenges Lord Kazzak"
     },
     {
       "action": "assert",
       "label": "The PvE Mode player is in the boss map",
       "actor": "pve",
       "metric": "map_id",
-      "equals": 881,
+      "equals": 882,
       "within_ms": 8000
     },
     {
       "action": "summon_gameobject",
       "actor": "war",
-      "entry": 280139,
+      "entry": 280137,
       "distance": 2
     },
     {
       "action": "use_gameobject",
       "actor": "war",
-      "entry": 280139
+      "entry": 280137
     },
     {
       "action": "gossip_select",
       "actor": "war",
       "option": 0,
-      "label": "The War Mode player challenges Azuregos"
+      "label": "The War Mode player challenges Lord Kazzak"
     },
     {
       "action": "assert",
       "label": "The War Mode player is in the boss map",
       "actor": "war",
       "metric": "map_id",
-      "equals": 881,
+      "equals": 882,
       "within_ms": 8000
     },
     {
       "action": "summon_gameobject",
       "actor": "risk",
-      "entry": 280139,
+      "entry": 280137,
       "distance": 2
     },
     {
       "action": "use_gameobject",
       "actor": "risk",
-      "entry": 280139
+      "entry": 280137
     },
     {
       "action": "gossip_select",
       "actor": "risk",
       "option": 0,
-      "label": "The High-Risk player challenges Azuregos"
+      "label": "The High-Risk player challenges Lord Kazzak"
     },
     {
       "action": "assert",
       "label": "The High-Risk player is in the boss map",
       "actor": "risk",
       "metric": "map_id",
-      "equals": 881,
+      "equals": 882,
       "within_ms": 8000
     },
     {
@@ -265,7 +265,7 @@
     {
       "action": "summon",
       "actor": "pve",
-      "entry": 64601,
+      "entry": 64604,
       "as": "boss",
       "distance": 4
     },
@@ -276,15 +276,17 @@
     {
       "action": "attack_nearby",
       "actor": "pve",
-      "entry": 64601
+      "entry": 64604
     },
     {
       "action": "assert",
-      "label": "CONTROL: he raised Reflection, which triggers 22069",
-      "actor": "boss",
-      "metric": "aura",
-      "spell": 22067,
-      "equals": 1,
+      "label": "CONTROL: Shadow Bolt Volley, which triggers 22069, hit the PvE player",
+      "actor": "pve",
+      "caster": "boss",
+      "target": "pve",
+      "metric": "spell_damage_count",
+      "spell": 21341,
+      "min": 1,
       "within_ms": 40000
     },
     {
@@ -293,11 +295,11 @@
     },
     {
       "action": "assert",
-      "label": "PvE Mode survives the fight",
+      "label": "CONTROL: the fight removed PvE Mode",
       "actor": "pve",
       "metric": "aura",
       "spell": 9931032,
-      "equals": 1
+      "equals": 0
     },
     {
       "action": "assert",
@@ -318,7 +320,7 @@
     {
       "action": "attack_nearby",
       "actor": "pve",
-      "entry": 64601,
+      "entry": 64604,
       "kill": true
     },
     {
@@ -337,58 +339,58 @@
     {
       "action": "summon_gameobject",
       "actor": "pve",
-      "entry": 978072,
+      "entry": 978075,
       "distance": 2
     },
     {
       "action": "use_gameobject",
       "actor": "pve",
-      "entry": 978072
+      "entry": 978075
     },
     {
       "action": "assert",
       "label": "The shrine takes the PvE Mode player back out",
       "actor": "pve",
       "metric": "map_id",
-      "equals": 1,
+      "equals": 0,
       "within_ms": 8000
     },
     {
       "action": "summon_gameobject",
       "actor": "war",
-      "entry": 978072,
+      "entry": 978075,
       "distance": 2
     },
     {
       "action": "use_gameobject",
       "actor": "war",
-      "entry": 978072
+      "entry": 978075
     },
     {
       "action": "assert",
       "label": "The shrine takes the War Mode player back out",
       "actor": "war",
       "metric": "map_id",
-      "equals": 1,
+      "equals": 0,
       "within_ms": 8000
     },
     {
       "action": "summon_gameobject",
       "actor": "risk",
-      "entry": 978072,
+      "entry": 978075,
       "distance": 2
     },
     {
       "action": "use_gameobject",
       "actor": "risk",
-      "entry": 978072
+      "entry": 978075
     },
     {
       "action": "assert",
       "label": "The shrine takes the High-Risk player back out",
       "actor": "risk",
       "metric": "map_id",
-      "equals": 1,
+      "equals": 0,
       "within_ms": 8000
     },
     {
@@ -397,7 +399,7 @@
     },
     {
       "action": "assert",
-      "label": "PvE Mode is still active after leaving",
+      "label": "PvE Mode is active after leaving",
       "actor": "pve",
       "metric": "aura",
       "spell": 9931032,
@@ -405,7 +407,7 @@
     },
     {
       "action": "assert",
-      "label": "The client still shows PvE Mode is still active after leaving",
+      "label": "The client still shows PvE Mode is active after leaving",
       "actor": "pve",
       "target": "pve",
       "metric": "aura_seen_icons",
@@ -414,7 +416,7 @@
     },
     {
       "action": "assert",
-      "label": "War Mode is still active after leaving",
+      "label": "War Mode is active after leaving",
       "actor": "war",
       "metric": "aura",
       "spell": 1004119,
@@ -422,7 +424,7 @@
     },
     {
       "action": "assert",
-      "label": "The client still shows War Mode is still active after leaving",
+      "label": "The client still shows War Mode is active after leaving",
       "actor": "war",
       "target": "war",
       "metric": "aura_seen_icons",
@@ -431,7 +433,7 @@
     },
     {
       "action": "assert",
-      "label": "High-Risk is still active after leaving",
+      "label": "High-Risk is active after leaving",
       "actor": "risk",
       "metric": "aura",
       "spell": 1004019,
@@ -439,12 +441,44 @@
     },
     {
       "action": "assert",
-      "label": "The client still shows High-Risk is still active after leaving",
+      "label": "The client still shows High-Risk is active after leaving",
       "actor": "risk",
       "target": "risk",
       "metric": "aura_seen_icons",
       "spell": 1004019,
       "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The PvE player gained no War Mode",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The PvE player gained no High-Risk",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 1004019,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The War Mode player gained no PvE Mode",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The High-Risk player gained no PvE Mode",
+      "actor": "risk",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0
     },
     {
       "action": "console",

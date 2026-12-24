@@ -5,6 +5,7 @@
 #include "Battlefield.h"
 #include "BattlefieldMgr.h"
 #include "Config.h"
+#include "DataMap.h"
 #include "LocalLevelScaling.h"
 #include "Map.h"
 #include "ObjectAccessor.h"
@@ -13,6 +14,7 @@
 #include "SpellScript.h"
 #include "WorldSession.h"
 #include <atomic>
+#include <string>
 #include <vector>
 
 namespace
@@ -25,12 +27,17 @@ enum RulesetSpells : uint32
     SPELL_HIGH_RISK = 1004019,
     SPELL_WAR_MODE = 1004119,
     SPELL_PVE = 9931032,
-    SPELL_WORLD_BOSS_REMOVE_PVE = 22069,
     SPELL_MERCENARY = 9930874
 };
 
 constexpr char HighRiskSuspendedSetting[] = "core.ruleset.high_risk_suspended";
 constexpr Milliseconds TEAM_BATTLE_RECHECK_DELAY = 1s;
+std::string const InstanceRulesetKey = "ascension_instance_ruleset";
+
+struct InstanceRuleset final : DataMap::Base
+{
+    uint32 SelectionId = 0;
+};
 
 std::atomic<bool> pvpRulesetsDisableLevelScaling{false};
 std::vector<AscensionRulesets::Guard> rulesetGuards;
@@ -99,6 +106,27 @@ void NotifyLevelScalingIfChanged(Player* player, bool blockedBefore)
         player->RefreshQuestLogQueries();
 }
 
+uint32 CurrentSelection(Player const* player)
+{
+    if (player->HasAura(SPELL_HIGH_RISK))
+        return SPELL_SELECT_HIGH_RISK;
+    if (player->HasAura(SPELL_PVE))
+        return SPELL_SELECT_PVE;
+    return player->HasAura(SPELL_WAR_MODE) ? SPELL_SELECT_WAR_MODE : 0;
+}
+
+void RememberInstanceRuleset(Player* player)
+{
+    Map const* map = player->FindMap();
+    if (!map || !map->IsDungeon())
+    {
+        player->CustomData.Erase(InstanceRulesetKey);
+        return;
+    }
+    if (uint32 const selectionId = CurrentSelection(player))
+        player->CustomData.GetDefault<InstanceRuleset>(InstanceRulesetKey)->SelectionId = selectionId;
+}
+
 void ApplyRuleset(Player* player, uint32 selectionId, bool forChallenge = false)
 {
     if (!AscensionRulesets::CanApply(player, SelectedRuleset(selectionId), forChallenge))
@@ -120,6 +148,17 @@ void ApplyRuleset(Player* player, uint32 selectionId, bool forChallenge = false)
     SyncRulesetPvP(player);
     RefreshMercenariesFor(player);
     NotifyLevelScalingIfChanged(player, blockedBefore);
+    RememberInstanceRuleset(player);
+}
+
+void RestoreInstanceRuleset(Player* player)
+{
+    InstanceRuleset const* remembered = player->CustomData.Get<InstanceRuleset>(InstanceRulesetKey);
+    if (!remembered || CurrentSelection(player) || AscensionRulesets::HighRiskSuspended(player))
+        return;
+
+    uint32 const selectionId = remembered->SelectionId;
+    ApplyRuleset(player, selectionId, true);
 }
 
 void SuspendHighRisk(Player* player)
@@ -255,8 +294,6 @@ public:
     {
         if (info->Id == SPELL_HIGH_RISK || info->Id == SPELL_WAR_MODE || info->Id == SPELL_PVE)
             info->AttributesEx3 |= SPELL_ATTR3_ALLOW_AURA_WHILE_DEAD;
-        else if (info->Id == SPELL_WORLD_BOSS_REMOVE_PVE)
-            info->Effects[EFFECT_0].Effect = 0;
     }
 };
 
@@ -281,8 +318,10 @@ public:
 
     void OnPlayerMapChanged(Player* player) override
     {
+        RestoreInstanceRuleset(player);
         SyncHighRisk(player);
         SyncRulesetPvP(player);
+        RememberInstanceRuleset(player);
         if (pvpRulesetsDisableLevelScaling.load(std::memory_order_relaxed) && InPvPRuleset(player))
             player->RefreshQuestLogQueries();
     }
