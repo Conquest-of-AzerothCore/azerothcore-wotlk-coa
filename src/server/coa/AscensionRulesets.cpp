@@ -32,6 +32,7 @@ enum RulesetSpells : uint32
 
 constexpr char HighRiskSuspendedSetting[] = "core.ruleset.high_risk_suspended";
 constexpr Milliseconds TEAM_BATTLE_RECHECK_DELAY = 1s;
+constexpr uint32 MAP_AZUREGOS_PVE = 881;
 std::string const InstanceRulesetKey = "ascension_instance_ruleset";
 
 struct InstanceRuleset final : DataMap::Base
@@ -159,6 +160,12 @@ void RestoreInstanceRuleset(Player* player)
 
     uint32 const selectionId = remembered->SelectionId;
     ApplyRuleset(player, selectionId, true);
+}
+
+void RemovePveModeInAzuregosMap(Player* player)
+{
+    if (player->GetMapId() == MAP_AZUREGOS_PVE)
+        player->RemoveAurasDueToSpell(SPELL_PVE);
 }
 
 void SuspendHighRisk(Player* player)
@@ -322,6 +329,7 @@ public:
         SyncHighRisk(player);
         SyncRulesetPvP(player);
         RememberInstanceRuleset(player);
+        RemovePveModeInAzuregosMap(player);
         if (pvpRulesetsDisableLevelScaling.load(std::memory_order_relaxed) && InPvPRuleset(player))
             player->RefreshQuestLogQueries();
     }
@@ -347,6 +355,7 @@ public:
             ApplyRuleset(player, SPELL_SELECT_PVE);
         else
             SyncRulesetPvP(player);
+        RemovePveModeInAzuregosMap(player);
     }
 };
 

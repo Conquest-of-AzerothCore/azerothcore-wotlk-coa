@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "name": "Azuregos: a player who loses PvE Mode in his map has it back after leaving, War Mode and High-Risk stay",
+  "name": "Azuregos: PvE Mode goes on entering his map and comes back on leaving, War Mode and High-Risk stay",
   "contract": [
-    "Reflection (22067) of Azuregos triggers 22069 on its second effect. Spell 22069 has one effect, Remove Aura (164) on",
-    "PvE Mode (9931032), on enemies within 500 yards, so the PvE player has no ruleset for the rest of the fight.",
-    "Project ruling: a player who leaves the raid has the ruleset they had before it, without a visit to a resting",
-    "area. War Mode and High-Risk are not removed by the spell and must not turn into another ruleset."
+    "Ascension footage (World Boss Azuregos QUICK GUIDE, Q5_xJK2Q6dM, 0:17 and 0:19, reviewed 2026-12-24) shows the",
+    "PvE Mode icon in Azshara and not two seconds later on arrival in Azuregos (PvE), before any fight. Reflection",
+    "(22067) also triggers 22069, whose one effect is Remove Aura (164) on PvE Mode (9931032), so a player who has it",
+    "again during the fight loses it. Logging in inside the map does not give it back. Project ruling: a player who",
+    "leaves has the ruleset they had before, without a resting area. War Mode and High-Risk are not removed."
   ],
   "timeout_ms": 240000,
   "location": {
@@ -240,11 +241,12 @@
     },
     {
       "action": "assert",
-      "label": "PvE Mode is active on arrival",
+      "label": "Entering his map removes PvE Mode",
       "actor": "pve",
       "metric": "aura",
       "spell": 9931032,
-      "equals": 1
+      "equals": 0,
+      "within_ms": 3000
     },
     {
       "action": "assert",
@@ -260,6 +262,52 @@
       "actor": "risk",
       "metric": "aura",
       "spell": 1004019,
+      "equals": 1
+    },
+    {
+      "action": "relog",
+      "label": "The PvE player logs out and in inside his map",
+      "actor": "pve"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player is still in his map after the relog",
+      "actor": "pve",
+      "metric": "map_id",
+      "equals": 881,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "Logging in inside his map does not give PvE Mode back",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "pve",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: the player has PvE Mode again before the pull",
+      "actor": "pve",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: PvE Mode is on before the pull",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 9931032,
       "equals": 1
     },
     {
@@ -293,7 +341,7 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: the fight removed PvE Mode",
+      "label": "Reflection removes PvE Mode from a player who had it again",
       "actor": "pve",
       "metric": "aura",
       "spell": 9931032,
