@@ -284,6 +284,7 @@ enum PlayerHook
     PLAYERHOOK_ON_AFTER_TRADE_MONEY,
     PLAYERHOOK_ON_OPEN_WATER_FISHING_CATCH,
     PLAYERHOOK_ON_MODIFY_ENVIRONMENTAL_DAMAGE,
+    PLAYERHOOK_ON_CREATURE_CREDIT,
     PLAYERHOOK_END
 };
 
@@ -1259,6 +1260,15 @@ public:
      * @return true when the script resolved the mask
      */
     [[nodiscard]] virtual bool OnPlayerGetGameModeMask(Player const* /*player*/, uint32& /*mask*/) { return false; }
+
+    /**
+     * @brief This hook is called for every player credited with a creature, after the kill achievements are updated.
+     *
+     * @param player The credited player, who is not always the killer
+     * @param entry The credited creature entry, which can be a kill credit of the killed creature
+     * @param creature The killed creature, or nullptr for a kill credit
+     */
+    virtual void OnPlayerCreatureCredit(Player* /*player*/, uint32 /*entry*/, Creature* /*creature*/) { }
 };
 
 #endif

@@ -382,6 +382,7 @@
     "src/server/coa/CoACreatureScaling.cpp",
     "src/server/coa/CoACreatureScaling.h",
     "src/server/coa/CoACreatureScalingPolicy.h",
+    "src/server/coa/CoADungeonAchievements.cpp",
     "src/server/coa/CoADungeonBossKit.cpp",
     "src/server/coa/CoADungeonBossSpells.cpp",
     "src/server/coa/CoADungeonCompletion.cpp",
