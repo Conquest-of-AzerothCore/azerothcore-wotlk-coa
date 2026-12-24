@@ -5,7 +5,8 @@
     "Issue 16372: on Heroic and Mythic The Beast (10430) walked home without the reset the other leashed bosses have, because",
     "her script ended the chase at y -505 before her leash was reached. Crossing that line now resets her: the players see",
     "'The Beast has lost interest in fighting with you.', she vanishes, and she is back in her lair about 10 s later at full",
-    "health. The whole patrol in front of the lair stays inside her leash."
+    "health. The whole patrol in front of the lair stays inside her leash. Somebody reaching her lair while she is gone does",
+    "not start her patrol; reaching it after she is back does."
   ],
   "timeout_ms": 180000,
   "location": {
@@ -216,6 +217,11 @@
       "equals": 0
     },
     {
+      "action": "area_trigger",
+      "actor": "gm",
+      "id": 2066
+    },
+    {
       "action": "assert",
       "label": "She returns about 10 s after the reset",
       "actor": "gm",
@@ -242,6 +248,19 @@
       "metric": "position_x",
       "min": 122,
       "max": 126
+    },
+    {
+      "action": "area_trigger",
+      "actor": "gm",
+      "id": 2066
+    },
+    {
+      "action": "assert",
+      "label": "Reaching her lair once she is back starts her patrol again",
+      "actor": "beast",
+      "metric": "position_x",
+      "max": 112,
+      "within_ms": 20000
     }
   ]
 }

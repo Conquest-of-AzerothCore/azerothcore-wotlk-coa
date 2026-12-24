@@ -233,7 +233,7 @@ struct boss_the_beast : public BossAI
             }
             case DATA_BEAST_REACHED:
             {
-                if (!_beastReached)
+                if (!_beastReached && me->IsVisible())
                 {
                     _beastReached = true;
                     me->GetMotionMaster()->MoveWaypoint(BEAST_MOVEMENT_ID, true);
