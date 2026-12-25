@@ -11410,6 +11410,21 @@ void CoAMythicExtrasSetHealthFactorSource(float (*source)(Map*))
     HealthFactorSource = source;
 }
 
+class aura_coa_burden_of_stone : public AuraScript
+{
+    PrepareAuraScript(aura_coa_burden_of_stone);
+
+    void RemoveAllStacks(DispelInfo* dispelInfo)
+    {
+        dispelInfo->SetRemovedCharges(GetStackAmount());
+    }
+
+    void Register() override
+    {
+        OnDispel += AuraDispelFn(aura_coa_burden_of_stone::RemoveAllStacks);
+    }
+};
+
 class CoAMythicExtrasConfig final : public WorldScript
 {
 public:
@@ -11537,4 +11552,5 @@ void AddCoAMythicClassicDungeonsScripts()
     new CoAMythicClassicDungeonsCreatures();
     new CoAMythicClassicDungeonsUnits();
     new CoAMythicClassicDungeonsSpells();
+    RegisterSpellScript(aura_coa_burden_of_stone);
 }

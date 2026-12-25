@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "name": "One dispel removes every stack of Burden of Stone (#16614)",
+  "contract": "Issue 16614: a dispel took one stack of the Ancient Stone Keeper's Burden of Stone 9985007 at a time, so the target still turned to stone. One Dispel Magic 527, which removes one effect, must remove the whole debuff. Maintainer decision of 2026-12-24; no captured value exists.",
+  "timeout_ms": 60000,
+  "location": {"map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0},
+  "players": [
+    {"id": "cleric", "race": 1, "class": 27, "level": 80},
+    {"id": "victim", "race": 1, "class": 1, "level": 80}
+  ],
+  "steps": [
+    {"action": "group", "actor": "cleric", "target": "victim"},
+    {"action": "learn", "actor": "cleric", "spell": 527},
+    {"action": "set_health", "actor": "victim", "value": 1000000, "maximum": 1000000},
+    {"action": "set_aura", "actor": "victim", "spell": 9985007, "stacks": 4},
+    {"label": "CONTROL: the victim carries four stacks", "action": "assert", "actor": "victim",
+     "metric": "aura_stacks", "spell": 9985007, "equals": 4},
+    {"label": "the cleric dispels once", "action": "cast", "actor": "cleric", "spell": 527, "target": "victim"},
+    {"label": "the whole debuff is gone", "action": "assert", "actor": "victim", "metric": "aura",
+     "spell": 9985007, "equals": 0, "within_ms": 1500}
+  ]
+}
