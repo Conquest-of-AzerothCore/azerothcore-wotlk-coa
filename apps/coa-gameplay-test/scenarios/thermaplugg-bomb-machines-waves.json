@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "name": "Mekgineer Thermaplugg lights one bomb machine every 20 seconds (#16628)",
+  "contract": [
+    "Issue #16628: live combat logs (2026-07-25 to 2026-08-07) show the first bomb machine about 7 s into the fight and",
+    "one more every 20 s, each lit one dropping a Walking Bomb 7915 at once and every 20 s, so waves of 1, 2, 3 and more",
+    "bombs. Counts are read about 7 s after each wave. A machine that is already lit is never picked again, so the",
+    "seventh and eighth waves stay at six bombs. Killing Thermaplugg turns every machine off and removes every bomb."
+  ],
+  "timeout_ms": 300000,
+  "location": {
+    "map": 90,
+    "x": -549.0,
+    "y": 702.0,
+    "z": -326.5,
+    "o": 0.0,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "encounter_start",
+      "actor": "tank",
+      "boss_entry": 7800,
+      "radius": 100
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "label": "The player walks up to Thermaplugg",
+      "actor": "tank",
+      "map": 90,
+      "x": -534.324,
+      "y": 670.159,
+      "z": -325.185,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The fight begins",
+      "actor": "tank",
+      "entry": 7800,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Thermaplugg fights",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "enter_combat",
+      "source_entry": 7800,
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "1 Walking Bombs have dropped after 7 s: 1 lit machine",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "3 Walking Bombs have dropped after 27 s: 2 lit machines",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 3
+    },
+    {
+      "action": "wait",
+      "ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "6 Walking Bombs have dropped after 47 s: 3 lit machines",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 6
+    },
+    {
+      "action": "wait",
+      "ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "10 Walking Bombs have dropped after 67 s: 4 lit machines",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 10
+    },
+    {
+      "action": "wait",
+      "ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "15 Walking Bombs have dropped after 87 s: 5 lit machines",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 15
+    },
+    {
+      "action": "wait",
+      "ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "21 Walking Bombs have dropped after 107 s: 6 lit machines",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 21
+    },
+    {
+      "action": "wait",
+      "ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "27 Walking Bombs have dropped after 127 s: all six stay lit",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 27
+    },
+    {
+      "action": "wait",
+      "ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "33 Walking Bombs have dropped after 147 s: all six stay lit",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 33
+    },
+    {
+      "action": "assert",
+      "label": "He picks every 20 s; the last two picks find no unlit machine",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 11518,
+      "source_entry": 7800,
+      "equals": 8
+    },
+    {
+      "action": "assert",
+      "label": "The machines light no sooner than every 20 s",
+      "actor": "tank",
+      "metric": "timeline_interval_min_ms",
+      "event": "cast",
+      "spell": 11518,
+      "source_entry": 7800,
+      "min": 19500
+    },
+    {
+      "action": "assert",
+      "label": "The machines light no later than every 20 s",
+      "actor": "tank",
+      "metric": "timeline_interval_max_ms",
+      "event": "cast",
+      "spell": 11518,
+      "source_entry": 7800,
+      "max": 20800
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Thermaplugg dies",
+      "actor": "tank",
+      "entry": 7800,
+      "radius": 100,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "No living Walking Bomb is left",
+      "actor": "tank",
+      "metric": "nearby_creature_count",
+      "entry": 7915,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No body of a Walking Bomb is left",
+      "actor": "tank",
+      "metric": "nearby_creature_count",
+      "entry": 7915,
+      "equals": 0,
+      "dead": true
+    },
+    {
+      "action": "wait",
+      "ms": 25000
+    },
+    {
+      "action": "assert",
+      "label": "The machines drop nothing after his death",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 33
+    },
+    {
+      "action": "assert",
+      "label": "No living Walking Bomb is left",
+      "actor": "tank",
+      "metric": "nearby_creature_count",
+      "entry": 7915,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No body of a Walking Bomb is left",
+      "actor": "tank",
+      "metric": "nearby_creature_count",
+      "entry": 7915,
+      "equals": 0,
+      "dead": true
+    }
+  ]
+}

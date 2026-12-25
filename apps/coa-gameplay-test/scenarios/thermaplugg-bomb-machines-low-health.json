@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "name": "Mekgineer Thermaplugg lights one extra bomb machine below 20% health (#16628)",
+  "contract": [
+    "Issue #16628: below 20% health Thermaplugg lights one more machine, once per fight. He is brought to 19% between",
+    "his first (7 s) and second (27 s) regular pick, so 11518 is cast three times in the first 32 s."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 90,
+    "x": -549.0,
+    "y": 702.0,
+    "z": -326.5,
+    "o": 0.0,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "encounter_start",
+      "actor": "tank",
+      "boss_entry": 7800,
+      "radius": 100
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "label": "The player walks up to Thermaplugg",
+      "actor": "tank",
+      "map": 90,
+      "x": -534.324,
+      "y": 670.159,
+      "z": -325.185,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The fight begins",
+      "actor": "tank",
+      "entry": 7800,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Thermaplugg fights",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "enter_combat",
+      "source_entry": 7800,
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: one machine is lit",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 11518,
+      "source_entry": 7800,
+      "equals": 1
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "tank",
+      "entry": 7800,
+      "pct": 19
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Below 20% he lights one more",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 11518,
+      "source_entry": 7800,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "The extra machine drops its bomb at once",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 2
+    },
+    {
+      "action": "wait",
+      "ms": 16000
+    },
+    {
+      "action": "assert",
+      "label": "Only the regular pick follows",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 11518,
+      "source_entry": 7800,
+      "equals": 3
+    }
+  ]
+}

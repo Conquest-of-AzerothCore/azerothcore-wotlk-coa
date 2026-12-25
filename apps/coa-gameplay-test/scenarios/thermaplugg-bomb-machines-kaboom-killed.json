@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "name": "A Walking Bomb killed during its Kaboom! cast does not explode (#16628)",
+  "contract": [
+    "Issue #16628: in the live logs a Walking Bomb killed during the 1 s cast of Kaboom! 2102784 does not explode. The",
+    "first bomb is killed about 300 ms after it comes within 5 yards. The second wave is left alone and explodes."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 90,
+    "x": -549.0,
+    "y": 702.0,
+    "z": -326.5,
+    "o": 0.0,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "encounter_start",
+      "actor": "tank",
+      "boss_entry": 7800,
+      "radius": 100
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "label": "The player walks up to Thermaplugg",
+      "actor": "tank",
+      "map": 90,
+      "x": -534.324,
+      "y": 670.159,
+      "z": -325.185,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The fight begins",
+      "actor": "tank",
+      "entry": 7800,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Thermaplugg fights",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "enter_combat",
+      "source_entry": 7800,
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the first Walking Bomb drops",
+      "actor": "tank",
+      "metric": "nearby_creature_count",
+      "entry": 7915,
+      "equals": 1,
+      "within_ms": 12000
+    },
+    {
+      "action": "snapshot",
+      "actor": "tank",
+      "metric": "timeline_first_ms",
+      "event": "spawn",
+      "source_entry": 7915,
+      "save_as": "landed"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the bomb is within 5 yards",
+      "actor": "tank",
+      "metric": "nearest_creature_distance",
+      "entry": 7915,
+      "min": 0,
+      "max": 5,
+      "within_ms": 12000
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the bomb is still alive",
+      "actor": "tank",
+      "metric": "nearby_creature_count",
+      "entry": 7915,
+      "equals": 1
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The bomb is killed during its cast",
+      "actor": "tank",
+      "entry": 7915,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Kaboom! never goes off",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 2102784,
+      "source_entry": 7915,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Nothing hits the player",
+      "actor": "tank",
+      "metric": "spell_damage_count",
+      "target": "tank",
+      "caster_entry": 7915,
+      "spell": 2102784,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the next wave explodes",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 2102784,
+      "source_entry": 7915,
+      "min": 1,
+      "within_ms": 25000
+    }
+  ]
+}
