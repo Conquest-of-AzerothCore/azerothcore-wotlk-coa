@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "name": "Worldforged Sandfury Ritual Mace lies at its catalogue spot in Tanaris (#15963)",
-  "contract": "#15963 reported the Sandfury Ritual Mace pickup (gameobject entry 515840, guid 6970030) half in the ground. It still stood at the #7673 placeholder (-7209.61, -2967.19, 8.795) with no rotation. The fix restores the AscensionDB catalogue and first-pass spot (-7211.2, -2978.26, 9.492; 4 sightings) and its rotation. Expected: the mace lies there, about 0.7 yd over the ground at the catalogue height, and opens with loot.",
+  "name": "Worldforged Sandfury Ritual Mace lies at its hand-placed spot in Tanaris (#15963)",
+  "contract": "#15963 reported the Sandfury Ritual Mace pickup (gameobject entry 515840, guid 6970030) half in the ground. It still stood at the #7673 placeholder (-7209.61, -2967.19, 8.795) with no rotation. The fix restores the AscensionDB catalogue and first-pass spot (-7211.2, -2978.26, 9.492; 4 sightings) and its rotation. The fix expected the mace to lie there, about 0.7 yd over the ground at the catalogue height, and opens with loot. zzzz_rev_20261221_Tanaris_Batch1 then re-places it by hand in game at (-7209.6099, -2977.4252, 8.8326) with its rotation, its origin 0.037 yd above the ground. Expected now: the mace lies there on the ground and opens with loot.",
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": -7213.0,
-    "y": -2980.0,
-    "z": 8.8,
+    "x": -7211.6,
+    "y": -2977.4,
+    "z": 9.3,
     "o": 0
   },
   "players": [
@@ -38,23 +38,23 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the mace is at its catalogue spot instead of 11.2 yd away",
+      "label": "DISCRIMINATING: the mace is at its hand-placed spot instead of the placeholder 10.3 yd away",
       "actor": "p",
       "metric": "spawn_distance",
-      "x": -7211.2,
-      "y": -2978.26,
-      "z": 9.492,
+      "x": -7209.6099,
+      "y": -2977.4252,
+      "z": 8.8326,
       "max": 0.3,
       "guid": 6970030,
       "spawn_type": "gameobject"
     },
     {
       "action": "assert",
-      "label": "it stands at the catalogue height above the ground instead of at ground level",
+      "label": "it lies on the ground at its hand-placed tilt",
       "actor": "p",
       "metric": "spawn_ground_gap",
-      "min": 0.5,
-      "max": 0.9,
+      "min": -0.15,
+      "max": 0.2,
       "guid": 6970030,
       "spawn_type": "gameobject"
     },

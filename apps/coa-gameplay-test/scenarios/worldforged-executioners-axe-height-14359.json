@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "Worldforged Executioner's Axe rests on the ground in Gadgetzan (#14359)",
-  "contract": "#14359 reported the Executioner's Axe pickup (gameobject entry 90492, guid 6941710) sunk into the ground. Its origin sat on the terrain at z 8.435, but its item model is centred on the origin, so its lower half was buried. rev_20261217_14359 raises it to z 8.715, where the lowest vertex of the model rests on the terrain. Expected: the axe rests on the ground and opens.",
+  "contract": "#14359 reported the Executioner's Axe pickup (gameobject entry 90492, guid 6941710) sunk into the ground. Its origin sat on the terrain at z 8.435, but its item model is centred on the origin, so its lower half was buried. rev_20261217_14359 raises it to z 8.715, where the lowest vertex of the model rests on the terrain. The axe then rested on the ground and opened. zzzz_rev_20261221_Tanaris_Batch1 re-places it by hand in game at (-7182.3464, -3978.4832, 10.9323) with a tilt rotation, its origin 0.007 yd from the ground the server finds under it. Expected now: the axe stands there with open space above it and opens.",
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": -7179.5,
-    "y": -3975.3,
-    "z": 8.5,
+    "x": -7180.3,
+    "y": -3978.5,
+    "z": 9.0,
     "o": 0
   },
   "players": [
@@ -39,11 +39,11 @@
     {
       "action": "assert",
       "actor": "p",
-      "label": "the axe stays at its spot",
+      "label": "the axe stands at its hand-placed spot",
       "metric": "spawn_distance",
-      "x": -7182.8,
-      "y": -3975.0,
-      "z": 8.715,
+      "x": -7182.3464,
+      "y": -3978.4832,
+      "z": 10.9323,
       "max": 0.3,
       "guid": 6941710,
       "spawn_type": "gameobject"
@@ -51,10 +51,10 @@
     {
       "action": "assert",
       "actor": "p",
-      "label": "DISCRIMINATING: the axe model rests on the ground instead of half buried in it",
+      "label": "DISCRIMINATING: the axe stands at its hand-placed tilt with its origin on the ground",
       "metric": "spawn_ground_gap",
-      "min": 0.25,
-      "max": 0.35,
+      "min": -0.15,
+      "max": 0.15,
       "guid": 6941710,
       "spawn_type": "gameobject"
     },

@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "Worldforged Watcher's Mantle in Tanaris stands on terrain instead of underground (#13433)",
-  "contract": "#13433 reported Watcher's Mantle (gameobject entry 515750, guid 6942407, drops item 515750) missing in Tanaris. The realm-map pass moved (x, y) 5.03 yd south-west to (-9623.500, -2833.800) where .map terrain is 13.688 while keeping z 11.903, burying it 1.785 yd underground. rev_20261126_13433 restores first-pass realm-dump row 6900504 (-9622.309, -2828.916, 11.903; +0.005 yd above .map terrain 11.899). Expected: the pickup stands at (-9622.309, -2828.916, 11.903) flush on the terrain surface, is not under water, has open headroom, and opens with loot from 1.51 yd away.",
+  "contract": "#13433 reported Watcher's Mantle (gameobject entry 515750, guid 6942407, drops item 515750) missing in Tanaris. The realm-map pass moved (x, y) 5.03 yd south-west to (-9623.500, -2833.800) where .map terrain is 13.688 while keeping z 11.903, burying it 1.785 yd underground. rev_20261126_13433 restores first-pass realm-dump row 6900504 (-9622.309, -2828.916, 11.903; +0.005 yd above .map terrain 11.899). The fix expected the pickup at (-9622.309, -2828.916, 11.903) flush on the terrain surface, is not under water, has open headroom, and opens with loot from 1.51 yd away. zzzz_rev_20261221_Tanaris_Batch1 then re-places it by hand in game at (-9627.8188, -2828.9199, 12.8349) with its rotation, 5.59 yd from that spot; the position check follows it.",
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": -9620.81,
+    "x": -9626.32,
     "y": -2828.92,
-    "z": 11.71,
+    "z": 13.3,
     "o": 0
   },
   "players": [
@@ -38,12 +38,12 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the pickup stands at its realm-dump spot (-9622.309, -2828.916, 11.903) instead of 5.03 yd away underground",
+      "label": "DISCRIMINATING: the pickup stands at its hand-placed spot (-9627.8188, -2828.9199, 12.8349) instead of underground",
       "actor": "p",
       "metric": "spawn_distance",
-      "x": -9622.309,
-      "y": -2828.916,
-      "z": 11.903,
+      "x": -9627.8188,
+      "y": -2828.9199,
+      "z": 12.8349,
       "max": 0.3,
       "guid": 6942407,
       "spawn_type": "gameobject"

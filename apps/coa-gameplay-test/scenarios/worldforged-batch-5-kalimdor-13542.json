@@ -91,7 +91,7 @@
     { "action": "teleport", "actor": "p", "map": 1, "x": -7718.5, "y": -4635.58, "z": 10.8, "o": 0 },
     { "action": "wait", "ms": 2500 },
     { "action": "assert", "label": "#14363: Stolen Caravan Crate (515902) is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 515902, "equals": 1 },
-    { "action": "assert", "label": "#14363: Stolen Caravan Crate stands at sighting (-7719.572, -4635.582, 10.535)", "actor": "p", "metric": "spawn_distance", "guid": 6941660, "spawn_type": "gameobject", "x": -7719.572, "y": -4635.582, "z": 10.535, "max": 0.2 },
+    { "action": "assert", "label": "#14363: Stolen Caravan Crate stands at its Tanaris batch spot (-7716.1514, -4634.6703, 8.9897)", "actor": "p", "metric": "spawn_distance", "guid": 6941660, "spawn_type": "gameobject", "x": -7716.1514, "y": -4634.6703, "z": 8.9897, "max": 0.2 },
     { "action": "assert", "label": "#14363: Stolen Caravan Crate rests on terrain", "actor": "p", "metric": "spawn_ground_gap", "guid": 6941660, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
     { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
     { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 515902 },
