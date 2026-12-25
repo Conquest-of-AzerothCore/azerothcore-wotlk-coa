@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "name": "A no-mail challenge lets the hero take the riding pamphlet an NPC mails at level 20 (#13853)",
+  "contract": [
+    "Report #13853: in a trial with the No Mail rule the player cannot take items from mail the game sends through NPCs,",
+    "such as the Riding Training Pamphlet at level 20. Expected: the rule stops mail from players; mail from an NPC is",
+    "gameplay. Under Bloodbath (challenge 15, NO_MAIL) the human hero reaches level 20, the native level reward",
+    "(mail_level_reward: template 224, sender 4732) mails the pamphlet 46875, and CMSG_MAIL_TAKE_ITEM answers MAIL_OK (0)",
+    "with the item in the bags. A Peacebloom mailed by another character stays refused (6)."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "sender",
+      "name": "Coanpcmsend",
+      "race": 1,
+      "class": 23,
+      "level": 1
+    },
+    {
+      "id": "hero",
+      "name": "Coanpcmhero",
+      "race": 1,
+      "class": 23,
+      "level": 1,
+      "account_of": "sender"
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "start_challenge",
+      "label": "Fixture: the hero runs Bloodbath (NO_MAIL)",
+      "actor": "hero",
+      "challenge": 15,
+      "level": 1
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "challenge_start_code",
+      "equals": 0
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "sender",
+      "entry": 142119
+    },
+    {
+      "action": "add_item",
+      "actor": "sender",
+      "item": 2447
+    },
+    {
+      "action": "client_packet",
+      "label": "Mail a Peacebloom to the hero",
+      "actor": "sender",
+      "opcode": 568,
+      "consumed": false,
+      "fields": [
+        {
+          "gameobject_guid": 142119
+        },
+        {
+          "string": "Coanpcmhero"
+        },
+        {
+          "string": "Ordinary item"
+        },
+        {
+          "string": "Peacebloom"
+        },
+        {
+          "u32": 41
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 1
+        },
+        {
+          "u8": 0
+        },
+        {
+          "item_guid": 2447
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u64": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "sender",
+      "metric": "server_packet_u32",
+      "opcode": 569,
+      "index": 2,
+      "equals": 0,
+      "label": "The Peacebloom mail is accepted"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no riding pamphlet before level 20",
+      "actor": "hero",
+      "metric": "mail_has_item",
+      "item": 46875,
+      "equals": 0
+    },
+    {
+      "action": "set_level",
+      "label": "The hero reaches level 20",
+      "actor": "hero",
+      "value": 20
+    },
+    {
+      "action": "assert",
+      "label": "The stable master mails the Riding Training Pamphlet",
+      "actor": "hero",
+      "metric": "mail_has_item",
+      "item": 46875,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "mail_has_item",
+      "item": 2447,
+      "equals": 1,
+      "within_ms": 1000,
+      "label": "The player mail arrived"
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "hero",
+      "entry": 142119
+    },
+    {
+      "action": "client_packet",
+      "actor": "hero",
+      "opcode": 582,
+      "fields": [
+        {
+          "gameobject_guid": 142119
+        },
+        {
+          "mail_id": 46875
+        },
+        {
+          "mail_item_guid": 46875
+        }
+      ],
+      "label": "DISCRIMINATING: the challenge hook passes the take from NPC mail",
+      "early": false,
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "actor": "hero",
+      "opcode": 582,
+      "fields": [
+        {
+          "gameobject_guid": 142119
+        },
+        {
+          "mail_id": 46875
+        },
+        {
+          "mail_item_guid": 46875
+        }
+      ],
+      "label": "The mailbox hands over the pamphlet",
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "The NPC mail take succeeds",
+      "actor": "hero",
+      "metric": "server_packet_u32",
+      "opcode": 569,
+      "index": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The pamphlet is in the bags",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 46875,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The mail no longer holds the pamphlet",
+      "actor": "hero",
+      "metric": "mail_has_item",
+      "item": 46875,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "client_packet",
+      "actor": "hero",
+      "opcode": 582,
+      "fields": [
+        {
+          "gameobject_guid": 142119
+        },
+        {
+          "mail_id": 2447
+        },
+        {
+          "mail_item_guid": 2447
+        }
+      ],
+      "label": "CONTROL: the challenge refuses the player-mailed Peacebloom take",
+      "early": false,
+      "consumed": true
+    },
+    {
+      "action": "assert",
+      "label": "The refusal is MAIL_ERR_INTERNAL_ERROR",
+      "actor": "hero",
+      "metric": "server_packet_u32",
+      "opcode": 569,
+      "index": 2,
+      "equals": 6
+    },
+    {
+      "action": "assert",
+      "label": "The Peacebloom is not in the bags",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 2447,
+      "equals": 0
+    }
+  ]
+}
