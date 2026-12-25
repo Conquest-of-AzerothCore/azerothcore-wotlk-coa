@@ -1,0 +1,373 @@
+{
+  "schema": 1,
+  "name": "Techbot on Mythic: health, level, bugs, Battle DOT Net and loot (#16635)",
+  "contract": [
+    "Issue #16635: Mythic values follow the dungeon's other Mythic bosses (483,730 for Electrocutioner 6000 and Grubbis).",
+    "A bug has the Heroic 4,261 health x 1.30 = 5,539.",
+    "He drops one of his three Mythic weapons. With 10000 fills each item's rate stays within 30-37% (7 standard errors).",
+    "The two quest items keep dropping for players on their quests, as on Normal."
+  ],
+  "timeout_ms": 240000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "other",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "other",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "other",
+      "value": 1
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "other"
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "label": "The tank enters Gnomeregan",
+      "actor": "tank",
+      "map": 90,
+      "x": -417.62,
+      "y": 178.705,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "label": "The other player follows",
+      "actor": "other",
+      "map": 90,
+      "x": -414.62,
+      "y": 178.705,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Gnomeregan on Mythic",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "encounter_start",
+      "actor": "tank",
+      "boss_entry": 6231,
+      "radius": 150
+    },
+    {
+      "action": "teleport",
+      "label": "The tank walks up to Techbot",
+      "actor": "tank",
+      "map": 90,
+      "x": -366.731,
+      "y": 135.223,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "label": "The other player walks up too",
+      "actor": "other",
+      "map": 90,
+      "x": -362.731,
+      "y": 135.223,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Techbot uses his Mythic template",
+      "actor": "tank",
+      "metric": "nearby_creature_template",
+      "entry": 6231,
+      "equals": 206231
+    },
+    {
+      "action": "assert",
+      "label": "Techbot's Mythic health",
+      "actor": "tank",
+      "metric": "nearby_creature_max_health",
+      "entry": 6231,
+      "equals": 483730
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "tank",
+      "entry": 6231,
+      "as": "techbot"
+    },
+    {
+      "action": "assert",
+      "label": "Techbot is level 63",
+      "actor": "techbot",
+      "metric": "level",
+      "equals": 63
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The fight begins",
+      "actor": "tank",
+      "entry": 6231,
+      "radius": 100,
+      "damage_pct": 10
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The other player joins",
+      "actor": "other",
+      "entry": 6231,
+      "radius": 100,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "The bugs come",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7732,
+      "min": 1,
+      "within_ms": 36000
+    },
+    {
+      "action": "assert",
+      "label": "A bug's Mythic health",
+      "actor": "tank",
+      "metric": "nearby_creature_max_health",
+      "entry": 7732,
+      "equals": 5539
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "tank",
+      "entry": 7732,
+      "as": "bug"
+    },
+    {
+      "action": "assert",
+      "label": "A bug is level 61",
+      "actor": "bug",
+      "metric": "level",
+      "equals": 61
+    },
+    {
+      "action": "assert",
+      "label": "Hot Fix lands",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 2102816,
+      "source_entry": 6231,
+      "equals": 1,
+      "within_ms": 20000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "The bugs heal him",
+      "actor": "tank",
+      "metric": "spell_heal_count",
+      "spell": 2102822,
+      "caster_entry": 7732,
+      "min": 9
+    },
+    {
+      "action": "assert",
+      "label": "Each for its full health",
+      "actor": "tank",
+      "metric": "spell_heal_min",
+      "spell": 2102822,
+      "caster_entry": 7732,
+      "equals": 5539
+    },
+    {
+      "action": "assert",
+      "label": "Never more",
+      "actor": "tank",
+      "metric": "spell_heal_max",
+      "spell": 2102822,
+      "caster_entry": 7732,
+      "equals": 5539
+    },
+    {
+      "action": "assert",
+      "label": "Battle DOT Net is the Mythic version",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 2102820,
+      "source_entry": 6231,
+      "target_actors": [
+        "other"
+      ],
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "One of three: Supercharger Battle Axe",
+      "actor": "tank",
+      "metric": "creature_loot_item_rate",
+      "entry": 206231,
+      "item": 1659486,
+      "min": 30,
+      "max": 37
+    },
+    {
+      "action": "assert",
+      "label": "One of three: Hi-tech Supergun",
+      "actor": "tank",
+      "metric": "creature_loot_item_rate",
+      "entry": 206231,
+      "item": 1659487,
+      "min": 30,
+      "max": 37
+    },
+    {
+      "action": "assert",
+      "label": "One of three: Oscillating Power Hammer",
+      "actor": "tank",
+      "metric": "creature_loot_item_rate",
+      "entry": 206231,
+      "item": 1659488,
+      "min": 30,
+      "max": 37
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "tank",
+      "quest": 2922,
+      "complete": false
+    },
+    {
+      "action": "destroy_item",
+      "label": "The player has no Techbot's Memory Core",
+      "actor": "tank",
+      "item": 9277
+    },
+    {
+      "action": "assert",
+      "label": "Techbot's Memory Core drops for its quest",
+      "actor": "tank",
+      "metric": "creature_loot_item_rate",
+      "entry": 206231,
+      "item": 9277,
+      "quest_loot": true,
+      "equals": 100
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "tank",
+      "quest": 2928,
+      "complete": false
+    },
+    {
+      "action": "destroy_item",
+      "label": "The player has no Robo-mechanical Guts",
+      "actor": "tank",
+      "item": 9309
+    },
+    {
+      "action": "assert",
+      "label": "Robo-mechanical Guts drops for its quest",
+      "actor": "tank",
+      "metric": "creature_loot_item_rate",
+      "entry": 206231,
+      "item": 9309,
+      "quest_loot": true,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no achievement yet",
+      "actor": "tank",
+      "metric": "has_achievement",
+      "achievement": 120833,
+      "equals": 0
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Techbot dies",
+      "actor": "tank",
+      "entry": 6231,
+      "radius": 100,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "The kill counts for Mythic: Techbot",
+      "actor": "tank",
+      "metric": "has_achievement",
+      "achievement": 120833,
+      "equals": 1,
+      "within_ms": 5000
+    }
+  ]
+}

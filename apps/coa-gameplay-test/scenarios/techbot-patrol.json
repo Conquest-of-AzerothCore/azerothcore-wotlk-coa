@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "name": "Techbot patrols the lower platform of Gnomeregan (#16635)",
+  "contract": [
+    "Issue #16635: Techbot 6231 had no spawn in Gnomeregan. He now walks a loop of ten points round the lower platform.",
+    "The player stands at waypoints 2, 4, 7, 9 and 1 in turn, unseen in GM mode, and Techbot must come within 4 yards of",
+    "each. Seeing him at 1 and 2 again shows that the loop repeats."
+  ],
+  "timeout_ms": 480000,
+  "location": {
+    "map": 90,
+    "x": -417.62,
+    "y": 178.705,
+    "z": -154.243,
+    "o": 0,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "command",
+      "label": "Techbot ignores the player",
+      "actor": "tank",
+      "command": ".gm on"
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "teleport",
+      "label": "Look at waypoint 2",
+      "actor": "tank",
+      "map": 90,
+      "x": -365.625,
+      "y": 81.567,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Techbot walks past waypoint 2",
+      "actor": "tank",
+      "metric": "nearest_creature_distance",
+      "entry": 6231,
+      "min": 0,
+      "max": 4,
+      "within_ms": 60000
+    },
+    {
+      "action": "assert",
+      "label": "One Techbot is in the dungeon",
+      "actor": "tank",
+      "metric": "nearby_creature_count",
+      "entry": 6231,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "label": "Look at waypoint 4",
+      "actor": "tank",
+      "map": 90,
+      "x": -405.543,
+      "y": 41.588,
+      "z": -154.273,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Techbot walks past waypoint 4",
+      "actor": "tank",
+      "metric": "nearest_creature_distance",
+      "entry": 6231,
+      "min": 0,
+      "max": 4,
+      "within_ms": 60000
+    },
+    {
+      "action": "teleport",
+      "label": "Look at waypoint 7",
+      "actor": "tank",
+      "map": 90,
+      "x": -505.535,
+      "y": 76.229,
+      "z": -154.277,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Techbot walks past waypoint 7",
+      "actor": "tank",
+      "metric": "nearest_creature_distance",
+      "entry": 6231,
+      "min": 0,
+      "max": 4,
+      "within_ms": 90000
+    },
+    {
+      "action": "teleport",
+      "label": "Look at waypoint 9",
+      "actor": "tank",
+      "map": 90,
+      "x": -467.519,
+      "y": 175.739,
+      "z": -154.236,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Techbot walks past waypoint 9",
+      "actor": "tank",
+      "metric": "nearest_creature_distance",
+      "entry": 6231,
+      "min": 0,
+      "max": 4,
+      "within_ms": 90000
+    },
+    {
+      "action": "teleport",
+      "label": "Look at waypoint 1",
+      "actor": "tank",
+      "map": 90,
+      "x": -366.731,
+      "y": 135.223,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Techbot walks past waypoint 1",
+      "actor": "tank",
+      "metric": "nearest_creature_distance",
+      "entry": 6231,
+      "min": 0,
+      "max": 4,
+      "within_ms": 90000
+    },
+    {
+      "action": "teleport",
+      "label": "Look at waypoint 2",
+      "actor": "tank",
+      "map": 90,
+      "x": -365.625,
+      "y": 81.567,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Techbot walks past waypoint 2",
+      "actor": "tank",
+      "metric": "nearest_creature_distance",
+      "entry": 6231,
+      "min": 0,
+      "max": 4,
+      "within_ms": 60000
+    },
+    {
+      "action": "assert",
+      "label": "He is unhurt",
+      "actor": "tank",
+      "metric": "nearby_creature_health_pct",
+      "entry": 6231,
+      "equals": 100
+    }
+  ]
+}
