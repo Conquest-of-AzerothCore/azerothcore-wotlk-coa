@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "name": "Barbarian: Crusher 807183 cuts Crush damage only, Ancestral Strike untouched",
+  "contract": "Crusher 807183: \"Removes the cast time of Crush, but its damage is reduced by $s1% and it no longer stuns the enemy.\" Effect[0] is aura 108 (ADD_PCT_MODIFIER), MiscValue 0 (SPELLMOD_DAMAGE), BasePoints -16 / DieSides 1 = -15%. The fixed row carries mask word1 64 on both effects; the old mask 1048640 = 64 + 1048576 also covered Ancestral Strike. Expected values are computed from that DBC amount, not from the implementation: Crush reads 100000 * 0.85 = 85000 on a 100000 base; anything the mask does not select reads 100000. Rank flags re-checked against the installed DBC (OR-semantics, SpellInfo.cpp:1469): every taught Crush rank (500915, 501003-501011; 501009 and 501003 asserted) carries fam 18 [0,64,0] and keeps the -15%; every Ancestral Strike rank (801576, 802444-802450, 578267; 802450 and 801576 asserted) carries fam 18 [0,1048576,0] and must read the unmodified base, proving the excluded spell is untouched by the mask narrowing. Effect[1] (instant cast) is harmless on Ancestral Strike either way (already instant). The stun suppression in AscensionBarbarianAbilities.cpp:35 already gates Crush-only. No server code names 807183's masks; delivery is purely native spellmods.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "b",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 3000
+    },
+    {
+      "action": "unlearn",
+      "actor": "b",
+      "spell": 807183,
+      "all_specs": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Crusher is not known",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 807183,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Crush 501009 has no damage modifier yet",
+      "actor": "b",
+      "metric": "spell_modifier",
+      "spell": 501009,
+      "op": 0,
+      "base": 100000,
+      "min": 99998,
+      "max": 100002
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Crush 501003 has no damage modifier yet",
+      "actor": "b",
+      "metric": "spell_modifier",
+      "spell": 501003,
+      "op": 0,
+      "base": 100000,
+      "min": 99998,
+      "max": 100002
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Ancestral Strike 802450 reads the plain base",
+      "actor": "b",
+      "metric": "spell_modifier",
+      "spell": 802450,
+      "op": 0,
+      "base": 100000,
+      "min": 99998,
+      "max": 100002
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Ancestral Strike 801576 reads the plain base",
+      "actor": "b",
+      "metric": "spell_modifier",
+      "spell": 801576,
+      "op": 0,
+      "base": 100000,
+      "min": 99998,
+      "max": 100002
+    },
+    {
+      "action": "learn",
+      "actor": "b",
+      "spell": 807183
+    },
+    {
+      "action": "assert",
+      "label": "Crusher (807183) is active",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 807183,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Crush 501009 damage is reduced by 15%",
+      "actor": "b",
+      "metric": "spell_modifier",
+      "spell": 501009,
+      "op": 0,
+      "base": 100000,
+      "min": 84998,
+      "max": 85002
+    },
+    {
+      "action": "assert",
+      "label": "Crush 501003 damage is reduced by 15%",
+      "actor": "b",
+      "metric": "spell_modifier",
+      "spell": 501003,
+      "op": 0,
+      "base": 100000,
+      "min": 84998,
+      "max": 85002
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ancestral Strike 802450 is untouched by the mask narrowing",
+      "actor": "b",
+      "metric": "spell_modifier",
+      "spell": 802450,
+      "op": 0,
+      "base": 100000,
+      "min": 99998,
+      "max": 100002
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ancestral Strike 801576 is untouched by the mask narrowing",
+      "actor": "b",
+      "metric": "spell_modifier",
+      "spell": 801576,
+      "op": 0,
+      "base": 100000,
+      "min": 99998,
+      "max": 100002
+    }
+  ]
+}
