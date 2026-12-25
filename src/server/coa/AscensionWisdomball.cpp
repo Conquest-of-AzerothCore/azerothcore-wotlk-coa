@@ -19,6 +19,7 @@
 #include "ScriptMgr.h"
 #include "Timer.h"
 #include <algorithm>
+#include <iterator>
 #include <list>
 #include <mutex>
 #include <string>
@@ -42,6 +43,8 @@ constexpr float InteractionRange = 30.0f;
 constexpr uint32 StatusCheckIntervalMs = 2000;
 
 constexpr uint32 QuestsCompletedWithoutPlayerAction[] = { 3801, 3981, 3982, 4001, 4002, 4004, 4122, 4128, 4133, 4264, 4324, 4341, 4342, 4361, 4363, 5722, 5724, 7498, 7499, 7500, 7501, 7502, 7503, 7504, 7505, 7506, 7507, 7508, 8619, 8948, 11454, 11486, 11487, 12062 };
+
+constexpr uint32 QuestsStartedByTheirEscort[] = { 2904 };
 
 struct OverworldQuestSort
 {
@@ -458,8 +461,17 @@ std::vector<uint32> CarriedDungeonQuests(Player* player)
     return carried;
 }
 
+bool StartedByItsEscort(uint32 questId)
+{
+    return std::find(std::begin(QuestsStartedByTheirEscort), std::end(QuestsStartedByTheirEscort), questId) !=
+        std::end(QuestsStartedByTheirEscort);
+}
+
 bool CanOffer(Player* player, uint32 questId)
 {
+    if (StartedByItsEscort(questId))
+        return false;
+
     Quest const* quest = sObjectMgr->GetQuestTemplate(questId);
     if (!quest || IsPlaceholder(quest))
         return false;

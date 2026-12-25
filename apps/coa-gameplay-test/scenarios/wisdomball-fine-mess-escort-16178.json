@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "name": "The Wondrous Wisdomball does not offer A Fine Mess, which only Kernobee can start (#16178)",
+  "contract": [
+    "A Fine Mess (2904) completes when Kernobee 7850 reaches the Gnomeregan exit. He starts following only in",
+    "npc_kernobee's OnQuestAccept, so accepting the quest from the ball gave a quest that no escort belonged to.",
+    "The ball now leaves 2904 out. Expected: the ball in Gnomeregan (map 90) does not offer it, still offers the",
+    "neighbouring quests 2951 and 2841, and Kernobee still gives it to the same player."
+  ],
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "seeker",
+      "race": 10,
+      "class": 13,
+      "level": 80
+    }
+  ],
+  "location": {
+    "map": 90,
+    "x": -474.927,
+    "y": 443.173,
+    "z": -229.518,
+    "o": 3.0,
+    "ignore_access": true
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let Gnomeregan settle",
+      "ms": 8000
+    },
+    {
+      "action": "add_item",
+      "label": "Obtain the companion",
+      "actor": "seeker",
+      "item": 101169,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Learn its summon",
+      "actor": "seeker",
+      "item": 101169,
+      "spell": 55884
+    },
+    {
+      "action": "assert",
+      "label": "The summon is learned",
+      "actor": "seeker",
+      "metric": "knows_spell",
+      "spell": 83050,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "label": "Summon the ball",
+      "actor": "seeker",
+      "spell": 83050
+    },
+    {
+      "action": "wait",
+      "label": "Let the summon land",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The ball is out",
+      "actor": "seeker",
+      "metric": "owned_creature_count",
+      "entry": 79025,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: The Sparklematic 5200! is offered",
+      "actor": "seeker",
+      "metric": "ball_offers_quest",
+      "quest": 2951,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Rig Wars is offered",
+      "actor": "seeker",
+      "metric": "ball_offers_quest",
+      "quest": 2841,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player has not taken A Fine Mess",
+      "actor": "seeker",
+      "metric": "quest_status",
+      "quest": 2904,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player may take A Fine Mess",
+      "actor": "seeker",
+      "metric": "quest_takeable",
+      "quest": 2904,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: A Fine Mess is not offered",
+      "actor": "seeker",
+      "metric": "ball_offers_quest",
+      "quest": 2904,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "seeker",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "set_phase",
+      "label": "Enter the normal world phase",
+      "actor": "seeker",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "label": "Go to Kernobee",
+      "actor": "seeker",
+      "map": 90,
+      "x": -638.5,
+      "y": 71.0,
+      "z": -183.184,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let his room load",
+      "ms": 3000
+    },
+    {
+      "action": "quest_accept",
+      "label": "Take A Fine Mess from Kernobee",
+      "actor": "seeker",
+      "quest": 2904,
+      "entry": 7850
+    },
+    {
+      "action": "assert",
+      "label": "Kernobee gives A Fine Mess",
+      "actor": "seeker",
+      "metric": "quest_status",
+      "quest": 2904,
+      "equals": 3,
+      "within_ms": 4000
+    }
+  ]
+}
