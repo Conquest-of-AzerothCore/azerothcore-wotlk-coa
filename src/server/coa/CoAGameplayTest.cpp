@@ -3079,13 +3079,14 @@ public:
                     }
             };
             DungeonTuning::DifficultyOverrides overrides;
-            DungeonSpellDamage::TrashCaps caps;
-            parseTier(*difficulty, "heroic", overrides.heroic, caps.heroic);
-            parseTier(*difficulty, "mythic", overrides.mythic, caps.mythic);
+            DungeonSpellDamage::SettingOverrides spellDamage;
+            parseTier(*difficulty, "heroic", overrides.heroic, spellDamage.heroicTrashCap);
+            parseTier(*difficulty, "mythic", overrides.mythic, spellDamage.mythicTrashCap);
             overrides.applyToMythicPlus = difficulty->get<bool>("mythic.apply_to_mythic_plus", true);
             _dungeonDifficulty.emplace(overrides);
-            if (caps.heroic || caps.mythic)
-                _dungeonTrashCaps.emplace(caps);
+            if (auto scaling = difficulty->get_optional<bool>("mythic.boss_spell_health_scaling"))
+                spellDamage.bossSpellHealthScaling = *scaling;
+            _dungeonSpellDamage.emplace(spellDamage);
         }
         if (_scenario.get<bool>("ptr_character_copy", false))
         {
@@ -11683,7 +11684,7 @@ private:
     QueryCallbackProcessor _queries;
     std::optional<CreatureScaling::TestOverride> _creatureScaling;
     std::optional<DungeonTuning::TestOverride> _dungeonDifficulty;
-    std::optional<DungeonSpellDamage::TestOverride> _dungeonTrashCaps;
+    std::optional<DungeonSpellDamage::TestOverride> _dungeonSpellDamage;
     std::optional<PtrCharacterCopy::TestOverride> _ptrCharacterCopy;
     std::optional<AscensionVanityOwnership::TestOverride> _vanityOwnership;
     std::optional<TwoSideConfig> _twoSide;

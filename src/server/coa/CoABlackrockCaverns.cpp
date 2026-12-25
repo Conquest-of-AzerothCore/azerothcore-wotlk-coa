@@ -2297,7 +2297,8 @@ private:
             if (player->GetExactDist2d(pos.GetPositionX(), pos.GetPositionY()) <= FireZoneRadius &&
                 std::fabs(player->GetPositionZ() - pos.GetPositionZ()) < 6.0f)
             {
-                if (me->GetMap()->GetDifficulty() == DUNGEON_DIFFICULTY_EPIC)
+                if (me->GetMap()->GetDifficulty() == DUNGEON_DIFFICULTY_EPIC
+                    && DungeonSpellDamage::BossSpellHealthScaling())
                     CoADamage::Share(me, player, SPELL_LOBBED_FIREBALL, float(pct), SPELL_SCHOOL_MASK_FIRE);
                 else
                     DealDamage(
@@ -2380,7 +2381,8 @@ class spell_coa_brc_damage : public SpellScript
         {
             Aura const* armor = caster->GetAura(SPELL_SUPERHEATED_ARMOR);
             float const value = HeatWavePerStack * ((armor ? armor->GetStackAmount() : 1) + HeatWaveBaseStacks);
-            if (caster->GetMap()->GetDifficulty() == DUNGEON_DIFFICULTY_EPIC)
+            if (caster->GetMap()->GetDifficulty() == DUNGEON_DIFFICULTY_EPIC
+                && DungeonSpellDamage::BossSpellHealthScaling())
             {
                 SetHitDamage(0);
                 CoADamage::Share(caster, target, id, std::max(5.0f, CoADamage::BaselineShare(value) - 5.0f));

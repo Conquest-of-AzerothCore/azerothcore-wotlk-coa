@@ -45,21 +45,24 @@ namespace
     constexpr int32 DefaultTrashCapHeroic = 460;
     constexpr int32 DefaultTrashCapMythic = 600;
 
-    std::mutex CapLock;
+    std::mutex SettingLock;
     int32 ConfiguredTrashCapHeroic = DefaultTrashCapHeroic;
     int32 ConfiguredTrashCapMythic = DefaultTrashCapMythic;
-    std::optional<DungeonSpellDamage::TrashCaps> OverrideTrashCaps;
+    bool ConfiguredBossSpellHealthScaling = true;
+    DungeonSpellDamage::SettingOverrides Overrides;
     std::atomic<int32> ActiveTrashCapHeroic{ DefaultTrashCapHeroic };
     std::atomic<int32> ActiveTrashCapMythic{ DefaultTrashCapMythic };
+    std::atomic<bool> ActiveBossSpellHealthScaling{ true };
 
-    void PublishTrashCaps()
+    void PublishSettings()
     {
-        ActiveTrashCapHeroic = OverrideTrashCaps && OverrideTrashCaps->heroic
-            ? DungeonTuning::ClampTrashSpellCap(*OverrideTrashCaps->heroic)
+        ActiveTrashCapHeroic = Overrides.heroicTrashCap
+            ? DungeonTuning::ClampTrashSpellCap(*Overrides.heroicTrashCap)
             : ConfiguredTrashCapHeroic;
-        ActiveTrashCapMythic = OverrideTrashCaps && OverrideTrashCaps->mythic
-            ? DungeonTuning::ClampTrashSpellCap(*OverrideTrashCaps->mythic)
+        ActiveTrashCapMythic = Overrides.mythicTrashCap
+            ? DungeonTuning::ClampTrashSpellCap(*Overrides.mythicTrashCap)
             : ConfiguredTrashCapMythic;
+        ActiveBossSpellHealthScaling = Overrides.bossSpellHealthScaling.value_or(ConfiguredBossSpellHealthScaling);
     }
 
     int32 TrashCap(Unit const* attacker, SpellInfo const* spellInfo)
@@ -149,13 +152,17 @@ public:
             sConfigMgr->GetOption<int32>("CoA.DungeonDifficulty.Heroic.TrashSpellCap", DefaultTrashCapHeroic));
         int32 const mythic = DungeonTuning::ClampTrashSpellCap(
             sConfigMgr->GetOption<int32>("CoA.DungeonDifficulty.Mythic.TrashSpellCap", DefaultTrashCapMythic));
+        bool const bossScaling =
+            sConfigMgr->GetOption<bool>("CoA.DungeonDifficulty.Mythic.BossSpellHealthScaling", true);
         {
-            std::lock_guard<std::mutex> guard(CapLock);
+            std::lock_guard<std::mutex> guard(SettingLock);
             ConfiguredTrashCapHeroic = heroic;
             ConfiguredTrashCapMythic = mythic;
-            PublishTrashCaps();
+            ConfiguredBossSpellHealthScaling = bossScaling;
+            PublishSettings();
         }
         LOG_INFO("server.loading", ">> CoA dungeon trash spell caps: Heroic {}, Mythic {} (0 = off)", heroic, mythic);
+        LOG_INFO("server.loading", ">> CoA Mythic boss spell health scaling: {}", bossScaling ? "on" : "off");
     }
 
     void OnStartup() override
@@ -266,18 +273,23 @@ public:
     }
 };
 
-DungeonSpellDamage::TestOverride::TestOverride(TrashCaps const& caps)
+DungeonSpellDamage::TestOverride::TestOverride(SettingOverrides const& overrides)
 {
-    std::lock_guard<std::mutex> guard(CapLock);
-    OverrideTrashCaps = caps;
-    PublishTrashCaps();
+    std::lock_guard<std::mutex> guard(SettingLock);
+    Overrides = overrides;
+    PublishSettings();
 }
 
 DungeonSpellDamage::TestOverride::~TestOverride()
 {
-    std::lock_guard<std::mutex> guard(CapLock);
-    OverrideTrashCaps.reset();
-    PublishTrashCaps();
+    std::lock_guard<std::mutex> guard(SettingLock);
+    Overrides = {};
+    PublishSettings();
+}
+
+bool DungeonSpellDamage::BossSpellHealthScaling()
+{
+    return ActiveBossSpellHealthScaling;
 }
 
 bool DungeonSpellDamage::IsDungeonBossEntry(std::uint32_t entry)
@@ -314,7 +326,7 @@ Creature const* DungeonSpellDamage::MythicBossBehind(Unit const* attacker)
 
 bool DungeonSpellDamage::IsMythicBossSpell(Unit const* target, Unit const* attacker)
 {
-    return target && target->IsPlayer() && MythicBossBehind(attacker);
+    return BossSpellHealthScaling() && target && target->IsPlayer() && MythicBossBehind(attacker);
 }
 
 float DungeonSpellDamage::HealthFactor(Unit const* target, Unit const* attacker)
@@ -333,7 +345,7 @@ float DungeonSpellDamage::GrowWithKeystone(Unit const* attacker, Unit const* tar
 {
     uint32 (*source)(Map*) = KeystoneLevelSource;
     Map* map = attacker ? attacker->FindMap() : nullptr;
-    if (!source || !map || !target || damage <= 0.0f)
+    if (!BossSpellHealthScaling() || !source || !map || !target || damage <= 0.0f)
         return damage;
     uint32 const level = source(map);
     if (!level)

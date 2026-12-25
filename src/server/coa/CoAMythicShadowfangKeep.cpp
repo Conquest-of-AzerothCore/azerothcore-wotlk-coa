@@ -158,6 +158,14 @@ namespace
         source->DealSpellDamage(&damage, true);
     }
 
+    void ShareOrHit(Unit* source, Unit* target, uint32 spellId, uint32 amount, float percent)
+    {
+        if (DungeonSpellDamage::BossSpellHealthScaling())
+            CoADamage::Share(source, target, spellId, percent);
+        else
+            Hit(source, target, spellId, amount);
+    }
+
     Aura* Apply(Unit* source, Unit* target, uint32 spellId, int32 duration)
     {
         Aura* aura = source->AddAura(spellId, target);
@@ -464,8 +472,8 @@ namespace
             {
                 float const distance = std::min(50.0f, boss->GetExactDist(player));
                 player->SendPlaySpellVisual(KitJudgementImpact);
-                CoADamage::Share(boss, player, SpellJudgement,
-                    CoADamage::BaselineShare(1534.0f + 1497.0f * distance / 50.0f) - 5.0f);
+                float const amount = 1534.0f + 1497.0f * distance / 50.0f;
+                ShareOrHit(boss, player, SpellJudgement, uint32(amount), CoADamage::BaselineShare(amount) - 5.0f);
             }
         });
     }
@@ -485,7 +493,7 @@ namespace
                 for (Player* player : players)
                 {
                     player->SendPlaySpellVisual(KitScreechImpact);
-                    CoADamage::Share(boss, player, SpellPiercingScreech, 25.0f);
+                    ShareOrHit(boss, player, SpellPiercingScreech, 1534, 25.0f);
                     Apply(boss, player, SpellLocated, 2000);
                     Located[player->GetGUID()] = { KeyOf(boss), Now() + 2000 };
                 }
@@ -711,7 +719,7 @@ namespace
                 {
                     player->SendPlaySpellVisual(KitShadowImpact);
                     player->SendPlaySpellVisual(KitShadowNovaImpact);
-                    CoADamage::Share(boss, player, SpellShadowNova, 35.0f);
+                    ShareOrHit(boss, player, SpellShadowNova, 2058, 35.0f);
                 }
             });
         }
@@ -942,7 +950,7 @@ class spell_coa_sfk_wrath_of_arugal : public SpellScript
     {
         Unit* caster = GetCaster();
         Unit* target = GetHitUnit();
-        if (!caster || !target || GetHitDamage() <= 0
+        if (!caster || !target || GetHitDamage() <= 0 || !DungeonSpellDamage::BossSpellHealthScaling()
             || caster->GetMap()->GetSpawnMode() != DungeonMode::SpawnModeMythic)
             return;
         SetHitDamage(0);
