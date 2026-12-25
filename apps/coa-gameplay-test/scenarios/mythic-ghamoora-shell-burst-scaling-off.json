@@ -3,7 +3,8 @@
   "name": "Blackfathom Deeps (Mythic): Ghamoo-ra's shell burst lands in one hit when health scaling is off",
   "contract": [
     "With CoA.DungeonDifficulty.Mythic.BossSpellHealthScaling = 0 an unbroken shell bursts for 4000 in one hit.",
-    "Every player takes the same 4000 at any maximum health."
+    "Every player takes the same 4000 at any maximum health.",
+    "An absorb shield takes the burst."
   ],
   "timeout_ms": 180000,
   "dungeon_difficulty": {
@@ -32,6 +33,13 @@
       "class": 1,
       "level": 60,
       "allow_regeneration": false
+    },
+    {
+      "id": "shielded",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
     }
   ],
   "steps": [
@@ -43,6 +51,11 @@
       "action": "group",
       "actor": "tank",
       "target": "dps"
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "shielded"
     },
     {
       "action": "ascension_dungeon_difficulty_packet",
@@ -65,6 +78,15 @@
     {
       "action": "teleport",
       "actor": "dps",
+      "map": 389,
+      "x": -244.743,
+      "y": 150.085,
+      "z": -18.7494,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "shielded",
       "map": 389,
       "x": -244.743,
       "y": 150.085,
@@ -100,6 +122,12 @@
     {
       "action": "set_health",
       "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "shielded",
       "value": 1000000,
       "maximum": 1000000
     },
@@ -144,6 +172,18 @@
       "target": "tank",
       "equals": 1,
       "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 8000
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: Power Word: Shield absorbs 100000",
+      "actor": "shielded",
+      "spell": 17,
+      "stacks": 1,
+      "amount": 100000
     },
     {
       "action": "assert",
@@ -199,6 +239,26 @@
       "spell": 9985028,
       "metric": "spell_damage_count",
       "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "shielded",
+      "caster": "ghamoora",
+      "target": "shielded",
+      "spell": 9985028,
+      "label": "The shield absorbs the whole burst",
+      "metric": "spell_absorb_total",
+      "equals": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "shielded",
+      "caster": "ghamoora",
+      "target": "shielded",
+      "spell": 9985028,
+      "label": "The shielded player loses no health to it",
+      "metric": "spell_damage_with_resist_total",
+      "equals": 0
     }
   ]
 }

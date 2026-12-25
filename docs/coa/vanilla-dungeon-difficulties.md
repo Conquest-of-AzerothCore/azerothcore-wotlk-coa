@@ -178,9 +178,10 @@ on `.reload config`).
 
 `CoA.DungeonDifficulty.Mythic.BossSpellHealthScaling` (default 1, hot-reloadable on `.reload config`) ties the spells of
 Mythic and Mythic+ bosses and their summons to the health of the player they hit: a spell scales with maximum health /
-6000 (not on the boss's current target), named hits deal a share of maximum health, a keystone adds 2% per level up to
-60% of maximum health, and seven large bursts land over three seconds. `0` gives every player the fixed damage, the full
-keystone damage factor and one instant burst.
+6000, counting at most 20,000 health (not on the boss's current target), named hits deal a share of maximum health, a
+keystone adds 2% per level up to 60% of maximum health but never lowers a hit below its damage without a keystone, and
+seven large bursts land over three seconds. `0` gives every player the fixed damage, the full keystone damage factor and
+one instant burst; immunities, absorbs and effects that answer damage taken work the same in both modes.
 
 Because Mythic and Mythic+ share dungeon difficulty 2 (`DUNGEON_DIFFICULTY_EPIC`),
 `CoA.DungeonDifficulty.Mythic.ApplyToMythicPlus` controls whether Mythic+ keystone runs inherit the Mythic settings:

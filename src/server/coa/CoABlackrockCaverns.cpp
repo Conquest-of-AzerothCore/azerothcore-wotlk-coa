@@ -2297,9 +2297,12 @@ private:
             if (player->GetExactDist2d(pos.GetPositionX(), pos.GetPositionY()) <= FireZoneRadius &&
                 std::fabs(player->GetPositionZ() - pos.GetPositionZ()) < 6.0f)
             {
-                if (me->GetMap()->GetDifficulty() == DUNGEON_DIFFICULTY_EPIC
-                    && DungeonSpellDamage::BossSpellHealthScaling())
+                bool const mythic = me->GetMap()->GetDifficulty() == DUNGEON_DIFFICULTY_EPIC;
+                if (mythic && DungeonSpellDamage::BossSpellHealthScaling())
                     CoADamage::Share(me, player, SPELL_LOBBED_FIREBALL, float(pct), SPELL_SCHOOL_MASK_FIRE);
+                else if (mythic)
+                    CoADamage::Fixed(me, player, SPELL_LOBBED_FIREBALL, player->GetMaxHealth() * pct / 100,
+                        SPELL_SCHOOL_MASK_FIRE, CoADamage::FixedDamage::NoTakenBonus);
                 else
                     DealDamage(
                         me, player, SPELL_LOBBED_FIREBALL, player->GetMaxHealth() * pct / 100, SPELL_SCHOOL_MASK_FIRE);

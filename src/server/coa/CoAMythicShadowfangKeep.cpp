@@ -163,7 +163,8 @@ namespace
         if (DungeonSpellDamage::BossSpellHealthScaling())
             CoADamage::Share(source, target, spellId, percent);
         else
-            Hit(source, target, spellId, amount);
+            CoADamage::Fixed(source, target, spellId, amount, SPELL_SCHOOL_MASK_NONE,
+                CoADamage::FixedDamage::NoTakenBonus);
     }
 
     Aura* Apply(Unit* source, Unit* target, uint32 spellId, int32 duration)

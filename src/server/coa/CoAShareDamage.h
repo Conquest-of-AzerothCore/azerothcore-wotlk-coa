@@ -64,19 +64,41 @@ namespace CoADamage
         damage.resist = mitigated.GetResist();
     }
 
+    enum class FixedDamage
+    {
+        TakenBonus,
+        NoTakenBonus,
+        Raw
+    };
+
     inline void Deal(Unit* source, Unit* target, SpellInfo const* info, uint32 amount, SpellSchoolMask school,
-        bool raw)
+        FixedDamage kind)
     {
         SpellNonMeleeDamage damage(source, target, info, school);
-        if (raw)
+        if (kind == FixedDamage::Raw)
         {
             damage.damage = amount;
             Mitigate(damage);
         }
         else
-            source->CalculateSpellDamageTaken(&damage,
-                int32(target->SpellDamageBonusTaken(source, info, amount, SPELL_DIRECT_DAMAGE)), info);
+        {
+            if (kind == FixedDamage::TakenBonus)
+                amount = target->SpellDamageBonusTaken(source, info, amount, SPELL_DIRECT_DAMAGE);
+            source->CalculateSpellDamageTaken(&damage, int32(amount), info);
+        }
         Land(source, target, info, damage);
+    }
+
+    inline void Fixed(Unit* source, Unit* target, uint32 spellId, uint32 amount,
+        SpellSchoolMask school = SPELL_SCHOOL_MASK_NONE, FixedDamage kind = FixedDamage::TakenBonus)
+    {
+        SpellInfo const* info = sSpellMgr->GetSpellInfo(spellId);
+        if (!info || !source || !target || !target->IsAlive())
+            return;
+        if (school == SPELL_SCHOOL_MASK_NONE)
+            school = info->GetSchoolMask();
+        if (!target->IsImmunedToDamageOrSchool(school))
+            Deal(source, target, info, amount, school, kind);
     }
 
     inline void Share(Unit* source, Unit* target, uint32 spellId, float percent,
@@ -128,7 +150,7 @@ namespace CoADamage
                 if (!caster || !caster->IsAlive() || !caster->IsInCombat()
                     || target->IsImmunedToDamageOrSchool(school))
                     return;
-                Deal(caster, target, spell, amount, school, raw);
+                Deal(caster, target, spell, amount, school, raw ? FixedDamage::Raw : FixedDamage::TakenBonus);
             }, std::chrono::seconds(tick));
         }
     }

@@ -910,7 +910,7 @@ namespace
         if (DungeonSpellDamage::BossSpellHealthScaling())
             CoADamage::Share(source, target, spellId, percent, school);
         else
-            Hit(source, target, spellId, amount, school);
+            CoADamage::Fixed(source, target, spellId, amount, school);
     }
 
     void SpreadOrHit(Unit* source, Unit* target, uint32 spellId, uint32 amount, SpellSchoolMask school,
@@ -919,7 +919,8 @@ namespace
         if (DungeonSpellDamage::BossSpellHealthScaling())
             CoADamage::Spread(source, target, spellId, amount, school, raw);
         else
-            Hit(source, target, spellId, amount, school, raw);
+            CoADamage::Fixed(source, target, spellId, amount, school,
+                raw ? CoADamage::FixedDamage::Raw : CoADamage::FixedDamage::TakenBonus);
     }
 
     Aura* Apply(Unit* source, Unit* target, uint32 spellId, int32 duration)
@@ -1448,8 +1449,8 @@ namespace
                 continue;
             }
             uint32 dealt = 0;
-            if (dot.share > 0.0f && DungeonSpellDamage::BossSpellHealthScaling())
-                CoADamage::Share(boss, target, dot.spell, dot.share, dot.school);
+            if (dot.share > 0.0f)
+                ShareOrHit(boss, target, dot.spell, dot.amount, dot.share, dot.school);
             else
                 dealt = Hit(boss, target, dot.spell, dot.amount, dot.school);
             if (dot.leech && dealt)
@@ -3593,13 +3594,11 @@ namespace
 
     void SpreadAll(Creature* boss, uint32 spellId, uint32 amount, SpellSchoolMask school)
     {
+        std::vector<Player*> players = PlayersNear(boss);
         if (!DungeonSpellDamage::BossSpellHealthScaling())
-        {
-            HitAll(boss, boss, spellId, amount, school);
-            return;
-        }
-        for (Player* player : PlayersNear(boss))
-            CoADamage::Spread(boss, player, spellId, amount, school);
+            SendCastGo(boss, spellId, nullptr, AsUnits(players));
+        for (Player* player : players)
+            SpreadOrHit(boss, player, spellId, amount, school);
     }
 
     Position OnGround(Creature* boss, Position pos)
@@ -7612,7 +7611,9 @@ namespace
                         continue;
                     }
                     Mark(boss, player, SpellMaliciaVolleyDot, 4500);
-                    AddDot(state, player, SpellMaliciaVolleyDot, 0, 4);
+                    SpellInfo const* dot = sSpellMgr->GetSpellInfo(SpellMaliciaVolleyDot);
+                    AddDot(state, player, SpellMaliciaVolleyDot,
+                        dot ? uint32(std::max(dot->Effects[EFFECT_0].CalcValue(boss), 0)) : 0, 4);
                     state.dots.back().share = 5.0f;
                     state.dots.back().needAura = SpellMaliciaVolleyDot;
                     state.dots.back().school = SPELL_SCHOOL_MASK_SHADOW;

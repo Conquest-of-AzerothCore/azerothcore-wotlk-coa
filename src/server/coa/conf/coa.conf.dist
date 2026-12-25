@@ -1398,10 +1398,11 @@ CoA.DungeonDifficulty.Mythic.TrashSpellCap = 600
 #        Description: Ties the spells of Mythic and Mythic+ 5-man bosses and their summons to the
 #                     maximum health of the player they hit. Applies on startup and
 #                     `.reload config`.
-#        Default:     1 - (Enabled: boss spells and DoTs scale with maximum health / 6000 except on
-#                         the boss's current target, named hits deal a share of maximum health,
-#                         keystones add 2% per level up to 60% of maximum health, and seven large
-#                         bursts land over 3 seconds)
+#        Default:     1 - (Enabled: boss spells and DoTs scale with maximum health / 6000, counting
+#                         at most 20000 health, except on the boss's current target; named hits
+#                         deal a share of maximum health; keystones add 2% per level up to 60% of
+#                         maximum health, never less than the hit without a keystone; and seven
+#                         large bursts land over 3 seconds)
 #                     0 - (Disabled: fixed damage for every player, the full keystone damage
 #                         factor, and the bursts land in one hit)
 
