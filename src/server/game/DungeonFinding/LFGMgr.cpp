@@ -629,6 +629,15 @@ namespace lfg
         if (!sScriptMgr->OnPlayerCanJoinLfg(player, roles, dungeons, comment))
             return;
 
+        uint8 const allowedRoles = FilterRoles(player, roles);
+        if ((roles & ~PLAYER_ROLE_LEADER) && !(allowedRoles & ~PLAYER_ROLE_LEADER))
+        {
+            player->GetSession()->SendLfgJoinResult(
+                LfgJoinResultData(grp ? LFG_JOIN_PARTY_NOT_MEET_REQS : LFG_JOIN_NOT_MEET_REQS));
+            return;
+        }
+        roles = allowedRoles;
+
         // pussywizard: can't join LFG/LFR while using LFR
         if (GetState(player->GetGUID()) == LFG_STATE_RAIDBROWSER)
         {
@@ -1510,6 +1519,9 @@ namespace lfg
 
         LfgRoleCheck& roleCheck = itRoleCheck->second;
         bool sendRoleChosen = roleCheck.state != LFG_ROLECHECK_DEFAULT && guid;
+
+        if (guid)
+            roles = FilterRoles(ObjectAccessor::FindConnectedPlayer(guid), roles);
 
         if (!guid)
             roleCheck.state = LFG_ROLECHECK_ABORTED;
@@ -2579,6 +2591,13 @@ namespace lfg
 
         LOG_DEBUG("lfg", "LFGMgr::GetDungeonMapId: [{}] = {} (DungeonId = {})", guid.ToString(), mapId, dungeonId);
         return mapId;
+    }
+
+    uint8 LFGMgr::FilterRoles(Player const* player, uint8 roles) const
+    {
+        if (!player || !_roleFilter)
+            return roles;
+        return (_roleFilter(player, roles) & roles) | (roles & PLAYER_ROLE_LEADER);
     }
 
     uint8 LFGMgr::GetRoles(ObjectGuid guid)

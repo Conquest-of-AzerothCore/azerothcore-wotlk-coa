@@ -18,6 +18,7 @@
 #ifndef _LFGMGR_H
 #define _LFGMGR_H
 
+#include <functional>
 #include <utility>
 
 #include "ByteBuffer.h"
@@ -547,6 +548,12 @@ namespace lfg
         void SetRoles(ObjectGuid guid, uint8 roles);
         /// Sets player lfr comment
         void SetComment(ObjectGuid guid, std::string const& comment);
+        /// Returns the roles the player may queue as, from the roles they picked
+        using RoleFilter = std::function<uint8(Player const* player, uint8 roles)>;
+        /// Sets the filter that drops roles a player's class cannot take
+        void SetRoleFilter(RoleFilter filter) { _roleFilter = std::move(filter); }
+        /// Applies the role filter, keeping the leader flag
+        [[nodiscard]] uint8 FilterRoles(Player const* player, uint8 roles) const;
         /// Join Lfg with selected roles, dungeons and comment
         void JoinLfg(Player* player, uint8 roles, LfgDungeonSet& dungeons, std::string const& comment);
         /// Leaves lfg
@@ -650,6 +657,7 @@ namespace lfg
         LfgPlayerDataContainer PlayersStore;               ///< Player data
         LfgGroupDataContainer GroupsStore;                 ///< Group data
         bool m_Testing;
+        RoleFilter _roleFilter;
 
         // Dungeon cooldown system - prevents same dungeon being assigned in a row
         typedef std::unordered_map<uint32 /*dungeonId*/, TimePoint /*completionTime*/> LfgDungeonCooldownMap;
