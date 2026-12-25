@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "name": "The Bait for Lar'korwi: meat, then the pheromone mixture, brings Lar'korwi (#16576)",
+  "contract": "Quest 4292: Preserved Threshadon Meat 11569 used at the Un'Goro Flat Rock puts down the Preserved Threshadon Carcass 169216, and Preserved Pheromone Mixture 11570 used at the carcass summons Lar'korwi 9684. The meat alone does not bring it.",
+  "timeout_ms": 60000,
+  "location": {"map": 1, "x": -7197.65, "y": -2423.59, "z": -217.0, "o": 0},
+  "players": [
+    {"id": "hunter", "race": 1, "class": 1, "level": 60}
+  ],
+  "steps": [
+    {"action": "set_phase", "actor": "hunter", "value": 1},
+    {"action": "prepare_quest", "actor": "hunter", "quest": 4292, "complete": false},
+    {"action": "add_item", "actor": "hunter", "item": 11569},
+    {"action": "add_item", "actor": "hunter", "item": 11570},
+    {"label": "the hunter puts the meat on the rock", "action": "use_item", "actor": "hunter", "item": 11569,
+     "spell": 15118},
+    {"action": "wait", "ms": 8000},
+    {"label": "the meat alone does not bring Lar'korwi", "action": "assert", "actor": "hunter",
+     "metric": "nearby_creature_count", "entry": 9684, "equals": 0},
+    {"label": "the hunter uses the pheromone mixture at the carcass", "action": "use_item", "actor": "hunter",
+     "item": 11570, "spell": 15119},
+    {"label": "Lar'korwi arrives", "action": "assert", "actor": "hunter", "metric": "nearby_creature_count",
+     "entry": 9684, "equals": 1, "within_ms": 10000}
+  ]
+}
