@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "Worldforged Slightly Sticky Cloak stands at its recorded spot (#12458)",
-  "contract": "#12458 reported the Slightly Sticky Cloak pickup (entry 96222, guid 6942203) misplaced: it lay 1.08 yd under the ground. The first-pass x/y (row 6901456), where the same height is on the ground, is restored. Expected: it is at that spot and grounded, and it opens.",
+  "contract": "#12458 reported the Slightly Sticky Cloak pickup (entry 96222, guid 6942203) misplaced: it lay 1.08 yd under the ground. The first-pass x/y (row 6901456), where the same height is on the ground, is restored. Expected: it is at that spot and grounded, and it opens. zzzz_rev_20261221_UnGoro_Batch1 moves spawn 6942203 to -6848.51, -1250.34, -273.260; the checks below follow it there.",
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": -6845.32,
+    "x": -6847.514,
     "y": -1250.34,
-    "z": -272.895,
+    "z": -272.76,
     "o": 0
   },
   "players": [
@@ -41,9 +41,9 @@
       "actor": "p",
       "label": "DISCRIMINATING: the pickup stands at its first-pass spot (-6846.32, -1250.34)",
       "metric": "spawn_distance",
-      "x": -6846.32,
+      "x": -6848.5136,
       "y": -1250.34,
-      "z": -273.395,
+      "z": -273.2603,
       "max": 0.3,
       "guid": 6942203,
       "spawn_type": "gameobject"

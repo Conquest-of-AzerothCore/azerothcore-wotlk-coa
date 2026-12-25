@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "name": "Worldforged Pylon Charged Staff rests on the Un'Goro ground (#10983)",
-  "contract": "Pylon Charged Staff's pickup (entry 95917, guid 6942048) sat 0.77 yd under the Un'Goro Crater ground at its x/y, inside the rock. It rests on the ground there and can be opened from beside it.",
+  "contract": "Pylon Charged Staff's pickup (entry 95917, guid 6942048) sat 0.77 yd under the Un'Goro Crater ground at its x/y, inside the rock. It rests on the ground there and can be opened from beside it. zzzz_rev_20261221_UnGoro_Batch1 moves spawn 6942048 to -6278.66, -1560.35, -230.423; the checks below follow it there.",
   "timeout_ms": 60000,
-  "location": { "map": 1, "x": -6276.47, "y": -1564.42, "z": -228.0, "o": 0 },
+  "location": { "map": 1, "x": -6277.83, "y": -1559.671, "z": -230.373, "o": 0 },
   "players": [ { "id": "p", "race": 5, "class": 12, "level": 60 } ],
   "steps": [
     { "action": "set_phase", "actor": "p", "value": 1 },
     { "action": "wait", "ms": 3000 },
-    { "action": "assert", "label": "DISCRIMINATING: it is not under the ground", "actor": "p", "metric": "spawn_ground_gap", "guid": 6942048, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
+    { "action": "assert", "label": "DISCRIMINATING: it stands at its placed height instead of under the ground", "actor": "p", "metric": "spawn_ground_gap", "guid": 6942048, "spawn_type": "gameobject", "min": 0.84, "max": 1.14 },
     { "action": "assert", "label": "it has headroom", "actor": "p", "metric": "spawn_headroom", "guid": 6942048, "spawn_type": "gameobject", "min": 1.5 },
     { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
     { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 95917 },

@@ -1,14 +1,16 @@
 {
   "schema": 1,
-  "name": "Steel Helmet pickup in Un'Goro rests on the ground (#10627)",
-  "contract": "The Worldforged Steel Helmet pickup (spawn 6942240) hung 9.15 yd above the Un'Goro ground at -216.653. Issue #10627.",
+  "name": "Duplicate Steel Helmet pickup in Un'Goro stays removed (#10627)",
+  "contract": "The Worldforged Steel Helmet pickup had a duplicate spawn 6942240 that hung above the Un'Goro ground at -8233.2, -1316.5 (#10627). zzzz_rev_20261221_UnGoro_Batch1 deletes it and keeps spawn 6942081, which now stands about 142 yd away at -8091.17, -1316.18. Expected: no Steel Helmet (96218) is left within 20 yd of the removed spot.",
   "timeout_ms": 60000,
+  "location": { "map": 1, "x": -8233.2, "y": -1316.5, "z": -216.353, "o": 0 },
   "players": [ { "id": "p", "race": 1, "class": 12, "level": 60 } ],
   "steps": [
-    { "action": "wait", "ms": 1000 },
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 2500 },
     {
-      "action": "assert", "label": "DISCRIMINATING: the helmet rests on the ground",
-      "actor": "p", "metric": "spawn_ground_gap", "guid": 6942240, "spawn_type": "gameobject", "min": -0.3, "max": 0.3
+      "action": "assert", "label": "DISCRIMINATING: the duplicate Steel Helmet is gone",
+      "actor": "p", "metric": "nearby_gameobject_count", "entry": 96218, "equals": 0
     }
   ]
 }
