@@ -24,7 +24,6 @@ enum RangeIndex : uint32
     SPELL_RANGE_THIRTY_YARDS = 4,
     SPELL_RANGE_VISION = 6
 };
-constexpr uint32 STANCE_GLOBAL_COOLDOWN_MS = 1500;
 constexpr std::array<uint32, 8> FLESH_TO_WORMS_RANKS = {500338, 501855, 501856, 501857,
                                                        501858, 501859, 501860, 501861};
 void GrantFleshToWormsPeriodicCrit(Unit* target, Aura* aura)
@@ -222,8 +221,6 @@ void ApplyContracts(SpellInfo* info)
         dummy(0);
     if (id == 500982 || id == 500983 || id == 500985)
         info->DurationEntry = sSpellDurationStore.LookupEntry(21);
-    if (id == 500982 || id == 500983 || id == 500985 || id == 504692 || id == 504902)
-        info->StartRecoveryTime = STANCE_GLOBAL_COOLDOWN_MS;
     if (id == 500983)
     {
         dummy(0);

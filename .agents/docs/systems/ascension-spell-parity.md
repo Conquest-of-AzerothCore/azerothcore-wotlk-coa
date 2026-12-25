@@ -36,6 +36,9 @@ that states them. Proc flags, chance and charges remain the `Spell.dbc` columns;
   per-effect negative bits 0x1000-0x4000). Proven client behaviours: f6 0x10 always hastes the GCD, f5 0x800000
   skips the GCD clamp, f6 0x20000 makes per-second channel cost a percentage of maximum power, f6 0x4000 requires
   Spider Form. Most other proven bits are UI (learn events, action-bar placement, tooltip lines, loadouts).
+- The server applies both GCD bits to players (`AscensionSpellHasteFlags.cpp`, `Spell::TriggerGlobalCooldown`): a
+  flagged spell with a base of at least 1.0 s is scaled by `UNIT_MOD_CAST_SPEED` and clamped to 1.0-1.5 s unless f5
+  0x800000 is set. Only spell haste changes that field, so melee-only haste (auras 138, 192, 319) never shortens a GCD.
 - f5 0x200000 has no client reader, but Dragon's Wrath, Supernova, Witchblaster, Hammer of Twilight, Wraithblade
   and Norgannon's Wrath's blast carry it and their tooltips pierce absorbs and resistances
   (`AscensionIgnoreAbsorbAndResistance`). Several of its 130 rows say nothing about it, so apply it per spell.

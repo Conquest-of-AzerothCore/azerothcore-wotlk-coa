@@ -457,6 +457,7 @@ void AddSC_AscensionTransformPresets();
 void AddSC_AscensionCosmeticVisualRefresh();
 void AddSC_AscensionAreaQuestOffers();
 void AddSC_AscensionBlackwoodRifts();
+void AddSC_AscensionSpellHasteFlags();
 void AddSC_AscensionCardensDiary();
 void AddSC_AscensionCainManor();
 void AddSC_AscensionExperimentalTeleporter();
@@ -791,6 +792,7 @@ void AddCoAScripts()
     AddSC_AscensionCosmeticVisualRefresh();
     AddSC_AscensionAreaQuestOffers();
     AddSC_AscensionBlackwoodRifts();
+    AddSC_AscensionSpellHasteFlags();
     AddSC_AscensionCardensDiary();
     AddSC_AscensionCainManor();
     AddSC_AscensionExperimentalTeleporter();
