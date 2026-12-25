@@ -167,7 +167,6 @@ def main():
     header = (ROOT / 'src/server/game/Entities/Player/Player.h').read_text(encoding='utf-8')
     xp_sources = '\n'.join(method(header, f'enum {name}') + ';' for name in ('PlayerXPSource', 'XPSourceMask'))
     player_methods = '\n'.join(method(player, signature) for signature in (
-        'static float XPBonusAuraFactor(',
         'bool Player::GetsRecruitAFriendXPBonus(', 'float Player::GetXPBonusAuraMultiplier(',
         'float Player::GetRecruitAFriendXPMultiplier('))
     helpers = '\n'.join([method(manager, 'double GetEndlessExperienceMultiplier('),

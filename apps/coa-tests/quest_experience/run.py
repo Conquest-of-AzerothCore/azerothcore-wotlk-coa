@@ -52,7 +52,6 @@ def main():
     header = source('src/server/game/Entities/Player/Player.h')
     xp_sources = '\n'.join(extract(header, f'enum {name}') + ';' for name in ('PlayerXPSource', 'XPSourceMask'))
     raf = ''.join(extract(player_source, signature) for signature in (
-        'static float XPBonusAuraFactor(',
         'bool Player::GetsRecruitAFriendXPBonus(', 'float Player::GetXPBonusAuraMultiplier(',
         'float Player::GetRecruitAFriendXPMultiplier(', 'uint32 Player::GetRecruitAFriendBonusXP('))
     kills = source('src/server/game/Entities/Player/KillRewarder.cpp')
@@ -164,9 +163,8 @@ int main()
         return value+player.GetRecruitAFriendBonusXP(value,XPSOURCE_KILL);};
     assert(questTotal()==3150 && killTotal()==350 && player.ManastormMultiplier()==1.5f);
     equip({});assert(questTotal()==2700 && killTotal()==300);
-    equip({818046});assert(questTotal()==3375 && killTotal()==375);
-    equip({157353});assert(questTotal()==3240 && killTotal()==360);
-    equip({818046,818059});assert(killTotal()==436);
+    equip({818046});assert(questTotal()==2925 && killTotal()==325);
+    equip({818046,818059});assert(killTotal()==386);
     assert(player.GetRecruitAFriendBonusXP(100,XPSOURCE_EXPLORE)==200);
     assert(player.GetRecruitAFriendBonusXP(100,XPSOURCE_PROFESSION)==0);
     world.rafBonus=0;assert(killTotal()==187 && !player.GetsRecruitAFriendXPBonus(XPSOURCE_KILL));world.rafBonus=200;
@@ -185,7 +183,7 @@ int main()
         subprocess.run([compiler, '/nologo', '/std:c++17', '/EHsc', '/W4', '/WX', '/wd4244', '/utf-8',
                         str(cpp), '/Fe' + str(exe)], cwd=out, check=True, timeout=60)
         subprocess.run([str(exe)], cwd=out, check=True, timeout=15)
-    print('PASS: potions/heirlooms/party aura; separate kill/quest bonuses; RaF bonus adds to the party aura only; '
+    print('PASS: potions/heirlooms/party aura; separate kill/quest bonuses; additive RaF bonus; '
           'Adventure Mode quest bonus and kill penalty')
 
 

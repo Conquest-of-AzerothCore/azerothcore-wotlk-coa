@@ -2593,10 +2593,9 @@ void Player::GiveXP(uint32 xp, Unit* victim, float group_rate, bool isLFGReward,
 
     uint32 curXP = GetUInt32Value(PLAYER_XP);
     uint32 nextLvlXP = GetUInt32Value(PLAYER_NEXT_LEVEL_XP);
-    uint32 bonusLimit = xp;
+    uint32 restedLimit = xp;
     bool recruitAFriend = GetsRecruitAFriendXPBonus(xpSource);
-    if (recruitAFriend)
-        bonusLimit = GetRecruitAFriendBonusXP(xp, xpSource, victim);
+    uint32 recruitAFriendXP = GetRecruitAFriendBonusXP(xp, xpSource, victim);
 
     if (levelCap < maxLevel)
     {
@@ -2607,12 +2606,12 @@ void Player::GiveXP(uint32 xp, Unit* victim, float group_rate, bool isLFGReward,
             capacity += sObjectMgr->GetXPForLevel(static_cast<uint8>(targetLevel));
         uint64 const room = capacity > uint64(curXP) + 1 ? capacity - curXP - 1 : 0;
         xp = static_cast<uint32>(std::min<uint64>(xp, room));
-        bonusLimit = static_cast<uint32>(std::min<uint64>(bonusLimit, room - xp));
+        recruitAFriendXP = static_cast<uint32>(std::min<uint64>(recruitAFriendXP, room - xp));
+        restedLimit = static_cast<uint32>(std::min<uint64>(restedLimit, room - xp - recruitAFriendXP));
     }
 
-    // RaF does NOT stack with rested experience. Only spend the rested bonus that fits.
-    uint32 bonus_xp = noBonusExperience ? 0
-        : (recruitAFriend ? bonusLimit : (victim ? GetXPRestBonus(bonusLimit) : 0));
+    // Rested experience adds to the RaF bonus. Only spend the rested bonus that fits.
+    uint32 bonus_xp = recruitAFriendXP + (victim && !noBonusExperience ? GetXPRestBonus(restedLimit) : 0);
 
     // hooks and multipliers can modify the xp with a zero or negative value
     // check again before sending invalid xp to the client
@@ -14058,46 +14057,41 @@ bool Player::GetsRecruitAFriendXPBonus(PlayerXPSource xpSource)
         !sScriptMgr->OnPlayerHasNoBonusExperience(this) && GetsRecruitAFriendBonus(true);
 }
 
-static float XPBonusAuraFactor(Player const* player, PlayerXPSource xpSource, Unit const* victim, uint32 spellId)
+float Player::GetXPBonusAuraMultiplier(PlayerXPSource xpSource, Unit const* victim)
 {
+    if (sScriptMgr->OnPlayerHasNoBonusExperience(this))
+        return 1.0f;
+
     switch (xpSource)
     {
         case XPSOURCE_KILL:
         {
             int32 const sourceMask = victim && victim->IsPlayer()
                 ? XP_SOURCE_MASK_KILL | XP_SOURCE_MASK_BATTLEGROUND : XP_SOURCE_MASK_KILL;
-            return player->GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_PCT, [sourceMask, spellId](AuraEffect const* effect)
+            return GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_PCT, [sourceMask](AuraEffect const* effect)
             {
-                return effect->GetAmount() > 0 && (effect->GetMiscValue() & sourceMask) &&
-                    (!spellId || effect->GetId() == spellId);
+                return effect->GetAmount() > 0 && (effect->GetMiscValue() & sourceMask);
             });
         }
         case XPSOURCE_QUEST:
         case XPSOURCE_QUEST_DF:
-            return player->GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_QUEST_PCT, [spellId](AuraEffect const* effect)
+            return GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_QUEST_PCT, [](AuraEffect const* effect)
             {
-                return effect->GetAmount() > 0 && (!spellId || effect->GetId() == spellId);
+                return effect->GetAmount() > 0;
             });
         default:
             return 1.0f;
     }
 }
 
-float Player::GetXPBonusAuraMultiplier(PlayerXPSource xpSource, Unit const* victim)
-{
-    return sScriptMgr->OnPlayerHasNoBonusExperience(this) ? 1.0f : XPBonusAuraFactor(this, xpSource, victim, 0);
-}
-
-// The award already contains every bonus aura. The recruit-a-friend bonus adds to Aura of Experience
-// and multiplies with all others, so only that aura is taken back out of the award.
+// The award already contains the bonus auras, so the recruit-a-friend bonus is taken from the XP without them.
 float Player::GetRecruitAFriendXPMultiplier(PlayerXPSource xpSource, Unit const* victim)
 {
     if (!GetsRecruitAFriendXPBonus(xpSource))
         return 1.0f;
 
-    constexpr uint32 auraOfExperience = 818059;
     float const bonus = sWorld->getIntConfig(CONFIG_RECRUIT_A_FRIEND_XP_BONUS) / 100.0f;
-    return 1.0f + bonus / XPBonusAuraFactor(this, xpSource, victim, auraOfExperience);
+    return 1.0f + bonus / GetXPBonusAuraMultiplier(xpSource, victim);
 }
 
 uint32 Player::GetRecruitAFriendBonusXP(uint32 xp, PlayerXPSource xpSource, Unit const* victim)

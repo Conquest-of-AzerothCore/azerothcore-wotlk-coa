@@ -5,8 +5,8 @@
     "Five level-50 characters share the XP of equal-level kills. One member's Aura of Experience (818059) raises the kill XP of",
     "every member to 1.5 times the base. With RecruitAFriend.XPBonus 200 a linked recruiter and recruit earn 3 times the base, and",
     "3.5 times with the aura: both bonuses are taken from the base XP. The three members without a link stay at 1.5 times with",
-    "the aura and at the base XP without it. Every other bonus multiplies with the link: a 20% heirloom (157353) on the recruiter",
-    "gives 3.6 times the base XP. Integer rounding of each award is allowed for."
+    "the aura and at the base XP without it. Other bonuses add to the link as well: a 20% heirloom (157353) on the recruiter",
+    "gives 3.2 times the base XP. Integer rounding of each award is allowed for."
   ],
   "timeout_ms": 180000,
   "players": [
@@ -694,13 +694,13 @@
     },
     {
       "action": "assert",
-      "label": "host: 3.6 times the base kill XP (raf_heirloom)",
+      "label": "host: 3.2 times the base kill XP (raf_heirloom)",
       "actor": "host",
       "metric": "xp",
       "relative_to": "host_raf_heirloom_before",
       "ratio_to": "host_base",
-      "min": 3.54,
-      "max": 3.64,
+      "min": 3.15,
+      "max": 3.23,
       "within_ms": 8000
     },
     {
