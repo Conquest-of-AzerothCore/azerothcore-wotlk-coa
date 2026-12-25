@@ -14058,41 +14058,46 @@ bool Player::GetsRecruitAFriendXPBonus(PlayerXPSource xpSource)
         !sScriptMgr->OnPlayerHasNoBonusExperience(this) && GetsRecruitAFriendBonus(true);
 }
 
-float Player::GetXPBonusAuraMultiplier(PlayerXPSource xpSource, Unit const* victim)
+static float XPBonusAuraFactor(Player const* player, PlayerXPSource xpSource, Unit const* victim, uint32 spellId)
 {
-    if (sScriptMgr->OnPlayerHasNoBonusExperience(this))
-        return 1.0f;
-
     switch (xpSource)
     {
         case XPSOURCE_KILL:
         {
             int32 const sourceMask = victim && victim->IsPlayer()
                 ? XP_SOURCE_MASK_KILL | XP_SOURCE_MASK_BATTLEGROUND : XP_SOURCE_MASK_KILL;
-            return GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_PCT, [sourceMask](AuraEffect const* effect)
+            return player->GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_PCT, [sourceMask, spellId](AuraEffect const* effect)
             {
-                return effect->GetAmount() > 0 && (effect->GetMiscValue() & sourceMask);
+                return effect->GetAmount() > 0 && (effect->GetMiscValue() & sourceMask) &&
+                    (!spellId || effect->GetId() == spellId);
             });
         }
         case XPSOURCE_QUEST:
         case XPSOURCE_QUEST_DF:
-            return GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_QUEST_PCT, [](AuraEffect const* effect)
+            return player->GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_QUEST_PCT, [spellId](AuraEffect const* effect)
             {
-                return effect->GetAmount() > 0;
+                return effect->GetAmount() > 0 && (!spellId || effect->GetId() == spellId);
             });
         default:
             return 1.0f;
     }
 }
 
-// The award already contains the bonus auras, so the recruit-a-friend bonus is taken from the XP without them.
+float Player::GetXPBonusAuraMultiplier(PlayerXPSource xpSource, Unit const* victim)
+{
+    return sScriptMgr->OnPlayerHasNoBonusExperience(this) ? 1.0f : XPBonusAuraFactor(this, xpSource, victim, 0);
+}
+
+// The award already contains every bonus aura. The recruit-a-friend bonus adds to Aura of Experience
+// and multiplies with all others, so only that aura is taken back out of the award.
 float Player::GetRecruitAFriendXPMultiplier(PlayerXPSource xpSource, Unit const* victim)
 {
     if (!GetsRecruitAFriendXPBonus(xpSource))
         return 1.0f;
 
+    constexpr uint32 auraOfExperience = 818059;
     float const bonus = sWorld->getIntConfig(CONFIG_RECRUIT_A_FRIEND_XP_BONUS) / 100.0f;
-    return 1.0f + bonus / GetXPBonusAuraMultiplier(xpSource, victim);
+    return 1.0f + bonus / XPBonusAuraFactor(this, xpSource, victim, auraOfExperience);
 }
 
 uint32 Player::GetRecruitAFriendBonusXP(uint32 xp, PlayerXPSource xpSource, Unit const* victim)
