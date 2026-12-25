@@ -192,6 +192,8 @@
     "src/server/coa/AscensionItemScalingPolicy.h",
     "src/server/coa/AscensionItemStatData.h",
     "src/server/coa/AscensionKeepersScrollZoneBuff.cpp",
+    "src/server/coa/AscensionLfgClassRoles.cpp",
+    "src/server/coa/AscensionLfgClassRolesPolicy.h",
     "src/server/coa/AscensionLfgClassicDungeonList.cpp",
     "src/server/coa/AscensionLfgObjective.cpp",
     "src/server/coa/AscensionLfgObjective.h",

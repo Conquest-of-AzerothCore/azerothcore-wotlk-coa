@@ -41,6 +41,8 @@
 #include "SpellAuras.h"
 #include "WorldSession.h"
 
+#include <algorithm>
+
 namespace lfg
 {
     LFGMgr::LFGMgr(): m_lfgProposalId(1), m_options(sWorld->getIntConfig(CONFIG_LFG_OPTIONSMASK)), m_Testing(sWorld->getBoolConfig(CONFIG_DEBUG_LFG))
@@ -629,15 +631,6 @@ namespace lfg
         if (!sScriptMgr->OnPlayerCanJoinLfg(player, roles, dungeons, comment))
             return;
 
-        uint8 const allowedRoles = FilterRoles(player, roles);
-        if ((roles & ~PLAYER_ROLE_LEADER) && !(allowedRoles & ~PLAYER_ROLE_LEADER))
-        {
-            player->GetSession()->SendLfgJoinResult(
-                LfgJoinResultData(grp ? LFG_JOIN_PARTY_NOT_MEET_REQS : LFG_JOIN_NOT_MEET_REQS));
-            return;
-        }
-        roles = allowedRoles;
-
         // pussywizard: can't join LFG/LFR while using LFR
         if (GetState(player->GetGUID()) == LFG_STATE_RAIDBROWSER)
         {
@@ -652,6 +645,18 @@ namespace lfg
             dungeons.clear();
             dungeons.insert(GetDungeon(gguid));
         }
+
+        // A group joins the raid browser as leader only, so the picked roles do not matter there
+        bool const isGroupedRaid = grp && std::any_of(dungeons.begin(), dungeons.end(),
+            [this](uint32 dungeonId) { return GetDungeonType(dungeonId) == LFG_TYPE_RAID; });
+        uint8 const allowedRoles = FilterRoles(player, roles);
+        if (!isGroupedRaid && (roles & ~PLAYER_ROLE_LEADER) && !(allowedRoles & ~PLAYER_ROLE_LEADER))
+        {
+            player->GetSession()->SendLfgJoinResult(
+                LfgJoinResultData(grp ? LFG_JOIN_PARTY_NOT_MEET_REQS : LFG_JOIN_NOT_MEET_REQS));
+            return;
+        }
+        roles = allowedRoles;
 
         LfgState state = GetState(gguid);
         switch (state)
