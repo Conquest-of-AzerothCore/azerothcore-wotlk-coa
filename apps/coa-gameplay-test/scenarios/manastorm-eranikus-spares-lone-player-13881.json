@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "name": "Manastorm Sunken Temple: Shade of Eranikus never puts a lone player to sleep (#13881)",
+  "contract": [
+    "#13881: Shade of Eranikus 5709 casts Deep Slumber 12890 (a 15 s stun) at a random target within 30 yards,",
+    "first after 7-14 s and then every 20-26 s (SmartAI event 4).",
+    "In Manastorm he spares a player who fights him alone",
+    "(coa_dungeon_boss_control rules 3, modes 8). A lone rogue runs segment 677, engages him and stays on his threat",
+    "list for 45 s, longer than the latest first cast (14 s) plus the longest repeat (26 s). Deep Slumber may not land,",
+    "a forced '.cast back 12890 triggered' is refused, and Eranikus stays in combat. The companion scenarios",
+    "manastorm-eranikus-sleeps-one-of-a-group-13881 and eranikus-sleeps-a-lone-player-on-normal-13881 prove that the",
+    "spell still lands with two players and outside Manastorm."
+  ],
+  "timeout_ms": 150000,
+  "players": [
+    {
+      "id": "n",
+      "race": 1,
+      "class": 4,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "command",
+      "actor": "n",
+      "command": ".manastorm segment test 677"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: n entered a private Manastorm instance",
+      "actor": "n",
+      "metric": "private_instance",
+      "within_ms": 10000,
+      "equals": 1
+    },
+    {
+      "action": "command",
+      "label": "The game master account plays as a player",
+      "actor": "n",
+      "command": ".gm off"
+    },
+    {
+      "action": "set_phase",
+      "actor": "n",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "n",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "teleport",
+      "label": "n walks up to Shade of Eranikus",
+      "actor": "n",
+      "map": 109,
+      "x": -658.0,
+      "y": -28.0,
+      "z": -90.8,
+      "o": 4.71
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: leaving the preparation bubble clears n's safety aura",
+      "actor": "n",
+      "metric": "aura",
+      "spell": 93307,
+      "within_ms": 3000,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Shade of Eranikus can be attacked",
+      "actor": "n",
+      "metric": "nearby_creature_can_attack",
+      "entry": 5709,
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "encounter_start",
+      "actor": "n",
+      "boss_entry": 5709,
+      "radius": 30
+    },
+    {
+      "action": "attack_nearby",
+      "label": "n engages Eranikus",
+      "actor": "n",
+      "entry": 5709
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: n is in combat",
+      "actor": "n",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "n"
+    },
+    {
+      "action": "wait",
+      "label": "At least two Deep Slumber windows pass",
+      "ms": 42000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player is still in combat with Eranikus",
+      "actor": "n",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Eranikus kept casting: his Acid Breath reached the player",
+      "actor": "n",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 12884,
+      "source_entry": 5709,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "Deep Slumber never landed on the lone player",
+      "actor": "n",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 12890,
+      "source_entry": 5709,
+      "equals": 0
+    },
+    {
+      "action": "select_nearby",
+      "label": "Select Eranikus so '.cast back' can resolve him as the caster",
+      "actor": "n",
+      "entry": 5709
+    },
+    {
+      "action": "command",
+      "label": "A forced Deep Slumber on the lone player is refused",
+      "actor": "n",
+      "command": ".cast back 12890 triggered",
+      "rejected": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "The lone player is not asleep",
+      "actor": "n",
+      "metric": "aura",
+      "spell": 12890,
+      "equals": 0
+    }
+  ]
+}
