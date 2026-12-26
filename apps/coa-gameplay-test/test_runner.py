@@ -1052,7 +1052,8 @@ class RunnerTests(unittest.TestCase):
                       {'mythic': {'health': 5, 'physical_damage': 1100, 'magic_damage': 50.5,
                                   'boss_health': 125, 'boss_physical_damage': 150, 'boss_magic_damage': 50}},
                       {'heroic': {'trash_spell_cap': 0}, 'mythic': {'trash_spell_cap': 600,
-                                                                    'apply_to_mythic_plus': False}}):
+                                                                    'apply_to_mythic_plus': False}},
+                      {'mythic': {'boss_spell_health_scaling': False}}):
             scenario = copy.deepcopy(self.scenario)
             scenario['dungeon_difficulty'] = value
             self.assertIs(run.validate(scenario), scenario)
@@ -1061,6 +1062,9 @@ class RunnerTests(unittest.TestCase):
                              ({'heroic': {'armor': 100}}, 'dungeon_difficulty.heroic'),
                              ({'heroic': {'apply_to_mythic_plus': True}}, 'dungeon_difficulty.heroic'),
                              ({'mythic': {'apply_to_mythic_plus': 1}}, 'apply_to_mythic_plus must be boolean'),
+                             ({'heroic': {'boss_spell_health_scaling': True}}, 'dungeon_difficulty.heroic'),
+                             ({'mythic': {'boss_spell_health_scaling': 0}},
+                              'boss_spell_health_scaling must be boolean'),
                              ({'heroic': {'trash_spell_cap': -1}}, 'heroic.trash_spell_cap: value is too small'),
                              ({'mythic': {'trash_spell_cap': True}}, 'mythic.trash_spell_cap: expected a finite'),
                              ({'heroic': {'health': 4}}, 'dungeon_difficulty.heroic.health: value is too small'),

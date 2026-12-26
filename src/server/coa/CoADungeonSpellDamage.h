@@ -15,21 +15,24 @@ class Unit;
 
 namespace DungeonSpellDamage
 {
-struct TrashCaps
+struct SettingOverrides
 {
-    std::optional<std::int32_t> heroic;
-    std::optional<std::int32_t> mythic;
+    std::optional<std::int32_t> heroicTrashCap;
+    std::optional<std::int32_t> mythicTrashCap;
+    std::optional<bool> bossSpellHealthScaling;
 };
 
 class TestOverride
 {
 public:
-    explicit TestOverride(TrashCaps const& caps);
+    explicit TestOverride(SettingOverrides const& overrides);
     ~TestOverride();
     TestOverride(TestOverride const&) = delete;
     TestOverride& operator=(TestOverride const&) = delete;
+    void SetBossSpellHealthScaling(bool enabled);
 };
 
+bool BossSpellHealthScaling();
 bool IsDungeonBossEntry(std::uint32_t entry);
 bool IsHealthShare(SpellInfo const* spellInfo);
 Creature const* MythicBossBehind(Unit const* attacker);

@@ -1394,6 +1394,22 @@ CoA.DungeonDifficulty.Mythic.BossMagicDamage = 100
 CoA.DungeonDifficulty.Mythic.TrashSpellCap = 600
 
 #
+#    CoA.DungeonDifficulty.Mythic.BossSpellHealthScaling
+#        Description: Ties the spells of Mythic and Mythic+ 5-man bosses and their summons to the
+#                     maximum health of the player they hit. Applies on startup and
+#                     `.reload config`.
+#        Default:     1 - (Enabled: boss spells and DoTs scale with maximum health / 6000, counting
+#                         at most 20000 health, except on the boss's current target; named hits
+#                         deal a share of maximum health; keystones add 2% per level up to 60% of
+#                         maximum health, never less than the hit without a keystone; and seven
+#                         large bursts land over 3 seconds)
+#                     0 - (Disabled: fixed damage for every player, the full keystone damage
+#                         factor except on Ghamoo-ra's Shell Burst, which ignores keystones,
+#                         and the bursts land in one hit)
+
+CoA.DungeonDifficulty.Mythic.BossSpellHealthScaling = 1
+
+#
 #    CoA.DungeonDifficulty.Mythic.MapHealth
 #    CoA.DungeonDifficulty.Mythic.MapPhysicalDamage
 #    CoA.DungeonDifficulty.Mythic.MapMagicDamage

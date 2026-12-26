@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "name": "Wailing Caverns (Mythic): Kresh's tidal surge respects immunity when health scaling is off",
+  "contract": [
+    "With CoA.DungeonDifficulty.Mythic.BossSpellHealthScaling = 0 Tidal Surge deals 2058 at any maximum health.",
+    "A player immune to damage takes nothing.",
+    "A hit triggers effects that answer damage taken."
+  ],
+  "timeout_ms": 180000,
+  "dungeon_difficulty": {
+    "mythic": {
+      "boss_spell_health_scaling": false
+    }
+  },
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    },
+    {
+      "id": "dps",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "immune",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "dps"
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "immune"
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 389,
+      "x": -244.743,
+      "y": 150.085,
+      "z": -18.7494,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "dps",
+      "map": 389,
+      "x": -244.743,
+      "y": 150.085,
+      "z": -18.7494,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "immune",
+      "map": 389,
+      "x": -244.743,
+      "y": 150.085,
+      "z": -18.7494,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank is on a Mythic map",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: dps is on a Mythic map",
+      "actor": "dps",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "immune",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 3653,
+      "as": "kresh",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "kresh"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: kresh is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "creature_attack",
+      "actor": "kresh",
+      "target": "tank"
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: Reactive Shield answers every damage taken",
+      "actor": "dps",
+      "spell": 105304,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: Divine Shield makes a player immune",
+      "actor": "immune",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 3653,
+      "damage_pct": 75
+    },
+    {
+      "action": "assert",
+      "caster": "kresh",
+      "spell": 38358,
+      "label": "Tidal Surge deals its fixed damage",
+      "actor": "dps",
+      "target": "dps",
+      "metric": "spell_damage_with_resist_total",
+      "equals": 2058,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "The hit counts as damage taken once: Reactive Shield answers",
+      "actor": "dps",
+      "spell": 105305,
+      "target": "kresh",
+      "metric": "spell_damage_count",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the immune player still has Divine Shield",
+      "actor": "immune",
+      "spell": 642,
+      "metric": "aura",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "caster": "kresh",
+      "spell": 38358,
+      "label": "The immune player takes nothing",
+      "actor": "immune",
+      "target": "immune",
+      "metric": "spell_log_count",
+      "equals": 0
+    }
+  ]
+}

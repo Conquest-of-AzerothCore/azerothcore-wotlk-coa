@@ -176,6 +176,14 @@ raising them is a deliberate deviation for a realm that finds Heroic or Mythic t
 configure the trash spell soft cap applied before the difficulty damage multipliers (`0` disables the cap, hot-reloadable
 on `.reload config`).
 
+`CoA.DungeonDifficulty.Mythic.BossSpellHealthScaling` (default 1, hot-reloadable on `.reload config`) ties the spells of
+Mythic and Mythic+ bosses and their summons to the health of the player they hit: a spell scales with maximum health /
+6000, counting at most 20,000 health (not on the boss's current target), named hits deal a share of maximum health, a
+keystone adds 2% per level up to 60% of maximum health but never lowers a hit below its damage without a keystone, and
+seven large bursts land over three seconds. `0` gives every player the fixed damage, the full keystone damage factor and
+one instant burst; Ghamoo-ra's Shell Burst then deals 1,000 to 4,000 at any keystone level. Immunities, absorbs and
+effects that answer damage taken work the same in both modes.
+
 Because Mythic and Mythic+ share dungeon difficulty 2 (`DUNGEON_DIFFICULTY_EPIC`),
 `CoA.DungeonDifficulty.Mythic.ApplyToMythicPlus` controls whether Mythic+ keystone runs inherit the Mythic settings:
 `1` (default) lets Mythic+ multiply on top of the Mythic percentages (including the Mythic boss percentages below),
