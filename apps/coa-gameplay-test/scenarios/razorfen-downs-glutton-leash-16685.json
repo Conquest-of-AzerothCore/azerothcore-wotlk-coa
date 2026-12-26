@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "name": "Glutton may be pulled up to 100 yards from his spawn (#16685)",
+  "contract": [
+    "Glutton (8567) evaded 50 yards from his spawn. On Heroic and Mythic his leash is 100 yards."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {"id": "p", "race": 1, "class": 1, "level": 60}
+  ],
+  "steps": [
+    {"action": "ascension_dungeon_difficulty_packet", "actor": "p", "value": 1},
+    {"action": "wait", "ms": 500},
+    {"action": "teleport", "actor": "p", "map": 129, "x": 2468.71, "y": 1006.83, "z": 24.2, "ignore_access": true},
+    {"action": "assert", "label": "CONTROL: Razorfen Downs on Heroic", "actor": "p", "metric": "map_difficulty", "equals": 1, "within_ms": 20000},
+    {"action": "set_health", "actor": "p", "value": 100000000, "maximum": 100000000},
+    {"action": "wait", "ms": 2000},
+    {"action": "summon", "actor": "p", "entry": 8567, "as": "glutton", "distance": 3, "unowned": true},
+    {"action": "creature_attack", "actor": "glutton", "target": "p"},
+    {"action": "assert", "label": "CONTROL: Glutton fights", "actor": "glutton", "metric": "combat", "equals": 1, "within_ms": 5000},
+    {"action": "relocate", "actor": "p", "dx": -11, "dy": 13.8, "dz": 0.4},
+    {"action": "wait", "ms": 2500},
+    {"action": "relocate", "actor": "p", "dx": -11, "dy": 13.8, "dz": 0.4},
+    {"action": "wait", "ms": 2500},
+    {"action": "relocate", "actor": "p", "dx": -13.4, "dy": 4.35, "dz": 0.3},
+    {"action": "wait", "ms": 2500},
+    {"action": "relocate", "actor": "p", "dx": -13.4, "dy": 4.35, "dz": 0.3},
+    {"action": "wait", "ms": 2500},
+    {"action": "relocate", "actor": "p", "dx": -12.5, "dy": 0, "dz": 0.1},
+    {"action": "wait", "ms": 2500},
+    {"action": "relocate", "actor": "p", "dx": -12.5, "dy": 0, "dz": 0.1},
+    {"action": "wait", "ms": 2500},
+    {"action": "assert", "label": "He has followed the player about 80 yards from his spawn", "actor": "glutton", "metric": "distance", "target": "p", "max": 12, "within_ms": 15000},
+    {"action": "assert", "label": "DISCRIMINATING: he still fights there", "actor": "glutton", "metric": "combat", "equals": 1}
+  ]
+}
