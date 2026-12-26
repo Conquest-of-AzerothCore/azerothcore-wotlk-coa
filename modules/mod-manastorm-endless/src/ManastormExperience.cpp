@@ -264,7 +264,12 @@ void ManastormExperience::Settle(Player* player)
         return;
     }
 
-    double const auraMultiplier = player->GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_QUEST_PCT);
+    bool const noBonusExperience = sScriptMgr->OnPlayerHasNoBonusExperience(player);
+    double const auraMultiplier = player->GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_QUEST_PCT,
+        [noBonusExperience](AuraEffect const* effect)
+        {
+            return !noBonusExperience || effect->GetAmount() <= 0;
+        });
     uint32 amount = ClampXP(double(ClampXP(double(claimed) * player->GetQuestRate(true))) * auraMultiplier);
     sScriptMgr->OnPlayerGiveXP(player, amount, nullptr, PlayerXPSource::XPSOURCE_QUEST_DF);
     player->GiveXP(amount, nullptr, 1.0f, true, PlayerXPSource::XPSOURCE_QUEST_DF);

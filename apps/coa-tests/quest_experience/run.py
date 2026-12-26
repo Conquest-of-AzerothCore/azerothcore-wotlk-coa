@@ -58,9 +58,12 @@ def main():
     start = kills.index('bool const noBonusExperience')
     kills = kills[start:kills.index('// 4.2.3.', start)]
     manastorm = source('src/server/coa/AscensionManastorm.cpp')
-    snapshot = manastorm[manastorm.index('float const xpMultiplier'):]
+    snapshot = manastorm[manastorm.index('bool const noBonusExperience'):]
     snapshot = snapshot[:snapshot.index('uint32 const xp')]
+    claim = manastorm[manastorm.index('uint32 const award'):]
+    claim = claim[:claim.index('player->GiveXP(award')]
     code = r'''
+#include <algorithm>
 #include <array>
 #include <cassert>
 #include <cmath>
@@ -116,6 +119,7 @@ public:
     float GetRecruitAFriendXPMultiplier(PlayerXPSource,Unit const* =nullptr);
     uint32 GetRecruitAFriendBonusXP(uint32,PlayerXPSource,Unit const* =nullptr);
     uint32 CalculateQuestRewardXP(Quest const*);uint32 KillXP(uint32);float ManastormMultiplier();
+    uint32 ManastormAward(uint32);
 };
 struct ScriptMgr
 {
@@ -129,6 +133,8 @@ uint32 Player::KillXP(uint32 xp){Player* player=this;Unit creature;Unit* _victim
 ''' + kills + r'''return xp;}
 float Player::ManastormMultiplier(){Player* player=this;
 ''' + snapshot + r'''return xpMultiplier;}
+uint32 Player::ManastormAward(uint32 amount){Player* player=this;
+''' + claim + r'''return award;}
 int main()
 {
     std::map<uint32,SpellInfo> spells;
@@ -162,7 +168,11 @@ int main()
     auto killTotal=[&]{uint32 value=player.KillXP(100);
         return value+player.GetRecruitAFriendBonusXP(value,XPSOURCE_KILL);};
     assert(questTotal()==3150 && killTotal()==350 && player.ManastormMultiplier()==1.5f);
-    equip({});assert(questTotal()==2700 && killTotal()==300);
+    auto claimTotal=[&](uint32 saved){uint32 value=player.ManastormAward(saved);
+        return value+player.GetRecruitAFriendBonusXP(value,XPSOURCE_KILL);};
+    assert(claimTotal(3600)==3600);
+    scripts.noBonus=true;assert(player.ManastormMultiplier()==1.0f && claimTotal(3600)==3600);scripts.noBonus=false;
+    equip({});assert(questTotal()==2700 && killTotal()==300 && claimTotal(3600)==3600);
     equip({818046});assert(questTotal()==2925 && killTotal()==325);
     equip({818046,818059});assert(killTotal()==386);
     assert(player.GetRecruitAFriendBonusXP(100,XPSOURCE_EXPLORE)==200);

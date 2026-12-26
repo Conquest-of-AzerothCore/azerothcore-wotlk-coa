@@ -1025,7 +1025,9 @@ namespace
             run.pendingXP = 0;
             run.xpClaimPending = true;
             run.awardingXP = true;
-            player->GiveXP(amount, nullptr);
+            uint32 const award = std::max(1u, uint32(std::lround(
+                double(amount) / player->GetRecruitAFriendXPMultiplier(XPSOURCE_KILL))));
+            player->GiveXP(award, nullptr);
             run.awardingXP = false;
             auto transaction = CharacterDatabase.BeginTransaction();
             player->SaveToDB(transaction, false, false);
@@ -1671,9 +1673,14 @@ namespace
             ObjectGuid const guid = player->GetGUID();
             uint32 const instanceId = run.encounter->instanceId;
             uint32 const depth = run.encounter->depth;
-            float const xpMultiplier = player->GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_PCT);
+            bool const noBonusExperience = sScriptMgr->OnPlayerHasNoBonusExperience(player);
+            float const xpMultiplier = player->GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_PCT,
+                [noBonusExperience](AuraEffect const* effect)
+                {
+                    return !noBonusExperience || effect->GetAmount() <= 0;
+                });
             uint32 const xp = mode < 4 ? uint32(sObjectMgr->GetXPForLevel(player->GetLevel()) *
-                (first ? 0.075f : 0.06f) * xpMultiplier) : 0;
+                (first ? 0.075f : 0.06f) * xpMultiplier * player->GetRecruitAFriendXPMultiplier(XPSOURCE_KILL)) : 0;
             uint64 const token = run.token;
             if (xp)
             {
