@@ -9795,6 +9795,13 @@ private:
             _pingConfig->SetEnabled(step.get<bool>("enabled"));
             return;
         }
+        if (action == "boss_spell_health_scaling")
+        {
+            Require(_dungeonSpellDamage.has_value(),
+                "boss_spell_health_scaling needs a scenario-level dungeon_difficulty");
+            _dungeonSpellDamage->SetBossSpellHealthScaling(step.get<bool>("enabled"));
+            return;
+        }
         if (action == "placement_audit")
         {
             RunPlacementAudit(step, record);

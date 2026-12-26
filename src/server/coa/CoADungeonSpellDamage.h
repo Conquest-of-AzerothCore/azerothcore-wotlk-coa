@@ -29,6 +29,7 @@ public:
     ~TestOverride();
     TestOverride(TestOverride const&) = delete;
     TestOverride& operator=(TestOverride const&) = delete;
+    void SetBossSpellHealthScaling(bool enabled);
 };
 
 bool BossSpellHealthScaling();

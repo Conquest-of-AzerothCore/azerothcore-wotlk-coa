@@ -287,6 +287,13 @@ DungeonSpellDamage::TestOverride::~TestOverride()
     PublishSettings();
 }
 
+void DungeonSpellDamage::TestOverride::SetBossSpellHealthScaling(bool enabled)
+{
+    std::lock_guard<std::mutex> guard(SettingLock);
+    Overrides.bossSpellHealthScaling = enabled;
+    PublishSettings();
+}
+
 bool DungeonSpellDamage::BossSpellHealthScaling()
 {
     return ActiveBossSpellHealthScaling;

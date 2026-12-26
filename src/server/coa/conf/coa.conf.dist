@@ -1404,7 +1404,8 @@ CoA.DungeonDifficulty.Mythic.TrashSpellCap = 600
 #                         maximum health, never less than the hit without a keystone; and seven
 #                         large bursts land over 3 seconds)
 #                     0 - (Disabled: fixed damage for every player, the full keystone damage
-#                         factor, and the bursts land in one hit)
+#                         factor except on Ghamoo-ra's Shell Burst, which ignores keystones,
+#                         and the bursts land in one hit)
 
 CoA.DungeonDifficulty.Mythic.BossSpellHealthScaling = 1
 

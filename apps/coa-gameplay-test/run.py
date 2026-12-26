@@ -356,6 +356,7 @@ ACTIONS = {
     'arena_season': ({'active'}, {'active'}),
     'game_event': ({'event', 'active'}, {'event', 'active'}),
     'ping_enabled': ({'enabled'}, {'enabled'}),
+    'boss_spell_health_scaling': ({'enabled'}, {'enabled'}),
     'placement_audit': ({'map'}, {'map', 'zone', 'tolerance', 'gameobject_types'}),
     'command': ({'actor', 'command'}, {'actor', 'command', 'rejected'}),
     'whisper': ({'actor', 'to', 'text'}, {'actor', 'to', 'text', 'language', 'repeat'}),
@@ -921,6 +922,11 @@ def validate(scenario, clock=REAL_CLOCK):
         if action == 'ping_enabled':
             require(type(step['enabled']) is bool, f'{where}: enabled must be boolean')
             require('ping_enabled' in scenario, f'{where}: ping_enabled needs a scenario-level ping_enabled')
+        if action == 'boss_spell_health_scaling':
+            require(type(step['enabled']) is bool, f'{where}: enabled must be boolean')
+            require('boss_spell_health_scaling' in scenario.get('dungeon_difficulty', {}).get('mythic', {}),
+                    f'{where}: boss_spell_health_scaling needs a scenario-level '
+                    'dungeon_difficulty.mythic.boss_spell_health_scaling')
         if action == 'placement_audit':
             validate_placement_audit(step, where)
             placement_audited = True
