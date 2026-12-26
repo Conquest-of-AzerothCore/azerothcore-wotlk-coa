@@ -23,31 +23,14 @@ bool SharesOneIcon(uint32 spellId)
     return spellId == SPELL_XOROTH_HELLFIRE_IMP;
 }
 
-bool IsCappedForPlayersOnly(AuraType auraType)
-{
-    switch (auraType)
-    {
-        case SPELL_AURA_MOD_CRIT_PCT:
-        case SPELL_AURA_MOD_WEAPON_CRIT_PERCENT:
-        case SPELL_AURA_MOD_SPELL_CRIT_CHANCE:
-        case SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT:
-        case SPELL_AURA_MOD_HIT_CHANCE:
-        case SPELL_AURA_MOD_SPELL_HIT_CHANCE:
-            return true;
-        default:
-            return false;
-    }
-}
-
 bool MiscValueIsSchoolMask(AuraType auraType)
 {
     return auraType == SPELL_AURA_MOD_DAMAGE_PERCENT_DONE || auraType == SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN;
 }
 
-uint32 GetCappedRaidGroup(Unit const& target, AuraEffect const& effect)
+uint32 GetCappedRaidGroup(AuraEffect const& effect)
 {
-    if (!effect.GetSpellInfo()->Effects[effect.GetEffIndex()].IsAreaAuraEffect() ||
-        (!target.IsPlayer() && IsCappedForPlayersOnly(effect.GetAuraType())))
+    if (!effect.GetSpellInfo()->Effects[effect.GetEffIndex()].IsAreaAuraEffect())
         return 0;
 
     std::map<SpellGroup, int32> groups;
@@ -74,7 +57,7 @@ bool HasRaidEffect(AuraApplication const& application, bool capped)
 {
     return AnyAppliedEffect(application, [&](AuraEffect const& effect)
         {
-            return (GetCappedRaidGroup(*application.GetTarget(), effect) != 0) == capped;
+            return (GetCappedRaidGroup(effect) != 0) == capped;
         });
 }
 
@@ -84,10 +67,10 @@ auto GetIconPriority(AuraApplication const& application, AuraEffect const& effec
         std::popcount(application.GetEffectMask()), application.IsSelfcasted(), -int32(application.GetSlot()));
 }
 
-bool CoversSameStat(Unit const& target, AuraEffect const& covering, AuraEffect const& covered)
+bool CoversSameStat(AuraEffect const& covering, AuraEffect const& covered)
 {
     return covering.GetAuraType() == covered.GetAuraType() &&
-        GetCappedRaidGroup(target, covering) == GetCappedRaidGroup(target, covered) &&
+        GetCappedRaidGroup(covering) == GetCappedRaidGroup(covered) &&
         (!MiscValueIsSchoolMask(covered.GetAuraType()) ||
             (covering.GetMiscValue() & covered.GetMiscValue()) == covered.GetMiscValue());
 }
@@ -100,7 +83,7 @@ bool IsCoveredByAnotherIcon(AuraApplication const& application, AuraEffect const
             AuraApplication const& visible = *entry.second;
             return &visible != &application && AnyAppliedEffect(visible, [&](AuraEffect const& other)
                 {
-                    return CoversSameStat(target, other, effect) &&
+                    return CoversSameStat(other, effect) &&
                         GetIconPriority(visible, other) > GetIconPriority(application, effect);
                 });
         });
