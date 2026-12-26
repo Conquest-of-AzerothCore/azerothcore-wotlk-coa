@@ -1413,7 +1413,8 @@ ownership; `aura_visible` observes whether the native aura application occupies 
 player's session was sent about the actor: the buff icons of `spell` its `SMSG_AURA_UPDATE` and
 `SMSG_AURA_UPDATE_ALL` packets leave in the actor's aura slots, the stack count of the last such icon, and the
 entries of `spell` its `SMSG_PARTY_MEMBER_STATS` and `SMSG_PARTY_MEMBER_STATS_FULL` packets leave listed for the
-actor as a group member. The viewer may be the actor itself. All three ignore `caster`.
+actor as a group member. The viewer may be the actor itself. All three ignore `caster`. With `pet` true,
+`aura_seen_icons` and `aura_seen_count` read the actor's current pet instead.
 `aura_amount` also accepts an effect index (0..2, default 0). Missing auras yield zero;
 check aura presence separately when zero is a valid effect amount. Permanent aura duration is -1.
 

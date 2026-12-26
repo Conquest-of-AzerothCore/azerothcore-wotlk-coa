@@ -5447,6 +5447,11 @@ private:
         if (metric == "aura_seen_icons" || metric == "aura_seen_count" || metric == "aura_seen_group_icons")
         {
             Actor const& viewer = _actors.at(step.get<std::string>("target"));
+            if (step.get<bool>("pet", false))
+            {
+                unit = unit->IsPlayer() ? unit->ToPlayer()->GetPet() : nullptr;
+                Require(unit != nullptr, "Seen icons of a pet need a player with a current pet");
+            }
             uint64 const carrier = unit->GetGUID().GetRawValue();
             uint32 icons = 0;
             uint32 count = 0;
