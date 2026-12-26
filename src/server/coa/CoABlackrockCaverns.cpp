@@ -2047,52 +2047,6 @@ private:
     bool _molten = false;
 };
 
-std::unordered_map<uint32, uint32> const QuestBangs =
-{
-    { 49526, 28737 },
-    { 49529, 28738 },
-    { 49530, 28740 },
-    { 49531, 28741 },
-};
-
-struct npc_coa_brc_quest_bang : public ScriptedAI
-{
-    explicit npc_coa_brc_quest_bang(Creature* creature) : ScriptedAI(creature) { }
-
-    void AttackStart(Unit* ) override { }
-
-    void Reset() override
-    {
-        scheduler.CancelAll();
-        scheduler.Schedule(1s, [this](TaskContext context)
-        {
-            OfferQuest();
-            context.Repeat();
-        });
-    }
-
-    void UpdateAI(uint32 diff) override
-    {
-        scheduler.Update(diff);
-    }
-
-private:
-    void OfferQuest()
-    {
-        auto itr = QuestBangs.find(me->GetEntry());
-        Quest const* quest = itr != QuestBangs.end() ? sObjectMgr->GetQuestTemplate(itr->second) : nullptr;
-        if (!quest)
-            return;
-        for (Player* player : PlayersNear(me, 25.0f))
-        {
-            if (!player->CanTakeQuest(quest, false) || !player->CanAddQuest(quest, false))
-                continue;
-            player->AddQuestAndCheckCompletion(quest, nullptr);
-            player->PlayerTalkClass->SendQuestGiverQuestDetails(quest, player->GetGUID(), true);
-        }
-    }
-};
-
 enum class Aim : uint8
 {
     Victim,
@@ -2532,7 +2486,6 @@ void AddSC_CoABlackrockCaverns()
     RegisterCreatureAI(boss_coa_brc_obsidius);
     RegisterCreatureAI(npc_coa_brc_shadow_of_obsidius);
     RegisterCreatureAI(npc_coa_brc_trash);
-    RegisterCreatureAI(npc_coa_brc_quest_bang);
     RegisterSpellAndAuraScriptPair(spell_coa_brc_damage, spell_coa_brc_damage_aura);
     RegisterSpellScript(spell_coa_brc_superheated);
     RegisterCreatureAI(npc_coa_brc_quicksilver);
