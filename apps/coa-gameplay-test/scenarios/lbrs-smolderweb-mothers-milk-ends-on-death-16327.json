@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "name": "Mother's Milk ends when Mother Smolderweb dies (#16327)",
+  "contract": [
+    "The debuff stayed for up to 60 seconds after the kill and kept rooting players with Webplosion. Her death removes every",
+    "form of it from the players around her."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {"id": "p", "race": 1, "class": 1, "level": 60, "melee_hit_rating": 10000}
+  ],
+  "steps": [
+    {"action": "teleport", "actor": "p", "map": 229, "x": -135.51, "y": -565.85, "z": 10.5, "ignore_access": true},
+    {"action": "assert", "label": "CONTROL: Blackrock Spire", "actor": "p", "metric": "map_difficulty", "equals": 0, "within_ms": 15000},
+    {"action": "wait", "ms": 1500},
+    {"action": "set_health", "actor": "p", "value": 1000000, "maximum": 1000000},
+    {"action": "summon", "actor": "p", "entry": 10596, "as": "spider", "distance": 4, "unowned": true},
+    {"action": "set_aura", "actor": "p", "spell": 2102217, "stacks": 1},
+    {"action": "assert", "label": "CONTROL: Mother's Milk is on the player", "actor": "p", "metric": "aura", "spell": 2102217, "equals": 1},
+    {"action": "set_aura", "actor": "p", "spell": 2102216, "stacks": 1},
+    {"action": "assert", "label": "CONTROL: Mother's Milk in the bloodstream is on the player", "actor": "p", "metric": "aura", "spell": 2102216, "equals": 1},
+    {"action": "set_aura", "actor": "p", "spell": 16468, "stacks": 1},
+    {"action": "assert", "label": "CONTROL: the Normal Mother's Milk is on the player", "actor": "p", "metric": "aura", "spell": 16468, "equals": 1},
+    {"action": "attack_nearby", "actor": "p", "entry": 10596, "kill": true},
+    {"action": "assert", "label": "CONTROL: Mother Smolderweb is dead", "actor": "spider", "metric": "alive", "equals": 0, "within_ms": 5000},
+    {"action": "assert", "label": "Her death removes Mother's Milk", "actor": "p", "metric": "aura", "spell": 2102217, "equals": 0, "within_ms": 2000},
+    {"action": "assert", "label": "Her death removes Mother's Milk in the bloodstream", "actor": "p", "metric": "aura", "spell": 2102216, "equals": 0, "within_ms": 2000},
+    {"action": "assert", "label": "Her death removes the Normal Mother's Milk", "actor": "p", "metric": "aura", "spell": 16468, "equals": 0, "within_ms": 2000},
+    {"action": "wait", "ms": 6000},
+    {"action": "assert", "label": "No Webplosion root afterwards", "actor": "p", "metric": "aura", "spell": 2102218, "equals": 0}
+  ]
+}
