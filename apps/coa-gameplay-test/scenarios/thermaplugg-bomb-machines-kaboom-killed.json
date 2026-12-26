@@ -3,7 +3,7 @@
   "name": "A Walking Bomb killed during its Kaboom! cast does not explode (#16628)",
   "contract": [
     "Issue #16628: in the live logs a Walking Bomb killed during the 1 s cast of Kaboom! 2102784 does not explode. The",
-    "first bomb is killed about 300 ms after it comes within 5 yards. The second wave is left alone and explodes."
+    "first bomb is killed once its active Kaboom! cast is observed. The second wave is left alone and explodes."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -85,12 +85,10 @@
       "within_ms": 12000
     },
     {
-      "action": "snapshot",
+      "action": "bind_nearby",
       "actor": "tank",
-      "metric": "timeline_first_ms",
-      "event": "spawn",
-      "source_entry": 7915,
-      "save_as": "landed"
+      "entry": 7915,
+      "as": "bomb"
     },
     {
       "action": "assert",
@@ -103,16 +101,13 @@
       "within_ms": 12000
     },
     {
-      "action": "wait",
-      "ms": 300
-    },
-    {
       "action": "assert",
-      "label": "CONTROL: the bomb is still alive",
-      "actor": "tank",
-      "metric": "nearby_creature_count",
-      "entry": 7915,
-      "equals": 1
+      "label": "CONTROL: the first bomb is casting Kaboom!",
+      "actor": "bomb",
+      "metric": "cast_remaining_ms",
+      "spell": 2102784,
+      "min": 1,
+      "within_ms": 2000
     },
     {
       "action": "attack_nearby",
