@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "name": "Dire Maul East (Mythic): Tsu'zee's Sinister Strike holds her next swing 2 s",
+  "contract": "On Mythic Tsu'zee (11467) could follow Sinister Strike (2100169) 1.6 s later with an auto attack. The Mythic script pushes her next main hand swing to at least 2 s after the strike.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 429,
+      "x": 128.6,
+      "y": 561.7,
+      "z": -4.3
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Dire Maul on Mythic",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 11467,
+      "as": "tsuzee",
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "actor": "tsuzee",
+      "target": "mythic"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Tsu'zee strikes with her own Sinister Strike (SAI, 1.65-2.15 s into the fight)",
+      "actor": "tsuzee",
+      "metric": "spell_cast_count",
+      "spell": 2100169,
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: after her Sinister Strike Tsu'zee's next auto attack is at least 2 s away (her swing is 1.6 s)",
+      "actor": "tsuzee",
+      "metric": "attack_timer_ms",
+      "min": 1900,
+      "max": 2000
+    }
+  ]
+}

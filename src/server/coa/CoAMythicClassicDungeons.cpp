@@ -377,6 +377,7 @@ namespace
         SpellRhahkBladestorm = 2102554,
         SpellRamtuskThunderClap = 2102619,
         SpellMassiveFireNovaMythic = 2102518,
+        SpellTsuzeeSinisterStrike = 2100169,
         SpellOverload = 9985002,
         SpellArcaneDetonation = 9985003,
         SpellObsidianShards = 9985004,
@@ -11074,6 +11075,8 @@ public:
                 state->counter = 2;
                 state->pendingAt = Now() + 2000;
             }
+        if (spellInfo->Id == SpellTsuzeeSinisterStrike && caster->GetEntry() == NpcTsuzee && IsMythicClassic(caster))
+            caster->setAttackTimer(BASE_ATTACK, std::max<uint32>(caster->getAttackTimer(BASE_ATTACK), 2000));
         if (spellInfo->Id == SpellVyleSmokeBomb && caster->GetEntry() == NpcVyletongue && caster->ToCreature()
             && IsMythicClassic(caster))
             if (BossState* state = StateOf(caster))
