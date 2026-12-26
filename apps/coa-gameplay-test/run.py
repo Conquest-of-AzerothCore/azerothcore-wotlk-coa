@@ -1776,7 +1776,7 @@ def validate(scenario, clock=REAL_CLOCK):
                                                            'script_spell_damage_dealt',
                                                            'script_periodic_damage_dealt',
                                                            'battleground_output_ratio', 'can_detect',
-                                                           'can_attack'}),
+                                                           'can_attack', 'aura_seen_icons', 'aura_seen_count'}),
                             f'{where}: {key} only filters supported spell combat events')
                     require(type(step[key]) is bool, f'{where}: {key} must be boolean')
             if metric in SPELL_DAMAGE_METRICS | {'spell_go_count'} and 'entry' in step:

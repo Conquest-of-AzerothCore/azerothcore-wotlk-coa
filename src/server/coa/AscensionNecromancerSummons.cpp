@@ -24,6 +24,7 @@
 #include "WorldSession.h"
 #include <algorithm>
 #include <cmath>
+#include <map>
 #include <optional>
 #include <vector>
 
@@ -315,6 +316,31 @@ float AttackTimeModPct(float speed)
 {
     return speed <= 1.0f ? (1.0f / speed - 1.0f) * 100.0f : -(speed - 1.0f) * 100.0f;
 }
+int32 SpellCritBeyondOwner(Player const* player, Creature const* minion)
+{
+    constexpr AuraType critTypes[] = { SPELL_AURA_MOD_CRIT_PCT, SPELL_AURA_MOD_SPELL_CRIT_CHANCE };
+    auto const addToGroups = [](AuraEffect const* effect, std::map<SpellGroup, int32>& groups)
+    {
+        return sSpellMgr->AddSameEffectStackRuleSpellGroups(effect->GetSpellInfo(), effect->GetEffIndex(),
+            effect->GetAuraType(), effect->GetAmount(), groups);
+    };
+
+    std::map<SpellGroup, int32> inherited;
+    for (AuraType type : critTypes)
+        for (AuraEffect const* effect : player->GetAuraEffectsByType(type))
+            addToGroups(effect, inherited);
+
+    std::map<SpellGroup, int32> combined = inherited;
+    int32 crit = 0;
+    for (AuraType type : critTypes)
+        for (AuraEffect const* effect : minion->GetAuraEffectsByType(type))
+            if (!addToGroups(effect, combined))
+                crit += effect->GetAmount();
+
+    for (auto const& [group, amount] : combined)
+        crit += amount - inherited[group];
+    return crit;
+}
 void Scale(Player* player, Creature* minion, uint8 cost, float& inheritedSpeed)
 {
     float weight = float(std::max<uint8>(1, cost));
@@ -362,8 +388,7 @@ void Scale(Player* player, Creature* minion, uint8 cost, float& inheritedSpeed)
     minion->m_modRangedHitChance = player->m_modRangedHitChance;
     minion->m_modSpellHitChance = player->m_modSpellHitChance;
     minion->m_baseSpellCritChance = int32(player->GetFloatValue(PLAYER_SPELL_CRIT_PERCENTAGE1 + SPELL_SCHOOL_FROST)) +
-                                    minion->GetTotalAuraModifier(SPELL_AURA_MOD_CRIT_PCT) +
-                                    minion->GetTotalAuraModifier(SPELL_AURA_MOD_SPELL_CRIT_CHANCE);
+                                    SpellCritBeyondOwner(player, minion);
     float speed = std::max(0.1f, player->GetFloatValue(UNIT_MOD_CAST_SPEED));
     if (speed != inheritedSpeed)
     {

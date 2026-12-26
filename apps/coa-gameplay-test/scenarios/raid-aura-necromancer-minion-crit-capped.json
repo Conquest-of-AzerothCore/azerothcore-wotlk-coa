@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "name": "Raid crit auras of one group count once for a Necromancer minion",
+  "contract": "Requested behavior: raid auras of one group count once for a pet or minion, as they do for a player. Vigil of the Watchers 680709 carries SPELL_EFFECT_APPLY_AREA_AURA_RAID with SPELL_AURA_MOD_CRIT_PCT 3 and Moonkin Aura 24907 carries it with SPELL_AURA_MOD_SPELL_CRIT_CHANCE 5; both read \"Does not stack with similar effects\" and share spell_group 2000181 with stack rule 3, so the strongest amount counts. Necromancer minions rebuild their spell crit every second from the owner's Frost spell crit, which already contains the raid aura, plus their own auras. A raid aura that reaches owner and minion must count once: a Ghoul 50073 must read +5 with Moonkin Aura, still +5 when Vigil joins, +3 with Vigil alone and +0 at the end. Counted for both it would read 10, 10, 6 and 0. No assertion depends on chance.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "necromancer",
+      "race": 1,
+      "class": 23,
+      "level": 60
+    },
+    {
+      "id": "cleric",
+      "race": 1,
+      "class": 27,
+      "level": 60
+    },
+    {
+      "id": "venomancer",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "necromancer",
+      "target": "cleric",
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "necromancer",
+      "target": "venomancer"
+    },
+    {
+      "action": "learn",
+      "actor": "necromancer",
+      "spell": 500971
+    },
+    {
+      "action": "cast",
+      "label": "SETUP: the Necromancer raises a Ghoul",
+      "actor": "necromancer",
+      "spell": 500971
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Ghoul is present",
+      "metric": "owned_creature_count",
+      "actor": "necromancer",
+      "entry": 50073,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Ghoul take its owner's stats",
+      "ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "metric": "owned_creature_spell_crit_chance",
+      "actor": "necromancer",
+      "entry": 50073,
+      "save_as": "crit_none"
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: Moonkin Aura starts",
+      "actor": "venomancer",
+      "spell": 24907,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Moonkin Aura reaches the Ghoul",
+      "metric": "owned_creature_aura_max_duration_ms",
+      "actor": "necromancer",
+      "entry": 50073,
+      "spell": 24907,
+      "equals": -1,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Ghoul take the new totals",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the 5 percent aura on owner and Ghoul counts once",
+      "metric": "owned_creature_spell_crit_chance",
+      "actor": "necromancer",
+      "entry": 50073,
+      "relative_to": "crit_none",
+      "min": 4.99,
+      "within_ms": 5000,
+      "max": 5.01
+    },
+    {
+      "action": "snapshot",
+      "metric": "owned_creature_spell_crit_chance",
+      "actor": "necromancer",
+      "entry": 50073,
+      "save_as": "crit_moonkin"
+    },
+    {
+      "action": "learn",
+      "actor": "cleric",
+      "spell": 680709
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Vigil of the Watchers reaches the Ghoul",
+      "metric": "owned_creature_aura_max_duration_ms",
+      "actor": "necromancer",
+      "entry": 50073,
+      "spell": 680709,
+      "equals": -1,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Ghoul take the new totals",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: a weaker raid crit aura of another aura type adds nothing",
+      "metric": "owned_creature_spell_crit_chance",
+      "actor": "necromancer",
+      "entry": 50073,
+      "relative_to": "crit_moonkin",
+      "min": -0.01,
+      "max": 0.01,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: Moonkin Aura ends",
+      "actor": "venomancer",
+      "spell": 24907,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Moonkin Aura has left the Ghoul",
+      "metric": "owned_creature_aura_max_duration_ms",
+      "actor": "necromancer",
+      "entry": 50073,
+      "spell": 24907,
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Ghoul take the new totals",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the Ghoul falls back to the weaker aura",
+      "metric": "owned_creature_spell_crit_chance",
+      "actor": "necromancer",
+      "entry": 50073,
+      "relative_to": "crit_moonkin",
+      "max": -1.99,
+      "within_ms": 5000,
+      "min": -2.01
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the 3 percent aura on owner and Ghoul counts once",
+      "metric": "owned_creature_spell_crit_chance",
+      "actor": "necromancer",
+      "entry": 50073,
+      "relative_to": "crit_none",
+      "min": 2.99,
+      "within_ms": 5000,
+      "max": 3.01
+    },
+    {
+      "action": "unlearn",
+      "actor": "cleric",
+      "spell": 680709
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Vigil of the Watchers has left the Ghoul",
+      "metric": "owned_creature_aura_max_duration_ms",
+      "actor": "necromancer",
+      "entry": 50073,
+      "spell": 680709,
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Ghoul take the new totals",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: no spell crit is left behind",
+      "metric": "owned_creature_spell_crit_chance",
+      "actor": "necromancer",
+      "entry": 50073,
+      "relative_to": "crit_none",
+      "min": -0.01,
+      "max": 0.01,
+      "within_ms": 5000
+    }
+  ]
+}

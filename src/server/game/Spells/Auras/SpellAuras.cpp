@@ -48,7 +48,7 @@ static constexpr int32 UPDATE_TARGET_MAP_INTERVAL = 500;
 
 AuraApplication::AuraApplication(Unit* target, Unit* caster, Aura* aura, uint8 effMask):
     _target(target), _base(aura), _removeMode(AURA_REMOVE_NONE), _slot(MAX_AURAS),
-    _flags(AFLAG_NONE), _effectsToApply(effMask), _needClientUpdate(false), _combatLogShown(false),
+    _flags(AFLAG_NONE), _effectsToApply(effMask), _needClientUpdate(false), _iconHidden(false), _combatLogShown(false),
     _combatLogStacks(0), _disableMask(0)
 {
     ASSERT(GetTarget() && GetBase());
@@ -203,6 +203,7 @@ void AuraApplication::BuildUpdatePacket(ByteBuffer& data, bool remove) const
 
     Aura const* aura = GetBase();
     // CoA: auras that share one buff icon send it once, with the number of applications as its stack count.
+    // A raid aura whose every effect here is capped by an equal or stronger one sends no icon.
     Ascension::MergedAuraIcons::SentIcon const mergedIcon = Ascension::MergedAuraIcons::Resolve(*this);
     if (mergedIcon.hidden)
     {

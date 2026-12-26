@@ -1,0 +1,917 @@
+{
+  "schema": 1,
+  "name": "Raid auras that add nothing to a player show no buff icon",
+  "contract": "Requested display: when several raid auras give a player the same bonus and only one counts, only that one shows. Fungal Link 300959, Fiery Passion 560525, Runes of Quickness 560527 and Glaring Rays 804257 each carry SPELL_EFFECT_APPLY_AREA_AURA_RAID with SPELL_AURA_HASTE_SPELLS, 2 + 1 = 3 percent, and read \"Does not stack with similar effects\"; Uniting Voice 560946 carries 5 percent of the same aura type. All are in spell_group 2000182 with stack rule 3, so every aura stays applied and the strongest amount counts: cast_speed_multiplier stays 1 / 1.03 with four of them and 1 / 1.05 with Uniting Voice. An aura application is hidden when each effect it applies to that player is covered by an equal or stronger effect of the same group and aura type; the owner of a talent also carries its personal effects, so the owner keeps that icon. The icon returns when the covering aura ends. Vigil of the Watchers 680709 with Manhunter 300879 (group 2000181) and Runic Power 300944 with Conductor In Charge 300961 (group 2000184) check the crit and damage groups, The BIG Guns! 560593 with Killer's Path 706633 (group 2000180) attack power and Clear Skies 500069 with Grovekeeper's Presence 805443 (group 2000183) hit. A pet follows the same caps, so it hides the same icons. Charmed Plating 300974 and Voidwarding 560002 check damage reduction (group 2000185). Wrath of Air Totem 2895 gives 5 percent spell haste and Uniting Voice the same plus melee haste, so the icon with both effects stays. The same spell from a second player never lands beside the first (Aura::CanStackWith), so it needs no hiding. The scout is on another continent and reads the member through SMSG_PARTY_MEMBER_STATS.",
+  "timeout_ms": 240000,
+  "players": [
+    {
+      "id": "venomancer",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    },
+    {
+      "id": "pyromancer",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "runemaster",
+      "race": 1,
+      "class": 32,
+      "level": 60
+    },
+    {
+      "id": "cleric",
+      "race": 1,
+      "class": 27,
+      "level": 60
+    },
+    {
+      "id": "member",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "keeper",
+      "race": 1,
+      "class": 9,
+      "level": 60
+    },
+    {
+      "id": "scout",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "venomancer",
+      "target": "pyromancer",
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "venomancer",
+      "target": "runemaster"
+    },
+    {
+      "action": "group",
+      "actor": "venomancer",
+      "target": "cleric"
+    },
+    {
+      "action": "group",
+      "actor": "venomancer",
+      "target": "member"
+    },
+    {
+      "action": "group",
+      "actor": "venomancer",
+      "target": "keeper"
+    },
+    {
+      "action": "group",
+      "actor": "venomancer",
+      "target": "scout"
+    },
+    {
+      "action": "teleport",
+      "label": "SETUP: the scout leaves for another continent and sees the member only in the raid frames",
+      "actor": "scout",
+      "map": 1,
+      "x": -618.5,
+      "y": -4251.7,
+      "z": 38.7
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the member starts without haste",
+      "actor": "member",
+      "metric": "cast_speed_multiplier",
+      "min": 0.9998,
+      "max": 1.0002,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "venomancer",
+      "spell": 300959
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fungal Link is active on the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 300959,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: a lone raid haste aura shows its icon",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 300959,
+      "target": "member",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: a lone raid haste aura is listed in the raid frames",
+      "actor": "member",
+      "metric": "aura_seen_group_icons",
+      "spell": 300959,
+      "target": "scout",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: it hastes the member by 3 percent",
+      "actor": "member",
+      "metric": "cast_speed_multiplier",
+      "min": 0.970673786407767,
+      "max": 0.971073786407767,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "pyromancer",
+      "spell": 560525
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fiery Passion is active on the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 560525,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "runemaster",
+      "spell": 560527
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Runes of Quickness is active on the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 560527,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "cleric",
+      "spell": 804257
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Glaring Rays is active on the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 804257,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the icon updates reach the clients",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the first of four equal haste auras keeps its icon",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 300959,
+      "target": "member",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Fiery Passion adds nothing and shows no icon",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 560525,
+      "target": "member",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Runes of Quickness adds nothing and shows no icon",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 560527,
+      "target": "member",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Glaring Rays adds nothing and shows no icon",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 804257,
+      "target": "member",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the raid frames list the counted haste aura",
+      "actor": "member",
+      "metric": "aura_seen_group_icons",
+      "spell": 300959,
+      "target": "scout",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the raid frames leave out a capped haste aura",
+      "actor": "member",
+      "metric": "aura_seen_group_icons",
+      "spell": 560525,
+      "target": "scout",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: four auras still haste the member by 3 percent",
+      "actor": "member",
+      "metric": "cast_speed_multiplier",
+      "min": 0.970673786407767,
+      "max": 0.971073786407767,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the pyromancer keeps the own aura with its personal effects",
+      "actor": "pyromancer",
+      "metric": "aura_seen_icons",
+      "spell": 560525,
+      "target": "pyromancer",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the pyromancer does not see the capped aura of the venomancer",
+      "actor": "pyromancer",
+      "metric": "aura_seen_icons",
+      "spell": 300959,
+      "target": "pyromancer",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: another player sees the icon the pyromancer keeps",
+      "actor": "pyromancer",
+      "metric": "aura_seen_icons",
+      "spell": 560525,
+      "target": "member",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: a stronger 5 percent spell haste aura arrives",
+      "actor": "runemaster",
+      "spell": 2895,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Wrath of Air Totem is active on the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 2895,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the icon updates reach the clients",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the stronger spell haste aura shows its icon",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 2895,
+      "target": "member",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: a 5 percent aura for spell and melee haste arrives",
+      "actor": "pyromancer",
+      "spell": 560946,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Uniting Voice is active on the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 560946,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the icon updates reach the clients",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the aura with both haste effects shows its icon",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 560946,
+      "target": "member",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the equal spell haste aura it includes loses its icon",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 2895,
+      "target": "member",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the weaker haste aura loses its icon",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 300959,
+      "target": "member",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: only the 5 percent aura counts",
+      "actor": "member",
+      "metric": "cast_speed_multiplier",
+      "min": 0.9521809523809524,
+      "max": 0.9525809523809523,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: the spell haste aura ends",
+      "actor": "runemaster",
+      "spell": 2895,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the spell haste aura left the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 2895,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "cancel_aura",
+      "label": "SETUP: the stronger aura ends",
+      "actor": "pyromancer",
+      "spell": 560946
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the stronger aura left the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 560946,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the 3 percent aura gets its icon back",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 300959,
+      "target": "member",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the 3 percent aura counts again",
+      "actor": "member",
+      "metric": "cast_speed_multiplier",
+      "min": 0.970673786407767,
+      "max": 0.971073786407767,
+      "within_ms": 3000
+    },
+    {
+      "action": "unlearn",
+      "actor": "venomancer",
+      "spell": 300959
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fungal Link left the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 300959,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the icon updates reach the clients",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the next aura takes over the icon",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 560525,
+      "target": "member",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Runes of Quickness stays hidden behind it",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 560527,
+      "target": "member",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Glaring Rays stays hidden behind it",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 804257,
+      "target": "member",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the raid frames list the aura that took over",
+      "actor": "member",
+      "metric": "aura_seen_group_icons",
+      "spell": 560525,
+      "target": "scout",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the haste stays at 3 percent through the change",
+      "actor": "member",
+      "metric": "cast_speed_multiplier",
+      "min": 0.970673786407767,
+      "max": 0.971073786407767,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "venomancer",
+      "spell": 560525
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the venomancer carries an own Fiery Passion",
+      "actor": "venomancer",
+      "metric": "aura",
+      "spell": 560525,
+      "caster": "venomancer",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the icon updates reach the clients",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the same aura from a second player does not land beside the first",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 560525,
+      "caster": "venomancer",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the same aura from two players shows one icon",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 560525,
+      "target": "member",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "keeper",
+      "spell": 688
+    },
+    {
+      "action": "cast",
+      "label": "SETUP: the keeper summons an Imp",
+      "actor": "keeper",
+      "spell": 688
+    },
+    {
+      "action": "wait",
+      "label": "Let the Imp arrive",
+      "ms": 12000
+    },
+    {
+      "action": "learn",
+      "actor": "cleric",
+      "spell": 680709
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Vigil of the Watchers is active on the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 680709,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "pyromancer",
+      "spell": 300879
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Manhunter is active on the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 300879,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the icon updates reach the clients",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the first raid crit aura shows its icon",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 680709,
+      "target": "member",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the second raid crit aura shows none",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 300879,
+      "target": "member",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the pet shows the first raid crit aura",
+      "actor": "keeper",
+      "metric": "aura_seen_icons",
+      "spell": 680709,
+      "target": "keeper",
+      "pet": true,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the pet hides the second raid crit aura",
+      "actor": "keeper",
+      "metric": "aura_seen_icons",
+      "spell": 300879,
+      "target": "keeper",
+      "pet": true,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "runemaster",
+      "spell": 300944
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Runic Power is active on the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 300944,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "pyromancer",
+      "spell": 300961
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Conductor In Charge is active on the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 300961,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the icon updates reach the clients",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the first raid damage aura shows its icon",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 300944,
+      "target": "member",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the second raid damage aura shows none",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 300961,
+      "target": "member",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the pet shows the first raid damage aura",
+      "actor": "keeper",
+      "metric": "aura_seen_icons",
+      "spell": 300944,
+      "target": "keeper",
+      "pet": true,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the pet hides the second raid damage aura",
+      "actor": "keeper",
+      "metric": "aura_seen_icons",
+      "spell": 300961,
+      "target": "keeper",
+      "pet": true,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "cleric",
+      "spell": 560593
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: The BIG Guns! is active on the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 560593,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "pyromancer",
+      "spell": 706633
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Killer's Path is active on the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 706633,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the icon updates reach the clients",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the first raid attack power aura shows its icon",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 560593,
+      "target": "member",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the second raid attack power aura shows none",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 706633,
+      "target": "member",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the pet shows the first raid attack power aura",
+      "actor": "keeper",
+      "metric": "aura_seen_icons",
+      "spell": 560593,
+      "target": "keeper",
+      "pet": true,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the pet hides the second raid attack power aura",
+      "actor": "keeper",
+      "metric": "aura_seen_icons",
+      "spell": 706633,
+      "target": "keeper",
+      "pet": true,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "cleric",
+      "spell": 500069
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Clear Skies is active on the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 500069,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "pyromancer",
+      "spell": 805443
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Grovekeeper's Presence is active on the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 805443,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the icon updates reach the clients",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the first raid hit aura shows its icon",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 500069,
+      "target": "member",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the second raid hit aura shows none",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 805443,
+      "target": "member",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the pet shows the first raid hit aura",
+      "actor": "keeper",
+      "metric": "aura_seen_icons",
+      "spell": 500069,
+      "target": "keeper",
+      "pet": true,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the pet hides the second raid hit aura",
+      "actor": "keeper",
+      "metric": "aura_seen_icons",
+      "spell": 805443,
+      "target": "keeper",
+      "pet": true,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "cleric",
+      "spell": 300974
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Charmed Plating is active on the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 300974,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "pyromancer",
+      "spell": 560002
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Voidwarding is active on the member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 560002,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the icon updates reach the clients",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the first raid damage reduction aura shows its icon",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 300974,
+      "target": "member",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the second raid damage reduction aura shows none",
+      "actor": "member",
+      "metric": "aura_seen_icons",
+      "spell": 560002,
+      "target": "member",
+      "equals": 0,
+      "within_ms": 3000
+    }
+  ]
+}
