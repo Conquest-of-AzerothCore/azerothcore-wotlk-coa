@@ -15,6 +15,7 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include "Group.h"
 #include "ScriptDefines/PlayerScript.h"
 #include "IntegrationTestFixture.h"
 
@@ -99,4 +100,89 @@ TEST_F(ExperienceCapTest, UncappedGainKeepsNormalRestedBonus)
     player->GiveXP(200, victim);
     EXPECT_EQ(player->GetUInt32Value(PLAYER_XP), 9400u);
     EXPECT_FLOAT_EQ(player->GetRestBonus(), 800.0f);
+}
+
+namespace
+{
+class RecruitAFriendExperienceTest : public ExperienceCapTest
+{
+protected:
+    void SetUp() override
+    {
+        ExperienceCapTest::SetUp();
+        ExperienceCapScript::Cap = 0;
+        ON_CALL(*GetWorldMock(), getIntConfig(CONFIG_MAX_RECRUIT_A_FRIEND_BONUS_PLAYER_LEVEL)).WillByDefault(Return(60));
+        ON_CALL(*GetWorldMock(), getIntConfig(CONFIG_MAX_RECRUIT_A_FRIEND_BONUS_PLAYER_LEVEL_DIFFERENCE))
+            .WillByDefault(Return(4));
+        ON_CALL(*GetWorldMock(), getIntConfig(CONFIG_RECRUIT_A_FRIEND_XP_BONUS)).WillByDefault(Return(200));
+        ON_CALL(*GetWorldMock(), getFloatConfig(CONFIG_MAX_RECRUIT_A_FRIEND_XP_DISTANCE)).WillByDefault(Return(300.0f));
+        player->SetUInt32Value(PLAYER_XP, 0);
+
+        auto* session = new WorldSession(3, "Recruit", 0, nullptr, SEC_PLAYER, EXPANSION_WRATH_OF_THE_LICH_KING, 0,
+            LOCALE_enUS, player->GetSession()->GetAccountId(), false, false, 0);
+        session->InitRBACDataForTest();
+        recruit = new TestPlayer(session);
+        recruit->ForceInitValues(3);
+        session->SetPlayer(recruit);
+        recruit->SetMap(GetTestMap());
+        recruit->AddToWorld();
+        recruit->SetLevel(19);
+        recruit->SetMaxHealth(100);
+        recruit->SetHealth(100);
+
+        group = new Group();
+        player->SetGroup(group, 0);
+        recruit->SetGroup(group, 0);
+    }
+
+    void TearDown() override
+    {
+        player->SetGroup(nullptr);
+        recruit->SetGroup(nullptr);
+        recruit->RemoveFromWorld();
+        delete group;
+        ExperienceCapTest::TearDown();
+    }
+
+    TestPlayer* recruit = nullptr;
+    Group* group = nullptr;
+};
+}
+
+TEST_F(RecruitAFriendExperienceTest, LinkAddsTwiceTheGroupShare)
+{
+    player->SetRestBonus(0);
+    player->GiveXP(50, victim);
+    EXPECT_EQ(player->GetUInt32Value(PLAYER_XP), 150u);
+}
+
+TEST_F(RecruitAFriendExperienceTest, RestedExperienceCountsBesideTheLink)
+{
+    player->GiveXP(50, victim);
+    EXPECT_EQ(player->GetUInt32Value(PLAYER_XP), 200u);
+    EXPECT_FLOAT_EQ(player->GetRestBonus(), 950.0f);
+}
+
+TEST_F(RecruitAFriendExperienceTest, NoLinkKeepsOnlyRestedExperience)
+{
+    recruit->SetGroup(nullptr);
+    player->GiveXP(50, victim);
+    EXPECT_EQ(player->GetUInt32Value(PLAYER_XP), 100u);
+    EXPECT_FLOAT_EQ(player->GetRestBonus(), 950.0f);
+}
+
+TEST_F(RecruitAFriendExperienceTest, QuestGainDoesNotConsumeRestedExperience)
+{
+    player->GiveXP(50, nullptr, 1.0f, false, XPSOURCE_QUEST);
+    EXPECT_EQ(player->GetUInt32Value(PLAYER_XP), 150u);
+    EXPECT_FLOAT_EQ(player->GetRestBonus(), 1000.0f);
+}
+
+TEST_F(RecruitAFriendExperienceTest, LevelCapSpendsOnlyRestedExperienceThatFits)
+{
+    ExperienceCapScript::Cap = 19;
+    player->SetUInt32Value(PLAYER_XP, 9000);
+    player->GiveXP(300, victim);
+    EXPECT_EQ(player->GetUInt32Value(PLAYER_XP), 9999u);
+    EXPECT_FLOAT_EQ(player->GetRestBonus(), 901.0f);
 }

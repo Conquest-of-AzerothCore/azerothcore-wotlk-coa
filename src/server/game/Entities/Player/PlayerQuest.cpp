@@ -850,7 +850,8 @@ void Player::RewardQuest(Quest const* quest, uint32 reward, Object* questGiver, 
     else
     {
         sScriptMgr->OnPlayerGiveXP(this, XP, nullptr, isLFGReward ? PlayerXPSource::XPSOURCE_QUEST_DF : PlayerXPSource::XPSOURCE_QUEST);
-        GiveXP(XP, nullptr, 1.0f, isLFGReward);
+        GiveXP(XP, nullptr, 1.0f, isLFGReward,
+            isLFGReward ? PlayerXPSource::XPSOURCE_QUEST_DF : PlayerXPSource::XPSOURCE_QUEST);
     }
 
     // Give player extra money if GetRewOrReqMoney > 0 and get ReqMoney if negative
@@ -1572,13 +1573,9 @@ uint32 Player::CalculateQuestRewardXP(Quest const* quest)
 
     // handle SPELL_AURA_MOD_XP_QUEST_PCT auras; a NO_BONUS_EXPERIENCE challenge drops
     // the positive bonuses but keeps penalties.
-    bool const recruitAFriend = GetsRecruitAFriendBonus(true);
     bool const noBonusExperience = sScriptMgr->OnPlayerHasNoBonusExperience(this);
-    xp *= GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_QUEST_PCT, [recruitAFriend, noBonusExperience](AuraEffect const* effect)
+    xp *= GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_QUEST_PCT, [noBonusExperience](AuraEffect const* effect)
     {
-        // CoA's party Aura of Experience explicitly excludes the recruit-a-friend bonus.
-        if (effect->GetId() == 818059 && recruitAFriend)
-            return false;
         return !noBonusExperience || effect->GetAmount() <= 0;
     });
 
