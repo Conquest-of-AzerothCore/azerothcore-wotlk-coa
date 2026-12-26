@@ -234,6 +234,7 @@
       "label": "The bugs heal him",
       "actor": "tank",
       "metric": "spell_heal_count",
+      "target": "techbot",
       "spell": 2102822,
       "caster_entry": 7732,
       "min": 9
@@ -243,6 +244,7 @@
       "label": "Each for its full health",
       "actor": "tank",
       "metric": "spell_heal_min",
+      "target": "techbot",
       "spell": 2102822,
       "caster_entry": 7732,
       "equals": 4261
@@ -252,6 +254,7 @@
       "label": "Never more",
       "actor": "tank",
       "metric": "spell_heal_max",
+      "target": "techbot",
       "spell": 2102822,
       "caster_entry": 7732,
       "equals": 4261

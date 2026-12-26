@@ -79,6 +79,12 @@
       "within_ms": 3000
     },
     {
+      "action": "bind_nearby",
+      "actor": "tank",
+      "entry": 6231,
+      "as": "techbot"
+    },
+    {
       "action": "assert",
       "label": "Five bugs, one per second",
       "actor": "tank",
@@ -206,6 +212,7 @@
       "label": "The heals reach Techbot",
       "actor": "tank",
       "metric": "spell_heal_count",
+      "target": "techbot",
       "spell": 2102822,
       "caster_entry": 7732,
       "min": 8
@@ -215,6 +222,7 @@
       "label": "Each heal is the bug's full health",
       "actor": "tank",
       "metric": "spell_heal_min",
+      "target": "techbot",
       "spell": 2102822,
       "caster_entry": 7732,
       "equals": 137
@@ -224,6 +232,7 @@
       "label": "Never more than that",
       "actor": "tank",
       "metric": "spell_heal_max",
+      "target": "techbot",
       "spell": 2102822,
       "caster_entry": 7732,
       "equals": 137
@@ -232,6 +241,7 @@
       "action": "snapshot",
       "actor": "tank",
       "metric": "spell_heal_count",
+      "target": "techbot",
       "save_as": "heals",
       "spell": 2102822,
       "caster_entry": 7732
@@ -256,6 +266,7 @@
       "label": "Without bugs it heals nothing",
       "actor": "tank",
       "metric": "spell_heal_count",
+      "target": "techbot",
       "spell": 2102822,
       "caster_entry": 7732,
       "equals": 0,
