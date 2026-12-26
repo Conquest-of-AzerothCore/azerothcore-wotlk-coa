@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "name": "A group leader's picked role does not block a raid browser join the class role rule would refuse",
+  "contract": [
+    "A Barbarian (class 12) has no tank specialization, so a tank-only Dungeon Finder join is refused, alone or as a",
+    "group leader. LFGMgr::JoinLfg replaces a group leader's picked roles with the leader role when the join is for a",
+    "raid, so the same tank-only pick must not refuse that group: the leader reaches the raid browser",
+    "(LFG_STATE_RAIDBROWSER, 7) for Upper Blackrock Spire (LFGDungeons 44, a raid entry). Without a group the picked",
+    "role is used and the raid join stays refused. A Barbarian who picks tank and damage still queues as damage."
+  ],
+  "timeout_ms": 60000,
+  "location": {"map": 0, "x": -8914.0, "y": -133.0, "z": 80.6},
+  "players": [
+    {"id": "leader", "race": 1, "class": 12, "level": 60},
+    {"id": "member", "race": 1, "class": 1, "level": 60},
+    {"id": "loner", "race": 1, "class": 12, "level": 60}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 3000},
+    {"action": "group", "label": "member joins leader's group", "actor": "leader", "target": "member"},
+    {"action": "assert", "label": "PRECONDITION: Upper Blackrock Spire is open to the leader", "actor": "leader",
+     "metric": "lfg_lock_status", "dungeon": 44, "equals": 0},
+    {"action": "lfg_join", "label": "CONTROL: the leader queues the group for a dungeon as tank only", "actor": "leader",
+     "dungeons": [34], "roles": 3},
+    {"action": "assert", "label": "CONTROL: the grouped tank-only dungeon join is refused", "actor": "leader",
+     "metric": "lfg_state", "equals": 0},
+    {"action": "lfg_join", "label": "The leader lists the group for a raid as tank only", "actor": "leader",
+     "dungeons": [44], "roles": 3},
+    {"action": "assert", "label": "The grouped raid join reaches the raid browser", "actor": "leader",
+     "metric": "lfg_state", "equals": 7},
+    {"action": "lfg_join", "label": "CONTROL: a lone Barbarian lists for the raid as tank only", "actor": "loner",
+     "dungeons": [44], "roles": 2},
+    {"action": "assert", "label": "CONTROL: the lone tank-only raid join is refused", "actor": "loner",
+     "metric": "lfg_state", "equals": 0},
+    {"action": "lfg_join", "label": "CONTROL: a lone Barbarian queues for a dungeon as tank and damage",
+     "actor": "loner", "dungeons": [34], "roles": 10},
+    {"action": "assert", "label": "CONTROL: the damage role keeps the lone Barbarian in the queue", "actor": "loner",
+     "metric": "lfg_state", "equals": 2, "within_ms": 5000}
+  ]
+}
