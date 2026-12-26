@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "name": "Thermaplugg's Walking Bombs on Heroic (#16628)",
+  "contract": [
+    "Issue #16628: in the live Heroic log of 2026-07-31 a Walking Bomb 7915 has 5326 health and casts Kaboom! 2102785."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    },
+    {
+      "id": "mate",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "mate"
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 90,
+      "x": -549.0,
+      "y": 702.0,
+      "z": -326.5,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the instance is Heroic",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "encounter_start",
+      "actor": "tank",
+      "boss_entry": 7800,
+      "radius": 100
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "label": "The player walks up to Thermaplugg",
+      "actor": "tank",
+      "map": 90,
+      "x": -534.324,
+      "y": 670.159,
+      "z": -325.185,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The fight begins",
+      "actor": "tank",
+      "entry": 7800,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Thermaplugg fights",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "enter_combat",
+      "source_entry": 7800,
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the first Walking Bomb drops",
+      "actor": "tank",
+      "metric": "nearby_creature_count",
+      "entry": 7915,
+      "equals": 1,
+      "within_ms": 12000
+    },
+    {
+      "action": "snapshot",
+      "actor": "tank",
+      "metric": "timeline_first_ms",
+      "event": "spawn",
+      "source_entry": 7915,
+      "save_as": "landed"
+    },
+    {
+      "action": "assert",
+      "label": "A Walking Bomb has 5326 health on Heroic",
+      "actor": "tank",
+      "metric": "nearby_creature_max_health",
+      "entry": 7915,
+      "equals": 5326
+    },
+    {
+      "action": "assert",
+      "label": "It explodes with the Heroic Kaboom!",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 2102785,
+      "source_entry": 7915,
+      "min": 1,
+      "within_ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "Not with the Normal one",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 2102784,
+      "source_entry": 7915,
+      "equals": 0
+    }
+  ]
+}

@@ -126,7 +126,6 @@ namespace
         NpcPummeler = 6229,
         NpcThermaplugg = 7800,
         NpcWalkingBomb = 7915,
-        NpcKitBomb = 9780710,
         NpcAtalalarion = 8580,
         NpcJammalan = 5710,
         NpcOgom = 5711,
@@ -4222,19 +4221,11 @@ namespace
         state.jumpAt = Now() + 5000;
     }
 
-    void WeakenBomb(Creature* bomb)
-    {
-        uint32 const health = std::max<uint32>(bomb->GetMaxHealth() * 6 / 10, 1);
-        bomb->SetMaxHealth(health);
-        bomb->SetHealth(health);
-    }
-
     void HandleBomb(Creature* bomb)
     {
         auto& seen = SeenBombs();
         if (!seen.insert(KeyOf(bomb)).second)
             return;
-        WeakenBomb(bomb);
         for (auto const& [key, state] : Bosses)
         {
             if (!state.once || key.first != bomb->GetInstanceId())
@@ -4244,10 +4235,9 @@ namespace
                 continue;
             if (Creature* extra = boss->SummonCreature(bomb->GetEntry(), bomb->GetPositionX() + frand(-2.0f, 2.0f),
                 bomb->GetPositionY() + frand(-2.0f, 2.0f), bomb->GetPositionZ(), bomb->GetOrientation(),
-                TEMPSUMMON_CORPSE_TIMED_DESPAWN, 5000))
+                TEMPSUMMON_CORPSE_TIMED_DESPAWN, 16000))
             {
                 seen.insert(KeyOf(extra));
-                WeakenBomb(extra);
                 extra->SetInCombatWithZone();
             }
             return;
@@ -10487,7 +10477,7 @@ public:
                 FocusHydroling(creature);
             return;
         }
-        if (entry == NpcWalkingBomb || entry == NpcKitBomb)
+        if (entry == NpcWalkingBomb)
         {
             if (!creature->IsAlive())
                 SeenBombs().erase(KeyOf(creature));
