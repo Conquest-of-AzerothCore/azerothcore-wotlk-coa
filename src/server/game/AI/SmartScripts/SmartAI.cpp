@@ -1390,21 +1390,22 @@ bool SmartAI::IsMainSpellPrevented(SpellInfo const* spellInfo) const
     return false;
 }
 
-// CoA (#12746): the owner limited the school-lockout melee switch to ordinary open-world monsters;
-// instances, bosses, summons, escorts, C++ scripts and scripts that steer their own movement keep the stock behaviour.
+// CoA (#12746, #16159): the school-lockout melee switch covers ordinary monsters in the open world and in dungeons;
+// raids, battlegrounds, bosses, summons, escorts, C++ scripts and scripts that steer their own movement keep the stock behaviour.
 bool SmartAI::MeleesThroughSchoolLockout() const
 {
     if (!IsAIControlled() || mEscortState != SMART_ESCORT_NONE)
         return false;
 
-    MapEntry const* mapEntry = me->GetMap()->GetEntry();
-    if (!mapEntry || !mapEntry->IsContinent())
+    Map const* map = me->GetMap();
+    MapEntry const* mapEntry = map->GetEntry();
+    if (!mapEntry || (!mapEntry->IsContinent() && !map->IsNonRaidDungeon()))
         return false;
 
     if (me->GetScriptId() || me->IsSummon() || me->GetCharmerOrOwnerPlayerOrPlayerItself() || me->IsRooted())
         return false;
 
-    if (me->GetCreatureTemplate()->rank == CREATURE_ELITE_WORLDBOSS || me->isWorldBoss())
+    if (me->GetCreatureTemplate()->rank == CREATURE_ELITE_WORLDBOSS || me->isWorldBoss() || me->IsDungeonBoss())
         return false;
 
     if (!SchoolLockoutMeleeIncludesElites && me->isElite())
