@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "name": "Shadowfang Keep (Mythic): Rethilgore's Strangulate has its own shielded spell",
+  "contract": [
+    "Rethilgore's scripted Strangulate used the death knight spell 47476, whose cast bar looks kickable.",
+    "It now uses 9985457, which has no prevention type. A Counterspell during the cast does not stop it.",
+    "Needs CoA.Mythic.ExtraAbilities.Enable = 1 (environment AC_CO_A_MYTHIC_EXTRA_ABILITIES_ENABLE=1)."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "mage",
+      "race": 1,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "set_health",
+      "actor": "mage",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "mage"
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "mage",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 33,
+      "x": -252.0,
+      "y": 2118.0,
+      "z": 81.3,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "mage",
+      "map": 33,
+      "x": -252.0,
+      "y": 2118.0,
+      "z": 81.3,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "mage",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank is in Mythic Shadowfang Keep",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: mage is in Mythic Shadowfang Keep",
+      "actor": "mage",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "learn",
+      "actor": "mage",
+      "spell": 2139
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "tank",
+      "entry": 3914,
+      "as": "rethilgore",
+      "radius": 30
+    },
+    {
+      "action": "creature_attack",
+      "actor": "rethilgore",
+      "target": "mage"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: rethilgore fights the mage",
+      "actor": "rethilgore",
+      "metric": "victim",
+      "target": "mage",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "The cast bar uses the own spell",
+      "actor": "mage",
+      "metric": "spell_start_unit_target",
+      "spell": 9985457,
+      "equals": 1,
+      "within_ms": 20000
+    },
+    {
+      "action": "cast",
+      "actor": "mage",
+      "spell": 2139,
+      "target": "rethilgore"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Counterspell went off",
+      "actor": "mage",
+      "metric": "spell_cast_count",
+      "spell": 2139,
+      "min": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "The Strangulate still lands",
+      "actor": "tank",
+      "metric": "aura",
+      "spell": 9985457,
+      "equals": 1,
+      "within_ms": 3000
+    }
+  ]
+}

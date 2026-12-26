@@ -1,4 +1,5 @@
 #include "AllCreatureScript.h"
+#include "AllSpellScript.h"
 #include "CellImpl.h"
 #include "CoAMythicExtras.h"
 #include "CoAShareDamage.h"
@@ -51,23 +52,23 @@ namespace
 
     enum SpellId : uint32
     {
-        SpellStrangulate = 47476,
+        SpellStrangulate = 9985457,
         SpellHiddenStun = 31248,
-        SpellWailOfSouls = 17631,
+        SpellWailOfSouls = 9985458,
         SpellArcaneExplosion = 8437,
         SpellJudgement = 54158,
         SpellPiercingScreech = 16576,
         SpellLocated = 64328,
         SpellSonicShock = 38797,
         SpellBite = 17253,
-        SpellShadowBite = 54053,
+        SpellShadowBite = 9985459,
         SpellShadowBiteMark = 256474,
         SpellNecroticAbsorb = 71951,
         SpellScentOfBlood = 49004,
         SpellScentMark = 24210,
         SpellRavage = 8391,
         SpellUnstableVoid = 283684,
-        SpellShadowNova = 30852,
+        SpellShadowNova = 9985460,
         SpellLinkTether = 257301,
     };
 
@@ -220,6 +221,19 @@ namespace
         caster->SendMessageToSet(&data, true);
     }
 
+    void SendCastFailed(Unit* caster, uint32 spellId)
+    {
+        for (uint16 opcode : { SMSG_SPELL_FAILURE, SMSG_SPELL_FAILED_OTHER })
+        {
+            WorldPacket data(opcode, 8 + 1 + 4 + 1);
+            data << caster->GetPackGUID();
+            data << uint8(0);
+            data << uint32(spellId);
+            data << uint8(SPELL_FAILED_INTERRUPTED);
+            caster->SendMessageToSet(&data, true);
+        }
+    }
+
     struct Dot
     {
         ObjectGuid target;
@@ -267,6 +281,7 @@ namespace
         uint32 castEnd = 0;
         uint32 castSpell = 0;
         ObjectGuid castTarget;
+        bool castInterruptible = false;
         Finish castFinish;
     };
 
@@ -295,12 +310,13 @@ namespace
         return state.castEnd != 0;
     }
 
-    void Begin(Creature* boss, BossState& state, uint32 spellId, Unit* target, Finish finish)
+    void Begin(Creature* boss, BossState& state, uint32 spellId, Unit* target, bool interruptible, Finish finish)
     {
         SendCastStart(boss, spellId, target);
         state.castSpell = spellId;
         state.castTarget = target ? target->GetGUID() : ObjectGuid::Empty;
         state.castEnd = Now() + CastTime;
+        state.castInterruptible = interruptible;
         state.castFinish = std::move(finish);
     }
 
@@ -314,6 +330,16 @@ namespace
         Unit* target = state.castTarget ? ObjectAccessor::GetUnit(*boss, state.castTarget) : nullptr;
         if (finish)
             finish(boss, state, target);
+    }
+
+    bool Interrupt(Creature* boss, BossState& state)
+    {
+        if (!state.castEnd || !state.castInterruptible)
+            return false;
+        SendCastFailed(boss, state.castSpell);
+        state.castEnd = 0;
+        state.castFinish = nullptr;
+        return true;
     }
 
     std::vector<Unit*> AsUnits(std::vector<Player*> const& players)
@@ -382,7 +408,7 @@ namespace
             if (Player* target = RandomNonTank(boss, true))
             {
                 boss->TextEmote("Rethilgore reaches for " + target->GetName() + "!", target, true);
-                Begin(boss, state, SpellStrangulate, target, [](Creature* boss, BossState& state, Unit* unit)
+                Begin(boss, state, SpellStrangulate, target, false, [](Creature* boss, BossState& state, Unit* unit)
                 {
                     Player* target = unit ? unit->ToPlayer() : nullptr;
                     if (!target || !target->IsAlive())
@@ -424,7 +450,7 @@ namespace
             return;
         state.once = true;
         boss->TextEmote("Baron Silverlaine calls upon the wail of his ancestors!", nullptr, true);
-        Begin(boss, state, SpellWailOfSouls, nullptr, [](Creature* boss, BossState& state, Unit*)
+        Begin(boss, state, SpellWailOfSouls, nullptr, false, [](Creature* boss, BossState& state, Unit*)
         {
             SendCastGo(boss, SpellWailOfSouls, nullptr, {});
             std::vector<Player*> picks;
@@ -465,7 +491,7 @@ namespace
             return;
         state.first = Now() + 18000;
         boss->TextEmote("Commander Springvale raises his hammer for an unending judgement!", nullptr, true);
-        Begin(boss, state, SpellJudgement, nullptr, [](Creature* boss, BossState&, Unit*)
+        Begin(boss, state, SpellJudgement, nullptr, false, [](Creature* boss, BossState&, Unit*)
         {
             std::vector<Player*> players = PlayersNear(boss);
             SendCastGo(boss, SpellJudgement, nullptr, AsUnits(players));
@@ -487,7 +513,7 @@ namespace
         {
             state.first = Now() + 20000;
             boss->TextEmote("Odo the Blindwatcher draws breath for a piercing shriek!", nullptr, true);
-            Begin(boss, state, SpellPiercingScreech, nullptr, [](Creature* boss, BossState&, Unit*)
+            Begin(boss, state, SpellPiercingScreech, nullptr, true, [](Creature* boss, BossState&, Unit*)
             {
                 std::vector<Player*> players = PlayersNear(boss);
                 SendCastGo(boss, SpellPiercingScreech, nullptr, AsUnits(players));
@@ -568,7 +594,7 @@ namespace
             if (target)
             {
                 boss->TextEmote("Fenrus fixes his eyes on " + target->GetName() + "!", target, true);
-                Begin(boss, state, SpellShadowBite, target, [](Creature* boss, BossState& state, Unit* unit)
+                Begin(boss, state, SpellShadowBite, target, false, [](Creature* boss, BossState& state, Unit* unit)
                 {
                     Player* target = unit ? unit->ToPlayer() : nullptr;
                     if (!target || !target->IsAlive())
@@ -623,7 +649,7 @@ namespace
             if (Player* target = RandomNonTank(boss, false))
             {
                 boss->TextEmote("Wolf Master Nandos sniffs out " + target->GetName() + "!", target, true);
-                Begin(boss, state, SpellScentOfBlood, target, [](Creature* boss, BossState& state, Unit* unit)
+                Begin(boss, state, SpellScentOfBlood, target, false, [](Creature* boss, BossState& state, Unit* unit)
                 {
                     Player* target = unit ? unit->ToPlayer() : nullptr;
                     if (!target || !target->IsAlive())
@@ -668,7 +694,7 @@ namespace
             if (Player* target = RandomOf(PlayersNear(boss, 40.0f)))
             {
                 boss->TextEmote("Wolf Master Nandos crouches to pounce on " + target->GetName() + "!", target, true);
-                Begin(boss, state, SpellRavage, target, [](Creature* boss, BossState& state, Unit* unit)
+                Begin(boss, state, SpellRavage, target, false, [](Creature* boss, BossState& state, Unit* unit)
                 {
                     Player* target = unit ? unit->ToPlayer() : nullptr;
                     if (!target || !target->IsAlive())
@@ -710,7 +736,7 @@ namespace
         {
             state.novaPending = false;
             boss->TextEmote("Archmage Arugal gathers void energy!", nullptr, true);
-            Begin(boss, state, SpellShadowNova, nullptr, [](Creature* boss, BossState&, Unit*)
+            Begin(boss, state, SpellShadowNova, nullptr, false, [](Creature* boss, BossState&, Unit*)
             {
                 std::vector<Player*> players = PlayersNear(boss);
                 SendCastGo(boss, SpellShadowNova, nullptr, AsUnits(players));
@@ -731,7 +757,7 @@ namespace
             {
                 boss->TextEmote("Archmage Arugal begins to bind his essence to " + target->GetName() + "!", target,
                     true);
-                Begin(boss, state, SpellUnstableVoid, target, [](Creature* boss, BossState& state, Unit* unit)
+                Begin(boss, state, SpellUnstableVoid, target, false, [](Creature* boss, BossState& state, Unit* unit)
                 {
                     Player* target = unit ? unit->ToPlayer() : nullptr;
                     if (!target || !target->IsAlive())
@@ -903,6 +929,30 @@ public:
     }
 };
 
+class CoAMythicShadowfangKeepSpells final : public AllSpellScript
+{
+public:
+    CoAMythicShadowfangKeepSpells() : AllSpellScript("CoAMythicShadowfangKeepSpells",
+        { ALLSPELLHOOK_ON_HIT_RESULT }) { }
+
+    void OnSpellHitResult(Spell* spell, Unit* target, uint8 missInfo, uint32, uint32, bool) override
+    {
+        if (!spell || !target || target->GetEntry() != NpcOdo || !IsMythicShadowfang(target)
+            || !spell->GetSpellInfo()->HasEffect(SPELL_EFFECT_INTERRUPT_CAST)
+            || (missInfo != SPELL_MISS_NONE && missInfo != SPELL_MISS_IMMUNE && missInfo != SPELL_MISS_IMMUNE2))
+            return;
+        Creature* boss = target->ToCreature();
+        Unit* caster = spell->GetCaster();
+        Unit* credit = caster ? caster->GetCharmerOrOwnerOrSelf() : nullptr;
+        if (!boss || !credit || !credit->IsPlayer())
+            return;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
+        auto it = Bosses.find(KeyOf(boss));
+        if (it != Bosses.end() && Interrupt(boss, it->second))
+            boss->TextEmote(credit->GetName() + " interrupts " + boss->GetName() + "!", credit, false);
+    }
+};
+
 class CoAMythicShadowfangKeepUnits final : public UnitScript
 {
 public:
@@ -972,6 +1022,7 @@ void AddCoAMythicShadowfangKeepScripts()
 {
     RegisterSpellScript(spell_coa_sfk_wrath_of_arugal);
     new CoAMythicShadowfangKeepCreatures();
+    new CoAMythicShadowfangKeepSpells();
     new CoAMythicShadowfangKeepUnits();
     new CoAMythicShadowfangKeepPlayers();
 }

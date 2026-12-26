@@ -1,0 +1,627 @@
+{
+  "schema": 1,
+  "name": "Mythic casts that a kick has to stop",
+  "contract": [
+    "Mythic Zum'rah, Jammal'an, Antu'sul and Sezz'ziz were immune to interrupts, so their heals always finished.",
+    "Dark Restore had no silence prevention type; Petrify, Shadow Wrath and the Mythic Fire Nova had no interrupt flag.",
+    "Wind Shear, which can be neither missed nor resisted, hits each cast in progress and it has to stop. Jammal'an is only checked for his immunities: players cannot attack him while his defenders live. Emberseer's Fire Nova is cast by an attackable stand-in, because he starts imprisoned."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 1,
+    "x": 2090.68,
+    "y": -4663.18,
+    "z": 47.4153,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "m1",
+      "race": 2,
+      "class": 7,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "m2",
+      "race": 2,
+      "class": 7,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "m3",
+      "race": 2,
+      "class": 7,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "m4",
+      "race": 2,
+      "class": 7,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "m5",
+      "race": 2,
+      "class": 7,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "m6",
+      "race": 2,
+      "class": 7,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "m7",
+      "race": 2,
+      "class": 7,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "m8",
+      "race": 2,
+      "class": 7,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "zumrah",
+      "owner": "m1",
+      "entry": 207271,
+      "distance": 15
+    },
+    {
+      "id": "jammalan",
+      "owner": "m2",
+      "entry": 205710,
+      "distance": 15
+    },
+    {
+      "id": "antusul",
+      "owner": "m3",
+      "entry": 208127,
+      "distance": 15
+    },
+    {
+      "id": "sezzziz",
+      "owner": "m4",
+      "entry": 207275,
+      "distance": 15
+    },
+    {
+      "id": "wolfguard",
+      "owner": "m5",
+      "entry": 203854,
+      "distance": 15
+    },
+    {
+      "id": "sandcrawler",
+      "owner": "m6",
+      "entry": 208095,
+      "distance": 5
+    },
+    {
+      "id": "valthalak",
+      "owner": "m7",
+      "entry": 216042,
+      "distance": 5
+    },
+    {
+      "id": "firenova",
+      "owner": "m8",
+      "entry": 4090,
+      "distance": 5
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "m1",
+      "spell": 57994
+    },
+    {
+      "action": "set_health",
+      "actor": "m1",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "assert",
+      "label": "zumrah is not immune to Wind Shear",
+      "actor": "zumrah",
+      "metric": "spell_immune",
+      "spell": 57994,
+      "target": "m1",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: zumrah is still immune to Silence",
+      "actor": "zumrah",
+      "metric": "spell_immune",
+      "spell": 15487,
+      "target": "m1",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "Zum'rah's Healing Wave starts",
+      "actor": "zumrah",
+      "spell": 381911,
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Zum'rah's Healing Wave is in progress",
+      "actor": "zumrah",
+      "metric": "cast_remaining_ms",
+      "spell": 381911,
+      "min": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "cast",
+      "label": "Wind Shear it",
+      "actor": "m1",
+      "spell": 57994,
+      "target": "zumrah"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Wind Shear went off",
+      "actor": "m1",
+      "metric": "spell_cast_count",
+      "spell": 57994,
+      "min": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Zum'rah's Healing Wave was interrupted",
+      "actor": "zumrah",
+      "metric": "cast_remaining_ms",
+      "spell": 381911,
+      "equals": 0,
+      "within_ms": 300
+    },
+    {
+      "action": "learn",
+      "actor": "m2",
+      "spell": 57994
+    },
+    {
+      "action": "set_health",
+      "actor": "m2",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "assert",
+      "label": "jammalan is not immune to Wind Shear",
+      "actor": "jammalan",
+      "metric": "spell_immune",
+      "spell": 57994,
+      "target": "m2",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: jammalan is still immune to Silence",
+      "actor": "jammalan",
+      "metric": "spell_immune",
+      "spell": 15487,
+      "target": "m2",
+      "equals": 1
+    },
+    {
+      "action": "learn",
+      "actor": "m3",
+      "spell": 57994
+    },
+    {
+      "action": "set_health",
+      "actor": "m3",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "assert",
+      "label": "antusul is not immune to Wind Shear",
+      "actor": "antusul",
+      "metric": "spell_immune",
+      "spell": 57994,
+      "target": "m3",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: antusul is still immune to Silence",
+      "actor": "antusul",
+      "metric": "spell_immune",
+      "spell": 15487,
+      "target": "m3",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "Antu'sul's Healing Wave starts",
+      "actor": "antusul",
+      "spell": 381315,
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Antu'sul's Healing Wave is in progress",
+      "actor": "antusul",
+      "metric": "cast_remaining_ms",
+      "spell": 381315,
+      "min": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "cast",
+      "label": "Wind Shear it",
+      "actor": "m3",
+      "spell": 57994,
+      "target": "antusul"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Wind Shear went off",
+      "actor": "m3",
+      "metric": "spell_cast_count",
+      "spell": 57994,
+      "min": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Antu'sul's Healing Wave was interrupted",
+      "actor": "antusul",
+      "metric": "cast_remaining_ms",
+      "spell": 381315,
+      "equals": 0,
+      "within_ms": 300
+    },
+    {
+      "action": "learn",
+      "actor": "m4",
+      "spell": 57994
+    },
+    {
+      "action": "set_health",
+      "actor": "m4",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "assert",
+      "label": "sezzziz is not immune to Wind Shear",
+      "actor": "sezzziz",
+      "metric": "spell_immune",
+      "spell": 57994,
+      "target": "m4",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: sezzziz is still immune to Silence",
+      "actor": "sezzziz",
+      "metric": "spell_immune",
+      "spell": 15487,
+      "target": "m4",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "Sezz'ziz's Heal starts",
+      "actor": "sezzziz",
+      "spell": 381459,
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Sezz'ziz's Heal is in progress",
+      "actor": "sezzziz",
+      "metric": "cast_remaining_ms",
+      "spell": 381459,
+      "min": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "cast",
+      "label": "Wind Shear it",
+      "actor": "m4",
+      "spell": 57994,
+      "target": "sezzziz"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Wind Shear went off",
+      "actor": "m4",
+      "metric": "spell_cast_count",
+      "spell": 57994,
+      "min": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Sezz'ziz's Heal was interrupted",
+      "actor": "sezzziz",
+      "metric": "cast_remaining_ms",
+      "spell": 381459,
+      "equals": 0,
+      "within_ms": 300
+    },
+    {
+      "action": "learn",
+      "actor": "m5",
+      "spell": 57994
+    },
+    {
+      "action": "set_health",
+      "actor": "m5",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "assert",
+      "label": "wolfguard is not immune to Wind Shear",
+      "actor": "wolfguard",
+      "metric": "spell_immune",
+      "spell": 57994,
+      "target": "m5",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "SETUP: summon the worg he heals",
+      "actor": "wolfguard",
+      "spell": 7107,
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "cast",
+      "label": "the Shadowfang Wolfguard's Dark Restore starts",
+      "actor": "wolfguard",
+      "spell": 376526,
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Shadowfang Wolfguard's Dark Restore is in progress",
+      "actor": "wolfguard",
+      "metric": "cast_remaining_ms",
+      "spell": 376526,
+      "min": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "cast",
+      "label": "Wind Shear it",
+      "actor": "m5",
+      "spell": 57994,
+      "target": "wolfguard"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Wind Shear went off",
+      "actor": "m5",
+      "metric": "spell_cast_count",
+      "spell": 57994,
+      "min": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Shadowfang Wolfguard's Dark Restore was interrupted",
+      "actor": "wolfguard",
+      "metric": "cast_remaining_ms",
+      "spell": 376526,
+      "equals": 0,
+      "within_ms": 300
+    },
+    {
+      "action": "learn",
+      "actor": "m6",
+      "spell": 57994
+    },
+    {
+      "action": "set_health",
+      "actor": "m6",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "assert",
+      "label": "sandcrawler is not immune to Wind Shear",
+      "actor": "sandcrawler",
+      "metric": "spell_immune",
+      "spell": 57994,
+      "target": "m6",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "the Sul'lithuz Sandcrawler's Petrify starts",
+      "actor": "sandcrawler",
+      "spell": 380440,
+      "triggered": false,
+      "target": "m6"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Sul'lithuz Sandcrawler's Petrify is in progress",
+      "actor": "sandcrawler",
+      "metric": "cast_remaining_ms",
+      "spell": 380440,
+      "min": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "cast",
+      "label": "Wind Shear it",
+      "actor": "m6",
+      "spell": 57994,
+      "target": "sandcrawler"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Wind Shear went off",
+      "actor": "m6",
+      "metric": "spell_cast_count",
+      "spell": 57994,
+      "min": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Sul'lithuz Sandcrawler's Petrify was interrupted",
+      "actor": "sandcrawler",
+      "metric": "cast_remaining_ms",
+      "spell": 380440,
+      "equals": 0,
+      "within_ms": 300
+    },
+    {
+      "action": "learn",
+      "actor": "m7",
+      "spell": 57994
+    },
+    {
+      "action": "set_health",
+      "actor": "m7",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "assert",
+      "label": "valthalak is not immune to Wind Shear",
+      "actor": "valthalak",
+      "metric": "spell_immune",
+      "spell": 57994,
+      "target": "m7",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Lord Valthalak's Shadow Wrath starts",
+      "actor": "valthalak",
+      "spell": 27286,
+      "triggered": false,
+      "target": "m7"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Lord Valthalak's Shadow Wrath is in progress",
+      "actor": "valthalak",
+      "metric": "cast_remaining_ms",
+      "spell": 27286,
+      "min": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "cast",
+      "label": "Wind Shear it",
+      "actor": "m7",
+      "spell": 57994,
+      "target": "valthalak"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Wind Shear went off",
+      "actor": "m7",
+      "metric": "spell_cast_count",
+      "spell": 57994,
+      "min": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Lord Valthalak's Shadow Wrath was interrupted",
+      "actor": "valthalak",
+      "metric": "cast_remaining_ms",
+      "spell": 27286,
+      "equals": 0,
+      "within_ms": 300
+    },
+    {
+      "action": "learn",
+      "actor": "m8",
+      "spell": 57994
+    },
+    {
+      "action": "set_health",
+      "actor": "m8",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "assert",
+      "label": "firenova is not immune to Wind Shear",
+      "actor": "firenova",
+      "metric": "spell_immune",
+      "spell": 57994,
+      "target": "m8",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "the Mythic Fire Nova starts",
+      "actor": "firenova",
+      "spell": 2102832,
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mythic Fire Nova is in progress",
+      "actor": "firenova",
+      "metric": "cast_remaining_ms",
+      "spell": 2102832,
+      "min": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "cast",
+      "label": "Wind Shear it",
+      "actor": "m8",
+      "spell": 57994,
+      "target": "firenova"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Wind Shear went off",
+      "actor": "m8",
+      "metric": "spell_cast_count",
+      "spell": 57994,
+      "min": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Mythic Fire Nova was interrupted",
+      "actor": "firenova",
+      "metric": "cast_remaining_ms",
+      "spell": 2102832,
+      "equals": 0,
+      "within_ms": 300
+    }
+  ]
+}

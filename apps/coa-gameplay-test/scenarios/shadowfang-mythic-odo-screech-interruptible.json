@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "name": "Shadowfang Keep (Mythic): Odo's Piercing Screech can be kicked",
+  "contract": [
+    "Odo's scripted one second Piercing Screech showed a kickable cast bar, but nothing could stop it.",
+    "A Counterspell during the cast now stops it. The next Screech, 20 seconds later and not kicked, still hits.",
+    "Needs CoA.Mythic.ExtraAbilities.Enable = 1 (environment AC_CO_A_MYTHIC_EXTRA_ABILITIES_ENABLE=1)."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "mage",
+      "race": 1,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "set_health",
+      "actor": "mage",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "mage"
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "mage",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 33,
+      "x": -236.7,
+      "y": 2141.0,
+      "z": 100.2,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "mage",
+      "map": 33,
+      "x": -236.7,
+      "y": 2141.0,
+      "z": 100.2,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "mage",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank is in Mythic Shadowfang Keep",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: mage is in Mythic Shadowfang Keep",
+      "actor": "mage",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "learn",
+      "actor": "mage",
+      "spell": 2139
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "tank",
+      "entry": 4279,
+      "as": "odo",
+      "radius": 30
+    },
+    {
+      "action": "creature_attack",
+      "actor": "odo",
+      "target": "mage"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: odo fights the mage",
+      "actor": "odo",
+      "metric": "victim",
+      "target": "mage",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Screech cast starts",
+      "actor": "mage",
+      "metric": "spell_start_unit_target",
+      "spell": 16576,
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "cast",
+      "actor": "mage",
+      "spell": 2139,
+      "target": "odo"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Counterspell went off",
+      "actor": "mage",
+      "metric": "spell_cast_count",
+      "spell": 2139,
+      "min": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the kicked Screech hits nobody",
+      "actor": "tank",
+      "caster": "odo",
+      "target": "tank",
+      "metric": "spell_damage_count",
+      "spell": 16576,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the next Screech hits",
+      "actor": "tank",
+      "caster": "odo",
+      "target": "tank",
+      "metric": "spell_damage_count",
+      "spell": 16576,
+      "equals": 1,
+      "within_ms": 25000
+    }
+  ]
+}

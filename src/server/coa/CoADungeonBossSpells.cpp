@@ -827,8 +827,28 @@ public:
     }
 
 private:
-    static constexpr std::array<uint32, 16> Spells = { 3131, 17366, 20294, 22478, 22662, 92573, 376819, 2100205,
-        2100372, 2102192, 2102214, 2102506, 2102527, 2102745, 2102771, 2102830 };
+    static constexpr std::array<uint32, 26> Spells = { 3131, 6422, 15037, 17366, 17616, 20294, 22478, 22662, 29473,
+        92573, 256811, 256825, 257029, 257100, 257112, 376819, 377384, 2100205, 2100372, 2102192, 2102214, 2102506,
+        2102527, 2102745, 2102771, 2102830 };
+};
+
+class CoAInterruptibleBossCasts final : public GlobalScript
+{
+public:
+    CoAInterruptibleBossCasts()
+        : GlobalScript("CoAInterruptibleBossCasts", { GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR }) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (!info || std::find(Spells.begin(), Spells.end(), info->Id) == Spells.end())
+            return;
+        info->InterruptFlags |= SPELL_INTERRUPT_FLAG_MOVEMENT | SPELL_INTERRUPT_FLAG_PUSH_BACK
+            | SPELL_INTERRUPT_FLAG_UNK3 | SPELL_INTERRUPT_FLAG_INTERRUPT;
+        info->PreventionType = SPELL_PREVENTION_TYPE_SILENCE;
+    }
+
+private:
+    static constexpr std::array<uint32, 4> Spells = { 27286, 376526, 380440, 2102832 };
 };
 
 void AddSC_CoADungeonBossSpells()
@@ -853,4 +873,5 @@ void AddSC_CoADungeonBossSpells()
     RegisterSpellScript(spell_coa_mothers_milk_debuff);
     new CoADungeonBossSpellReach();
     new CoAUninterruptibleBossCasts();
+    new CoAInterruptibleBossCasts();
 }
