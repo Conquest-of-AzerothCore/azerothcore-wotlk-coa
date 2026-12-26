@@ -203,13 +203,13 @@
     },
     {
       "action": "assert",
-      "label": "The machines light no later than every 20 s",
+      "label": "The machines light every 20 s, at most two 1.2 s retries late behind a Jackhammer cast",
       "actor": "tank",
       "metric": "timeline_interval_max_ms",
       "event": "cast",
       "spell": 11518,
       "source_entry": 7800,
-      "max": 20800
+      "max": 22500
     },
     {
       "action": "attack_nearby",
