@@ -9767,6 +9767,20 @@ private:
             player->GetGUID().GetCounter(), achievement->ID) != nullptr, "The stored achievement was not written");
     }
 
+    void StoreCriteriaProgress(Player* player, Tree const& step)
+    {
+        AchievementCriteriaEntry const* criteria = sAchievementCriteriaStore.LookupEntry(step.get<uint32>("criteria"));
+        Require(criteria != nullptr, "store_criteria_progress needs a criteria from Achievement_Criteria.dbc");
+        Require(!player->GetAchievementMgr()->GetCriteriaProgress(criteria),
+            "Stored fixture criteria already has progress");
+        CharacterDatabase.DirectExecute(
+            "INSERT INTO character_achievement_progress (guid, criteria, counter, date) VALUES ({}, {}, {}, {})",
+            player->GetGUID().GetCounter(), criteria->ID, step.get<uint32>("count"), GameTime::GetGameTime().count());
+        Require(CharacterDatabase.Query(
+            "SELECT 1 FROM character_achievement_progress WHERE guid = {} AND criteria = {}",
+            player->GetGUID().GetCounter(), criteria->ID) != nullptr, "The stored criteria progress was not written");
+    }
+
     void Act(Tree const& step, Tree& record)
     {
         std::string action = step.get<std::string>("action");
@@ -9916,6 +9930,11 @@ private:
         if (action == "complete_achievement")
         {
             CompleteAchievement(player, step);
+            return;
+        }
+        if (action == "store_criteria_progress")
+        {
+            StoreCriteriaProgress(player, step);
             return;
         }
         if (auto const found = _actors.find(id); found != _actors.end())
