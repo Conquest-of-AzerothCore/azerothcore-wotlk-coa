@@ -87,6 +87,7 @@ namespace AzzarFaire::ShadowEye
     constexpr float CrystalReach = 2.3f;
     constexpr uint32_t BigChance = 6;
     constexpr float CrystalGap = 5.0f;
+    constexpr float StartClearance = 5.0f;
     constexpr int32_t CrystalCountAt = 2;
     constexpr uint32_t CrystalStart = 10;
     constexpr uint32_t CrystalEveryMs = 400;
@@ -431,6 +432,11 @@ namespace AzzarFaire::ShadowEye
     inline Spot StartSpot(std::size_t index, std::size_t count)
     {
         return RingSpot(StartRadius, ArriveAngle + float(index) * TwoPi / float(std::max<std::size_t>(count, 1)));
+    }
+
+    inline bool ClearOfStart(Point at, Spot const& start)
+    {
+        return Planar(at, { start.x, start.y, start.z }) >= StartClearance;
     }
 
     inline Spot SnaggSpot()

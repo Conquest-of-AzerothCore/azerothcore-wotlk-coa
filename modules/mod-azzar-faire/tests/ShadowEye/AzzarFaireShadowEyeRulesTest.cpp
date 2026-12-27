@@ -76,6 +76,16 @@ TEST(AzzarFaireShadowEye, ADwarfFitsBetweenTwoCrystals)
     EXPECT_FLOAT_EQ(CrystalReach, OrbReach);
 }
 
+TEST(AzzarFaireShadowEye, CountdownCrystalsKeepClearOfAStartSpot)
+{
+    Spot const start = StartSpot(1, 3);
+    EXPECT_FALSE(ClearOfStart({ start.x, start.y, Centre.z }, start));
+    EXPECT_FALSE(ClearOfStart({ start.x + 4.9f, start.y, Centre.z }, start));
+    EXPECT_FALSE(ClearOfStart({ start.x, start.y - 4.9f, Centre.z }, start));
+    EXPECT_TRUE(ClearOfStart({ start.x + 5.1f, start.y, Centre.z }, start));
+    EXPECT_GT(StartClearance, CrystalReach);
+}
+
 TEST(AzzarFaireShadowEye, HazardsSpeedUpPerRoundDownToTheirFloor)
 {
     EXPECT_EQ(TentacleIntervalMs(1), 7000u);

@@ -384,9 +384,15 @@ namespace AzzarFaire::ShadowEye
     {
         for (uint32 attempt = 0; attempt < CrystalTries; ++attempt)
         {
+            Point const at = RandomSpot(CrystalRadiusMin, CrystalRadiusMax, Centre.z);
+            if (_state == State::Countdown && !std::ranges::all_of(_members, [at](Member const& member)
+                {
+                    return ClearOfStart(at, member.startSpot);
+                }))
+                continue;
+
             std::size_t const before = _crystals.size();
-            SpawnCrystalAt(RandomSpot(CrystalRadiusMin, CrystalRadiusMax, Centre.z),
-                big.value_or(urand(1, BigChance) == 1));
+            SpawnCrystalAt(at, big.value_or(urand(1, BigChance) == 1));
             if (_crystals.size() > before)
                 return;
         }
