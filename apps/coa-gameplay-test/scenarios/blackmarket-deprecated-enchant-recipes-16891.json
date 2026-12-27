@@ -1,0 +1,440 @@
+{
+  "schema": 1,
+  "name": "Black Market vendors do not sell enchant recipes that need deprecated materials (#16891)",
+  "contract": [
+    "Four weapon enchants need Malicious Demon Dust or Malicious Core Dust and Malicious Sanguine Shard, all",
+    "marked deprecated in the client. Nothing supplies the items those materials are made from.",
+    "Lucid Assault 967734, Viscious Assault 967746, Arcane Dexterity 967749 and Arcane Precision 967755 are not",
+    "sold. The db.exil.es export of 2026-09-13 lists no vendor and no drop for any of the four.",
+    "Solidan and Jevaxle keep their other recipe. Volkmar Velor and Lionus the Sly have nothing left.",
+    "The six weapon enchant recipes that export does list at a vendor are still sold there for 10 gold each."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -2118.68,
+    "y": -2026.28,
+    "z": 6.5,
+    "o": 3.14159
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "volkmar",
+      "owner": "p",
+      "entry": 970009,
+      "faction": 35,
+      "level": 60,
+      "distance": 2
+    },
+    {
+      "id": "solidan",
+      "owner": "p",
+      "entry": 970012,
+      "faction": 35,
+      "level": 60,
+      "distance": 2
+    },
+    {
+      "id": "jevaxle",
+      "owner": "p",
+      "entry": 970014,
+      "faction": 35,
+      "level": 60,
+      "distance": 2
+    },
+    {
+      "id": "lionus",
+      "owner": "p",
+      "entry": 970016,
+      "faction": 35,
+      "level": 60,
+      "distance": 2
+    },
+    {
+      "id": "sankle",
+      "owner": "p",
+      "entry": 970010,
+      "faction": 35,
+      "level": 60,
+      "distance": 2
+    },
+    {
+      "id": "nahiossi",
+      "owner": "p",
+      "entry": 970013,
+      "faction": 35,
+      "level": 60,
+      "distance": 2
+    },
+    {
+      "id": "ariyya",
+      "owner": "p",
+      "entry": 970003,
+      "faction": 35,
+      "level": 60,
+      "distance": 2
+    },
+    {
+      "id": "wetheas",
+      "owner": "p",
+      "entry": 970017,
+      "faction": 35,
+      "level": 60,
+      "distance": 2
+    },
+    {
+      "id": "frieda",
+      "owner": "p",
+      "entry": 970007,
+      "faction": 35,
+      "level": 60,
+      "distance": 2
+    },
+    {
+      "id": "seterin",
+      "owner": "p",
+      "entry": 970015,
+      "faction": 35,
+      "level": 60,
+      "distance": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Volkmar Velor for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "volkmar"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "Volkmar Velor answers with a stock list",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Volkmar Velor does not sell Recipe: Enchant Weapon - Arcane Precision",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 967755,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Volkmar Velor has nothing left",
+      "actor": "p",
+      "metric": "vendor_items",
+      "equals": 0
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Solidan for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "solidan"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "Solidan answers with a stock list",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Solidan does not sell Recipe: Enchant Weapon - Viscious Assault",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 967746,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Solidan has one recipe left",
+      "actor": "p",
+      "metric": "vendor_items",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Solidan still sells Schematic: Reflex Scope for 10 gold",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 967290,
+      "equals": 100000
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Jevaxle for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "jevaxle"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "Jevaxle answers with a stock list",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 3,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Jevaxle does not sell Recipe: Enchant Weapon - Arcane Dexterity",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 967749,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Jevaxle has one recipe left",
+      "actor": "p",
+      "metric": "vendor_items",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Jevaxle still sells Schematic: Silver Prismatic Polish for 10 gold",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 967281,
+      "equals": 100000
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Lionus the Sly for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "lionus"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "Lionus the Sly answers with a stock list",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 4,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Lionus the Sly does not sell Recipe: Enchant Weapon - Lucid Assault",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 967734,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Lionus the Sly has nothing left",
+      "actor": "p",
+      "metric": "vendor_items",
+      "equals": 0
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Sankle Greasebolt for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "sankle"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "Sankle Greasebolt answers with a stock list",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 5,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Sankle Greasebolt still sells Recipe: Enchant Weapon - Unstoppable Assault for 10 gold",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 967731,
+      "equals": 100000
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Nahiossi for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "nahiossi"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "Nahiossi answers with a stock list",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 6,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Nahiossi still sells Recipe: Enchant Weapon - Spellbinder's Rage for 10 gold",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 967737,
+      "equals": 100000
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Ariyya Scorpidsting for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "ariyya"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "Ariyya Scorpidsting answers with a stock list",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 7,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Ariyya Scorpidsting still sells Recipe: Enchant Weapon - Ninja's Focus for 10 gold",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 967740,
+      "equals": 100000
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Grovewarden Wetheas for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "wetheas"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "Grovewarden Wetheas answers with a stock list",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 8,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Grovewarden Wetheas still sells Recipe: Enchant Weapon - Grovewarden's Blessing for 10 gold",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 967743,
+      "equals": 100000
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Apprentice Frieda for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "frieda"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "Apprentice Frieda answers with a stock list",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Apprentice Frieda still sells Recipe: Enchant Weapon - Arcane Artillery for 10 gold",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 967752,
+      "equals": 100000
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Seterin the Slothful for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "seterin"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "Seterin the Slothful answers with a stock list",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 10,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Seterin the Slothful still sells Recipe: Enchant Weapon - Brutal Crusader for 10 gold",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 967789,
+      "equals": 100000
+    }
+  ]
+}
