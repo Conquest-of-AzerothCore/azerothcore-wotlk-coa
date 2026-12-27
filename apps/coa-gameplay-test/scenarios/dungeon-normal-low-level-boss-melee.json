@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "Low-level dungeon bosses on Normal hit like the other bosses of their dungeon",
-  "contract": "Zelemar the Wrathful (17830), Earthcaller Halmgar (4842), Scorn (14693), Lady Falther'ess (14686), Nekrum Gutchewer (7796), Servant of Antu'sul (8156), Sandfury Cretin (7789) and Meshlok the Harvester (12237) still carried AzerothCore's placeholder DamageModifier 7.5 on Normal, up to four times their peers: Zelemar's minimum weapon damage was 220 at level 20 against 56 for Taragaman at level 16. Each now takes the modifier of its peers in the same dungeon. Minimum weapon damage is (level base damage + attack power / 14) * swing seconds * DamageModifier, before the dungeon x1.5 and armor.",
-  "timeout_ms": 90000,
+  "contract": "Zelemar the Wrathful (17830), Earthcaller Halmgar (4842), Scorn (14693), Lady Falther'ess (14686), Nekrum Gutchewer (7796), Servant of Antu'sul (8156), Sandfury Cretin (7789) and Meshlok the Harvester (12237) still carried AzerothCore's placeholder DamageModifier 7.5 on Normal, up to four times their peers: Zelemar's minimum weapon damage was 220 at level 20 against 56 for Taragaman at level 16. Each now takes the modifier of its peers in the same dungeon. Minimum weapon damage is (level base damage + attack power / 14) * swing seconds * DamageModifier, before the dungeon x1.5 and armor. Archmage Arugal (4275, 5.7), Sever (14682, 5), Aku'mai (4829, 4.5) and Verdan the Everliving (5775, 4.629) hit about three times as hard as their peers and take the peers' modifiers too.",
+  "timeout_ms": 120000,
   "location": {
     "map": 0,
     "x": -8914.0,
@@ -45,6 +45,18 @@
       "race": 1,
       "class": 1,
       "level": 48
+    },
+    {
+      "id": "sfk",
+      "race": 1,
+      "class": 1,
+      "level": 25
+    },
+    {
+      "id": "bfd",
+      "race": 1,
+      "class": 1,
+      "level": 28
     }
   ],
   "steps": [
@@ -513,6 +525,252 @@
       "metric": "weapon_damage_min",
       "min": 343.8,
       "max": 380.0
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "sfk",
+      "value": 0
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "set_health",
+      "actor": "sfk",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "teleport",
+      "actor": "sfk",
+      "map": 33,
+      "x": -275.3,
+      "y": 2297.4,
+      "z": 76.2,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: map 33 on Normal",
+      "actor": "sfk",
+      "metric": "map_id",
+      "equals": 33
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: map 33 is Normal",
+      "actor": "sfk",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "actor": "sfk",
+      "entry": 3887,
+      "as": "sfk3887",
+      "distance": 8
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Baron Silverlaine's minimum weapon damage",
+      "actor": "sfk3887",
+      "metric": "weapon_damage_min",
+      "min": 55.7,
+      "max": 61.6
+    },
+    {
+      "action": "summon",
+      "actor": "sfk",
+      "entry": 4278,
+      "as": "sfk4278",
+      "distance": 8
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Commander Springvale's minimum weapon damage",
+      "actor": "sfk4278",
+      "metric": "weapon_damage_min",
+      "min": 76.2,
+      "max": 84.2
+    },
+    {
+      "action": "summon",
+      "actor": "sfk",
+      "entry": 14682,
+      "as": "sfk14682",
+      "distance": 8
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Sever hits like the peers",
+      "actor": "sfk14682",
+      "metric": "weapon_damage_min",
+      "min": 57.8,
+      "max": 63.9
+    },
+    {
+      "action": "summon",
+      "actor": "sfk",
+      "entry": 4275,
+      "as": "sfk4275",
+      "distance": 8
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Archmage Arugal hits like the peers",
+      "actor": "sfk4275",
+      "metric": "weapon_damage_min",
+      "min": 81.6,
+      "max": 90.2
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "bfd",
+      "value": 0
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "set_health",
+      "actor": "bfd",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "teleport",
+      "actor": "bfd",
+      "map": 48,
+      "x": -746.7,
+      "y": -169.4,
+      "z": -50.6,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: map 48 on Normal",
+      "actor": "bfd",
+      "metric": "map_id",
+      "equals": 48
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: map 48 is Normal",
+      "actor": "bfd",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "actor": "bfd",
+      "entry": 4830,
+      "as": "bfd4830",
+      "distance": 8
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Old Serra'kis's minimum weapon damage",
+      "actor": "bfd4830",
+      "metric": "weapon_damage_min",
+      "min": 59.7,
+      "max": 66.0
+    },
+    {
+      "action": "summon",
+      "actor": "bfd",
+      "entry": 4829,
+      "as": "bfd4829",
+      "distance": 8
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Aku'mai hits like the peers",
+      "actor": "bfd4829",
+      "metric": "weapon_damage_min",
+      "min": 63.5,
+      "max": 70.2
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "rfc",
+      "value": 0
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "set_health",
+      "actor": "rfc",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "teleport",
+      "actor": "rfc",
+      "map": 43,
+      "x": -285.6,
+      "y": -313.0,
+      "z": -69.2,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: map 43 on Normal",
+      "actor": "rfc",
+      "metric": "map_id",
+      "equals": 43
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: map 43 is Normal",
+      "actor": "rfc",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "actor": "rfc",
+      "entry": 3674,
+      "as": "wc3674",
+      "distance": 8
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Skum's minimum weapon damage",
+      "actor": "wc3674",
+      "metric": "weapon_damage_min",
+      "min": 58.0,
+      "max": 64.1
+    },
+    {
+      "action": "summon",
+      "actor": "rfc",
+      "entry": 5775,
+      "as": "wc5775",
+      "distance": 8
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Verdan the Everliving hits like the peers",
+      "actor": "wc5775",
+      "metric": "weapon_damage_min",
+      "min": 101.4,
+      "max": 112.1
     }
   ]
 }

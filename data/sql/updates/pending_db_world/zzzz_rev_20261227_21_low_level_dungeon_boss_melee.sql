@@ -10,3 +10,10 @@ UPDATE `creature_template` SET `DamageModifier` = 2.4 WHERE `entry` = 7796; -- N
 UPDATE `creature_template` SET `DamageModifier` = 2.4 WHERE `entry` = 8156; -- Servant of Antu'sul (Zul'Farrak elites)
 UPDATE `creature_template` SET `DamageModifier` = 2.4 WHERE `entry` = 7789; -- Sandfury Cretin (Zul'Farrak elites)
 UPDATE `creature_template` SET `DamageModifier` = 4.5 WHERE `entry` = 12237; -- Meshlok the Harvester (Maraudon bosses)
+
+-- Four more bosses hit about three times as hard as the others of their dungeon. Arugal's value is AzerothCore's own;
+-- the other three were raised or kept high from vanilla data. They take their peers' values as well.
+UPDATE `creature_template` SET `DamageModifier` = 2.5 WHERE `entry` = 4275; -- Archmage Arugal, was 5.7 (as Springvale)
+UPDATE `creature_template` SET `DamageModifier` = 1.7 WHERE `entry` = 14682; -- Sever, was 5 (as Baron Silverlaine)
+UPDATE `creature_template` SET `DamageModifier` = 1.7 WHERE `entry` = 4829; -- Aku'mai, was 4.5 (as Old Serra'kis)
+UPDATE `creature_template` SET `DamageModifier` = 2 WHERE `entry` = 5775; -- Verdan the Everliving, was 4.629 (as Skum)
