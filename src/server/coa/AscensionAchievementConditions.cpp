@@ -179,16 +179,17 @@ private:
     }
 };
 
-class LearnSkillLineSpellsCriteriaDataGate final : public AchievementScript
+class SkillCriteriaDataGate final : public AchievementScript
 {
 public:
-    LearnSkillLineSpellsCriteriaDataGate()
-        : AchievementScript("LearnSkillLineSpellsCriteriaDataGate", { ACHIEVEMENTHOOK_IS_COMPLETED_CRITERIA }) { }
+    SkillCriteriaDataGate()
+        : AchievementScript("SkillCriteriaDataGate", { ACHIEVEMENTHOOK_IS_COMPLETED_CRITERIA }) { }
 
     bool IsCompletedCriteria(AchievementMgr* mgr, AchievementCriteriaEntry const* achievementCriteria,
         AchievementEntry const*, CriteriaProgress const*) override
     {
-        if (achievementCriteria->requiredType != ACHIEVEMENT_CRITERIA_TYPE_LEARN_SKILLLINE_SPELLS)
+        if (achievementCriteria->requiredType != ACHIEVEMENT_CRITERIA_TYPE_LEARN_SKILLLINE_SPELLS
+            && achievementCriteria->requiredType != ACHIEVEMENT_CRITERIA_TYPE_REACH_SKILL_LEVEL)
             return true;
 
         AchievementCriteriaDataSet const* data = sAchievementMgr->GetCriteriaDataSet(achievementCriteria);
@@ -207,5 +208,5 @@ void AddAscensionAchievementConditionScripts()
 
     new RealmFirstAchievementPermission();
     new ReleasedContentLoremaster();
-    new LearnSkillLineSpellsCriteriaDataGate();
+    new SkillCriteriaDataGate();
 }

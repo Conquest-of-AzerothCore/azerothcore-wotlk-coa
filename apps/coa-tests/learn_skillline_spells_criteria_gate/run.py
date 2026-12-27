@@ -6,7 +6,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[3]
 source = (ROOT / 'src/server/coa/AscensionAchievementConditions.cpp').read_text(encoding='utf-8')
-start_marker = 'if (achievementCriteria->requiredType != ACHIEVEMENT_CRITERIA_TYPE_LEARN_SKILLLINE_SPELLS)'
+start_marker = 'if (achievementCriteria->requiredType != ACHIEVEMENT_CRITERIA_TYPE_LEARN_SKILLLINE_SPELLS'
 end_marker = 'return !data || data->Meets(mgr->GetPlayer(), nullptr);'
 start = source.index(start_marker)
 end = source.index(end_marker, start) + len(end_marker)
@@ -14,6 +14,9 @@ body = source[start:end]
 fixture = '''
 #include <cassert>
 #include <cstddef>
+#include <initializer_list>
+constexpr unsigned ACHIEVEMENT_CRITERIA_TYPE_REACH_LEVEL = 5;
+constexpr unsigned ACHIEVEMENT_CRITERIA_TYPE_REACH_SKILL_LEVEL = 7;
 constexpr unsigned ACHIEVEMENT_CRITERIA_TYPE_LEARN_SKILLLINE_SPELLS = 75;
 struct AchievementCriteriaEntry { unsigned requiredType; };
 struct AchievementEntry {};
@@ -48,20 +51,26 @@ int main()
     Player player;
     AchievementMgr mgr{&player};
 
-    AchievementCriteriaEntry reachLevel{5};
+    AchievementCriteriaDataSet blocked{false};
+    AchievementCriteriaDataSet allowed{true};
+
+    AchievementCriteriaEntry reachLevel{ACHIEVEMENT_CRITERIA_TYPE_REACH_LEVEL};
+    sAchievementMgr->dataSet = &blocked;
     assert(IsCompletedCriteria(&mgr, &reachLevel, nullptr, nullptr));
 
-    AchievementCriteriaEntry learnSkillLineSpells{75};
-    sAchievementMgr->dataSet = nullptr;
-    assert(IsCompletedCriteria(&mgr, &learnSkillLineSpells, nullptr, nullptr));
+    for (unsigned gatedType : { ACHIEVEMENT_CRITERIA_TYPE_LEARN_SKILLLINE_SPELLS,
+        ACHIEVEMENT_CRITERIA_TYPE_REACH_SKILL_LEVEL })
+    {
+        AchievementCriteriaEntry gated{gatedType};
+        sAchievementMgr->dataSet = nullptr;
+        assert(IsCompletedCriteria(&mgr, &gated, nullptr, nullptr));
 
-    AchievementCriteriaDataSet blocked{false};
-    sAchievementMgr->dataSet = &blocked;
-    assert(!IsCompletedCriteria(&mgr, &learnSkillLineSpells, nullptr, nullptr));
+        sAchievementMgr->dataSet = &blocked;
+        assert(!IsCompletedCriteria(&mgr, &gated, nullptr, nullptr));
 
-    AchievementCriteriaDataSet allowed{true};
-    sAchievementMgr->dataSet = &allowed;
-    assert(IsCompletedCriteria(&mgr, &learnSkillLineSpells, nullptr, nullptr));
+        sAchievementMgr->dataSet = &allowed;
+        assert(IsCompletedCriteria(&mgr, &gated, nullptr, nullptr));
+    }
 }
 '''
 compiler = shutil.which(os.environ.get('CXX', 'cl.exe' if os.name == 'nt' else 'c++'))
@@ -75,5 +84,5 @@ with tempfile.TemporaryDirectory(prefix='learn-skillline-criteria-gate-') as dir
              if Path(compiler).stem.lower() == 'cl' else ['-std=c++20', str(cpp), '-o', str(exe)])
     subprocess.run([compiler, *flags], cwd=out, check=True, timeout=120)
     subprocess.run([str(exe)], cwd=out, check=True, timeout=30)
-print('LearnSkillLineSpellsCriteriaDataGate: reach-level criteria untouched, '
-      'ungated/allowed/blocked learn-skillline-spells criteria resolve correctly')
+print('SkillCriteriaDataGate: reach-level criteria untouched, ungated/allowed/blocked '
+      'learn-skillline-spells and reach-skill-level criteria resolve correctly')

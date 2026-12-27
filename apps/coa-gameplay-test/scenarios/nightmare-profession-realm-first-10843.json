@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "name": "Only a Nightmare Mode character earns a Nightmare Mode profession realm first (#10843)",
+  "contract": [
+    "Issue #10843: a character who never played Nightmare Mode earned a 'Realm First! Nightmare Mode'",
+    "Leatherworker achievement.",
+    "Achievement_Criteria.dbc words these criteria 'First person on the realm to achieve 75 skill in",
+    "Leatherworking in Nightmare Mode.' (29388 to 29392 for 75, 150, 225, 300 and 375, and 28160 for 375), but its",
+    "columns only hold the skill and the value, so the server has to check the mode itself.",
+    "Leatherworking 375 outside Nightmare Mode must earn none of the six, although the skill itself is counted.",
+    "Leatherworking 75 in Nightmare Mode must earn the Apprentice one (15384) and not yet the Journeyman one.",
+    "A realm first stays taken for the server's lifetime, so the last part needs a server where no Nightmare",
+    "Mode character has reached Leatherworking 75 before."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "plain", "race": 1, "class": 1, "level": 80 },
+    { "id": "nightmare", "race": 1, "class": 1, "level": 80 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login hooks settle", "ms": 3000 },
+    { "action": "console", "label": "Turn Nightmare Mode on for Harnessb (nightmare)",
+      "command": "coa gamemode Nightmare on Harnessb" },
+    { "action": "assert", "label": "SETUP: the second character plays Nightmare Mode", "actor": "nightmare",
+      "metric": "game_mode_mask", "equals": 256, "within_ms": 3000 },
+    { "action": "assert", "label": "SETUP: the first character plays no game mode", "actor": "plain",
+      "metric": "game_mode_mask", "equals": 0 },
+    { "action": "set_skill", "label": "Leatherworking 375 outside Nightmare Mode", "actor": "plain", "skill": 165,
+      "value": 375, "maximum": 375 },
+    { "action": "wait", "ms": 500 },
+    { "action": "assert", "label": "DISCRIMINATING: no Nightmare Mode Apprentice Leatherworker", "actor": "plain",
+      "metric": "has_achievement", "achievement": 15384, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: no Nightmare Mode Journeyman Leatherworker", "actor": "plain",
+      "metric": "has_achievement", "achievement": 15385, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: no Nightmare Mode Expert Leatherworker", "actor": "plain",
+      "metric": "has_achievement", "achievement": 15386, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: no Nightmare Mode Artisan Leatherworker", "actor": "plain",
+      "metric": "has_achievement", "achievement": 15387, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: no Nightmare Mode Master Leatherworker", "actor": "plain",
+      "metric": "has_achievement", "achievement": 15388, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: nor its second entry", "actor": "plain",
+      "metric": "has_achievement", "achievement": 14846, "equals": 0 },
+    { "action": "assert", "label": "CONTROL: the skill was counted, only the mode is missing", "actor": "plain",
+      "metric": "achievement_criteria_progress", "criteria": 29388, "equals": 375 },
+    { "action": "set_skill", "label": "Leatherworking 75 in Nightmare Mode", "actor": "nightmare", "skill": 165,
+      "value": 75, "maximum": 75 },
+    { "action": "assert", "label": "DISCRIMINATING: Nightmare Mode still earns Apprentice Leatherworker",
+      "actor": "nightmare", "metric": "has_achievement", "achievement": 15384, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "CONTROL: 75 skill is not Journeyman yet", "actor": "nightmare",
+      "metric": "has_achievement", "achievement": 15385, "equals": 0 }
+  ]
+}
