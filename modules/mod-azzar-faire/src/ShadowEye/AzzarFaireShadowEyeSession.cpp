@@ -284,6 +284,7 @@ namespace AzzarFaire::ShadowEye
             return false;
 
         member.ride = ride->GetGUID();
+        member.collectedAt.reset();
         _rides.insert(member.ride);
         ride->SetSpeed(MOVE_RUN, DwarfSpeedRate, true);
         if (!ride->GetVehicleKit())
@@ -305,6 +306,7 @@ namespace AzzarFaire::ShadowEye
             ride->DespawnOrUnsummon(300ms);
         }
         member.ride.Clear();
+        member.collectedAt.reset();
     }
 
     void Session::HudShow(uint32 secondsLeft)
@@ -432,10 +434,12 @@ namespace AzzarFaire::ShadowEye
     void Session::Collect(Runner const& runner)
     {
         Member& member = *runner.member;
+        Point const from = member.collectedAt.value_or(runner.at);
+        member.collectedAt = runner.at;
         for (auto found = _crystals.begin(); found != _crystals.end();)
         {
             Crystal const crystal = found->second;
-            if (crystal.readyAt > _now || Planar(runner.at, crystal.at) > CrystalReach)
+            if (crystal.readyAt > _now || DistanceToPath(crystal.at, from, runner.at) > CrystalReach)
             {
                 ++found;
                 continue;

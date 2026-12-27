@@ -78,6 +78,7 @@ namespace AzzarFaire::ShadowEye
             uint32 boardAt = 0;
             bool announceBoard = true;
             Spot startSpot = {};
+            std::optional<Point> collectedAt;
         };
 
         struct Runner

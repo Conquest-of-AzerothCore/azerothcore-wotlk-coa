@@ -403,6 +403,16 @@ namespace AzzarFaire::ShadowEye
         return std::hypot(to.x - from.x, to.y - from.y);
     }
 
+    inline float DistanceToPath(Point at, Point from, Point to)
+    {
+        float const dx = to.x - from.x;
+        float const dy = to.y - from.y;
+        float const squared = dx * dx + dy * dy;
+        float const along = squared > 0.0f
+            ? std::clamp(((at.x - from.x) * dx + (at.y - from.y) * dy) / squared, 0.0f, 1.0f) : 0.0f;
+        return Planar(at, { from.x + along * dx, from.y + along * dy, at.z });
+    }
+
     inline float RadiusOf(Point point)
     {
         return Planar(point, Centre);
