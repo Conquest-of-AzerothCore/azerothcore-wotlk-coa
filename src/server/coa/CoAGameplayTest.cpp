@@ -9774,12 +9774,14 @@ private:
         Require(criteria != nullptr, "store_criteria_progress needs a criteria from Achievement_Criteria.dbc");
         Require(!player->GetAchievementMgr()->GetCriteriaProgress(criteria),
             "Stored fixture criteria already has progress");
+        uint32 const count = step.get<uint32>("count");
         CharacterDatabase.DirectExecute(
             "INSERT INTO character_achievement_progress (guid, criteria, counter, date) VALUES ({}, {}, {}, {})",
-            player->GetGUID().GetCounter(), criteria->ID, step.get<uint32>("count"), GameTime::GetGameTime().count());
+            player->GetGUID().GetCounter(), criteria->ID, count, GameTime::GetGameTime().count());
         Require(CharacterDatabase.Query(
-            "SELECT 1 FROM character_achievement_progress WHERE guid = {} AND criteria = {}",
-            player->GetGUID().GetCounter(), criteria->ID) != nullptr, "The stored criteria progress was not written");
+            "SELECT 1 FROM character_achievement_progress WHERE guid = {} AND criteria = {} AND counter = {}",
+            player->GetGUID().GetCounter(), criteria->ID, count) != nullptr,
+            "The stored criteria progress was not written");
     }
 
     void Act(Tree const& step, Tree& record)

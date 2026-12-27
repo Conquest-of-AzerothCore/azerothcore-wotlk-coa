@@ -54,7 +54,7 @@
     { "action": "assert", "label": "DISCRIMINATING: the tenth revive earns Savior", "actor": "savior",
       "metric": "has_achievement", "achievement": 90298, "equals": 1, "within_ms": 6000 },
     { "action": "assert", "label": "DISCRIMINATING: it counts for Guardian Angel too", "actor": "savior",
-      "metric": "achievement_criteria_progress", "criteria": 60398, "min": 1, "max": 20 },
+      "metric": "achievement_criteria_progress", "criteria": 60398, "equals": 1 },
     { "action": "assert", "label": "CONTROL: 9 wins are not enough", "actor": "savior", "metric": "has_achievement",
       "achievement": 90285, "equals": 0 },
     { "action": "command", "label": "Win the round", "actor": "savior", "command": ".azzar shadoweye round end win" },
