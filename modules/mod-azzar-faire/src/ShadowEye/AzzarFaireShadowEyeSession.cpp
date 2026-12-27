@@ -462,6 +462,8 @@ namespace AzzarFaire::ShadowEye
 
             member.score += crystal.worth;
             member.visit += crystal.worth;
+            runner.player->UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_KILL_CREATURE, CrystalCreditEntry,
+                crystal.worth);
             if (EarnsSparks(member.visit))
                 Award(runner.player, Achievement::Sparks);
             member.pickups.push_back({ _now, crystal.worth });

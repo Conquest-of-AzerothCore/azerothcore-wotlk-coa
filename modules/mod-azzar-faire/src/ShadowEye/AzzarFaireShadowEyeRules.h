@@ -298,6 +298,7 @@ namespace AzzarFaire::ShadowEye
     constexpr uint32_t TextMore = 1200148;
     constexpr uint32_t TextPortal = 1200245;
     constexpr uint32_t TicketItem = 558530;
+    constexpr uint32_t CrystalCreditEntry = 379190;
     constexpr uint32_t Tickets = 500;
 
     constexpr uint32_t WorldStateChargesShown = 6000;
