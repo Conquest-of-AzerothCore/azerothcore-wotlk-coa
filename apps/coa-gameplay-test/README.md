@@ -1154,7 +1154,8 @@ and removed spell notices (299, 300 and 515) that the client prints to chat, and
 whose leading byte is the zero-based totem bar slot. `SMSG_INVENTORY_CHANGE_FAILURE` (274) is recorded too; its leading byte is the
 InventoryResult the client shows, for example 60 (not in combat) or 38 (you are dead).
 `SMSG_TAXINODE_STATUS` (427) is recorded as well: the flight master's GUID, then at byte 8 whether its node is known
-(1) or still shows the green "!" (0).
+(1) or still shows the green "!" (0). `SMSG_STANDSTATE_UPDATE` (669) is recorded too; its only byte is the player's
+new stand state, for example 0 (standing) or 5 (sitting in a medium chair).
 
 `relog` takes `actor`, commits the character through the native save path, logs it out, and reloads it
 through the native character-login handler. It preserves saved character state and the scenario phase.
