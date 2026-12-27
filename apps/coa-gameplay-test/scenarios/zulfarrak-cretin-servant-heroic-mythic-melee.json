@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "name": "Zul'Farrak: Sandfury Cretin and Servant of Antu'sul keep their melee on Heroic and Mythic",
+  "contract": "Sandfury Cretin (7789) and Servant of Antu'sul (8156) had no Heroic or Mythic template and used the Normal one on every difficulty. Lowering their Normal melee from 7.5 to 2.4 must not change the other two, so entry + 100000 / + 200000 keep 7.5.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "zfh",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "zfm",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "zfh",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "set_health",
+      "actor": "zfh",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "teleport",
+      "actor": "zfh",
+      "map": 209,
+      "x": 1778.0,
+      "y": 859.7,
+      "z": 8.9,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Zul'Farrak difficulty 1",
+      "actor": "zfh",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "summon",
+      "actor": "zfh",
+      "entry": 7789,
+      "as": "zfh7789",
+      "distance": 8
+    },
+    {
+      "action": "assert",
+      "label": "Sandfury Cretin keeps his melee on difficulty 1",
+      "actor": "zfh7789",
+      "metric": "weapon_damage_min",
+      "min": 345,
+      "max": 415
+    },
+    {
+      "action": "summon",
+      "actor": "zfh",
+      "entry": 8156,
+      "as": "zfh8156",
+      "distance": 8
+    },
+    {
+      "action": "assert",
+      "label": "Servant of Antu'sul keeps his melee on difficulty 1",
+      "actor": "zfh8156",
+      "metric": "weapon_damage_min",
+      "min": 550,
+      "max": 608
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "zfm",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "set_health",
+      "actor": "zfm",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "teleport",
+      "actor": "zfm",
+      "map": 209,
+      "x": 1778.0,
+      "y": 859.7,
+      "z": 8.9,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Zul'Farrak difficulty 2",
+      "actor": "zfm",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "summon",
+      "actor": "zfm",
+      "entry": 7789,
+      "as": "zfm7789",
+      "distance": 8
+    },
+    {
+      "action": "assert",
+      "label": "Sandfury Cretin keeps his melee on difficulty 2",
+      "actor": "zfm7789",
+      "metric": "weapon_damage_min",
+      "min": 345,
+      "max": 415
+    },
+    {
+      "action": "summon",
+      "actor": "zfm",
+      "entry": 8156,
+      "as": "zfm8156",
+      "distance": 8
+    },
+    {
+      "action": "assert",
+      "label": "Servant of Antu'sul keeps his melee on difficulty 2",
+      "actor": "zfm8156",
+      "metric": "weapon_damage_min",
+      "min": 550,
+      "max": 608
+    }
+  ]
+}
