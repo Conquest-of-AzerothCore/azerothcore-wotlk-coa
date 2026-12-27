@@ -180,6 +180,7 @@ namespace AzzarFaire::ShadowEye
         void Tell(std::string const& text, std::optional<std::string> center = std::nullopt) const;
         void TellCentered(std::string const& text) const;
         void Award(Player* player, uint32 achievement) const;
+        void Count(Player* player, uint32 credit, uint32 amount) const;
         void Music(Player* player, uint32 musicId) const;
 
         Creature* Summon(uint32 entry, Point at, float orientation, uint32 lifeMs);

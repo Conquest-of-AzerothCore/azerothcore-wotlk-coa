@@ -216,6 +216,12 @@ namespace AzzarFaire::ShadowEye
         Tell(text, text);
     }
 
+    void Session::Count(Player* player, uint32 credit, uint32 amount) const
+    {
+        if (player)
+            player->UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_KILL_CREATURE, credit, amount);
+    }
+
     void Session::Award(Player* player, uint32 achievement) const
     {
         if (!player || player->HasAchieved(achievement))
@@ -462,8 +468,7 @@ namespace AzzarFaire::ShadowEye
 
             member.score += crystal.worth;
             member.visit += crystal.worth;
-            runner.player->UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_KILL_CREATURE, CrystalCreditEntry,
-                crystal.worth);
+            Count(runner.player, CrystalCreditEntry, crystal.worth);
             if (EarnsSparks(member.visit))
                 Award(runner.player, Achievement::Sparks);
             member.pickups.push_back({ _now, crystal.worth });
@@ -521,6 +526,7 @@ namespace AzzarFaire::ShadowEye
         by->reviveTimes.push_back(_now);
         Player* reviver = GetPlayer(*by);
         Award(reviver, Achievement::Hand);
+        Count(reviver, ReviveCreditEntry, 1);
         if (EarnsCrew(by->revived))
             Award(reviver, Achievement::Crew);
         if (EarnsPassing(by->reviveTimes))
@@ -1540,6 +1546,7 @@ namespace AzzarFaire::ShadowEye
                 if (Player* player = GetPlayer(*member))
                 {
                     Award(player, Achievement::Friends);
+                    Count(player, WinCreditEntry, 1);
                     if (member->rewarded)
                         continue;
                     member->rewarded = true;
