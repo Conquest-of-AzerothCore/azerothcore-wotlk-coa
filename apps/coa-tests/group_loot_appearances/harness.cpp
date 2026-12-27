@@ -406,6 +406,7 @@ class AscensionCollectionService
 public:
     std::unordered_map<uint32, AppearanceInfo> _appearances;
     std::unordered_map<uint32, uint32> _itemAppearances;
+    std::unordered_set<uint32> _petCategories;
     std::unordered_map<uint32, std::shared_ptr<PlayerCollectionState>> _playerStates;
     std::mutex _stateMutex;
 

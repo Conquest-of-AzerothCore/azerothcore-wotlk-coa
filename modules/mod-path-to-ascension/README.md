@@ -41,9 +41,8 @@ the boards.
 
 ## Not restored
 
-196 of the 262 tutorials have a progress callback. The pet appearance tutorial, the
-custom-difficulty raid tutorials beyond the spawn modes the server offers, the Mark of Triumph vendors, Warchests and
-the Callboard Cache contents are outside this module.
+197 of the 262 tutorials have a progress callback. The custom-difficulty raid tutorials beyond the spawn modes the
+server offers, the Mark of Triumph vendors, Warchests and the Callboard Cache contents are outside this module.
 
 ## Configuration
 
