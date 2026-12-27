@@ -301,7 +301,8 @@ namespace AzzarFaire::ShadowEye
         if (player->GetVehicleBase() != ride)
             player->EnterVehicle(ride, 0);
         Hold(ride, _state != State::Playing || member.down);
-        return player->GetVehicleBase() == ride;
+        member.seated = player->GetVehicleBase() == ride;
+        return member.seated;
     }
 
     void Session::DropRide(Member& member, Player* player)
