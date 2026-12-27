@@ -4,7 +4,8 @@
   "contract": [
     "Issue #16846, the other side of the rule: from a level cap of 70 Lor'themar Theron (16802, criterion 12660 of",
     "achievement 4436) and Prophet Velen (17468, criterion 12667 of 4437) can be reached, so the other four leaders",
-    "do not earn BB King. The fifth does."
+    "do not earn BB King. The fifth does. A pellet can miss a boss, so both players carry enough hit rating to make",
+    "every pellet hit."
   ],
   "timeout_ms": 90000,
   "max_player_level": 70,
@@ -16,8 +17,8 @@
     "o": 0.0
   },
   "players": [
-    { "id": "alliance", "race": 1, "class": 20, "level": 60 },
-    { "id": "horde", "race": 2, "class": 20, "level": 60 }
+    { "id": "alliance", "race": 1, "class": 20, "level": 60, "spell_hit_rating": 10000 },
+    { "id": "horde", "race": 2, "class": 20, "level": 60, "spell_hit_rating": 10000 }
   ],
   "creatures": [
     { "id": "thrall", "owner": "alliance", "entry": 4949, "distance": 5 },

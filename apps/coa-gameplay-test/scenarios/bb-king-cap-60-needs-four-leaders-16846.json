@@ -7,7 +7,8 @@
     "Mekkatorque, Tyrande Whisperwind and Prophet Velen. Lor'themar (16802) and Velen (17468) stand only in",
     "Outland's map 530, which a realm with a level cap below 70 has not opened.",
     "With a level cap of 60 the other four are enough. Each hit of Pelted! (67531, the Red Rider Air Rifle's",
-    "pellet) counts its own criterion; three leaders are not enough, the fourth earns the achievement."
+    "pellet) counts its own criterion; three leaders are not enough, the fourth earns the achievement.",
+    "A pellet can miss a boss, so both players carry enough hit rating to make every pellet hit."
   ],
   "timeout_ms": 90000,
   "max_player_level": 60,
@@ -19,8 +20,8 @@
     "o": 0.0
   },
   "players": [
-    { "id": "alliance", "race": 1, "class": 20, "level": 60 },
-    { "id": "horde", "race": 2, "class": 20, "level": 60 }
+    { "id": "alliance", "race": 1, "class": 20, "level": 60, "spell_hit_rating": 10000 },
+    { "id": "horde", "race": 2, "class": 20, "level": 60, "spell_hit_rating": 10000 }
   ],
   "creatures": [
     { "id": "thrall", "owner": "alliance", "entry": 4949, "distance": 5 },
