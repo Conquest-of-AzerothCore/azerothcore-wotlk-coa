@@ -1,0 +1,178 @@
+{
+ "schema": 1,
+ "name": "Razorfen Downs (Mythic): Expel Bloat marks its area on the ground",
+ "contract": [
+  "The client draws a circle for a creature's area only when the server sends a ground effect with that radius.",
+  "Expel Bloat (2100718) is a plain self-centred cast, so nothing marked its 13 yards.",
+  "Glutton now drops the harmless ground effect 9985463 when the 8 second cast starts. It ends with the cast and puts no aura on players."
+ ],
+ "timeout_ms": 120000,
+ "location": {
+  "map": 0,
+  "x": -8914.0,
+  "y": -133.0,
+  "z": 80.6
+ },
+ "players": [
+  {
+   "id": "tank",
+   "race": 1,
+   "class": 1,
+   "level": 60,
+   "allow_regeneration": false
+  }
+ ],
+ "steps": [
+  {
+   "action": "wait",
+   "ms": 1000
+  },
+  {
+   "action": "set_health",
+   "actor": "tank",
+   "value": 5000000,
+   "maximum": 5000000
+  },
+  {
+   "action": "ascension_dungeon_difficulty_packet",
+   "actor": "tank",
+   "value": 2
+  },
+  {
+   "action": "wait",
+   "ms": 500
+  },
+  {
+   "action": "set_phase",
+   "actor": "tank",
+   "value": 1
+  },
+  {
+   "action": "teleport",
+   "actor": "tank",
+   "map": 129,
+   "x": 2468.71,
+   "y": 1006.83,
+   "z": 23.76,
+   "ignore_access": true
+  },
+  {
+   "action": "wait",
+   "ms": 1500
+  },
+  {
+   "action": "set_phase",
+   "actor": "tank",
+   "value": 1
+  },
+  {
+   "action": "assert",
+   "label": "CONTROL: tank is in the Mythic dungeon",
+   "actor": "tank",
+   "metric": "map_difficulty",
+   "equals": 2,
+   "within_ms": 15000
+  },
+  {
+   "action": "bind_nearby",
+   "actor": "tank",
+   "entry": 8567,
+   "as": "glutton",
+   "radius": 30
+  },
+  {
+   "action": "creature_attack",
+   "actor": "glutton",
+   "target": "tank"
+  },
+  {
+   "action": "assert",
+   "label": "CONTROL: Glutton fights the tank",
+   "actor": "glutton",
+   "metric": "victim",
+   "target": "tank",
+   "equals": 1,
+   "within_ms": 5000
+  },
+  {
+   "action": "assert",
+   "label": "CONTROL: no ground effect before the cast",
+   "actor": "tank",
+   "metric": "dynamic_object_count",
+   "caster": "glutton",
+   "spell": 9985463,
+   "equals": 0
+  },
+  {
+   "action": "assert",
+   "label": "DISCRIMINATING: the ground effect appears with the cast",
+   "actor": "tank",
+   "metric": "dynamic_object_count",
+   "caster": "glutton",
+   "spell": 9985463,
+   "equals": 1,
+   "within_ms": 40000
+  },
+  {
+   "action": "assert",
+   "label": "CONTROL: Expel Bloat is being cast",
+   "actor": "tank",
+   "metric": "spell_start_unit_target",
+   "spell": 2100718,
+   "min": 0,
+   "within_ms": 500
+  },
+  {
+   "action": "assert",
+   "label": "CONTROL: Expel Bloat has not hit yet",
+   "actor": "tank",
+   "metric": "spell_damage_count",
+   "caster": "glutton",
+   "target": "tank",
+   "spell": 2100718,
+   "equals": 0
+  },
+  {
+   "action": "assert",
+   "label": "The tank standing inside gets no aura from it",
+   "actor": "tank",
+   "metric": "aura",
+   "spell": 9985463,
+   "equals": 0
+  },
+  {
+   "action": "wait",
+   "ms": 6500
+  },
+  {
+   "action": "assert",
+   "label": "The ground effect lasts through the cast",
+   "actor": "tank",
+   "metric": "dynamic_object_count",
+   "caster": "glutton",
+   "spell": 9985463,
+   "equals": 1
+  },
+  {
+   "action": "assert",
+   "label": "CONTROL: Expel Bloat hits",
+   "actor": "tank",
+   "metric": "spell_damage_count",
+   "caster": "glutton",
+   "target": "tank",
+   "spell": 2100718,
+   "equals": 1,
+   "within_ms": 3000
+  },
+  {
+   "action": "assert",
+   "label": "The ground effect ends with the cast",
+   "actor": "tank",
+   "metric": "dynamic_object_count",
+   "caster": "glutton",
+   "spell": 9985463,
+   "equals": 0,
+   "within_ms": 1500
+  }
+ ]
+}
