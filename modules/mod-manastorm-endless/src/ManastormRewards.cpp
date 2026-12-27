@@ -2,6 +2,7 @@
 #include "ScriptMgr.h"
 #include "ManastormExperience.h"
 
+#include "AchievementMgr.h"
 #include "AscensionRaidReleasePolicy.h"
 #include "CharacterCache.h"
 #include "CoAEconomyLog.h"
@@ -2778,6 +2779,20 @@ void ManastormRewards::PublishCommitted(
         }
         if (!publication->MailData.messageID)
             continue;
+
+        // Neither the move into the bags nor taking the mail counts as obtaining an item.
+        for (std::unique_ptr<Item> const& item : publication->Items)
+        {
+            if (!item)
+                continue;
+
+            if (player)
+                player->UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_OWN_ITEM, item->GetEntry(),
+                    item->GetCount());
+            else
+                sAchievementMgr->UpdateAchievementCriteriaForOfflinePlayer(publication->CharacterGuid,
+                    ACHIEVEMENT_CRITERIA_TYPE_OWN_ITEM, item->GetEntry(), item->GetCount());
+        }
 
         //
         // The stage-completion transaction has already committed every reward
