@@ -76,6 +76,7 @@ namespace AzzarFaire::ShadowEye
             uint32 swirlOffAt = 0;
             uint32 placeAt = 0;
             uint32 boardAt = 0;
+            bool seated = false;
             bool announceBoard = true;
             Spot startSpot = {};
             std::optional<Point> collectedAt;
@@ -243,6 +244,7 @@ namespace AzzarFaire::ShadowEye
         void TickLobby();
         void TickCountdown();
         void TickMembers();
+        void TickSeats();
         void TickPlaying();
         void TickRoundEnd();
         void TickStarts();

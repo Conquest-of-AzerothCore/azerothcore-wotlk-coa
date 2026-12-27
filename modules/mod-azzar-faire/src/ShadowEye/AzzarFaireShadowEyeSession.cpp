@@ -290,6 +290,7 @@ namespace AzzarFaire::ShadowEye
             return false;
 
         member.ride = ride->GetGUID();
+        member.seated = false;
         member.collectedAt.reset();
         _rides.insert(member.ride);
         ride->SetSpeed(MOVE_RUN, DwarfSpeedRate, true);
@@ -312,6 +313,7 @@ namespace AzzarFaire::ShadowEye
             ride->DespawnOrUnsummon(300ms);
         }
         member.ride.Clear();
+        member.seated = false;
         member.collectedAt.reset();
     }
 
@@ -1480,8 +1482,37 @@ namespace AzzarFaire::ShadowEye
         }
     }
 
+    void Session::TickSeats()
+    {
+        for (Member& member : _members)
+        {
+            Player* player = GetPlayer(member);
+            Creature* ride = GetCreature(member.ride);
+            if (!player || !ride)
+                continue;
+
+            if (player->GetVehicleBase() == ride)
+            {
+                member.seated = true;
+                continue;
+            }
+
+            if (!member.seated)
+                continue;
+
+            DropRide(member, player);
+            if (member.out)
+                continue;
+
+            member.down = false;
+            member.out = true;
+            TellCentered(VoidTag + Red + member.name + "|r left their dwarf and is out of this round!");
+        }
+    }
+
     void Session::TickPlaying()
     {
+        TickSeats();
         TickMembers();
         if (_now >= _nextMark)
             StartMark();
