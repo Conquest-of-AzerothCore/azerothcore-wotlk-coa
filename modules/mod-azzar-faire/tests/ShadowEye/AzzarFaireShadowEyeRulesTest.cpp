@@ -73,7 +73,14 @@ TEST(AzzarFaireShadowEye, CrystalsTakeTheLuaFallTimeAndWorth)
 TEST(AzzarFaireShadowEye, ADwarfFitsBetweenTwoCrystals)
 {
     EXPECT_LT(2.0f * CrystalReach, CrystalGap);
-    EXPECT_FLOAT_EQ(CrystalReach, OrbReach);
+}
+
+TEST(AzzarFaireShadowEye, ADwarfNeverRunsThroughASmallCrystalWithoutTakingIt)
+{
+    constexpr float CrystalHalfWidth = 0.44f;
+    constexpr float DwarfHalfWidth = 0.39f;
+    float const yardsPerTick = RunSpeedBase * DwarfSpeedRate * float(TickMs) / 1000.0f;
+    EXPECT_GE(CrystalReach, std::hypot(yardsPerTick / 2.0f, CrystalHalfWidth + DwarfHalfWidth));
 }
 
 TEST(AzzarFaireShadowEye, CountdownCrystalsKeepClearOfAStartSpot)
