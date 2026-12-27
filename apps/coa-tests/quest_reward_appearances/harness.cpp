@@ -209,6 +209,7 @@ public:
     bool IsBankVanityItem(uint32 itemId) const { return BankItems.contains(itemId); }
     void LearnOwnedBankSpells(Player* player, PlayerCollectionState&, bool) { ++player->BankSpellCalls; }
     void SendOwnedVanityStoreRecords(Player* player, PlayerCollectionState&) { ++player->VanityStoreCalls; }
+    static void LogVanityCollect(Player*, uint32) { }
 
     void SendVanityCollectionAdded(Player* player, uint32 itemId)
     {
