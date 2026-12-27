@@ -10,6 +10,7 @@
 #include "ScriptMgr.h"
 #include "World.h"
 #include "WorldSession.h"
+#include <string_view>
 
 namespace
 {
@@ -88,6 +89,20 @@ public:
 
 private:
     Difficulty _spawnMode;
+};
+
+class NightmareModeRealmFirstLock final : public PlayerScript
+{
+public:
+    NightmareModeRealmFirstLock()
+        : PlayerScript("NightmareModeRealmFirstLock", { PLAYERHOOK_ON_BEFORE_ACHI_COMPLETE }) { }
+
+    bool OnPlayerBeforeAchievementComplete(Player*, AchievementEntry const* achievement) override
+    {
+        std::string_view const title = achievement->name[LOCALE_enUS];
+        return title.find("Realm First!") == std::string_view::npos
+            || title.find("Nightmare Mode") == std::string_view::npos;
+    }
 };
 
 class RealmFirstAchievementPermission final : public PlayerScript
@@ -251,17 +266,16 @@ private:
     }
 };
 
-class SkillCriteriaDataGate final : public AchievementScript
+class LearnSkillLineSpellsCriteriaDataGate final : public AchievementScript
 {
 public:
-    SkillCriteriaDataGate()
-        : AchievementScript("SkillCriteriaDataGate", { ACHIEVEMENTHOOK_IS_COMPLETED_CRITERIA }) { }
+    LearnSkillLineSpellsCriteriaDataGate()
+        : AchievementScript("LearnSkillLineSpellsCriteriaDataGate", { ACHIEVEMENTHOOK_IS_COMPLETED_CRITERIA }) { }
 
     bool IsCompletedCriteria(AchievementMgr* mgr, AchievementCriteriaEntry const* achievementCriteria,
         AchievementEntry const*, CriteriaProgress const*) override
     {
-        if (achievementCriteria->requiredType != ACHIEVEMENT_CRITERIA_TYPE_LEARN_SKILLLINE_SPELLS
-            && achievementCriteria->requiredType != ACHIEVEMENT_CRITERIA_TYPE_REACH_SKILL_LEVEL)
+        if (achievementCriteria->requiredType != ACHIEVEMENT_CRITERIA_TYPE_LEARN_SKILLLINE_SPELLS)
             return true;
 
         AchievementCriteriaDataSet const* data = sAchievementMgr->GetCriteriaDataSet(achievementCriteria);
@@ -278,8 +292,9 @@ void AddAscensionAchievementConditionScripts()
     for (DifficultyCriteria const& criteria : DIFFICULTY_CRITERIA)
         new AchievementDifficultyCriteria(criteria);
 
+    new NightmareModeRealmFirstLock();
     new RealmFirstAchievementPermission();
     new ReleasedContentLoremaster();
     new ReleasedContentBBKing();
-    new SkillCriteriaDataGate();
+    new LearnSkillLineSpellsCriteriaDataGate();
 }
