@@ -356,6 +356,7 @@ ACTIONS = {
     'arena_season': ({'active'}, {'active'}),
     'game_event': ({'event', 'active'}, {'event', 'active'}),
     'ping_enabled': ({'enabled'}, {'enabled'}),
+    'boss_spell_health_scaling': ({'enabled'}, {'enabled'}),
     'placement_audit': ({'map'}, {'map', 'zone', 'tolerance', 'gameobject_types'}),
     'command': ({'actor', 'command'}, {'actor', 'command', 'rejected'}),
     'whisper': ({'actor', 'to', 'text'}, {'actor', 'to', 'text', 'language', 'repeat'}),
@@ -775,15 +776,15 @@ def validate(scenario, clock=REAL_CLOCK):
             tier_where = f'dungeon_difficulty.{tier_name}'
             allowed = DUNGEON_DIFFICULTY_FIELDS | {'maps', 'trash_spell_cap'}
             if tier_name == 'mythic':
-                allowed = allowed | {'apply_to_mythic_plus'}
+                allowed = allowed | {'apply_to_mythic_plus', 'boss_spell_health_scaling'}
             keys(tier, set(), allowed, tier_where)
             for name, value in tier.items():
                 if name in DUNGEON_DIFFICULTY_FIELDS:
                     number(value, f'{tier_where}.{name}', *DUNGEON_DIFFICULTY_PERCENT)
                 elif name == 'trash_spell_cap':
                     number(value, f'{tier_where}.trash_spell_cap', 0, 2**31 - 1, True)
-                elif name == 'apply_to_mythic_plus':
-                    require(type(value) is bool, f'{tier_where}.apply_to_mythic_plus must be boolean')
+                elif name in {'apply_to_mythic_plus', 'boss_spell_health_scaling'}:
+                    require(type(value) is bool, f'{tier_where}.{name} must be boolean')
             maps = tier.get('maps', {})
             require(isinstance(maps, dict), f'{tier_where}.maps: expected an object')
             for map_id, overrides in maps.items():
@@ -921,6 +922,11 @@ def validate(scenario, clock=REAL_CLOCK):
         if action == 'ping_enabled':
             require(type(step['enabled']) is bool, f'{where}: enabled must be boolean')
             require('ping_enabled' in scenario, f'{where}: ping_enabled needs a scenario-level ping_enabled')
+        if action == 'boss_spell_health_scaling':
+            require(type(step['enabled']) is bool, f'{where}: enabled must be boolean')
+            require('boss_spell_health_scaling' in scenario.get('dungeon_difficulty', {}).get('mythic', {}),
+                    f'{where}: boss_spell_health_scaling needs a scenario-level '
+                    'dungeon_difficulty.mythic.boss_spell_health_scaling')
         if action == 'placement_audit':
             validate_placement_audit(step, where)
             placement_audited = True
