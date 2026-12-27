@@ -84,7 +84,7 @@ namespace AzzarFaire::ShadowEye
     constexpr uint32_t LifeMs = 60 * 60000;
 
     constexpr uint32_t CrystalCap = 50;
-    constexpr float CrystalReach = 3.5f;
+    constexpr float CrystalReach = 2.3f;
     constexpr uint32_t BigChance = 6;
     constexpr float CrystalGap = 5.0f;
     constexpr int32_t CrystalCountAt = 2;

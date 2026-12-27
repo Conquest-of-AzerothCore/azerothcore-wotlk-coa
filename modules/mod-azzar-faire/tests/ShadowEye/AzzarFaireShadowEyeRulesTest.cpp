@@ -70,6 +70,12 @@ TEST(AzzarFaireShadowEye, CrystalsTakeTheLuaFallTimeAndWorth)
     EXPECT_FLOAT_EQ(CrystalRadiusMax, 52.0f);
 }
 
+TEST(AzzarFaireShadowEye, ADwarfFitsBetweenTwoCrystals)
+{
+    EXPECT_LT(2.0f * CrystalReach, CrystalGap);
+    EXPECT_FLOAT_EQ(CrystalReach, OrbReach);
+}
+
 TEST(AzzarFaireShadowEye, HazardsSpeedUpPerRoundDownToTheirFloor)
 {
     EXPECT_EQ(TentacleIntervalMs(1), 7000u);
