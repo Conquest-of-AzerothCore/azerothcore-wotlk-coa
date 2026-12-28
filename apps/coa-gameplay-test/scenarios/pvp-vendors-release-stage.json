@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "name": "One honor vendor per faction always stands in the hall and Vik follows the PvP release stage",
+  "name": "One honor vendor per faction always stands in the hall and Vik comes with PvP phase 1",
   "contract": [
     "rev_20261228_70 puts Lieutenant Thorne 9948054 in Champion's Hall and Captain Korgash 9949054 in the Hall of Legends",
     "at the places of 48053 and 49053, outside the phase events, and takes the phase 1 vendors out. Under the default",
-    "Ascension.PvPVendors.ReleaseStage = 1 only event 197 runs at startup. Vik \"Angry\" Smalls 48066 and 49066 still come",
-    "with event 198, as stage 2 starts it, and leave with it; the honor vendors stay at every stage."
+    "Ascension.PvPVendors.ReleaseStage = 1 only event 197 runs at startup. rev_20261228_71 brings Vik \"Angry\" Smalls 48066",
+    "and 49066 with event 197; stage 0 stops it and takes them away, while the honor vendors stay at every stage."
   ],
   "timeout_ms": 120000,
   "location": {"map": 0, "x": -8771.9, "y": 412.5, "z": 103.921, "o": 1.57},
@@ -22,9 +22,8 @@
     {"action": "assert", "label": "The former vendor 48052 left Champion's Hall", "actor": "hero", "metric": "nearest_creature_distance", "entry": 48052, "equals": -1, "within_ms": 10000},
     {"action": "assert", "label": "The former vendor 48053 left Champion's Hall", "actor": "hero", "metric": "nearest_creature_distance", "entry": 48053, "equals": -1, "within_ms": 10000},
     {"action": "assert", "label": "The former vendor 666682 left Champion's Hall", "actor": "hero", "metric": "nearest_creature_distance", "entry": 666682, "equals": -1, "within_ms": 10000},
-    {"action": "assert", "label": "Stage 1 at startup: Vik 48066 is not in the hall", "actor": "hero", "metric": "nearest_creature_distance", "entry": 48066, "equals": -1, "within_ms": 10000},
+    {"action": "assert", "label": "Stage 1 at startup: Vik 48066 stands in the hall", "actor": "hero", "metric": "nearest_creature_distance", "entry": 48066, "min": 0, "max": 20, "within_ms": 10000},
     {"action": "game_event", "event": 198, "active": true},
-    {"action": "assert", "label": "Stage 2: Vik 48066 stands in the hall", "actor": "hero", "metric": "nearest_creature_distance", "entry": 48066, "min": 0, "max": 20, "within_ms": 10000},
     {"action": "assert", "label": "Stage 2: Thorne 48053 does not return", "actor": "hero", "metric": "nearest_creature_distance", "entry": 48053, "equals": -1, "within_ms": 10000},
     {"action": "game_event", "event": 198, "active": false},
     {"action": "game_event", "event": 197, "active": false},
@@ -39,7 +38,6 @@
     {"action": "assert", "label": "The former vendor 49053 left the Hall of Legends", "actor": "hero", "metric": "nearest_creature_distance", "entry": 49053, "equals": -1, "within_ms": 10000},
     {"action": "assert", "label": "The former vendor 666683 left the Hall of Legends", "actor": "hero", "metric": "nearest_creature_distance", "entry": 666683, "equals": -1, "within_ms": 10000},
     {"action": "game_event", "event": 197, "active": true},
-    {"action": "game_event", "event": 198, "active": true},
-    {"action": "assert", "label": "Stage 2: Vik 49066 stands in the hall", "actor": "hero", "metric": "nearest_creature_distance", "entry": 49066, "min": 0, "max": 20, "within_ms": 10000}
+    {"action": "assert", "label": "Stage 1 again: Vik 49066 stands in the hall", "actor": "hero", "metric": "nearest_creature_distance", "entry": 49066, "min": 0, "max": 20, "within_ms": 10000}
   ]
 }

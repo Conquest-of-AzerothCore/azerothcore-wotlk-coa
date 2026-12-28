@@ -669,8 +669,10 @@ RatedSoloArena.Title.Gladiator = 2600
 #                     vendor categories open as the phases are released. Earlier phases stay open.
 #                     Changes apply on .reload config.
 #                     0 - PvP Rewards and the Pre-Tier gear (Corporal's, Grunt's) only
-#                     1 - Phase 1 as well: Tier 1 gear (Sergeant's, Captain's) and accessories
-#                     2 - Phase 2 as well: Tier 2 (CoA PvP Gear), Legacy gear and both Vik "Angry" Smalls
+#                     1 - Phase 1 as well: Tier 1 accessories for honor, and both Vik "Angry" Smalls, who
+#                         sell Tier 1 gear (Sergeant's, Captain's) and rewards for arena points
+#                     2 - Phase 2 as well: Tier 2 (CoA PvP Gear) and Legacy gear for honor, and the Tier 2
+#                         gear (Captain's, Centurion's) for arena points
 #                     3-5 - Phases 3 to 5 as well: vendors and categories tied to the game events 199,
 #                           200 and 221. None use them yet
 #        Default:     1
