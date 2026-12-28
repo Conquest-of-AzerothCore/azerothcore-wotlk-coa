@@ -7,6 +7,7 @@
   "New casts of his own wait from 30 seconds on until the link has landed, so his next Wrath does not replace the cast bar.",
   "Two players, because his Curse charms a lone one and ends the fight. The link picks either of them.",
   "The Curse resets the raised health of the player it takes, so the health is raised again once it has run out.",
+  "The mage has enough hit rating that Wind Shear cannot miss, and it is cast as the link's cast starts, so its time stands for the start of the cast.",
   "Needs CoA.Mythic.ExtraAbilities.Enable = 1 (environment AC_CO_A_MYTHIC_EXTRA_ABILITIES_ENABLE=1)."
  ],
  "timeout_ms": 180000,
@@ -29,7 +30,8 @@
    "race": 1,
    "class": 8,
    "level": 60,
-   "allow_regeneration": false
+   "allow_regeneration": false,
+   "spell_hit_rating": 10000
   }
  ],
  "steps": [
@@ -202,6 +204,22 @@
    "within_ms": 300
   },
   {
+   "action": "snapshot",
+   "actor": "tank",
+   "metric": "timeline_first_ms",
+   "event": "cast",
+   "spell": 57994,
+   "save_as": "kick_at"
+  },
+  {
+   "action": "snapshot",
+   "actor": "tank",
+   "metric": "timeline_count",
+   "event": "cast",
+   "source_entry": 4275,
+   "save_as": "arugal_casts"
+  },
+  {
    "action": "wait",
    "ms": 1900
   },
@@ -229,6 +247,17 @@
    "equals": 0
   },
   {
+   "action": "wait",
+   "ms": 600
+  },
+  {
+   "action": "assert",
+   "label": "DISCRIMINATING: Arugal still casts nothing of his own shortly before the link",
+   "actor": "arugal",
+   "metric": "casting",
+   "equals": 0
+  },
+  {
    "action": "assert",
    "label": "The link lands after three seconds despite the kick",
    "actor": "tank",
@@ -242,6 +271,37 @@
    ],
    "equals": 1,
    "within_ms": 1500
+  },
+  {
+   "action": "assert",
+   "label": "The link lands three seconds after its cast started",
+   "actor": "tank",
+   "metric": "timeline_first_ms",
+   "event": "aura_applied",
+   "source_entry": 4275,
+   "spell": 9985462,
+   "min": 2850,
+   "max": 3150,
+   "relative_to": "kick_at"
+  },
+  {
+   "action": "assert",
+   "label": "Arugal finished no cast of his own in those three seconds",
+   "actor": "tank",
+   "metric": "timeline_count",
+   "event": "cast",
+   "source_entry": 4275,
+   "equals": 0,
+   "relative_to": "arugal_casts"
+  },
+  {
+   "action": "snapshot",
+   "actor": "tank",
+   "metric": "timeline_first_ms",
+   "event": "aura_applied",
+   "source_entry": 4275,
+   "spell": 9985462,
+   "save_as": "linked_at"
   },
   {
    "action": "snapshot",
@@ -286,6 +346,18 @@
    "metric": "aura",
    "spell": 9985462,
    "equals": 0
+  },
+  {
+   "action": "assert",
+   "label": "The link held for five seconds",
+   "actor": "tank",
+   "metric": "timeline_first_ms",
+   "event": "aura_removed",
+   "source_entry": 4275,
+   "spell": 9985462,
+   "min": 4850,
+   "max": 5150,
+   "relative_to": "linked_at"
   },
   {
    "action": "assert",

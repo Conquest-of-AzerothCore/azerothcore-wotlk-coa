@@ -760,16 +760,19 @@ namespace
         }
         if (VoidLinkDue(state) && !Casting(state) && !boss->HasUnitState(UNIT_STATE_CASTING))
         {
-            state.once = true;
             if (Player* target = RandomOf(PlayersNear(boss)))
             {
+                state.once = true;
                 boss->TextEmote("Archmage Arugal begins to bind his essence to " + target->GetName() + "!", target,
                     true);
                 Begin(boss, state, SpellVoidLink, target, false, [](Creature* boss, BossState& state, Unit* unit)
                 {
                     Player* target = unit ? unit->ToPlayer() : nullptr;
                     if (!target || !target->IsAlive())
+                    {
+                        state.once = false;
                         return;
+                    }
                     SendCastGo(boss, SpellVoidLink, target, { target });
                     Apply(boss, target, SpellVoidLink, 5000);
                     Apply(boss, target, SpellLinkTether, 5000);
