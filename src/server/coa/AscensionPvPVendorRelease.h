@@ -8,10 +8,16 @@ namespace PvPVendorRelease
 {
 constexpr std::uint32_t StagePhaseOne = 1;
 constexpr std::uint32_t StagePhaseTwo = 2;
+constexpr std::uint32_t StagePhaseThree = 3;
+constexpr std::uint32_t StagePhaseFour = 4;
+constexpr std::uint32_t StagePhaseFive = 5;
 constexpr std::uint32_t DefaultStage = StagePhaseOne;
 
 constexpr std::uint16_t PhaseOneVendorsEvent = 197;
 constexpr std::uint16_t PhaseTwoVendorsEvent = 198;
+constexpr std::uint16_t PhaseThreeVendorsEvent = 199;
+constexpr std::uint16_t PhaseFourVendorsEvent = 200;
+constexpr std::uint16_t PhaseFiveVendorsEvent = 221;
 
 struct VendorEvent
 {
@@ -19,9 +25,12 @@ struct VendorEvent
     std::uint32_t stage;
 };
 
-constexpr std::array<VendorEvent, 2> VendorEvents = {{
+constexpr std::array<VendorEvent, 5> VendorEvents = {{
     { PhaseOneVendorsEvent, StagePhaseOne },
-    { PhaseTwoVendorsEvent, StagePhaseTwo }
+    { PhaseTwoVendorsEvent, StagePhaseTwo },
+    { PhaseThreeVendorsEvent, StagePhaseThree },
+    { PhaseFourVendorsEvent, StagePhaseFour },
+    { PhaseFiveVendorsEvent, StagePhaseFive }
 }};
 
 constexpr bool IsReleased(VendorEvent const& vendorEvent, std::uint32_t releasedStage)
