@@ -489,6 +489,7 @@ ACTIONS = {
     'set_xp_enabled': ({'actor', 'enabled'}, {'actor', 'enabled'}),
     'set_level': ({'actor', 'value'}, {'actor', 'value'}),
     'complete_achievement': ({'actor', 'achievement'}, {'actor', 'achievement', 'stored'}),
+    'store_criteria_progress': ({'actor', 'criteria', 'count'}, {'actor', 'criteria', 'count'}),
     'set_reputation': ({'actor', 'id', 'value'}, {'actor', 'id', 'value'}),
     'set_health': ({'actor', 'value'}, {'actor', 'value', 'pet', 'maximum'}),
     'set_health_pct': ({'actor', 'pct'}, {'actor', 'pct', 'entry', 'target'}),

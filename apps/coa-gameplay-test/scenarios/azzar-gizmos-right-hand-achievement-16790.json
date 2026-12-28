@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "name": "Azzar Faire: a pin for each of the four investors earns Gizmo's Right Hand (#16790)",
+  "contract": [
+    "Issue #16790: finishing the Azzar Faire quest chain never grants achievement 90084 Gizmo's Right Hand,",
+    "'Distribute Gizmo's pins among the investors.'",
+    "Achievement_Criteria.dbc 60157-60160 are kill creature 371926-371929, once each, and all four are needed. The pin",
+    "option of each investor sends that kill credit, which is also the matching objective of Those Who Bring the Dough",
+    "(1650205). The server counts a kill criterion only when it has achievement_criteria_data.",
+    "The first three pins must each count without granting the achievement; the fourth must grant it. The quest",
+    "completes on the same four credits, so a missing achievement cannot come from a missing credit."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8816.5,
+    "y": 627.0,
+    "z": 94.1,
+    "o": 3.8
+  },
+  "players": [
+    {
+      "id": "hand",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 1000 },
+    { "action": "prepare_quest", "label": "Hold Those Who Bring the Dough", "actor": "hand", "quest": 1650205,
+      "complete": false },
+    { "action": "assert", "label": "SETUP: the quest gave Gizmo's four pins", "actor": "hand",
+      "metric": "item_count", "item": 558502, "equals": 4, "within_ms": 2000 },
+    { "action": "assert", "label": "CONTROL: no pin counted yet", "actor": "hand",
+      "metric": "achievement_criteria_progress", "criteria": 60157, "equals": 0 },
+    { "action": "summon", "actor": "hand", "as": "greely", "entry": 371926, "distance": 3, "unowned": true },
+    { "action": "gossip_hello", "actor": "hand", "target": "greely" },
+    { "action": "gossip_select", "label": "Offer Greely Noggenfogger a pin", "actor": "hand", "option": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: Greely's pin counts", "actor": "hand",
+      "metric": "achievement_criteria_progress", "criteria": 60157, "equals": 1, "within_ms": 3000 },
+    { "action": "summon", "actor": "hand", "as": "aldara", "entry": 371927, "distance": 3, "unowned": true },
+    { "action": "gossip_hello", "actor": "hand", "target": "aldara" },
+    { "action": "gossip_select", "label": "Offer Aldara Wiltedsong a pin", "actor": "hand", "option": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: Aldara's pin counts", "actor": "hand",
+      "metric": "achievement_criteria_progress", "criteria": 60158, "equals": 1, "within_ms": 3000 },
+    { "action": "summon", "actor": "hand", "as": "pipa", "entry": 371928, "distance": 3, "unowned": true },
+    { "action": "gossip_hello", "actor": "hand", "target": "pipa" },
+    { "action": "gossip_select", "label": "Offer Pipa, Queen of Diamonds a pin", "actor": "hand", "option": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: Pipa's pin counts", "actor": "hand",
+      "metric": "achievement_criteria_progress", "criteria": 60159, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "CONTROL: three pins do not earn Gizmo's Right Hand", "actor": "hand",
+      "metric": "has_achievement", "achievement": 90084, "equals": 0 },
+    { "action": "summon", "actor": "hand", "as": "hobart", "entry": 371929, "distance": 3, "unowned": true },
+    { "action": "gossip_hello", "actor": "hand", "target": "hobart" },
+    { "action": "gossip_select", "label": "Offer Hobart the last pin", "actor": "hand", "option": 0 },
+    { "action": "assert", "label": "SETUP: the four pins complete the quest", "actor": "hand",
+      "metric": "quest_status", "quest": 1650205, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "SETUP: every pin is handed out", "actor": "hand", "metric": "item_count",
+      "item": 558502, "equals": 0, "within_ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: the fourth pin earns Gizmo's Right Hand", "actor": "hand",
+      "metric": "has_achievement", "achievement": 90084, "equals": 1, "within_ms": 3000 }
+  ]
+}

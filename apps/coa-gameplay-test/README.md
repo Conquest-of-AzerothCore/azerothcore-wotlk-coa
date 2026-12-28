@@ -640,6 +640,7 @@ assert stable maximums and final levels when testing damage coefficients.
 | `set_xp_enabled` | `actor`, boolean `enabled`: fixture the native XP-lock flag. |
 | `set_level` | `actor`, `value` (1..80): fixture level change through native `GiveLevel`, including level-change hooks. |
 | `complete_achievement` | Player `actor`, `achievement` (an Achievement.dbc id): complete it through native `Player::CompletedAchievement`, rewards and hooks included. `stored: true` only writes the stored row, as a character who earned it on an earlier build has, for a following `relog` to read. |
+| `store_criteria_progress` | Player `actor`, `criteria` (an Achievement_Criteria.dbc id without progress), `count`: only write the stored progress row, as a character who made that progress on an earlier build has, for a following `relog` to read. |
 | `set_reputation` | `actor`, `id`, `value` (-42000..42999): fixture absolute standing with faction `id` through native `ReputationMgr::SetOneFactionReputation`, without spillover; rank hooks and achievement criteria still run. |
 | `set_health`, `set_power` | `actor`, `value` within native maximums; `set_power` accepts `power` (default 0). Optional `pet: true` selects the player's current pet. |
 | `set_health_pct` | Player `actor`, `pct` (1..99) and exactly one of `entry` (nearest living creature within 100 yards) or `target` (creature fixture id): deals the missing health as direct damage from the actor through `Unit::DealDamage`, so damage-driven phase hooks fire. Refuses to raise health. Use `attack_nearby` with `kill: true` for an early exit through the normal death path. |
@@ -1154,7 +1155,8 @@ and removed spell notices (299, 300 and 515) that the client prints to chat, and
 whose leading byte is the zero-based totem bar slot. `SMSG_INVENTORY_CHANGE_FAILURE` (274) is recorded too; its leading byte is the
 InventoryResult the client shows, for example 60 (not in combat) or 38 (you are dead).
 `SMSG_TAXINODE_STATUS` (427) is recorded as well: the flight master's GUID, then at byte 8 whether its node is known
-(1) or still shows the green "!" (0).
+(1) or still shows the green "!" (0). `SMSG_STANDSTATE_UPDATE` (669) is recorded too; its only byte is the player's
+new stand state, for example 0 (standing) or 5 (sitting in a medium chair).
 
 `relog` takes `actor`, commits the character through the native save path, logs it out, and reloads it
 through the native character-login handler. It preserves saved character state and the scenario phase.

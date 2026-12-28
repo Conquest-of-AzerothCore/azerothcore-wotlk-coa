@@ -227,6 +227,8 @@ namespace CoAChallenges
                         r.itemId, challengeID, level, player->GetName());
                     continue;
                 }
+                // Taking an item from the mail never counts as obtaining it.
+                player->UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_OWN_ITEM, r.itemId, r.amount);
                 // Item::CreateItem clamps to the template's max stack, so split
                 // the amount into stacks (non-stackable rewards become several
                 // mail items) instead of silently losing the excess.

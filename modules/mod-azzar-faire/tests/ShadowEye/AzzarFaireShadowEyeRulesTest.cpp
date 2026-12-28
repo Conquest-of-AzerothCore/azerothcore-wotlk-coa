@@ -70,6 +70,36 @@ TEST(AzzarFaireShadowEye, CrystalsTakeTheLuaFallTimeAndWorth)
     EXPECT_FLOAT_EQ(CrystalRadiusMax, 52.0f);
 }
 
+TEST(AzzarFaireShadowEye, ADwarfFitsBetweenTwoCrystals)
+{
+    EXPECT_LT(2.0f * CrystalReach, CrystalGap);
+}
+
+TEST(AzzarFaireShadowEye, ADwarfTakesEveryCrystalAlongItsPath)
+{
+    Point const from = { 10.0f, 20.0f, 10.5f };
+    Point const to = { 14.5f, 20.0f, 10.5f };
+    Point const between = { 12.25f, 20.8f, 11.2f };
+    EXPECT_GT(Planar(from, between), CrystalReach);
+    EXPECT_GT(Planar(to, between), CrystalReach);
+    EXPECT_NEAR(DistanceToPath(between, from, to), 0.8f, 0.001f);
+    EXPECT_LE(DistanceToPath(between, from, to), CrystalReach);
+    EXPECT_GT(DistanceToPath({ 12.25f, 21.6f, 11.2f }, from, to), CrystalReach);
+    EXPECT_NEAR(DistanceToPath({ 8.0f, 20.0f, 11.2f }, from, to), 2.0f, 0.001f);
+    EXPECT_NEAR(DistanceToPath({ 16.5f, 20.0f, 11.2f }, from, to), 2.0f, 0.001f);
+    EXPECT_NEAR(DistanceToPath({ 10.0f, 21.0f, 11.2f }, from, from), 1.0f, 0.001f);
+}
+
+TEST(AzzarFaireShadowEye, CountdownCrystalsKeepClearOfAStartSpot)
+{
+    Spot const start = StartSpot(1, 3);
+    EXPECT_FALSE(ClearOfStart({ start.x, start.y, Centre.z }, start));
+    EXPECT_FALSE(ClearOfStart({ start.x + 4.9f, start.y, Centre.z }, start));
+    EXPECT_FALSE(ClearOfStart({ start.x, start.y - 4.9f, Centre.z }, start));
+    EXPECT_TRUE(ClearOfStart({ start.x + 5.1f, start.y, Centre.z }, start));
+    EXPECT_GT(StartClearance, CrystalReach);
+}
+
 TEST(AzzarFaireShadowEye, HazardsSpeedUpPerRoundDownToTheirFloor)
 {
     EXPECT_EQ(TentacleIntervalMs(1), 7000u);

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "name": "Azzar Faire: Mojojuju's tarot reading earns Wat da future be hidin' (#16791)",
+  "contract": [
+    "Issue #16791: achievement 90082 Wat da future be hidin', 'Learn from Mojojuju what the not-so-distant",
+    "future holds for you.', is not granted when Da Cards Won't Keep Quiet (1650221) is completed.",
+    "Achievement_Criteria.dbc 60156 is kill creature 371917, once. Mojojuju sends that kill credit at the end",
+    "of the tarot reading, about 15 seconds after the quest is accepted. It is also the quest's only objective.",
+    "The server counts a kill criterion only when it has achievement_criteria_data.",
+    "Accepting the quest must not grant the achievement; the end of the reading must complete the quest and",
+    "grant it."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8816.5,
+    "y": 627.0,
+    "z": 94.1,
+    "o": 3.8
+  },
+  "players": [
+    {
+      "id": "guest",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    { "id": "mojojuju", "owner": "guest", "entry": 371917, "faction": 35, "level": 70, "distance": 3 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 1000 },
+    { "action": "prepare_quest", "label": "Finish A Tipsy Destiny, which comes first", "actor": "guest",
+      "quest": 1650220 },
+    { "action": "reward_quest", "label": "Turn in A Tipsy Destiny", "actor": "guest", "quest": 1650220 },
+    { "action": "quest_accept", "label": "Take Da Cards Won't Keep Quiet from Mojojuju", "actor": "guest",
+      "quest": 1650221, "entry": 371917 },
+    { "action": "assert", "label": "SETUP: the reading has started, the quest is in progress", "actor": "guest",
+      "metric": "quest_status", "quest": 1650221, "equals": 3 },
+    { "action": "assert", "label": "CONTROL: taking the quest does not grant the achievement", "actor": "guest",
+      "metric": "has_achievement", "achievement": 90082, "equals": 0 },
+    { "action": "assert", "label": "SETUP: the end of the reading completes the quest", "actor": "guest",
+      "metric": "quest_status", "quest": 1650221, "equals": 1, "within_ms": 20000 },
+    { "action": "assert", "label": "DISCRIMINATING: the reading grants Wat da future be hidin'", "actor": "guest",
+      "metric": "has_achievement", "achievement": 90082, "equals": 1, "within_ms": 2000 }
+  ]
+}

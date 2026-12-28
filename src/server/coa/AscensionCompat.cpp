@@ -9566,6 +9566,8 @@ private:
 
         if (IsEquipmentAppearance(appearance->second))
             sScriptMgr->OnPlayerCoAProgress(player, CoAProgressEvent::AppearanceCollected, appearanceId);
+        else if (_petCategories.contains(appearance->second.PrimaryCategory))
+            sScriptMgr->OnPlayerCoAProgress(player, CoAProgressEvent::PetAppearanceCollected, appearanceId);
 
         if (!state.CollectedAppearances.insert(appearanceId).second)
             return;

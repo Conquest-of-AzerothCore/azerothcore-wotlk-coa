@@ -2179,7 +2179,8 @@ void ObserveExtensionPacket(Actor& actor, WorldPacket const& packet)
         packet.GetOpcode() != SMSG_AUCTION_LIST_RESULT && packet.GetOpcode() != SMSG_SPELLLOGEXECUTE &&
         packet.GetOpcode() != SMSG_LOOT_START_ROLL && packet.GetOpcode() != SMSG_LOOT_ROLL &&
         packet.GetOpcode() != SMSG_GUILD_BANK_LIST && packet.GetOpcode() != SMSG_TAXINODE_STATUS &&
-        packet.GetOpcode() != SMSG_LFG_PLAYER_REWARD && packet.GetOpcode() != SMSG_SEND_UNLEARN_SPELLS)
+        packet.GetOpcode() != SMSG_LFG_PLAYER_REWARD && packet.GetOpcode() != SMSG_SEND_UNLEARN_SPELLS &&
+        packet.GetOpcode() != SMSG_STANDSTATE_UPDATE)
         return;
 
     ++actor.extensionPackets[packet.GetOpcode()];
@@ -9768,6 +9769,22 @@ private:
             player->GetGUID().GetCounter(), achievement->ID) != nullptr, "The stored achievement was not written");
     }
 
+    void StoreCriteriaProgress(Player* player, Tree const& step)
+    {
+        AchievementCriteriaEntry const* criteria = sAchievementCriteriaStore.LookupEntry(step.get<uint32>("criteria"));
+        Require(criteria != nullptr, "store_criteria_progress needs a criteria from Achievement_Criteria.dbc");
+        Require(!player->GetAchievementMgr()->GetCriteriaProgress(criteria),
+            "Stored fixture criteria already has progress");
+        uint32 const count = step.get<uint32>("count");
+        CharacterDatabase.DirectExecute(
+            "INSERT INTO character_achievement_progress (guid, criteria, counter, date) VALUES ({}, {}, {}, {})",
+            player->GetGUID().GetCounter(), criteria->ID, count, GameTime::GetGameTime().count());
+        Require(CharacterDatabase.Query(
+            "SELECT 1 FROM character_achievement_progress WHERE guid = {} AND criteria = {} AND counter = {}",
+            player->GetGUID().GetCounter(), criteria->ID, count) != nullptr,
+            "The stored criteria progress was not written");
+    }
+
     void Act(Tree const& step, Tree& record)
     {
         std::string action = step.get<std::string>("action");
@@ -9924,6 +9941,11 @@ private:
         if (action == "complete_achievement")
         {
             CompleteAchievement(player, step);
+            return;
+        }
+        if (action == "store_criteria_progress")
+        {
+            StoreCriteriaProgress(player, step);
             return;
         }
         if (auto const found = _actors.find(id); found != _actors.end())

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "name": "Azzar Faire: getting utterly drunk at the bar earns Hangover in Azzar (#16755)",
+  "contract": [
+    "Issue #16755: achievement 90067 Hangover in Azzar, 'Drink from the mugs of beer at the bar of the Azzar",
+    "Faire and get utterly drunk.', never counts.",
+    "Achievement_Criteria.dbc 60111 is cast spell 67468 Drunken Vomit, once. The server counts that criterion",
+    "type only when it has achievement_criteria_data. The client data names no place for it; the achievement",
+    "text does, and the bar stands in Glorious Azzar Faire (area 10081).",
+    "A mug (gameobject 2300146) casts 46876, which adds 20 drunkenness. A drink that leaves the player at 100",
+    "casts 67468 with a 25% chance. A vomit in Stormwind must not count; one at the reporter's spot in the bar",
+    "must grant the achievement.",
+    "The fifth drink is the first that can roll, so 50 drinks miss the first vomit with a chance of 0.75^46 =",
+    "0.00018%. The player is still drunk for the second, which 50 drinks miss with 0.75^50 = 0.00006%."
+  ],
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8816.5,
+    "y": 627.0,
+    "z": 94.1,
+    "o": 3.8
+  },
+  "players": [
+    {
+      "id": "drinker",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 1000 },
+    { "action": "learn", "label": "Fixture: the mug's drink spell", "actor": "drinker", "spell": 46876 },
+    { "action": "cast_until_aura", "label": "Drink in Stormwind until sick", "actor": "drinker", "spell": 46876,
+      "aura": 67468, "every_ms": 2500, "max_casts": 50 },
+    { "action": "assert", "label": "SETUP: Drunken Vomit was cast in Stormwind", "actor": "drinker",
+      "metric": "aura", "spell": 67468, "equals": 1 },
+    { "action": "assert", "label": "CONTROL: getting drunk outside the Azzar Faire does not count",
+      "actor": "drinker", "metric": "has_achievement", "achievement": 90067, "equals": 0 },
+    { "action": "wait", "label": "Let the first vomit end", "ms": 5000 },
+    { "action": "teleport", "label": "Go to the reporter's spot in the bar", "actor": "drinker", "map": 909,
+      "x": -1745.07, "y": -12042.9, "z": 79.705 },
+    { "action": "assert", "label": "SETUP: arrived in Glorious Azzar Faire", "actor": "drinker",
+      "metric": "area_id", "equals": 10081, "within_ms": 15000 },
+    { "action": "assert", "label": "SETUP: the first vomit is over", "actor": "drinker", "metric": "aura",
+      "spell": 67468, "equals": 0 },
+    { "action": "cast_until_aura", "label": "Drink in the bar until sick", "actor": "drinker", "spell": 46876,
+      "aura": 67468, "every_ms": 2500, "max_casts": 50 },
+    { "action": "assert", "label": "SETUP: Drunken Vomit was cast in the bar", "actor": "drinker",
+      "metric": "aura", "spell": 67468, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: getting utterly drunk in the bar earns Hangover in Azzar",
+      "actor": "drinker", "metric": "has_achievement", "achievement": 90067, "equals": 1, "within_ms": 2000 }
+  ]
+}
