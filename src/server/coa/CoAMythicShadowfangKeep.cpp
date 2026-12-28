@@ -946,10 +946,18 @@ public:
         Unit* credit = caster ? caster->GetCharmerOrOwnerOrSelf() : nullptr;
         if (!boss || !credit || !credit->IsPlayer())
             return;
-        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
-        auto it = Bosses.find(KeyOf(boss));
-        if (it != Bosses.end() && Interrupt(boss, it->second))
-            boss->TextEmote(credit->GetName() + " interrupts " + boss->GetName() + "!", credit, false);
+        {
+            std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
+            auto it = Bosses.find(KeyOf(boss));
+            if (it == Bosses.end() || !Interrupt(boss, it->second))
+                return;
+        }
+
+        boss->TextEmote(credit->GetName() + " interrupts " + boss->GetName() + "!", credit, false);
+        auto const& targets = *spell->GetUniqueTargetInfo();
+        auto const hit = std::ranges::find(targets, boss->GetGUID(), &TargetInfo::targetGUID);
+        if (hit == targets.end() || !hit->interruptedNativeCast)
+            sScriptMgr->OnSpellSuccessfulInterrupt(spell, boss);
     }
 };
 

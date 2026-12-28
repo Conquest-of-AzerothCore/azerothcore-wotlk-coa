@@ -1,9 +1,10 @@
 {
   "schema": 1,
-  "name": "Shadowfang Keep (Mythic): Odo's Piercing Screech can be kicked",
+  "name": "Shadowfang Keep (Mythic): interrupting Odo's Piercing Screech grants Venomancy Expert",
   "contract": [
     "Odo's scripted one second Piercing Screech showed a kickable cast bar, but nothing could stop it.",
-    "A Counterspell during the cast now stops it. The next Screech, 20 seconds later and not kicked, still hits.",
+    "Nullifying Toxin stops the scripted cast and triggers Venomancy Expert once without a native cast to interrupt.",
+    "The next Screech, 20 seconds later and not kicked, still hits.",
     "Needs CoA.Mythic.ExtraAbilities.Enable = 1 (environment AC_CO_A_MYTHIC_EXTRA_ABILITIES_ENABLE=1)."
   ],
   "timeout_ms": 120000,
@@ -22,9 +23,9 @@
       "allow_regeneration": false
     },
     {
-      "id": "mage",
+      "id": "venomancer",
       "race": 1,
-      "class": 8,
+      "class": 29,
       "level": 60,
       "spell_hit_rating": 10000,
       "allow_regeneration": false
@@ -43,14 +44,14 @@
     },
     {
       "action": "set_health",
-      "actor": "mage",
+      "actor": "venomancer",
       "value": 5000000,
       "maximum": 5000000
     },
     {
       "action": "group",
       "actor": "tank",
-      "target": "mage"
+      "target": "venomancer"
     },
     {
       "action": "ascension_dungeon_difficulty_packet",
@@ -68,7 +69,7 @@
     },
     {
       "action": "set_phase",
-      "actor": "mage",
+      "actor": "venomancer",
       "value": 1
     },
     {
@@ -82,7 +83,7 @@
     },
     {
       "action": "teleport",
-      "actor": "mage",
+      "actor": "venomancer",
       "map": 33,
       "x": -236.7,
       "y": 2141.0,
@@ -100,7 +101,7 @@
     },
     {
       "action": "set_phase",
-      "actor": "mage",
+      "actor": "venomancer",
       "value": 1
     },
     {
@@ -113,16 +114,48 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: mage is in Mythic Shadowfang Keep",
-      "actor": "mage",
+      "label": "CONTROL: venomancer is in Mythic Shadowfang Keep",
+      "actor": "venomancer",
       "metric": "map_difficulty",
       "equals": 2,
       "within_ms": 15000
     },
     {
       "action": "learn",
-      "actor": "mage",
-      "spell": 2139
+      "actor": "venomancer",
+      "spell": 805096
+    },
+    {
+      "action": "learn",
+      "actor": "venomancer",
+      "spell": 706027
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Venomancy Expert is active",
+      "actor": "venomancer",
+      "metric": "aura",
+      "spell": 706027,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "venomancer",
+      "spell": 803183,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "venomancer",
+      "power": 1,
+      "value": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "venomancer",
+      "spell": 803184,
+      "stacks": 1
     },
     {
       "action": "bind_nearby",
@@ -134,38 +167,45 @@
     {
       "action": "creature_attack",
       "actor": "odo",
-      "target": "mage"
+      "target": "venomancer"
     },
     {
       "action": "assert",
-      "label": "CONTROL: odo fights the mage",
+      "label": "CONTROL: odo fights the venomancer",
       "actor": "odo",
       "metric": "victim",
-      "target": "mage",
+      "target": "venomancer",
       "equals": 1,
       "within_ms": 5000
     },
     {
       "action": "assert",
       "label": "SETUP: the Screech cast starts",
-      "actor": "mage",
+      "actor": "venomancer",
       "metric": "spell_start_unit_target",
       "spell": 16576,
       "equals": 0,
       "within_ms": 15000
     },
     {
+      "action": "assert",
+      "label": "CONTROL: Odo has no native cast during the scripted Screech",
+      "actor": "odo",
+      "metric": "casting",
+      "equals": 0
+    },
+    {
       "action": "cast",
-      "actor": "mage",
-      "spell": 2139,
+      "actor": "venomancer",
+      "spell": 805096,
       "target": "odo"
     },
     {
       "action": "assert",
-      "label": "SETUP: Counterspell went off",
-      "actor": "mage",
+      "label": "SETUP: Nullifying Toxin went off",
+      "actor": "venomancer",
       "metric": "spell_cast_count",
-      "spell": 2139,
+      "spell": 805096,
       "min": 1,
       "within_ms": 300
     },
@@ -182,6 +222,23 @@
       "metric": "spell_damage_count",
       "spell": 16576,
       "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the scripted interrupt triggers Venomancy Expert once",
+      "actor": "venomancer",
+      "metric": "spell_cast_count",
+      "spell": 707393,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Venomancy Expert grants 150 internal Rage",
+      "actor": "venomancer",
+      "metric": "spell_energize_total",
+      "spell": 707393,
+      "power": 1,
+      "equals": 150
     },
     {
       "action": "assert",

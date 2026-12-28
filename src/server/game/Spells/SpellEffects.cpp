@@ -4892,7 +4892,17 @@ void Spell::EffectInterruptCast(SpellEffIndex effIndex)
         }
     }
     if (interrupted)
+    {
+        for (TargetInfo& target : m_UniqueTargetInfo)
+        {
+            if (target.targetGUID != unitTarget->GetGUID())
+                continue;
+
+            target.interruptedNativeCast = true;
+            break;
+        }
         sScriptMgr->OnSpellSuccessfulInterrupt(this, unitTarget);
+    }
 }
 
 void Spell::EffectSummonObjectWild(SpellEffIndex effIndex)
