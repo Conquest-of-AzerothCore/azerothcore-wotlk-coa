@@ -664,15 +664,15 @@ RatedSoloArena.Title.Duelist = 2300
 RatedSoloArena.Title.Gladiator = 2600
 
 #    Ascension.PvPVendors.ReleaseStage
-#        Description: The newest PvP Season 1 vendor phase the realm has released, 0-2. Each phase's
-#                     vendors stand in Champion's Hall and the Hall of Legends only once it is released,
-#                     and earlier phases stay. Changes apply on .reload config.
-#                     0 - No Season 1 PvP vendors
-#                     1 - Phase 1: Lieutenant Thorne 48051/48052, Quartermaster Hadwin, Captain Korgash
-#                         49050/49051 and Warbringer Krogash (Corporal's, Grunt's, Challenger's,
-#                         Sergeant's and Captain's)
-#                     2 - Phase 2 as well: Lieutenant Thorne 48053, Captain Korgash 49053 and both
-#                         Vik "Angry" Smalls (CoA PvP Gear, Legionnaire's, Centurion's and the Legacy lists)
+#        Description: The newest PvP Season 1 vendor phase the realm has released, 0-5. Lieutenant Thorne
+#                     (Champion's Hall) and Captain Korgash (Hall of Legends) are always there, and their
+#                     vendor categories open as the phases are released. Earlier phases stay open.
+#                     Changes apply on .reload config.
+#                     0 - PvP Rewards and the Pre-Tier gear (Corporal's, Grunt's) only
+#                     1 - Phase 1 as well: Tier 1 gear (Sergeant's, Captain's) and accessories
+#                     2 - Phase 2 as well: Tier 2 (CoA PvP Gear), Legacy gear and both Vik "Angry" Smalls
+#                     3-5 - Phases 3 to 5 as well: vendors and categories tied to the game events 199,
+#                           200 and 221. None use them yet
 #        Default:     1
 
 Ascension.PvPVendors.ReleaseStage = 1
