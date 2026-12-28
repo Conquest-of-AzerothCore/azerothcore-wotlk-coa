@@ -1,0 +1,541 @@
+{
+  "schema": 1,
+  "name": "Six more hiding places",
+  "contract": "An Alliance visitor takes the central errand directly, opens the six alternative tablets and comes back with the collection still incomplete after a login.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 4656.98,
+    "y": -7059.57,
+    "z": 104.145,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 55
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "p",
+      "guid": 12840011
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85003 from 916188",
+      "quest": 85003,
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85003 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85003
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4372.0,
+      "y": -7182.0,
+      "z": 118.661,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85005 from 916183",
+      "quest": 85005,
+      "entry": 916183
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85005 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85005
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4358.12,
+      "y": -7168.63,
+      "z": 118.153,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 1000024",
+      "entry": 1000024,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 1000024
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 1000024 with 3365",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 3365
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 916002
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 916002",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 916002
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4344.56,
+      "y": -7107.28,
+      "z": 126.866,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 6379,
+      "kill": true,
+      "radius": 20
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 1000024",
+      "entry": 1000024,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 1000024
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 1000024 with 3365",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 3365
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 916002
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 2 of item 916002",
+      "metric": "item_count",
+      "equals": 2,
+      "within_ms": 2500,
+      "item": 916002
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4349.49,
+      "y": -7033.51,
+      "z": 131.008,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8766,
+      "kill": true,
+      "radius": 24
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 1000024",
+      "entry": 1000024,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 1000024
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 1000024 with 3365",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 3365
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 916002
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 3 of item 916002",
+      "metric": "item_count",
+      "equals": 3,
+      "within_ms": 2500,
+      "item": 916002
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4549.26,
+      "y": -7035.71,
+      "z": 107.045,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 1000024",
+      "entry": 1000024,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 1000024
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 1000024 with 3365",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 3365
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 916002
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 4 of item 916002",
+      "metric": "item_count",
+      "equals": 4,
+      "within_ms": 2500,
+      "item": 916002
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4566.87,
+      "y": -7062.7,
+      "z": 104.124,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 1000024",
+      "entry": 1000024,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 1000024
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 1000024 with 3365",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 3365
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 916002
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 5 of item 916002",
+      "metric": "item_count",
+      "equals": 5,
+      "within_ms": 2500,
+      "item": 916002
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4574.24,
+      "y": -7073.84,
+      "z": 103.926,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 1000024",
+      "entry": 1000024,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 1000024
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 1000024 with 3365",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 3365
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 916002
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 6 of item 916002",
+      "metric": "item_count",
+      "equals": 6,
+      "within_ms": 2500,
+      "item": 916002
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85005 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85005
+    },
+    {
+      "action": "relog",
+      "actor": "p"
+    },
+    {
+      "action": "wait",
+      "ms": 1250
+    },
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "wait",
+      "ms": 1350
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85003 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85003
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85005 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85005
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 6 of item 916002",
+      "metric": "item_count",
+      "equals": 6,
+      "within_ms": 2500,
+      "item": 916002
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85003, objective 2 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4800,
+      "quest": 85003,
+      "index": 2
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Flames of the Firelord does not clip a longer active Eruption",
+  "contract": [
+    "Flames of the Firelord (538441) grants a 5 s Eruption (800103) on periodic damage procs.",
+    "Previously case 538441 unconditionally overwrote Eruption duration to 5000 ms, clipping a manual 15 s Eruption.",
+    "Arm 1 (manual): casts Eruption 800103 (15 s) then Blaze 572160 with +2000% proc chance mutant on 538441; Eruption keeps > 11000 ms remaining and is still active 6 s later.",
+    "Arm 2 (proc_only): triggers 538441 with no Eruption active; granted Eruption lasts ~5000 ms and expires by 6 s later."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "manual",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "proc_only",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "manual_dummy",
+      "owner": "manual",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 5
+    },
+    {
+      "id": "proc_dummy",
+      "owner": "proc_only",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 5
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "manual",
+      "spell": 538441
+    },
+    {
+      "action": "learn",
+      "actor": "manual",
+      "spell": 800103
+    },
+    {
+      "action": "learn",
+      "actor": "manual",
+      "spell": 572160
+    },
+    {
+      "action": "learn",
+      "actor": "proc_only",
+      "spell": 538441
+    },
+    {
+      "action": "learn",
+      "actor": "proc_only",
+      "spell": 800103
+    },
+    {
+      "action": "learn",
+      "actor": "proc_only",
+      "spell": 572160
+    },
+    {
+      "action": "spell_mod_mutant",
+      "label": "Force Flames of the Firelord proc on Blaze tick",
+      "actor": "manual",
+      "spell": 538441,
+      "op": 18,
+      "percent": 2000
+    },
+    {
+      "action": "spell_mod_mutant",
+      "label": "Force Flames of the Firelord proc on Blaze tick",
+      "actor": "proc_only",
+      "spell": 538441,
+      "op": 18,
+      "percent": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "manual",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "proc_only",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "cast",
+      "label": "Arm 1: cast manual 15 s Eruption",
+      "actor": "manual",
+      "spell": 800103
+    },
+    {
+      "action": "assert",
+      "label": "SETUP Arm 1: manual Eruption starts at ~15 s",
+      "actor": "manual",
+      "metric": "aura_duration_ms",
+      "spell": 800103,
+      "min": 13500,
+      "max": 15000,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let global cooldown expire",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Arm 1: cast Blaze to force a Flames of the Firelord proc",
+      "actor": "manual",
+      "spell": 572160,
+      "target": "manual_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "Arm 2: cast Blaze with no active Eruption",
+      "actor": "proc_only",
+      "spell": 572160,
+      "target": "proc_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP Arm 2: Flames of the Firelord grants Eruption",
+      "actor": "proc_only",
+      "metric": "aura",
+      "spell": 800103,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Arm 2: proc-only Eruption lasts ~5 s",
+      "actor": "proc_only",
+      "metric": "aura_duration_ms",
+      "spell": 800103,
+      "min": 3500,
+      "max": 5000
+    },
+    {
+      "action": "unlearn",
+      "label": "Arm 2: prevent subsequent Blaze ticks from re-proccing Eruption during expiry wait",
+      "actor": "proc_only",
+      "spell": 538441
+    },
+    {
+      "action": "assert",
+      "label": "Arm 1: Blaze tick occurred and proc did not clip manual Eruption",
+      "actor": "manual",
+      "metric": "spell_damage_count",
+      "spell": 572160,
+      "target": "manual_dummy",
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Arm 1: Flames of the Firelord triggered Eruption cast (manual + proc = 2)",
+      "actor": "manual",
+      "metric": "spell_cast_count",
+      "spell": 800103,
+      "equals": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "unlearn",
+      "label": "Arm 1: prevent subsequent Blaze ticks from re-proccing Eruption during 6 s wait",
+      "actor": "manual",
+      "spell": 538441
+    },
+    {
+      "action": "assert",
+      "label": "Arm 1: manual Eruption keeps > 11 s remaining after 5 s proc",
+      "actor": "manual",
+      "metric": "aura_duration_ms",
+      "spell": 800103,
+      "min": 11000,
+      "max": 15000
+    },
+    {
+      "action": "wait",
+      "label": "Wait past 5 s proc duration",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Arm 1: manual Eruption is still active after 6 s",
+      "actor": "manual",
+      "metric": "aura",
+      "spell": 800103,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Arm 2: proc-only Eruption expired after 6 s",
+      "actor": "proc_only",
+      "metric": "aura",
+      "spell": 800103,
+      "equals": 0
+    }
+  ]
+}

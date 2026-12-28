@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "name": "Fleetwind checks a young runner",
+  "contract": "Check the minimum level copied from the CoA quest cache and a crossing before acceptance.",
+  "timeout_ms": 150000,
+  "location": {
+    "map": 1,
+    "x": 4133.294,
+    "y": -968.471,
+    "z": 277.781,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 47
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Younger visitors can still see Fleetwind",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 1800,
+      "entry": 764717
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 775155 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 775155
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4248.019,
+      "y": -874.386,
+      "z": 284.566,
+      "o": 0.715585
+    },
+    {
+      "action": "wait",
+      "ms": 900
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crossing without a race is ignored",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 1500,
+      "quest": 775155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No permanent finish banner",
+      "metric": "nearby_creature_count",
+      "equals": 0,
+      "within_ms": 2200,
+      "entry": 765131
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4133.294,
+      "y": -968.471,
+      "z": 277.781,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "set_level",
+      "actor": "p",
+      "value": 48
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 775155 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 775155
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "entry": 764717,
+      "quest": 775155,
+      "label": "Accept the sprint at the roadside"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Personal race is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 1500,
+      "quest": 775155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The race is visible in the native log and starts with no credit",
+      "metric": "quest_log_client_count",
+      "equals": 0,
+      "within_ms": 1800,
+      "quest": 775155,
+      "index": 0
+    },
+    {
+      "action": "quest_abandon",
+      "actor": "p",
+      "quest": 775155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The first eligible level can accept and abandon",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 1500,
+      "quest": 775155
+    }
+  ]
+}

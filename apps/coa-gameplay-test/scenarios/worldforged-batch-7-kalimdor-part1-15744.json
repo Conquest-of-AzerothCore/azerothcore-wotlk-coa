@@ -110,10 +110,10 @@
     { "action": "assert", "label": "#14475: Cursed Fire Scar Pendant offers loot", "actor": "p", "metric": "loot_count", "min": 1, "within_ms": 3000 },
     { "action": "close_loot", "actor": "p" },
 
-    { "action": "teleport", "actor": "p", "map": 1, "x": -1968.5, "y": 1264.5, "z": 91.854, "o": 0 },
+    { "action": "teleport", "actor": "p", "map": 1, "x": -1965.129, "y": 1273.54, "z": 93.236, "o": 0 },
     { "action": "wait", "ms": 2500 },
     { "action": "assert", "label": "#14349: Crown of the Great Khan (254296) is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 254296, "equals": 1 },
-    { "action": "assert", "label": "#14349: Crown of the Great Khan stands at z 91.554", "actor": "p", "metric": "spawn_distance", "guid": 6941591, "spawn_type": "gameobject", "x": -1969.3, "y": 1264.5, "z": 91.554, "max": 0.2 },
+    { "action": "assert", "label": "#14349: Crown of the Great Khan stands at its Desolace batch spot", "actor": "p", "metric": "spawn_distance", "guid": 6941591, "spawn_type": "gameobject", "x": -1965.929, "y": 1273.54, "z": 92.936, "max": 0.2 },
     { "action": "assert", "label": "#14349: Crown of the Great Khan rests on terrain", "actor": "p", "metric": "spawn_ground_gap", "guid": 6941591, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
     { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
     { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 254296 },

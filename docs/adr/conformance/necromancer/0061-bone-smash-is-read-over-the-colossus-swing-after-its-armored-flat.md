@@ -1,6 +1,6 @@
 # 0061. Bone Smash is read over the Colossus swing after its armored flat
 
-- Status: accepted
+- Status: accepted (amended by [0086](0086-bone-smash-target-split-and-colossus-scaling.md))
 - Date: 2026-11-13
 
 ## Context
@@ -26,3 +26,4 @@ plus reads about 0.87. The `effect_value` read stays on the claim as a readback.
 - A creature-level scaled plus (the open question Q1 of the design) would read above 1.0; the uncounted pilot
   20261113-205010 read 0.981 (raw), inside the band and below 1.0: the plus does not read larger than 100.
 - The cone breadth ("all enemies in front of it") is not measured by a second dummy; the claim's reason says so.
+- Amended by [Necromancer ADR 0086](0086-bone-smash-target-split-and-colossus-scaling.md) (2026-12-19): `Command: Bone Smash` (`505229`) applies `(1 + 1 / N)` target-count scaling (`10 / N` soft cap above 10 targets), so on a single dummy (`N = 1`) `weapon_plus` expects `2.0` with `strike_flat: 200`.

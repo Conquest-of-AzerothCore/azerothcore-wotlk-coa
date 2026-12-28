@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "name": "Camp Blackwood, Krazzle welcomes visitors",
+  "contract": "Two people enter the office together and hear the first delayed line without using gossip. Opening both menus and returning early are quiet. A new arrival after the shared cooldown can trigger a second greeting.",
+  "timeout_ms": 193000,
+  "location": {
+    "map": 0,
+    "x": -2857.1,
+    "y": -2366.2,
+    "z": 37.349,
+    "o": 4.7
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 30
+    },
+    {
+      "id": "w",
+      "race": 8,
+      "class": 1,
+      "level": 30
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "w",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "actor": "p",
+      "target": "w"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Krazzle is present inside the camp",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "entry": 764586,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "metric": "monster_chat_count",
+      "save_as": "basep"
+    },
+    {
+      "action": "snapshot",
+      "actor": "w",
+      "metric": "monster_chat_count",
+      "save_as": "basew"
+    },
+    {
+      "action": "wait",
+      "ms": 8200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The doorway is outside greeting range",
+      "metric": "monster_chat_count",
+      "equals": 0,
+      "relative_to": "basep",
+      "within_ms": 900
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "label": "The second visitor also hears no greeting at the doorway",
+      "metric": "monster_chat_count",
+      "equals": 0,
+      "relative_to": "basew",
+      "within_ms": 900
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2857,
+      "y": -2377.6,
+      "z": 37.325,
+      "o": 4.7
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -2856.9,
+      "y": -2376.5,
+      "z": 37.325,
+      "o": 4.7
+    },
+    {
+      "action": "wait",
+      "ms": 4100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No immediate message as the party approaches",
+      "metric": "monster_chat_count",
+      "equals": 0,
+      "relative_to": "basep",
+      "within_ms": 900
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "label": "No immediate message for the companion",
+      "metric": "monster_chat_count",
+      "equals": 0,
+      "relative_to": "basew",
+      "within_ms": 900
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "One remark reaches the party without opening a menu",
+      "metric": "monster_chat_count",
+      "equals": 1,
+      "relative_to": "basep",
+      "within_ms": 5350
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "label": "Both companions receive the same remark",
+      "metric": "monster_chat_count",
+      "equals": 1,
+      "relative_to": "basew",
+      "within_ms": 1200
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 764586
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Krazzle still offers the Icon to the party leader",
+      "metric": "quest_menu_has",
+      "equals": 1,
+      "quest": 254074,
+      "within_ms": 1500
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "w",
+      "entry": 764586
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "label": "Krazzle still offers the Icon to the second visitor",
+      "metric": "quest_menu_has",
+      "equals": 1,
+      "quest": 254074,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "ms": 7800
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No duplicate line for multiple greetings",
+      "metric": "monster_chat_count",
+      "equals": 1,
+      "relative_to": "basep",
+      "within_ms": 900
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "label": "Opening both menus still leaves one line",
+      "metric": "monster_chat_count",
+      "equals": 1,
+      "relative_to": "basew",
+      "within_ms": 900
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2857.1,
+      "y": -2366.2,
+      "z": 37.349,
+      "o": 4.7
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -2857.1,
+      "y": -2366.2,
+      "z": 37.349,
+      "o": 4.7
+    },
+    {
+      "action": "wait",
+      "ms": 1400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2857,
+      "y": -2377.6,
+      "z": 37.325,
+      "o": 4.7
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -2856.9,
+      "y": -2376.5,
+      "z": 37.325,
+      "o": 4.7
+    },
+    {
+      "action": "wait",
+      "ms": 8100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "An early return does not reset the shared cooldown",
+      "metric": "monster_chat_count",
+      "equals": 1,
+      "relative_to": "basep",
+      "within_ms": 900
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "label": "The cooldown also protects the companion",
+      "metric": "monster_chat_count",
+      "equals": 1,
+      "relative_to": "basew",
+      "within_ms": 900
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2857.1,
+      "y": -2366.2,
+      "z": 37.349,
+      "o": 4.7
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -2857.1,
+      "y": -2366.2,
+      "z": 37.349,
+      "o": 4.7
+    },
+    {
+      "action": "wait",
+      "ms": 113000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No automatic repeat when the room is empty",
+      "metric": "monster_chat_count",
+      "equals": 1,
+      "relative_to": "basep",
+      "within_ms": 900
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -2856.9,
+      "y": -2376.5,
+      "z": 37.325,
+      "o": 4.7
+    },
+    {
+      "action": "wait",
+      "ms": 4150
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "label": "The second arrival also has a delay",
+      "metric": "monster_chat_count",
+      "equals": 1,
+      "relative_to": "basew",
+      "within_ms": 900
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "label": "A fresh visit can hear the line after the cooldown",
+      "metric": "monster_chat_count",
+      "equals": 2,
+      "relative_to": "basew",
+      "within_ms": 5250
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "A bystander in normal speaking range hears the second line too",
+      "metric": "monster_chat_count",
+      "equals": 2,
+      "relative_to": "basep",
+      "within_ms": 900
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The quest stays unaccepted",
+      "metric": "quest_status",
+      "equals": 0,
+      "quest": 254074
+    }
+  ]
+}

@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "a12d16a4cd4c6e7548174a552f5745ed89ed20bdce6fc924bf44898415e41836",
+        "manifest.json": "178dde135dc1a3ace57c0f3498ab144a46f7811fb73e54a3879c2dad629f991f",
         "scenarios/conformance-tinker-behaviour-300636-metric-delta-heavy-bomb.json": "d58178f5b897004031c98b43294b3057e4173edf6decac937a4630608ab76ccd",
         "scenarios/conformance-tinker-behaviour-300636-metric-delta-heavy-slow-lasts.json": "c6fe89a7e821db5d4a3dab30c09691b1b81ed373bbde49fbfbb85cd263e58ca1",
         "scenarios/conformance-tinker-behaviour-300636-metric-delta-heavy-slow-speed.json": "b69802feda0a5a600606c456bde6290198a91b2714fb22ae29f7e0a9cd9bf035",
@@ -996,7 +996,7 @@
         "scenarios/conformance-tinker-behaviour-681482-hit-ratio-sticky-explosion-part-2.json": "55282fe4e452789ee976e202f35a657d10b893e6c10ca3e305fdc3d5150b4ec4",
         "scenarios/conformance-tinker-behaviour-704107-metric-delta-concussion.json": "99d10708f808960aa28703775862e72f1d78cea2d1dd9ad155ab346bdf7fd24b",
         "scenarios/conformance-tinker-behaviour-704111-metric-delta-rap-int.json": "567975703776f90f6acce0f8eefdae9c40691fbd7eac83956a0387ef740b137c",
-        "scenarios/conformance-tinker-behaviour-704449-metric-delta-mark-amount.json": "2cd4e3b518e42331c4c9d8a2fc101996fe95fc20c6a51273f2d7fce5bfb4e549",
+        "scenarios/conformance-tinker-behaviour-704449-metric-delta-mark-amount.json": "0272274d5a42a6c294e54bb8873296035328fc1909688feba1e98e954a6df823",
         "scenarios/conformance-tinker-behaviour-704449-metric-delta-mark-consumed-control.json": "b54774e51742f4ad01b2ef6ce2dfa575c4d5d15f333f56c6e1c2a245033de36d",
         "scenarios/conformance-tinker-behaviour-704449-metric-delta-mark-consumed.json": "81f29f3d8c0d3f70428fa24e1ffa794346ba658c67d2089fc7f414d04930105e",
         "scenarios/conformance-tinker-behaviour-704449-metric-delta-mark-gone.json": "76148645ee418d144c1f167e978c2615fa4954154648ef54a59e4f7f590c1396",

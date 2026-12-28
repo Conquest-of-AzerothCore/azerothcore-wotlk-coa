@@ -135,10 +135,10 @@ class pyromancer_spells : public AllSpellScript
         Snapshot(player, spell);
         if (info->Id == 802119)
             State(player).invoking = true;
-        if ((info->Id == 503864 || info->Id == 504751) && State(player).aspectRemaining)
+        if ((info->Id == 503864 || info->Id == 504751) && State(player).aspectChain)
         {
-            spell->SetScriptValue(504750, State(player).aspectRemaining);
-            State(player).aspectRemaining = 0;
+            spell->SetScriptValue(504750, State(player).aspectChain);
+            State(player).aspectChain = 0;
         }
         if (info->Id == 680369 && !spell->IsTriggered())
         {
@@ -153,6 +153,11 @@ class pyromancer_spells : public AllSpellScript
         SpellInfo const* info = spell->GetSpellInfo();
         if (!player || !target)
             return;
+        if (spell->GetCaster() == player && Named(info, 803950) && info->DmgClass == SPELL_DAMAGE_CLASS_MAGIC &&
+            info->GetSchoolMask() == SPELL_SCHOOL_MASK_NORMAL && info->IsCritCapable() &&
+            !info->HasAttribute(SPELL_ATTR2_CANT_CRIT))
+            chance += player->SpellDoneCritChance(target, info, SPELL_SCHOOL_MASK_FIRE, BASE_ATTACK, false) -
+                      player->SpellDoneCritChance(target, info, info->GetSchoolMask(), BASE_ATTACK, false);
         if (spell->GetScriptValue(802168))
             chance = 100;
         if (Any(info, {803950, 800806}) && player->HasAura(706877) && Burning(player, target))
@@ -253,12 +258,32 @@ class pyromancer_spells : public AllSpellScript
     {
         Player* player = Owner(spell->GetCaster());
         SpellInfo const* info = spell->GetSpellInfo();
-        if (!player || !target || miss != SPELL_MISS_NONE || info->SpellFamilyName != 30)
+        if (!player || !target || info->SpellFamilyName != 30)
             return;
         uint32 id = info->Id;
         if (id == 503864 || id == 504751)
         {
-            if (damage)
+            uint64 const chainId = spell->GetScriptValue(504750);
+            uint8 fired = 0;
+            if (chainId)
+            {
+                auto& pools = State(player).aspectPools;
+                auto it = pools.find(chainId);
+                if (it != pools.end())
+                {
+                    if (it->second.inFlight)
+                        --it->second.inFlight;
+                    if (miss == SPELL_MISS_NONE && CalculatePct(damage, Amount(504750)) && target->IsAlive())
+                        for (uint8 i = 0; i < it->second.remaining; ++i)
+                            if (Chance(player, 504750))
+                                ++fired;
+                    it->second.remaining -= fired;
+                    it->second.inFlight += fired;
+                    if (!it->second.remaining || !it->second.inFlight)
+                        pools.erase(it);
+                }
+            }
+            if (miss == SPELL_MISS_NONE && damage)
             {
                 bool const old = State(player).event;
                 State(player).event = true;
@@ -266,13 +291,21 @@ class pyromancer_spells : public AllSpellScript
                     Copy(player, player, 707595, CalculatePct(damage, Amount(707479)));
                 if (Chance(player, 520770))
                     Cast(player, player, 520927);
-                if (uint64 const remaining = spell->GetScriptValue(504750);
-                    remaining && target->IsAlive() && Chance(player, 504750))
-                    AspectChain(player, target, id, damage, uint32(remaining - 1));
+                for (uint8 i = 0; i < fired; ++i)
+                {
+                    if (!target->IsAlive())
+                    {
+                        State(player).aspectPools.erase(chainId);
+                        break;
+                    }
+                    AspectCopy(player, target, id, damage, chainId);
+                }
                 State(player).event = old;
             }
             return;
         }
+        if (miss != SPELL_MISS_NONE)
+            return;
         if (Derived(info))
             return;
         if (id == 804076)
@@ -545,12 +578,12 @@ class spell_ascension_pyromancer_ability : public SpellScript
                 if (aura->GetCasterGUID() == player->GetGUID() && auraInfo->SpellFamilyName == 30 &&
                     auraInfo->HasAura(SPELL_AURA_PERIODIC_DAMAGE))
                 {
-                    uint64 remaining = Remaining(aura);
-                    if (remaining && (auraInfo->AscensionInheritsResolvedAmount ||
+                    uint64 full = FullDamage(aura);
+                    if (full && (auraInfo->AscensionInheritsResolvedAmount ||
                         (auraInfo->AscensionBattlegroundCatchUpSkip & BG_CATCH_UP_SKIP_DAMAGE) != 0))
-                        remaining = uint64(std::max<long long>(0, std::llround(double(remaining) *
+                        full = uint64(std::max<long long>(0, std::llround(double(full) *
                             double(AscensionBattlegroundCombat::UnscaledFactor(player, target, pyroclasm, false)))));
-                    total += remaining;
+                    total += full;
                     consumed.push_back(aura->GetId());
                 }
             }
@@ -581,15 +614,8 @@ class spell_ascension_pyromancer_pillar_of_flame : public SpellScript
 {
     PrepareSpellScript(spell_ascension_pyromancer_pillar_of_flame);
 
-    void FilterPrimaryTarget(std::list<WorldObject*>& targets)
-    {
-        if (Unit* victim = GetExplTargetUnit())
-            targets.remove(victim);
-    }
-
     void Register() override
     {
-        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_ascension_pyromancer_pillar_of_flame::FilterPrimaryTarget, EFFECT_1, TARGET_UNIT_DEST_AREA_ENEMY);
     }
 };
 }

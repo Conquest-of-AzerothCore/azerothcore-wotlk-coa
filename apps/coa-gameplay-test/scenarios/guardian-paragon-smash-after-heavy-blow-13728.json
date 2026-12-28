@@ -12,10 +12,7 @@
     "stacks to trigger 707138 and replaces 503126 with 802629; after waiting 4.5 s so 503126 has 5000-6000 ms",
     "cooldown remaining (negative control), Paragon Smash 802629 must cast cleanly, damage both nearby enemies,",
     "consume 707138, leave Heavy Blow's own remaining cooldown untouched (3000-6000 ms; owner ruling G2 of",
-    "2026-12-13 removed the shared cooldown, #8708) and return the replacement to 503126.",
-    "Pre-existing on main: Synchronize() removes",
-    "802629 via Player::removeSpell(..., true) once 707138 is consumed, which strips triggered aura 803432 on the",
-    "next update; that behavior is unrelated to #13728 and is not asserted here."
+    "2026-12-13 removed the shared cooldown, #8708) and return the replacement to 503126."
   ],
   "timeout_ms": 90000,
   "players": [

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "name": "Runemaster live parity: Firebrand and Unleashed Flame Glyph periodic ticks crit while Overloaded Flame Glyph does not",
+  "contract": [
+    "Runemaster ADR 0015 (Ascension Aug 2026 Patch M logs):",
+    "1) Weapon Engraving: Fire (653210) periodic detonation ticks critically strike (live: 16.7% across all specs),",
+    "and Explosive Runes (521219) raises its actual critical tick damage (bonus term +10%, ~1.033x over base crit).",
+    "2) Unleashed Flame Glyph (520097) periodic ticks critically strike (live: 27.4% periodic vs 26.5% direct).",
+    "3) Negative control Overloaded Flame Glyph (520107) periodic ticks never critically strike (live: 0 / 4,474)."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0 },
+  "players": [
+    { "id": "rm", "race": 1, "class": 32, "level": 60, "spell_hit_rating": 10000, "spell_crit_rating": 100000 },
+    { "id": "er", "race": 1, "class": 32, "level": 60, "spell_hit_rating": 10000, "spell_crit_rating": 100000 }
+  ],
+  "creatures": [
+    { "id": "d_rm", "owner": "rm", "entry": 36, "level": 60, "health": 5000000, "distance": 3, "stationary": true },
+    { "id": "d_er", "owner": "er", "entry": 36, "level": 60, "health": 5000000, "distance": 3, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawns settle", "ms": 3000 },
+    { "action": "set_aura", "actor": "rm", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "er", "spell": 823764, "stacks": 1 },
+    { "action": "learn", "actor": "rm", "spell": 1180 },
+    { "action": "learn", "actor": "er", "spell": 1180 },
+    { "action": "add_item", "actor": "rm", "item": 2092 },
+    { "action": "equip", "actor": "rm", "item": 2092, "slot": 15 },
+    { "action": "add_item", "actor": "er", "item": 2092 },
+    { "action": "equip", "actor": "er", "item": 2092, "slot": 15 },
+    { "action": "learn", "actor": "rm", "spell": 653210 },
+    { "action": "learn", "actor": "er", "spell": 653210 },
+    { "action": "learn", "actor": "er", "spell": 521219 },
+    { "action": "learn", "actor": "rm", "spell": 520097 },
+    { "action": "learn", "actor": "rm", "spell": 520107 },
+    { "action": "wait", "ms": 1000 },
+
+    { "action": "set_power", "actor": "rm", "power": 0, "value": 1500 },
+    { "action": "set_power", "actor": "er", "power": 0, "value": 1500 },
+    { "action": "cast", "actor": "rm", "spell": 653210, "target": "d_rm" },
+    { "action": "cast", "actor": "er", "spell": 653210, "target": "d_er" },
+    { "action": "assert", "actor": "d_rm", "metric": "aura", "spell": 653210, "caster": "rm", "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "actor": "d_er", "metric": "aura", "spell": 653210, "caster": "er", "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: Firebrand 653210 periodic detonation crits without Explosive Runes", "actor": "rm", "metric": "spell_damage_count", "spell": 653210, "target": "d_rm", "critical": true, "equals": 1, "within_ms": 4000 },
+    { "action": "assert", "label": "DISCRIMINATING: Firebrand 653210 periodic detonation crits with Explosive Runes", "actor": "er", "metric": "spell_damage_count", "spell": 653210, "target": "d_er", "critical": true, "equals": 1, "within_ms": 4000 },
+    { "action": "snapshot", "actor": "rm", "metric": "spell_damage_total", "spell": 653210, "target": "d_rm", "save_as": "fb_base_crit" },
+    { "action": "assert", "label": "DISCRIMINATING: Explosive Runes raises actual Firebrand crit tick damage", "actor": "er", "metric": "spell_damage_total", "spell": 653210, "target": "d_er", "ratio_to": "fb_base_crit", "min": 1.025, "max": 1.042 },
+
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "rm", "power": 0, "value": 1500 },
+    { "action": "cast", "actor": "rm", "spell": 520097, "target": "d_rm" },
+    { "action": "assert", "label": "SETUP: Unleashed Flame Glyph direct hit crits", "actor": "rm", "metric": "spell_damage_count", "spell": 520097, "target": "d_rm", "periodic": false, "critical": true, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: Unleashed Flame Glyph periodic tick crits", "actor": "rm", "metric": "spell_damage_count", "spell": 520097, "target": "d_rm", "periodic": true, "critical": true, "min": 1, "within_ms": 4000 },
+
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "rm", "power": 0, "value": 1500 },
+    { "action": "cast", "actor": "rm", "spell": 520107, "target": "d_rm" },
+    { "action": "assert", "label": "SETUP: Overloaded Flame Glyph ticks periodically", "actor": "rm", "metric": "spell_damage_count", "spell": 520107, "target": "d_rm", "periodic": true, "min": 2, "within_ms": 5000 },
+    { "action": "assert", "label": "NEGATIVE CONTROL: Overloaded Flame Glyph periodic ticks never crit", "actor": "rm", "metric": "spell_damage_count", "spell": 520107, "target": "d_rm", "periodic": true, "critical": true, "equals": 0 }
+  ]
+}

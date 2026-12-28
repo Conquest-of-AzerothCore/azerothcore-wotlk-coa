@@ -1,0 +1,509 @@
+{
+  "schema": 1,
+  "name": "The buttons turn Thermaplugg's bomb machines off, and a reset clears the room (#16628)",
+  "contract": [
+    "Issue #16628: a button turns the machine above it off until Thermaplugg picks it again. With two machines lit all six",
+    "buttons are pressed; the next wave is then one bomb, not three. The six picks after that light every machine, so the",
+    "two turned off earlier are lit again and must drop one bomb per wave like the others. GM mode then ends the fight",
+    "with the player still in the room, so the room keeps updating: he resets, no bomb or body is left and none drops."
+  ],
+  "timeout_ms": 300000,
+  "location": {
+    "map": 90,
+    "x": -549.0,
+    "y": 702.0,
+    "z": -326.5,
+    "o": 0.0,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "encounter_start",
+      "actor": "tank",
+      "boss_entry": 7800,
+      "radius": 100
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "label": "The player walks up to Thermaplugg",
+      "actor": "tank",
+      "map": 90,
+      "x": -534.324,
+      "y": 670.159,
+      "z": -325.185,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The fight begins",
+      "actor": "tank",
+      "entry": 7800,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Thermaplugg fights",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "enter_combat",
+      "source_entry": 7800,
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "ms": 29500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: two machines are lit",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 3
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 90,
+      "x": -550.709,
+      "y": 704.309,
+      "z": -326.5,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "label": "The button under face 142211 is pressed",
+      "actor": "tank",
+      "entry": 142214
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "Face 142211 is off",
+      "actor": "tank",
+      "metric": "nearby_gameobject_state",
+      "entry": 142211,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 90,
+      "x": -516.851,
+      "y": 706.21,
+      "z": -326.5,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "label": "The button under face 142210 is pressed",
+      "actor": "tank",
+      "entry": 142215
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "Face 142210 is off",
+      "actor": "tank",
+      "metric": "nearby_gameobject_state",
+      "entry": 142210,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 90,
+      "x": -494.519,
+      "y": 681.281,
+      "z": -326.5,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "label": "The button under face 142209 is pressed",
+      "actor": "tank",
+      "entry": 142216
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "Face 142209 is off",
+      "actor": "tank",
+      "metric": "nearby_gameobject_state",
+      "entry": 142209,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 90,
+      "x": -499.69,
+      "y": 648.486,
+      "z": -326.5,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "label": "The button under face 142208 is pressed",
+      "actor": "tank",
+      "entry": 142217
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "Face 142208 is off",
+      "actor": "tank",
+      "metric": "nearby_gameobject_state",
+      "entry": 142208,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 90,
+      "x": -528.668,
+      "y": 632.026,
+      "z": -326.5,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "label": "The button under face 142213 is pressed",
+      "actor": "tank",
+      "entry": 142218
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "Face 142213 is off",
+      "actor": "tank",
+      "metric": "nearby_gameobject_state",
+      "entry": 142213,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 90,
+      "x": -559.333,
+      "y": 644.782,
+      "z": -326.5,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "label": "The button under face 142212 is pressed",
+      "actor": "tank",
+      "entry": 142219
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "Face 142212 is off",
+      "actor": "tank",
+      "metric": "nearby_gameobject_state",
+      "entry": 142212,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "label": "Back to the middle",
+      "actor": "tank",
+      "map": 90,
+      "x": -534.324,
+      "y": 670.159,
+      "z": -325.185,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "assert",
+      "label": "Pick 1 after the buttons: 4 bombs in total",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 4,
+      "within_ms": 22000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "No machine drops twice in one wave",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "Pick 2 after the buttons: 6 bombs in total",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 6,
+      "within_ms": 22000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "No machine drops twice in one wave",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 6
+    },
+    {
+      "action": "assert",
+      "label": "Pick 3 after the buttons: 9 bombs in total",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 9,
+      "within_ms": 22000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "No machine drops twice in one wave",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 9
+    },
+    {
+      "action": "assert",
+      "label": "Pick 4 after the buttons: 13 bombs in total",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 13,
+      "within_ms": 22000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "No machine drops twice in one wave",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 13
+    },
+    {
+      "action": "assert",
+      "label": "Pick 5 after the buttons: 18 bombs in total",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 18,
+      "within_ms": 22000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "No machine drops twice in one wave",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 18
+    },
+    {
+      "action": "assert",
+      "label": "Pick 6 after the buttons: 24 bombs in total",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 24,
+      "within_ms": 22000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "No machine drops twice in one wave",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 24
+    },
+    {
+      "action": "command",
+      "label": "The fight ends without a kill",
+      "actor": "tank",
+      "command": ".gm on"
+    },
+    {
+      "action": "assert",
+      "label": "Thermaplugg resets",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "evade",
+      "source_entry": 7800,
+      "min": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "No living Walking Bomb is left",
+      "actor": "tank",
+      "metric": "nearby_creature_count",
+      "entry": 7915,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No body of a Walking Bomb is left",
+      "actor": "tank",
+      "metric": "nearby_creature_count",
+      "entry": 7915,
+      "equals": 0,
+      "dead": true
+    },
+    {
+      "action": "wait",
+      "ms": 25000
+    },
+    {
+      "action": "assert",
+      "label": "The machines drop nothing after the reset",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7915,
+      "equals": 24
+    },
+    {
+      "action": "assert",
+      "label": "No living Walking Bomb is left",
+      "actor": "tank",
+      "metric": "nearby_creature_count",
+      "entry": 7915,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No body of a Walking Bomb is left",
+      "actor": "tank",
+      "metric": "nearby_creature_count",
+      "entry": 7915,
+      "equals": 0,
+      "dead": true
+    }
+  ]
+}

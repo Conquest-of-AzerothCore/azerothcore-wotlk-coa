@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "name": "Goblin Security Screening scans a mounted player at talking distance (#16234)",
+  "contract": [
+    "Issues #16234 and #16319: Synix (371902) never scans a player who accepts Goblin Security Screening (1650202) from the edge of her talking range or from a mount, and the quest stays at 0/1.",
+    "Her Scanner Check 255831 has a 9 s cast, range 0 (SpellRange 1) and hits the caster only (target 1), so it is her own cast; every player within 15 yd on the quest gets the Scanned credit (9997103) when it lands.",
+    "The rider sits on a Brown Horse (458) with 5 yd between his centre and hers, inside the 5.5 yd interaction distance. The quest must complete once the 9 s cast is over."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "rider",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "synix",
+      "owner": "rider",
+      "entry": 371902,
+      "faction": 35,
+      "level": 70,
+      "distance": 5,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the fixture settle",
+      "ms": 1000
+    },
+    {
+      "action": "prepare_quest",
+      "label": "Fixture: the invitation quest is complete",
+      "actor": "rider",
+      "quest": 1650201
+    },
+    {
+      "action": "reward_quest",
+      "label": "Fixture: the invitation quest is rewarded",
+      "actor": "rider",
+      "quest": 1650201
+    },
+    {
+      "action": "learn",
+      "label": "Fixture: a mount",
+      "actor": "rider",
+      "spell": 458
+    },
+    {
+      "action": "set_skill",
+      "label": "Fixture: riding",
+      "actor": "rider",
+      "skill": 762,
+      "value": 75,
+      "maximum": 75
+    },
+    {
+      "action": "cast",
+      "label": "Mount up",
+      "actor": "rider",
+      "spell": 458
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the rider is mounted",
+      "actor": "rider",
+      "metric": "mount_display_id",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "quest_accept",
+      "label": "Take the quest from Synix",
+      "actor": "rider",
+      "quest": 1650202,
+      "entry": 371902
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the quest is in progress and not yet scanned",
+      "actor": "rider",
+      "metric": "quest_objective_count",
+      "quest": 1650202,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the scan lands and credits the rider",
+      "actor": "rider",
+      "metric": "quest_objective_count",
+      "quest": 1650202,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "The quest is complete",
+      "actor": "rider",
+      "metric": "quest_status",
+      "quest": 1650202,
+      "equals": 1,
+      "within_ms": 2000
+    }
+  ]
+}

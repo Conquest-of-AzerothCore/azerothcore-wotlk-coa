@@ -12017,12 +12017,12 @@
         ]
       ],
       "before_expected": 0,
-      "tolerance": 1,
-      "expected": 115,
+      "expected": 193,
+      "tolerance": 2,
       "wait_ms": 15500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Soulrot 804660 Effect[1] aura 3 PERIODIC_DAMAGE BasePoints 114 + 1 = 115, EffectAmplitude 14999 with DurationIndex 8 = 15000 ms: one tick at the end of the duration; StackAmount 20. A periodic amount is multiplied by the stack count (AuraEffect::CalculateAmount), so the end damage scales with the stacks. Fixture: 804660 set on the dummy by the caster (set_aura, caster 'caster') with 1 stack(s) in the after phase only (uncast before phase: no Soulrot, 0), Soulrot 805196 learned between the phases; trigger Jailer's Bargain 805718 (no damage). spell_damage_total of 804660 on the dummy 15500 ms after: 1 x 115 = 115 (no AP or spell power term in 804660's DBC text; a total that is a constant multiple of 115 x stacks other than 1 is a modifier to name, the 1 / 4 pair still shows the scaling). 823764 against Shadow resists. Live: coa-history Soulrot 804660 SPELL_PERIODIC_DAMAGE 8 events 1710..4104 in 1 log (stack counts not paired).",
+      "observe_source": "Soulrot 804660 Effect[1] aura 3 PERIODIC_DAMAGE BasePoints 114 + 1 = 115 plus 0.20 x AP per stack (Reaper ADR 0036, AscensionReaperTalents.cpp ModifySpellEffectBaseValue), EffectAmplitude 14999 with DurationIndex 8 = 15000 ms: one tick at the end of the duration; StackAmount 20. A periodic amount is multiplied by the stack count (AuraEffect::CalculateAmount), so the end damage scales with the stacks. Fixture: 804660 set on the dummy by the caster (set_aura, caster 'caster') with 1 stack(s) in the after phase only (uncast before phase: no Soulrot, 0), Soulrot 805196 learned between the phases; trigger Jailer's Bargain 805718 (no damage). At reference AP 394, int32(115 + 394 x 0.20) = 193 per stack: spell_damage_total of 804660 on the dummy 15500 ms after = 1 x 193 = 193 (tolerance 2). 823764 against Shadow resists. Live: coa-history 2026-07-12-16.05.10 WoWCombatLog.txt (Nanashi) pairs 4 stacks -> 1710 (unbuffed, 427.5/stack), 1881 (+10%, 470.25/stack), 2052 (+20%, 513.0/stack) and 8 stacks -> 3762 (+10%, 470.25/stack), 4104 (+20%, 513.0/stack).",
       "cast_in_before": false
     },
     {
@@ -12058,12 +12058,12 @@
         ]
       ],
       "before_expected": 0,
-      "tolerance": 1,
-      "expected": 460,
+      "expected": 772,
+      "tolerance": 4,
       "wait_ms": 15500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Soulrot 804660 Effect[1] aura 3 PERIODIC_DAMAGE BasePoints 114 + 1 = 115, EffectAmplitude 14999 with DurationIndex 8 = 15000 ms: one tick at the end of the duration; StackAmount 20. A periodic amount is multiplied by the stack count (AuraEffect::CalculateAmount), so the end damage scales with the stacks. Fixture: 804660 set on the dummy by the caster (set_aura, caster 'caster') with 4 stack(s) in the after phase only (uncast before phase: no Soulrot, 0), Soulrot 805196 learned between the phases; trigger Jailer's Bargain 805718 (no damage). spell_damage_total of 804660 on the dummy 15500 ms after: 4 x 115 = 460 (no AP or spell power term in 804660's DBC text; a total that is a constant multiple of 115 x stacks other than 1 is a modifier to name, the 1 / 4 pair still shows the scaling). 823764 against Shadow resists. Live: coa-history Soulrot 804660 SPELL_PERIODIC_DAMAGE 8 events 1710..4104 in 1 log (stack counts not paired).",
+      "observe_source": "Soulrot 804660 Effect[1] aura 3 PERIODIC_DAMAGE BasePoints 114 + 1 = 115 plus 0.20 x AP per stack (Reaper ADR 0036, AscensionReaperTalents.cpp ModifySpellEffectBaseValue), EffectAmplitude 14999 with DurationIndex 8 = 15000 ms: one tick at the end of the duration; StackAmount 20. A periodic amount is multiplied by the stack count (AuraEffect::CalculateAmount), so the end damage scales with the stacks. Fixture: 804660 set on the dummy by the caster (set_aura, caster 'caster') with 4 stack(s) in the after phase only (uncast before phase: no Soulrot, 0), Soulrot 805196 learned between the phases; trigger Jailer's Bargain 805718 (no damage). At reference AP 394, int32(115 + 394 x 0.20) = 193 per stack: spell_damage_total of 804660 on the dummy 15500 ms after = 4 x 193 = 772 (tolerance 4). 823764 against Shadow resists. Live: coa-history 2026-07-12-16.05.10 WoWCombatLog.txt (Nanashi) pairs 4 stacks -> 1710 (unbuffed, 427.5/stack), 1881 (+10%, 470.25/stack), 2052 (+20%, 513.0/stack) and 8 stacks -> 3762 (+10%, 470.25/stack), 4104 (+20%, 513.0/stack).",
       "cast_in_before": false
     },
     {

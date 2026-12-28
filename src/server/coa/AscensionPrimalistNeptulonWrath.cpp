@@ -17,6 +17,8 @@ enum NeptulonWrathSpells : uint32
     NeptulonWrath = 807467,
     NeptulonWrathBuff = 537250,
     NeptulonWrathDamage = 537252,
+    BoulderDashPulse = 500693,
+    WildclawOffhand = 504240,
     Exhaustion = 573255
 };
 
@@ -65,10 +67,12 @@ class aura_ascension_neptulon_wrath : public AuraScript
         Unit* owner = GetTarget();
         Unit* victim = event.GetActionTarget();
         DamageInfo const* damage = event.GetDamageInfo();
+        SpellInfo const* spellInfo = event.GetSpellInfo();
+        uint32 const spellId = spellInfo ? spellInfo->Id : 0;
         return owner->IsPlayer() && owner->IsAlive() && event.GetActor() == owner &&
             victim && victim != owner && !owner->IsFriendlyTo(victim) && damage && damage->GetDamage() &&
             !(event.GetTypeMask() & PROC_FLAG_DONE_PERIODIC) &&
-            (!event.GetSpellInfo() || event.GetSpellInfo()->Id != NeptulonWrathDamage);
+            spellId != NeptulonWrathDamage && spellId != BoulderDashPulse && spellId != WildclawOffhand;
     }
 
     void Proc(AuraEffect const* effect, ProcEventInfo& event)

@@ -142,6 +142,7 @@ public:
     bool CanResetTalents(Player* player) const;
     bool CanCreatureAttack(Unit const* victim, bool skipDistCheck = false) const;
     bool IsWithinLeashArea() const;
+    bool HasLeftLeashZone() const;
     bool IsNpcFightingMe(Unit const* who) const;
     void EndCombatWithUnitsLeftBehind();
     bool IsImmunedToSpell(SpellInfo const* spellInfo, Spell const* spell = nullptr) override;
@@ -605,6 +606,7 @@ private:
     // Shared timer between mobs who assist another.
     // Damaging one extends leash range on all of them.
     mutable std::shared_ptr<time_t> m_lastLeashExtensionTime;
+    uint32 m_leashZoneId{0};
 
     ObjectGuid m_cannotReachTarget;
 

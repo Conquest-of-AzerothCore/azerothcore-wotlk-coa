@@ -54,6 +54,7 @@ namespace Bloodforged
 {
 constexpr uint32 HighRiskAura = 1004019;
 constexpr uint32 BloodforgedEntryOffset = 6000000;
+constexpr uint32 BloodforgedHeartOfHakkar = 120498;
 
 struct CatalogueEntry
 {
@@ -278,6 +279,9 @@ std::vector<RaidGearEntry> LoadRaidGear(std::unordered_map<uint32, uint32> const
         if (uint32 mapId = RaidMapOf(entry, &item, raidItems))
             gear.push_back({ entry, mapId, item.RequiredLevel, item.ItemLevel, IsHeroicCopy(&item), item.Quality });
     }
+    if (ItemTemplate const* heart = sObjectMgr->GetItemTemplate(BloodforgedHeartOfHakkar))
+        gear.push_back({ BloodforgedHeartOfHakkar, RaidRelease::MapZulGurub, heart->RequiredLevel, heart->ItemLevel,
+            false, heart->Quality });
     std::sort(gear.begin(), gear.end(), [](RaidGearEntry const& a, RaidGearEntry const& b) { return a.entry < b.entry; });
     return gear;
 }

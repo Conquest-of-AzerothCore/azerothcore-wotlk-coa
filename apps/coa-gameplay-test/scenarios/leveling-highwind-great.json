@@ -1,0 +1,2183 @@
+{
+  "schema": 1,
+  "name": "Courser 4019 on both sides of Meat for the Hold",
+  "contract": "Use native corpses and Lootbot in groups of five. Record the item count before clearing each group. A single fixture meat is added after the measurement to make an empty stack removable.",
+  "timeout_ms": 240000,
+  "location": {
+    "map": 1,
+    "x": 1509.88,
+    "y": 659.224,
+    "z": 172.819,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 6,
+      "class": 1,
+      "level": 30
+    }
+  ],
+  "vanity_ownership": {
+    "unlock_all": false,
+    "starter_items": []
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 51809,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 51809,
+      "slot": 19
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 38082,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 38082,
+      "slot": 20
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 50316,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 50316,
+      "slot": 21
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 41599,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 41599,
+      "slot": 22
+    },
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 500000,
+      "value": 500000
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 9930889
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 9930889
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Lootbot 3000 is ready to collect native corpse drops",
+      "metric": "pet_entry",
+      "equals": 44022,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before ordinary group 0",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary0a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary0a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary0a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary0a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary0a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample ordinary 0",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before ordinary group 1",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary1a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary1a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary1a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary1a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary1a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample ordinary 1",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before ordinary group 2",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary2a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary2a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary2a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary2a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary2a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample ordinary 2",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before ordinary group 3",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary3a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary3a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary3a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary3a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchordinary3a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample ordinary 3",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "quest": 254085,
+      "entry": 991592
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Brammuk started the hunt",
+      "metric": "quest_status",
+      "quest": 254085,
+      "equals": 3,
+      "within_ms": 2100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before active group 0",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive0a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive0a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive0a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive0a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive0a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample active 0",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before active group 1",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive1a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive1a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive1a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive1a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive1a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample active 1",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before active group 2",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive2a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive2a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive2a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive2a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive2a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample active 2",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before active group 3",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive3a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive3a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive3a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive3a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive3a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample active 3",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before active group 4",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive4a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive4a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive4a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive4a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive4a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample active 4",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before active group 5",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive5a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive5a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive5a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive5a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive5a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample active 5",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before active group 6",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive6a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive6a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive6a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive6a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive6a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample active 6",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before active group 7",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive7a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive7a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive7a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive7a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive7a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample active 7",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before active group 8",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive8a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive8a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive8a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive8a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive8a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample active 8",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before active group 9",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive9a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive9a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive9a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive9a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive9a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample active 9",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before active group 10",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive10a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive10a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive10a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive10a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive10a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample active 10",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before active group 11",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive11a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive11a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive11a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive11a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive11a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample active 11",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before active group 12",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive12a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive12a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive12a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive12a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive12a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample active 12",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before active group 13",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive13a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive13a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive13a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive13a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive13a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample active 13",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before active group 14",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive14a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive14a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive14a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive14a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive14a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample active 14",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before active group 15",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive15a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive15a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive15a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive15a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchactive15a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample active 15",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Brammuk is still waiting",
+      "metric": "quest_status",
+      "quest": 254085,
+      "equals": 3,
+      "within_ms": 2200
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 6
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Six regular pieces complete the hunt",
+      "metric": "quest_status",
+      "quest": 254085,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "quest": 254085,
+      "entry": 991592,
+      "reward": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Hunt rewarded",
+      "metric": "quest_rewarded",
+      "quest": 254085,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before rewarded group 0",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded0a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded0a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded0a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded0a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded0a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample rewarded 0",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before rewarded group 1",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded1a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded1a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded1a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded1a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded1a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample rewarded 1",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before rewarded group 2",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded2a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded2a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded2a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded2a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded2a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample rewarded 2",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Empty meat stack before rewarded group 3",
+      "metric": "item_count",
+      "item": 5471,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded3a0",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded3a1",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded3a2",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded3a3",
+      "distance": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 4019,
+      "as": "batchrewarded3a4",
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 4019,
+      "kill": true,
+      "all": true,
+      "radius": 5
+    },
+    {
+      "action": "wait",
+      "ms": 3750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Meat sample rewarded 3",
+      "metric": "item_count",
+      "item": 5471,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5471,
+      "count": 1
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5471
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    }
+  ]
+}

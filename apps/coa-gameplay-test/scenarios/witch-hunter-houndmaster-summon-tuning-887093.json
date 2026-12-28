@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "name": "Witch Hunter Houndmaster summon tuning aura 887093 (+8% PvE / -10% PvP)",
+  "contract": [
+    "Spell.dbc defines a paired Houndmaster summon tuning aura 887093 (BaseLevel=10, SpellLevel=10, MaxLevel=60):",
+    "Effect 0 applies SPELL_AURA_ASCENSION_MOD_PVE_DAMAGE_DONE_PCT (341) via effect 190 with +0.16/level (+8% at 60),",
+    "and Effect 1 applies SPELL_AURA_ASCENSION_MOD_PVP_DAMAGE_DONE_PCT (322) via effect 190 with -0.20/level (-10% at 60).",
+    "Selecting Houndmaster specialization (11) applies 887093 to the Witch Hunter and mirrors it onto both permanent",
+    "Shadowhound (50124) and Lesser Shadowhound (50224). Switching to Boltslinger (10) removes 887093. Hound damage",
+    "scales by +8% vs creatures and -10% vs players at level 60 without leaking onto the Witch Hunter owner."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "wh_base",
+      "race": 1,
+      "class": 15,
+      "level": 60
+    },
+    {
+      "id": "wh",
+      "race": 1,
+      "class": 15,
+      "level": 60
+    },
+    {
+      "id": "enemy_player",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "wh",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 12
+    }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "set_money", "actor": "wh", "value": 1000000 },
+    {
+      "action": "assert",
+      "label": "Without Houndmaster spec 887093 is absent on the Witch Hunter",
+      "actor": "wh",
+      "metric": "aura",
+      "spell": 887093,
+      "equals": 0
+    },
+    { "action": "specialization", "actor": "wh", "id": 11 },
+    {
+      "action": "assert",
+      "label": "Houndmaster spec applies 887093 to the Witch Hunter",
+      "actor": "wh",
+      "metric": "aura",
+      "spell": 887093,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Level-60 887093 effect 0 grants +8% PvE summon damage",
+      "actor": "wh",
+      "metric": "aura_amount",
+      "spell": 887093,
+      "effect": 0,
+      "equals": 8
+    },
+    {
+      "action": "assert",
+      "label": "Level-60 887093 effect 1 grants -10% PvP summon damage",
+      "actor": "wh",
+      "metric": "aura_amount",
+      "spell": 887093,
+      "effect": 1,
+      "equals": -10
+    },
+    { "action": "specialization", "actor": "wh", "id": 10 },
+    {
+      "action": "assert",
+      "label": "Switching to Boltslinger removes 887093 from the Witch Hunter",
+      "actor": "wh",
+      "metric": "aura",
+      "spell": 887093,
+      "equals": 0
+    },
+    { "action": "specialization", "actor": "wh", "id": 11 },
+    {
+      "action": "assert",
+      "label": "Switching back to Houndmaster re-applies 887093",
+      "actor": "wh",
+      "metric": "aura",
+      "spell": 887093,
+      "equals": 1
+    },
+    { "action": "learn", "actor": "wh_base", "spell": 801343 },
+    { "action": "cast", "actor": "wh_base", "spell": 801343 },
+    {
+      "action": "assert",
+      "label": "SETUP: baseline Shadowhound summoned",
+      "actor": "wh_base",
+      "metric": "pet_entry",
+      "equals": 50124,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Without spec 887093 is absent on wh_base",
+      "actor": "wh_base",
+      "metric": "aura",
+      "spell": 887093,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Without spec 887093 is absent on baseline Shadowhound",
+      "actor": "wh_base",
+      "metric": "pet_aura_stacks",
+      "spell": 887093,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh_base",
+      "metric": "spell_damage_done",
+      "spell": 706332,
+      "base": 1000,
+      "pet": true,
+      "target": "dummy",
+      "save_as": "pve_base"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh_base",
+      "metric": "spell_damage_done",
+      "spell": 706332,
+      "base": 1000,
+      "pet": true,
+      "target": "enemy_player",
+      "save_as": "pvp_base"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh_base",
+      "metric": "spell_damage_done",
+      "spell": 706332,
+      "base": 1000,
+      "target": "dummy",
+      "save_as": "owner_pve_base"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh_base",
+      "metric": "spell_damage_done",
+      "spell": 706332,
+      "base": 1000,
+      "target": "enemy_player",
+      "save_as": "owner_pvp_base"
+    },
+    { "action": "learn", "actor": "wh", "spell": 801343 },
+    { "action": "learn", "actor": "wh", "spell": 807918 },
+    { "action": "cast", "actor": "wh", "spell": 801343 },
+    {
+      "action": "assert",
+      "label": "SETUP: Houndmaster Shadowhound summoned",
+      "actor": "wh",
+      "metric": "pet_entry",
+      "equals": 50124,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "887093 mirrors onto permanent Shadowhound 50124",
+      "actor": "wh",
+      "metric": "pet_aura_stacks",
+      "spell": 887093,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "887093 effect 0 on Shadowhound is +8% PvE damage",
+      "actor": "wh",
+      "metric": "pet_aura_amount",
+      "spell": 887093,
+      "effect": 0,
+      "equals": 8
+    },
+    {
+      "action": "assert",
+      "label": "887093 effect 1 on Shadowhound is -10% PvP damage",
+      "actor": "wh",
+      "metric": "pet_aura_amount",
+      "spell": 887093,
+      "effect": 1,
+      "equals": -10
+    },
+    { "action": "set_power", "actor": "wh", "power": 1, "value": 1000 },
+    { "action": "cast", "actor": "wh", "spell": 807918 },
+    {
+      "action": "assert",
+      "label": "887093 mirrors onto Lesser Shadowhound 50224",
+      "actor": "wh",
+      "metric": "owned_creature_count",
+      "entry": 50224,
+      "spell": 887093,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "887093 raises Shadowhound PvE spell damage by +8%",
+      "actor": "wh",
+      "metric": "spell_damage_done",
+      "spell": 706332,
+      "base": 1000,
+      "pet": true,
+      "target": "dummy",
+      "ratio_to": "pve_base",
+      "min": 1.078,
+      "max": 1.082
+    },
+    {
+      "action": "assert",
+      "label": "887093 reduces Shadowhound PvP spell damage by -10%",
+      "actor": "wh",
+      "metric": "spell_damage_done",
+      "spell": 706332,
+      "base": 1000,
+      "pet": true,
+      "target": "enemy_player",
+      "ratio_to": "pvp_base",
+      "min": 0.898,
+      "max": 0.902
+    },
+    {
+      "action": "assert",
+      "label": "Houndmaster 887031 applies -10% to owner PvE damage without leaking 887093",
+      "actor": "wh",
+      "metric": "spell_damage_done",
+      "spell": 706332,
+      "base": 1000,
+      "target": "dummy",
+      "ratio_to": "owner_pve_base",
+      "min": 0.898,
+      "max": 0.902
+    },
+    {
+      "action": "assert",
+      "label": "Houndmaster summon tuning 887093 (-10% PvP) does not leak onto the owner vs players",
+      "actor": "wh",
+      "metric": "spell_damage_done",
+      "spell": 706332,
+      "base": 1000,
+      "target": "enemy_player",
+      "ratio_to": "owner_pvp_base",
+      "min": 0.998,
+      "max": 1.002
+    }
+  ]
+}

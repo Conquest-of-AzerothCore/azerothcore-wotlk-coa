@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "name": "Boon of the Lion resists a fear that cannot miss (#15834)",
+  "contract": [
+    "Boon of the Lion (504856) 'Increases your chance to resist fear, charm, and sleep effects by $s1%': effect 1 is",
+    "SPELL_AURA_MOD_MECHANIC_RESISTANCE (117) on mechanic 5 (fear). The reporter was feared by the Necromancer's Ghoulify",
+    "(800706, mechanic 5), which carries SPELL_ATTR7_NO_ATTACK_MISS; Unit::MagicSpellHitResult returned a hit for it",
+    "before the mechanic resistance was read. Live combat logs of July and August 2026 show no MISS but 2,418 RESIST",
+    "results on spells with that attribute, so it removes the miss roll only. The resistance is forced to 100% so that no",
+    "roll decides the result, and the linked cleanse 505217 is removed so that only a resist can keep the fear off.",
+    "Expected: Ghoulify lands without the Boon, never lands at 100% resistance, and lands again at 0%.",
+    "The Boon names no stuns: Stormshield (800107, mechanic 12, same attribute) still lands at 100% stun resistance (21351)."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "primalist", "race": 1, "class": 31, "level": 60, "allow_regeneration": false }
+  ],
+  "creatures": [
+    { "id": "fearer", "owner": "primalist", "entry": 36, "level": 60, "health": 1000000, "distance": 12 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI settle", "ms": 3000 },
+    { "action": "cast", "label": "Ghoulify without the Boon", "actor": "fearer", "spell": 800706, "target": "primalist" },
+    {
+      "action": "assert", "label": "CONTROL: Ghoulify fears without the Boon", "actor": "primalist",
+      "metric": "aura", "spell": 800706, "equals": 1, "within_ms": 2000
+    },
+    { "action": "set_aura", "label": "End the fear", "actor": "primalist", "spell": 800706, "stacks": 0 },
+    { "action": "set_aura", "label": "Boon of the Lion", "actor": "primalist", "spell": 504856, "stacks": 1 },
+    {
+      "action": "assert", "label": "SETUP: the Boon gives 40% fear resistance", "actor": "primalist",
+      "metric": "aura_amount", "spell": 504856, "effect": 1, "equals": 40
+    },
+    { "action": "set_aura", "label": "Remove the linked cleanse", "actor": "primalist", "spell": 505217, "stacks": 0 },
+    { "action": "set_aura", "label": "Force the fear resistance to 100%", "actor": "primalist", "spell": 504856, "stacks": 1, "effect": 1, "amount": 100 },
+    {
+      "action": "assert", "label": "SETUP: the cleanse is gone", "actor": "primalist",
+      "metric": "aura", "spell": 505217, "equals": 0
+    },
+    { "action": "cast", "label": "Ghoulify at 100% fear resistance", "actor": "fearer", "spell": 800706, "target": "primalist" },
+    { "action": "wait", "ms": 1000 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the Boon resists Ghoulify", "actor": "primalist",
+      "metric": "aura", "spell": 800706, "equals": 0
+    },
+    { "action": "set_aura", "label": "Force the fear resistance to 0%", "actor": "primalist", "spell": 504856, "stacks": 1, "effect": 1, "amount": 0 },
+    {
+      "action": "assert", "label": "SETUP: the cleanse is still gone", "actor": "primalist",
+      "metric": "aura", "spell": 505217, "equals": 0
+    },
+    { "action": "cast", "label": "Ghoulify at 0% fear resistance", "actor": "fearer", "spell": 800706, "target": "primalist" },
+    {
+      "action": "assert", "label": "CONTROL: without fear resistance Ghoulify lands again", "actor": "primalist",
+      "metric": "aura", "spell": 800706, "equals": 1, "within_ms": 2000
+    },
+    { "action": "set_aura", "label": "End the fear again", "actor": "primalist", "spell": 800706, "stacks": 0 },
+    { "action": "set_aura", "label": "A separate 100% stun resistance", "actor": "primalist", "spell": 21351, "stacks": 1, "effect": 0, "amount": 100 },
+    {
+      "action": "assert", "label": "SETUP: the stun resistance is up", "actor": "primalist",
+      "metric": "aura_amount", "spell": 21351, "effect": 0, "equals": 100
+    },
+    { "action": "cast", "label": "Stormshield, a stun that cannot miss", "actor": "fearer", "spell": 800107, "target": "primalist" },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the Boon does not extend to stuns", "actor": "primalist",
+      "metric": "aura", "spell": 800107, "equals": 1, "within_ms": 2000
+    }
+  ]
+}

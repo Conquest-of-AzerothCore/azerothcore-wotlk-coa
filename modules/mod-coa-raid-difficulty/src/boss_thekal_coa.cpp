@@ -43,6 +43,9 @@
  *     tiger claws);
  *   - Speed Slash ends after 17 seconds (its aura never runs out by itself;
  *     tester, live);
+ *   - a Speed Slash dash never goes back to the player the last one went to
+ *     while another non-tank player is there (round-17 tester: he kept
+ *     dashing after the second player instead of random ones);
  *   - Force Punch and the stock charge are gone, the tiger kit replaces them.
  */
 
@@ -245,19 +248,33 @@ namespace
             DoCast(target, SPELL_BLOODLUST);
         }
 
-        void StartSpeedSlash()
+        Unit* NextSpeedSlashTarget()
         {
-            scheduler.Schedule(0ms, GROUP_SPEED_SLASH, [this](TaskContext slash)
-            {
-                Unit* victim = me->GetVictim();
-                Unit* target = SelectTarget(SelectTargetMethod::Random, 0, [victim](Unit* u)
+            Unit* victim = me->GetVictim();
+            ObjectGuid const previous = _previousSlashTarget;
+            if (Unit* fresh = SelectTarget(SelectTargetMethod::Random, 0, [victim, previous](Unit* u)
+                {
+                    return u->IsPlayer() && u != victim && u->GetGUID() != previous;
+                }))
+                return fresh;
+            if (Unit* same = SelectTarget(SelectTargetMethod::Random, 0, [victim](Unit* u)
                 {
                     return u->IsPlayer() && u != victim;
-                });
-                if (!target)
-                    target = victim;
-                if (target)
+                }))
+                return same;
+            return victim;
+        }
+
+        void StartSpeedSlash()
+        {
+            _previousSlashTarget.Clear();
+            scheduler.Schedule(0ms, GROUP_SPEED_SLASH, [this](TaskContext slash)
+            {
+                if (Unit* target = NextSpeedSlashTarget())
+                {
+                    _previousSlashTarget = target->GetGUID();
                     me->GetMotionMaster()->MovePoint(POINT_SPEED_SLASH, target->GetPosition());
+                }
                 slash.Repeat(SPEED_SLASH_RETARGET);
             }).Schedule(SPEED_SLASH_DURATION, GROUP_SPEED_SLASH, [this](TaskContext)
             {
@@ -366,6 +383,7 @@ namespace
 
     private:
         bool _drained = false;
+        ObjectGuid _previousSlashTarget;
         LoaAvatar _avatar{ NPC_AVATAR_OF_SHIRVALLAH, SPELL_DRAIN_POWER };
         SpawnIds _companions;
     };

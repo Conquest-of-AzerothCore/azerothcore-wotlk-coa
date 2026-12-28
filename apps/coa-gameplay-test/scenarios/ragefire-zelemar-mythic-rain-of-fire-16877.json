@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "name": "Ragefire Chasm Mythic: Zelemar's Rain of Fire takes 25% of maximum health a tick (#16877)",
+  "contract": "Zelemar the Wrathful's Mythic Rain of Fire (2102550) deals 3419 a tick at level 63 where the Heroic rank deals 300. Mythic boss spells scale with the target's maximum health from a base of 6000 (current target excepted), so a player with 12000 health took 6838 every second. With the creature multiplier 0.43872 the base is 1500: 25% of maximum health a tick, 3000 of 12000.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    },
+    {
+      "id": "dps",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "dps"
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "ignore_access": true,
+      "map": 389,
+      "x": -372.0,
+      "y": 160.0,
+      "z": -21.1
+    },
+    {
+      "action": "teleport",
+      "actor": "dps",
+      "ignore_access": true,
+      "map": 389,
+      "x": -375.0,
+      "y": 160.0,
+      "z": -21.1
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank is in Mythic Ragefire Chasm",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: dps is in Mythic Ragefire Chasm",
+      "actor": "dps",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 12000,
+      "maximum": 12000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 17830,
+      "as": "zelemar",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "zelemar"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: Zelemar is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "creature_attack",
+      "actor": "zelemar",
+      "target": "tank"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Zelemar attacks the tank",
+      "actor": "zelemar",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "A tick of 1000 becomes 1000 x 0.43872 x 12000 / 6000 for a player with 12000 health",
+      "actor": "dps",
+      "metric": "script_periodic_damage_taken",
+      "spell": 2102550,
+      "target": "zelemar",
+      "min": 876,
+      "max": 879
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: his own Rain of Fire falls on the group",
+      "actor": "dps",
+      "caster": "zelemar",
+      "target": "dps",
+      "spell": 2102550,
+      "metric": "spell_damage_count",
+      "min": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a tick takes 25% of 12000 health, not 57%",
+      "actor": "dps",
+      "caster": "zelemar",
+      "target": "dps",
+      "spell": 2102550,
+      "metric": "spell_damage_max",
+      "min": 2980,
+      "max": 3020,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "His current target takes the plain 1500",
+      "actor": "tank",
+      "caster": "zelemar",
+      "target": "tank",
+      "spell": 2102550,
+      "metric": "spell_damage_max",
+      "min": 1490,
+      "max": 1510,
+      "within_ms": 2500
+    }
+  ]
+}

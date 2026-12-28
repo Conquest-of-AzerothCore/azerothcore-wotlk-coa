@@ -216,6 +216,12 @@ namespace AzzarFaire::ShadowEye
         Tell(text, text);
     }
 
+    void Session::Count(Player* player, uint32 credit, uint32 amount) const
+    {
+        if (player)
+            player->UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_KILL_CREATURE, credit, amount);
+    }
+
     void Session::Award(Player* player, uint32 achievement) const
     {
         if (!player || player->HasAchieved(achievement))
@@ -284,6 +290,8 @@ namespace AzzarFaire::ShadowEye
             return false;
 
         member.ride = ride->GetGUID();
+        member.seated = false;
+        member.collectedAt.reset();
         _rides.insert(member.ride);
         ride->SetSpeed(MOVE_RUN, DwarfSpeedRate, true);
         if (!ride->GetVehicleKit())
@@ -293,7 +301,8 @@ namespace AzzarFaire::ShadowEye
         if (player->GetVehicleBase() != ride)
             player->EnterVehicle(ride, 0);
         Hold(ride, _state != State::Playing || member.down);
-        return player->GetVehicleBase() == ride;
+        member.seated = player->GetVehicleBase() == ride;
+        return member.seated;
     }
 
     void Session::DropRide(Member& member, Player* player)
@@ -305,6 +314,8 @@ namespace AzzarFaire::ShadowEye
             ride->DespawnOrUnsummon(300ms);
         }
         member.ride.Clear();
+        member.seated = false;
+        member.collectedAt.reset();
     }
 
     void Session::HudShow(uint32 secondsLeft)
@@ -384,9 +395,15 @@ namespace AzzarFaire::ShadowEye
     {
         for (uint32 attempt = 0; attempt < CrystalTries; ++attempt)
         {
+            Point const at = RandomSpot(CrystalRadiusMin, CrystalRadiusMax, Centre.z);
+            if (_state == State::Countdown && !std::ranges::all_of(_members, [at](Member const& member)
+                {
+                    return ClearOfStart(at, member.startSpot);
+                }))
+                continue;
+
             std::size_t const before = _crystals.size();
-            SpawnCrystalAt(RandomSpot(CrystalRadiusMin, CrystalRadiusMax, Centre.z),
-                big.value_or(urand(1, BigChance) == 1));
+            SpawnCrystalAt(at, big.value_or(urand(1, BigChance) == 1));
             if (_crystals.size() > before)
                 return;
         }
@@ -426,10 +443,12 @@ namespace AzzarFaire::ShadowEye
     void Session::Collect(Runner const& runner)
     {
         Member& member = *runner.member;
+        Point const from = member.collectedAt.value_or(runner.at);
+        member.collectedAt = runner.at;
         for (auto found = _crystals.begin(); found != _crystals.end();)
         {
             Crystal const crystal = found->second;
-            if (crystal.readyAt > _now || Planar(runner.at, crystal.at) > CrystalReach)
+            if (crystal.readyAt > _now || DistanceToPath(crystal.at, from, runner.at) > CrystalReach)
             {
                 ++found;
                 continue;
@@ -452,6 +471,7 @@ namespace AzzarFaire::ShadowEye
 
             member.score += crystal.worth;
             member.visit += crystal.worth;
+            Count(runner.player, CrystalCreditEntry, crystal.worth);
             if (EarnsSparks(member.visit))
                 Award(runner.player, Achievement::Sparks);
             member.pickups.push_back({ _now, crystal.worth });
@@ -509,6 +529,7 @@ namespace AzzarFaire::ShadowEye
         by->reviveTimes.push_back(_now);
         Player* reviver = GetPlayer(*by);
         Award(reviver, Achievement::Hand);
+        Count(reviver, ReviveCreditEntry, 1);
         if (EarnsCrew(by->revived))
             Award(reviver, Achievement::Crew);
         if (EarnsPassing(by->reviveTimes))
@@ -1462,8 +1483,37 @@ namespace AzzarFaire::ShadowEye
         }
     }
 
+    void Session::TickSeats()
+    {
+        for (Member& member : _members)
+        {
+            Player* player = GetPlayer(member);
+            Creature* ride = GetCreature(member.ride);
+            if (!player || !ride)
+                continue;
+
+            if (player->GetVehicleBase() == ride)
+            {
+                member.seated = true;
+                continue;
+            }
+
+            if (!member.seated)
+                continue;
+
+            DropRide(member, player);
+            if (member.out)
+                continue;
+
+            member.down = false;
+            member.out = true;
+            TellCentered(VoidTag + Red + member.name + "|r left their dwarf and is out of this round!");
+        }
+    }
+
     void Session::TickPlaying()
     {
+        TickSeats();
         TickMembers();
         if (_now >= _nextMark)
             StartMark();
@@ -1528,6 +1578,7 @@ namespace AzzarFaire::ShadowEye
                 if (Player* player = GetPlayer(*member))
                 {
                     Award(player, Achievement::Friends);
+                    Count(player, WinCreditEntry, 1);
                     if (member->rewarded)
                         continue;
                     member->rewarded = true;

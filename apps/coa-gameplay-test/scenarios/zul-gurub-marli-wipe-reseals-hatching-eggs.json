@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: a Mar'li wipe seals again the eggs her Hatch Eggs woke",
+  "contract": [
+    "Round-17 tester: eggs that Hatch Eggs targeted do not reset on a wipe. Hatch Eggs (2118115, 17 s into the",
+    "fight) wakes the Spider Eggs (14915) nearest the raid: each loses its seal, so players can select and hit",
+    "it, and casts Hatching (2118119, 10 s). A wipe despawns Mar'li (14510) for 5 s. An egg whose Hatching ends",
+    "in that gap has no Mar'li to hatch it and stayed open for good. The hero joins phase 1 on her spawn, pulls",
+    "her and dies 6 s after Hatch Eggs, so the Hatching would end while she is gone. A wipe revives no one since",
+    "round 14, so the hero is revived by command once she is back. The egg nearest the hero is sealed again: not",
+    "selectable and immune to players."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 309,
+    "x": -12326.5,
+    "y": -1577.11,
+    "z": 133.588,
+    "o": 4.817,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "set_phase",
+      "label": "See the instance's own spawns",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mar'li stands at her spawn",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14510,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "encounter_start",
+      "actor": "hero",
+      "boss_entry": 14510,
+      "radius": 10
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Pull Mar'li",
+      "actor": "hero",
+      "entry": 14510,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero fights Mar'li",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mar'li casts Hatch Eggs",
+      "actor": "hero",
+      "metric": "spell_go_count",
+      "entry": 14510,
+      "spell": 2118115,
+      "min": 1,
+      "within_ms": 25000
+    },
+    {
+      "action": "bind_nearby",
+      "label": "The egg nearest the hero",
+      "actor": "hero",
+      "entry": 14915,
+      "as": "egg"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the egg casts Hatching",
+      "actor": "egg",
+      "metric": "casting",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hatching egg is open to players",
+      "actor": "hero",
+      "metric": "unit_flag_set",
+      "target": "egg",
+      "field": 1,
+      "mask": 33554432,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "die",
+      "label": "The raid wipes before the Hatching ends",
+      "actor": "hero"
+    },
+    {
+      "action": "wait",
+      "label": "Mar'li despawns, the Hatching would end, and she comes back",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the wipe revives no one",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 0
+    },
+    {
+      "action": "console",
+      "label": "Revive the hero in the chamber",
+      "command": "revive Harnessa"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is alive again",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_phase",
+      "label": "See the instance's own spawns again",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mar'li is back at her spawn",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14510,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the egg stands, unhatched",
+      "actor": "egg",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the egg is no longer hatching",
+      "actor": "egg",
+      "metric": "casting",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the egg is sealed again: not selectable",
+      "actor": "hero",
+      "metric": "unit_flag_set",
+      "target": "egg",
+      "field": 1,
+      "mask": 33554432,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the egg is sealed again: immune to players",
+      "actor": "hero",
+      "metric": "unit_flag_set",
+      "target": "egg",
+      "field": 1,
+      "mask": 256,
+      "equals": 1
+    }
+  ]
+}

@@ -2216,12 +2216,12 @@
   },
   {
     "spell": 681222,
-    "clause": "Summon 4 Serpent Wards near you for $572899d.",
+    "clause": "Summon 5 Serpent Wards near you for $572899d.",
     "labels": [],
     "kind": "claim",
     "claims": [
       {
-        "claim": "Summon 4 Serpent Wards near you",
+        "claim": "Summon 5 Serpent Wards near you",
         "labels": [
           "681222 behaviour_metric_delta wards"
         ]
@@ -2233,7 +2233,17 @@
           "681222 behaviour_metric_delta wards_last"
         ]
       }
-    ]
+    ],
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261219_00_witch_doctor_shadowhunting_parity.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling 2026-12-19 (Witch Doctor ADR 0037): Call of Sseratus (681222 / 572899) summons 5 Serpent Wards (7 with Serpent Handler 705939), matching archived Ascension 2026-08 live combat logs across 15/15 fights and 681222's 800 ms / 199 ms + MaxAffectedTargets=5 data.",
+      "spell": 681222,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 681222,
@@ -2242,7 +2252,17 @@
       "681222 behaviour_metric_delta seeker_cost"
     ],
     "kind": "claim",
-    "reason": "Cycle 11 author b: one named Serpent Ward modifier, as 500053's \"Scales with modifiers to Spirit in a Bottle.\" is carried by one (tiki_scales): Call of Sseratus carries the Serpent Ward flags ([0] 8192, [1] 2), and Seeker 705880 (SPELLMOD_COST -20% on [0] 8192, a Ward modifier) lowers its cost from 419 to 335 at the 1497 base mana: at 380 mana a real cast is refused (85) without Seeker and accepted (0) with it (\"681222 behaviour_metric_delta seeker_cost\", cast_failure, an event read). The ward-level modifiers (Voodoo Fire, ward haste, Serpent Handler) are the claims of their own spells."
+    "reason": "Cycle 11 author b: one named Serpent Ward modifier, as 500053's \"Scales with modifiers to Spirit in a Bottle.\" is carried by one (tiki_scales): Call of Sseratus carries the Serpent Ward flags ([0] 8192, [1] 2), and Seeker 705880 (SPELLMOD_COST -20% on [0] 8192, a Ward modifier) lowers its cost from 419 to 335 at the 1497 base mana: at 380 mana a real cast is refused (85) without Seeker and accepted (0) with it (\"681222 behaviour_metric_delta seeker_cost\", cast_failure, an event read). The ward-level modifiers (Voodoo Fire, ward haste, Serpent Handler) are the claims of their own spells.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261219_00_witch_doctor_shadowhunting_parity.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling 2026-12-19 (Witch Doctor ADR 0037): Call of Sseratus (681222 / 572899) summons 5 Serpent Wards (7 with Serpent Handler 705939), matching archived Ascension 2026-08 live combat logs across 15/15 fights and 681222's 800 ms / 199 ms + MaxAffectedTargets=5 data.",
+      "spell": 681222,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 681242,
@@ -4805,11 +4825,21 @@
         ]
       }
     ],
-    "reason": "The former label \"811117 effect_value e0 #0\" is not_measured and is dropped; the stated amount is measured by \"811117 script_hit 802717 eclipse_tick\" on the hits of the real cast (guide 9.4, M-19). Cycle 11 author C: eclipse_tick was insufficient_trials in both final07 runs (20 of 20 hits critical: 802717 is DmgClass 3 and 984954 carries +101 weapon crit), repaired with 64481; \"811117 behaviour_metric_delta eclipse_period\" (hit_period setup casts, ADR 1120 provisional) stamps the five hits of five real Spirits (Mirage 501136, the dummy's Detect Invisibility 132): 250 +- 12.5 ms."
+    "reason": "The former label \"811117 effect_value e0 #0\" is not_measured and is dropped; the stated amount is measured by \"811117 script_hit 802717 eclipse_tick\" on the hits of the real cast (guide 9.4, M-19). Cycle 11 author C: eclipse_tick was insufficient_trials in both final07 runs (20 of 20 hits critical: 802717 is DmgClass 3 and 984954 carries +101 weapon crit), repaired with 64481; \"811117 behaviour_metric_delta eclipse_period\" (hit_period setup casts, ADR 1120 provisional) stamps the five hits of five real Spirits (Mirage 501136, the dummy's Detect Invisibility 132): 250 +- 12.5 ms.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261219_00_witch_doctor_shadowhunting_parity.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling 2026-12-19 (Witch Doctor ADR 0037): Spirit Eclipse Explosion (802712) hits the afflicted primary target plus up to 4 nearby enemies within Radius(802712) (cap 5 total), matching archived Ascension 2026-08 live combat logs (Erlaucht 3036 10/10 primary, Gsusvoodoo 1530 32/32 cap 5, Yuha 2834/2842 22/22 cap 5).",
+      "spell": 811117,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 811117,
-    "clause": "Each Spirit explodes on impact, dealing ${$802712m1*$<scalingbp>+$sps*.15+$RAP*.15} Shadow damage to other nearby enemies within $802712a1 yds of the target.",
+    "clause": "Each Spirit explodes on impact, dealing ${$802712m1*$<scalingbp>+$sps*.15+$RAP*.15} Shadow damage to the target and nearby enemies within $802712a1 yds.",
     "labels": [],
     "kind": "claim",
     "claims": [
@@ -4820,15 +4850,26 @@
         ]
       },
       {
-        "claim": "to other nearby enemies within $802712a1 yds of the target.",
+        "claim": "to the target and nearby enemies within $802712a1 yds.",
         "labels": [
           "811117 effect_radius 802712e0 #3",
           "811117 behaviour_metric_delta splash_inside",
-          "811117 behaviour_metric_delta splash_beyond"
+          "811117 behaviour_metric_delta splash_beyond",
+          "811117 behaviour_metric_delta splash_primary"
         ]
       }
     ],
-    "reason": "The former label \"811117 effect_value 802712e0 #2\" alerted in both final07 runs (read 128, formula 135.42): the value scenario reads the effect with CalcValue, which carries no attack power term (128.37 plus 0.15 x 47 reference ranged attack power = 135.42, the read is the first term only); classification: incorrect test, and the label is dropped from the damage claim, which is measured by \"811117 behaviour_metric_delta splash_damage\" (the damage of the splash hit on a second dummy, in [134, 136] at spell power 0, no crit, no resist; guide 9.4, M-19). The radius is bracketed by splash_inside (7.05 yd, 0.5 yd inside the 5 yd edge plus both reaches, one hit) and splash_beyond (8.05 yd, no hit); the code searches 10 yd (AscensionWitchDoctorAuras.cpp:298), so splash_beyond alerts today: candidate defect lead L-b19-4."
+    "reason": "The former label \"811117 effect_value 802712e0 #2\" alerted in both final07 runs (read 128, formula 135.42): the value scenario reads the effect with CalcValue, which carries no attack power term (128.37 plus 0.15 x 47 reference ranged attack power = 135.42, the read is the first term only); classification: incorrect test, and the label is dropped from the damage claim, which is measured by \"811117 behaviour_metric_delta splash_damage\" (the damage of the splash hit on a second dummy, in [134, 136] at spell power 0, no crit, no resist; guide 9.4, M-19). The radius is bracketed by splash_inside (7.05 yd, 0.5 yd inside the 5 yd edge plus both reaches, one hit) and splash_beyond (8.05 yd, no hit); the code searches 10 yd (AscensionWitchDoctorAuras.cpp:298), so splash_beyond alerts today: candidate defect lead L-b19-4.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261219_00_witch_doctor_shadowhunting_parity.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling 2026-12-19 (Witch Doctor ADR 0037): Spirit Eclipse Explosion (802712) hits the afflicted primary target plus up to 4 nearby enemies within Radius(802712) (cap 5 total), matching archived Ascension 2026-08 live combat logs (Erlaucht 3036 10/10 primary, Gsusvoodoo 1530 32/32 cap 5, Yuha 2834/2842 22/22 cap 5).",
+      "spell": 811117,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 801660,
@@ -5978,13 +6019,33 @@
       "562719 effect_value e0 #0",
       "562719 behaviour_metric_delta glaive_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261218_02_witch_doctor_godslayer_single_target_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling 2026-12-18 (Witch Doctor ADR 0036): Godslayer hits the afflicted Spirit Glaive target only, matching Ascension 2026-08 live combat logs (313 events, 0 splash hits), Godslayer 802714 tooltip, and 806616 TARGET_UNIT_TARGET_ENEMY / MaxAffectedTargets=1.",
+      "spell": 562719,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 562719,
     "clause": "and reducing their Shadow Resistance by ${1*$PL+1} for $d.",
     "labels": [],
     "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261218_02_witch_doctor_godslayer_single_target_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling 2026-12-18 (Witch Doctor ADR 0036): Godslayer hits the afflicted Spirit Glaive target only, matching Ascension 2026-08 live combat logs (313 events, 0 splash hits), Godslayer 802714 tooltip, and 806616 TARGET_UNIT_TARGET_ENEMY / MaxAffectedTargets=1.",
+      "spell": 562719,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    },
     "claims": [
       {
         "claim": "and reducing their Shadow Resistance by ${1*$PL+1}",
@@ -6002,9 +6063,20 @@
   },
   {
     "spell": 562719,
-    "clause": "$?s802714[ \r\n\r\nAt the end of the duration, deal ${$806616m1+$806616ppl1+$RAP*0.35+$sps*0.75} Shadow damage to the enemy and all enemies within $806616a1 yds.][]",
+    "clause": "$?s802714[ \r\n\r\nAt the end of the duration, deal ${$806616m1+$806616ppl1+$RAP*0.35+$sps*0.75} Shadow damage to the enemy.][]",
+    "dbc_clause": "$?s802714[ \r\n\r\nAt the end of the duration, deal ${$806616m1+$806616ppl1+$RAP*0.35+$sps*0.75} Shadow damage to the enemy and all enemies within $806616a1 yds.][]",
     "labels": [],
     "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261218_02_witch_doctor_godslayer_single_target_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling 2026-12-18 (Witch Doctor ADR 0036): Godslayer hits the afflicted Spirit Glaive target only, matching Ascension 2026-08 live combat logs (313 events, 0 splash hits), Godslayer 802714 tooltip, and 806616 TARGET_UNIT_TARGET_ENEMY / MaxAffectedTargets=1.",
+      "spell": 562719,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    },
     "claims": [
       {
         "claim": "At the end of the duration, deal",
@@ -6020,14 +6092,14 @@
         ]
       },
       {
-        "claim": "to the enemy and all enemies within $806616a1 yds",
+        "claim": "to the enemy",
         "labels": [
-          "562719 behaviour_metric_delta godslayer_splash_inside",
-          "562719 behaviour_metric_delta godslayer_splash_beyond"
+          "562719 behaviour_metric_delta godslayer_hit",
+          "562719 behaviour_metric_delta godslayer_no_splash"
         ]
       }
     ],
-    "reason": "Cycle 12 author d: the amount is read by \"802714 script_hit 806616 godslayer_blast\" (the mean non-critical 806616 hit after a real Spirit Glaive, judged by the school model of the server formula base + 0.75 SP + 0.35 RAP, AscensionWitchDoctorCoefficients.h:147, the formula this clause prints; tolerated in final08). Contributor decision 2026-11-22 (7A, ruling new 334.0): the server formula is kept and this text states it, so the owner question Q-c11-d-1 is answered."
+    "reason": "Cycle 12 author d: the amount is read by \"802714 script_hit 806616 godslayer_blast\" (the mean non-critical 806616 hit after a real Spirit Glaive, judged by the school model of the server formula base + 0.75 SP + 0.35 RAP, AscensionWitchDoctorCoefficients.h:147, the formula this clause prints; tolerated in final08). Contributor decision 2026-11-22 (7A, ruling new 334.0): the server formula is kept and this text states it, so the owner question Q-c11-d-1 is answered. Owner ruling 2026-12-18 (Witch Doctor ADR 0036): splash removed so Godslayer hits the afflicted enemy only, matching Ascension 2026-08 live combat logs (313 events, 0 splash hits), Godslayer 802714 tooltip, and 806616 TARGET_UNIT_TARGET_ENEMY / MaxAffectedTargets=1."
   },
   {
     "spell": 562719,
@@ -6037,6 +6109,16 @@
       "562719 behaviour_metric_delta moving_control"
     ],
     "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261218_02_witch_doctor_godslayer_single_target_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling 2026-12-18 (Witch Doctor ADR 0036): Godslayer hits the afflicted Spirit Glaive target only, matching Ascension 2026-08 live combat logs (313 events, 0 splash hits), Godslayer 802714 tooltip, and 806616 TARGET_UNIT_TARGET_ENEMY / MaxAffectedTargets=1.",
+      "spell": 562719,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    },
     "tool_gap": {
       "reason": "The harness fixtures the movement flag (step set_moving) and the server refuses or allows the cast by it (CanCastWhileMoving, Unit.cpp:4992-5015), but no kind consumes it: cast_condition models only \"outdoors\" and \"mounted\", and metric_delta has no moving state. Tool: a cast_while_moving condition (set_moving, cast, read the cast result; control: Malefic Wrath 807037 under the same flag, which a movement-bound spell refuses).",
       "attempts": [
@@ -6060,6 +6142,16 @@
       "562719 behaviour_metric_delta cast_time_live"
     ],
     "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261218_02_witch_doctor_godslayer_single_target_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling 2026-12-18 (Witch Doctor ADR 0036): Godslayer hits the afflicted Spirit Glaive target only, matching Ascension 2026-08 live combat logs (313 events, 0 splash hits), Godslayer 802714 tooltip, and 806616 TARGET_UNIT_TARGET_ENEMY / MaxAffectedTargets=1.",
+      "spell": 562719,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    },
     "reason": "The tooltip states no direction or constant. \"562719 behaviour_metric_delta cast_time_live\" reads the live cast: the caster is still casting 1400 ms after the start at the reference Agility (a 1892 ms cast) and has finished with Agility raised by 943 (a 1000 ms cast), so the cast ends earlier as Agility rises (casting, a state read its \"Cast\" word promises; cycle 11 author d). \"cast_time_agility\" is the cast-time readback and stays data. The server constant (castTime / (1 + Agility / 1000), Unit.cpp:13093-13095) is an observation, not a judged value; the cycle 6 owner question (is a direction-only check proof of \"scales with\") is listed again for the owner."
   },
   {

@@ -453,7 +453,7 @@ void GrantRewards(Player* player, Quest const* quest)
     else
     {
         sScriptMgr->OnPlayerGiveXP(player, xp, nullptr, PlayerXPSource::XPSOURCE_QUEST);
-        player->GiveXP(xp, nullptr);
+        player->GiveXP(xp, nullptr, 1.0f, false, PlayerXPSource::XPSOURCE_QUEST);
     }
 
     money += std::max<int32>(0, quest->GetRewOrReqMoney(player->GetLevel(), scaling));

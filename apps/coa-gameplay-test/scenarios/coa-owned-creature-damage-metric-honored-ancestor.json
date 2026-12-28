@@ -15,7 +15,9 @@
     "temporary summon), which lets this scenario cross-check the new metric's live-entry resolution and melee",
     "aggregation against the established pet_melee_swings/pet_melee_damage metrics: both families must report the",
     "same swing count and total damage for the same fight (a miss contributes to the swing count but not to the",
-    "landed-hit count, so owned_creature_damage_count is bounded by, not equal to, the swing count)."
+    "landed-hit count, so owned_creature_damage_count is bounded by, not equal to, the swing count).",
+    "Honored Ancestor 51265 now learns and autocasts Crushing Blow 800478 (Barbarian ADR 0028), so this melee-only",
+    "cross-check disables 800478 autocast via CMSG_PET_SPELL_AUTOCAST before engaging."
   ],
   "timeout_ms": 90000,
   "location": {"map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0},
@@ -44,6 +46,14 @@
       "metric": "owned_creature_count", "entry": 51265, "equals": 1, "within_ms": 3000
     },
     {"action": "assert", "label": "SETUP: it occupies the pet slot, where AscensionBarbarian::Ancestor looks", "actor": "barbarian", "metric": "pet_entry", "equals": 51265},
+    {
+      "action": "client_packet",
+      "label": "Disable Crushing Blow 800478 autocast so this melee-aggregation cross-check measures swings only (Barbarian ADR 0028)",
+      "actor": "barbarian",
+      "opcode": 755,
+      "consumed": false,
+      "fields": [{"pet_guid": "barbarian"}, {"u32": 800478}, {"u8": 0}]
+    },
     {"action": "snapshot", "actor": "barbarian", "metric": "owned_creature_attack_count", "entry": 51265, "save_as": "attacks0"},
     {"action": "snapshot", "actor": "barbarian", "metric": "owned_creature_damage_count", "entry": 51265, "save_as": "hits0"},
     {"action": "snapshot", "actor": "barbarian", "metric": "owned_creature_damage_total", "entry": 51265, "save_as": "damage0"},

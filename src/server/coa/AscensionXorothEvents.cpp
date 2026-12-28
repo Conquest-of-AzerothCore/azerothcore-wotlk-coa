@@ -9,6 +9,8 @@
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
+#include <algorithm>
+#include <cmath>
 namespace
 {
 using namespace AscensionXoroth;
@@ -42,13 +44,13 @@ class aura_ascension_xoroth_event : public AuraScript
                 return autoAttack;
             if (id == 520662)
                 return info && (info->SchoolMask & SPELL_SCHOOL_MASK_FIRE) && Chance(player, 500578);
-            if (id == 800443)
+            if (id == 800443 || id == 562029)
             {
+                if (!autoAttack)
+                    return false;
                 SpellInfo const* reprimand = sSpellMgr->GetSpellInfo(706565);
                 return reprimand && player->HasSpell(706565) && roll_chance_i(reprimand->ProcChance);
             }
-            if (id == 562029)
-                return Chance(player, 706565);
             return (id == 802603 || id == 802604 || id == 802605) && roll_chance_i(GetSpellInfo()->ProcChance);
         }
         if (!outgoing && e.GetActionTarget() == player)
@@ -90,7 +92,7 @@ class aura_ascension_xoroth_event : public AuraScript
         case 520372:
             return crit && (!info || (info->SchoolMask & SPELL_SCHOOL_MASK_NORMAL));
         case 524920:
-            return melee && !periodic;
+            return melee && crit && !periodic;
         case 704972:
             return info && (info->SchoolMask & SPELL_SCHOOL_MASK_FIRE);
         case 704979:
@@ -133,8 +135,7 @@ class aura_ascension_xoroth_event : public AuraScript
             Cast(player, target, 520542);
             break;
         case 524920:
-            if (e.GetHitMask() & PROC_HIT_CRITICAL)
-                Cast(player, target, 524919);
+            Cast(player, target, 524919);
             if (uint64 left = GetAura()->GetScriptValue(id); left > 1)
                 SetRemainingUses(GetAura(), uint8(left - 1));
             else
@@ -210,8 +211,10 @@ class aura_ascension_xoroth_event : public AuraScript
             break;
         case 802602: {
             auto info = sSpellMgr->GetSpellInfo(802608);
-            uint32 ticks = std::max(1, info->GetDuration() / int32(info->Effects[0].Amplitude));
-            uint32 values[6] = {damage / 10 / ticks};
+            float multiplier = info && info->Effects[EFFECT_0].DamageMultiplier > 0.0f
+                                   ? info->Effects[EFFECT_0].DamageMultiplier
+                                   : 0.08f;
+            uint32 values[6] = {std::max<uint32>(1u, uint32(std::lround(double(damage) * double(multiplier))))};
             if (Aura* previous = target->GetAura(802608, GetTarget()->GetGUID()))
                 for (uint32 i = 1; i < 6; ++i)
                     values[i] = uint32(previous->GetScriptValue(802608 + i - 1));

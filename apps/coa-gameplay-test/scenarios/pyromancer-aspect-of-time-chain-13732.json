@@ -9,8 +9,8 @@
     "Spell.dbc, so Spell::AddUnitTarget always delays its hit by at least 142 ms (min 5 yd / 35 yd/s). Previously",
     "AscensionPyromancer::Aspect looped synchronously reading State(player).aspectDamage right after Copy(), which",
     "was always 0 until 503864 landed asynchronously, breaking the loop after 1 hit. Chaining from 503864's",
-    "OnSpellHitResult with per-Spell remaining depth 3->2->1->0 delivers up to 4 total 503864 hits summing to",
-    "0.45 + 0.45^2 + 0.45^3 + 0.45^4 (~0.7846) of Echo of Nozdormu damage. A -100% SPELLMOD_CHANCE_OF_SUCCESS",
+    "OnSpellHitResult with per-chain shared 3-secondary-aura pool (remaining 3->0) delivers up to 4 total 503864 hits summing to",
+    "0.45 + 3 * 0.45^2 (= 1.0575) of Echo of Nozdormu damage when all rolls pass. A -100% SPELLMOD_CHANCE_OF_SUCCESS",
     "mutant on 504750 proves Aspect's Blessing triggers only 1 hit (~0.45) when chain procs fail; a +300% mutant",
     "(33% * 4 = 100% clamped) proves both Aspect's Blessing and plain Echo of Nozdormu chain to exactly 4 hits and",
     "stop at the 3-additional-trigger cap. Level-80 Pyromancer learning Explode (800792) and Echo of Nozdormu",
@@ -376,15 +376,15 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: 4 chained hits total 0.45 + 0.45^2 + 0.45^3 + 0.45^4 (~0.785) of Echo damage",
+      "label": "DISCRIMINATING: 4 pooled hits total 0.45 + 3 * 0.45^2 (1.0575) of Echo damage",
       "actor": "pyro",
       "metric": "spell_damage_total",
       "spell": 503864,
       "target": "dummy",
       "relative_to": "aspect_d1",
       "ratio_to": "chain_echo_dmg",
-      "min": 0.76,
-      "max": 0.80
+      "min": 1.03,
+      "max": 1.08
     },
     {
       "action": "assert",

@@ -517,6 +517,20 @@ void GameObject::Update(uint32 diff)
         }
     }
 
+    if (m_groupLootTimer && GetGoType() == GAMEOBJECT_TYPE_CHEST &&
+        (m_lootState == GO_READY || m_lootState == GO_ACTIVATED))
+    {
+        if (m_groupLootTimer <= diff)
+        {
+            if (Group* group = sGroupMgr->GetGroupByGUID(lootingGroupLowGUID))
+                group->EndRoll(&loot);
+            m_groupLootTimer = 0;
+            lootingGroupLowGUID = 0;
+        }
+        else
+            m_groupLootTimer -= diff;
+    }
+
     switch (m_lootState)
     {
         case GO_NOT_READY:
@@ -800,22 +814,6 @@ void GameObject::Update(uint32 diff)
                         }
                         break;
                     case GAMEOBJECT_TYPE_CHEST:
-                        if (m_groupLootTimer)
-                        {
-                            if (m_groupLootTimer <= diff)
-                            {
-                                Group* group = sGroupMgr->GetGroupByGUID(lootingGroupLowGUID);
-                                if (group)
-                                    group->EndRoll(&loot);
-                                m_groupLootTimer = 0;
-                                lootingGroupLowGUID = 0;
-                            }
-                            else
-                            {
-                                m_groupLootTimer -= diff;
-                            }
-                        }
-
                         // Non-consumable chest was partially looted and restock time passed, restock all loot now
                         if (GetGOInfo()->chest.consumable == 0 && GameTime::GetGameTime() >= m_restockTime)
                         {
@@ -3223,6 +3221,11 @@ bool GameObject::IsUpdateNeeded()
         return true;
 
     if (IsTransport())
+        return true;
+
+    // The open roll on this chest is closed by its own update
+    if (m_groupLootTimer && GetGoType() == GAMEOBJECT_TYPE_CHEST &&
+        (m_lootState == GO_READY || m_lootState == GO_ACTIVATED))
         return true;
 
     return false;

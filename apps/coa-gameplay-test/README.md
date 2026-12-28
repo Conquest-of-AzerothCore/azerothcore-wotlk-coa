@@ -393,8 +393,8 @@ jumps ahead to it, and the real clock runs the case in single mode with a fixed 
 `realm_local_start`. Optional `creature_scaling: true` enables CoA creature scaling with its built-in multipliers
 for that case, whatever the module config says, and restores the configured state when the case ends; the batch
 runs such a case exclusively because the setting is process-global. Optional
-`dungeon_difficulty: {"heroic": {"health": 150, "physical_damage": 200, "magic_damage": 50, "boss_health": 200, "boss_physical_damage": 150, "boss_magic_damage": 125, "trash_spell_cap": 460}, "mythic": {"health": 150, "apply_to_mythic_plus": true}}` replaces the
-`CoA.DungeonDifficulty.{Heroic,Mythic}.*` percentages (`Health`, `PhysicalDamage`, `MagicDamage`, `BossHealth`, `BossPhysicalDamage`, `BossMagicDamage`) and `TrashSpellCap` (`0` = off) for that case (omitted
+`dungeon_difficulty: {"heroic": {"health": 150, "physical_damage": 200, "magic_damage": 50, "boss_health": 200, "boss_physical_damage": 150, "boss_magic_damage": 125, "trash_spell_cap": 460}, "mythic": {"health": 150, "apply_to_mythic_plus": true, "boss_spell_health_scaling": true}}` replaces the
+`CoA.DungeonDifficulty.{Heroic,Mythic}.*` percentages (`Health`, `PhysicalDamage`, `MagicDamage`, `BossHealth`, `BossPhysicalDamage`, `BossMagicDamage`) and `TrashSpellCap` (`0` = off), and `CoA.DungeonDifficulty.Mythic.BossSpellHealthScaling`, for that case (omitted
 percentage fields default to `100`, each `5-1100`, `apply_to_mythic_plus` defaults to `true`) and is likewise run
 exclusively. `"maps": {"34": {"health": 150, "physical_damage": 200, "magic_damage": 50, "boss_health": 125, "boss_physical_damage": 300, "boss_magic_damage": 25}}` inside `heroic` or `mythic`
 replaces the corresponding `CoA.DungeonDifficulty.{Heroic,Mythic}.Map*` and `MapBoss*` overrides, one object per map id with each
@@ -406,7 +406,10 @@ Optional
 `two_side: {"trade": true, "mail": false}` sets `AllowTwoSide.Trade` and `AllowTwoSide.Interaction.Mail` for that
 case (an omitted field is disabled) and is likewise run exclusively. Its optional `group` sets
 `AllowTwoSide.Interaction.Group` and `auction` sets `AllowTwoSide.Interaction.Auction`; each keeps the configured
-value when omitted. A summoned auctioneer has no spawn row, so an auction listing at one needs `auction: true`. Optional `chat_log: true`
+value when omitted. A summoned auctioneer has no spawn row, so an auction listing at one needs `auction: true`. Optional `class_model: "hero"` (`coa`, `wcr` or `hero`) stands in for `CoA.ClassModel` in the world boss relic
+rule for that case and is likewise run exclusively. Optional `creature_loot_rows: [{"entry": 64600, "item": 1550}]` adds each row to `creature_loot_template` at 100 %
+in the case's isolated world database, reloads the table, and removes the rows when the case ends; it is likewise run
+exclusively. Optional `chat_log: true`
 turns `CoA.ChatLog.Enable` on for that case and back to the configured state when it ends, and is likewise run
 exclusively; with it, `chat_log_max_pending` (1-1000000) sets `CoA.ChatLog.MaxPendingRows` for the case. Optional `battleground_kill_xp: true` turns `Battleground.GiveXPForKills` on for that case in the same
 way, and is likewise run exclusively. Optional `high_risk_materials_guaranteed: true` guarantees the
@@ -544,6 +547,7 @@ assert stable maximums and final levels when testing damage coefficients.
 | --- | --- |
 | `console` | `command`: execute one console command on the test server; capture its output. Optional `restore`: one console command that undoes it, run when the case ends, whether it passed or failed (the latest step's first); use it for process-global state such as `raidphase set`. |
 | `ping_enabled` | `enabled`: sets `CoA.Ping.Enable` the way a config reload does; needs the scenario-level `ping_enabled`. |
+| `boss_spell_health_scaling` | `enabled`: sets `CoA.DungeonDifficulty.Mythic.BossSpellHealthScaling` during the case; needs the scenario-level `dungeon_difficulty.mythic.boss_spell_health_scaling`. |
 | `game_event` | `event`, `active`: start or stop a game event whatever the realm date, so a holiday case passes on any day; `event start`/`event stop` refuse an event already in that state. The case restores each event's original state when it ends and runs exclusively, because events are process-global. |
 | `command` | `actor`, `command` beginning with `.`: execute with the player's normal permissions. Optional `rejected: true` instead requires the command to be refused (unknown, malformed or answered with an error). |
 | `whisper` | Player `actor`, `to`, `text`, optional `language` (Common by default) and `repeat` (1-100, 1 by default): the client's whisper packet, sent as typed, `repeat` times in the same update. |
@@ -553,7 +557,7 @@ assert stable maximums and final levels when testing damage coefficients.
 | `set_honor` | `actor`, `value`: fixture honor points (`Player::SetHonorPoints`), so an honor vendor row can be bought. |
 | `set_player_setting` | `actor`, `source`, `index`, `value`: fixture a stored character setting, such as a value saved by an earlier build, before a `relog` reads it. |
 | `set_aura` | `actor`, `spell`, `stacks`: fixture aura state, within its stack limit; zero removes it. Optional `pet: true` selects the actor's current pet, `owned_entry` a creature the actor owns and `target` any scenario actor. Optional `amount` replaces the present aura's `effect` (default 0) amount, so a spell modifier aura can force a value no rank reaches. Optional `refusable: true` records `applied: false` when the recipient refuses the aura (an immunity) instead of failing the step. |
-| `spell_mod_mutant` | Player `actor`, `spell`, `op` (a native `SpellModOp`, 0-31), `percent` (a non-zero whole number from -100 to 10000; a forced roll above +1000% reaches 100% on a low chance, ADR 0752): adds a player-scoped native `SPELLMOD_PCT` modifier of that operation with `targetSpellId` set to `spell`, so it reaches that spell only. Its owner aura is Dummy Aura - Target: Any - Permanent 100523 (a hidden permanent dummy aura without charges, procs or scripts), applied to the player, so `Player::ApplyModToSpell` can register the modifier inside a spell; removing that aura releases every mutant it owns, and the case end removes it. The step fails when the modifier does not reach the spell (`Player::IsAffectedBySpellmod`) or, for `SPELLMOD_EFFECT1..3` and `SPELLMOD_ALL_EFFECTS`, when the player already has an aura of the spell (an aura amount is computed when the aura is applied). The record holds `mutant_spell`, `mutant_op`, `mutant_percent`, `mutant_owner_aura` and `mutants_active`; the player metric `spell_mod_mutants` reads how many are active. The class conformance server mutants (`conformance/docs/generate-and-compare.md`, Server mutants and K3 consumption) are built on it; [scenarios/spell-mod-mutant-owner-aura.json](scenarios/spell-mod-mutant-owner-aura.json) keeps the owner aura as a regression. |
+| `spell_mod_mutant` | Player `actor`, `spell`, `op` (a native `SpellModOp`, 0-46), `percent` (a non-zero whole number from -100 to 10000; a forced roll above +1000% reaches 100% on a low chance, ADR 0752): adds a player-scoped native `SPELLMOD_PCT` modifier of that operation with `targetSpellId` set to `spell`, so it reaches that spell only. Its owner aura is Dummy Aura - Target: Any - Permanent 100523 (a hidden permanent dummy aura without charges, procs or scripts), applied to the player, so `Player::ApplyModToSpell` can register the modifier inside a spell; removing that aura releases every mutant it owns, and the case end removes it. The step fails when the modifier does not reach the spell (`Player::IsAffectedBySpellmod`) or, for `SPELLMOD_EFFECT1..3` and `SPELLMOD_ALL_EFFECTS`, when the player already has an aura of the spell (an aura amount is computed when the aura is applied). The record holds `mutant_spell`, `mutant_op`, `mutant_percent`, `mutant_owner_aura` and `mutants_active`; the player metric `spell_mod_mutants` reads how many are active. The class conformance server mutants (`conformance/docs/generate-and-compare.md`, Server mutants and K3 consumption) are built on it; [scenarios/spell-mod-mutant-owner-aura.json](scenarios/spell-mod-mutant-owner-aura.json) keeps the owner aura as a regression. |
 | `set_combat_avoidance` | Player `actor` (or its `target`, also a player), optional `dodge`/`parry` (default 0): fixture `Player::m_realDodge`/`m_realParry` directly (`SetRealDodgeParryForTest`), bypassing the normal rating/skill recompute, so a melee-class vehicle cast lands deterministically regardless of the target's own avoidance stats. Optional `block` (percent 0..100) applies a `CR_BLOCK` rating fixture through `Player::ApplyRatingMod`, so the engine's own block percentage holds it through stat updates; a repeat replaces the previous fixture, the case removes it when it dismisses its actors, and a chance left below the key (no unbroken shield, a clamped limit) fails the step, or passes with `rejected: true` (ADR 1195). |
 | `cancel_aura` | Player `actor`, `spell`: native `CMSG_CANCEL_AURA` handler; assert the resulting aura state. |
 | `cancel_mount` | Player `actor`: native `CMSG_CANCEL_MOUNT_AURA` handler, the dismount a client sends with a mounted cast. |
@@ -636,6 +640,7 @@ assert stable maximums and final levels when testing damage coefficients.
 | `set_xp_enabled` | `actor`, boolean `enabled`: fixture the native XP-lock flag. |
 | `set_level` | `actor`, `value` (1..80): fixture level change through native `GiveLevel`, including level-change hooks. |
 | `complete_achievement` | Player `actor`, `achievement` (an Achievement.dbc id): complete it through native `Player::CompletedAchievement`, rewards and hooks included. `stored: true` only writes the stored row, as a character who earned it on an earlier build has, for a following `relog` to read. |
+| `store_criteria_progress` | Player `actor`, `criteria` (an Achievement_Criteria.dbc id without progress), `count`: only write the stored progress row, as a character who made that progress on an earlier build has, for a following `relog` to read. |
 | `set_reputation` | `actor`, `id`, `value` (-42000..42999): fixture absolute standing with faction `id` through native `ReputationMgr::SetOneFactionReputation`, without spillover; rank hooks and achievement criteria still run. |
 | `set_health`, `set_power` | `actor`, `value` within native maximums; `set_power` accepts `power` (default 0). Optional `pet: true` selects the player's current pet. |
 | `set_health_pct` | Player `actor`, `pct` (1..99) and exactly one of `entry` (nearest living creature within 100 yards) or `target` (creature fixture id): deals the missing health as direct damage from the actor through `Unit::DealDamage`, so damage-driven phase hooks fire. Refuses to raise health. Use `attack_nearby` with `kill: true` for an early exit through the normal death path. |
@@ -664,9 +669,10 @@ and counts how many rows the client's spellbook holds for it: the client appends
 its highest-rank view hides a spell that has ranks, so an unranked spell announced twice (a learned-spell packet
 beside the superseded one that delivers it) is listed twice on screen.
 `client_cooldown_ready` requires `spell` and is 1 unless the client still shows it cooling down. The client
-starts its own cooldown when SMSG_SPELL_GO reports its own cast of a spell in its spellbook (the longer of the
-DBC recovery and category recovery times, shared with the spell's category) and drops it only on an
-SMSG_CLEAR_COOLDOWN for that spell that arrives later, so a clear sent before the cast's SMSG_SPELL_GO is lost.
+starts its own cooldown when SMSG_SPELL_GO reports its own cast of any spell, triggered spells outside its
+spellbook included (the longer of the DBC recovery and category recovery times, shared with the spell's category),
+and drops it only on an SMSG_CLEAR_COOLDOWN for that spell that arrives later, so a clear sent before the cast's
+SMSG_SPELL_GO is lost.
 `client_cooldown_clears` requires `spell` and counts the SMSG_CLEAR_COOLDOWN packets for it that ended a
 cooldown the client was still showing. That includes a clear that a later SMSG_SPELL_GO of the same cast
 restarts at once, so it does not prove the player saw a reset.
@@ -744,7 +750,8 @@ centre-screen notices a session has been sent and `notification_contains` takes 
 whether one carried it, which is how a test proves a player was told something in the middle of the
 screen and not only in chat. `area_message_contains` takes `text` the same way for the yellow centre-screen
 area messages (`SMSG_AREA_TRIGGER_MESSAGE`) a session has been sent. The cache metrics are `carried_pool_item_count` (needs `cache`,
-optional `table`: `prestigious`, `callboard`, or `loot` for the cache's item loot and its references, and
+optional `table`: `prestigious`, `callboard`, `loot` for the cache's item loot and its references, or `fire_lord`
+with `cache` 2400040 for Cache of the Fire Lord's pool across every raid difficulty, and
 optional `min_required_level`/`max_required_level` that keep only carried items in that range; optional
 `dominant_stat` keeps items whose strongest of Agility 3, Strength 4, Intellect 5 and Spirit 6 is that stat,
 and `off_stat` keeps items that carry one of those four but whose strongest is not that stat; optional `quality`
@@ -965,10 +972,14 @@ talking to its flight master does, so a scenario can request a route through it.
 `stabled_pet_count` counts a player's stabled pets, `pet_rows` counts their saved pets in `character_pet`
 (only those saved in `character_pet.slot` `slot` when given)
 and `stable_result` is the code of the last `SMSG_STABLE_RESULT` they received (0 before any).
+`permanent_instance_bind` is 1 while the player has a permanent bind (a lockout) to map `id` on `difficulty` (default 0).
 `instance_binds_listed` decodes the player's last `SMSG_QUERY_INSTANCE_BINDS_RESULT` (0x06FE): the number of
 binds it lists, only those on map `id` when given, or -1 when it carries another result than `_OK`.
 `loot_count` and `loot_entry` accept `quality` to select only unlooted items of that exact quality in the open
-loot window. `loot_required_level` and `loot_item_level` read those fields from the first matching item.
+loot window. `loot_count` also accepts `below_armor_class` (2 leather, 3 mail, 4 plate) to count only cloth,
+leather or mail body armor of a lower armor class, cloaks excluded, and `reference` to count only items of that
+`reference_loot_template` pool. `loot_required_level` and `loot_item_level` read those fields from the first
+matching item.
 These values inspect generated loot through the native item template, without changing it.
 
 `server_packets`, `server_packet_u8`, `server_packet_u32` and `server_packet_contains` accept `row` to capture
@@ -1101,7 +1112,8 @@ for the actor and reports the percentage of fills holding an item of at least `q
 10000 times for the actor and reports the percentage of fills holding `item`; `items` instead of `item` counts fills
 holding any of the listed items.
 `creature_loot_item_rate` requires `entry` (a creature loot id) and `item`, fills that template `rolls` times
-(default 10000) for the actor and reports the percentage of fills holding `item`.
+(default 10000) for the actor and reports the percentage of fills holding `item`. With `quest_loot: true` it counts
+only quest-required rows the actor may loot, so an actor without the quest reports zero.
 `fishing_loot_item_rate` requires `entry` (a fishing loot area or zone id) and `item`, fills that template `rolls` times
 (default 10000) for the actor and reports the percentage of fills holding `item`.
 `gameobject_loot_item_rate` does the same for a gameobject loot id (a chest's loot `entry`) and `item`, so script
@@ -1143,7 +1155,8 @@ and removed spell notices (299, 300 and 515) that the client prints to chat, and
 whose leading byte is the zero-based totem bar slot. `SMSG_INVENTORY_CHANGE_FAILURE` (274) is recorded too; its leading byte is the
 InventoryResult the client shows, for example 60 (not in combat) or 38 (you are dead).
 `SMSG_TAXINODE_STATUS` (427) is recorded as well: the flight master's GUID, then at byte 8 whether its node is known
-(1) or still shows the green "!" (0).
+(1) or still shows the green "!" (0). `SMSG_STANDSTATE_UPDATE` (669) is recorded too; its only byte is the player's
+new stand state, for example 0 (standing) or 5 (sitting in a medium chair).
 
 `relog` takes `actor`, commits the character through the native save path, logs it out, and reloads it
 through the native character-login handler. It preserves saved character state and the scenario phase.
@@ -1403,7 +1416,8 @@ ownership; `aura_visible` observes whether the native aura application occupies 
 player's session was sent about the actor: the buff icons of `spell` its `SMSG_AURA_UPDATE` and
 `SMSG_AURA_UPDATE_ALL` packets leave in the actor's aura slots, the stack count of the last such icon, and the
 entries of `spell` its `SMSG_PARTY_MEMBER_STATS` and `SMSG_PARTY_MEMBER_STATS_FULL` packets leave listed for the
-actor as a group member. The viewer may be the actor itself. All three ignore `caster`.
+actor as a group member. The viewer may be the actor itself. All three ignore `caster`. With `pet` true,
+`aura_seen_icons` and `aura_seen_count` read the actor's current pet instead.
 `aura_amount` also accepts an effect index (0..2, default 0). Missing auras yield zero;
 check aura presence separately when zero is a valid effect amount. Permanent aura duration is -1.
 
@@ -1494,10 +1508,13 @@ for that quest contains that text anywhere (title, log, tracker or completion st
 before one arrives.
 `quest_query_type` takes the same arguments and returns the quest type (`QuestInfoID`, 1 for Group) in the last quest
 query response for that quest, or -1 before one arrives.
+`quest_query_sort` takes the same arguments and returns the quest's zone or sort (`QuestSortID`; an AreaTable id, or a
+negative QuestSort id) in the last quest query response for that quest, or -1 before one arrives.
 
 `dungeon_difficulty_packet` takes a player `actor` and `value` (0, 1 or 2), sends the native dungeon
 selection packet through the packet hook and typed session handler, and does not bypass its group or
 in-instance restrictions. `raid_difficulty_packet` does the same for raids with `value` 0-3 (3 is Ascended).
+`instance_lock_response` answers the instance lock warning of an `actor` with `accept` true or false.
 A `teleport` step with `ignore_access: true` skips the entry checks, as the scenario `location` does, so a solo
 actor can enter a raid on the difficulty it selected outside. `map_id` and `map_difficulty` observe the current
 map after a normal teleport. `keep_combat: true` teleports without the core's `CombatStop()`, so an attack
@@ -1769,6 +1786,9 @@ fake server. They do not substitute for building and running the native scenario
 
 `spell_start_unit_target` takes `spell` and is 1 when the last `SMSG_SPELL_START` the actor received for it named a
 unit target, 0 when it named none, and -1 before any; a cone cast without a unit target keeps the caster's facing.
+`spell_start_mechanic_immune` takes `spell` and `mask` (1..2^32-1) and is 1 when the last `SMSG_SPELL_START` the
+actor received for `spell` carried `CAST_FLAG_IMMUNITY` with any bit in `mask` set, 0 when that cast start had no
+matching bit or no immunity block, and -1 before any cast start is observed.
 `spell_go_count` counts the actor's native `SMSG_SPELL_GO` packets for `spell`; optional `caster` selects another
 scenario actor, `pet: true` selects the current pet, and `entry` counts packets received from any creature of that
 template, such as its own summoned wards, which are neither pets nor fixtures. Other lanes' creatures are in other

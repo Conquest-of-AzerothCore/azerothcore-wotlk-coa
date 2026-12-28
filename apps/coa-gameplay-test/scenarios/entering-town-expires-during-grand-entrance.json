@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "name": "Entering Town: Grand Entrance still hits when the flag runs out in the air",
+  "contract": [
+    "The PR author's in-game report and ruling (2026-12-21): Grand Entrance 802870 failed against a flagged",
+    "player in the caster's own town, and an unflagged War Mode or High-Risk player's area spells must hit",
+    "flagged players. Entering Town 999119 lasts 5 s, is refreshed only by damage taken, and unflags its owner",
+    "when it runs out, even when the owner has just attacked. Grand Entrance leaps 1.6 s after the cast and",
+    "lands with the area spell 802874, so a Guardian that casts late in Entering Town is flagged at the cast",
+    "and unflagged at the landing, where the core refused the area spell. A level 60 War Mode Human Guardian",
+    "enters Sentinel Hill, waits 4 s and casts on a PvE Mode Orc flagged by the enemy town. The Guardian must",
+    "be unflagged before 802874 is cast, and the landing must still hit the Orc once and flag the Guardian",
+    "again. The Orc cannot dodge or parry and the Guardian has capped hit."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -10235.2,
+    "y": 1222.47,
+    "z": 43.6252,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "guardian",
+      "race": 1,
+      "class": 18,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000
+    },
+    {
+      "id": "invader",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "guardian",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "guardian",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "guardian",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "invader",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "invader",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "invader",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "guardian",
+      "enabled": true
+    },
+    {
+      "action": "learn",
+      "actor": "guardian",
+      "spell": 802870
+    },
+    {
+      "action": "set_health",
+      "actor": "invader",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "invader",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "teleport",
+      "label": "The PvE Mode Orc enters Sentinel Hill",
+      "actor": "invader",
+      "map": 0,
+      "x": -10617.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the enemy town flags the Orc",
+      "actor": "invader",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "label": "The War Mode Guardian arrives 7 yards away",
+      "actor": "guardian",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Guardian gets Entering Town",
+      "actor": "guardian",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let four of its five seconds pass",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Entering Town is still running",
+      "actor": "guardian",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: so the Guardian is flagged when it casts",
+      "actor": "guardian",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "The Guardian casts Grand Entrance on the Orc",
+      "actor": "guardian",
+      "spell": 802870,
+      "target": "invader"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Entering Town runs out and unflags the Guardian",
+      "actor": "guardian",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: before the landing",
+      "actor": "guardian",
+      "metric": "spell_cast_count",
+      "equals": 0,
+      "spell": 802874
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the landing hits the flagged Orc",
+      "actor": "guardian",
+      "metric": "spell_damage_count",
+      "equals": 1,
+      "spell": 802874,
+      "target": "invader",
+      "periodic": false,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "The hit flags the Guardian again",
+      "actor": "guardian",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 2000
+    }
+  ]
+}

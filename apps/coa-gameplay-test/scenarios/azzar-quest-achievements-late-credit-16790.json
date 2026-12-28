@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "name": "Azzar Faire: a finished quest gives its missed achievement at login (#16790, #16791)",
+  "contract": [
+    "Issues #16790 and #16791: 90084 Gizmo's Right Hand comes with Those Who Bring the Dough (1650205), 90082 Wat",
+    "da future be hidin' with Da Cards Won't Keep Quiet (1650221). Both count kill credits that only these two",
+    "quests send, and each quest can be done once, so a character that finished one before the credits counted",
+    "could never earn its achievement.",
+    "Such a character receives it at its next login once the quest is turned in. The fixture completes the quests",
+    "without their credits, which leaves the same state. A quest that is complete but not turned in gives nothing",
+    "at login, and neither does a login without the quests."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8816.5,
+    "y": 627.0,
+    "z": 94.1,
+    "o": 3.8
+  },
+  "players": [
+    { "id": "veteran", "race": 1, "class": 1, "level": 60 },
+    { "id": "newcomer", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 1000 },
+    { "action": "prepare_quest", "label": "Those Who Bring the Dough is complete", "actor": "veteran",
+      "quest": 1650205 },
+    { "action": "prepare_quest", "label": "A Tipsy Destiny comes first", "actor": "veteran", "quest": 1650220 },
+    { "action": "reward_quest", "actor": "veteran", "quest": 1650220 },
+    { "action": "prepare_quest", "label": "Da Cards Won't Keep Quiet is complete", "actor": "veteran",
+      "quest": 1650221 },
+    { "action": "login_hooks", "label": "Log in before turning them in", "actor": "veteran" },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "CONTROL: a quest that is not turned in does not give Gizmo's Right Hand",
+      "actor": "veteran", "metric": "has_achievement", "achievement": 90084, "equals": 0 },
+    { "action": "assert", "label": "CONTROL: nor Wat da future be hidin'", "actor": "veteran",
+      "metric": "has_achievement", "achievement": 90082, "equals": 0 },
+    { "action": "reward_quest", "label": "Turn in Those Who Bring the Dough", "actor": "veteran",
+      "quest": 1650205 },
+    { "action": "assert", "label": "SETUP: turned in without the achievement", "actor": "veteran",
+      "metric": "has_achievement", "achievement": 90084, "equals": 0 },
+    { "action": "login_hooks", "label": "Log in with the first quest turned in", "actor": "veteran" },
+    { "action": "assert", "label": "DISCRIMINATING: the login gives Gizmo's Right Hand", "actor": "veteran",
+      "metric": "has_achievement", "achievement": 90084, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "CONTROL: only for the quest that is turned in", "actor": "veteran",
+      "metric": "has_achievement", "achievement": 90082, "equals": 0 },
+    { "action": "reward_quest", "label": "Turn in Da Cards Won't Keep Quiet", "actor": "veteran",
+      "quest": 1650221 },
+    { "action": "assert", "label": "SETUP: turned in without the achievement", "actor": "veteran",
+      "metric": "has_achievement", "achievement": 90082, "equals": 0 },
+    { "action": "login_hooks", "label": "Log in with both turned in", "actor": "veteran" },
+    { "action": "assert", "label": "DISCRIMINATING: the login gives Wat da future be hidin'", "actor": "veteran",
+      "metric": "has_achievement", "achievement": 90082, "equals": 1, "within_ms": 3000 },
+    { "action": "login_hooks", "label": "Log in without the quests", "actor": "newcomer" },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "CONTROL: no Gizmo's Right Hand without the quest", "actor": "newcomer",
+      "metric": "has_achievement", "achievement": 90084, "equals": 0 },
+    { "action": "assert", "label": "CONTROL: no Wat da future be hidin' either", "actor": "newcomer",
+      "metric": "has_achievement", "achievement": 90082, "equals": 0 }
+  ]
+}

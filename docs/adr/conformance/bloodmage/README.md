@@ -44,3 +44,4 @@ never renumbered once published (numbers `0025`–`0029` are unused from paralle
 | [0040](0040-owner-rulings-server-kept-client-text-updated.md) | Owner rulings Q-bm-1, Q-bm-2, Q-bm-4, Q-bm-11, and Q-bm-12: server behaviour kept with updated client texts | accepted |
 | [0041](0041-bloodmage-client-text-corrections-and-ledger-alignment.md) | Bloodmage client text overrides, candidate MPQ tooling, and ledger alignment | accepted |
 | [0042](0042-heart-rupturer-sanguine-rupture-mask-and-torment-dot-scaling.md) | Heart Rupturer Sanguine Rupture mask and Taldaram's Torment DoT SP scaling | accepted |
+| [0043](0043-bloodmage-live-parity-replication-shards-and-pve-power.md) | Bloodmage live parity: Vampyr's Kiss filter, periodic Blood Shards, Inhumane/Bloodchaser scaling, and resolved-copy PvE Power / target-modifier immunity | accepted |

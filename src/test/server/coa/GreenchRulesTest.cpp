@@ -63,12 +63,12 @@ TEST(GreenchRules, MechanicCountGrowsWithPlayers)
     EXPECT_EQ(CoAGreench::MechanicCount(3, 4, 5), 3u);
 }
 
-TEST(GreenchRules, BlizzardZonesStopAtFive)
+TEST(GreenchRules, BlizzardZonesStopAtFour)
 {
     EXPECT_EQ(CoAGreench::BlizzardZones(10), 3u);
-    EXPECT_EQ(CoAGreench::BlizzardZones(20), 5u);
-    EXPECT_EQ(CoAGreench::BlizzardZones(25), 5u);
-    EXPECT_EQ(CoAGreench::BlizzardZones(40), 5u);
+    EXPECT_EQ(CoAGreench::BlizzardZones(15), 4u);
+    EXPECT_EQ(CoAGreench::BlizzardZones(20), 4u);
+    EXPECT_EQ(CoAGreench::BlizzardZones(40), 4u);
 }
 
 TEST(GreenchRules, EligibleNeedsLevelSixtyAndAHit)

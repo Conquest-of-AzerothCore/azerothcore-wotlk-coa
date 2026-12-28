@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "name": "Thornheart 6-piece stacks Triumphant Harvest on nearby deaths",
+  "contract": [
+    "The Thornheart 6-piece bonus 823723 reads 'Whenever a nearby enemy dies, your damage done increases by",
+    "$823702s1%. Stacks up to $823702u times and lasts $823702d.' CoA's tier set harvest (AscensionTierSetHarvest)",
+    "did not list 823723 in TIER_SET_HARVEST_BONUSES, so the kill buff 823702 (Triumphant Harvest) never appeared.",
+    "A Mage kills a dummy without the bonus (CONTROL: no stack), then two dummies with 823723 active: the first",
+    "kill gives 1 stack of 823702 and the second gives 2 stacks."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "m",
+      "race": 1,
+      "class": 8,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "control",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 10,
+      "distance": 6,
+      "stationary": true
+    },
+    {
+      "id": "first",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 10,
+      "distance": 8,
+      "stationary": true
+    },
+    {
+      "id": "second",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 10,
+      "distance": 10,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 4000
+    },
+    {
+      "action": "learn",
+      "actor": "m",
+      "spell": 116
+    },
+    {
+      "action": "set_power",
+      "actor": "m",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Triumphant Harvest yet",
+      "actor": "m",
+      "metric": "aura",
+      "spell": 823702,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Kill the control dummy before the bonus is on",
+      "actor": "m",
+      "spell": 116,
+      "target": "control"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control dummy dies",
+      "actor": "control",
+      "metric": "health",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "wait",
+      "label": "Let a harvest that should not happen land",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a kill without the 6-piece bonus grants no stack",
+      "actor": "m",
+      "metric": "aura",
+      "spell": 823702,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Thornheart 6-piece bonus",
+      "actor": "m",
+      "spell": 823723,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the 6-piece bonus is active",
+      "actor": "m",
+      "metric": "aura",
+      "spell": 823723,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Kill the first nearby dummy",
+      "actor": "m",
+      "spell": 116,
+      "target": "first"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the first dummy dies",
+      "actor": "first",
+      "metric": "health",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the first nearby death gives one stack",
+      "actor": "m",
+      "metric": "aura_stacks",
+      "spell": 823702,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Kill the second nearby dummy",
+      "actor": "m",
+      "spell": 116,
+      "target": "second"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the second dummy dies",
+      "actor": "second",
+      "metric": "health",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the second nearby death stacks it to two",
+      "actor": "m",
+      "metric": "aura_stacks",
+      "spell": 823702,
+      "equals": 2,
+      "within_ms": 2000
+    }
+  ]
+}

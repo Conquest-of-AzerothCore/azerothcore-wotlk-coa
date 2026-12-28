@@ -32,9 +32,11 @@ constexpr uint32 SPELL_ICE_ENGRAVING = 653266;
 constexpr uint32 SPELL_ICE_ENGRAVING_STRIKE = 653217;
 constexpr uint32 SPELL_ARCANE_ENGRAVING = 653267;
 constexpr uint32 SPELL_ARCANE_ENGRAVING_MARK = 653263;
-constexpr uint32 SPELL_AIR_ENGRAVING_REPLICA = 653225;
-constexpr uint32 SPELL_WATER_ENGRAVING_PROC = 653216;
-constexpr uint32 SPELL_EARTH_ENGRAVING_PROC = 653221;
+constexpr uint32 SPELL_AIR_ENGRAVING_DAMAGE = 653226;
+constexpr uint32 SPELL_EARTH_ENGRAVING_DAMAGE = 653272;
+constexpr uint32 SPELL_WATER_ENGRAVING_FROST = 712492;
+constexpr uint32 SPELL_ARCANE_ENGRAVING_STORED_HEALING = 712493;
+constexpr uint32 SPELL_CONVERGENCE_DAMAGE = 560241;
 
 struct WeaponEngraving
 {
@@ -293,6 +295,7 @@ void ApplyGenesisContracts(SpellInfo* info)
         info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
         info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
         info->AscensionInheritsResolvedAmount = true;
+        info->AscensionInheritsPowerScaling = true;
         info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
     }
 }
@@ -310,40 +313,17 @@ void ApplyFrigidFusionContracts(SpellInfo* info)
     {
         info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
         info->AscensionInheritsResolvedAmount = true;
+        info->AscensionInheritsPowerScaling = true;
         info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
     }
 }
-
-constexpr uint32 HandBoundEngravings[] = {SPELL_FIRE_ENGRAVING, SPELL_ICE_ENGRAVING, SPELL_AIR_ENGRAVING_REPLICA,
-    SPELL_WATER_ENGRAVING_PROC, SPELL_ARCANE_ENGRAVING, SPELL_EARTH_ENGRAVING_PROC};
 
 enum class WeaponHand
 {
     Main,
     Off,
-    Ranged,
     None
 };
-
-bool StrikesWithWeapon(SpellInfo const* info)
-{
-    return info->HasEffect(SPELL_EFFECT_WEAPON_DAMAGE) || info->HasEffect(SPELL_EFFECT_WEAPON_DAMAGE_NOSCHOOL) ||
-        info->HasEffect(SPELL_EFFECT_NORMALIZED_WEAPON_DMG) || info->HasEffect(SPELL_EFFECT_WEAPON_PERCENT_DAMAGE);
-}
-
-WeaponHand HandOfDamage(ProcEventInfo& eventInfo)
-{
-    DamageInfo const* damage = eventInfo.GetDamageInfo();
-    WeaponAttackType const attackType = damage ? damage->GetAttackType() : BASE_ATTACK;
-    if (attackType == OFF_ATTACK)
-        return WeaponHand::Off;
-    if (attackType == RANGED_ATTACK)
-        return WeaponHand::Ranged;
-    SpellInfo const* info = eventInfo.GetSpellInfo();
-    Spell const* spell = eventInfo.GetProcSpell();
-    bool const scriptedMainHand = spell && spell->GetScriptMeleeAttackType() == BASE_ATTACK;
-    return !info || scriptedMainHand || StrikesWithWeapon(info) ? WeaponHand::Main : WeaponHand::None;
-}
 
 ObjectGuid EquippedWeaponGuid(Player const* player, uint8 slot)
 {
@@ -367,12 +347,11 @@ WeaponHand OtherHand(WeaponHand hand)
     return hand == WeaponHand::Main ? WeaponHand::Off : WeaponHand::Main;
 }
 
-bool HasEngravingOnHand(Player const* player, WeaponHand hand)
+bool HasSameEngravingOnHand(Player const* player, uint32 engraving, WeaponHand hand)
 {
     ObjectGuid const weapon = EquippedWeaponGuid(player,
         hand == WeaponHand::Main ? EQUIPMENT_SLOT_MAINHAND : EQUIPMENT_SLOT_OFFHAND);
-    return weapon && std::any_of(std::begin(HandBoundEngravings), std::end(HandBoundEngravings),
-        [player, weapon](uint32 engraving) { return player->GetAura(engraving, player->GetGUID(), weapon); });
+    return weapon && player->GetAura(engraving, player->GetGUID(), weapon);
 }
 
 struct EngravingDraw
@@ -383,12 +362,13 @@ struct EngravingDraw
     ObjectGuid Owner;
     ObjectGuid Victim;
     Milliseconds Time = 0ms;
+    WeaponAttackType AttackType = BASE_ATTACK;
     WeaponHand Hand = WeaponHand::None;
 
     bool SameEvent(EngravingDraw const& other) const
     {
         return Event == other.Event && Cast == other.Cast && Damage == other.Damage && Owner == other.Owner &&
-            Victim == other.Victim && Time == other.Time;
+            Victim == other.Victim && Time == other.Time && AttackType == other.AttackType;
     }
 };
 
@@ -398,8 +378,10 @@ thread_local std::size_t NextEngravingDraw = 0;
 WeaponHand DrawnEngravingHand(Player const* player, ProcEventInfo& eventInfo)
 {
     Unit const* target = eventInfo.GetActionTarget();
-    EngravingDraw draw{&eventInfo, eventInfo.GetProcSpell(), eventInfo.GetDamageInfo(), player->GetGUID(),
-        target ? target->GetGUID() : ObjectGuid::Empty, GameTime::GetGameTimeMS()};
+    DamageInfo const* damage = eventInfo.GetDamageInfo();
+    EngravingDraw draw{&eventInfo, eventInfo.GetProcSpell(), damage, player->GetGUID(),
+        target ? target->GetGUID() : ObjectGuid::Empty, GameTime::GetGameTimeMS(),
+        damage ? damage->GetAttackType() : BASE_ATTACK};
     for (EngravingDraw const& made : EngravingDraws)
         if (made.Hand != WeaponHand::None && made.SameEvent(draw))
             return made.Hand;
@@ -407,6 +389,25 @@ WeaponHand DrawnEngravingHand(Player const* player, ProcEventInfo& eventInfo)
     EngravingDraws[NextEngravingDraw] = draw;
     NextEngravingDraw = (NextEngravingDraw + 1) % EngravingDraws.size();
     return draw.Hand;
+}
+
+bool IsWeaponEngravingPayload(uint32 spellId)
+{
+    switch (spellId)
+    {
+        case SPELL_FIREBRAND:
+        case SPELL_WATER_ENGRAVING_DRAIN:
+        case SPELL_ICE_ENGRAVING_STRIKE:
+        case SPELL_ARCANE_ENGRAVING_MARK:
+        case SPELL_AIR_ENGRAVING_DAMAGE:
+        case SPELL_EARTH_ENGRAVING_DAMAGE:
+        case SPELL_WATER_ENGRAVING_FROST:
+        case SPELL_ARCANE_ENGRAVING_STORED_HEALING:
+        case SPELL_CONVERGENCE_DAMAGE:
+            return true;
+        default:
+            return false;
+    }
 }
 }
 
@@ -424,15 +425,20 @@ void TriggerRunemasterWeaponEngravings(Unit* caster, Unit* target)
 
 bool RunemasterEngravingRollsForDamageHand(Aura const* engraving, ProcEventInfo& eventInfo)
 {
+    if (SpellInfo const* spell = eventInfo.GetSpellInfo())
+    {
+        if (spell->Id == SPELL_GENESIS_DAMAGE)
+            return false;
+        if (IsWeaponEngravingPayload(spell->Id) &&
+            (!eventInfo.GetProcSpell() || eventInfo.GetProcSpell()->IsTriggered()))
+            return false;
+    }
     Player const* player = engraving->GetUnitOwner()->ToPlayer();
     WeaponHand const engravedHand = player ? HandOfEngraving(player, engraving->GetCastItemGUID()) : WeaponHand::None;
     if (engravedHand == WeaponHand::None)
         return true;
-    WeaponHand const damageHand = HandOfDamage(eventInfo);
-    if (damageHand == WeaponHand::None)
-        return !HasEngravingOnHand(player, OtherHand(engravedHand)) ||
-            DrawnEngravingHand(player, eventInfo) == engravedHand;
-    return damageHand == engravedHand;
+    return !HasSameEngravingOnHand(player, engraving->GetId(), OtherHand(engravedHand)) ||
+        DrawnEngravingHand(player, eventInfo) == engravedHand;
 }
 
 void ApplyAscensionRunemasterBrandContracts(SpellInfo* info)

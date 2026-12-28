@@ -20,15 +20,14 @@ enum TremorSpells : uint32
     TremblingRage = 560135
 };
 
-constexpr float FirstTickMultiplier = 0.30f;
-constexpr float RampSpan = 1.40f;
+constexpr float BaseTickMultiplier = 0.55f;
+constexpr float StepTickMultiplier = 0.30f;
+constexpr int32 MaxRampSteps = 3;
 
-float TremorTickMultiplier(int32 tick, int32 ticks)
+float TremorTickMultiplier(int32 tick)
 {
-    if (ticks <= 1)
-        return 1.0f;
-    int32 index = std::clamp(tick, 1, ticks) - 1;
-    return FirstTickMultiplier + RampSpan * float(index) / float(ticks - 1);
+    int32 step = std::clamp((std::max(1, tick) - 1) / 2, 0, MaxRampSteps);
+    return BaseTickMultiplier + StepTickMultiplier * float(step);
 }
 
 void EnergizeTremor(Unit* caster, SpellInfo const* info, uint32 damage)
@@ -83,7 +82,7 @@ class aura_ascension_seismic_tremor_ramp : public AuraScript
 
     void Ramp(AuraEffect const* effect)
     {
-        float amount = float(_flat) * TremorTickMultiplier(int32(effect->GetTickNumber()), effect->GetTotalTicks());
+        float amount = float(_flat) * TremorTickMultiplier(int32(effect->GetTickNumber()));
         GetEffect(effect->GetEffIndex())->SetAmount(int32(std::lround(amount)));
     }
 

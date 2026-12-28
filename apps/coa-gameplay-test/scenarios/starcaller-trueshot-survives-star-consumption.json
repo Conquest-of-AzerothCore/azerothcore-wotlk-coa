@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "name": "Trueshot completes when its Scattered Star is consumed mid-cast",
+  "contract": [
+    "Trueshot 520590 (ranks 520590/520737/520738/520739, CastingTimeIndex 23 = 1800 ms) carries TargetAuraSpell",
+    "804378 like Starfire Shot 801978. Spell::_cast repeats CheckCast(false) on completion, so if a Scattered Star",
+    "is consumed mid-cast the cast aborts. Mirroring commit ace89542fd for Starfire Shot, ApplyContracts clears",
+    "TargetAuraSpell on Any(info, {801978, 520590}) and OnSpellCheckCast enforces 804378 only when strict is true.",
+    "This scenario starts Trueshot with 804378 on a hostile PvP victim, removes 804378 at 600 ms into the 1800 ms",
+    "cast, asserts spell_cast_count == 1, then attempts a second Trueshot without 804378 and asserts the count",
+    "stays at 1."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 1, "x": 2269.03, "y": -6608.37, "z": 125.192, "o": 0 },
+  "players": [
+    { "id": "starcaller", "race": 1, "class": 26, "level": 80, "spell_hit_rating": 10000, "ranged_hit_rating": 10000, "allow_regeneration": false },
+    { "id": "victim", "race": 2, "class": 1, "level": 80, "allow_regeneration": false }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "relocate", "actor": "victim", "dx": 12.0 },
+    { "action": "set_aura", "actor": "starcaller", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "starcaller", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "starcaller", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "starcaller", "enabled": true },
+    { "action": "set_aura", "actor": "victim", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "victim", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "victim", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "victim", "enabled": true },
+    { "action": "set_health", "actor": "victim", "maximum": 1000000, "value": 1000000 },
+    { "action": "add_item", "actor": "starcaller", "item": 2504 },
+    { "action": "equip", "actor": "starcaller", "item": 2504, "slot": 17 },
+    { "action": "learn", "actor": "starcaller", "spell": 520590 },
+    { "action": "set_aura", "actor": "victim", "spell": 804378, "stacks": 1 },
+    { "action": "assert", "actor": "victim", "metric": "aura_stacks", "spell": 804378, "equals": 1 },
+    { "action": "assert", "actor": "starcaller", "metric": "spell_cast_count", "spell": 520590, "equals": 0 },
+    { "action": "cast", "label": "Begin Trueshot (1800 ms)", "actor": "starcaller", "spell": 520590, "target": "victim" },
+    { "action": "wait", "label": "600 ms into the cast", "ms": 600 },
+    { "action": "set_aura", "label": "Remove Scattered Star mid-cast", "actor": "victim", "spell": 804378, "stacks": 0 },
+    { "action": "assert", "actor": "victim", "metric": "aura_stacks", "spell": 804378, "equals": 0 },
+    { "action": "wait", "label": "Past the end of the cast", "ms": 3000 },
+    { "action": "assert", "label": "Trueshot still completes", "actor": "starcaller", "metric": "spell_cast_count", "spell": 520590, "equals": 1 },
+    { "action": "cast", "label": "Attempt Trueshot without 804378", "actor": "starcaller", "spell": 520590, "target": "victim" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert", "label": "Starting Trueshot without 804378 is still refused", "actor": "starcaller", "metric": "spell_cast_count", "spell": 520590, "equals": 1 }
+  ]
+}

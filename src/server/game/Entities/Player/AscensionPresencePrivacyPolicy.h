@@ -13,6 +13,12 @@ namespace PresencePrivacy
     {
         return mercenary || (highRisk && !sameTeam);
     }
+
+    // Real ID friends: same rule as Hidden, kept separate so the normal friend list is untouched.
+    [[nodiscard]] constexpr bool RealIdHidden(bool sameTeam, bool highRisk, bool mercenary)
+    {
+        return mercenary || (highRisk && !sameTeam);
+    }
 }
 
 #endif

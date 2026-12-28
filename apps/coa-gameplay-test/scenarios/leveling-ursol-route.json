@@ -1,0 +1,674 @@
+{
+  "schema": 1,
+  "name": "Ashenvale encounter through completion",
+  "contract": "Verify the full encounter and final reward through normal vendor, loot and interaction paths. Random drops, reputation and money are fixtures.",
+  "location": {
+    "map": 1,
+    "x": 2437.96,
+    "y": -816.674,
+    "z": 134.973,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 6,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "timeout_ms": 120000,
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255059 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255059
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255058 from 255341",
+      "quest": 255058,
+      "entry": 255341
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255058 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255058
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 355104,
+      "count": 6
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255058 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255058
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255058 in at 255341",
+      "quest": 255058,
+      "reward": 0,
+      "entry": 255341
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255058 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255058
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355104",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355104
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255059 from 255341",
+      "quest": 255059,
+      "entry": 255341
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255059 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255059
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 2391.33,
+      "y": -876.639,
+      "z": 149.214,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 6150
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 255340
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255059 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255059
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 2437.96,
+      "y": -816.674,
+      "z": 134.973,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255059 in at 255341",
+      "quest": 255059,
+      "reward": 0,
+      "entry": 255341
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255059 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255059
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 1 of 355106",
+      "equals": 1,
+      "item": 355106
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 2394.2,
+      "y": -876.03,
+      "z": 148.84,
+      "o": 3.35
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 400000,
+      "value": 400000
+    },
+    {
+      "action": "set_money",
+      "actor": "p",
+      "value": 11000000
+    },
+    {
+      "action": "set_reputation",
+      "actor": "p",
+      "id": 576,
+      "value": 41000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 7025.3,
+      "y": -2135.6,
+      "z": 586.51,
+      "o": 3.35
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "as": "meilosh",
+      "entry": 11557,
+      "radius": 10
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "meilosh"
+        }
+      ],
+      "consumed": false,
+      "label": "Browse Meilosh in Timbermaw Hold"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "label": "Open Timbermaw vendor",
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 418,
+      "fields": [
+        {
+          "actor_guid": "meilosh"
+        },
+        {
+          "u32": 355107
+        },
+        {
+          "vendor_slot": 355107
+        },
+        {
+          "u32": 1
+        },
+        {
+          "u8": 0
+        }
+      ],
+      "consumed": false,
+      "label": "Buy an Ancient Stick"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 0 of 355107",
+      "equals": 0,
+      "item": 355107
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "carried_money",
+      "label": "Kept the gold below Exalted",
+      "equals": 11000000
+    },
+    {
+      "action": "set_reputation",
+      "actor": "p",
+      "id": 576,
+      "value": 42999
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "meilosh"
+        }
+      ],
+      "consumed": false,
+      "label": "Browse Meilosh in Timbermaw Hold"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "label": "Browse again at Exalted",
+      "min": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "vendor_price",
+      "label": "Meilosh offers an Exalted price of 800 gold",
+      "equals": 8000000,
+      "item": 355107
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 418,
+      "fields": [
+        {
+          "actor_guid": "meilosh"
+        },
+        {
+          "u32": 355107
+        },
+        {
+          "vendor_slot": 355107
+        },
+        {
+          "u32": 1
+        },
+        {
+          "u8": 0
+        }
+      ],
+      "consumed": false,
+      "label": "Buy an Ancient Stick"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 1 of 355107",
+      "equals": 1,
+      "item": 355107,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "carried_money",
+      "label": "Spent 800 gold on the Ancient Stick",
+      "equals": 3000000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 6836.57,
+      "y": -1966.58,
+      "z": 551.481,
+      "o": 3.35
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 9462,
+      "kill": true,
+      "radius": 28
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "p",
+      "entry": 9462
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355108
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 1 of 355108",
+      "equals": 1,
+      "item": 355108,
+      "within_ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 6725.09,
+      "y": -5277.69,
+      "z": 778.638,
+      "o": 3.35
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 10738,
+      "kill": true,
+      "radius": 28
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "p",
+      "entry": 10738
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355110
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 1 of 355110",
+      "equals": 1,
+      "item": 355110,
+      "within_ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 2394.2,
+      "y": -876.03,
+      "z": 148.84,
+      "o": 3.35
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "as": "bear",
+      "entry": 255340,
+      "radius": 18
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 355106,
+      "spell": 355603
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 1 of 355111",
+      "equals": 1,
+      "item": 355111
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 0 of 355106",
+      "equals": 0,
+      "item": 355106
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 0 of 355107",
+      "equals": 0,
+      "item": 355107
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 0 of 355108",
+      "equals": 0,
+      "item": 355108
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 0 of 355110",
+      "equals": 0,
+      "item": 355110
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 355111,
+      "spell": 355604,
+      "target": "bear"
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "channel_object_entry",
+      "label": "Channel targets Mishu",
+      "equals": 255340
+    },
+    {
+      "action": "assert",
+      "actor": "bear",
+      "metric": "aura",
+      "label": "Rod channel reservation",
+      "equals": 1,
+      "spell": 355607
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "combat",
+      "label": "No combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 0 of 559205",
+      "equals": 0,
+      "item": 559205
+    },
+    {
+      "action": "wait",
+      "ms": 5700
+    },
+    {
+      "action": "assert",
+      "actor": "bear",
+      "metric": "aura",
+      "label": "Rod channel reservation",
+      "equals": 0,
+      "spell": 355607
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "combat",
+      "label": "No combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 1 of 559205",
+      "equals": 1,
+      "item": 559205
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 1 of 355111",
+      "equals": 1,
+      "item": 355111
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 559205,
+      "spell": 55884
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "knows_spell",
+      "label": "Riding Mishu",
+      "equals": 1,
+      "spell": 364443,
+      "within_ms": 3500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 364443
+    },
+    {
+      "action": "wait",
+      "ms": 2600
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "mount_display_id",
+      "label": "Mishu display",
+      "equals": 141655
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 0 of 559205",
+      "equals": 0,
+      "item": 559205
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 1 of 355111",
+      "equals": 1,
+      "item": 355111
+    },
+    {
+      "action": "wait",
+      "ms": 5800
+    }
+  ],
+  "vanity_ownership": {
+    "unlock_all": false,
+    "starter_items": []
+  }
+}

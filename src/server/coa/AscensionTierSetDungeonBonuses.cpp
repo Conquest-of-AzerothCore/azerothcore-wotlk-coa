@@ -5,6 +5,7 @@
 #include "SpellAuraEffects.h"
 #include "SpellAuras.h"
 #include "SpellInfo.h"
+#include "SpellMgr.h"
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
 #include <algorithm>
@@ -14,14 +15,13 @@ namespace
 {
 
 constexpr uint32 IMPOSING_PRESENCE_MARK = 823706;
-constexpr uint32 CADAVEROUS_FIXATING_PRESENCE = 823725;
-constexpr uint32 DEATHBONE_FIXATING_PRESENCE = 823743;
+constexpr std::array<uint32, 5> FIXATING_PRESENCE_BONUSES = {823725, 823735, 823737, 823743, 823779};
 constexpr std::array<uint32, 3> FIXATING_PRESENCE_EFFECTS = {823757, 823758, 823759};
 constexpr uint32 NURTURING_TOUCH = 823753;
-constexpr uint32 DEVOUT_MYTHICAL_PROTECTOR = 823712;
-constexpr uint32 WILDHEART_MYTHICAL_PROTECTOR = 823720;
+constexpr std::array<uint32, 4> MYTHICAL_PROTECTOR_BONUSES = {823712, 823720, 823728, 823744};
 constexpr uint32 MYTHICAL_PROTECTOR = 823707;
 constexpr uint32 DEPLETED_SOUL = 823756;
+constexpr uint32 MAGICAL_SURGE = 954172;
 
 constexpr std::array<AuraType, 7> CASTING_PREVENTING_AURAS = {SPELL_AURA_MOD_STUN, SPELL_AURA_MOD_FEAR,
     SPELL_AURA_MOD_CONFUSE, SPELL_AURA_MOD_SILENCE, SPELL_AURA_MOD_PACIFY_SILENCE, SPELL_AURA_MOD_CHARM,
@@ -104,7 +104,8 @@ public:
         Creature* creature = unit->ToCreature();
         Player* player = victim ? victim->ToPlayer() : nullptr;
         if (!creature || !player || creature->IsControlledByPlayer() ||
-            !player->HasAnyAuras(CADAVEROUS_FIXATING_PRESENCE, DEATHBONE_FIXATING_PRESENCE))
+            std::none_of(FIXATING_PRESENCE_BONUSES.begin(), FIXATING_PRESENCE_BONUSES.end(),
+                [player](uint32 spellId) { return player->HasAura(spellId); }))
             return;
 
         if (player->GetVictim() != creature && player->GetTarget() != creature->GetGUID())
@@ -120,7 +121,8 @@ public:
         if (!player || aura->GetSpellInfo()->IsPositive() || !PreventsCasting(aura))
             return;
 
-        if (!player->HasAnyAuras(DEVOUT_MYTHICAL_PROTECTOR, WILDHEART_MYTHICAL_PROTECTOR) ||
+        if (std::none_of(MYTHICAL_PROTECTOR_BONUSES.begin(), MYTHICAL_PROTECTOR_BONUSES.end(),
+                [player](uint32 spellId) { return player->HasAura(spellId); }) ||
             player->HasAura(DEPLETED_SOUL))
             return;
 
@@ -144,10 +146,89 @@ public:
             unit->RemoveAurasDueToSpell(NURTURING_TOUCH);
     }
 };
+
+bool HasDirectDamageEffect(SpellInfo const* spellInfo)
+{
+    return spellInfo->HasEffect(SPELL_EFFECT_SCHOOL_DAMAGE) || spellInfo->HasEffect(SPELL_EFFECT_HEALTH_LEECH);
+}
+
+bool IsDirectDamageSpell(SpellInfo const* spellInfo)
+{
+    if (spellInfo->IsAutoRepeatRangedSpell())
+        return false;
+    if (HasDirectDamageEffect(spellInfo))
+        return true;
+
+    for (SpellEffectInfo const& effect : spellInfo->GetEffects())
+    {
+        if (effect.Effect != SPELL_EFFECT_TRIGGER_MISSILE && effect.Effect != SPELL_EFFECT_TRIGGER_SPELL &&
+            effect.Effect != SPELL_EFFECT_TRIGGER_MISSILE_SPELL_WITH_VALUE &&
+            effect.Effect != SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE)
+            continue;
+
+        SpellInfo const* triggered = sSpellMgr->GetSpellInfo(effect.TriggerSpell);
+        if (triggered && HasDirectDamageEffect(triggered))
+            return true;
+    }
+    return false;
+}
+
+class aura_ascension_magical_surge_set : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_magical_surge_set);
+
+    bool Validate(SpellInfo const*) override
+    {
+        return ValidateSpellInfo({MAGICAL_SURGE});
+    }
+
+    void SkipWhileRecovering(AuraEffect const*)
+    {
+        Player const* player = GetTarget()->ToPlayer();
+        if (!player || player->HasSpellCooldown(MAGICAL_SURGE))
+            PreventDefaultAction();
+    }
+
+    void EndSurge(AuraEffect const*, AuraEffectHandleModes)
+    {
+        GetTarget()->RemoveAurasDueToSpell(MAGICAL_SURGE);
+    }
+
+    void Register() override
+    {
+        OnEffectPeriodic += AuraEffectPeriodicFn(aura_ascension_magical_surge_set::SkipWhileRecovering,
+            EFFECT_0, SPELL_AURA_PERIODIC_TRIGGER_SPELL);
+        AfterEffectRemove += AuraEffectRemoveFn(aura_ascension_magical_surge_set::EndSurge,
+            EFFECT_0, SPELL_AURA_PERIODIC_TRIGGER_SPELL, AURA_EFFECT_HANDLE_REAL);
+    }
+};
+
+class ascension_magical_surge_contracts : public GlobalScript
+{
+public:
+    ascension_magical_surge_contracts() : GlobalScript("ascension_magical_surge_contracts",
+        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR, GLOBALHOOK_ON_IS_AFFECTED_BY_SPELL_MOD_CHECK}) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (info && info->Id == MAGICAL_SURGE)
+            info->ProcCharges = 1;
+    }
+
+    bool OnIsAffectedBySpellModCheck(SpellInfo const* affectSpell, SpellInfo const* checkSpell,
+        SpellModifier const* mod) override
+    {
+        bool const hastened = affectSpell->Id == MAGICAL_SURGE && mod->op == SPELLMOD_CASTING_TIME &&
+            IsDirectDamageSpell(checkSpell);
+        return !hastened;
+    }
+};
 }
 
 void AddSC_AscensionTierSetDungeonBonuses()
 {
+    RegisterSpellScript(aura_ascension_magical_surge_set);
+    new ascension_magical_surge_contracts();
     RegisterSpellScript(aura_ascension_tier_set_imposing_presence);
     RegisterSpellScript(aura_ascension_tier_set_nurturing_touch);
     RegisterSpellScript(aura_ascension_tier_set_nurturing_intent);

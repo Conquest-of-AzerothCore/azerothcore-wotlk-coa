@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "name": "Starcaller mounts reach the client with their faction race masks (#15239)",
+  "contract": [
+    "Player report 2026-12-18: a level-60 Blood Elf Starcaller sees neither Huntress Saber 524643 nor Moonchaser Kodo",
+    "525075 in the Book of Ascension or at the trainer. rev_20261208_15239 gave SkillLineAbility row 20077 (Saber) race",
+    "mask 1101 and row 24763 (Kodo) mask 690 on the server only. The client keeps its DBC masks (1544 and 32) unless the",
+    "server streams the rows through coa_client_skill_line_ability, so it hid the Kodo from every Horde race but Tauren.",
+    "Both rows are now streamed at login. The harness reads the streamed SMSG_PATCH_SKILL_LINE_ABILITY rows (-1 when a",
+    "row was never streamed), not the rendered trainer window."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "belf", "race": 10, "class": 26, "level": 60 }
+  ],
+  "steps": [
+    { "action": "assert", "actor": "belf", "metric": "skill_line_ability", "spell": 806229, "equals": 47,
+      "within_ms": 5000, "label": "CONTROL: the login stream reached the client (Ancestral Evolution row 832)" },
+    { "action": "assert", "actor": "belf", "metric": "skill_line_ability_race_mask", "spell": 525075, "equals": 690,
+      "label": "DISCRIMINATING: the client gets the Kodo for every Horde race (-1 when not streamed, DBC 32)" },
+    { "action": "assert", "actor": "belf", "metric": "skill_line_ability", "spell": 525075, "equals": 93,
+      "label": "the Kodo row keeps its SkillLine" },
+    { "action": "assert", "actor": "belf", "metric": "skill_line_ability_race_mask", "spell": 524643, "equals": 1101,
+      "label": "DISCRIMINATING: the client gets the Saber for every Alliance race only (-1 when not streamed, DBC 1544)" },
+    { "action": "assert", "actor": "belf", "metric": "skill_line_ability", "spell": 524643, "equals": 93,
+      "label": "the Saber row keeps its SkillLine" }
+  ]
+}

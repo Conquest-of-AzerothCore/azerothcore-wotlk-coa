@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "name": "Rot Hide Stash 6942550 rests on the table top at its in-game height (#15230)",
+  "contract": "#15230 reported Rot Hide Stash (guid 6942550, Fenris Keep) clipping through its table. The #9736 fix put it at the vmap ground height 61.6614, 0.19 yd under the in-game authored height 61.855438 at which it sat on the table. Expected: the stash stands at 61.855438 and still rests on the surface under it.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 5
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rot Hide Stash 6942550 stands at its in-game table height (was 0.19 yd lower)",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6942550,
+      "spawn_type": "gameobject",
+      "x": 992.93,
+      "y": 692.14,
+      "z": 61.855438,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "rests on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6942550,
+      "spawn_type": "gameobject",
+      "min": -0.5,
+      "max": 0.5
+    },
+    {
+      "action": "assert",
+      "label": "clear of walls",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6942550,
+      "spawn_type": "gameobject",
+      "min": 0.1
+    }
+  ]
+}

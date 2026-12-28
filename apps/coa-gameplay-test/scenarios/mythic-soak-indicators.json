@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "name": "Mythic soak mechanics show the Magmus soak indicator",
+  "contract": "Shared-damage soaks get the Overheated Core ground indicator Magmus uses, coloured per mechanic: Ironaya's Titan Overload purple (9985425), Forresten's Piercing Solo white (9985426), Wyrmthalak's Warlord's Execution red (9985427), Bazzalan's Deadly Ambush green (9985428), Fengus' Ogre Toss landing brown (9985429) and Bael'Gar's Seismic Roar a large red one on Bael'Gar (9985430). This case covers the player-borne marker (Ironaya) and the boss-borne one (Bael'Gar); it needs CoA.Mythic.ExtraAbilities.Enable = 1.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "u",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "b",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "u",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "label": "u stands at Ironaya's spawn in a Mythic Uldaman",
+      "actor": "u",
+      "map": 70,
+      "x": -235.673,
+      "y": 309.639,
+      "z": -47.5976,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: u is on Mythic",
+      "actor": "u",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "u",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "summon",
+      "actor": "u",
+      "as": "ironaya",
+      "entry": 7228,
+      "distance": 3
+    },
+    {
+      "action": "creature_attack",
+      "actor": "ironaya",
+      "target": "u"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Titan Overload marks its target with the purple soak indicator",
+      "actor": "u",
+      "metric": "aura",
+      "spell": 9985425,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the target carries Titan Overload itself",
+      "actor": "u",
+      "metric": "aura",
+      "spell": 9985002,
+      "equals": 1
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "b",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "label": "b stands at Bael'Gar's spawn in a Mythic Blackrock Depths",
+      "actor": "b",
+      "map": 230,
+      "x": 702.416,
+      "y": 184.462,
+      "z": -71.988,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: b is on Mythic",
+      "actor": "b",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "b",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "summon",
+      "actor": "b",
+      "as": "baelgar",
+      "entry": 9016,
+      "distance": 3
+    },
+    {
+      "action": "creature_attack",
+      "actor": "baelgar",
+      "target": "b"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Seismic Roar shows the large red soak indicator on Bael'Gar",
+      "actor": "baelgar",
+      "metric": "aura",
+      "spell": 9985430,
+      "equals": 1,
+      "within_ms": 20000
+    }
+  ]
+}

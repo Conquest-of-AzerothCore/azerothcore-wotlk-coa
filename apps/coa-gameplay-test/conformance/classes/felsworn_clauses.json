@@ -2757,7 +2757,7 @@
         }
       ]
     },
-    "reason": "Split by claim (fw-l2b, review fw-rl2 I-1): 'up to a maximum of 10 enemies' is judged by extras_cap (primary + 10 additional enemies struck of 11 offered, ok in both runs of prove3 20261123-230759 / -230830). Until fw-bdir, 'dealing less damage with each target struck.' stayed unlabelled: no judge compares the damage of one cast across its targets (ratio_to_metric refuses a summed reading); the code factor is max(0.2, 1 - 0.1 x index), AscensionFelswornAbilities.cpp:228-238. fw-bdir (mentor D-100 (5), D-101): the 9-target proof is '707444 behaviour_metric_delta target_order' (Fel Fireball on the primary and 8 dummies, 16 casts, mean plain damage strictly falling along the measured distance from the primary, ADR 1276); the claim stayed unlabelled, status 5 on owner question N-12: the server factor reaches 0.2 at the 9th target and its floor binds from the 10th target struck (AscensionFelswornAbilities.cpp:238), which the tooltip does not state, and 'up to a maximum of 10 enemies' allows 11 targets. Owner ruling Felsworn O-37 (2026-11-24, Felsworn ADR 0031): keep the 20% floor, no server change; the claim is labelled with the 9-target proof '707444 behaviour_metric_delta target_order' and counts by the ruling, targets 9 to 11 conformant by it (fw-bdir2).",
+    "reason": "Split by claim (fw-l2b, review fw-rl2 I-1): 'up to a maximum of 10 enemies' is judged by extras_cap (primary + 10 additional enemies struck of 11 offered, ok in both runs of prove3 20261123-230759 / -230830). Until fw-bdir, 'dealing less damage with each target struck.' stayed unlabelled: no judge compares the damage of one cast across its targets (ratio_to_metric refuses a summed reading); the code factor is max(0.2, 1 - 0.1 x index), AscensionFelswornAbilities.cpp:228-238. fw-bdir (mentor D-100 (5), D-101): the 9-target proof is '707444 behaviour_metric_delta target_order' (Fel Fireball on the primary and 8 dummies, 16 casts, mean plain damage strictly falling along the measured distance from the primary, ADR 1276); the claim stayed unlabelled, status 5 on owner question N-12: the server factor reaches 0.2 at the 9th target and its floor binds from the 10th target struck (AscensionFelswornAbilities.cpp:238), which the tooltip does not state, and 'up to a maximum of 10 enemies' allows 11 targets. Owner ruling Felsworn O-37 (2026-11-24, Felsworn ADR 0031): keep the 20% floor, no server change; the claim is labelled with the 9-target proof '707444 behaviour_metric_delta target_order' and counts by the ruling, targets 9 to 11 conformant by it (fw-bdir2). Superseded for 707444 by Felsworn ADR 0035 (owner go 2026-12-18): August 2026 Ascension live logs (Halyaxx fight 2780) show 11 targets struck for ~1,008-1,368 non-crit each with 0% falloff; the decay block was removed from AscensionFelswornAbilities.cpp and the claim label is updated to '707444 behaviour_metric_delta no_falloff' (same_arm_ratio 1.0 within 0.15 between area10 and primary dummy). Carve (803715) keeps ADR 0031 falloff.",
     "claims": [
       {
         "claim": "up to a maximum of 10 enemies",
@@ -2768,7 +2768,7 @@
       {
         "claim": "dealing less damage with each target struck.",
         "labels": [
-          "707444 behaviour_metric_delta target_order"
+          "707444 behaviour_metric_delta no_falloff"
         ]
       }
     ]
@@ -3028,12 +3028,13 @@
       {
         "claim": "dealing less damage with each target struck.",
         "labels": [
-          "800206 behaviour_metric_delta target_order"
+          "800206 behaviour_metric_delta single_target",
+          "800206 behaviour_metric_delta multi_target_falloff"
         ]
       }
     ],
     "tool_gap": {
-      "reason": "The tooltip gives no figure for the end slash: it states a direction only (more Weapon Damage with a longer channel, less with each target struck). No existing kind compared a spell's damage across channel lengths or across the targets of one cast (fw-ea5); power_term_direction judges attack power only and hit_ratio needs a stated bonus. Closed by fw-bdir (ADR 1276): the metric_delta options channel_lengths (the end slash 803715 after channels ended at set times) and target_order (per-target damage order) carry the two directions.",
+      "reason": "The tooltip gives no figure for the end slash: it states a direction only (more Weapon Damage with a longer channel, less with each target struck). No existing kind compared a spell's damage across channel lengths or across the targets of one cast (fw-ea5); power_term_direction judges attack power only and hit_ratio needs a stated bonus. Closed by fw-bdir (ADR 1276): the metric_delta options channel_lengths (the end slash 803715 after channels ended at set times) and target_order (per-target damage order) carry the two directions. Felsworn ADR 0036 (2026-12-19) replaces target_order on Carve with single_target and multi_target_falloff.",
       "attempts": [
         {
           "agent": "fw-ea5",
@@ -3041,7 +3042,7 @@
         }
       ]
     },
-    "reason": "fw-bdir (mentor D-100, D-101, ADR 1276): 'Upon ending the channel, slash in front of you, dealing increased Weapon Damage with both weapons based on how long you channel' is judged by channel_lengths (the end slash 803715 lands twice, one per weapon, after a full channel and after the channel is ended at 650 and 1400 ms; the mean plain damage over 5 casts per length rises strictly with the length); 'dealing less damage with each target struck' by target_order (9 targets in front, 8 full channels, mean plain damage strictly falling along the measured distance from the caster). The server's 0.2 floor binds from the 10th target struck (AscensionFelswornAuras.cpp:237; no target cap, the loop stops at 25, AscensionFelswornAuras.cpp:248), outside the 9 judged targets; owner ruling Felsworn O-37 (2026-11-24, question N-12, Felsworn ADR 0031) keeps the floor. The channel_lengths judge reads the channel aura after each cancel (void if still up) and requires a rise without overlap (review fw-rbdir I-1, mentor D-106)."
+    "reason": "fw-bdir (mentor D-100, D-101, ADR 1276): 'Upon ending the channel, slash in front of you, dealing increased Weapon Damage with both weapons based on how long you channel' is judged by channel_lengths (the end slash 803715 lands twice, one per weapon, after a full channel and after the channel is ended at 650 and 1400 ms; the mean plain damage over 5 casts per length rises strictly with the length; the channel_lengths judge reads the channel aura after each cancel and requires a rise without overlap, review fw-rbdir I-1, mentor D-106). Felsworn ADR 0036 (owner ruling 2026-12-19, superseding O-37 / ADR 0031 for Carve 800206/803715 only): 'dealing less damage with each target struck.' is judged by single_target (N = 1, expected ~726, [640..820]) and multi_target_falloff (N = 9, expected ~403, [340..470]), matching live Ascension combat logs where Carve applies a uniform (0.5 + 0.5 / N) target-count split (SpellCustomAttr.dbc f4 = 0x80000000) with a 10 / N soft cap above 10 targets and no 25-target break. Hellfire Carver 707444 was already updated under ADR 0035."
   },
   {
     "spell": 800206,

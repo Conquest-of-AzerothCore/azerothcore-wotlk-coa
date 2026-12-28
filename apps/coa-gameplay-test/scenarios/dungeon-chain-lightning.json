@@ -1,0 +1,457 @@
+{
+  "schema": 1,
+  "name": "Dungeon Chain Lightning damage by boss and difficulty",
+  "contract": [
+    "Base Mythic first hits before mitigation target 2200-3000. Existing chain falloff still applies.",
+    "Antusul 1300-1400 x 1.94. Charlga and Oggleflint 3000-3499 x 0.373 x 2.1, including up to three caster levels.",
+    "Measure the damage hooks with a fixed 1000 input to avoid random rolls and resists. Preserve relative reductions on lower ranks.",
+    "Revelosh, Zolo and Skum are controls for shared ranks and unaffected tuning."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "normal",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "heroic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "normal",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "normal",
+      "value": 1
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "heroic",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "mythic",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "normal",
+      "map": 230,
+      "x": 384.186,
+      "y": -82.2529,
+      "z": -64.1439
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: normal is in Blackrock Depths at difficulty 0",
+      "actor": "normal",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "actor": "normal",
+      "entry": 8127,
+      "as": "antusul_normal",
+      "distance": 6
+    },
+    {
+      "action": "assert",
+      "label": "Antusul Chain Lightning on normal",
+      "actor": "normal",
+      "metric": "script_spell_damage_taken",
+      "target": "antusul_normal",
+      "spell": 2100078,
+      "min": 687,
+      "max": 691
+    },
+    {
+      "action": "summon",
+      "actor": "normal",
+      "entry": 4421,
+      "as": "charlga_normal",
+      "distance": 7
+    },
+    {
+      "action": "assert",
+      "label": "Charlga Chain Lightning on normal",
+      "actor": "normal",
+      "metric": "script_spell_damage_taken",
+      "target": "charlga_normal",
+      "spell": 2102502,
+      "min": 862,
+      "max": 866
+    },
+    {
+      "action": "summon",
+      "actor": "normal",
+      "entry": 11517,
+      "as": "oggleflint_normal",
+      "distance": 8
+    },
+    {
+      "action": "assert",
+      "label": "Oggleflint Chain Lightning on normal",
+      "actor": "normal",
+      "metric": "script_spell_damage_taken",
+      "target": "oggleflint_normal",
+      "spell": 2102502,
+      "min": 873,
+      "max": 877
+    },
+    {
+      "action": "summon",
+      "actor": "normal",
+      "entry": 6910,
+      "as": "revelosh_normal",
+      "distance": 9
+    },
+    {
+      "action": "assert",
+      "label": "Revelosh Chain Lightning on normal",
+      "actor": "normal",
+      "metric": "script_spell_damage_taken",
+      "target": "revelosh_normal",
+      "spell": 2100078,
+      "min": 998,
+      "max": 1002
+    },
+    {
+      "action": "summon",
+      "actor": "normal",
+      "entry": 5712,
+      "as": "zolo_normal",
+      "distance": 10
+    },
+    {
+      "action": "assert",
+      "label": "Zolo Chain Lightning on normal",
+      "actor": "normal",
+      "metric": "script_spell_damage_taken",
+      "target": "zolo_normal",
+      "spell": 12058,
+      "min": 998,
+      "max": 1002
+    },
+    {
+      "action": "summon",
+      "actor": "normal",
+      "entry": 3674,
+      "as": "skum_normal",
+      "distance": 11
+    },
+    {
+      "action": "assert",
+      "label": "Skum Chain Lightning on normal",
+      "actor": "normal",
+      "metric": "script_spell_damage_taken",
+      "target": "skum_normal",
+      "spell": 2102502,
+      "min": 998,
+      "max": 1002
+    },
+    {
+      "action": "teleport",
+      "actor": "heroic",
+      "map": 230,
+      "x": 384.186,
+      "y": -82.2529,
+      "z": -64.1439
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: heroic is in Blackrock Depths at difficulty 1",
+      "actor": "heroic",
+      "metric": "map_difficulty",
+      "equals": 1
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "entry": 8127,
+      "as": "antusul_heroic",
+      "distance": 6
+    },
+    {
+      "action": "assert",
+      "label": "Antusul Chain Lightning on heroic",
+      "actor": "heroic",
+      "metric": "script_spell_damage_taken",
+      "target": "antusul_heroic",
+      "spell": 2100079,
+      "min": 1938,
+      "max": 1942
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "entry": 4421,
+      "as": "charlga_heroic",
+      "distance": 7
+    },
+    {
+      "action": "assert",
+      "label": "Charlga Chain Lightning on heroic",
+      "actor": "heroic",
+      "metric": "script_spell_damage_taken",
+      "target": "charlga_heroic",
+      "spell": 2102503,
+      "min": 2098,
+      "max": 2102
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "entry": 11517,
+      "as": "oggleflint_heroic",
+      "distance": 8
+    },
+    {
+      "action": "assert",
+      "label": "Oggleflint Chain Lightning on heroic",
+      "actor": "heroic",
+      "metric": "script_spell_damage_taken",
+      "target": "oggleflint_heroic",
+      "spell": 2102503,
+      "min": 2098,
+      "max": 2102
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "entry": 6910,
+      "as": "revelosh_heroic",
+      "distance": 9
+    },
+    {
+      "action": "assert",
+      "label": "Revelosh Chain Lightning on heroic",
+      "actor": "heroic",
+      "metric": "script_spell_damage_taken",
+      "target": "revelosh_heroic",
+      "spell": 2100079,
+      "min": 1770,
+      "max": 1774
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "entry": 5712,
+      "as": "zolo_heroic",
+      "distance": 10
+    },
+    {
+      "action": "assert",
+      "label": "Zolo Chain Lightning on heroic",
+      "actor": "heroic",
+      "metric": "script_spell_damage_taken",
+      "target": "zolo_heroic",
+      "spell": 12058,
+      "min": 7530,
+      "max": 7534
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "entry": 3674,
+      "as": "skum_heroic",
+      "distance": 11
+    },
+    {
+      "action": "assert",
+      "label": "Skum Chain Lightning on heroic",
+      "actor": "heroic",
+      "metric": "script_spell_damage_taken",
+      "target": "skum_heroic",
+      "spell": 2102503,
+      "min": 998,
+      "max": 1002
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 230,
+      "x": 384.186,
+      "y": -82.2529,
+      "z": -64.1439
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: mythic is in Blackrock Depths at difficulty 2",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 8127,
+      "as": "antusul_mythic",
+      "distance": 6
+    },
+    {
+      "action": "assert",
+      "label": "Antusul Chain Lightning on mythic",
+      "actor": "mythic",
+      "metric": "script_spell_damage_taken",
+      "target": "antusul_mythic",
+      "spell": 2100080,
+      "min": 1938,
+      "max": 1942
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 4421,
+      "as": "charlga_mythic",
+      "distance": 7
+    },
+    {
+      "action": "assert",
+      "label": "Charlga Chain Lightning on mythic",
+      "actor": "mythic",
+      "metric": "script_spell_damage_taken",
+      "target": "charlga_mythic",
+      "spell": 2102504,
+      "min": 781,
+      "max": 785
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 11517,
+      "as": "oggleflint_mythic",
+      "distance": 8
+    },
+    {
+      "action": "assert",
+      "label": "Oggleflint Chain Lightning on mythic",
+      "actor": "mythic",
+      "metric": "script_spell_damage_taken",
+      "target": "oggleflint_mythic",
+      "spell": 2102504,
+      "min": 781,
+      "max": 785
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 6910,
+      "as": "revelosh_mythic",
+      "distance": 9
+    },
+    {
+      "action": "assert",
+      "label": "Revelosh Chain Lightning on mythic",
+      "actor": "mythic",
+      "metric": "script_spell_damage_taken",
+      "target": "revelosh_mythic",
+      "spell": 2100080,
+      "min": 1770,
+      "max": 1774
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 5712,
+      "as": "zolo_mythic",
+      "distance": 10
+    },
+    {
+      "action": "assert",
+      "label": "Zolo Chain Lightning on mythic",
+      "actor": "mythic",
+      "metric": "script_spell_damage_taken",
+      "target": "zolo_mythic",
+      "spell": 12058,
+      "min": 9789,
+      "max": 9793
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 3674,
+      "as": "skum_mythic",
+      "distance": 11
+    },
+    {
+      "action": "assert",
+      "label": "Skum Chain Lightning on mythic",
+      "actor": "mythic",
+      "metric": "script_spell_damage_taken",
+      "target": "skum_mythic",
+      "spell": 2102504,
+      "min": 371,
+      "max": 375
+    }
+  ]
+}

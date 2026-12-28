@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "name": "Witch Doctor: Named Reclamation cast promotes during Spirit Volley Ready and stale bar ranks swap",
+  "contract": [
+    "While Spirit Volley Ready (505158) is active, only the highest active Reclamation rank (572383) and any lower rank on an action bar are client-swapped to Spirit Volley (504582). Non-bar lower Reclamation ranks (572345) carry a server-only CastAs promotion to the highest active rank (572383) with Redirect=false:",
+    "1) Outside Spirit Volley Ready, casting 572345 fires 572345 normally.",
+    "2) During 505158, button 0 still stores 572383 in saved m_actionButtons while the client replaces 572383 -> 504582 (1 SMSG_SUPERCEDED_SPELL); casting 572345 (simulating /cast Reclamation client fallback) dispatches 572383 instead of downgrading to 572345 and without rewriting to 504582 or consuming 505158 (#6972 + Option B). Casting 504582 consumes 505158 and 505211 and reverts 572383 in the client.",
+    "3) After 505158 clears, casting 572345 fires 572345 again without promotion.",
+    "4) Placing a stale lower Reclamation rank (572345) on action bar button 1 causes both 572345 and 572383 to client-swap cleanly to 504582 (2 SMSG_SUPERCEDED_SPELL for 504582), and requesting 572345 while client-swapped still promotes to 572383 without consuming 505158."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 13,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy0",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "distance": 15,
+      "health": 200000
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login hooks and class synchronisation settle", "ms": 4000 },
+    { "action": "add_item", "actor": "caster", "item": 2504 },
+    { "action": "equip", "label": "Bow for ranged-slot casts", "actor": "caster", "item": 2504, "slot": 17 },
+    { "action": "learn", "actor": "caster", "spell": 572345 },
+    { "action": "learn", "actor": "caster", "spell": 572383 },
+    { "action": "learn", "actor": "caster", "spell": 504582 },
+    { "action": "learn", "actor": "caster", "spell": 505158 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "set_action_button", "actor": "caster", "button": 0, "spell": 572383 },
+    {
+      "action": "assert", "label": "SETUP: Reclamation Rank 8 is known",
+      "actor": "caster", "metric": "knows_spell", "spell": 572345, "equals": 1
+    },
+    {
+      "action": "assert", "label": "SETUP: Reclamation Rank 9 is known",
+      "actor": "caster", "metric": "knows_spell", "spell": 572383, "equals": 1
+    },
+    {
+      "action": "assert", "label": "SETUP: Spirit Volley is known",
+      "actor": "caster", "metric": "knows_spell", "spell": 504582, "equals": 1
+    },
+    {
+      "action": "assert", "label": "SETUP: Spirit Volley Ready is known",
+      "actor": "caster", "metric": "knows_spell", "spell": 505158, "equals": 1
+    },
+    {
+      "action": "assert", "label": "SETUP: Action button 0 holds Reclamation Rank 9",
+      "actor": "caster", "metric": "action_button", "button": 0, "equals": 572383
+    },
+
+    {
+      "action": "snapshot", "actor": "caster", "metric": "spell_go_count", "spell": 572345,
+      "save_as": "r8_pre"
+    },
+    {
+      "action": "snapshot", "actor": "caster", "metric": "spell_go_count", "spell": 572383,
+      "save_as": "r9_pre"
+    },
+    { "action": "set_power", "actor": "caster", "power": 0, "value": 1400 },
+    { "action": "cast", "label": "1) Pre-buff explicit lower-rank cast", "actor": "caster", "spell": 572345, "target": "enemy0" },
+    {
+      "action": "assert", "label": "1) Pre-buff lower-rank cast completes without failure",
+      "actor": "caster", "metric": "cast_failure", "spell": 572345, "equals": 0, "within_ms": 8000
+    },
+    {
+      "action": "assert", "label": "1) Pre-buff explicit Rank 8 cast fires Rank 8 directly",
+      "actor": "caster", "metric": "spell_go_count", "spell": 572345, "relative_to": "r8_pre",
+      "equals": 1, "within_ms": 8000
+    },
+    { "action": "wait", "ms": 200 },
+    {
+      "action": "assert", "label": "1) Pre-buff explicit Rank 8 cast is not promoted to Rank 9",
+      "actor": "caster", "metric": "spell_go_count", "spell": 572383, "relative_to": "r9_pre",
+      "equals": 0
+    },
+
+    {
+      "action": "snapshot", "actor": "caster", "metric": "spellbook_superseded_packets",
+      "save_as": "packets_before_ready"
+    },
+    { "action": "cast", "label": "2) Gain Spirit Volley Ready", "actor": "caster", "spell": 505158, "target": "caster" },
+    {
+      "action": "assert", "label": "2) Spirit Volley Ready is active",
+      "actor": "caster", "metric": "aura", "spell": 505158, "equals": 1, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "2) Only top rank sends SMSG_SUPERCEDED_SPELL when bar has Rank 9 only",
+      "actor": "caster", "metric": "spellbook_superseded_packets",
+      "relative_to": "packets_before_ready", "equals": 1, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "2) Top Reclamation rank maps temporary replacement to Spirit Volley",
+      "actor": "caster", "metric": "temporary_spell_replacement", "spell": 572383, "equals": 504582
+    },
+    {
+      "action": "assert", "label": "2) Client hides Rank 9 in spellbook while transformed",
+      "actor": "caster", "metric": "client_knows_spell", "spell": 572383, "equals": 0
+    },
+    {
+      "action": "assert", "label": "2) Client knows Spirit Volley while transformed",
+      "actor": "caster", "metric": "client_knows_spell", "spell": 504582, "equals": 1
+    },
+    {
+      "action": "assert", "label": "2) Client still sees non-bar Rank 8 in spellbook",
+      "actor": "caster", "metric": "client_knows_spell", "spell": 572345, "equals": 1
+    },
+    {
+      "action": "assert", "label": "2) Saved action button 0 remains Reclamation Rank 9",
+      "actor": "caster", "metric": "action_button", "button": 0, "equals": 572383
+    },
+
+    {
+      "action": "snapshot", "actor": "caster", "metric": "spell_go_count", "spell": 572345,
+      "save_as": "r8_during"
+    },
+    {
+      "action": "snapshot", "actor": "caster", "metric": "spell_go_count", "spell": 572383,
+      "save_as": "r9_during"
+    },
+    {
+      "action": "snapshot", "actor": "caster", "metric": "spell_go_count", "spell": 504582,
+      "save_as": "volley_during"
+    },
+    { "action": "set_power", "actor": "caster", "power": 0, "value": 1400 },
+    { "action": "cast", "label": "2) Simulate /cast Reclamation resolving client-side to Rank 8", "actor": "caster", "spell": 572345, "target": "enemy0" },
+    {
+      "action": "assert", "label": "2) Promoted Reclamation cast completes without failure",
+      "actor": "caster", "metric": "cast_failure", "spell": 572383, "equals": 0, "within_ms": 8000
+    },
+    {
+      "action": "assert", "label": "2) Casting 572345 during 505158 promotes cleanly to Rank 9 (572383)",
+      "actor": "caster", "metric": "spell_go_count", "spell": 572383, "relative_to": "r9_during",
+      "equals": 1, "within_ms": 8000
+    },
+    { "action": "wait", "ms": 200 },
+    {
+      "action": "assert", "label": "2) Lower rank 572345 does not fire downgraded",
+      "actor": "caster", "metric": "spell_go_count", "spell": 572345, "relative_to": "r8_during",
+      "equals": 0
+    },
+    {
+      "action": "assert", "label": "2) Reclamation cast stays Reclamation instead of redirecting to Spirit Volley (#6972)",
+      "actor": "caster", "metric": "spell_go_count", "spell": 504582, "relative_to": "volley_during",
+      "equals": 0
+    },
+    {
+      "action": "assert", "label": "2) Spirit Volley Ready remains active after casting Reclamation",
+      "actor": "caster", "metric": "aura", "spell": 505158, "equals": 1
+    },
+
+    {
+      "action": "snapshot", "actor": "caster", "metric": "spell_go_count", "spell": 504582,
+      "save_as": "volley_consume"
+    },
+    { "action": "set_power", "actor": "caster", "power": 0, "value": 1400 },
+    { "action": "cast", "label": "2) Consume Spirit Volley Ready with Spirit Volley", "actor": "caster", "spell": 504582, "target": "enemy0" },
+    {
+      "action": "assert", "label": "2) Spirit Volley cast completes",
+      "actor": "caster", "metric": "cast_failure", "spell": 504582, "equals": 0, "within_ms": 8000
+    },
+    {
+      "action": "assert", "label": "2) Spirit Volley dispatches",
+      "actor": "caster", "metric": "spell_go_count", "spell": 504582, "relative_to": "volley_consume",
+      "equals": 1, "within_ms": 8000
+    },
+    {
+      "action": "assert", "label": "2) Spirit Volley consumes 505158",
+      "actor": "caster", "metric": "aura", "spell": 505158, "equals": 0, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "2) Hidden overlay aura 505211 is cleaned up with 505158",
+      "actor": "caster", "metric": "aura", "spell": 505211, "equals": 0, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "2) Rank 9 temporary replacement reverts",
+      "actor": "caster", "metric": "temporary_spell_replacement", "spell": 572383, "equals": 572383, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "2) Client regains Rank 9 in spellbook",
+      "actor": "caster", "metric": "client_knows_spell", "spell": 572383, "equals": 1, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "2) Action button 0 remains Reclamation Rank 9",
+      "actor": "caster", "metric": "action_button", "button": 0, "equals": 572383
+    },
+
+    {
+      "action": "snapshot", "actor": "caster", "metric": "spell_go_count", "spell": 572345,
+      "save_as": "r8_post"
+    },
+    {
+      "action": "snapshot", "actor": "caster", "metric": "spell_go_count", "spell": 572383,
+      "save_as": "r9_post"
+    },
+    { "action": "set_power", "actor": "caster", "power": 0, "value": 1400 },
+    { "action": "cast", "label": "3) Post-buff explicit lower-rank cast", "actor": "caster", "spell": 572345, "target": "enemy0" },
+    {
+      "action": "assert", "label": "3) Post-buff explicit Rank 8 cast completes",
+      "actor": "caster", "metric": "cast_failure", "spell": 572345, "equals": 0, "within_ms": 8000
+    },
+    {
+      "action": "assert", "label": "3) Post-buff explicit Rank 8 cast fires Rank 8 directly again",
+      "actor": "caster", "metric": "spell_go_count", "spell": 572345, "relative_to": "r8_post",
+      "equals": 1, "within_ms": 8000
+    },
+    { "action": "wait", "ms": 200 },
+    {
+      "action": "assert", "label": "3) Post-buff explicit Rank 8 cast is no longer promoted",
+      "actor": "caster", "metric": "spell_go_count", "spell": 572383, "relative_to": "r9_post",
+      "equals": 0
+    },
+
+    { "action": "set_action_button", "actor": "caster", "button": 1, "spell": 572345 },
+    {
+      "action": "assert", "label": "4) SETUP: Stale Rank 8 placed on action button 1",
+      "actor": "caster", "metric": "action_button", "button": 1, "equals": 572345
+    },
+    {
+      "action": "snapshot", "actor": "caster", "metric": "spellbook_superseded_for", "spell": 504582,
+      "save_as": "superseded_for_volley_before"
+    },
+    { "action": "cast", "label": "4) Gain Spirit Volley Ready with stale Rank 8 on action bar", "actor": "caster", "spell": 505158, "target": "caster" },
+    {
+      "action": "assert", "label": "4) Spirit Volley Ready is active",
+      "actor": "caster", "metric": "aura", "spell": 505158, "equals": 1, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "4) Stale bar Rank 8 also client-swaps to Spirit Volley",
+      "actor": "caster", "metric": "client_knows_spell", "spell": 572345, "equals": 0, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "4) Top Rank 9 client-swaps to Spirit Volley",
+      "actor": "caster", "metric": "client_knows_spell", "spell": 572383, "equals": 0, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "4) Client knows Spirit Volley",
+      "actor": "caster", "metric": "client_knows_spell", "spell": 504582, "equals": 1
+    },
+    {
+      "action": "assert", "label": "4) Both stale bar Rank 8 and top Rank 9 supersede into Spirit Volley",
+      "actor": "caster", "metric": "spellbook_superseded_for", "spell": 504582,
+      "relative_to": "superseded_for_volley_before", "equals": 2, "within_ms": 4000
+    },
+    {
+      "action": "snapshot", "actor": "caster", "metric": "spell_go_count", "spell": 572345,
+      "save_as": "r8_bar_during"
+    },
+    {
+      "action": "snapshot", "actor": "caster", "metric": "spell_go_count", "spell": 572383,
+      "save_as": "r9_bar_during"
+    },
+    {
+      "action": "snapshot", "actor": "caster", "metric": "spell_go_count", "spell": 504582,
+      "save_as": "volley_bar_during"
+    },
+    { "action": "set_power", "actor": "caster", "power": 0, "value": 1400 },
+    { "action": "cast", "label": "4) Requesting client-swapped bar Rank 8 promotes to Rank 9", "actor": "caster", "spell": 572345, "target": "enemy0" },
+    {
+      "action": "assert", "label": "4) Promoted bar Rank 8 cast completes without failure",
+      "actor": "caster", "metric": "cast_failure", "spell": 572383, "equals": 0, "within_ms": 8000
+    },
+    {
+      "action": "assert", "label": "4) Requesting client-swapped Rank 8 dispatches Rank 9 (572383)",
+      "actor": "caster", "metric": "spell_go_count", "spell": 572383, "relative_to": "r9_bar_during",
+      "equals": 1, "within_ms": 8000
+    },
+    { "action": "wait", "ms": 200 },
+    {
+      "action": "assert", "label": "4) Stale bar Rank 8 does not fire downgraded",
+      "actor": "caster", "metric": "spell_go_count", "spell": 572345, "relative_to": "r8_bar_during",
+      "equals": 0
+    },
+    {
+      "action": "assert", "label": "4) Client-swapped Rank 8 stays Reclamation instead of redirecting to Spirit Volley",
+      "actor": "caster", "metric": "spell_go_count", "spell": 504582, "relative_to": "volley_bar_during",
+      "equals": 0
+    },
+    {
+      "action": "assert", "label": "4) Spirit Volley Ready remains active after bar Rank 8 cast",
+      "actor": "caster", "metric": "aura", "spell": 505158, "equals": 1
+    }
+  ]
+}

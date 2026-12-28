@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "name": "Can You Hear the Shadows?",
+  "contract": "The visitor sees Stephana fall and is attacked by one personal elemental. A second visitor stays safe. Check cleanup and turn-in with Esdras.",
+  "timeout_ms": 50000,
+  "location": {
+    "map": 0,
+    "x": -1516.55,
+    "y": -1724.91,
+    "z": 68.518,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 38
+    },
+    {
+      "id": "other",
+      "race": 1,
+      "class": 1,
+      "level": 38
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "other",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255086 from 255381",
+      "quest": 255086,
+      "entry": 255381
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255086 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255086
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1656.67,
+      "y": -1702.7,
+      "z": 74.026,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "other",
+      "map": 0,
+      "x": -1656.48,
+      "y": -1702.7,
+      "z": 74.026,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No shadow in the house before the conversation",
+      "metric": "nearby_creature_count",
+      "equals": 0,
+      "within_ms": 3500,
+      "entry": 1843403
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255382 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255382
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 1843401 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 1843401
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 255382
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Single conversation option from 255382",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255086 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255086
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255382 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 255382
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 1843401 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 1843401
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "One level 37 elemental emerges",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 3500,
+      "entry": 1843403,
+      "min_level": 37,
+      "max_level": 37
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The visitor can see it",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 3500,
+      "entry": 1843403
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The attacking shadow matches all four lens apparitions",
+      "metric": "nearby_creature_display",
+      "equals": 4629,
+      "within_ms": 3500,
+      "entry": 1843403
+    },
+    {
+      "action": "assert",
+      "actor": "other",
+      "label": "Stephana is still standing for the other visitor",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 3500,
+      "entry": 255382
+    },
+    {
+      "action": "assert",
+      "actor": "other",
+      "label": "The other visitor cannot see the elemental",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 3500,
+      "entry": 1843403
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Shadow attacks before the visitor takes any combat action",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 3500
+    },
+    {
+      "action": "assert",
+      "actor": "other",
+      "label": "Bystander stays out of combat",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 3500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The visitor can fight back",
+      "metric": "nearby_creature_can_attack",
+      "equals": 1,
+      "within_ms": 3500,
+      "entry": 1843403
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 1843403,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Elemental gone",
+      "metric": "nearby_creature_count",
+      "equals": 0,
+      "within_ms": 3500,
+      "entry": 1843403
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No solid corpse",
+      "metric": "nearby_creature_count",
+      "equals": 0,
+      "within_ms": 3500,
+      "entry": 1843403,
+      "dead": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Out of combat",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 3500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1516.55,
+      "y": -1724.91,
+      "z": 68.518,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255086 in at 255381",
+      "quest": 255086,
+      "reward": 0,
+      "entry": 255381
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255086 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255086
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "schema": 1,
+  "name": "Venomancer Mending Mist heals the injured and spreads to unmisted allies first (#16098)",
+  "contract": [
+    "#16098: Mending Mist 502957 (rank 8) applies its HoT to 'up to $i allies within $a1 yds' (MaxTargets 8, 30 yd,",
+    "players only) and after ~1.5 s its burst 803545 heals up to 8 allies in the same radius. Global smart healing",
+    "(ADR 1710, #16282) orders both by injured players first, lowest health ratio first; the #16098 script on the HoT",
+    "ranks additionally puts allies without the caster's Mending Mist first.",
+    "The harness allows 8 players, so a SPELLMOD_MAX_TARGETS (34) -50% mutant on 502957 and 803545 halves both caps to",
+    "4. Fixture: a Venomancer and warriors w1-w7 in one raid within 6 yd; w1-w4 at 100, 300, 500 and 700 health, the",
+    "rest full. First cast: w1-w4 carry the HoT and get the burst, w5-w7 get neither (random: 1 in 70). Second cast:",
+    "the unmisted w5-w7 get the HoT (health order without the unmisted rule re-picks w1-w4)."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "v",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    },
+    {
+      "id": "w1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w2",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w3",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w4",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w5",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w6",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w7",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "relocate",
+      "actor": "w1",
+      "dx": 3,
+      "dy": 0
+    },
+    {
+      "action": "relocate",
+      "actor": "w2",
+      "dx": -3,
+      "dy": 0
+    },
+    {
+      "action": "relocate",
+      "actor": "w3",
+      "dx": 0,
+      "dy": 3
+    },
+    {
+      "action": "relocate",
+      "actor": "w4",
+      "dx": 0,
+      "dy": -3
+    },
+    {
+      "action": "relocate",
+      "actor": "w5",
+      "dx": 4,
+      "dy": 4
+    },
+    {
+      "action": "relocate",
+      "actor": "w6",
+      "dx": -4,
+      "dy": 4
+    },
+    {
+      "action": "relocate",
+      "actor": "w7",
+      "dx": 4,
+      "dy": -4
+    },
+    {
+      "action": "group",
+      "actor": "v",
+      "target": "w1",
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "v",
+      "target": "w2"
+    },
+    {
+      "action": "group",
+      "actor": "v",
+      "target": "w3"
+    },
+    {
+      "action": "group",
+      "actor": "v",
+      "target": "w4"
+    },
+    {
+      "action": "group",
+      "actor": "v",
+      "target": "w5"
+    },
+    {
+      "action": "group",
+      "actor": "v",
+      "target": "w6"
+    },
+    {
+      "action": "group",
+      "actor": "v",
+      "target": "w7"
+    },
+    {
+      "action": "learn",
+      "actor": "v",
+      "spell": 502957
+    },
+    {
+      "action": "spell_mod_mutant",
+      "actor": "v",
+      "spell": 502957,
+      "op": 34,
+      "percent": -50
+    },
+    {
+      "action": "spell_mod_mutant",
+      "actor": "v",
+      "spell": 803545,
+      "op": 34,
+      "percent": -50
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "w1",
+      "value": 100
+    },
+    {
+      "action": "set_health",
+      "actor": "w2",
+      "value": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "w3",
+      "value": 500
+    },
+    {
+      "action": "set_health",
+      "actor": "w4",
+      "value": 700
+    },
+    {
+      "action": "cast",
+      "actor": "v",
+      "spell": 502957,
+      "target": "v"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: w1, the lowest candidate, gets the first mist",
+      "actor": "w1",
+      "metric": "aura",
+      "spell": 502957,
+      "caster": "v",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: w2, the second lowest, gets the first mist",
+      "actor": "w2",
+      "metric": "aura",
+      "spell": 502957,
+      "caster": "v",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the burst 803545 heals w1",
+      "actor": "v",
+      "metric": "spell_heal_count",
+      "spell": 803545,
+      "target": "w1",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the burst 803545 heals w2",
+      "actor": "v",
+      "metric": "spell_heal_count",
+      "spell": 803545,
+      "target": "w2",
+      "min": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "cap 4: full-health w5 gets no mist from the first cast",
+      "actor": "w5",
+      "metric": "aura",
+      "spell": 502957,
+      "caster": "v",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "cap 4: full-health w5 gets no burst from the first cast",
+      "actor": "v",
+      "metric": "spell_heal_count",
+      "spell": 803545,
+      "target": "w5",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "cap 4: full-health w6 gets no mist from the first cast",
+      "actor": "w6",
+      "metric": "aura",
+      "spell": 502957,
+      "caster": "v",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "cap 4: full-health w6 gets no burst from the first cast",
+      "actor": "v",
+      "metric": "spell_heal_count",
+      "spell": 803545,
+      "target": "w6",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "cap 4: full-health w7 gets no mist from the first cast",
+      "actor": "w7",
+      "metric": "aura",
+      "spell": 502957,
+      "caster": "v",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "cap 4: full-health w7 gets no burst from the first cast",
+      "actor": "v",
+      "metric": "spell_heal_count",
+      "spell": 803545,
+      "target": "w7",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "cast",
+      "actor": "v",
+      "spell": 502957,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "after two casts w1 carries the mist (unmisted allies first)",
+      "actor": "w1",
+      "metric": "aura",
+      "spell": 502957,
+      "caster": "v",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "after two casts w2 carries the mist (unmisted allies first)",
+      "actor": "w2",
+      "metric": "aura",
+      "spell": 502957,
+      "caster": "v",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "after two casts w3 carries the mist (unmisted allies first)",
+      "actor": "w3",
+      "metric": "aura",
+      "spell": 502957,
+      "caster": "v",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "after two casts w4 carries the mist (unmisted allies first)",
+      "actor": "w4",
+      "metric": "aura",
+      "spell": 502957,
+      "caster": "v",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: after two casts w5 carries the mist (unmisted allies first)",
+      "actor": "w5",
+      "metric": "aura",
+      "spell": 502957,
+      "caster": "v",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: after two casts w6 carries the mist (unmisted allies first)",
+      "actor": "w6",
+      "metric": "aura",
+      "spell": 502957,
+      "caster": "v",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: after two casts w7 carries the mist (unmisted allies first)",
+      "actor": "w7",
+      "metric": "aura",
+      "spell": 502957,
+      "caster": "v",
+      "equals": 1,
+      "within_ms": 1000
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "name": "Heroic and Mythic vanilla dungeons require level 60 (#14723)",
+  "contract": "#14723: the Heroic and Mythic rows of dungeon_access_template for the vanilla dungeons kept the Normal minimum level (\"provisional Normal access\", 8-45), so a level 55 character entered Heroic Blackfathom Deeps (level 10 on its row) and met level 63 creatures. Heroic and Mythic now require level 60. Both players set Heroic and walk into the Blackfathom Deeps entrance (area trigger 257, map 1 to map 48). Expected: the level 55 player stays outside on map 1; the level 60 control enters Heroic map 48.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "low",
+      "race": 1,
+      "class": 1,
+      "level": 55
+    },
+    {
+      "id": "max",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "low",
+      "value": 1
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "max",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "max",
+      "map": 1,
+      "x": 4252.37,
+      "y": 756.97,
+      "z": -23.06
+    },
+    {
+      "action": "teleport",
+      "actor": "low",
+      "map": 1,
+      "x": 4252.37,
+      "y": 756.97,
+      "z": -23.06
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "area_trigger",
+      "actor": "max",
+      "id": 257
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the level 60 player enters Blackfathom Deeps",
+      "actor": "max",
+      "metric": "map_id",
+      "equals": 48,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: on Heroic",
+      "actor": "max",
+      "metric": "map_difficulty",
+      "equals": 1
+    },
+    {
+      "action": "area_trigger",
+      "actor": "low",
+      "id": 257
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the level 55 player stays outside Heroic Blackfathom Deeps",
+      "actor": "low",
+      "metric": "map_id",
+      "equals": 1
+    }
+  ]
+}

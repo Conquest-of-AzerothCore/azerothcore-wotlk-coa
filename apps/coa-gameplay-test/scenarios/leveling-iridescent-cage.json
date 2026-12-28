@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "name": "Iridescent Cage at the dormant crystal",
+  "contract": "Check the visible crystal and interaction flags from a walkable approach. Gate the fragment before acceptance and after success. Return one fragment to Rul'han.",
+  "timeout_ms": 65000,
+  "location": {
+    "map": 0,
+    "x": -2101.21,
+    "y": -3713.95,
+    "z": 154.703,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 51
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1836.44,
+      "y": -3615.12,
+      "z": 131.05,
+      "o": 1.571
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p",
+      "entry": 255042
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Cannot take fragment before Iridescent Cage",
+      "metric": "gossip_options",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2101.21,
+      "y": -3713.95,
+      "z": 154.703,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 255046
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 255046
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 255038
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 255038
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Wait for Rul'han to return if the preceding test triggered her departure",
+      "metric": "nearest_creature_distance",
+      "entry": 449392,
+      "min": 0,
+      "max": 0.5,
+      "within_ms": 30000
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255047 from 449392",
+      "quest": 255047,
+      "entry": 449392
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255047 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255047
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1836.44,
+      "y": -3615.12,
+      "z": 131.05,
+      "o": 1.571
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "entry": 255042,
+      "metric": "nearby_gameobject_at_client",
+      "equals": 1,
+      "label": "The dormant crystal reaches the player",
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "entry": 255042,
+      "metric": "nearby_gameobject_flags",
+      "equals": 32,
+      "label": "Only the permanent spawn flag remains on the gossip crystal",
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "entry": 255042,
+      "metric": "nearby_gameobject_display",
+      "equals": 1687,
+      "label": "Original iridescent crystal model",
+      "within_ms": 3000
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p",
+      "entry": 255042
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "A single way to break off the fragment",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355099",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355099
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255047 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255047
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p",
+      "entry": 255042
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Cannot duplicate a fragment",
+      "metric": "gossip_options",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2101.21,
+      "y": -3713.95,
+      "z": 154.703,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255047 in at 449392",
+      "quest": 255047,
+      "reward": 0,
+      "entry": 449392
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255047 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255047
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355099",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355099
+    }
+  ]
+}

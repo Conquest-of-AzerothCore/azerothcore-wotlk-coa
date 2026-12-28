@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "name": "Chronomancer: Time Loop's Chromatic Shards apply Time Means Nothing (#16078)",
+  "contract": [
+    "Time Means Nothing 572357 (Spell.dbc, aura 42) puts 572405 on the target of a damaging Chromatic Shard: 10% more",
+    "spell damage taken for 30 s, chance 100. Time Loop 807571 casts the owned Chromatic Shard 567544 every second as",
+    "a triggered cast. The spell_proc row had no TRIGGERED_CAN_PROC attribute and 572357 has no",
+    "SPELL_ATTR3_CAN_PROC_FROM_PROCS, so a shard fired by the loop never applied 572405. In a live combat log of",
+    "2026-08-15 all 249 Time Loop shard hits applied or refreshed it. The player casts no Shard itself here; Time Loop",
+    "is fixtured from the Chronomancer onto the Dig Rat, as its native proc applies it, and its own ticks fire the",
+    "shards. SETUP: the triggered shard hits. DISCRIMINATING: the target carries one 572405 of the Chronomancer (0",
+    "without the attribute). CONTROL: before the talent is learned the same loop leaves no 572405, and a bystander who",
+    "is not hit has none. spell_hit_rating removes misses; no chance is involved."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "chronomancer",
+      "race": 1,
+      "class": 22,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "chronomancer",
+      "entry": 3444,
+      "health": 5000000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "bystander",
+      "owner": "chronomancer",
+      "entry": 3444,
+      "health": 5000000,
+      "distance": 6,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "chronomancer",
+      "spell": 567544
+    },
+    {
+      "action": "set_power",
+      "actor": "chronomancer",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "set_aura",
+      "label": "Time Loop without Time Means Nothing",
+      "actor": "chronomancer",
+      "target": "dummy",
+      "caster": "chronomancer",
+      "spell": 807571,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Time Loop fires a Chromatic Shard that hits",
+      "actor": "chronomancer",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Time Means Nothing debuff without the talent",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 572405,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "chronomancer",
+      "spell": 572357
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Time Means Nothing is active",
+      "actor": "chronomancer",
+      "metric": "aura",
+      "spell": 572357,
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "chronomancer",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "save_as": "before_talent_loop"
+    },
+    {
+      "action": "set_aura",
+      "label": "Time Loop with Time Means Nothing",
+      "actor": "chronomancer",
+      "target": "dummy",
+      "caster": "chronomancer",
+      "spell": 807571,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the second Time Loop also hits",
+      "actor": "chronomancer",
+      "metric": "spell_damage_count",
+      "spell": 567544,
+      "target": "dummy",
+      "relative_to": "before_talent_loop",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the loop's Chromatic Shard applies Time Means Nothing",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 572405,
+      "caster": "chronomancer",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a target that was not hit has no debuff",
+      "actor": "bystander",
+      "metric": "aura",
+      "spell": 572405,
+      "equals": 0
+    }
+  ]
+}

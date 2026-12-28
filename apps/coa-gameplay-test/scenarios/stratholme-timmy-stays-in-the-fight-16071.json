@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "name": "Stratholme: Timmy the Cruel stays visible and in the fight when a Crimson guard is near (#16071)",
+  "contract": [
+    "#16071: Timmy the Cruel (10808) evaded as soon as he was pulled. His SmartAI hide row (id 3, #10634) ran every",
+    "second in and out of combat, so a living Crimson guard within 75 yd of his current position made him invisible",
+    "and friendly mid-fight. The row now runs out of combat only. The player clears King's Square so Timmy shows up,",
+    "engages him, and a Crimson Guardsman then stands next to the fight: Timmy stays visible, hostile and in combat.",
+    "The hide itself still works out of combat (stratholme-timmy-after-the-courtyard-10634)."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6 },
+  "players": [
+    { "id": "p", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_health", "actor": "p", "value": 50000000, "maximum": 50000000 },
+    { "action": "dungeon_difficulty_packet", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 250 },
+    { "action": "teleport", "actor": "p", "map": 329, "x": 3640.0, "y": -3189.0, "z": 127.0 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "set_phase", "label": "Join world phase 1, where Stratholme is spawned", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 7000 },
+    { "action": "assert", "label": "CONTROL: Timmy the Cruel hides while the courtyard guards live", "actor": "p",
+      "metric": "nearby_creature_at_client", "entry": 10808, "equals": 0 },
+    { "action": "attack_nearby", "actor": "p", "entry": 10418, "kill": true, "all": true, "radius": 90 },
+    { "action": "attack_nearby", "actor": "p", "entry": 10419, "kill": true, "all": true, "radius": 90 },
+    { "action": "attack_nearby", "actor": "p", "entry": 10424, "kill": true, "all": true, "radius": 90 },
+    { "action": "assert", "label": "CONTROL: Timmy the Cruel appears once the courtyard is clear", "actor": "p",
+      "metric": "nearby_creature_at_client", "entry": 10808, "equals": 1, "within_ms": 8000 },
+    { "action": "bind_nearby", "actor": "p", "as": "timmy", "entry": 10808, "radius": 80 },
+    { "action": "creature_attack", "actor": "timmy", "target": "p" },
+    { "action": "attack", "actor": "p", "target": "timmy" },
+    { "action": "assert", "label": "CONTROL: Timmy is in combat", "actor": "timmy", "metric": "combat",
+      "equals": 1, "within_ms": 10000 },
+    { "action": "summon", "label": "A Crimson Guardsman stands next to the fight", "actor": "p", "as": "guard",
+      "entry": 10418, "distance": 5, "unowned": true },
+    { "action": "wait", "label": "Longer than the hide row's one-second timer", "ms": 4000 },
+    { "action": "assert", "label": "DISCRIMINATING: Timmy stays in the fight", "actor": "timmy", "metric": "combat",
+      "equals": 1 },
+    { "action": "assert", "label": "Timmy stays visible", "actor": "p", "metric": "nearby_creature_at_client",
+      "entry": 10808, "equals": 1 },
+    { "action": "assert", "label": "Timmy stays hostile", "actor": "p", "metric": "nearby_creature_can_attack",
+      "entry": 10808, "equals": 1 }
+  ]
+}

@@ -29,7 +29,10 @@ enum RulesetSpells : uint32
 };
 
 constexpr char HighRiskSuspendedSetting[] = "core.ruleset.high_risk_suspended";
+constexpr char InstanceRulesetSetting[] = "core.ruleset.instance_selection";
 constexpr Milliseconds TEAM_BATTLE_RECHECK_DELAY = 1s;
+constexpr uint32 MAP_AZUREGOS_PVE = 881;
+constexpr uint32 MAP_LORD_KAZZAK_PVE = 882;
 
 std::atomic<bool> pvpRulesetsDisableLevelScaling{false};
 std::vector<AscensionRulesets::Guard> rulesetGuards;
@@ -98,6 +101,33 @@ void NotifyLevelScalingIfChanged(Player* player, bool blockedBefore)
         player->RefreshQuestLogQueries();
 }
 
+uint32 CurrentSelection(Player const* player)
+{
+    if (player->HasAura(SPELL_HIGH_RISK))
+        return SPELL_SELECT_HIGH_RISK;
+    if (player->HasAura(SPELL_PVE))
+        return SPELL_SELECT_PVE;
+    return player->HasAura(SPELL_WAR_MODE) ? SPELL_SELECT_WAR_MODE : 0;
+}
+
+uint32 StoredInstanceRuleset(Player const* player)
+{
+    PlayerSettingVector const* settings = player->FindPlayerSettings(InstanceRulesetSetting);
+    return settings && !settings->empty() ? settings->front().value : 0;
+}
+
+void RememberInstanceRuleset(Player* player)
+{
+    Map const* map = player->FindMap();
+    uint32 const current = CurrentSelection(player);
+    if (!map || !current)
+        return;
+
+    uint32 const selectionId = map->IsDungeon() ? current : 0;
+    if (selectionId != StoredInstanceRuleset(player))
+        player->UpdatePlayerSetting(InstanceRulesetSetting, 0, selectionId);
+}
+
 void ApplyRuleset(Player* player, uint32 selectionId, bool forChallenge = false)
 {
     if (!AscensionRulesets::CanApply(player, SelectedRuleset(selectionId), forChallenge))
@@ -119,6 +149,24 @@ void ApplyRuleset(Player* player, uint32 selectionId, bool forChallenge = false)
     SyncRulesetPvP(player);
     RefreshMercenariesFor(player);
     NotifyLevelScalingIfChanged(player, blockedBefore);
+    RememberInstanceRuleset(player);
+}
+
+void RestoreInstanceRuleset(Player* player)
+{
+    uint32 const selectionId = StoredInstanceRuleset(player);
+    if (selectionId && !CurrentSelection(player) && !AscensionRulesets::HighRiskSuspended(player))
+        ApplyRuleset(player, selectionId, true);
+}
+
+void RemovePveModeInWorldBossMap(Player* player)
+{
+    uint32 const mapId = player->GetMapId();
+    if ((mapId != MAP_AZUREGOS_PVE && mapId != MAP_LORD_KAZZAK_PVE) || !player->HasAura(SPELL_PVE))
+        return;
+
+    player->RemoveAurasDueToSpell(SPELL_WAR_MODE);
+    player->RemoveAurasDueToSpell(SPELL_PVE);
 }
 
 void SuspendHighRisk(Player* player)
@@ -278,8 +326,11 @@ public:
 
     void OnPlayerMapChanged(Player* player) override
     {
+        RestoreInstanceRuleset(player);
         SyncHighRisk(player);
         SyncRulesetPvP(player);
+        RememberInstanceRuleset(player);
+        RemovePveModeInWorldBossMap(player);
         if (pvpRulesetsDisableLevelScaling.load(std::memory_order_relaxed) && InPvPRuleset(player))
             player->RefreshQuestLogQueries();
     }
@@ -305,6 +356,7 @@ public:
             ApplyRuleset(player, SPELL_SELECT_PVE);
         else
             SyncRulesetPvP(player);
+        RemovePveModeInWorldBossMap(player);
     }
 };
 

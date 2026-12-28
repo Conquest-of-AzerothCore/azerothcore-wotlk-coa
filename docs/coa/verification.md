@@ -946,6 +946,12 @@ documented, pre-existing or acceleration-specific is not `PASSED`; say which cla
 command passed, then report that failure as the authorized exception with those file names. On the pull
 request, a maintainer's `sql-change-authorized` label covers the exception in CI.
 
+### Reserved id ranges
+
+The same check fails when an added SQL, C++ or header line holds a whole number from the ranges in
+`.agents/rules/reserved-id-ranges.md`; its `reserved_ids` list names the path, line and id. No option or label
+lifts this: move the change to free ids.
+
 ## Coverage boundaries
 
 Gameplay scenarios run real game objects, handlers and character loading through socketless sessions. They do

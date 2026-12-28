@@ -17,6 +17,7 @@
 
 #include "LootMgr.h"
 #include "AscensionEquippedGearLoot.h"
+#include "AscensionWorldBossLoot.h"
 #include "Containers.h"
 #include "Creature.h"
 #include "DisableMgr.h"
@@ -483,7 +484,7 @@ void LootItem::AddAllowedLooter(Player const* player)
 void Loot::AddItem(LootStoreItem const& item)
 {
     ItemTemplate const* proto = sObjectMgr->GetItemTemplate(item.itemid);
-    if (!proto)
+    if (!proto || AscensionWorldBossLoot::Blocks(sourceWorldObjectGUID, proto))
         return;
 
     if (proto->Class == ITEM_CLASS_RECIPE && proto->SubClass == ITEM_SUBCLASS_JEWELCRAFTING_RECIPE)

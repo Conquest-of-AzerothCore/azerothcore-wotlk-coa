@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "name": "Paired dungeon bosses give one Mark of Triumph",
+  "contract": "Chief Ukorz Sandscalp and Ruuzlu (Zul'Farrak) and Morphaz and Hazzas (Sunken Temple) are both on the Mark list, so a pair gave two Marks. Expected: the first kill of a pair gives none while its partner lives, the second gives one. Zul'Farrak covers the pair rule; Ukorz is the final boss, so his kill adds the completion Mark.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "zf",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "zf",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "zf",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "zf",
+      "map": 209,
+      "x": 1262.07,
+      "y": 840.807,
+      "z": 8.9959,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Zul'Farrak on Mythic",
+      "actor": "zf",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "summon",
+      "actor": "zf",
+      "entry": 7797,
+      "as": "zf_first",
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "zf",
+      "entry": 7267,
+      "as": "zf_second",
+      "distance": 6
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "zf",
+      "entry": 7797,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Ruuzlu dies first",
+      "actor": "zf_first",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the partner is still alive",
+      "actor": "zf_second",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Ruuzlu gives no Mark while Chief Ukorz Sandscalp is alive",
+      "actor": "zf",
+      "metric": "item_count",
+      "item": 1414502,
+      "equals": 0
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "zf",
+      "entry": 7267,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Chief Ukorz Sandscalp dies second",
+      "actor": "zf_second",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "The second kill of the pair gives one Mark, plus the completion Mark of the final boss",
+      "actor": "zf",
+      "metric": "item_count",
+      "item": 1414502,
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: still one pair Mark and one completion Mark",
+      "actor": "zf",
+      "metric": "item_count",
+      "item": 1414502,
+      "equals": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    }
+  ]
+}

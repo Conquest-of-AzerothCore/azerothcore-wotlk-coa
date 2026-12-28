@@ -3,7 +3,9 @@ from contextlib import redirect_stdout
 import io
 import json
 import os
+from pathlib import Path
 import subprocess
+import tempfile
 import threading
 import time
 import unittest
@@ -221,6 +223,53 @@ class SourceSelectionTests(unittest.TestCase):
         path = 'src/server/game/Handlers/QuestHandler.cpp'
         result = check_source.select([path], mechanic_sources=[path])
         self.assertEqual(result['checks'], ['mechanics'])
+
+    def test_streamed_conformance_sql_sources_select_the_conformance_suite(self):
+        streamed_sql = 'data/sql/updates/pending_db_world/rev_20261218_01_tooltip.sql'
+        other_sql = 'data/sql/updates/pending_db_world/rev_20261201_00_other.sql'
+        self.assertIn('conformance', check_source.select([streamed_sql], conformance_sources=[streamed_sql])['checks'])
+        self.assertNotIn('conformance', check_source.select([other_sql])['checks'])
+
+    def test_conformance_sql_sources_detects_streamed_and_custom_attr_tables_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pending = root / 'data/sql/updates/pending_db_world'
+            released = root / 'data/sql/updates/db_world'
+            pending.mkdir(parents=True)
+            released.mkdir(parents=True)
+            desc_sql = 'data/sql/updates/pending_db_world/rev_desc.sql'
+            attr_sql = 'data/sql/updates/db_world/2026_12_01_attr.sql'
+            other_sql = 'data/sql/updates/pending_db_world/rev_other.sql'
+            missing_sql = 'data/sql/updates/pending_db_world/rev_missing.sql'
+            (root / desc_sql).write_text("INSERT INTO `coa_client_spell_description` VALUES (1, 'a', NULL);\n",
+                                          encoding='utf-8')
+            (root / attr_sql).write_text('DELETE FROM spell_custom_attr WHERE entry = 1;\n', encoding='utf-8')
+            (root / other_sql).write_text('DELETE FROM creature_template WHERE entry = 1;\n', encoding='utf-8')
+            with patch.object(check_source.subprocess, 'run',
+                              return_value=subprocess.CompletedProcess([], 128, '', '')):
+                found = check_source.conformance_sql_sources([desc_sql, attr_sql, other_sql, missing_sql],
+                                                             base='HEAD', root=root)
+            self.assertEqual(found, {desc_sql, attr_sql})
+
+    def test_conformance_sql_sources_scans_base_when_modified_file_drops_tracked_table(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pending = root / 'data/sql/updates/pending_db_world'
+            pending.mkdir(parents=True)
+            dropped_sql = 'data/sql/updates/pending_db_world/rev_dropped.sql'
+            unrelated_sql = 'data/sql/updates/pending_db_world/rev_unrelated.sql'
+            (root / dropped_sql).write_text('DELETE FROM creature_template WHERE entry = 1;\n', encoding='utf-8')
+            (root / unrelated_sql).write_text('DELETE FROM creature_template WHERE entry = 2;\n', encoding='utf-8')
+
+            def fake_git_show(command, **_kwargs):
+                if command == ['git', 'show', f'HEAD:{dropped_sql}']:
+                    return subprocess.CompletedProcess(
+                        command, 0, "INSERT INTO `coa_client_spell_description` VALUES (1, 'a', NULL);\n", '')
+                return subprocess.CompletedProcess(command, 0, 'DELETE FROM creature_template WHERE entry = 2;\n', '')
+
+            with patch.object(check_source.subprocess, 'run', side_effect=fake_git_show):
+                found = check_source.conformance_sql_sources([dropped_sql, unrelated_sql], base='HEAD', root=root)
+            self.assertEqual(found, {dropped_sql})
 
     def test_class_buff_audit_changes_run_its_tests(self):
         for path in ['tools/coa_class_buffs.py', 'tools/test_coa_class_buffs.py',

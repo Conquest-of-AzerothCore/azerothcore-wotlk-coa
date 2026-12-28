@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "name": "The Hunt Begins: the summoned Witch is left to the Witch Hunter (#15106)",
+  "contract": "#15106: the torch 662219 (spell 512352) used on Hulda Frostwhisper 9300155 at Anvilmar summons the Witch 299333 (faction 14, level 4) for quest 200055. With unit_flags 0 the level-63 Coldridge Mountaineer 853 guard beside Hulda attacked and killed her, so the player lost the kill credit. The fix sets UNIT_FLAG_IMMUNE_TO_NPC (512) on 299333. Expected: the guard cannot attack the Witch, she is still alive after 15 s, and the player can attack her. The player carries a fixture Divine Shield 642 so the Witch cannot kill them while the scenario waits.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -6066.0,
+    "y": 392.0,
+    "z": 392.8,
+    "o": 3.14
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 15,
+      "level": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 200055,
+      "complete": false
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 662219
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "as": "hulda",
+      "entry": 9300155,
+      "radius": 20
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "as": "guard",
+      "entry": 853,
+      "radius": 40
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 662219,
+      "spell": 512352,
+      "target": "hulda"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the torch summons the Witch",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 299333,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "as": "witch",
+      "entry": 299333,
+      "radius": 30
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the guard may not attack the Witch",
+      "actor": "guard",
+      "metric": "can_attack",
+      "target": "witch",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the player may attack the Witch",
+      "actor": "p",
+      "metric": "can_attack",
+      "target": "witch",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Witch is still alive for the player to kill",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 299333,
+      "equals": 1
+    }
+  ]
+}

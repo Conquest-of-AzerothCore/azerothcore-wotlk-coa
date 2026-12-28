@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "name": "Azzar Faire quests are sent with their quest log header (#15804)",
+  "contract": "#15804: Azzar Faire quest 1650201 and 14 more had QuestSortID 0, so the quest log showed 'Quest is missing header!'. The Dawnrise client quest cache capture (questcache-dawnrise-2026-09-01c, 2026-09-01) lists zoneOrSort 10078 for 1650201, 10081 for thirteen Faire quests and 10016 for 1650234. #16205 set those values. Expected: the quest query responses carry them, one quest checked per value.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 40
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "label": "Query 1650201",
+      "actor": "hero",
+      "opcode": 92,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 1650201
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 1650201 is sent with QuestSortID 10078 (was 0)",
+      "actor": "hero",
+      "metric": "quest_query_sort",
+      "quest": 1650201,
+      "equals": 10078,
+      "within_ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "label": "Query 1650202",
+      "actor": "hero",
+      "opcode": 92,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 1650202
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 1650202 is sent with QuestSortID 10081 (was 0)",
+      "actor": "hero",
+      "metric": "quest_query_sort",
+      "quest": 1650202,
+      "equals": 10081,
+      "within_ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "label": "Query 1650234",
+      "actor": "hero",
+      "opcode": 92,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 1650234
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 1650234 is sent with QuestSortID 10016 (was 0)",
+      "actor": "hero",
+      "metric": "quest_query_sort",
+      "quest": 1650234,
+      "equals": 10016,
+      "within_ms": 2000
+    }
+  ]
+}

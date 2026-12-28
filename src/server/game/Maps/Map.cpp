@@ -16,6 +16,7 @@
  */
 
 #include "Map.h"
+#include "AscensionWorldBossMap.h"
 #include "Battleground.h"
 #include "CellImpl.h"
 #include "Chat.h"
@@ -2200,7 +2201,7 @@ bool InstanceMap::AddPlayerToMap(Player* player)
         {
             WorldPacket data(SMSG_INSTANCE_LOCK_WARNING_QUERY, 9);
             data << uint32(60000);
-            data << uint32(instance_data ? instance_data->GetCompletedEncounterMask() : 0);
+            data << uint32(instance_data ? instance_data->GetCompletedEncounterMask() : (CoAIsWorldBossMap(GetId()) ? 1 : 0));
             data << uint8(0);
             player->SendDirectMessage(&data);
             player->SetPendingBind(mapSave->GetInstanceId(), 60000);
@@ -2365,6 +2366,8 @@ void InstanceMap::PermBindAllPlayers()
     for (MapRefMgr::iterator itr = m_mapRefMgr.begin(); itr != m_mapRefMgr.end(); ++itr)
     {
         player = itr->GetSource();
+        if (player->HasPendingBind() && CoAIsWorldBossMap(GetId()))
+            continue;
         group = player->GetGroup();
 
         // players inside an instance cannot be bound to other instances
@@ -2915,10 +2918,12 @@ void Map::ProcessCreatureRespawn(ObjectGuid::LowType spawnId)
     // Pool members are handled entirely by the pool system on this map's pool data
     if (uint32 poolId = sPoolMgr->IsPartOfAPool<Creature>(spawnId))
     {
+        // Remove respawn time BEFORE the roll, otherwise a member that rolls itself again
+        // reads it back and loads as DEAD instead of ALIVE
+        RemoveCreatureRespawnTime(spawnId);
         // A member the pool no longer counts as spawned left a stale timer: re-rolling would spawn a second member
         if (GetPoolData().IsSpawnedObject<Creature>(spawnId))
             sPoolMgr->UpdatePool<Creature>(GetPoolData(), poolId, spawnId);
-        RemoveCreatureRespawnTime(spawnId);
         return;
     }
 

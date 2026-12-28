@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "name": "Stormwitch Staff's Thunderstrike procs from the Melt Reality copy (#16090)",
+  "contract": [
+    "Melt Reality copies its periodic damage onto nearby enemies with 807570, a direct magic SCHOOL_DAMAGE spell that",
+    "ReplicateMeltReality casts triggered. Stormwitch Staff (303052 and tier dummies 312855/316855/320855) procs",
+    "Thunderstrike on direct magic damage and carries SPELL_ATTR3_CAN_PROC_FROM_PROCS in the DBC; its payloads 303001",
+    "family already carry SUPPRESS_CASTER_PROCS, so they cannot loop. #15658 cleared the attribute anyway, so",
+    "Aura::GetProcEffectMask dropped every triggered hit and the copy never rolled Thunderstrike (#16090).",
+    "The tier 1 proc chance is forced above 100% with a SPELLMOD_CHANCE_OF_SUCCESS mutant. Melt Reality on the target",
+    "ticks once, the copy hits the bystander 3 yd behind it, and Thunderstrike 312856 must then be cast (0 before the fix)."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    { "id": "chronomancer", "race": 1, "class": 22, "level": 60, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "target", "owner": "chronomancer", "entry": 36, "level": 60, "health": 1000000, "distance": 8 },
+    { "id": "bystander", "owner": "chronomancer", "entry": 36, "level": 60, "health": 1000000, "distance": 11 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "chronomancer", "spell": 572835 },
+    { "action": "set_aura", "label": "Spell penetration so neither the cast nor the copy is resisted", "actor": "chronomancer", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "label": "Stormwitch Staff tier 1 proc aura", "actor": "chronomancer", "spell": 312855, "stacks": 1 },
+    { "action": "spell_mod_mutant", "label": "Force the 10% roll", "actor": "chronomancer", "spell": 312855, "op": 18, "percent": 2000 },
+    { "action": "cast", "label": "Melt Reality on the target", "actor": "chronomancer", "spell": 572835, "target": "target" },
+    {
+      "action": "assert", "label": "SETUP: a Melt Reality tick landed on the target", "actor": "chronomancer",
+      "metric": "spell_damage_count", "spell": 572835, "target": "target", "periodic": true, "min": 1, "within_ms": 12000
+    },
+    {
+      "action": "set_aura", "label": "Remove Melt Reality so no further tick lands",
+      "actor": "chronomancer", "target": "target", "caster": "chronomancer", "spell": 572835, "stacks": 0
+    },
+    { "action": "wait", "label": "Let the copy and its proc land", "ms": 1500 },
+    {
+      "action": "assert", "label": "SETUP: the triggered copy hit the bystander", "actor": "chronomancer",
+      "metric": "spell_damage_count", "spell": 807570, "target": "bystander", "equals": 1
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the copy procs Thunderstrike 312856", "actor": "chronomancer",
+      "metric": "spell_cast_count", "spell": 312856, "equals": 1
+    }
+  ]
+}

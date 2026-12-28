@@ -75,8 +75,15 @@ void Scale(Creature* unit, Player* player)
     unit->SetMaxHealth(maximum);
     unit->SetHealth(std::max(1u, uint32(maximum * percent)));
     unit->SetArmor(player->GetArmor());
-    float damage = player->GetLevel() * 1.5f + player->GetTotalAttackPowerValue(BASE_ATTACK) * .10f;
-    unit->SetBaseWeaponDamage(BASE_ATTACK, MINDAMAGE, damage * .8f);
+    unit->SetStatFlatModifier(UNIT_MOD_ATTACK_POWER, BASE_VALUE, 0.0f);
+    unit->SetStatFlatModifier(UNIT_MOD_DAMAGE_MAINHAND, BASE_VALUE, 0.0f);
+    unit->UpdateAttackPowerAndDamage();
+    float perSwing = player->GetLevel() * 0.25f + player->GetTotalAttackPowerValue(BASE_ATTACK) * 0.105f;
+    if (!imp)
+        perSwing *= 3.25f;
+    float attackSpeed = std::max(0.5f, float(unit->GetAttackTime(BASE_ATTACK)) / 1000.0f);
+    float damage = perSwing / attackSpeed;
+    unit->SetBaseWeaponDamage(BASE_ATTACK, MINDAMAGE, damage * 0.8f);
     unit->SetBaseWeaponDamage(BASE_ATTACK, MAXDAMAGE, damage * 1.2f);
     unit->UpdateDamagePhysical(BASE_ATTACK);
 }
@@ -159,9 +166,15 @@ struct npc_ascension_xoroth_summon : public ScriptedAI
                 me->GetThreatMgr().RegisterRedirectThreat(706571, owner, 100);
                 Cast(player, me, 800443);
                 Cast(me, me, 805916);
+                me->AddAura(61017, me);
             }
             else
+            {
+                me->SetCreatorGUID(owner);
+                player->AddAura(562029, me);
                 Cast(me, me, 302580);
+                me->AddAura(61017, me);
+            }
         }
         events.ScheduleEvent(1, 1s);
         Refresh(player);

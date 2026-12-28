@@ -241,17 +241,26 @@ bool IsLowerArmorClass(ItemTemplate const* item, uint32 bestArmorClass)
         item->SubClass >= ITEM_SUBCLASS_ARMOR_CLOTH && item->SubClass < bestArmorClass;
 }
 
-bool PickReward(Player* player, CallboardPool const& pool, uint32 averageItemLevel,
-    AscensionCacheRewards::Reward& out)
+std::vector<AscensionCacheRewards::Reward const*> RewardsByUsability(Player* player, CallboardPool const& pool,
+    InventoryResult usability)
 {
-    std::vector<AscensionCacheRewards::Reward const*> usable;
+    std::vector<AscensionCacheRewards::Reward const*> rewards;
     for (AscensionCacheRewards::Reward const& reward : pool)
     {
         ItemTemplate const* proto = sObjectMgr->GetItemTemplate(reward.itemId);
-        if (proto && player->CanUseItem(proto) == EQUIP_ERR_OK &&
+        if (proto && player->CanUseItem(proto) == usability &&
             (!proto->GetSkill() || player->GetSkillValue(proto->GetSkill())))
-            usable.push_back(&reward);
+            rewards.push_back(&reward);
     }
+    return rewards;
+}
+
+bool PickReward(Player* player, CallboardPool const& pool, uint32 averageItemLevel, uint32 cacheRequiredLevel,
+    AscensionCacheRewards::Reward& out)
+{
+    std::vector<AscensionCacheRewards::Reward const*> usable = RewardsByUsability(player, pool, EQUIP_ERR_OK);
+    if (usable.empty() && player->GetLevel() >= cacheRequiredLevel)
+        usable = RewardsByUsability(player, pool, EQUIP_ERR_CANT_EQUIP_LEVEL_I);
 
     uint32 const bestArmorClass = BestArmorClass(player);
     std::vector<AscensionCacheRewards::Reward const*> bestArmor;
@@ -261,8 +270,9 @@ bool PickReward(Player* player, CallboardPool const& pool, uint32 averageItemLev
     if (!bestArmor.empty())
         usable = std::move(bestArmor);
 
-    usable = AscensionSpecLoot::PreferSpecialization(player, usable,
-        [](AscensionCacheRewards::Reward const* reward) { return sObjectMgr->GetItemTemplate(reward->itemId); });
+    if (!AscensionSpecLoot::ActiveProfile(player))
+        usable = AscensionSpecLoot::PreferSpecialization(player, usable,
+            [](AscensionCacheRewards::Reward const* reward) { return sObjectMgr->GetItemTemplate(reward->itemId); });
 
     std::vector<AscensionCacheRewards::Reward const*> upgrades;
     std::vector<AscensionCacheRewards::Reward const*> reachable;
@@ -273,6 +283,21 @@ bool PickReward(Player* player, CallboardPool const& pool, uint32 averageItemLev
         reachable.push_back(reward);
         if (reward->itemLevel >= averageItemLevel)
             upgrades.push_back(reward);
+    }
+
+    auto const templateOf = [](AscensionCacheRewards::Reward const* reward)
+    {
+        return AscensionSpecLoot::ViewOf(sObjectMgr->GetItemTemplate(reward->itemId));
+    };
+    for (std::vector<AscensionCacheRewards::Reward const*> const* tier : { &upgrades, &reachable, &usable })
+    {
+        std::vector<AscensionCacheRewards::Reward const*> const preferred =
+            AscensionSpecLoot::PreferProfile(player, *tier, templateOf);
+        if (!preferred.empty())
+        {
+            out = *preferred[urand(0, uint32(preferred.size() - 1))];
+            return true;
+        }
     }
 
     std::vector<AscensionCacheRewards::Reward const*> const& candidates =
@@ -312,7 +337,8 @@ bool OpenCallboardCache(Player* player, Item* item)
     player->SendEquipError(EQUIP_ERR_NONE, item, nullptr);
 
     AscensionCacheRewards::Reward reward;
-    if (!PickReward(player, *pool, uint32(AscensionAverageItemLevel::Equipped(player)), reward))
+    if (!PickReward(player, *pool, uint32(AscensionAverageItemLevel::Equipped(player)),
+            item->GetTemplate()->RequiredLevel, reward))
     {
         ChatHandler(player->GetSession()).SendSysMessage(
             "The cache holds nothing this character can use.");

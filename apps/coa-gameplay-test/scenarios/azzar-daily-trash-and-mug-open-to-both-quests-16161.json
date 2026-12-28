@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "name": "Azzar Faire trash and beer mugs are not tied to the first-time quest (#16161)",
+  "contract": [
+    "Issues #16161 and #16551: on the dailies Recyclin' at da Fair (1650253) and I Don't Know How I Ended Up Here (1650261) the Trash 2300135 and Beer Mug 2300146 sparkle but cannot be clicked.",
+    "A chest's Data8 is the quest the client requires in the log before it lets the chest be used. Both objects named the first-time quest there (1650209, 1650217), which a player on the daily no longer has.",
+    "Ascension's gameobject cache (hertigservices/ascension-data, conquest-of-azeroth, captured 2026-09-04) has Data8 0 for both and 1650222 for Troll Bone 2300137, whose quest has no daily.",
+    "The case reads Data8 from the native gameobject query response, the value the client acts on. Troll Bone is the control for the field position. A player on the daily then takes a Recyclable Scrap (558504) from a Trash chest."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "sweeper", "race": 1, "class": 1, "level": 60 }
+  ],
+  "creatures": [
+    { "id": "swipz", "owner": "sweeper", "entry": 371907, "faction": 35, "level": 70, "distance": 3 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 1000 },
+    { "action": "client_packet", "label": "Query Troll Bone", "actor": "sweeper", "opcode": 94, "consumed": false,
+      "fields": [{ "u32": 2300137 }, { "u64": 0 }] },
+    { "action": "assert", "label": "CONTROL: Troll Bone requires Da Secrets da Bones Hide", "actor": "sweeper",
+      "metric": "server_packet_u32", "opcode": 95, "row": 2300137, "offset": 12, "skip_strings": 7, "index": 8,
+      "equals": 1650222, "within_ms": 2000 },
+    { "action": "client_packet", "label": "Query Trash", "actor": "sweeper", "opcode": 94, "consumed": false,
+      "fields": [{ "u32": 2300135 }, { "u64": 0 }] },
+    { "action": "assert", "label": "DISCRIMINATING: Trash requires no particular quest", "actor": "sweeper",
+      "metric": "server_packet_u32", "opcode": 95, "row": 2300135, "offset": 12, "skip_strings": 7, "index": 8,
+      "equals": 0, "within_ms": 2000 },
+    { "action": "client_packet", "label": "Query Beer Mug", "actor": "sweeper", "opcode": 94, "consumed": false,
+      "fields": [{ "u32": 2300146 }, { "u64": 0 }] },
+    { "action": "assert", "label": "DISCRIMINATING: Beer Mug requires no particular quest", "actor": "sweeper",
+      "metric": "server_packet_u32", "opcode": 95, "row": 2300146, "offset": 12, "skip_strings": 7, "index": 8,
+      "equals": 0, "within_ms": 2000 },
+
+    { "action": "prepare_quest", "label": "Fixture: the first-time quest is complete", "actor": "sweeper", "quest": 1650209 },
+    { "action": "reward_quest", "label": "Fixture: the first-time quest is rewarded", "actor": "sweeper", "quest": 1650209 },
+    { "action": "summon_gameobject", "actor": "sweeper", "entry": 2300135 },
+    { "action": "wait", "label": "Let the chest become ready", "ms": 1000 },
+    { "action": "assert", "label": "Without the daily the Trash is not a quest object", "actor": "sweeper",
+      "metric": "nearby_gameobject_quest_active", "entry": 2300135, "equals": 0 },
+    { "action": "quest_accept", "label": "Take the daily from Swipz Undarug", "actor": "sweeper", "quest": 1650253,
+      "entry": 371907 },
+    { "action": "assert", "label": "The daily is in progress", "actor": "sweeper", "metric": "quest_status",
+      "quest": 1650253, "equals": 3, "within_ms": 3000 },
+    { "action": "assert", "label": "The Trash is active for the daily", "actor": "sweeper",
+      "metric": "nearby_gameobject_quest_active", "entry": 2300135, "equals": 1 },
+    { "action": "loot_gameobject", "actor": "sweeper", "entry": 2300135 },
+    { "action": "loot_slot", "label": "Take the scrap", "actor": "sweeper", "item": 558504 },
+    { "action": "assert", "label": "The scrap counts for the daily", "actor": "sweeper", "metric": "item_count",
+      "item": 558504, "equals": 1, "within_ms": 2000 },
+    { "action": "close_loot", "actor": "sweeper" }
+  ]
+}

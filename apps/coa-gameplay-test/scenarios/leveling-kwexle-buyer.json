@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "name": "A buyer on the beach",
+  "contract": "An Alliance visitor can take the letter quest first. Draz’jin will buy goods. He carries no unrelated inventory from another game mode.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -11872.1,
+    "y": -309.05,
+    "z": 11.61,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 40
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255027 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255027
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255027 from 65315",
+      "quest": 255027,
+      "entry": 65315
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255027 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255027
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254048 is absent",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254048
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254049 is absent",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254049
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254049 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254049
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -11869.476,
+      "y": -316.017,
+      "z": 11.48,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 764865,
+      "radius": 6,
+      "as": "draz"
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "target": "draz"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Draz’jin speaks about the crocolisks",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 61409
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "One trade option",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Filmed trade question",
+      "metric": "gossip_option_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "index": 0,
+      "text": "What do you have to offer?"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The trade window opens",
+      "metric": "vendor_list_packets",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The stock list is empty as in the recording",
+      "metric": "vendor_items",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 117,
+      "count": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 117",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 117
+    },
+    {
+      "action": "sell_item",
+      "actor": "p",
+      "entry": 764865,
+      "item": 117,
+      "count": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 117",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 117
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255027 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255027
+    }
+  ]
+}

@@ -6,6 +6,7 @@
 #include "Define.h"
 
 class AuraApplication;
+class Unit;
 
 namespace Ascension::MergedAuraIcons
 {
@@ -18,6 +19,8 @@ struct SentIcon
 
 SentIcon Resolve(AuraApplication const& application);
 void RefreshShownIcon(AuraApplication const& changed);
+AuraApplication const* GetShownIcon(Unit& target, uint8 slot);
+void UpdateCappedRaidIcons(Unit& target);
 }
 
 #endif

@@ -17,7 +17,8 @@ Cripple spreading preserves the existing amount, remaining duration and next per
 Reapplied next-cast buffs receive a new generation; an older cast cannot remove the replacement.
 
 Carve prepares in ten quarter-second steps, releases a normalized hit with each equipped hand,
-and loses ten percentage points per additional target down to20%. The local weapon-percent rule
+and applies a uniform `(0.5 + 0.5 / N)` target-count split across all `N` struck enemies in front
+(with a `10 / N` AoE soft cap above 10 targets and no 25-target cutoff; see Felsworn ADR 0036). The local weapon-percent rule
 is20 + steps*(15 +0.265306*level); a full channel reaches the recovered level-dependent endpoint.
 Grommash's critical bonus rises with preparation. Only the corresponding talents enable a full-channel
 Felfury refund, dodge or the next instant multi-target Fireball. Fury of the Illidari makes six assaults

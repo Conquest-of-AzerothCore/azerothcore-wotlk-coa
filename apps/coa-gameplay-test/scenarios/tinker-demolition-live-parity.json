@@ -1,0 +1,2469 @@
+{
+  "schema": 1,
+  "name": "Tinker Demolition live parity: Rocket Bombardment, Air Strike, 500220 crit gate, summon Napalm/Sparked, Rockadier non-crit, and separated crit inheritance",
+  "contract": [
+    "Verifies Demolition Tinker parity fixes documented in Tinker ADR 0017 against Ascension live logs:",
+    "1. Rocket Bombardment (706696) scales with 0.20 * RAP + 0.55 * Fire SP (verified on CalcValue and controlled final turret hits for demo_base, demo_rap +1000 RAP, and demo_sp +1000 SP on crit-immune enemy_immune with 0 Napalm), does not self-amplify cluster 1 by +25% (controlled at 10 Napalm stacks, no Machine Synergy), applies its 2s tracking debuff, amplifies cluster 2 inside that 2s window by +25% (Bloodlust 2825 on the turret ensures the next shot lands inside 2s), and inherits owner ranged crit.",
+    "2. Air Strike (801745) scales with 0.50 * RAP + 1.35 * Fire SP (verified on CalcValue and controlled final hits for demo_base, demo_rap +1000 RAP, and demo_sp +1000 SP on crit-immune enemy_immune), skips creature defense-skill crit suppression deterministically (spell_taken_crit_chance == spell_done_crit_chance on demo_mcrit vs level-63 boss without overriding PvP resilience) and across 32 casts x 6 level-63 boss dummies = 192 live hits (0.97^192 ~= 0.29% false-pass on unfixed code), and remains non-crit on crit-immune dummy (1153480). Rocket Launcher (500220) only skips creature defense suppression with both 707244 and Sticky Bomb (500232).",
+    "3. Napalm (92138 / 805315): Spider Bomb (801982, queried via caster_entry 226012) applies Napalm owned by the Tinker, triggers Grenadier (707240) Firepot charge restore at 5 stacks, and receives +30% damage at 10 stacks.",
+    "4. Sparked and Ready! (705815 -> 537247) procs from Spider Bomb Fire damage (25 casts x 5 dummies = 125 Fire hits, 0.95^125 ~= 0.16% chance of 0 procs).",
+    "5. Firepot Drone (500600 -> 500601) applies Napalm and triggers Grenadier (707240) Firepot charge restore at 5 stacks.",
+    "6. Rockadier (805979) cannot critically strike even at capped crit.",
+    "7. Spider Bomb (801982) inherits owner Fire spell crit (demo_scrit, no ranged crit rating), while Rocket Bombardment (706696) and Firepot Drone (500601) inherit owner ranged crit (demo_rcrit, no spell crit rating)."
+  ],
+  "timeout_ms": 240000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "demo_base",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "demo_sp",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "spell_power": 1000,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "demo_rcrit",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "ranged_crit_rating": 100000,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "demo_scrit",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "spell_crit_rating": 100000,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "demo_mcrit",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "melee_crit_rating": 2800,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "demo_rap",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "ranged_attack_power": 1000,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy_boss",
+      "owner": "demo_base",
+      "entry": 36,
+      "level": 63,
+      "dx": 25,
+      "dy": 0,
+      "health": 10000000
+    },
+    {
+      "id": "boss_2",
+      "owner": "demo_base",
+      "entry": 36,
+      "level": 63,
+      "dx": 24,
+      "dy": 0,
+      "health": 10000000
+    },
+    {
+      "id": "boss_3",
+      "owner": "demo_base",
+      "entry": 36,
+      "level": 63,
+      "dx": 26,
+      "dy": 0,
+      "health": 10000000
+    },
+    {
+      "id": "boss_4",
+      "owner": "demo_base",
+      "entry": 36,
+      "level": 63,
+      "dx": 25,
+      "dy": 1,
+      "health": 10000000
+    },
+    {
+      "id": "boss_5",
+      "owner": "demo_base",
+      "entry": 36,
+      "level": 63,
+      "dx": 24,
+      "dy": 1,
+      "health": 10000000
+    },
+    {
+      "id": "boss_6",
+      "owner": "demo_base",
+      "entry": 36,
+      "level": 63,
+      "dx": 26,
+      "dy": 1,
+      "health": 10000000
+    },
+    {
+      "id": "enemy_immune",
+      "owner": "demo_base",
+      "entry": 36,
+      "level": 50,
+      "dx": 4,
+      "dy": -6,
+      "health": 10000000
+    },
+    {
+      "id": "enemy_nap",
+      "owner": "demo_base",
+      "entry": 36,
+      "level": 50,
+      "dx": 4.5,
+      "dy": -6.5,
+      "health": 10000000
+    },
+    {
+      "id": "enemy_fp",
+      "owner": "demo_base",
+      "entry": 36,
+      "level": 50,
+      "dx": 4,
+      "dy": 6,
+      "health": 10000000
+    },
+    {
+      "id": "enemy_crit",
+      "owner": "demo_rcrit",
+      "entry": 36,
+      "level": 50,
+      "dx": 4,
+      "dy": -14,
+      "health": 10000000
+    },
+    {
+      "id": "enemy_scrit",
+      "owner": "demo_scrit",
+      "entry": 36,
+      "level": 50,
+      "dx": -10,
+      "dy": -10,
+      "health": 10000000
+    },
+    {
+      "id": "spark_1",
+      "owner": "demo_sp",
+      "entry": 36,
+      "level": 50,
+      "dx": 2,
+      "dy": 15,
+      "health": 10000000
+    },
+    {
+      "id": "spark_2",
+      "owner": "demo_sp",
+      "entry": 36,
+      "level": 50,
+      "dx": 2,
+      "dy": 15.5,
+      "health": 10000000
+    },
+    {
+      "id": "spark_3",
+      "owner": "demo_sp",
+      "entry": 36,
+      "level": 50,
+      "dx": 2,
+      "dy": 16,
+      "health": 10000000
+    },
+    {
+      "id": "spark_4",
+      "owner": "demo_sp",
+      "entry": 36,
+      "level": 50,
+      "dx": 2,
+      "dy": 16.5,
+      "health": 10000000
+    },
+    {
+      "id": "spark_5",
+      "owner": "demo_sp",
+      "entry": 36,
+      "level": 50,
+      "dx": 2,
+      "dy": 17,
+      "health": 10000000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "learn",
+      "actor": "demo_base",
+      "spell": 500239
+    },
+    {
+      "action": "learn",
+      "actor": "demo_base",
+      "spell": 500232
+    },
+    {
+      "action": "learn",
+      "actor": "demo_base",
+      "spell": 706695
+    },
+    {
+      "action": "learn",
+      "actor": "demo_base",
+      "spell": 500535
+    },
+    {
+      "action": "learn",
+      "actor": "demo_base",
+      "spell": 500600
+    },
+    {
+      "action": "learn",
+      "actor": "demo_base",
+      "spell": 707240
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_base",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "save_as": "rb0",
+      "actor": "demo_base",
+      "metric": "spell_effect_value",
+      "spell": 706696,
+      "effect": 0
+    },
+    {
+      "action": "snapshot",
+      "save_as": "as0",
+      "actor": "demo_base",
+      "metric": "spell_effect_value",
+      "spell": 801745,
+      "effect": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_base",
+      "spell": 500995,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "Rocket Bombardment adds 0.20 * RAP (+30 for War Cry +150 RAP)",
+      "actor": "demo_base",
+      "metric": "spell_effect_value",
+      "spell": 706696,
+      "effect": 0,
+      "relative_to": "rb0",
+      "min": 25,
+      "max": 35,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Air Strike adds 0.50 * RAP (+75 for War Cry +150 RAP)",
+      "actor": "demo_base",
+      "metric": "spell_effect_value",
+      "spell": 801745,
+      "effect": 0,
+      "relative_to": "as0",
+      "min": 50,
+      "max": 100
+    },
+    {
+      "action": "cancel_aura",
+      "actor": "demo_base",
+      "spell": 500995
+    },
+    {
+      "action": "assert",
+      "label": "Rocket Bombardment adds 0.55 * Fire SP (+550 at 1000 SP)",
+      "actor": "demo_sp",
+      "metric": "spell_effect_value",
+      "spell": 706696,
+      "effect": 0,
+      "min": 680,
+      "max": 780
+    },
+    {
+      "action": "assert",
+      "label": "Air Strike adds 1.35 * Fire SP (+1350 at 1000 SP)",
+      "actor": "demo_sp",
+      "metric": "spell_effect_value",
+      "spell": 801745,
+      "effect": 0,
+      "min": 2650,
+      "max": 2850
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_boss",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Air Strike 801745 lands 192 critical strikes across 32 casts x 6 level-63 boss dummies",
+      "actor": "demo_base",
+      "metric": "spell_damage_count",
+      "spell": 801745,
+      "critical": true,
+      "equals": 192,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "Air Strike 801745 never non-crits against level-63 boss dummies (192 hits)",
+      "actor": "demo_base",
+      "metric": "spell_damage_count",
+      "spell": 801745,
+      "critical": false,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_base",
+      "target": "enemy_immune",
+      "spell": 1153480,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_base",
+      "target": "enemy_immune",
+      "spell": 1153480,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 801744
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 801744,
+      "target": "enemy_immune"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Air Strike 801745 still honors crit immunity (1153480)",
+      "actor": "demo_base",
+      "metric": "spell_damage_count",
+      "spell": 801745,
+      "target": "enemy_immune",
+      "critical": false,
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "snapshot",
+      "save_as": "as_hit_base",
+      "actor": "demo_base",
+      "metric": "spell_damage_total",
+      "spell": 801745,
+      "target": "enemy_immune",
+      "critical": false
+    },
+    {
+      "action": "learn",
+      "actor": "demo_rap",
+      "spell": 801744
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_rap",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_rap",
+      "target": "enemy_immune",
+      "spell": 1153480,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_rap",
+      "target": "enemy_immune",
+      "spell": 1153480,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_rap",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_rap",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_rap",
+      "spell": 801744,
+      "target": "enemy_immune",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Air Strike 801745 final hit lands for demo_rap (+1000 RAP)",
+      "actor": "demo_rap",
+      "metric": "spell_damage_count",
+      "spell": 801745,
+      "target": "enemy_immune",
+      "critical": false,
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Air Strike 801745 final hit scales with 0.50 * RAP (demo_rap vs demo_base)",
+      "actor": "demo_rap",
+      "metric": "spell_damage_total",
+      "spell": 801745,
+      "target": "enemy_immune",
+      "critical": false,
+      "ratio_to": "as_hit_base",
+      "min": 1.3,
+      "max": 1.43
+    },
+    {
+      "action": "learn",
+      "actor": "demo_sp",
+      "spell": 801744
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_sp",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_sp",
+      "target": "enemy_immune",
+      "spell": 1153480,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_sp",
+      "target": "enemy_immune",
+      "spell": 1153480,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_sp",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 801744
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 801744,
+      "target": "enemy_immune",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Air Strike 801745 final hit lands for demo_sp (+1000 SP)",
+      "actor": "demo_sp",
+      "metric": "spell_damage_count",
+      "spell": 801745,
+      "target": "enemy_immune",
+      "critical": false,
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Air Strike 801745 final hit scales with 1.35 * Fire SP (demo_sp vs demo_base)",
+      "actor": "demo_sp",
+      "metric": "spell_damage_total",
+      "spell": 801745,
+      "target": "enemy_immune",
+      "critical": false,
+      "ratio_to": "as_hit_base",
+      "min": 1.88,
+      "max": 2.08
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 500239
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 500239,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: demo_base turret stands for RB final-hit baseline",
+      "actor": "demo_base",
+      "metric": "owned_creature_count",
+      "entry": 50046,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_base",
+      "target": "enemy_immune",
+      "spell": 1153480,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_base",
+      "target": "enemy_immune",
+      "spell": 1153480,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 500232
+    },
+    {
+      "action": "attack",
+      "actor": "demo_base",
+      "target": "enemy_immune"
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 500232,
+      "target": "enemy_immune",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Rocket Bombardment 706696 final turret hit lands for demo_base",
+      "actor": "demo_base",
+      "metric": "spell_damage_count",
+      "spell": 706696,
+      "entry": 50046,
+      "target": "enemy_immune",
+      "critical": false,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "snapshot",
+      "save_as": "rb_hit_base",
+      "actor": "demo_base",
+      "metric": "spell_damage_total",
+      "spell": 706696,
+      "entry": 50046,
+      "target": "enemy_immune",
+      "critical": false
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 500470,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: demo_base turret dismissed after RB baseline",
+      "actor": "demo_base",
+      "metric": "owned_creature_count",
+      "entry": 50046,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "demo_rap",
+      "spell": 500239
+    },
+    {
+      "action": "learn",
+      "actor": "demo_rap",
+      "spell": 500232
+    },
+    {
+      "action": "learn",
+      "actor": "demo_rap",
+      "spell": 706695
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_rap",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "cast",
+      "actor": "demo_rap",
+      "spell": 500239,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: demo_rap turret stands for RB final-hit RAP test",
+      "actor": "demo_rap",
+      "metric": "owned_creature_count",
+      "entry": 50046,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_rap",
+      "target": "enemy_immune",
+      "spell": 1153480,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_rap",
+      "target": "enemy_immune",
+      "spell": 1153480,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_rap",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "attack",
+      "actor": "demo_rap",
+      "target": "enemy_immune"
+    },
+    {
+      "action": "cast",
+      "actor": "demo_rap",
+      "spell": 500232,
+      "target": "enemy_immune",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Rocket Bombardment 706696 final turret hit lands for demo_rap (+1000 RAP)",
+      "actor": "demo_rap",
+      "metric": "spell_damage_count",
+      "spell": 706696,
+      "entry": 50046,
+      "target": "enemy_immune",
+      "critical": false,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "Rocket Bombardment 706696 final turret hit scales with 0.20 * RAP (demo_rap vs demo_base)",
+      "actor": "demo_rap",
+      "metric": "spell_damage_total",
+      "spell": 706696,
+      "entry": 50046,
+      "target": "enemy_immune",
+      "critical": false,
+      "ratio_to": "rb_hit_base",
+      "min": 2.0,
+      "max": 2.28
+    },
+    {
+      "action": "cast",
+      "actor": "demo_rap",
+      "spell": 500470,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: demo_rap turret dismissed after RB RAP test",
+      "actor": "demo_rap",
+      "metric": "owned_creature_count",
+      "entry": 50046,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "demo_sp",
+      "spell": 500239
+    },
+    {
+      "action": "learn",
+      "actor": "demo_sp",
+      "spell": 500232
+    },
+    {
+      "action": "learn",
+      "actor": "demo_sp",
+      "spell": 706695
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_sp",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500239,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: demo_sp turret stands for RB final-hit SP test",
+      "actor": "demo_sp",
+      "metric": "owned_creature_count",
+      "entry": 50046,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_sp",
+      "target": "enemy_immune",
+      "spell": 1153480,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_sp",
+      "target": "enemy_immune",
+      "spell": 1153480,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_sp",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "attack",
+      "actor": "demo_sp",
+      "target": "enemy_immune"
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500232,
+      "target": "enemy_immune",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Rocket Bombardment 706696 final turret hit lands for demo_sp (+1000 SP)",
+      "actor": "demo_sp",
+      "metric": "spell_damage_count",
+      "spell": 706696,
+      "entry": 50046,
+      "target": "enemy_immune",
+      "critical": false,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "Rocket Bombardment 706696 final turret hit scales with 0.55 * Fire SP (demo_sp vs demo_base)",
+      "actor": "demo_sp",
+      "metric": "spell_damage_total",
+      "spell": 706696,
+      "entry": 50046,
+      "target": "enemy_immune",
+      "critical": false,
+      "ratio_to": "rb_hit_base",
+      "min": 3.9,
+      "max": 4.35
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500470,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: demo_sp turret dismissed after RB SP test",
+      "actor": "demo_sp",
+      "metric": "owned_creature_count",
+      "entry": 50046,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "demo_base",
+      "spell": 92138
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_base",
+      "target": "enemy_immune",
+      "spell": 1153480,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_base",
+      "target": "enemy_immune",
+      "spell": 1153480,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_base",
+      "target": "enemy_nap",
+      "spell": 1153480,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_base",
+      "target": "enemy_nap",
+      "caster": "demo_base",
+      "spell": 805315,
+      "stacks": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 500535,
+      "target": "enemy_immune"
+    },
+    {
+      "action": "assert",
+      "label": "Spider Bomb 801982 hits enemy_immune",
+      "actor": "demo_base",
+      "metric": "spell_damage_count",
+      "spell": 801982,
+      "target": "enemy_immune",
+      "min": 1,
+      "within_ms": 8000,
+      "caster_entry": 226012
+    },
+    {
+      "action": "snapshot",
+      "save_as": "sb_nap0",
+      "actor": "demo_base",
+      "metric": "spell_damage_total",
+      "spell": 801982,
+      "target": "enemy_immune",
+      "caster_entry": 226012
+    },
+    {
+      "action": "assert",
+      "label": "Spider Bomb applies Napalm 805315 to enemy_immune",
+      "actor": "enemy_immune",
+      "metric": "aura_stacks",
+      "spell": 805315,
+      "caster": "demo_base",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "Spider Bomb gains +30% damage on 10-stack Napalm target",
+      "actor": "demo_base",
+      "metric": "spell_damage_total",
+      "spell": 801982,
+      "target": "enemy_nap",
+      "ratio_to": "sb_nap0",
+      "min": 1.25,
+      "max": 1.35,
+      "caster_entry": 226012
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_base",
+      "target": "enemy_fp",
+      "caster": "demo_base",
+      "spell": 805315,
+      "stacks": 4
+    },
+    {
+      "action": "snapshot",
+      "save_as": "fp_charges0",
+      "actor": "demo_base",
+      "metric": "spell_charges",
+      "spell": 500600
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 500600,
+      "target": "enemy_fp"
+    },
+    {
+      "action": "assert",
+      "label": "Firepot Drone 500601 hits enemy_fp",
+      "actor": "demo_base",
+      "metric": "spell_damage_count",
+      "spell": 500601,
+      "caster_entry": 226112,
+      "target": "enemy_fp",
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Summon Fire hitting 5 Napalm stacks triggers Grenadier 707240 Firepot charge restore",
+      "actor": "demo_base",
+      "metric": "spell_charges",
+      "spell": 500600,
+      "relative_to": "fp_charges0",
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 500239
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 500239
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Sentry Turret stands",
+      "actor": "demo_base",
+      "metric": "owned_creature_count",
+      "entry": 50046,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_base",
+      "target": "enemy_fp",
+      "spell": 1153480,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_base",
+      "target": "enemy_fp",
+      "caster": "demo_base",
+      "spell": 805315,
+      "stacks": 10
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_base",
+      "owned_entry": 50046,
+      "spell": 2825,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "attack",
+      "actor": "demo_base",
+      "target": "enemy_fp"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 500232
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 500232,
+      "target": "enemy_fp"
+    },
+    {
+      "action": "assert",
+      "label": "Rocket Bombardment 706696 cluster 1 hits enemy_fp",
+      "actor": "demo_base",
+      "metric": "spell_damage_count",
+      "spell": 706696,
+      "entry": 50046,
+      "target": "enemy_fp",
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "snapshot",
+      "save_as": "rb_c1",
+      "actor": "demo_base",
+      "metric": "spell_damage_total",
+      "spell": 706696,
+      "entry": 50046,
+      "target": "enemy_fp"
+    },
+    {
+      "action": "assert",
+      "label": "First Rocket Bombardment 706696 cluster does not self-amplify by +25%",
+      "actor": "demo_base",
+      "metric": "spell_damage_total",
+      "spell": 706696,
+      "entry": 50046,
+      "target": "enemy_fp",
+      "ratio_to": "rb0",
+      "min": 1.24,
+      "max": 1.36
+    },
+    {
+      "action": "assert",
+      "label": "Rocket Bombardment debuff 706696 present on enemy_fp",
+      "actor": "enemy_fp",
+      "metric": "aura",
+      "spell": 706696,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_base",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_base",
+      "spell": 500232
+    },
+    {
+      "action": "cast",
+      "actor": "demo_base",
+      "spell": 500232,
+      "target": "enemy_fp",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Rocket Bombardment 706696 cluster 2 lands inside 2s debuff window",
+      "actor": "demo_base",
+      "metric": "spell_damage_count",
+      "spell": 706696,
+      "entry": 50046,
+      "target": "enemy_fp",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Second Rocket Bombardment 706696 cluster gains +25% bonus over cluster 1",
+      "actor": "demo_base",
+      "metric": "spell_damage_total",
+      "spell": 706696,
+      "entry": 50046,
+      "target": "enemy_fp",
+      "ratio_to": "rb_c1",
+      "min": 2.18,
+      "max": 2.32
+    },
+    {
+      "action": "snapshot",
+      "save_as": "mc_500220_done",
+      "actor": "demo_mcrit",
+      "metric": "spell_done_crit_chance",
+      "spell": 500220,
+      "target": "enemy_boss"
+    },
+    {
+      "action": "snapshot",
+      "save_as": "mc_801745_done",
+      "actor": "demo_mcrit",
+      "metric": "spell_done_crit_chance",
+      "spell": 801745,
+      "target": "enemy_boss"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: demo_mcrit has >= 200% done crit on 500220 (so 100 - done < -100)",
+      "actor": "demo_mcrit",
+      "metric": "spell_done_crit_chance",
+      "spell": 500220,
+      "target": "enemy_boss",
+      "min": 200
+    },
+    {
+      "action": "assert",
+      "label": "DETERMINISTIC: Air Strike 801745 skips level-63 boss defense suppression (taken == done)",
+      "actor": "demo_mcrit",
+      "metric": "spell_taken_crit_chance",
+      "spell": 801745,
+      "target": "enemy_boss",
+      "ratio_to": "mc_801745_done",
+      "min": 0.9999,
+      "max": 1.0001
+    },
+    {
+      "action": "assert",
+      "label": "DETERMINISTIC: Rocket Launcher 500220 without 707244 or 500232 keeps boss defense suppression",
+      "actor": "demo_mcrit",
+      "metric": "spell_taken_crit_chance",
+      "spell": 500220,
+      "target": "enemy_boss",
+      "ratio_to": "mc_500220_done",
+      "min": 0.9,
+      "max": 0.995
+    },
+    {
+      "action": "learn",
+      "actor": "demo_mcrit",
+      "spell": 707244
+    },
+    {
+      "action": "assert",
+      "label": "DETERMINISTIC: Rocket Launcher 500220 with 707244 only still keeps boss defense suppression",
+      "actor": "demo_mcrit",
+      "metric": "spell_taken_crit_chance",
+      "spell": 500220,
+      "target": "enemy_boss",
+      "ratio_to": "mc_500220_done",
+      "min": 0.9,
+      "max": 0.995
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_mcrit",
+      "target": "enemy_boss",
+      "caster": "demo_mcrit",
+      "spell": 500232,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "DETERMINISTIC: Rocket Launcher 500220 with 707244 + 500232 skips boss defense suppression (taken == done)",
+      "actor": "demo_mcrit",
+      "metric": "spell_taken_crit_chance",
+      "spell": 500220,
+      "target": "enemy_boss",
+      "ratio_to": "mc_500220_done",
+      "min": 0.9999,
+      "max": 1.0001
+    },
+    {
+      "action": "learn",
+      "actor": "demo_rcrit",
+      "spell": 500239
+    },
+    {
+      "action": "learn",
+      "actor": "demo_rcrit",
+      "spell": 500232
+    },
+    {
+      "action": "learn",
+      "actor": "demo_rcrit",
+      "spell": 706695
+    },
+    {
+      "action": "learn",
+      "actor": "demo_rcrit",
+      "spell": 500600
+    },
+    {
+      "action": "learn",
+      "actor": "demo_rcrit",
+      "spell": 801827
+    },
+    {
+      "action": "learn",
+      "actor": "demo_rcrit",
+      "spell": 500549
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_rcrit",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "demo_rcrit",
+      "spell": 500239
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ranged-crit Sentry Turret stands",
+      "actor": "demo_rcrit",
+      "metric": "owned_creature_count",
+      "entry": 50046,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "attack",
+      "actor": "demo_rcrit",
+      "target": "enemy_crit"
+    },
+    {
+      "action": "cast",
+      "actor": "demo_rcrit",
+      "spell": 500232,
+      "target": "enemy_crit"
+    },
+    {
+      "action": "assert",
+      "label": "Rocket Bombardment 706696 inherits owner ranged crit (no spell crit rating)",
+      "actor": "demo_rcrit",
+      "metric": "spell_damage_count",
+      "spell": 706696,
+      "entry": 50046,
+      "target": "enemy_crit",
+      "critical": true,
+      "min": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_rcrit",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "cast",
+      "actor": "demo_rcrit",
+      "spell": 500600,
+      "target": "enemy_crit",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_rcrit",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_rcrit",
+      "spell": 500600
+    },
+    {
+      "action": "cast",
+      "actor": "demo_rcrit",
+      "spell": 500600,
+      "target": "enemy_crit",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_rcrit",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_rcrit",
+      "spell": 500600
+    },
+    {
+      "action": "cast",
+      "actor": "demo_rcrit",
+      "spell": 500600,
+      "target": "enemy_crit",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Firepot 500601 inherits owner ranged crit (no spell crit rating)",
+      "actor": "demo_rcrit",
+      "metric": "spell_damage_count",
+      "spell": 500601,
+      "caster_entry": 226112,
+      "target": "enemy_crit",
+      "critical": true,
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Firepot 500601 never non-crits under capped ranged crit",
+      "actor": "demo_rcrit",
+      "metric": "spell_damage_count",
+      "spell": 500601,
+      "caster_entry": 226112,
+      "target": "enemy_crit",
+      "critical": false,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "demo_rcrit",
+      "spell": 801827
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "demo_rcrit",
+      "spell": 500549,
+      "target": "enemy_crit"
+    },
+    {
+      "action": "assert",
+      "label": "Rockadier 805979 hits without critting",
+      "actor": "demo_rcrit",
+      "metric": "spell_damage_count",
+      "spell": 805979,
+      "target": "enemy_crit",
+      "critical": false,
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Rockadier 805979 never crits even at capped crit",
+      "actor": "demo_rcrit",
+      "metric": "spell_damage_count",
+      "spell": 805979,
+      "target": "enemy_crit",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "demo_scrit",
+      "spell": 500535
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_scrit",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "demo_scrit",
+      "spell": 500535,
+      "target": "enemy_scrit"
+    },
+    {
+      "action": "assert",
+      "label": "Spider Bomb 801982 inherits owner Fire spell crit (no ranged crit rating)",
+      "actor": "demo_scrit",
+      "metric": "spell_damage_count",
+      "spell": 801982,
+      "caster_entry": 226012,
+      "target": "enemy_scrit",
+      "critical": true,
+      "min": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "learn",
+      "actor": "demo_sp",
+      "spell": 705815
+    },
+    {
+      "action": "learn",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "set_aura",
+      "actor": "demo_sp",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_sp",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_sp",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_sp",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_sp",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "demo_sp",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "demo_sp",
+      "spell": 500535
+    },
+    {
+      "action": "cast",
+      "actor": "demo_sp",
+      "spell": 500535,
+      "target": "spark_1"
+    },
+    {
+      "action": "assert",
+      "label": "Sparked and Ready! 537247 procs from Spider Bomb Fire damage",
+      "actor": "demo_sp",
+      "metric": "spell_cast_count",
+      "spell": 537247,
+      "min": 1,
+      "within_ms": 5000
+    }
+  ]
+}

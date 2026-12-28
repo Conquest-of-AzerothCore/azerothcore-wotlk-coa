@@ -7,8 +7,9 @@
     "Monastery (map 189) starts at 160503 health and 2000 melee before the keystone. Once the +10 Cathedral keystone",
     "(1233407, x2.802495 health, x2.07 damage) starts, both the already-spawned Myrmidon and a newly summoned unowned",
     "Myrmidon scale to 160503 * 2.802495 ~= 449808, melee becomes 2000 * 2.07 = 4140, unowned Mograine (3976,",
-    "Mythic 453800) spawns at 453800 * 1.5 * 2.0 * 2.802495 ~= 3815316, deals int32(1000 * 0.5 * 0.5) * 2.07 = 517",
-    "with Fireball (133), and Life Steal (80027) stays 1000 because both hooks exclude IsHealthShare."
+    "Mythic 453800) spawns at 453800 * 1.5 * 2.0 * 2.802495 ~= 3815316, deals 1000 * 0.5 * 0.5 * 1.2 = 300",
+    "with Fireball (133) to his current target because boss spells gain 2% per keystone level instead of the keystone damage factor, and Life Steal",
+    "(80027) stays 1000 because both hooks exclude IsHealthShare."
   ],
   "timeout_ms": 120000,
   "dungeon_difficulty": {
@@ -50,6 +51,7 @@
       "metric": "server_packets", "opcode": 2312, "min": 1, "within_ms": 2000 },
     { "action": "summon", "actor": "hero", "entry": 4295, "as": "spawned_trash", "distance": 30, "unowned": true },
     { "action": "summon", "actor": "hero", "entry": 3976, "as": "mograine", "distance": 35, "unowned": true },
+    { "action": "creature_attack", "actor": "mograine", "target": "hero" },
     { "action": "wait", "ms": 300 },
     { "action": "assert", "label": "Existing trash scales Mythic x +10 health (~449808)", "actor": "existing_trash",
       "metric": "max_health", "min": 448000, "max": 451000 },
@@ -59,8 +61,8 @@
       "actor": "spawned_trash", "metric": "max_health", "min": 448000, "max": 451000 },
     { "action": "assert", "label": "Mograine scales Mythic 150% x boss 200% x +10 health (~3815316)", "actor": "mograine",
       "metric": "max_health", "min": 3810000, "max": 3820000 },
-    { "action": "assert", "label": "Mograine Fireball scales Mythic 50% x boss 50% x +10 207% (517)", "actor": "hero",
-      "metric": "script_spell_damage_taken", "spell": 133, "target": "mograine", "equals": 517 },
+    { "action": "assert", "label": "Mograine Fireball scales Mythic 50% x boss 50% and gains 20% at +10 (300)", "actor": "hero",
+      "metric": "script_spell_damage_taken", "spell": 133, "target": "mograine", "equals": 300 },
     { "action": "assert", "label": "Life Steal (80027) stays 1000 (IsHealthShare)", "actor": "hero",
       "metric": "script_spell_damage_taken", "spell": 80027, "target": "mograine", "equals": 1000 },
     { "action": "console", "command": "mythic week" }

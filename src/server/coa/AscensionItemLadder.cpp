@@ -21,6 +21,7 @@ constexpr uint32 DamageField = 23;
 constexpr uint32 ArmorField = 27;
 constexpr uint32 ResistancesField = 29;
 constexpr uint32 BlockField = 35;
+constexpr uint32 LooterRequiredLevelMaxKey = 60;
 }
 
 Row ParseRecord(uint8 const* record)
@@ -55,6 +56,9 @@ Ladder::Ladder(std::vector<Row> rows, ItemTemplate const* authored)
     std::stable_sort(rows.begin(), rows.end(), [](Row const& a, Row const& b) { return a.Level < b.Level; });
     rows.erase(std::unique(rows.begin(), rows.end(), [](Row const& a, Row const& b) { return a.Level == b.Level; }),
         rows.end());
+    for (Row& row : rows)
+        if (row.Level <= LooterRequiredLevelMaxKey)
+            row.RequiredLevel = std::min(row.RequiredLevel, ClientBaseForKey(row.Level));
     _rows = std::move(rows);
 
     Row const* authoredRow = authored ? At(authored->ItemLevel) : nullptr;

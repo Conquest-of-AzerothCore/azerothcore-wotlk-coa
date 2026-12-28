@@ -65,6 +65,9 @@ void NormalizeRockadierCharges(SpellInfo* spellInfo)
 {
     if (IsRockadierAura(spellInfo) && !spellInfo->ProcCharges)
         spellInfo->ProcCharges = 6;
+    if (spellInfo && spellInfo->Id == SPELL_ROCKADIER_DAMAGE &&
+        spellInfo->SpellFamilyName == uint32(CLASS_TINKER) + 6)
+        spellInfo->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
 }
 
 class AscensionTinkerRockadierMetadata : public GlobalScript

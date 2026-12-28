@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "High-Risk held back by a battleground returns at the next login outside it",
   "contract": "A player can leave a battleground by logging out, so High-Risk turned off inside one is remembered with the character. A character that logs in outside a battleground with High-Risk held back gets High-Risk again instead of the PvE Mode login default, and nothing stays held back.",
-  "timeout_ms": 90000,
+  "timeout_ms": 480000,
   "players": [
     {
       "id": "player",

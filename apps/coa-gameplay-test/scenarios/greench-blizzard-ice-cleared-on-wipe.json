@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: a wipe clears the Blizzard ice of that pull",
+  "contract": "CodeRabbit on #16083: the falling ice belongs to the pull whose Blizzard zones are down; after a wipe and a new pull, a crash replays no ice at the old zones.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune minplayers 1",
+      "restore": ".greench tune minplayers 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 0",
+      "restore": ".greench tune spells 100"
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Greench board his sleigh on his first update",
+      "ms": 500
+    },
+    {
+      "action": "encounter_start",
+      "actor": "p1",
+      "boss_entry": 9426000
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench",
+      "pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: after Greatfather Winter's call a hit pulls the Greench in his sleigh",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "CONTROL: a Blizzard round lands",
+      "metric": "dynamic_object_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "die",
+      "actor": "p1"
+    },
+    {
+      "action": "die",
+      "actor": "p2"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the raid wipes while the Blizzard round is still running",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 4000
+    },
+    {
+      "action": "console",
+      "command": "revive Harnessa"
+    },
+    {
+      "action": "console",
+      "command": "revive Harnessb"
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: he boards his sleigh again",
+      "metric": "position_z",
+      "min": 590.0,
+      "within_ms": 20000
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench",
+      "pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the raid pulls him again",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "console",
+      "command": ".greench crash"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the sleigh crashes before the new pull's first Blizzard",
+      "metric": "position_z",
+      "max": 580.0,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "p1",
+      "save_as": "ice_after_repull",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017
+    },
+    {
+      "action": "wait",
+      "label": "Two ice ticks' time on the ground",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: no ice falls where the wiped pull's Blizzard zones were",
+      "relative_to": "ice_after_repull",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017,
+      "equals": 0
+    }
+  ]
+}

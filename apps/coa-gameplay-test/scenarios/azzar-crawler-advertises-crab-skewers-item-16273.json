@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "Azzar Crawler advertises the Crab Skewers quest item (#16273)",
+  "contract": "Issue #16273: Crab Skewers (1650262, 1650218) asks for 48 of item 558515, which Azzar Crawler 372016 drops only for the quest (80%, quest-required). Its creature query listed no quest item, so the client never marked the crabs as quest targets. Ascension's creature cache for 372016 (hertigservices/ascension-data, conquest-of-azeroth mode, captured 2026-09-04) lists questItem1 558515. The case sends the native creature query and expects the item listed; Drunken Reveler 372080 keeps its existing quest item 558507 as the control.",
+  "timeout_ms": 30000,
+  "location": { "map": 909, "x": -1338.12, "y": -11854.2, "z": -7.7, "o": 0 },
+  "players": [
+    { "id": "p", "race": 1, "class": 1, "level": 12 }
+  ],
+  "steps": [
+    { "action": "client_packet", "label": "Query Azzar Crawler", "actor": "p", "opcode": 96, "consumed": false, "fields": [{ "u32": 372016 }, { "u64": 0 }] },
+    { "action": "assert", "label": "DISCRIMINATING: Azzar Crawler advertises item 558515", "actor": "p", "metric": "creature_query_quest_item", "entry": 372016, "item": 558515, "equals": 1, "within_ms": 2000 },
+    { "action": "client_packet", "label": "Query Drunken Reveler", "actor": "p", "opcode": 96, "consumed": false, "fields": [{ "u32": 372080 }, { "u64": 0 }] },
+    { "action": "assert", "label": "CONTROL: Drunken Reveler keeps item 558507", "actor": "p", "metric": "creature_query_quest_item", "entry": 372080, "item": 558507, "equals": 1, "within_ms": 2000 }
+  ]
+}

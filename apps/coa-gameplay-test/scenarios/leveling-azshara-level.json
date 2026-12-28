@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "name": "At the edge of the Remnants",
+  "contract": "Neither introduction nor the central quest is available to a level 46 orc.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 4790.58,
+    "y": -6827.34,
+    "z": 90.205,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 46
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85001 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85001
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85003 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85003
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85004 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85004
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85005 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85005
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85006 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85006
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85007 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85007
+    }
+  ]
+}

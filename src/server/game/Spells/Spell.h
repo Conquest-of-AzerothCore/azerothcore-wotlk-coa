@@ -278,6 +278,7 @@ struct TargetInfo
     bool   alive:1;
     bool   crit:1;
     bool   scaleAura:1;
+    bool   interruptedNativeCast:1 = false;
     int32  damage;
     int32  damageBeforeTakenMods;
 };

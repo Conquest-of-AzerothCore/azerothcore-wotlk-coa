@@ -209,7 +209,7 @@ Lessons from the Guardian correction; these are source/test findings, not a clai
   them, while genuine REAPPLY can reset a fresh application's extension cap. Preserve the next
   periodic timer when extending/spreading. This is normal save continuity, not a crash journal.
 - A resolved copy must not receive the original coefficient/resilience/taken multipliers twice.
-  New shields/immunity still need their own policy, and Pyroclasm's transfer of remaining pre-PvP
+  New shields/immunity still need their own policy, and Pyroclasm's transfer of full pre-PvP
   periodic damage is a new DoT rather than a copy of an already-resolved hit.
 - A correct-looking private effect record is not executable evidence. Cataclysm 520868 still
   dispatched effect 178 to EffectNULL; its scoped dummy binding and owned six-second slow need

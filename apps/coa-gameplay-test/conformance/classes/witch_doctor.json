@@ -3468,6 +3468,7 @@
     },
     {
       "spell": 503712,
+      "gate_spell": 504582,
       "name": "Spirit Volley (one Spirit Volley cast uses up the transform)",
       "kind": "metric_delta",
       "variant": "consumed",
@@ -3492,7 +3493,7 @@
       "expected": 0,
       "wait_ms": 3050,
       "expire_ms": 500,
-      "observe_source": "AscensionWitchDoctorAbilities.cpp:377 (OnSpellCast, a non-triggered cast): consume(VolleyReady, id == Volley) removes 505158 when the Volley cast completes, not when its projectile lands, so the next Reclamation is the only one transformed (report #7393: old CoA allowed a second Spirit Volley per proc while the first was in flight). The ready aura is made by a real cast of 505158 at the caster in both phases (setup cast, setup_in_before). Spirit Volley 504582: CastingTimeIndex 23 = 1800 ms, ranged slot (dummy at 15 yd, past the minimum range), no mana cost; the aura is read 1900 ms after the cast start, 100 ms after the cast ends, while the projectile is still flying toward a dummy 15 yd away (Spirit Volley 504582 has Speed 25, so the bolt lands about 600 ms after the cast end, and the 1900 ms read falls in flight). Control: the before phase makes the ready aura without casting the Volley and reads 1, so a second cast would be possible; the after phase reads 0 after one cast. Because the read falls while the bolt is in flight, the entry separates removal at the cast end (Abilities.cpp:377) from removal at the hit, which is the state report #7393 describes (a second Spirit Volley per proc while the first is flying): the reported failure would read 1 here. Cycle 6 (M-33, D2): Volley 504582 uses the ranged slot, so its 1800 ms cast is 2300 ms (SpellInfo.cpp:3108-3111); the read at 2550 ms falls after the cast ends (removal at cast completion, Abilities.cpp:377) and before the bolt lands (about 2870 ms). Post-DBC-switch (CastingTimeIndex 23 -> 31, 2300 ms + 500 ms ranged slot = 2800 ms cast, bolt lands ~3340 to 3400 ms): wait_ms shifts +500 ms to 3050 ms (250 ms after cast end, still in flight before impact)."
+      "observe_source": "AscensionWitchDoctorAbilities.cpp:346 (OnSpellCast, a non-triggered cast): consume(VolleyReady, id == Volley) removes 505158 (and witch_doctor_update::OnAuraRemove in AscensionWitchDoctorAuras.cpp removes the hidden overlay aura 505211) when the Volley cast completes — before the 503712 re-proc roll and not when its projectile lands — so the next Reclamation is the only one transformed (report #7393: old CoA allowed a second Spirit Volley per proc while the first was in flight). Setting gate_spell 504582 keeps 503712 unlearned so a 30% Volley re-proc does not confound the deterministic consumption check. The ready aura is made by a real cast of 505158 at the caster in both phases (setup cast, setup_in_before). Spirit Volley 504582: CastingTimeIndex 23 = 1800 ms, ranged slot (dummy at 15 yd, past the minimum range), no mana cost; the aura is read 1900 ms after the cast start, 100 ms after the cast ends, while the projectile is still flying toward a dummy 15 yd away (Spirit Volley 504582 has Speed 25, so the bolt lands about 600 ms after the cast end, and the 1900 ms read falls in flight). Control: the before phase makes the ready aura without casting the Volley and reads 1, so a second cast would be possible; the after phase reads 0 after one cast. Because the read falls while the bolt is in flight, the entry separates removal at the cast end (Abilities.cpp:346) from removal at the hit, which is the state report #7393 describes (a second Spirit Volley per proc while the first is flying): the reported failure would read 1 here. Cycle 6 (M-33, D2): Volley 504582 uses the ranged slot, so its 1800 ms cast is 2300 ms (SpellInfo.cpp:3108-3111); the read at 2550 ms falls after the cast ends (removal at cast completion) and before the bolt lands (about 2870 ms). Post-DBC-switch (CastingTimeIndex 23 -> 31, 2300 ms + 500 ms ranged slot = 2800 ms cast, bolt lands ~3340 to 3400 ms): wait_ms shifts +500 ms to 3050 ms (250 ms after cast end, still in flight before impact)."
     },
     {
       "spell": 503712,
@@ -4003,7 +4004,7 @@
       },
       "wait_ms": 8500,
       "expire_ms": 500,
-      "observe_source": "AscensionWitchDoctorAuras.cpp:408-415 (aura script Remove): when the Spirit Glaive debuff (SpellFamilyFlags[0] 33554432) ends by expiry (AURA_REMOVE_BY_EXPIRE) and Godslayer 802714 is on the caster, Cast(player, target, GlaiveExplosion 806616) hits the afflicted enemy. Spirit Glaive 562719: CastingTimeIndex 5 = 2000 ms, DurationIndex 28 = 5000 ms ($d), CategoryRecoveryTime 20000 reset by the scenario, 10% mana, GCD 1500; the debuff therefore ends about 7000 ms after the cast starts and the read is taken 8500 ms after the cast. 806616 (RangeIndex 4, instant, SPELL_EFFECT_SCHOOL_DAMAGE, Shadow) damage events of the caster on the dummy are counted. Both phases cast a real Glaive at the dummy; 802714 is learned between them (a real learn). Control: the before phase has no Godslayer and reads 0 hits of 806616 although the debuff expired inside the wait; the after phase reads 1. This entry proves that Godslayer produces the explosion on the afflicted enemy (the control without Godslayer reads 0); the timing, no explosion while the debuff is on and one when it ends, is the godslayer_timing entry; the damage amount and the \"all enemies within $806616a1 yds\" splash keep their own claims (no route for the splash: the 30 yd cone strikes every dummy on the line, so each carries its own explosion). Lead L1 (Godslayer radius): the tooltip radius is SpellRadius 14 = 8 yd, the code searches Nearby(target, 10.0f) at :413. No player report names this clause."
+      "observe_source": "AscensionWitchDoctorAuras.cpp:408-411 (aura script Removed): when the Spirit Glaive debuff (SpellFamilyFlags[0] 33554432) ends by expiry (AURA_REMOVE_BY_EXPIRE) and Godslayer 802714 is on the caster, Cast(player, target, GlaiveExplosion 806616) hits the afflicted enemy only (Witch Doctor ADR 0036). Spirit Glaive 562719: CastingTimeIndex 5 = 2000 ms, DurationIndex 28 = 5000 ms ($d), CategoryRecoveryTime 20000 reset by the scenario, 10% mana, GCD 1500; the debuff therefore ends about 7000 ms after the cast starts and the read is taken 8500 ms after the cast. 806616 (RangeIndex 4, instant, SPELL_EFFECT_SCHOOL_DAMAGE, Shadow) damage events of the caster on the dummy are counted. Both phases cast a real Glaive at the dummy; 802714 is learned between them (a real learn). Control: the before phase has no Godslayer and reads 0 hits of 806616 although the debuff expired inside the wait; the after phase reads 1. This entry proves that Godslayer produces the explosion on the afflicted enemy (the control without Godslayer reads 0); the timing, no explosion while the debuff is on and one when it ends, is the godslayer_timing entry; the damage amount keeps its own claim, and godslayer_no_splash proves there is no splash onto nearby enemies. No player report names this clause."
     },
     {
       "spell": 562719,
@@ -4040,7 +4041,7 @@
           9500
         ]
       },
-      "observe_source": "AscensionWitchDoctorAuras.cpp:408-415 (aura script Remove): when the Spirit Glaive debuff (SpellFamilyFlags[0] 33554432) ends by expiry (AURA_REMOVE_BY_EXPIRE) and Godslayer 802714 is on the caster, Cast(player, target, GlaiveExplosion 806616) hits the afflicted enemy; the DBC periodic trigger that would fire 806616 on its own is removed by dummy(EFFECT_1) at AscensionWitchDoctorCompletion.cpp:328-330, so the only source of the hit is the end of the aura. Spirit Glaive 562719: CastingTimeIndex 5 = 2000 ms, DurationIndex 28 = 5000 ms ($d), CategoryRecoveryTime 20000 reset by the scenario, 10% mana, GCD 1500; the debuff lands about 2000 ms after the cast starts and ends about 7000 ms after it. Godslayer 802714 is learned at the start (gate_timing start). One real Glaive is cast at the dummy; the damage events of the caster on the dummy from 806616 (Shadow, instant) are counted three times: before the cast (0), 5000 ms after the cast starts, 3000 ms after the debuff landed and 2000 ms before it ends (expected 0: an explosion fired when the debuff lands, or on any early removal, reads 1 here and alerts), and 3500 ms later, 8500 ms after the cast starts and about 1500 ms after the debuff ended (expected 1). The reads are stamped in game time (windows 4000 to 6500 ms and 8000 to 9500 ms after the cast), so the mid read lies inside the debuff (2000 to 7000 ms) and the last read after its end. Control: the mid read of the same cast, and the godslayer_hit entry, whose arm without Godslayer reads 0 hits. Cast timing checked: Glaive 2000 ms cast, power set to 2000 before the cast."
+      "observe_source": "AscensionWitchDoctorAuras.cpp:408-411 (aura script Removed): when the Spirit Glaive debuff (SpellFamilyFlags[0] 33554432) ends by expiry (AURA_REMOVE_BY_EXPIRE) and Godslayer 802714 is on the caster, Cast(player, target, GlaiveExplosion 806616) hits the afflicted enemy only (Witch Doctor ADR 0036); the DBC periodic trigger that would fire 806616 on its own is removed by dummy(EFFECT_1) at AscensionWitchDoctorCompletion.cpp:348-350, so the only source of the hit is the end of the aura. Spirit Glaive 562719: CastingTimeIndex 5 = 2000 ms, DurationIndex 28 = 5000 ms ($d), CategoryRecoveryTime 20000 reset by the scenario, 10% mana, GCD 1500; the debuff lands about 2000 ms after the cast starts and ends about 7000 ms after it. Godslayer 802714 is learned at the start (gate_timing start). One real Glaive is cast at the dummy; the damage events of the caster on the dummy from 806616 (Shadow, instant) are counted three times: before the cast (0), 5000 ms after the cast starts, 3000 ms after the debuff landed and 2000 ms before it ends (expected 0: an explosion fired when the debuff lands, or on any early removal, reads 1 here and alerts), and 3500 ms later, 8500 ms after the cast starts and about 1500 ms after the debuff ended (expected 1). The reads are stamped in game time (windows 4000 to 6500 ms and 8000 to 9500 ms after the cast), so the mid read lies inside the debuff (2000 to 7000 ms) and the last read after its end. Control: the mid read of the same cast, and the godslayer_hit entry, whose arm without Godslayer reads 0 hits. Cast timing checked: Glaive 2000 ms cast, power set to 2000 before the cast."
     },
     {
       "spell": 707676,
@@ -10131,12 +10132,12 @@
     },
     {
       "spell": 562719,
-      "name": "Spirit Glaive (Godslayer: the explosion splashes an enemy 0.5 yd inside the 8 yd edge)",
+      "name": "Spirit Glaive (Godslayer: expiry damage hits only the afflicted enemy, no splash to a nearby enemy)",
       "kind": "metric_delta",
-      "variant": "godslayer_splash_inside",
-      "label_suffix": "godslayer_splash_inside",
-      "quote": "to the enemy and all enemies within $806616a1 yds",
-      "expected": 1,
+      "variant": "godslayer_no_splash",
+      "label_suffix": "godslayer_no_splash",
+      "quote": "to the enemy",
+      "expected": 0,
       "before_expected": 0,
       "trigger_spell": 562719,
       "gate_spell": 802714,
@@ -10157,37 +10158,7 @@
       "relocate_before_trigger": {
         "dx": 4
       },
-      "observe_source": "Spirit Glaive 562719 (CastingTimeIndex 5 = 2000 ms, CategoryRecoveryTime 20000 reset before each cast, GCD 1500, 10% mana, cast_power 2000; RangeIndex 1, Effect[0..2] TargetA 24 TARGET_UNIT_CONE_ENEMY_24 in EffectRadiusIndex 10 = 30 yd; Effect[1] aura 227 every 5000 ms, DurationIndex 28 = 5000 ms) puts its debuff on every enemy in the cone in front of the caster. AscensionWitchDoctorAuras.cpp:409-417 (aura script Remove): when the debuff ends by expiry and Godslayer 802714 is on the caster, Cast(player, target, 806616) hits the afflicted enemy (:413), then Nearby(GetTarget(), 10.0f) casts 806616 on every other valid enemy (:414-416). The tooltip says \"to the enemy and all enemies within $806616a1 yds\" (806616 EffectRadiusIndex 14 = 8 yd; M-49, G-1). Nearby() is WorldObject::IsWithinDistInMap with both object sizes (GridNotifiers.h:1061-1075, Object.cpp:1256-1263; G-29 mechanism 3), so a dummy (combat reach 1.275, both read in the Templar 1161 edge run) is splashed while its centre lies within 10 + 2.55 = 12.55 yd of the afflicted dummy today and within 8 + 2.55 = 10.55 yd under the tooltip. Layout: the splash dummy area1 stands 1.0 yd from the caster's start and the afflicted dummy further out on the +x line; relocate_before_trigger moves the caster 4 yd along +x before each Glaive (to 4 yd in the before phase, 8 yd in the after phase), so area1 stands 3 and 7 yd behind the caster: outside the cone (Unit::isInFront, and beyond the 2 yd boundary radius of WorldObjectSpellConeTargetCheck, Spell.cpp:9500-9503, Unit.cpp:954-962) and well inside the 30 yd range plus both reaches that the explosion's own CheckRange applies to a triggered cast (Spell.cpp:6222-6224, 7329-7345). So area1 never carries a debuff of its own and can only be hit by the splash. No unit stands in a grid cell the 10 or 8 yd search would not visit (the cell edge is at x = -8933.33; all units lie between -8949 and -8937). The before phase (802714 not known) reads 0 whatever the geometry (no explosion). The read is the count of 806616 hits of the caster on area1, 8500 ms after the cast start (the debuff ends about 7000 ms after it, as in godslayer_hit). The hit on the afflicted dummy itself is godslayer_hit. Player reports: none. The live logs of 2026-08 show no splash (R3-e3, M-49), recorded as an observation; the tooltip governs. This arm: the afflicted dummy at 11.05 yd, area1 10.05 yd from it, 0.5 yd inside the tooltip edge (10.55) and inside today's 12.55: one 806616 hit on area1 in every build (expected 1). It is the control of godslayer_splash_beyond: the splash exists and reaches a dummy behind the caster, so a 0 there is the radius and not a missing explosion. Geometry assumption (fix round): metric_delta reads no reach, height or distance in this run. The 0.5 yd brackets rest on the dummy reach of 1.275 read in the Templar 1161 edge run (same creature 36, display 367) and on flat ground at the creation point: the engine test is 3D, so a height difference above about 3.2 yd between area1 and the afflicted dummy would move area1 beyond 10.55 yd and falsely fail the inside arm (the beyond arm can only read lower, and still reproduces today unless the difference exceeds about 5.9 yd). Tool note T-c8-4 asks for a metric_delta area_dummies geometry readback."
-    },
-    {
-      "spell": 562719,
-      "name": "Spirit Glaive (Godslayer: no splash on an enemy 0.5 yd beyond the 8 yd edge)",
-      "kind": "metric_delta",
-      "variant": "godslayer_splash_beyond",
-      "label_suffix": "godslayer_splash_beyond",
-      "quote": "to the enemy and all enemies within $806616a1 yds",
-      "expected": 0,
-      "before_expected": 0,
-      "trigger_spell": 562719,
-      "gate_spell": 802714,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "cast_power": 2000,
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 806616,
-        "target": "area1"
-      },
-      "wait_ms": 8500,
-      "expire_ms": 500,
-      "dummy_distance": 12.05,
-      "area_dummies": [
-        1.0
-      ],
-      "relocate_before_trigger": {
-        "dx": 4
-      },
-      "observe_source": "Spirit Glaive 562719 (CastingTimeIndex 5 = 2000 ms, CategoryRecoveryTime 20000 reset before each cast, GCD 1500, 10% mana, cast_power 2000; RangeIndex 1, Effect[0..2] TargetA 24 TARGET_UNIT_CONE_ENEMY_24 in EffectRadiusIndex 10 = 30 yd; Effect[1] aura 227 every 5000 ms, DurationIndex 28 = 5000 ms) puts its debuff on every enemy in the cone in front of the caster. AscensionWitchDoctorAuras.cpp:409-417 (aura script Remove): when the debuff ends by expiry and Godslayer 802714 is on the caster, Cast(player, target, 806616) hits the afflicted enemy (:413), then Nearby(GetTarget(), 10.0f) casts 806616 on every other valid enemy (:414-416). The tooltip says \"to the enemy and all enemies within $806616a1 yds\" (806616 EffectRadiusIndex 14 = 8 yd; M-49, G-1). Nearby() is WorldObject::IsWithinDistInMap with both object sizes (GridNotifiers.h:1061-1075, Object.cpp:1256-1263; G-29 mechanism 3), so a dummy (combat reach 1.275, both read in the Templar 1161 edge run) is splashed while its centre lies within 10 + 2.55 = 12.55 yd of the afflicted dummy today and within 8 + 2.55 = 10.55 yd under the tooltip. Layout: the splash dummy area1 stands 1.0 yd from the caster's start and the afflicted dummy further out on the +x line; relocate_before_trigger moves the caster 4 yd along +x before each Glaive (to 4 yd in the before phase, 8 yd in the after phase), so area1 stands 3 and 7 yd behind the caster: outside the cone (Unit::isInFront, and beyond the 2 yd boundary radius of WorldObjectSpellConeTargetCheck, Spell.cpp:9500-9503, Unit.cpp:954-962) and well inside the 30 yd range plus both reaches that the explosion's own CheckRange applies to a triggered cast (Spell.cpp:6222-6224, 7329-7345). So area1 never carries a debuff of its own and can only be hit by the splash. No unit stands in a grid cell the 10 or 8 yd search would not visit (the cell edge is at x = -8933.33; all units lie between -8949 and -8937). The before phase (802714 not known) reads 0 whatever the geometry (no explosion). The read is the count of 806616 hits of the caster on area1, 8500 ms after the cast start (the debuff ends about 7000 ms after it, as in godslayer_hit). The hit on the afflicted dummy itself is godslayer_hit. Player reports: none. The live logs of 2026-08 show no splash (R3-e3, M-49), recorded as an observation; the tooltip governs. This arm: the afflicted dummy at 12.05 yd, area1 11.05 yd from it, 0.5 yd beyond the tooltip edge (10.55) and 1.5 yd inside today's 12.55: the tooltip expects no 806616 hit on area1 (expected 0). On the current code it reads 1 and alerts (lead R3-e3 / M-49, the 10.0f at Auras.cpp:414 against 806616's 8 yd); after a fix to the 806616 radius it reads 0. Control: godslayer_splash_inside (the same layout 1 yd closer reads 1) and the before phase without Godslayer (0). Geometry assumption (fix round): metric_delta reads no reach, height or distance in this run. The 0.5 yd brackets rest on the dummy reach of 1.275 read in the Templar 1161 edge run (same creature 36, display 367) and on flat ground at the creation point: the engine test is 3D, so a height difference above about 3.2 yd between area1 and the afflicted dummy would move area1 beyond 10.55 yd and falsely fail the inside arm (the beyond arm can only read lower, and still reproduces today unless the difference exceeds about 5.9 yd). Tool note T-c8-4 asks for a metric_delta area_dummies geometry readback."
+      "observe_source": "AscensionWitchDoctorAuras.cpp:408-411 (aura script Removed): when the Spirit Glaive debuff (SpellFamilyFlags[0] 33554432) ends by expiry and Godslayer 802714 is on the caster, Cast(player, GetTarget(), GlaiveExplosion 806616) hits only the afflicted target, with no Nearby(...) splash loop (Witch Doctor ADR 0036, owner ruling 2026-12-18). Evidence: archived Ascension live combat logs from 2026-08-01 to 2026-08-23 (4 logs, 3 players, 74 Spirit Glaive casts, 313 Godslayer events: 304 SPELL_DAMAGE + 9 SPELL_MISSED) record 0 hits on targets without an active Spirit Glaive debuff and at most 1 hit per target in any 1.5 s expiry window even when 14-18 debuffs expired simultaneously; Godslayer 802714's tooltip names no nearby enemies, and 806616 in Spell.dbc has TARGET_UNIT_TARGET_ENEMY with MaxAffectedTargets = 1. Layout keeps the former godslayer_splash_inside geometry: area1 stands 1.0 yd from the caster's start and the afflicted dummy 11.05 yd out on +x; relocate_before_trigger moves the caster 4 yd along +x before each Glaive (to 4 yd in before, 8 yd in after), placing area1 behind the caster (outside the 90 degree cone, so it carries no Spirit Glaive debuff) and 10.05 yd from the afflicted dummy (0.5 yd inside the former 8 yd + 2.55 yd splash radius). Control: godslayer_hit confirms the afflicted dummy takes 1 hit of 806616; here area1 must take 0 hits in both phases."
     },
     {
       "spell": 500961,
@@ -11127,7 +11098,7 @@
       "kind": "metric_delta",
       "variant": "wards",
       "label_suffix": "wards",
-      "name": "Call of Sseratus (four Serpent Wards are summoned)",
+      "name": "Call of Sseratus (five Serpent Wards are summoned)",
       "quote": "near you for $572899d.",
       "trigger_spell": 681222,
       "target": "caster",
@@ -11140,10 +11111,10 @@
         "entry": 50587
       },
       "before_expected": 0,
-      "expected": 4,
+      "expected": 5,
       "wait_ms": 1500,
       "expire_ms": 500,
-      "observe_source": "Call of Sseratus 681222 (instant, RecoveryTime 40000 reset by the scenario, 28% mana, aura 23 PERIODIC_TRIGGER_SPELL every 199 ms of 572899) triggers Call of Sseratus 572899, SPELL_EFFECT_SUMMON of creature 50587 (DurationIndex 8 = 15000 ms, the tooltip $572899d): spell_ascension_witch_doctor_summon (AscensionWitchDoctorSummons.cpp:578-606) makes the summon once, on the first tick only (:588-590), and Summon() (:171-224) creates 4 creatures (:188, 6 with Serpent Handler 705939) of entry 50587 (NpcMassSerpent, no slot, Slot() :40-70) with TEMPSUMMON_TIMED_DESPAWN for the spell duration. A real cast at the caster (cast_power 2000, below the 2567 maximum mana): the creatures of entry 50587 the caster owns are counted 1500 ms later: 4. Control: the uncast before phase reads 0; one ward (the Serpent Ward 500960 shape) or six (Serpent Handler) would read 1 or 6. Player report #4067 (Serpent Ward) runs through the same Summon path: this entry would read 0 if the summon did not happen. Cast timing checked: instant, the first tick at 199 ms, read at 1500 ms."
+      "observe_source": "Call of Sseratus 681222 (instant, RecoveryTime 40000 reset by the scenario, 28% mana, aura 23 PERIODIC_TRIGGER_SPELL every 199 ms of 572899) triggers Call of Sseratus 572899, SPELL_EFFECT_SUMMON of creature 50587 (DurationIndex 8 = 15000 ms, the tooltip $572899d): spell_ascension_witch_doctor_summon (AscensionWitchDoctorSummons.cpp:578-606) makes the summon once, on the first tick only (:588-590), and Summon() (:171-224) creates 5 creatures (7 with Serpent Handler 705939, 2026-12-19 owner ruling / live logs 15/15 fights) of entry 50587 (NpcMassSerpent, no slot, Slot() :40-70) with TEMPSUMMON_TIMED_DESPAWN for the spell duration. A real cast at the caster (cast_power 2000, below the 2567 maximum mana): the creatures of entry 50587 the caster owns are counted 1500 ms later: 5. Control: the uncast before phase reads 0; one ward (the Serpent Ward 500960 shape) or seven (Serpent Handler) would read 1 or 7. Player report #4067 (Serpent Ward) runs through the same Summon path: this entry would read 0 if the summon did not happen. Cast timing checked: instant, the first tick at 199 ms, read at 1500 ms."
     },
     {
       "spell": 681222,
@@ -11163,7 +11134,7 @@
         "entry": 50587
       },
       "before_expected": 0,
-      "expected": 4,
+      "expected": 5,
       "after_expiry_expected": 0,
       "wait_ms": 14400,
       "expiry_wait_ms": 1000,
@@ -11178,7 +11149,7 @@
           15750
         ]
       },
-      "observe_source": "Call of Sseratus 681222 (instant, RecoveryTime 40000 reset by the scenario, 28% mana, aura 23 PERIODIC_TRIGGER_SPELL every 199 ms of 572899) triggers Call of Sseratus 572899, SPELL_EFFECT_SUMMON of creature 50587 (DurationIndex 8 = 15000 ms, the tooltip $572899d): spell_ascension_witch_doctor_summon (AscensionWitchDoctorSummons.cpp:578-606) makes the summon once, on the first tick only (:588-590), and Summon() (:171-224) creates 4 creatures (:188, 6 with Serpent Handler 705939) of entry 50587 (NpcMassSerpent, no slot, Slot() :40-70) with TEMPSUMMON_TIMED_DESPAWN for the spell duration. The four creatures are counted 14400 ms after the cast (present) and 1000 ms later (gone), both stamped in game time inside the G-19 band of 15000 ms (5% = 750 ms: after [14250, 15000], expired [15000, 15750]); the wards appear about 200 ms after the cast start, so they end at about 15200 ms, between the two reads. Control: the uncast before phase reads 0. Player report #4067 (Serpent Ward) runs through the same Summon path. Cast timing checked: instant, first tick at 199 ms."
+      "observe_source": "Call of Sseratus 681222 (instant, RecoveryTime 40000 reset by the scenario, 28% mana, aura 23 PERIODIC_TRIGGER_SPELL every 199 ms of 572899) triggers Call of Sseratus 572899, SPELL_EFFECT_SUMMON of creature 50587 (DurationIndex 8 = 15000 ms, the tooltip $572899d): spell_ascension_witch_doctor_summon (AscensionWitchDoctorSummons.cpp:578-606) makes the summon once, on the first tick only (:588-590), and Summon() (:171-224) creates 5 creatures (7 with Serpent Handler 705939, 2026-12-19 owner ruling / live logs 15/15 fights) of entry 50587 (NpcMassSerpent, no slot, Slot() :40-70) with TEMPSUMMON_TIMED_DESPAWN for the spell duration. The five creatures are counted 14400 ms after the cast (present) and 1000 ms later (gone), both stamped in game time inside the G-19 band of 15000 ms (5% = 750 ms: after [14250, 15000], expired [15000, 15750]); the wards appear about 200 ms after the cast start, so they end at about 15200 ms, between the two reads. Control: the uncast before phase reads 0. Player report #4067 (Serpent Ward) runs through the same Summon path. Cast timing checked: instant, first tick at 199 ms."
     },
     {
       "spell": 681465,
@@ -11813,7 +11784,7 @@
     {
       "spell": 705939,
       "kind": "metric_delta",
-      "name": "Serpent Handler (Call of Sseratus summons 2 more Serpent Wards: 6)",
+      "name": "Serpent Handler (Call of Sseratus summons 2 more Serpent Wards: 7)",
       "variant": "wards",
       "label_suffix": "wards",
       "quote": "but increases the amount of",
@@ -11824,12 +11795,12 @@
       "fields": {
         "entry": 50587
       },
-      "before_expected": 4,
-      "expected": 6,
+      "before_expected": 5,
+      "expected": 7,
       "wait_ms": 1500,
       "expire_ms": 16000,
       "cast_power": 2000,
-      "observe_source": "Serpent Handler 705939 (passive): Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 11 (SPELLMOD_COOLDOWN), BasePoints 4999 + 1 = +5000 ms ($/1000;s1) on the class mask word 2 1048576 that Call of Sseratus 681222 (RecoveryTime 40000, SpellFamilyFlags[2] 1048576) carries; AscensionWitchDoctorSummons.cpp:188 (Summon): count = spell == CallSseratus ? 4 + (player->HasAura(SerpentHandler) ? 2 : 0), so the $s2 = 2 more Serpent Wards. Call of Sseratus 681222 is a channel (aura 23, EffectAmplitude 199) whose first tick casts the summon spell 572899 (Summons.cpp:587-590 keeps only tick 1), one MassSerpent ward 50587 each (Effect[0] MiscValue, DurationIndex 8 = 15000 ms, no slot: Summons.cpp:40-72). Both phases cast a real Call of Sseratus 681222 at the caster (RecoveryTime 40000 reset by the scenario) and count the wards of entry 50587 the caster owns 1500 ms later (the channel's first tick is at 199 ms); 705939 is learned between the phases and expire_ms 16000 lets the first phase's four wards (15000 ms) despawn before the second cast. Control (before phase, talent unknown): 4. After: 6. Clause 225, 'increases the amount of Serpent Wards summoned by it by $s2'. Cast timing checked: instant start, first tick 199 ms. Player reports: none of the open reports of cycles 5 and 6 names this spell."
+      "observe_source": "Serpent Handler 705939 (passive): Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 11 (SPELLMOD_COOLDOWN), BasePoints 4999 + 1 = +5000 ms ($/1000;s1) on the class mask word 2 1048576 that Call of Sseratus 681222 (RecoveryTime 40000, SpellFamilyFlags[2] 1048576) carries; AscensionWitchDoctorSummons.cpp:212 (Summon): count = spell == CallSseratus ? 5 + (player->HasAura(SerpentHandler) ? 2 : 0), so the $s2 = 2 more Serpent Wards. Call of Sseratus 681222 is a channel (aura 23, EffectAmplitude 199) whose first tick casts the summon spell 572899 (Summons.cpp:587-590 keeps only tick 1), one MassSerpent ward 50587 each (Effect[0] MiscValue, DurationIndex 8 = 15000 ms, no slot: Summons.cpp:40-72). Both phases cast a real Call of Sseratus 681222 at the caster (RecoveryTime 40000 reset by the scenario) and count the wards of entry 50587 the caster owns 1500 ms later (the channel's first tick is at 199 ms); 705939 is learned between the phases and expire_ms 16000 lets the first phase's five wards (15000 ms) despawn before the second cast. Control (before phase, talent unknown): 5. After: 7. Clause 225, 'increases the amount of Serpent Wards summoned by it by $s2'. Cast timing checked: instant start, first tick 199 ms. Player reports: none of the open reports of cycles 5 and 6 names this spell."
     },
     {
       "spell": 705943,
@@ -13867,7 +13838,7 @@
     },
     {
       "spell": 807450,
-      "name": "Hexfire Mass (a Hex of Malice tick summons a Serpent Ward, forced roll)",
+      "name": "Hexfire Mass (Hex of Malice damage summons a Serpent Ward, forced roll)",
       "kind": "metric_delta",
       "variant": "ward",
       "label_suffix": "ward",
@@ -13884,9 +13855,9 @@
       "cast_power": 2000,
       "before_expected": 0,
       "expected": 1,
-      "wait_ms": 3600,
+      "wait_ms": 500,
       "expire_ms": 3500,
-      "observe_source": "Hexfire Mass 807450 (aura 42 PROC_TRIGGER_SPELL, ProcChance 30, spell_proc ProcFlags 262144 DONE_PERIODIC, Cooldown 3000, rev_20260909_00_witch_doctor_completion.sql:23): AscensionWitchDoctorEvents.cpp:86-88 (Check, periodic Hex damage) and :236-237 (Proc, Summon(player, Serpent Ward 504777, target) of creature 50587, 504777 EffectMiscValue[0]). Effect claim only: the 30% roll is forced by spell_mod_mutant SPELLMOD_CHANCE_OF_SUCCESS +1000% on 807450 (the ADR 0588 forcing fixture, never a rate proof), removed and read gone at the end. Hex of Malice 801693 (instant, 20% base mana, EffectAmplitude[0] 3000, DurationIndex 106 = 24000 ms) is cast for real at the dummy in both phases; its first tick lands at 3000 ms and the ward is counted 3600 ms after the cast. In both phases the dummy then casts Dispel Curse 475 at itself (a harness creature cast, Effect[0] SPELL_EFFECT_DISPEL misc 2 curse; Hex of Malice 801693 has Dispel 2; the Latent Curse 806283 misery_damage precedent) 3600 ms after the Hex and 200 ms before the read, so no Hex outlives its phase. Before phase (the control, 807450 unknown): no ward, 0; after 807450 is learned (gate_spell): 1. Repair (author S, cycle 8): the before-phase Hex (24000 ms) kept ticking after the learn, its 6000 ms tick summoned a ward during the 3500 ms expire wait and the after Hex a second one, so the after read was 2 (sweep 20261121-011354 on the fix build 6cdbd8c441 (worldserver 2ef5992e), judged in C:/cw/s8cmp); the dispel ends the before Hex at 3600 ms, before the learn. The ward then dies by its 10000 ms duration ($504777d, a data label). The chance claim has no behaviour route this cycle (report B12, lead 1). Clause 378. Cast timing checked: instant. Player reports: none of the open reports of cycles 5 and 6 names this spell.",
+      "observe_source": "Hexfire Mass 807450 (aura 42 PROC_TRIGGER_SPELL, ProcChance 30, spell_proc ProcFlags 327680 DONE_SPELL_MAGIC_DMG_CLASS_NEG | DONE_PERIODIC, Cooldown 3000, rev_20261219_00_witch_doctor_shadowhunting_parity.sql): AscensionWitchDoctorEvents.cpp (Check, direct and periodic Hex damage) and Proc, Summon(player, Serpent Ward 504777, target) of creature 50587, 504777 EffectMiscValue[0]. Effect claim only: the 30% roll is forced by spell_mod_mutant SPELLMOD_CHANCE_OF_SUCCESS +1000% on 807450 (the ADR 0588 forcing fixture, never a rate proof), removed and read gone at the end. Hex of Malice 801693 (instant, 20% base mana, EffectAmplitude[0] 3000, DurationIndex 106 = 24000 ms) is cast for real at the dummy in both phases; its direct hit lands at cast and summons 1 ward immediately when 807450 is learned. The ward is counted 500 ms after the cast and the dummy casts Dispel Curse 475 at itself (a harness creature cast, Effect[0] SPELL_EFFECT_DISPEL misc 2 curse; Hex of Malice 801693 has Dispel 2) 500 ms after the Hex and 200 ms before the read, before the 3000 ms first periodic tick can fire a second proc after the 3000 ms ICD. Before phase (the control, 807450 unknown): no ward, 0; after 807450 is learned (gate_spell): 1. The ward then dies by its 10000 ms duration ($504777d, a data label). Clause 378. Cast timing checked: instant. Player reports: none of the open reports of cycles 5 and 6 names this spell.",
       "target_casts": [
         475
       ],
@@ -17384,19 +17355,20 @@
       "quote": "for $504777d to aid you in combat",
       "talent": 807450,
       "trigger_spell": 801693,
-      "stop_ms": 3500,
+      "stop_ms": 500,
       "entry": 50587,
       "expected_ms": 10000,
       "spawn_window": [
-        2500,
-        3400
+        50,
+        400
       ],
       "end_window": [
-        11500,
-        15000
+        9500,
+        11000
       ],
       "cast_power": 2000,
-      "observe_source": "Hexfire Mass 807450 (aura 42 PROC_TRIGGER_SPELL 504777, ProcChance 30, spell_proc ProcFlags 262144 DONE_PERIODIC, Cooldown 3000): AscensionWitchDoctorEvents.cpp:86-88 (Check) and :231-237 (Proc), Summon(player, Serpent Ward 504777, target) of creature 50587, whose lifetime is the summon spell duration, $504777d = 10000 ms. Forcing fixture (effect claim only, never a rate proof): SPELLMOD_CHANCE_OF_SUCCESS +1000% on 807450 (30 x 11 = 330%), removed at the end and read gone. Hex of Malice 801693 (instant, GCD 1500, 20% mana, EffectAmplitude 3000, DurationIndex 106 = 24000 ms) is cast at the dummy and its aura removed 3500 ms later (the precondition: one periodic tick at 3000 ms, so one summon). Control: the same cast before the talent is learned, no ward 50587. Treatment: the owned count of 50587 polled every 25 ms with game_time_ms stamps around the first tick (2500 to 3400 ms) and around its end (11500 to 15000 ms); the bracketed lifetime must lie in the G-19 band 9500 to 10500 ms. Replaces the data label 807450 spell_duration 504777 #1 for the lifetime half of clause 378. Cast timing checked: Hex instant, tick at 3000 ms. Player reports: none of the open reports of cycles 5 and 6 names this spell."
+      "observe_source": "Hexfire Mass 807450 (aura 42 PROC_TRIGGER_SPELL 504777, ProcChance 30, spell_proc ProcFlags 327680 DONE_SPELL_MAGIC_DMG_CLASS_NEG | DONE_PERIODIC, Cooldown 3000, rev_20261219_00_witch_doctor_shadowhunting_parity.sql): AscensionWitchDoctorEvents.cpp (Check, direct and periodic Hex damage) and Proc, Summon(player, Serpent Ward 504777, target) of creature 50587, whose lifetime is the summon spell duration, $504777d = 10000 ms. Forcing fixture (effect claim only, never a rate proof): SPELLMOD_CHANCE_OF_SUCCESS +1000% on 807450 (30 x 11 = 330%), removed at the end and read gone. Hex of Malice 801693 (instant, GCD 1500, 20% mana, EffectAmplitude 3000, DurationIndex 106 = 24000 ms) is cast at the dummy (direct hit summons 1 ward immediately, spawn_at_cast: true) and its aura is removed 500 ms later (stop_ms: 500, before the 3000 ms periodic tick can fire a second proc after the 3000 ms ICD). Control: the same cast before the talent is learned, no ward 50587. Treatment: the owned count of 50587 polled every 25 ms with game_time_ms stamps around the cast (50 to 400 ms) and around its end (9500 to 11000 ms); the bracketed lifetime must lie in the G-19 band 9500 to 10500 ms. Replaces the data label 807450 spell_duration 504777 #1 for the lifetime half of clause 378. Cast timing checked: Hex instant, direct hit on cast. Player reports: none of the open reports of cycles 5 and 6 names this spell.",
+      "spawn_at_cast": true
     },
     {
       "spell": 801689,
@@ -17912,7 +17884,7 @@
       "kind": "flat_chance_rate",
       "variant": "ward_rate",
       "label_suffix": "ward_rate",
-      "name": "Hexfire Mass (a Hex of Malice tick summons a Serpent Ward 30% of the time)",
+      "name": "Hexfire Mass (a Hex of Malice hit summons a Serpent Ward 30% of the time)",
       "quote": "Damage dealt by Hex of Malice now has a $h% chance to summon a Serpent Ward on top of your enemy",
       "chance_pct": 30,
       "trigger_spell": 801693,
@@ -17926,12 +17898,11 @@
         }
       ],
       "stop_trigger_aura": true,
-      "cast_wait_ms": 3500,
       "trial": {
         "metric": "spell_damage_count",
         "spell": 801693,
         "target": "dummy",
-        "periodic": true
+        "periodic": false
       },
       "event": {
         "metric": "owned_creature_summon_count",
@@ -17956,7 +17927,17 @@
           }
         ]
       },
-      "observe_source": "Hexfire Mass 807450 (passive; aura 42 EffectTriggerSpell 504777, ProcChance 30 = $h; spell_proc row ProcFlags 262144 DONE_PERIODIC, Chance 30 then 0 by rev_20260919_20_coa_proc_chance_parity.sql:16 so the DBC 30 applies, Cooldown 3000, rev_20260909_00_witch_doctor_completion.sql:23): AscensionWitchDoctorEvents.cpp:86-87 (Check, case HexfireMass: damage && periodic && IsHex(info)) and :224-225 (Proc: Summon(player, SerpentMass 504777, target)), which summons one creature 50587 (504777 EffectMiscValue[0]) owned by the caster (Summons.cpp:171-215, SummonCreature with the player as summoner), counted by owned_creature_summon_count of 50587 (the harness SummonCounter, CoAGameplayTest.cpp:811-850, the Unrelenting Army precedent of proc-rates.md). The direct hit of Hex never rolls (DONE_PERIODIC only), so \"Damage dealt by Hex of Malice\" is its periodic damage. The 3000 ms internal cooldown never refuses a trial here: one tick per cycle, and consecutive ticks lie a whole cycle (about 3500 ms) apart, beyond the cooldown (the earlier tool_gap named exactly this: one Hex stream with ticks spaced past the cooldown). The wards summoned live 10000 ms ($504777d) and attack the dummy with Serpent Ward Attack 573055, a direct Fire hit that is not Hex and rolls nothing. Hex of Malice 801693 (rank one, instant, StartRecoveryTime 1500, 20% of the 1497 base mana = 299, so cast_power 1400 below the 1497 maximum of the fixture; DurationIndex 106 = 24000 ms; Effect[0] aura 3 periodic damage EffectAmplitude 3000 with no START_PERIODIC_AT_APPLY, the first tick at 3000 ms; Effect[1] a direct SCHOOL_DAMAGE hit at the cast that is not periodic). One cycle casts Hex at the dummy, waits 3500 ms (the first tick at 3000 ms, the second would come at 6000 ms) and removes the Hex from the dummy (harness set_aura 0, the summon_lifetime 807450 precedent), so each cycle gives exactly one periodic tick and the next tick comes about 3500 ms after the last one. The trials are the periodic damage events of 801693 on the dummy (spell_damage_count with the harness periodic filter, CoAGameplayTest.cpp:5248-5256), so the direct hit is not a trial; this is the procs.py trials_step gap of the earlier tool_gap, closed in a contributor kind module (kinds/flat_chance_rate.py, guide 14.1). Control (unlearned arm, 10 cycles per part): no creature 50587 without the talent. Sizing (flip-proof, the stack_chance_rate rule, mentor M-14): the band is 2 points (the larger of 5% of 30% and 2 points); 27 parts give a between-part t quantile of 2.779 (26 df), so n >= p(1 - p) x ((t + 3.719) / band)^2 = 22166 trials; the entry plans 900 cycles x 1 trials x 27 parts = 24300. At the stated chance the 99% interval (half-width about 0.82 points) crosses a band edge with probability at most 1e-4 per edge; a server off by 2.82 points or more (27.18% or 32.82%) puts the stated chance outside its 99% interval, an alert, with probability at least 1 - 2e-11 (normal approximation at the off rate: the interval edge lies 2 points, 6.6 standard deviations, from the stated chance). Game time 3.505 s per cycle, 3154 s per part (under the 3540 s accelerated cap), 23.7 h per run; at the median simulated-clock rate of final07 run 1 (48x over the 551 scenarios of more than 300 s of game time, 24x to 65x) about 30 min of wall time per run and 59 min per counted pair, inside the 90 minutes of G-20 step 3. Clause 378, claim \"Damage dealt by Hex of Malice now has a $h% chance\". Cast timing checked: Hex instant. Player reports: none names this spell."
+      "observe_source": "Hexfire Mass 807450 (server DBC set: aura 42 PROC_TRIGGER_SPELL 504777, ProcChance 30; spell_proc ProcFlags 327680 = DONE_SPELL_MAGIC_DMG_CLASS_NEG | DONE_PERIODIC, Cooldown 3000, Chance 0 so DBC 30% applies): AscensionWitchDoctorEvents.cpp Check accepts direct and periodic Hex of Malice damage. Each 3200 ms cycle casts Hex of Malice 801693 (direct hit at t=0), strips the debuff at 300 ms before its 3000 ms periodic tick, then waits 2900 ms so the 3000 ms ICD is clear before the next direct hit.",
+      "layout": [
+        {
+          "do": "trigger",
+          "wait_ms": 300
+        },
+        {
+          "do": "wait",
+          "ms": 2900
+        }
+      ]
     },
     {
       "spell": 705925,
@@ -19861,7 +19842,7 @@
       "settle_ms": 8000,
       "trials": 12,
       "minimum_hits": 8,
-      "observe_source": "AscensionWitchDoctorAuras.cpp:408-417 (aura script Removed): when a Spirit Glaive aura (SpellFamilyFlags[0] 33554432) on the target expires with Godslayer 802714 known, the script casts Godslayer 806616 at the target and at every valid enemy within Radius(806616) of it. Spirit Glaive 806289 (instant hit after a CastingTimeIndex 5 = 2000 ms cast scaled by Agility, DurationIndex 28 = 5000 ms, 20000 ms category reset by the scenario, 10% base mana, ranged weapon needed: the generator arms the alternate bow) is cast for real at the dummy in every trial with cast_power 1400, the aura ending 5000 ms after the hit; the trial waits the 8000 ms settle past it. 806616 is Effect[0] SCHOOL_DAMAGE Shadow, BasePoints 314 + DieSides 12 (315 to 326); the tooltip of 802714 states ${$806616m1*$<scalingbp>+$sps*.4+$RAP*.25} (the DBC Glaive text of 806289 says 0.75 and 0.35, and the class coefficient row {806616, sp 0.75, rap 0.35} follows that text, Coefficients.h:147: the final07 value label alerts at 334.25 against 328.22, so a mean above the tooltip model is the same candidate defect lead, reported, never fixed). The hits of 806616 on the dummy are read under the player (pitfall 14), the control arm (802714 not known) must count none, the mean non-critical hit is judged by the hit judge against the tooltip value read with the measured stats; the partial-resist removal 823764 on the caster and unresisted keep the hit at its base amount. 12 trials per arm, at least 8 hits. Clause 334. Cast timing checked: Glaive about 2000 ms cast, blast about 5000 ms after the hit, settle 8000 ms."
+      "observe_source": "AscensionWitchDoctorAuras.cpp:408-411 (aura script Removed): when a Spirit Glaive aura (SpellFamilyFlags[0] 33554432) on the target expires with Godslayer 802714 known, the script casts Godslayer 806616 on the afflicted target only (Witch Doctor ADR 0036). Spirit Glaive 806289 (instant hit after a CastingTimeIndex 5 = 2000 ms cast scaled by Agility, DurationIndex 28 = 5000 ms, 20000 ms category reset by the scenario, 10% base mana, ranged weapon needed: the generator arms the alternate bow) is cast for real at the dummy in every trial with cast_power 1400, the aura ending 5000 ms after the hit; the trial waits the 8000 ms settle past it. 806616 is Effect[0] SCHOOL_DAMAGE Shadow, BasePoints 314 + DieSides 12 (315 to 326); the tooltip of 802714 states ${$806616m1*$<scalingbp>+$sps*.4+$RAP*.25} (the DBC Glaive text of 806289 says 0.75 and 0.35, and the class coefficient row {806616, sp 0.75, rap 0.35} follows that text, Coefficients.h:147: the final07 value label alerts at 334.25 against 328.22, so a mean above the tooltip model is the same candidate defect lead, reported, never fixed). The hits of 806616 on the dummy are read under the player (pitfall 14), the control arm (802714 not known) must count none, the mean non-critical hit is judged by the hit judge against the tooltip value read with the measured stats; the partial-resist removal 823764 on the caster and unresisted keep the hit at its base amount. 12 trials per arm, at least 8 hits. Clause 334. Cast timing checked: Glaive about 2000 ms cast, blast about 5000 ms after the hit, settle 8000 ms."
     },
     {
       "spell": 707504,
@@ -21361,7 +21342,7 @@
       "variant": "splash_inside",
       "label_suffix": "splash_inside",
       "name": "Spirit Eclipse (the explosion splashes an enemy 0.5 yd inside the 5 yd edge)",
-      "quote": "other nearby enemies within $802712a1 yds of the target.",
+      "quote": "the target and nearby enemies within $802712a1 yds.",
       "expected": 1,
       "before_expected": 0,
       "trigger_spell": 811117,
@@ -21389,7 +21370,7 @@
       "variant": "splash_beyond",
       "label_suffix": "splash_beyond",
       "name": "Spirit Eclipse (no splash on an enemy 0.5 yd beyond the 5 yd edge)",
-      "quote": "other nearby enemies within $802712a1 yds of the target.",
+      "quote": "the target and nearby enemies within $802712a1 yds.",
       "expected": 0,
       "before_expected": 0,
       "trigger_spell": 811117,
@@ -26933,7 +26914,7 @@
       "expected": 3,
       "after_at_least": 2,
       "after_at_most": 4,
-      "wait_ms": 4300,
+      "wait_ms": 3200,
       "expire_ms": 500,
       "area_dummies": [
         6
@@ -26944,7 +26925,7 @@
         "select_before": "area1",
         "select_after": "dummy"
       },
-      "observe_source": "AscensionWitchDoctorSummons.cpp:420-431 (Enemy): with the owner in combat, the ward takes the owner's selected unit when it is a valid attack target within 30 yd and in line of sight, else the first nearby enemy in combat with the owner; :466-468 casts Serpent Ward Attack 573055 at it every WardAttackInterval (2000 ms at no haste) with the owner as original caster, so the hits are logged under the caster. Both phases cast Serpent Ward 500960 at the caster, then select (area1 in the control phase, the dummy in the treatment phase) and cast Hex of Malice 504608 at area1 (6 yd) and the dummy (3 yd), 1600 ms apart, so the owner is in combat with both (engage_and_select). 573055 hits on the dummy 4300 ms after the second Hex: 0 with area1 selected, 2 to 4 (three ward updates) with the dummy selected. A ward that ignored the selection would hit the same dummy in both phases. Pair: focus_control. Open player report: #4067. Clause \"attempting to focus on your primary target.\" Triage repair (cycle 11 sweep 20261121-231523, build 014aabf4, commit 9ebe6527de): both phases read 0 ward hits on every dummy (focus_primary 0 against 3, focus_control 0 before against at least 2). The engage casts of Hex of Malice 504608 were never cast: the cast records show spell_active false (the reference character does not know 504608), and the harness cast goes through WorldSession::HandleCastSpellOpcode (CoAGameplayTest.cpp cast action), which drops a spell the player does not know, so the caster never entered combat and the ward has no Enemy() (AscensionWitchDoctorSummons.cpp:420-431 returns nothing out of combat). engage_and_select does not learn its spell, so the entry now learns 504608 at the start (learn). Two Hexes (20% of 1497 each) and the ward (5%) cost 674 of the 1400 cast_power; the 1600 ms gaps exceed the Hex GCD of 1500 ms.",
+      "observe_source": "AscensionWitchDoctorSummons.cpp:420-431 (Enemy): with the owner in combat, the ward takes the owner's selected unit when it is a valid attack target within 30 yd and in line of sight, else the first nearby enemy in combat with the owner; :466-468 casts Serpent Ward Attack 573055 at it immediately on combat entry (polling every 200 ms while idle) and every WardAttackInterval (2000 ms at no haste) thereafter with the owner as original caster, so the hits are logged under the caster. Both phases cast Serpent Ward 500960 at the caster, then select (area1 in the control phase, the dummy in the treatment phase) and cast Hex of Malice 504608 at area1 (6 yd) and the dummy (3 yd), 1600 ms apart, so the owner is in combat with both (engage_and_select). 573055 hits on the dummy 3200 ms after the second Hex: 0 with area1 selected, 2 to 4 with the dummy selected. A ward that ignored the selection would hit the same dummy in both phases. Pair: focus_control. Open player report: #4067. Clause \"attempting to focus on your primary target.\" Triage repair (cycle 11 sweep 20261121-231523, build 014aabf4, commit 9ebe6527de): both phases read 0 ward hits on every dummy (focus_primary 0 against 3, focus_control 0 before against at least 2). The engage casts of Hex of Malice 504608 were never cast: the cast records show spell_active false (the reference character does not know 504608), and the harness cast goes through WorldSession::HandleCastSpellOpcode (CoAGameplayTest.cpp cast action), which drops a spell the player does not know, so the caster never entered combat and the ward has no Enemy() (AscensionWitchDoctorSummons.cpp:420-431 returns nothing out of combat). engage_and_select does not learn its spell, so the entry now learns 504608 at the start (learn). Two Hexes (20% of 1497 each) and the ward (5%) cost 674 of the 1400 cast_power; the 1600 ms gaps exceed the Hex GCD of 1500 ms.",
       "learn": [
         504608
       ]
@@ -26966,11 +26947,11 @@
         "target": "area1"
       },
       "cast_power": 1400,
-      "before_expected": 2,
-      "expected": 2,
+      "before_expected": 3,
+      "expected": 3,
       "expected_gain": 0,
       "tolerance": 0,
-      "wait_ms": 4300,
+      "wait_ms": 3200,
       "expire_ms": 500,
       "area_dummies": [
         6
@@ -26981,7 +26962,7 @@
         "select_before": "area1",
         "select_after": "dummy"
       },
-      "observe_source": "Pair of focus_primary, the same layout read on area1: at least 2 hits on area1 in the control phase (area1 selected; the ward was attacking), and no new hit on area1 in the treatment phase (gain 0) while the dummy is selected. Triage repair (cycle 11 sweep 20261121-231523, build 014aabf4, commit 9ebe6527de): both phases read 0 ward hits on every dummy (focus_primary 0 against 3, focus_control 0 before against at least 2). The engage casts of Hex of Malice 504608 were never cast: the cast records show spell_active false (the reference character does not know 504608), and the harness cast goes through WorldSession::HandleCastSpellOpcode (CoAGameplayTest.cpp cast action), which drops a spell the player does not know, so the caster never entered combat and the ward has no Enemy() (AscensionWitchDoctorSummons.cpp:420-431 returns nothing out of combat). engage_and_select does not learn its spell, so the entry now learns 504608 at the start (learn). Two Hexes (20% of 1497 each) and the ward (5%) cost 674 of the 1400 cast_power; the 1600 ms gaps exceed the Hex GCD of 1500 ms.",
+      "observe_source": "Pair of focus_primary, the same layout read on area1: with the immediate first ward attack on combat entry (polling every 200 ms while idle), phase 1 (area1 selected) spits at ~1600-1800, ~3600-3800, and ~5600-5800 ms after Serpent Ward cast; wait_ms 3200 after the second Hex reads before at 6400 ms (3 hits) and expire_ms 500 finishes at 6900 ms, well before a 4th spit (~7600-7800 ms), then phase 2 (dummy selected) lands 0 new hits on area1 (gain 0). Triage repair (cycle 11 sweep 20261121-231523, build 014aabf4, commit 9ebe6527de): both phases read 0 ward hits on every dummy (focus_primary 0 against 3, focus_control 0 before against at least 2). The engage casts of Hex of Malice 504608 were never cast: the cast records show spell_active false (the reference character does not know 504608), and the harness cast goes through WorldSession::HandleCastSpellOpcode (CoAGameplayTest.cpp cast action), which drops a spell the player does not know, so the caster never entered combat and the ward has no Enemy() (AscensionWitchDoctorSummons.cpp:420-431 returns nothing out of combat). engage_and_select does not learn its spell, so the entry now learns 504608 at the start (learn). Two Hexes (20% of 1497 each) and the ward (5%) cost 674 of the 1400 cast_power; the 1600 ms gaps exceed the Hex GCD of 1500 ms.",
       "learn": [
         504608
       ]
@@ -28627,12 +28608,12 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 9,
-      "after_at_least": 6,
-      "after_at_most": 9,
+      "expected": 12,
+      "after_at_least": 9,
+      "after_at_most": 12,
       "wait_ms": 7000,
       "expire_ms": 500,
-      "observe_source": "Voodoo Fire 802262 (rank 1, 20%): the treatment phase casts a real Hexfire 573026 at the selected dummy, which puts the owner in combat (setup cast, instant, 1600 ms settle), then the trigger, a real Serpent Ward 500960 at the caster (instant, GCD 1000, 5% mana); the ward 50105 attacks Enemy(player), the selected dummy, 2000 ms after it spawns (_timer = WardAttackInterval() at its start) and every 2000 ms after, and with a Voodoo Fire rank known rolls the shot (AscensionWitchDoctorSummons.cpp:466-491), forced here by the SPELLMOD_CHANCE_OF_SUCCESS +1000% mutant on 802262 (20 x 11 = 220%, forced_roll, ADR 0588), an effect claim, never a rate. Four dummies stand on the caster's +x line at 3 (the primary), 6, 9 and 12 yd (area_dummies area1 to area3), each 3 yd from the next, all within 10 yd plus both reaches of the primary, so four enemies are near. The reading is the sum of 500473 hits on the four dummies (area_sum, ADR 0998; the hits are logged under the player, pitfall 14) 7000 ms after the ward is cast: the attacks at about 2000, 4000 and 6000 ms, three procs, read 1000 ms after the third (past the under 0.7 s flight, Speed 20) and 1000 ms before the fourth. The tooltip: each proc deals the damage to up to $500473x1 = 3 nearby enemies, so 3 hits a proc and at most 9; a ward level 60 spell misses a level 60 creature about 4% of the time, so fewer than 6 of 9 has a chance below 4e-4 (after_at_least 6). The code casts 500473 at up to 3 enemies of Nearby(target, 10) and each cast keeps EffectChainTarget 3 (the Completion.cpp:530-538 retarget leaves the chain), so a proc can hit 9 times over all four dummies, 27 in the window: predicted to alert, lead FIX-d1. The live logs of 2026-05 to 2026-08 (aggregates only) show 1705 Voodoo Fire bursts with at most 3 distinct targets in 98.8% and 3 hits per single-ward burst. The judge does not depend on how a fix caps the targets (one chained cast or three unchained ones). Control: the before phase casts nothing (cast_in_before false, the talent learned between the phases): 0. Clause \"to up to $500473x1 nearby enemies.\" Cast timing checked: Hexfire and ward instant, ward attacks every 2000 ms. Player reports: none."
+      "observe_source": "Voodoo Fire 802262 (rank 1, 20%): the treatment phase casts a real Hexfire 573026 at the selected dummy, which puts the owner in combat (setup cast, instant, 1600 ms settle), then the trigger, a real Serpent Ward 500960 at the caster (instant, GCD 1000, 5% mana); the ward 50105 attacks Enemy(player), the selected dummy, immediately when it spawns (no initial WardAttackInterval() delay) and every 2000 ms after, and with a Voodoo Fire rank known rolls the shot (AscensionWitchDoctorSummons.cpp:466-491), forced here by the SPELLMOD_CHANCE_OF_SUCCESS +1000% mutant on 802262 (20 x 11 = 220%, forced_roll, ADR 0588), an effect claim, never a rate. Four dummies stand on the caster's +x line at 3 (the primary), 6, 9 and 12 yd (area_dummies area1 to area3), each 3 yd from the next, all within 10 yd plus both reaches of the primary, so four enemies are near. The reading is the sum of 500473 hits on the four dummies (area_sum, ADR 0998; the hits are logged under the player, pitfall 14) 7000 ms after the ward is cast: the attacks at about 1, 2000, 4000 and 6000 ms (immediate first attack on spawn), four procs, read 1000 ms after the fourth (past the under 0.7 s flight, Speed 20) and 1000 ms before the fifth. The tooltip: each proc deals the damage to up to $500473x1 = 3 nearby enemies, so 3 hits a proc and at most 12 (4x4=16 would exceed the cap); a ward level 60 spell misses a level 60 creature about 4% of the time, so fewer than 9 of 12 is negligible (after_at_least 9). The code casts 500473 at up to 3 enemies of Nearby(target, 10) and each cast keeps EffectChainTarget 3 (the Completion.cpp:530-538 retarget leaves the chain), so a proc can hit 9 times over all four dummies, 27 in the window: predicted to alert, lead FIX-d1. The live logs of 2026-05 to 2026-08 (aggregates only) show 1705 Voodoo Fire bursts with at most 3 distinct targets in 98.8% and 3 hits per single-ward burst. The judge does not depend on how a fix caps the targets (one chained cast or three unchained ones). Control: the before phase casts nothing (cast_in_before false, the talent learned between the phases): 0. Clause \"to up to $500473x1 nearby enemies.\" Cast timing checked: Hexfire and ward instant, ward attacks every 2000 ms. Player reports: none."
     },
     {
       "spell": 803846,
@@ -28667,12 +28648,12 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 9,
-      "after_at_least": 6,
-      "after_at_most": 9,
+      "expected": 12,
+      "after_at_least": 9,
+      "after_at_most": 12,
       "wait_ms": 7000,
       "expire_ms": 500,
-      "observe_source": "Voodoo Fire 803846 (rank 2, 40%): the treatment phase casts a real Hexfire 573026 at the selected dummy, which puts the owner in combat (setup cast, instant, 1600 ms settle), then the trigger, a real Serpent Ward 500960 at the caster (instant, GCD 1000, 5% mana); the ward 50105 attacks Enemy(player), the selected dummy, 2000 ms after it spawns (_timer = WardAttackInterval() at its start) and every 2000 ms after, and with a Voodoo Fire rank known rolls the shot (AscensionWitchDoctorSummons.cpp:466-491), forced here by the SPELLMOD_CHANCE_OF_SUCCESS +1000% mutant on 803846 (40 x 11 = 440%, forced_roll, ADR 0588), an effect claim, never a rate. Four dummies stand on the caster's +x line at 3 (the primary), 6, 9 and 12 yd (area_dummies area1 to area3), each 3 yd from the next, all within 10 yd plus both reaches of the primary, so four enemies are near. The reading is the sum of 500473 hits on the four dummies (area_sum, ADR 0998; the hits are logged under the player, pitfall 14) 7000 ms after the ward is cast: the attacks at about 2000, 4000 and 6000 ms, three procs, read 1000 ms after the third (past the under 0.7 s flight, Speed 20) and 1000 ms before the fourth. The tooltip: each proc deals the damage to up to $500473x1 = 3 nearby enemies, so 3 hits a proc and at most 9; a ward level 60 spell misses a level 60 creature about 4% of the time, so fewer than 6 of 9 has a chance below 4e-4 (after_at_least 6). The code casts 500473 at up to 3 enemies of Nearby(target, 10) and each cast keeps EffectChainTarget 3 (the Completion.cpp:530-538 retarget leaves the chain), so a proc can hit 9 times over all four dummies, 27 in the window: predicted to alert, lead FIX-d1. The live logs of 2026-05 to 2026-08 (aggregates only) show 1705 Voodoo Fire bursts with at most 3 distinct targets in 98.8% and 3 hits per single-ward burst. The judge does not depend on how a fix caps the targets (one chained cast or three unchained ones). Control: the before phase casts nothing (cast_in_before false, the talent learned between the phases): 0. Clause \"to up to $500473x1 nearby enemies.\" Cast timing checked: Hexfire and ward instant, ward attacks every 2000 ms. Player reports: none."
+      "observe_source": "Voodoo Fire 803846 (rank 2, 40%): the treatment phase casts a real Hexfire 573026 at the selected dummy, which puts the owner in combat (setup cast, instant, 1600 ms settle), then the trigger, a real Serpent Ward 500960 at the caster (instant, GCD 1000, 5% mana); the ward 50105 attacks Enemy(player), the selected dummy, immediately when it spawns (no initial WardAttackInterval() delay) and every 2000 ms after, and with a Voodoo Fire rank known rolls the shot (AscensionWitchDoctorSummons.cpp:466-491), forced here by the SPELLMOD_CHANCE_OF_SUCCESS +1000% mutant on 803846 (40 x 11 = 440%, forced_roll, ADR 0588), an effect claim, never a rate. Four dummies stand on the caster's +x line at 3 (the primary), 6, 9 and 12 yd (area_dummies area1 to area3), each 3 yd from the next, all within 10 yd plus both reaches of the primary, so four enemies are near. The reading is the sum of 500473 hits on the four dummies (area_sum, ADR 0998; the hits are logged under the player, pitfall 14) 7000 ms after the ward is cast: the attacks at about 1, 2000, 4000 and 6000 ms (immediate first attack on spawn), four procs, read 1000 ms after the fourth (past the under 0.7 s flight, Speed 20) and 1000 ms before the fifth. The tooltip: each proc deals the damage to up to $500473x1 = 3 nearby enemies, so 3 hits a proc and at most 12 (4x4=16 would exceed the cap); a ward level 60 spell misses a level 60 creature about 4% of the time, so fewer than 9 of 12 is negligible (after_at_least 9). The code casts 500473 at up to 3 enemies of Nearby(target, 10) and each cast keeps EffectChainTarget 3 (the Completion.cpp:530-538 retarget leaves the chain), so a proc can hit 9 times over all four dummies, 27 in the window: predicted to alert, lead FIX-d1. The live logs of 2026-05 to 2026-08 (aggregates only) show 1705 Voodoo Fire bursts with at most 3 distinct targets in 98.8% and 3 hits per single-ward burst. The judge does not depend on how a fix caps the targets (one chained cast or three unchained ones). Control: the before phase casts nothing (cast_in_before false, the talent learned between the phases): 0. Clause \"to up to $500473x1 nearby enemies.\" Cast timing checked: Hexfire and ward instant, ward attacks every 2000 ms. Player reports: none."
     },
     {
       "spell": 506634,
@@ -29229,6 +29210,30 @@
         }
       ],
       "observe_source": "Swift Idol 804226 summons the idol 50124 whose AI casts the field 804645 on every ally within 30 yd (AscensionWitchDoctorSummons.cpp:516-521, Field; Completion.cpp:519-528 turns its three area effects into APPLY_AURA at TARGET_UNIT_TARGET_ALLY). 804645 Effect[1] and Effect[2] are aura 117 SPELL_AURA_MOD_MECHANIC_RESISTANCE, MiscValue 7 (root) and 11 (snare), BasePoints 24 + 1 = +25 ($804645s2). Unit::MagicSpellHitResult (Unit.cpp:4040-4060) adds victim->GetMechanicResistChance(spell) x 100 (Unit.cpp:3726-3744, the largest aura 117 amount over the mechanics of the spell's effects) to the resist roll of a magic-class spell. A level 60 striker (entry 36) casts Curse of Exhaustion 18223 (Mechanic 11 snare, DmgClass 1 magic, instant, aura 33 -30% and a dummy aura, no damage) at the caster; each trial reads whether 18223 is on the caster 300 ms later and removes it. The control arm's resisted share is the same-level creature miss chance; the treatment arm must resist 25 points more often, judged inside the larger of 5% and 2 points (ADR 0196). 800 trials per arm in each of 32 pooled parts: 25600 per arm. The judge needs the 99% half-width at or below 1 point (half the 2-point band, bonus.py power_limit); s12a (16 parts, 12800 per arm) read +25.14 with shares 3.969% and 29.11% and a half-width of 1.126, insufficient_trials, sized_trials 25352. At 25600 the half-width is about 1.126 x sqrt(12800 / 25600) = 0.80 (standard error 0.31 points), so the band edge lies about 6 standard errors from the s12a reading. Fixture: the treatment arm sets 804645 on the caster with set_aura before every strike. The aura is the field the idol puts on its allies; a resist_rate arm cannot cast (pitfall 25), so the arm sets the aura whose effect is measured, the counted Templar Holy Constitution 706323 precedent (M-57). That the real idol puts 804645 on allies within its radius is proven by field_inside and field_outside (clause 358) and its speed half by speed; this entry reads only what the aura does to a snare. Tool note: a taken_hit arm that recasts the real idol every 9 s (its field lasts 10 s, its cooldown is reset by the scenario) would replace the fixture. Clause 359. Cast timing checked: instant strikes, 300 ms per trial."
+    },
+    {
+      "spell": 811117,
+      "kind": "metric_delta",
+      "variant": "splash_primary",
+      "label_suffix": "splash_primary",
+      "name": "Spirit Eclipse (the explosion hits the primary target)",
+      "quote": "the target and nearby enemies within $802712a1 yds.",
+      "trigger_spell": 811117,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1400,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802712,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "Owner ruling 2026-12-19 (live Ascension logs 2026-08: Erlaucht 3036 10/10 primary hits, Gsusvoodoo 1530 32/32, Yuha 2834/2842 22/22): Spirit Eclipse Explosion (802712) hits the afflicted primary target plus up to 4 other nearby enemies within Radius(802712) (cap 5 total)."
     }
   ],
   "player_observations": [],

@@ -373,7 +373,7 @@
       "trial_excluded_spells": [
         800444
       ],
-      "trial_excluded_reason": "Firebolt 800444 is cast inside the handler (Derived spells are refused by the Check, AscensionXorothEvents.cpp:41), so its own hit can never roll the proc",
+      "trial_excluded_reason": "Firebolt 800444 is cast inside the handler and Check for 800443/562029 requires autoAttack (AscensionXorothEvents.cpp:47-51), so its own delayed hit can never roll the proc",
       "event_metric": "spell_go_count",
       "event_actor": "minion",
       "proc_spell": 800444,
@@ -2587,7 +2587,7 @@
       "name": "Call: Hellfire Imp (1 imp)",
       "variant": "imp",
       "label_suffix": "imp",
-      "quote": "Beckon $805966s1 Hellfire Imp",
+      "quote": "Beckon $?s706754[${$805966s1+$706754s1}][$805966s1] Hellfire Imp",
       "target": "caster",
       "metric": "owned_creature_count",
       "fields": {
@@ -5685,7 +5685,7 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "spell": 524913,
-      "name": "Decimation (the critical Skulltaker deals 100% more damage)",
+      "name": "Decimation (the critical Skulltaker adds 100% to crit bonus, 1.5x normal crit)",
       "variant": "damage",
       "label_suffix": "damage",
       "quote": "increased damage",
@@ -5697,7 +5697,7 @@
       "force_crit": "melee",
       "critical": true,
       "trials": 104,
-      "parts": 4,
+      "parts": 6,
       "min_trials": 104,
       "control": {
         "auras": [
@@ -5731,8 +5731,8 @@
         "casts_wait_ms": 300
       },
       "void_on_cast_failure": true,
-      "expected": 2.0,
-      "expected_source": "Tooltip 524913: 'guaranteed to critically strike for 100% (25% vs players) increased damage'; AscensionXorothAbilities.cpp:390-391 applies x2.0 against a non-player. Skulltaker 800168 critical hits at the dummy with 1 Demonfire in both arms (forced critical melee rating), without and with a real Decimation cast before every trial: x2.0 on a creature (the 25% player case is not measured)."
+      "expected": 1.5,
+      "expected_source": "Tooltip 524913: 'guaranteed to critically strike for 100% (25% vs players) increased damage'; Spell.dbc 524913 Effect[1] is ADD_PCT_MODIFIER +100% SPELLMOD_CRIT_DAMAGE_BONUS, and Unit::CalculateSpellDamageTaken adds 100% (25% vs players) to crit_bonus (3.0x base vs 2.0x normal crit = 1.5x). Skulltaker 800168 critical hits at the dummy with 1 Demonfire in both arms (forced critical melee rating), without and with a real Decimation cast before every trial: 1.5x normal crit on a creature (live logs Castard 271/276)."
     },
     {
       "kind": "metric_delta",
@@ -10773,12 +10773,6 @@
       "trials": 60,
       "parts": 2,
       "void_on_cast_failure": true,
-      "target_auras": [
-        [
-          800168,
-          1
-        ]
-      ],
       "control": {
         "auras": [
           [
@@ -10807,7 +10801,7 @@
         ]
       },
       "expected": 1.3,
-      "expected_source": "704954 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 29 + 1 = 30% ($s1). Unleash Death 801055 is cast by Unleash(player, center, strength) (AscensionXoroth.cpp:278-318): the strength is 1 for Brimstone Bludgeon 520005 (AscensionXorothAbilities.cpp:581-582), 0.5 for a Demonfire spender at 6 Demonfire with Pestilence Unbound 560633 (AscensionXorothAbilities.cpp:543-544), and is multiplied by 1 + Amount(704954)/100 when 704954 is known (AscensionXoroth.cpp:302-303); the effect values of 801055 are multiplied by that strength (AscensionXorothContracts.cpp:594-595). The Skulltaker debuff 800168 (Effect[1] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, +8%) is set on the dummy so that this entry holds the same target state as the 560633 half_effect partner, whose Skulltaker casts apply it. Non-critical Unleash Death 801055 hits at the dummy after a real Brimstone Bludgeon 520005 with Pestilence of Death 801054 set on the caster, without and with 704954 learned: mean ratio 1.30."
+      "expected_source": "704954 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 29 + 1 = 30% ($s1). Unleash Death 801055 is cast by Unleash(player, center, strength) (AscensionXoroth.cpp:278-318): the strength is 1 for Brimstone Bludgeon 520005 (AscensionXorothAbilities.cpp:581-582), 0.5 for a Demonfire spender at 6 Demonfire with Pestilence Unbound 560633 (AscensionXorothAbilities.cpp:543-544), and is multiplied by 1 + Amount(704954)/100 when 704954 is known (AscensionXoroth.cpp:302-303); the effect values of 801055 are multiplied by that strength (AscensionXorothContracts.cpp:594-595). Skulltaker 800168 no longer applies a zero-duration Effect[1] aura (ADR 0028), so neither this entry nor the 560633 half_effect partner places 800168 on the dummy. Non-critical Unleash Death 801055 hits at the dummy after a real Brimstone Bludgeon 520005 with Pestilence of Death 801054 set on the caster, without and with 704954 learned: mean ratio 1.30."
     },
     {
       "spell": 560633,
@@ -11211,7 +11205,7 @@
     },
     {
       "spell": 524913,
-      "name": "Decimation (the critical Warbringer deals 100% more damage)",
+      "name": "Decimation (the critical Warbringer adds 100% to crit bonus, 1.5x normal crit)",
       "kind": "hit_ratio",
       "variant": "damage_warbringer",
       "label_suffix": "damage_warbringer",
@@ -11226,7 +11220,7 @@
       "force_crit": "melee",
       "critical": true,
       "trials": 72,
-      "parts": 3,
+      "parts": 5,
       "void_on_cast_failure": true,
       "control": {
         "auras": [
@@ -11259,8 +11253,8 @@
         ],
         "casts_wait_ms": 300
       },
-      "expected": 2.0,
-      "expected_source": "Tooltip 524913: 'Your next 5 (1 vs players) Skulltaker or Warbringer is guaranteed to critically strike for 100% (25% vs players) increased damage'; AscensionXorothAbilities.cpp:390-391 applies x2.0 against a non-player. Critical Warbringer 802586 hits at the dummy with 1 Demonfire in both arms (forced critical melee rating), without and with a real Decimation cast before every trial: x2.0 on a creature.",
+      "expected": 1.5,
+      "expected_source": "Tooltip 524913: 'Your next 5 (1 vs players) Skulltaker or Warbringer is guaranteed to critically strike for 100% (25% vs players) increased damage'; Spell.dbc 524913 Effect[1] is ADD_PCT_MODIFIER +100% SPELLMOD_CRIT_DAMAGE_BONUS, and Unit::CalculateSpellDamageTaken adds 100% (25% vs players) to crit_bonus (3.0x base vs 2.0x normal crit = 1.5x). Critical Warbringer 802586 hits at the dummy with 1 Demonfire in both arms (forced critical melee rating), without and with a real Decimation cast before every trial: 1.5x normal crit on a creature (live logs Castard 271/276).",
       "min_trials": 72
     },
     {
@@ -12975,8 +12969,8 @@
         "increments": true
       },
       "before_expected": 0,
-      "expected": 0.324,
-      "tolerance": 0.0162,
+      "expected": 0.3,
+      "tolerance": 0.015,
       "void_on_cast_failure": true,
       "phase_auras": [
         [
@@ -13005,7 +12999,7 @@
           -1000
         ]
       ],
-      "observe_source": "704973 Effect[0] aura 354 BasePoints 29 + 1 = 30 ($s1); AscensionXorothAbilities.cpp copies damage * 30 / 100 of a Skulltaker 800168 cast that consumed 6 Demonfire as the Fire hit 704974 (Copy, base points). 704974 has SPELL_ATTR3_IGNORE_CASTER_MODIFIERS and cannot crit, so only the target's taken modifiers apply; Skulltaker 800168 Effect[1] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER BasePoints 7 + 1 = +8% damage taken from the caster, applied by the Skulltaker hit itself: the copy is cast after it and receives it, the Skulltaker hit that carries it did not (mentor ruling M-5-A3). Expected copy over the Skulltaker hit 0.30 x 1.08 = 0.324, band 5% of the value. Spell penetration 823764 and a crit lock (984954 -1000) in both phases; 0 before the learn.",
+      "observe_source": "704973 Effect[0] aura 354 BasePoints 29 + 1 = 30 ($s1); AscensionXorothAbilities.cpp copies damage * 30 / 100 of a Skulltaker 800168 cast that consumed 6 Demonfire as the Fire hit 704974 (Copy, base points). 704974 carries AscensionInheritsResolvedAmount, AscensionInheritsPowerScaling, SPELL_ATTR3_IGNORE_CASTER_MODIFIERS, and cannot crit, and Skulltaker 800168 no longer applies its zero-duration Effect[1] aura (ADR 0028), so the copy equals exact 0.30 of the Skulltaker hit, band 5% of the value (0.015). Spell penetration 823764 and a crit lock (984954 -1000) in both phases; 0 before the learn.",
       "observe_note": "ratio of the increase of the 704974 total to the increase of the 800168 total over the after phase"
     },
     {
@@ -13386,7 +13380,7 @@
         "entry": 50301
       },
       "before_expected": 0,
-      "expected": 2,
+      "expected": 1,
       "after_expiry_expected": 0,
       "tolerance": 0,
       "wait_ms": 11200,
@@ -13403,7 +13397,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "524897 Implosion: Effect[0] SPELL_EFFECT_SUMMON of Hellfire Imps 50301, SpellDuration index 29 = 12000 ms ($d); AscensionXorothAbilities.cpp summons 1 + Demonfire consumed imps (704217 Effect[1] aura 107 SPELLMOD_EFFECT1 BasePoints 0 + 1 = 1 per Demonfire, $704217s2), at most 12; Demonfire 500906 is the cast's CasterAuraSpell. Implosion cast at the dummy with 1 Demonfire: 2 imps are owned at 11.2 s and none at 12.9 s after the cast (none before the learn of the spell).",
+      "observe_source": "524897 Implosion: Effect[0] SPELL_EFFECT_SUMMON of Hellfire Imps 50301, SpellDuration index 29 = 12000 ms ($d); AscensionXorothAbilities.cpp summons Demonfire consumed imps (BasePoints -1 DieSides 1 = 0 base) (704217 Effect[1] aura 107 SPELLMOD_EFFECT1 BasePoints 0 + 1 = 1 per Demonfire, $704217s2); Demonfire 500906 is the cast's CasterAuraSpell. Implosion cast at the dummy with 1 Demonfire: 1 imp is owned at 11.2 s and none at 12.9 s after the cast (none before the learn of the spell).",
       "phase_auras": [
         [
           500906,
@@ -13420,7 +13414,7 @@
       "target": "dummy",
       "trigger_spell": 524897,
       "spell": 524897,
-      "name": "Implosion (1 Demonfire consumed: 2 imps)",
+      "name": "Implosion (1 Demonfire consumed: 1 imp)",
       "variant": "imps_fire1",
       "label_suffix": "imps_fire1",
       "quote": "Deals increased damage and increases the amount of imps summoned by $704217s2 for each Demonfire consumed.",
@@ -13433,7 +13427,7 @@
         "entry": 50301
       },
       "before_expected": 0,
-      "expected": 2,
+      "expected": 1,
       "tolerance": 0,
       "wait_ms": 800,
       "expire_ms": 13000,
@@ -13446,14 +13440,14 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "524897 Implosion: Effect[0] SPELL_EFFECT_SUMMON of Hellfire Imps 50301, SpellDuration index 29 = 12000 ms ($d); AscensionXorothAbilities.cpp summons 1 + Demonfire consumed imps (704217 Effect[1] aura 107 SPELLMOD_EFFECT1 BasePoints 0 + 1 = 1 per Demonfire, $704217s2), at most 12; Demonfire 500906 is the cast's CasterAuraSpell. Demonfire fixture 1 stacks before the cast: 2 imps (1 + 1 x 1), read 800 ms after; none before the spell is learned."
+      "observe_source": "524897 Implosion: Effect[0] SPELL_EFFECT_SUMMON of Hellfire Imps 50301, SpellDuration index 29 = 12000 ms ($d); AscensionXorothAbilities.cpp summons Demonfire consumed imps (BasePoints -1 DieSides 1 = 0 base) (704217 Effect[1] aura 107 SPELLMOD_EFFECT1 BasePoints 0 + 1 = 1 per Demonfire, $704217s2); Demonfire 500906 is the cast's CasterAuraSpell. Demonfire fixture 1 stacks before the cast: 1 imp, read 800 ms after; none before the spell is learned."
     },
     {
       "kind": "metric_delta",
       "target": "dummy",
       "trigger_spell": 524897,
       "spell": 524897,
-      "name": "Implosion (3 Demonfire consumed: 4 imps)",
+      "name": "Implosion (3 Demonfire consumed: 3 imps)",
       "variant": "imps_fire3",
       "label_suffix": "imps_fire3",
       "quote": "Deals increased damage and increases the amount of imps summoned by $704217s2 for each Demonfire consumed.",
@@ -13466,7 +13460,7 @@
         "entry": 50301
       },
       "before_expected": 0,
-      "expected": 4,
+      "expected": 3,
       "tolerance": 0,
       "wait_ms": 800,
       "expire_ms": 13000,
@@ -13479,7 +13473,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "524897 Implosion: Effect[0] SPELL_EFFECT_SUMMON of Hellfire Imps 50301, SpellDuration index 29 = 12000 ms ($d); AscensionXorothAbilities.cpp summons 1 + Demonfire consumed imps (704217 Effect[1] aura 107 SPELLMOD_EFFECT1 BasePoints 0 + 1 = 1 per Demonfire, $704217s2), at most 12; Demonfire 500906 is the cast's CasterAuraSpell. Demonfire fixture 3 stacks before the cast: 4 imps (1 + 3 x 1), read 800 ms after; none before the spell is learned."
+      "observe_source": "524897 Implosion: Effect[0] SPELL_EFFECT_SUMMON of Hellfire Imps 50301, SpellDuration index 29 = 12000 ms ($d); AscensionXorothAbilities.cpp summons Demonfire consumed imps (BasePoints -1 DieSides 1 = 0 base) (704217 Effect[1] aura 107 SPELLMOD_EFFECT1 BasePoints 0 + 1 = 1 per Demonfire, $704217s2); Demonfire 500906 is the cast's CasterAuraSpell. Demonfire fixture 3 stacks before the cast: 3 imps, read 800 ms after; none before the spell is learned."
     },
     {
       "kind": "metric_delta",
@@ -14858,12 +14852,6 @@
       "trials": 60,
       "parts": 3,
       "void_on_cast_failure": true,
-      "target_auras": [
-        [
-          800168,
-          1
-        ]
-      ],
       "control": {
         "auras": [
           [

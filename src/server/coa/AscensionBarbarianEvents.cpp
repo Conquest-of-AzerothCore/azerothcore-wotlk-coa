@@ -177,7 +177,8 @@ class aura_ascension_barbarian_event : public AuraScript
         Unit* other = event.GetActionTarget();
         if (ale)
             return outgoing && Direct(event) &&
-                (event.GetTypeMask() & PROC_FLAG_DONE_MELEE_AUTO_ATTACK) &&
+                (event.GetTypeMask() & (PROC_FLAG_DONE_MELEE_AUTO_ATTACK | PROC_FLAG_DONE_SPELL_MELEE_DMG_CLASS)) &&
+                sid != 805785 && sid != 573226 && sid != 573227 && sid != 573065 &&
                 GetCaster() && other && other != owner && other->IsAlive();
         switch (id)
         {
@@ -351,12 +352,18 @@ class aura_ascension_barbarian_event : public AuraScript
             case 573077:
                 if (Unit* caster = GetCaster(); caster && other && other->IsAlive())
                 {
-                    uint32 child = GetSpellInfo()->Effects[EFFECT_0].TriggerSpell;
+                    uint32 child = id == 573077 ? 805785u : GetSpellInfo()->Effects[EFFECT_0].TriggerSpell;
+                    if (!child)
+                        child = 805785u;
                     SpellInfo const* helper = sSpellMgr->GetSpellInfo(child);
-                    int32 base = id == 573077 ? GetEffect(EFFECT_0)->GetAmount() :
-                        helper ? helper->Effects[EFFECT_0].CalcValue(caster) : 0;
-                    int32 value = base + int32(caster->GetTotalAttackPowerValue(BASE_ATTACK) * 0.2f);
-                    owner->CastCustomSpell(805785, SPELLVALUE_BASE_POINT0, value, other,
+                    int32 bonus = int32(caster->GetTotalAttackPowerValue(BASE_ATTACK) * 0.2f);
+                    int32 bp = 0;
+                    if (id == 573077)
+                        bp = std::max(0, GetEffect(EFFECT_0)->GetAmount() + bonus);
+                    else if (helper)
+                        bp = std::max(0, helper->Effects[EFFECT_0].BasePoints +
+                            (helper->Effects[EFFECT_0].DieSides ? 1 : 0) + bonus);
+                    owner->CastCustomSpell(child, SPELLVALUE_BASE_POINT0, bp, other,
                         TRIGGERED_FULL_MASK, nullptr, GetEffect(EFFECT_0), owner->GetGUID());
                 }
                 break;

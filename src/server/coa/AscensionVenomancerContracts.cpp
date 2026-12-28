@@ -378,8 +378,18 @@ void ApplyContracts(SpellInfo* info)
             effect.DieSides = hit->Effects[0].DieSides;
         }
     }
+    if (Named(info,800882))
+    {
+        info->Effects[EFFECT_2].SpellClassMask[0] |= 16;
+        if (info->Effects[EFFECT_2].BasePoints == -1 && info->Effects[EFFECT_2].DieSides == 0)
+            info->Effects[EFFECT_2].DieSides = 1;
+    }
     if (Named(info,804977))
+    {
         info->AttributesEx4 |= SPELL_ATTR4_NO_CAST_LOG;
+        if (info->Effects[EFFECT_1].BasePoints == -1 && info->Effects[EFFECT_1].DieSides == 0)
+            info->Effects[EFFECT_1].DieSides = 1;
+    }
     info->_InitializeExplicitTargetMask();
 }
 }
@@ -392,10 +402,33 @@ public:
     venomancer_scaling() : UnitScript("venomancer_scaling",true,
         {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE,UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN,
          UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK,UNITHOOK_ON_DAMAGE,
-         UNITHOOK_ON_BEFORE_ROLL_MELEE_OUTCOME_AGAINST,UNITHOOK_CAN_UNIT_ATTACK}) { }
+         UNITHOOK_ON_BEFORE_ROLL_MELEE_OUTCOME_AGAINST,
+         UNITHOOK_ON_AFTER_AURA_EFFECT_CALCULATE_AMOUNT,UNITHOOK_CAN_UNIT_ATTACK}) { }
+    void OnAfterAuraEffectCalculateAmount(AuraEffect const* effect, Unit* caster, int32& amount) override
+    {
+        if (!effect || !caster || effect->GetId() != 652702 || effect->GetEffIndex() != EFFECT_0)
+            return;
+        Player* player = Owner(caster);
+        if (!player || caster == player)
+            return;
+        double level = player->GetLevel();
+        float scale = float(.0267291844060354 + .0048541098014737 * level + .0001859597762293 * level * level);
+        float value = 572.1924f * scale;
+        if (State(player).summons.count(caster->GetGUID()) &&
+            player->HasAura(704264) && player->HasAura(Beetle) && player->HasAura(560247))
+            AddPct(value, Amount(704264));
+        float mods = effect->GetPctMods();
+        SpellSchoolMask school = effect->GetSpellInfo()->GetSchoolMask();
+        if (float selfPvp = caster->GetAscensionPvpTuningDamageMultiplier(caster, school); selfPvp > 0.0f)
+            mods /= selfPvp;
+        amount = int32(value * mods);
+    }
     bool CanUnitAttack(Unit const* attacker, Unit const* target, SpellInfo const* info) override
     {
         if (attacker && attacker->HasAura(800921))
+            return false;
+        if (attacker && attacker->IsCreature() && attacker->GetEntry() == 45896 && target &&
+            !attacker->CanSeeOrDetect(target))
             return false;
         return !info || info->IsAffectingArea() || !CrossesLair(attacker,target);
     }
@@ -504,6 +537,14 @@ public:
                 else
                     vigil->Remove();
             }
+        }
+        else if (info->Id == 652702 && caster != player)
+        {
+            float tuning = caster->GetAscensionNormalTuningDamageMultiplier(target, info->GetSchoolMask()) *
+                caster->GetAscensionPvpTuningDamageMultiplier(target, info->GetSchoolMask());
+            value = uint32(float(value) * tuning);
+            if (auto* lethargy = target->GetAuraEffect(804979, EFFECT_2, player->GetGUID()))
+                AddPct(value, lethargy->GetAmount());
         }
         else
             value = uint32(value * DamageFactor(player,target,info,true));

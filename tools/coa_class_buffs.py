@@ -18,7 +18,9 @@ INTELLECT_SUBGROUP_FLOOR = 2110710
 LEFT_ALONE_GROUPS = frozenset({INTELLECT_GROUP})
 FIRST_NEW_CATEGORY = 2113001
 EXCLUSIVE = 1
+EXCLUSIVE_SAME_EFFECT = 3
 EXCLUSIVE_STRONGEST = 5
+SAME_EFFECT_AURA_SIGNATURES = frozenset({frozenset({'healing_taken_pct'})})
 RULE_OUTCOMES = {1: 'exclusive', 2: 'per_caster', 3: 'same_effect', 4: 'highest', 5: 'strongest'}
 INTELLECT_ONLY = frozenset({'stat:3'})
 
@@ -432,7 +434,12 @@ def apply_plan(groups, plan):
     descriptions = dict(groups.descriptions)
     for group_id, spells in plan.members.items():
         members[group_id] = members.get(group_id, set()) | spells
-        rules.setdefault(group_id, EXCLUSIVE if group_id in plan.auras else EXCLUSIVE_STRONGEST)
+        if group_id in plan.auras:
+            default_rule = (EXCLUSIVE_SAME_EFFECT if plan.categories[group_id] in SAME_EFFECT_AURA_SIGNATURES
+                            else EXCLUSIVE)
+        else:
+            default_rule = EXCLUSIVE_STRONGEST
+        rules.setdefault(group_id, default_rule)
         kind = 'auras' if group_id in plan.auras else 'support buffs' if group_id in plan.support else 'buffs'
         descriptions.setdefault(group_id, f'CoA class {kind}: {_signature_label(plan.categories[group_id])}')
     for group_id, spells in plan.intellect_subgroups.items():

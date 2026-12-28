@@ -1,0 +1,405 @@
+{
+  "schema": 1,
+  "name": "The ritual at Stardust",
+  "contract": "A night elf thins the Shadethickets and returns for the ritual. Check the object, real seed, four rot, two horrors and final boss. Confirm that the ritual ends and the turn-in works.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 2576.983,
+    "y": -1257.132,
+    "z": 155.521,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 4,
+      "class": 1,
+      "level": 32
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254073 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254073
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254072 from 254979",
+      "quest": 254072,
+      "entry": 254979
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254072 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254072
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 8500,
+      "maximum": 8500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 2081.5,
+      "y": -232.45,
+      "z": 97.065,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Only ritual participants see the site",
+      "metric": "nearby_gameobject_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 254686
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 3783,
+      "kill": true,
+      "radius": 99,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 3781,
+      "kill": true,
+      "radius": 99,
+      "all": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254072 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254072
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 2576.983,
+      "y": -1257.132,
+      "z": 155.521,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254072 in at 254979",
+      "quest": 254072,
+      "reward": 0,
+      "entry": 254979
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254072 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254072
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254073 from 254979",
+      "quest": 254073,
+      "entry": 254979
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254073 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254073
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 2081.5,
+      "y": -232.45,
+      "z": 97.065,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "A ritual can now begin",
+      "metric": "nearby_gameobject_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 254686
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 254686
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Begin the ritual",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 3365
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "One Seed of Rebirth",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 5500,
+      "entry": 254980
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "2 attackers of entry 254981",
+      "metric": "nearby_creature_count",
+      "equals": 2,
+      "within_ms": 17000,
+      "entry": 254981
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254073 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254073
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 254981,
+      "kill": true,
+      "radius": 45,
+      "all": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "2 attackers of entry 254981",
+      "metric": "nearby_creature_count",
+      "equals": 2,
+      "within_ms": 17000,
+      "entry": 254981
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254073 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254073
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 254981,
+      "kill": true,
+      "radius": 45,
+      "all": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "1 attackers of entry 254983",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 17000,
+      "entry": 254983
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254073 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254073
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 254983,
+      "kill": true,
+      "radius": 45,
+      "all": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "1 attackers of entry 254983",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 17000,
+      "entry": 254983
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254073 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254073
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 254983,
+      "kill": true,
+      "radius": 45,
+      "all": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "1 attackers of entry 254984",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 17000,
+      "entry": 254984
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254073 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254073
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 254984,
+      "kill": true,
+      "radius": 45,
+      "all": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254073 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254073
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ritual releases the seed",
+      "metric": "nearby_creature_count",
+      "equals": 0,
+      "within_ms": 13000,
+      "entry": 254980
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 2576.983,
+      "y": -1257.132,
+      "z": 155.521,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254073 in at 254979",
+      "quest": 254073,
+      "reward": 0,
+      "entry": 254979
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254073 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254073
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 1397886",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 1397886
+    }
+  ]
+}

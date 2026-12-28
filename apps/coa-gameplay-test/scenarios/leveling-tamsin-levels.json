@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "name": "Tamsin's level gates and first scroll choice",
+  "contract": "An Alliance visitor gains access at levels 40, 41 and 42. Abandon and retake the first request. Supply the materials directly for these separate level checks and select the first reward.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": -4525.11,
+    "y": 1853.4,
+    "z": 90.666,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 39
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900470 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 900470
+    },
+    {
+      "action": "set_level",
+      "actor": "p",
+      "value": 40
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 900470 from 930004",
+      "quest": 900470,
+      "entry": 930004
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900470 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 900470
+    },
+    {
+      "action": "quest_abandon",
+      "actor": "p",
+      "quest": 900470
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900470 is absent",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 900470
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 900470 from 930004",
+      "quest": 900470,
+      "entry": 930004
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900470 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 900470
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 900570,
+      "count": 5
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900470 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900470
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 900470 in at 930004",
+      "quest": 900470,
+      "reward": 0,
+      "entry": 930004
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900470 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900470
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 900570",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 900570
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900471 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 900471
+    },
+    {
+      "action": "set_level",
+      "actor": "p",
+      "value": 41
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 900471 from 930004",
+      "quest": 900471,
+      "entry": 930004
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900471 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 900471
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 900571,
+      "count": 10
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900471 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900471
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 900471 in at 930004",
+      "quest": 900471,
+      "reward": 0,
+      "entry": 930004
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900471 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900471
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 900571",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 900571
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900472 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 900472
+    },
+    {
+      "action": "set_level",
+      "actor": "p",
+      "value": 42
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 900472 from 930004",
+      "quest": 900472,
+      "entry": 930004
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900472 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 900472
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 900572,
+      "count": 8
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900472 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900472
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 900472 in at 930004",
+      "quest": 900472,
+      "reward": 0,
+      "entry": 930004
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900472 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900472
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 900572",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 900572
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 10 of item 4426",
+      "metric": "item_count",
+      "equals": 10,
+      "within_ms": 2500,
+      "item": 4426
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 10306",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 10306
+    }
+  ]
+}

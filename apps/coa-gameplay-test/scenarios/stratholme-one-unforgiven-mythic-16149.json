@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "name": "Stratholme has a single The Unforgiven on Normal and on Mythic (#16149)",
+  "contract": [
+    "#16149: two The Unforgiven (10516) stood on the same spot in Mythic Stratholme. Spawn 9950080 covers every",
+    "difficulty (spawnMask 7), and the Mythic spawn list (rev_20261007_97) added 9970179 (spawnMask 4) on the same",
+    "coordinates. With 9970179 removed, one The Unforgiven stands in a Normal run and in a Mythic run.",
+    "A player next to the spawn loads its grid."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "normal",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "normal",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "normal",
+      "map": 329,
+      "x": 3705.0,
+      "y": -3410.0,
+      "z": 131.8
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 329,
+      "x": 3705.0,
+      "y": -3410.0,
+      "z": 131.8
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: normal is in a Normal Stratholme",
+      "actor": "normal",
+      "metric": "map_difficulty",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: mythic is in a Mythic Stratholme",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_phase",
+      "actor": "normal",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "mythic",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Normal: one The Unforgiven",
+      "actor": "normal",
+      "metric": "map_creature_count",
+      "entries": [10516],
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mythic: one The Unforgiven, not two",
+      "actor": "mythic",
+      "metric": "map_creature_count",
+      "entries": [10516],
+      "equals": 1,
+      "within_ms": 5000
+    }
+  ]
+}

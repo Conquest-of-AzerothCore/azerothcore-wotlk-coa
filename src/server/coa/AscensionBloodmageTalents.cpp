@@ -2595,7 +2595,10 @@ public:
             Ascension::ClientSpellPatches::Instance().Register(info->Id);
 
         if (info->Id == SPELL_SANGUINE_ESSENCE_HEAL || info->Id == SPELL_SANGUINE_ESSENCE_DAMAGE)
+        {
             info->AscensionInheritsResolvedAmount = true;
+            info->AscensionInheritsPowerScaling = true;
+        }
 
         if (IsSlaughterhouseOfferingRank(info->Id) && info->Effects[EFFECT_0].IsAura(SPELL_AURA_MOD_DAMAGE_TAKEN))
             info->AttributesCu &= ~SPELL_ATTR0_CU_NEGATIVE;
@@ -2621,6 +2624,16 @@ public:
             info->AscensionInheritsResolvedAmount = true;
             info->AscensionInheritsPowerScaling = true;
             info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS | SPELL_ATTR3_SUPPRESS_CASTER_PROCS;
+        }
+
+        if (info->Id == SPELL_CARDIAC_ARREST_LEECH || info->Id == SPELL_VAMPIRIC_FEAST)
+        {
+            info->AscensionInheritsResolvedAmount = true;
+            info->AscensionInheritsPowerScaling = true;
+            info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
+            info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS | SPELL_ATTR3_SUPPRESS_CASTER_PROCS;
+            info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
+            info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
         }
 
         if (info->Id == SPELL_ATHERANNS_ANGUISH && info->Effects[EFFECT_1].IsAura(SPELL_AURA_SCHOOL_ABSORB) &&

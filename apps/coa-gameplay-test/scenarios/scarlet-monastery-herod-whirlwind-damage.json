@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "name": "Scarlet Monastery: Herod's Whirlwind is tuned from the logs",
+  "contract": [
+    "Herod 3975 Whirlwind 15578 comes out x0.7 on Heroic and Mythic.",
+    "The scenario compares him with Jergosh 11518 casting the same spell in a Mythic dungeon."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 1811.0,
+    "y": -4410.0,
+    "z": -18.0,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "hero",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 389,
+      "x": -243.0,
+      "y": 150.0,
+      "z": -18.6
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "label": "CONTROL: the hero is in a Mythic Ragefire Chasm",
+      "action": "assert",
+      "actor": "hero",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 11518,
+      "as": "plain",
+      "distance": 5
+    },
+    {
+      "action": "creature_attack",
+      "actor": "plain",
+      "target": "hero"
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 3975,
+      "as": "herod",
+      "distance": 5
+    },
+    {
+      "action": "creature_attack",
+      "actor": "herod",
+      "target": "hero"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "script_spell_damage_taken",
+      "target": "plain",
+      "spell": 15578,
+      "save_as": "plain_15578"
+    },
+    {
+      "label": "DISCRIMINATING: Herod's Whirlwind comes out 0.7 times a plain caster's",
+      "action": "assert",
+      "actor": "hero",
+      "metric": "script_spell_damage_taken",
+      "target": "herod",
+      "spell": 15578,
+      "ratio_to": "plain_15578",
+      "min": 0.68,
+      "max": 0.72
+    }
+  ]
+}

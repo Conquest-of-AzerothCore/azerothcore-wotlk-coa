@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "name": "Shadow Eye: a player who leaves the dwarf during the countdown is out of that round",
+  "contract": [
+    "Players sit on their dwarf from 1.6 seconds into the 5 second countdown. The dwarf is stunned until the round",
+    "begins, but the leave vehicle button (CMSG_REQUEST_VEHICLE_EXIT, 0x476) already works.",
+    "A player who got off in that time was never noticed: the empty dwarf stayed, no new one came, and the player",
+    "took part in the whole round on foot. Now the round begins without that player, as it does for one who leaves",
+    "later. The partner on the other dwarf plays on.",
+    "No source says what the original game did here, so this rule is a chosen one."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 909, "x": -1795.91, "y": -11999.08, "z": 61.68, "o": 2.90 },
+  "players": [
+    { "id": "lead", "race": 1, "class": 1, "level": 60, "security": 3 },
+    { "id": "leaver", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "group", "actor": "lead", "target": "leaver" },
+    { "action": "command", "label": "Start Shadow Eye", "actor": "lead",
+      "command": ".azzar shadoweye session start" },
+    { "action": "assert", "label": "SETUP: arrived", "actor": "lead", "metric": "map_id",
+      "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "SETUP: arrived", "actor": "leaver", "metric": "map_id",
+      "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "SETUP: the lobby is open", "actor": "lead", "metric": "nearby_creature_count",
+      "entry": 371922, "equals": 1, "within_ms": 30000 },
+    { "action": "command", "label": "Start the countdown", "actor": "lead",
+      "command": ".azzar shadoweye round countdown skip" },
+    { "action": "assert", "label": "SETUP: on the dwarf", "actor": "leaver", "metric": "vehicle_base_entry",
+      "equals": 99735, "within_ms": 3000 },
+    { "action": "client_packet", "label": "Leave the dwarf", "actor": "leaver", "opcode": 1142, "consumed": false },
+    { "action": "assert", "label": "SETUP: off the dwarf", "actor": "leaver", "metric": "vehicle_base_entry",
+      "equals": 0, "within_ms": 500 },
+    { "action": "assert", "label": "SETUP: the countdown still runs", "actor": "lead",
+      "metric": "area_message_contains", "text": "RUN!", "equals": 0 },
+    { "action": "assert", "label": "SETUP: the round begins", "actor": "lead", "metric": "area_message_contains",
+      "text": "RUN!", "equals": 1, "within_ms": 8000 },
+    { "action": "assert", "label": "DISCRIMINATING: the round begins without that player", "actor": "lead",
+      "metric": "system_message_contains", "text": "is out of this round!", "equals": 1, "within_ms": 1000 },
+    { "action": "wait", "label": "Long enough for a new dwarf, if one came", "ms": 3500 },
+    { "action": "assert", "label": "DISCRIMINATING: not put back on a dwarf", "actor": "leaver",
+      "metric": "vehicle_base_entry", "equals": 0 },
+    { "action": "command", "label": "Inspect the session", "actor": "lead",
+      "command": ".azzar shadoweye session info" },
+    { "action": "assert", "label": "DISCRIMINATING: the empty dwarf is gone, the partner still plays",
+      "actor": "lead", "metric": "system_message_contains", "text": "dwarfs 1, members 2:", "equals": 1,
+      "within_ms": 1000 },
+    { "action": "assert", "label": "The partner still rides", "actor": "lead", "metric": "vehicle_base_entry",
+      "equals": 99735 },
+    { "action": "command", "label": "Close the game", "actor": "lead", "command": ".azzar shadoweye session stop" }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "name": "Windshaper Wraps never stun their wearer (#12269)",
+  "contract": [
+    "Windshaper Wraps 515021, 809921: 'Being struck by a monster's melee attack has a 2% chance to summon a torrent of",
+    "wind, stunning the target'. A melee-class spell the wearer casts on himself (the reporter's Venomancer has",
+    "Chitin Rush 803728, Envenom 805900 and others) is reported as a melee-class spell",
+    "taken with the wearer as its caster, so the stun 809922 landed on the wearer. aura_proc_rate replays the native",
+    "proc decision, roll and conditions included, 40000 times. At 2% the standard deviation is 0.07 points, so the",
+    "1.4 to 2.6 window cannot fail by chance; the self-cast event must read exactly 0 (about 2 before the fix)."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "wearer",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "attacker",
+      "owner": "wearer",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 4
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "wearer",
+      "item": 515021
+    },
+    {
+      "action": "equip",
+      "actor": "wearer",
+      "item": 515021,
+      "slot": 9
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the item's passive is on the wearer",
+      "actor": "wearer",
+      "metric": "aura",
+      "spell": 809921,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Chitin Rush (803728), a melee-class spell cast on oneself, never procs the stun",
+      "actor": "wearer",
+      "metric": "aura_proc_rate",
+      "spell": 809921,
+      "target": "wearer",
+      "incoming": true,
+      "trigger_spell": 803728,
+      "type_mask": 32,
+      "phase_mask": 2,
+      "hit_mask": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a creature's melee hit still procs the stun at 2%",
+      "actor": "wearer",
+      "metric": "aura_proc_rate",
+      "spell": 809921,
+      "target": "attacker",
+      "incoming": true,
+      "type_mask": 8,
+      "hit_mask": 1,
+      "min": 1.4,
+      "max": 2.6
+    }
+  ]
+}

@@ -1,0 +1,580 @@
+{
+  "schema": 1,
+  "name": "Ish'thel Falesh grants one school buff at a time and none in the bag (#15820)",
+  "contract": [
+    "#15820, #16501: Ish'thel Falesh, Gaze of Eldara (515634) carries equip aura 201091: 'Every 10 seconds get a $201092s1",
+    "Spell Damage buff for individual schools of Magic in order of: Fire, Nature, Frost, Shadow, Arcane and Holy. Each lasts",
+    "10 sec.' Spell.dbc lets 201091 cast Fire Power every 10.05 s and also lets each buff 201092-201097 cast the next one, so",
+    "a new endless chain started every 10 s and none stopped with the staff. Expected: after equipping, exactly one buff is up",
+    "in the middle of each 10 s turn, in tooltip order over seven turns (the seventh is Fire again), and swapping the staff",
+    "into the bag removes the buff and grants no other. Before the fix Fire Power is up again beside Nature Power in turn 2",
+    "and the chains go on in the bag."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 8,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 227
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 1180
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 515634
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 2092
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 515634,
+      "slot": 15
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the staff's equip aura is on",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201091,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Turn 1: Fire Power is up",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201092,
+      "equals": 1,
+      "within_ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "Fire Power adds 50",
+      "actor": "p",
+      "metric": "aura_amount",
+      "spell": 201092,
+      "equals": 50
+    },
+    {
+      "action": "wait",
+      "label": "To the middle of this buff",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 1: Nature Power is not up beside Fire Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201093,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 1: Frost Power is not up beside Fire Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201094,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 1: Shadow Power is not up beside Fire Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201095,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 1: Arcane Power is not up beside Fire Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201096,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 1: Holy Power is not up beside Fire Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201097,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Turn 2: Nature Power is up",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201093,
+      "equals": 1,
+      "within_ms": 12000
+    },
+    {
+      "action": "wait",
+      "label": "To the middle of this buff",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 2: Fire Power is not up beside Nature Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201092,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 2: Frost Power is not up beside Nature Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201094,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 2: Shadow Power is not up beside Nature Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201095,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 2: Arcane Power is not up beside Nature Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201096,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 2: Holy Power is not up beside Nature Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201097,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Turn 3: Frost Power is up",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201094,
+      "equals": 1,
+      "within_ms": 12000
+    },
+    {
+      "action": "wait",
+      "label": "To the middle of this buff",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 3: Fire Power is not up beside Frost Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201092,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 3: Nature Power is not up beside Frost Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201093,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 3: Shadow Power is not up beside Frost Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201095,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 3: Arcane Power is not up beside Frost Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201096,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 3: Holy Power is not up beside Frost Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201097,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Turn 4: Shadow Power is up",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201095,
+      "equals": 1,
+      "within_ms": 12000
+    },
+    {
+      "action": "wait",
+      "label": "To the middle of this buff",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 4: Fire Power is not up beside Shadow Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201092,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 4: Nature Power is not up beside Shadow Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201093,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 4: Frost Power is not up beside Shadow Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201094,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 4: Arcane Power is not up beside Shadow Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201096,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 4: Holy Power is not up beside Shadow Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201097,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Turn 5: Arcane Power is up",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201096,
+      "equals": 1,
+      "within_ms": 12000
+    },
+    {
+      "action": "wait",
+      "label": "To the middle of this buff",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 5: Fire Power is not up beside Arcane Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201092,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 5: Nature Power is not up beside Arcane Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201093,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 5: Frost Power is not up beside Arcane Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201094,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 5: Shadow Power is not up beside Arcane Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201095,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 5: Holy Power is not up beside Arcane Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201097,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Turn 6: Holy Power is up",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201097,
+      "equals": 1,
+      "within_ms": 12000
+    },
+    {
+      "action": "wait",
+      "label": "To the middle of this buff",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 6: Fire Power is not up beside Holy Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201092,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 6: Nature Power is not up beside Holy Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201093,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 6: Frost Power is not up beside Holy Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201094,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 6: Shadow Power is not up beside Holy Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201095,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 6: Arcane Power is not up beside Holy Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201096,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Turn 7: Fire Power is up",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201092,
+      "equals": 1,
+      "within_ms": 12000
+    },
+    {
+      "action": "wait",
+      "label": "To the middle of this buff",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 7: Nature Power is not up beside Fire Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201093,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 7: Frost Power is not up beside Fire Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201094,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 7: Shadow Power is not up beside Fire Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201095,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 7: Arcane Power is not up beside Fire Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201096,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING turn 7: Holy Power is not up beside Fire Power",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201097,
+      "equals": 0
+    },
+    {
+      "action": "equip",
+      "label": "Swap the staff into the bag for a dagger",
+      "actor": "p",
+      "item": 2092,
+      "slot": 15
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the staff's equip aura is gone",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201091,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Fire Power with the staff in the bag, right after the swap",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201092,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Nature Power with the staff in the bag, right after the swap",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201093,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Frost Power with the staff in the bag, right after the swap",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201094,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Shadow Power with the staff in the bag, right after the swap",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201095,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Arcane Power with the staff in the bag, right after the swap",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201096,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Holy Power with the staff in the bag, right after the swap",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201097,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Longer than one buff",
+      "ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Fire Power with the staff in the bag, 12 s later",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201092,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Nature Power with the staff in the bag, 12 s later",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201093,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Frost Power with the staff in the bag, 12 s later",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201094,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Shadow Power with the staff in the bag, 12 s later",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201095,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Arcane Power with the staff in the bag, 12 s later",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201096,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Holy Power with the staff in the bag, 12 s later",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 201097,
+      "equals": 0
+    }
+  ]
+}

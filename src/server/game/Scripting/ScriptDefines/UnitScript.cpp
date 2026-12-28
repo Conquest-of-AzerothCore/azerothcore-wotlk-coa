@@ -65,6 +65,13 @@ void ScriptMgr::ModifyMeleeDamageRange(Unit* target, Unit* attacker, float& minD
     CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_MODIFY_MELEE_DAMAGE_RANGE, script->ModifyMeleeDamageRange(target, attacker, minDamage, maxDamage));
 }
 
+void ScriptMgr::ModifySpellBlockChance(Unit const* attacker, Unit const* victim,
+    SpellInfo const* spellInfo, float& blockChance)
+{
+    CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_MODIFY_SPELL_BLOCK_CHANCE,
+        script->ModifySpellBlockChance(attacker, victim, spellInfo, blockChance));
+}
+
 void ScriptMgr::OnUnitUpdateRunSpeed(Unit* unit, int32& mainSpeedMod, float& stackBonus, float& nonStackBonus)
 {
     CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_UPDATE_RUN_SPEED,
@@ -143,6 +150,12 @@ bool ScriptMgr::CanUnitAttack(Unit const* attacker, Unit const* target, SpellInf
 bool ScriptMgr::CanUnitAssist(Unit const* assister, Unit const* target, SpellInfo const* spell)
 {
     CALL_ENABLED_BOOLEAN_HOOKS(UnitScript, UNITHOOK_CAN_UNIT_ASSIST, !script->CanUnitAssist(assister, target, spell));
+}
+
+bool ScriptMgr::CanUnflaggedAreaSpellHitPlayer(Unit const* attacker, Unit const* target, SpellInfo const* spell)
+{
+    CALL_ENABLED_BOOLEAN_HOOKS_WITH_DEFAULT_FALSE(UnitScript, UNITHOOK_CAN_UNFLAGGED_AREA_SPELL_HIT_PLAYER,
+        script->CanUnflaggedAreaSpellHitPlayer(attacker, target, spell));
 }
 
 Unit* ScriptMgr::SpellMagnetTarget(Unit* attacker, Unit* victim, SpellInfo const* spell, bool& ignoreM2Los)

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Witch Doctor: Call of Sseratus summons Serpent Wards and grants True Spirit stacks natively (#2233, #489)",
-  "contract": "#2233: Call of Sseratus 681222 is Effect0 SPELL_EFFECT_APPLY_AURA/SPELL_AURA_PERIODIC_TRIGGER_SPELL (EffectAmplitude 199 ms, AttributesEx5 SPELL_ATTR5_EXTRA_INITIAL_PERIOD, RecoveryTime 40000) triggering 572899, whose spell_script_names binding (spell_ascension_witch_doctor_summon, data/sql/updates/pending_db_world/rev_20260909_00_witch_doctor_completion.sql:162-163) calls AscensionWitchDoctor::Summon(), which spawns 4 NpcMassSerpent (50587, AscensionWitchDoctorSummons.cpp:148: count = 4 + (HasAura(SerpentHandler) ? 2 : 0)) and applies player->ApplySpellMod(spell, SPELLMOD_DURATION, duration) (Summons.cpp:149) -- entirely native cooldown/GCD/periodic-trigger handling plus one already-registered SpellScript. #489: 572899's own DBC data also carries Effect1 SPELL_EFFECT_TRIGGER_SPELL -> 681233 (TrueSpiritReady), but AscensionWitchDoctorCompletion.cpp:220-221 (ApplyContracts, called once at spell load from AscensionClassMechanics.cpp:1074) zeroes that effect (`if (id == CallSseratus && info->Effects[EFFECT_1].TriggerSpell == TrueSpiritReady) info->Effects[EFFECT_1].Effect = 0;`), so the only live grant path is the gated one at Summons.cpp:180-182 (`if ((entry == NpcSerpent || NpcMassSerpent || NpcViper || NpcSpirit) && player->HasAura(TrueSpirit)) Cast(player, player, TrueSpiritReady);`), once per summoned ward. 681233 (StackAmount 5, DurationIndex 1 = 10000 ms, EffectApplyAuraName 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectBasePoints 5 + DieSides 1 = 6% per stack, EffectSpellClassMask[0] 570425344 = 33554432|536870912, SpellFamilyName 19) matches Spirit Glaive 806289 (SpellFamilyFlags[0] 33554432) and Spirit Eclipse 801607 (SpellFamilyFlags[0] 536870912) and nothing else. AuraEffect::CalculateAmount ends with `amount *= GetBase()->GetStackAmount()` (SpellAuraEffects.cpp:654, the same generic mechanism documented in chronomancer-unearthed-power.json's contract), so 4 stacks give a native +24% SPELLMOD_DAMAGE registered through Player::ApplySpellMod/CalculateSpellMod, read here via the spell_modifier metric exactly as bloodmage-atheranns-wickedness.json reads SPELLMOD_DAMAGE percent mods. All numbers (4, 6, 40000, 10000, 6%, 12000 base durations for the sibling scenario) are cited from Spell.dbc/SpellDuration.dbc, not invented. Regression guard for native behaviour; both issues classify works_natively.",
+  "contract": "#2233: Call of Sseratus 681222 is Effect0 SPELL_EFFECT_APPLY_AURA/SPELL_AURA_PERIODIC_TRIGGER_SPELL (EffectAmplitude 199 ms, AttributesEx5 SPELL_ATTR5_EXTRA_INITIAL_PERIOD, RecoveryTime 40000) triggering 572899, whose spell_script_names binding (spell_ascension_witch_doctor_summon, data/sql/updates/pending_db_world/rev_20260909_00_witch_doctor_completion.sql:162-163) calls AscensionWitchDoctor::Summon(), which spawns 5 NpcMassSerpent (50587, AscensionWitchDoctorSummons.cpp: count = 5 + (HasAura(SerpentHandler) ? 2 : 0), matching archived Ascension 2026-08 live logs across 15/15 fights and 2026-12-19 owner ruling) and applies player->ApplySpellMod(spell, SPELLMOD_DURATION, duration) -- entirely native cooldown/GCD/periodic-trigger handling plus one already-registered SpellScript. #489: 572899's own DBC data also carries Effect1 SPELL_EFFECT_TRIGGER_SPELL -> 681233 (TrueSpiritReady), but AscensionWitchDoctorCompletion.cpp (ApplyContracts) zeroes that effect, so the only live grant path is the gated one at Summons.cpp (`if ((entry == NpcSerpent || NpcMassSerpent || NpcViper || NpcSpirit) && player->HasAura(TrueSpirit)) Cast(player, player, TrueSpiritReady);`), once per summoned ward. 681233 (StackAmount 5, DurationIndex 1 = 10000 ms, EffectApplyAuraName 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectBasePoints 5 + DieSides 1 = 6% per stack, EffectSpellClassMask[0] 570425344 = 33554432|536870912, SpellFamilyName 19) matches Spirit Glaive 806289 (SpellFamilyFlags[0] 33554432) and Spirit Eclipse 801607 (SpellFamilyFlags[0] 536870912) and nothing else. AuraEffect::CalculateAmount ends with `amount *= GetBase()->GetStackAmount()`, so 5 stacks give a native +30% SPELLMOD_DAMAGE registered through Player::ApplySpellMod/CalculateSpellMod, read here via the spell_modifier metric exactly as bloodmage-atheranns-wickedness.json reads SPELLMOD_DAMAGE percent mods.",
   "timeout_ms": 90000,
   "players": [
     {
@@ -51,11 +51,11 @@
     },
     {
       "action": "assert",
-      "label": "#2233: Call of Sseratus summons 4 Serpent Wards (base count, Summons.cpp:148)",
+      "label": "#2233: Call of Sseratus summons 5 Serpent Wards (base count, live logs / owner ruling)",
       "actor": "base",
       "metric": "owned_creature_count",
       "entry": 50587,
-      "equals": 4,
+      "equals": 5,
       "within_ms": 2000
     },
     {
@@ -93,11 +93,11 @@
     },
     {
       "action": "assert",
-      "label": "#2233: SerpentHandler adds 2 more Wards (Summons.cpp:148: 4 + 2 = 6)",
+      "label": "#2233: SerpentHandler adds 2 more Wards (5 + 2 = 7)",
       "actor": "handler",
       "metric": "owned_creature_count",
       "entry": 50587,
-      "equals": 6,
+      "equals": 7,
       "within_ms": 2000
     },
     {
@@ -129,16 +129,16 @@
       "actor": "spirit",
       "metric": "owned_creature_count",
       "entry": 50587,
-      "equals": 4,
+      "equals": 5,
       "within_ms": 2000
     },
     {
       "action": "assert",
-      "label": "#489: The True Spirit grants one TrueSpiritReady stack per summoned Ward (Summons.cpp:180-182), 4 wards -> 4 stacks",
+      "label": "#489: The True Spirit grants one TrueSpiritReady stack per summoned Ward, 5 wards -> 5 stacks",
       "actor": "spirit",
       "metric": "aura_stacks",
       "spell": 681233,
-      "equals": 4,
+      "equals": 5,
       "within_ms": 2000
     },
     {
@@ -152,13 +152,13 @@
     },
     {
       "action": "assert",
-      "label": "#489: 4 stacks x 6% ADD_PCT_MODIFIER = +24% Spirit Glaive damage (SPELLMOD_DAMAGE, CalculateAmount multiplies by GetStackAmount())",
+      "label": "#489: 5 stacks x 6% ADD_PCT_MODIFIER = +30% Spirit Glaive damage (SPELLMOD_DAMAGE, CalculateAmount multiplies by GetStackAmount())",
       "actor": "spirit",
       "metric": "spell_modifier",
       "spell": 806289,
       "op": 0,
       "base": 1000,
-      "equals": 1240
+      "equals": 1300
     },
     {
       "action": "assert",
@@ -168,7 +168,7 @@
       "spell": 801607,
       "op": 0,
       "base": 1000,
-      "equals": 1240
+      "equals": 1300
     },
     {
       "action": "assert",

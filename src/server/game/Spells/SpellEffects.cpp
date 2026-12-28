@@ -4325,7 +4325,7 @@ void Spell::EffectSummonPet(SpellEffIndex effIndex)
     }
 
     Pet* OldSummon = owner->GetPet();
-    bool const keepsPetCooldowns = owner->getClass() == CLASS_TINKER;
+    bool const keepsPetCooldowns = owner->getClass() == CLASS_TINKER || owner->getClass() == CLASS_BARBARIAN;
 
     // if pet requested type already exist
     if (OldSummon)
@@ -4892,7 +4892,17 @@ void Spell::EffectInterruptCast(SpellEffIndex effIndex)
         }
     }
     if (interrupted)
+    {
+        for (TargetInfo& target : m_UniqueTargetInfo)
+        {
+            if (target.targetGUID != unitTarget->GetGUID())
+                continue;
+
+            target.interruptedNativeCast = true;
+            break;
+        }
         sScriptMgr->OnSpellSuccessfulInterrupt(this, unitTarget);
+    }
 }
 
 void Spell::EffectSummonObjectWild(SpellEffIndex effIndex)

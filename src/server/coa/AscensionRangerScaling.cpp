@@ -264,31 +264,23 @@ public:
     }
 };
 
-enum class SharpshooterShare : uint8
-{
-    None,
-    Percent,
-    Duration
-};
-
 constexpr uint32 SharpshooterPassive = 582855;
 constexpr uint32 AdvantageQuillsCompanion = 801429;
 constexpr uint32 AdvantageDurationCompanion = 801700;
 constexpr uint32 AdvantageStacks = 804329;
 constexpr uint32 AdvantageFamilyFlags = 2097152;
 
-SharpshooterShare GetSharpshooterShare(uint32 spellId, uint8 index)
+bool IsSharpshooterScaledEffect(uint32 spellId, uint8 index)
 {
     switch (spellId)
     {
         case AdvantageQuillsCompanion:
-            return index == EFFECT_1 ? SharpshooterShare::None : SharpshooterShare::Percent;
+            return index != EFFECT_1;
         case AdvantageDurationCompanion:
-            return index == EFFECT_1 ? SharpshooterShare::Percent : SharpshooterShare::Duration;
         case AdvantageStacks:
-            return index == EFFECT_1 ? SharpshooterShare::Duration : SharpshooterShare::Percent;
+            return true;
         default:
-            return SharpshooterShare::None;
+            return false;
     }
 }
 
@@ -328,8 +320,7 @@ public:
 
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
     {
-        SharpshooterShare const share = GetSharpshooterShare(info->Id, index);
-        if (share == SharpshooterShare::None)
+        if (!IsSharpshooterScaledEffect(info->Id, index))
             return;
         Player const* player = caster ? caster->ToPlayer() : nullptr;
         if (!player || player->getClass() != CLASS_RANGER || !player->HasAura(SharpshooterPassive))
@@ -337,11 +328,7 @@ public:
         SpellInfo const* passive = sSpellMgr->GetSpellInfo(SharpshooterPassive);
         if (!passive)
             return;
-        float const percent = float(passive->Effects[EFFECT_0].CalcValue());
-        if (share == SharpshooterShare::Percent)
-            value += value * percent / 100.0f;
-        else
-            value += percent;
+        value += float(passive->Effects[EFFECT_0].CalcValue());
     }
 };
 

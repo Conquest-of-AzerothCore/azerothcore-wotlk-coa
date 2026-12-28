@@ -216,10 +216,28 @@ std::vector<AscensionCacheRewards::Reward> PickRewards(Player* player, CachePool
         if (AscensionCacheRewards::CanWield(player, sObjectMgr->GetItemTemplate(reward.itemId)))
             usable.push_back(&reward);
     }
-    std::vector<AscensionCacheRewards::Reward const*> preferred = AscensionSpecLoot::PreferSpecialization(player,
-        usable, [](AscensionCacheRewards::Reward const* reward) { return sObjectMgr->GetItemTemplate(reward->itemId); });
-
+    auto templateOf = [](AscensionCacheRewards::Reward const* reward) { return sObjectMgr->GetItemTemplate(reward->itemId); };
     std::vector<AscensionCacheRewards::Reward> picked;
+    if (AscensionSpecLoot::ActiveProfile(player))
+    {
+        std::vector<AscensionCacheRewards::Reward const*> remaining = usable;
+        while (picked.size() < count && !remaining.empty())
+        {
+            std::vector<AscensionCacheRewards::Reward const*> const preferred =
+                AscensionSpecLoot::PreferProfile(player, remaining,
+                    [&templateOf](AscensionCacheRewards::Reward const* reward) { return AscensionSpecLoot::ViewOf(templateOf(reward)); });
+            if (preferred.empty())
+                break;
+            AscensionCacheRewards::Reward const* reward = Acore::Containers::SelectRandomContainerElement(preferred);
+            picked.push_back(*reward);
+            std::erase_if(remaining, [reward](AscensionCacheRewards::Reward const* other) { return other->itemId == reward->itemId; });
+        }
+        if (picked.size() >= count)
+            return picked;
+    }
+
+    std::vector<AscensionCacheRewards::Reward const*> preferred = AscensionSpecLoot::PreferSpecialization(player,
+        usable, templateOf);
     for (std::vector<AscensionCacheRewards::Reward const*>* candidates : { &preferred, &usable })
     {
         Acore::Containers::RandomShuffle(*candidates);

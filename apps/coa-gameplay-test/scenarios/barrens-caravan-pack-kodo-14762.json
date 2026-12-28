@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "name": "A Pack Kodo pulls each Barrens caravan cart (#14762)",
+  "contract": "#14762: rev_20261004_95 gave the Mulgore and Durotar Pack Kodo Caravan Carts a Pack Kodo 9303001 in draft seat 2, but the Barrens carts 9006200, 9006201 and 9006202 still seated the invisible Caravan Harness 9303000, so they rolled without a kodo. Expected: wherever each Barrens cart is on its route, a Pack Kodo is with it and the harness is not.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -3072.0,
+    "y": 78.0,
+    "z": 79.0,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "watcher",
+      "race": 6,
+      "class": 1,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "watcher",
+      "value": 1
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "watcher",
+      "guid": 9006200
+    },
+    {
+      "action": "assert",
+      "label": "Barrens caravan cart 9006200 is beside the watcher",
+      "actor": "watcher",
+      "metric": "nearby_creature_count",
+      "entry": 50470,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a Pack Kodo pulls cart 9006200",
+      "actor": "watcher",
+      "metric": "nearby_creature_count",
+      "entry": 9303001,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the invisible harness of cart 9006200 is gone",
+      "actor": "watcher",
+      "metric": "nearby_creature_count",
+      "entry": 9303000,
+      "equals": 0
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "watcher",
+      "guid": 9006201
+    },
+    {
+      "action": "assert",
+      "label": "Barrens caravan cart 9006201 is beside the watcher",
+      "actor": "watcher",
+      "metric": "nearby_creature_count",
+      "entry": 50470,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a Pack Kodo pulls cart 9006201",
+      "actor": "watcher",
+      "metric": "nearby_creature_count",
+      "entry": 9303001,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the invisible harness of cart 9006201 is gone",
+      "actor": "watcher",
+      "metric": "nearby_creature_count",
+      "entry": 9303000,
+      "equals": 0
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "watcher",
+      "guid": 9006202
+    },
+    {
+      "action": "assert",
+      "label": "Barrens caravan cart 9006202 is beside the watcher",
+      "actor": "watcher",
+      "metric": "nearby_creature_count",
+      "entry": 50470,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a Pack Kodo pulls cart 9006202",
+      "actor": "watcher",
+      "metric": "nearby_creature_count",
+      "entry": 9303001,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the invisible harness of cart 9006202 is gone",
+      "actor": "watcher",
+      "metric": "nearby_creature_count",
+      "entry": 9303000,
+      "equals": 0
+    }
+  ]
+}

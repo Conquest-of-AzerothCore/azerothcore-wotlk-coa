@@ -1,0 +1,1320 @@
+{
+  "schema": 1,
+  "name": "Salt Flat Speedster, complete the race",
+  "contract": "Drive the live circuit. Trigger the actual action bar in response to each upcoming obstacle. A similarly signed-up party member waiting on the line gets no credit.",
+  "timeout_ms": 295000,
+  "location": {
+    "map": 1,
+    "x": -6176.3,
+    "y": -3814.8,
+    "z": -58.7501,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 8,
+      "class": 29,
+      "level": 40,
+      "ascension_client": true
+    },
+    {
+      "id": "w",
+      "race": 2,
+      "level": 35,
+      "class": 12,
+      "ascension_client": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "save_as": "origfaction",
+      "metric": "faction"
+    },
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "group",
+      "actor": "p",
+      "target": "w"
+    },
+    {
+      "actor": "w",
+      "action": "set_phase",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 661105 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 661105
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "metric": "nearby_creature_aura_count",
+      "entry": 611005,
+      "spell": 992674,
+      "equals": 0,
+      "within_ms": 110000,
+      "label": "Wait for any previous reservation before accepting the timed quest"
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 611005
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ready is visible beside the offer",
+      "metric": "gossip_option_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "index": 0,
+      "text": "Ready to burn rubber!"
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 661105 from 611005",
+      "quest": 661105,
+      "entry": 611005
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 661105 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 661105
+    },
+    {
+      "actor": "w",
+      "action": "quest_accept",
+      "entry": 611005,
+      "quest": 661105
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "quest_status",
+      "equals": 3,
+      "label": "The bystander also has an active timed quest",
+      "within_ms": 3000,
+      "quest": 661105
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 611005
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver sees Ready",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Rizz is free before the selection",
+      "metric": "nearby_creature_aura_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 611005,
+      "spell": 992674
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Rizz reserves the track after Ready",
+      "metric": "nearby_creature_aura_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 611005,
+      "spell": 992674
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "nearby_creature_aura_count",
+      "equals": 1,
+      "label": "The other player encounters a busy Rizz",
+      "within_ms": 3000,
+      "entry": 611005,
+      "spell": 992674
+    },
+    {
+      "actor": "w",
+      "action": "gossip_hello",
+      "entry": 611005
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "gossip_options",
+      "equals": 0,
+      "label": "Rizz holds the line for the first driver",
+      "within_ms": 3000
+    },
+    {
+      "actor": "w",
+      "action": "teleport",
+      "map": 1,
+      "x": -6199.975,
+      "y": -3902.295,
+      "z": -60.282,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -6199.975,
+      "y": -3902.295,
+      "z": -60.282,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one car appears under the starting flag",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 610000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The caller owns the visible kart",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 610000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Owner sees a clickable vehicle",
+      "metric": "nearby_creature_sent_spellclick",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 610000
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "nearby_creature_sent_spellclick",
+      "equals": 0,
+      "label": "No click icon for an unrelated passenger",
+      "within_ms": 3000,
+      "entry": 610000
+    },
+    {
+      "actor": "w",
+      "action": "spell_click_nearby",
+      "entry": 610000
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "vehicle_base_entry",
+      "equals": 0,
+      "label": "The group member cannot steal the car",
+      "within_ms": 3000
+    },
+    {
+      "action": "spell_click_nearby",
+      "actor": "p",
+      "entry": 610000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver boards the Vroominator",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver has the vehicle controls",
+      "metric": "charm_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Engine comes on",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 2500,
+      "spell": 992471
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "owned_creature_remaining_ms",
+      "min": 90000,
+      "max": 105000,
+      "entry": 610000,
+      "label": "Kart runs on a separate, finite clock"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The gnome crew stands beside the viewing benches",
+      "metric": "nearby_creature_count",
+      "equals": 2,
+      "within_ms": 2500,
+      "entry": 610201
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The goblin crew watches the gate",
+      "metric": "nearby_creature_count",
+      "equals": 2,
+      "within_ms": 2500,
+      "entry": 610200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 52 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -6148.03,
+      "y": -3903.191,
+      "max": 8,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 52 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast_charm",
+      "actor": "p",
+      "spell": 992668
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver uses Coolant cast accepted",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 300,
+      "spell": 992668
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver uses Coolant",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 992668
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_aura_count",
+      "min": 1,
+      "entry": 765104,
+      "spell": 992025,
+      "label": "Burning lane appears"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Purple blimp at the first lane",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 611007
+    },
+    {
+      "actor": "w",
+      "action": "teleport",
+      "map": 1,
+      "x": -6041.087,
+      "y": -3873.297,
+      "z": -60.329,
+      "o": 0
+    },
+    {
+      "actor": "w",
+      "action": "snapshot",
+      "metric": "health",
+      "save_as": "visitorhp"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 159 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -6045.704,
+      "y": -3875.207,
+      "max": 8,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 159 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast_charm",
+      "actor": "p",
+      "spell": 992669
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper cast accepted",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 300,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 200 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -6008.255,
+      "y": -3858.609,
+      "max": 8,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 200 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast_charm",
+      "actor": "p",
+      "spell": 992668
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver uses Coolant cast accepted",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 300,
+      "spell": 992668
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver uses Coolant",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 992668
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "aura_apply_count",
+      "equals": 0,
+      "label": "The shell shock is vehicle-only",
+      "within_ms": 3000,
+      "spell": 992670
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "aura_apply_count",
+      "equals": 0,
+      "label": "No passenger flame transfer to a player",
+      "within_ms": 3000,
+      "spell": 992026
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "health",
+      "equals": 0,
+      "label": "The bystander takes no bumper damage",
+      "within_ms": 3000,
+      "relative_to": "visitorhp"
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "point_distance_2d",
+      "label": "The bystander is not knocked back",
+      "x": -6041.087,
+      "y": -3873.297,
+      "max": 1
+    },
+    {
+      "actor": "w",
+      "action": "teleport",
+      "map": 1,
+      "x": -6199.975,
+      "y": -3902.295,
+      "z": -60.282,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 200 is short of the finish",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 661105,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 312 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -5908.897,
+      "y": -3807.755,
+      "max": 8,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 312 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast_charm",
+      "actor": "p",
+      "spell": 992669
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper cast accepted",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 300,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 422 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -5803.546,
+      "y": -3782.957,
+      "max": 8,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 422 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast_charm",
+      "actor": "p",
+      "spell": 992668
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver uses Coolant cast accepted",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 300,
+      "spell": 992668
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver uses Coolant",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 992668
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 490 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -5736.299,
+      "y": -3791.565,
+      "max": 8,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 490 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast_charm",
+      "actor": "p",
+      "spell": 992669
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper cast accepted",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 300,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 679 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -5653.428,
+      "y": -3946.717,
+      "max": 14,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 679 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Pickup triggers Blazing Burst",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 850,
+      "spell": 992672
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 674 is short of the finish",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 661105,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 816 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -5647.809,
+      "y": -4082.52,
+      "max": 8,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 816 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast_charm",
+      "actor": "p",
+      "spell": 992669
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper cast accepted",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 300,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 851 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -5658.971,
+      "y": -4114.876,
+      "max": 8,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 851 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast_charm",
+      "actor": "p",
+      "spell": 992668
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver uses Coolant cast accepted",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 300,
+      "spell": 992668
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver uses Coolant",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 992668
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 959 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -5740.837,
+      "y": -4179.084,
+      "max": 8,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 959 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast_charm",
+      "actor": "p",
+      "spell": 992669
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper cast accepted",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 300,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 1094 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -5874.07,
+      "y": -4197.504,
+      "max": 8,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 1094 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast_charm",
+      "actor": "p",
+      "spell": 992669
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper cast accepted",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 300,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 1190 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -5969.956,
+      "y": -4199.58,
+      "max": 8,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 1190 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast_charm",
+      "actor": "p",
+      "spell": 992668
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver uses Coolant cast accepted",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 300,
+      "spell": 992668
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver uses Coolant",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 992668
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 1325 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -6104.336,
+      "y": -4188.482,
+      "max": 8,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 1325 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast_charm",
+      "actor": "p",
+      "spell": 992669
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper cast accepted",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 300,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 1433 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -6211.68,
+      "y": -4196.928,
+      "max": 14,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 1433 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Pickup triggers Blazing Burst",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 850,
+      "spell": 992672
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 1428 is short of the finish",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 661105,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 1662 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -6410.335,
+      "y": -4145.748,
+      "max": 8,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 1662 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast_charm",
+      "actor": "p",
+      "spell": 992669
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper cast accepted",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 300,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 1673 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -6414.462,
+      "y": -4135.56,
+      "max": 8,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 1673 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast_charm",
+      "actor": "p",
+      "spell": 992668
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver uses Coolant cast accepted",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 300,
+      "spell": 992668
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver uses Coolant",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 992668
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 1824 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -6425.792,
+      "y": -3986.817,
+      "max": 8,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 1824 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast_charm",
+      "actor": "p",
+      "spell": 992669
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper cast accepted",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 300,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver raises the bumper",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 992669
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Drive to station 1947 on the real lap",
+      "metric": "point_distance_2d",
+      "x": -6352.366,
+      "y": -3901.456,
+      "max": 14,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 1947 reached in the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Pickup triggers Blazing Burst",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 850,
+      "spell": 992672
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Station 1942 is short of the finish",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 661105,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Finish one uninterrupted lap within the car timeout",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 92000,
+      "quest": 661105
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Finish the Race advances once",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 661105,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Race ends at the gate",
+      "metric": "vehicle_base_entry",
+      "equals": 0,
+      "within_ms": 3500
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "quest_status",
+      "equals": 3,
+      "label": "The nearby member of the same party still needs a lap",
+      "within_ms": 3000,
+      "quest": 661105
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "label": "No credit for waiting on the line",
+      "within_ms": 3000,
+      "quest": 661105,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -6176.3,
+      "y": -3814.8,
+      "z": -58.7501,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 661105 in at 611005",
+      "quest": 661105,
+      "reward": 0,
+      "entry": 611005
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 661105 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 661105
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 661105 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 661105
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 140 of item 375250",
+      "metric": "item_count",
+      "equals": 140,
+      "within_ms": 2500,
+      "item": 375250
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The rider keeps their faction throughout",
+      "metric": "faction",
+      "equals": 0,
+      "within_ms": 2500,
+      "relative_to": "origfaction"
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 611005
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No second run after receiving the reward",
+      "metric": "gossip_options",
+      "equals": 0,
+      "within_ms": 2500
+    }
+  ]
+}

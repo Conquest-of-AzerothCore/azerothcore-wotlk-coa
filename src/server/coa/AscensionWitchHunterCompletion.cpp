@@ -442,17 +442,25 @@ void ApplyContracts(SpellInfo* info)
     for (WitchCoefficient const& coefficient : WitchCoefficients)
         if (coefficient.id == id)
             info->Effects[coefficient.effect].BonusMultiplier = 0.0f;
-    for (uint32 child : {803502, 520271, 704342, 574335, 574337, 681270, 680532, 807262, 567570})
+    for (uint32 child : {803502, 520271, 704342, 574335, 574337, 681270, 680532, 807262, 567570, 562030})
         if (id == child)
             for (SpellEffectInfo& effect : info->Effects)
                 effect.BonusMultiplier = 0.0f;
-    if (id == 574335 || id == 574337 || id == 681270 || id == 680532 || id == 807262 || id == 567570)
+    if (id == 574335 || id == 574337 || id == 681270 || id == 680532 || id == 807262 || id == 562030)
     {
-        if (id != 567570)
+        if (id != 562030)
             info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
         info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
         info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
         info->AttributesCu |= SPELL_ATTR0_CU_IGNORE_ARMOR;
+    }
+    if (id == 562030)
+        if (SpellRangeEntry const* range = sSpellRangeStore.LookupEntry(13))
+            info->RangeEntry = range;
+    if (id == 567570 || id == 562030)
+    {
+        info->Attributes |= SPELL_ATTR0_NO_ACTIVE_DEFENSE;
+        info->AttributesEx7 |= SPELL_ATTR7_NO_ATTACK_MISS;
     }
     if (id == 807198)
         info->Effects[EFFECT_1].Effect = 0;
@@ -647,8 +655,6 @@ class spell_ascension_witch_hunter_copy : public SpellScript
         int32 value = std::max(0, GetSpellValue()->EffectBasePoints[index] + 1);
         if (GetSpellInfo()->Effects[index].Effect == SPELL_EFFECT_HEAL)
             SetHitHeal(value);
-        else if (GetSpellInfo()->Effects[index].Effect == SPELL_EFFECT_SCHOOL_DAMAGE)
-            SetHitDamage(value);
     }
 
     void Register() override

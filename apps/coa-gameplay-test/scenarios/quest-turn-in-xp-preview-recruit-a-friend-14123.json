@@ -3,10 +3,10 @@
   "name": "The quest turn-in window includes the Recruit-A-Friend bonus (#14123)",
   "contract": [
     "A level-20 recruiter requests the reward for scaled Kobold Camp Cleanup at Marshal McBride alone, then recruits a",
-    "level-16 account, groups with it and requests the reward again. Player::GiveXP adds half of the quest XP as the",
-    "Recruit-A-Friend bonus, so the grouped SMSG_QUESTGIVER_OFFER_REWARD must show the solo XP plus half of it (integer",
-    "division) and must equal the native XP delta after CMSG_QUESTGIVER_CHOOSE_REWARD. Without the bonus in the preview,",
-    "the grouped window shows the solo XP. Quest objectives are fixture setup."
+    "level-16 account, groups with it and requests the reward again. With RecruitAFriend.XPBonus 200 Player::GiveXP adds twice",
+    "the base quest XP, so the grouped SMSG_QUESTGIVER_OFFER_REWARD must show 3 times the solo XP. With Aura of Experience",
+    "(818059, +50%) it must show 3.5 times the solo XP and must equal the native XP delta after CMSG_QUESTGIVER_CHOOSE_REWARD.",
+    "Quest objectives and the aura are fixture setup."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -133,9 +133,48 @@
       "quest": 7,
       "relative_to": "solo_xp",
       "ratio_to": "solo_xp",
-      "min": 0.49,
-      "max": 0.5,
-      "label": "The grouped window adds half of the solo XP as the Recruit-A-Friend bonus"
+      "min": 1.98,
+      "max": 2.02,
+      "label": "The grouped window adds twice the solo XP as the Recruit-A-Friend bonus"
+    },
+    {
+      "action": "set_aura",
+      "actor": "hero",
+      "spell": 818059,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 818059,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "actor": "hero",
+      "opcode": 396,
+      "consumed": false,
+      "fields": [
+        {
+          "actor_guid": "giver"
+        },
+        {
+          "u32": 7
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "quest_offer_sent_xp",
+      "quest": 7,
+      "relative_to": "solo_xp",
+      "ratio_to": "solo_xp",
+      "min": 2.48,
+      "max": 2.52,
+      "label": "Aura of Experience adds another half of the solo XP next to the Recruit-A-Friend bonus"
     },
     {
       "action": "snapshot",

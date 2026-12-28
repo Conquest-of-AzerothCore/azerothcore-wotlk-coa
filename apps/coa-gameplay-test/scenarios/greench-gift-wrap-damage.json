@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: a wrapped player takes 5% of max health every second",
+  "contract": "Pitho 12-17: players ignored Gift Wrap (9426007), so while it holds a player they take 5% of their max health as damage every second until the present is broken. The damage follows .greench tune spells like the Greench's other spells.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "p1",
+      "spell": 9426007,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the Gift Wrap damage ticks every 1000 ms",
+      "metric": "aura_amplitude_ms",
+      "spell": 9426007,
+      "effect": 1,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Gift Wrap hurts: a tick lands within a second",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "within_ms": 2000,
+      "spell": 9426007,
+      "periodic": true,
+      "critical": false,
+      "target": "p1"
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: a noncritical tick takes 5% of a 1,000,000-health player",
+      "metric": "spell_damage_max",
+      "min": 49900,
+      "max": 50000,
+      "spell": 9426007,
+      "periodic": true,
+      "critical": false,
+      "target": "p1"
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "snapshot",
+      "actor": "p1",
+      "metric": "spell_damage_count",
+      "save_as": "wrap_ticks",
+      "spell": 9426007,
+      "periodic": true,
+      "critical": false,
+      "target": "p1"
+    },
+    {
+      "action": "wait",
+      "label": "Three and a half seconds of Gift Wrap",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: it keeps ticking: three or four ticks in 3.5 seconds (one more when a world update runs long)",
+      "metric": "spell_damage_count",
+      "relative_to": "wrap_ticks",
+      "min": 3,
+      "max": 4,
+      "spell": 9426007,
+      "periodic": true,
+      "critical": false,
+      "target": "p1"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 60",
+      "restore": ".greench tune spells 100"
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the tick follows the Greench spell damage tuning: at 60% it takes 3%",
+      "metric": "spell_damage_min",
+      "min": 29900,
+      "max": 30000,
+      "within_ms": 2500,
+      "spell": 9426007,
+      "periodic": true,
+      "critical": false,
+      "target": "p1"
+    }
+  ]
+}

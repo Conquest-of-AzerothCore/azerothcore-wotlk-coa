@@ -14,7 +14,8 @@
     "+50%). Expected: the debuff stays through its caster's and another player's damage; when it expires, its",
     "caster's damage to the target while it lasted is released once as 572338 at 20%, or 30% with Frigid Elements;",
     "another player's damage is not stored. Frigid Blast's own hit lands after its triggered debuff; whether that hit",
-    "is stored is not established, so the release is bounded by the melee-only and the melee-plus-blast damage."
+    "is stored is not established, so the release is bounded by the melee-only and the melee-plus-blast damage.",
+    "CoA.MonsterResistance (Enable=1 since #8888) partially resists Frost release 572338 on the level-80 Harvest Golem, so rm carries 823764 (beeg spellpen) to keep the 20%/30% ratio deterministic."
   ],
   "timeout_ms": 150000,
   "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
@@ -29,6 +30,7 @@
   ],
   "steps": [
     {"action": "wait", "label": "Let spawn AI settle", "ms": 3000},
+    {"action": "set_aura", "label": "Neutralize CoA.MonsterResistance", "actor": "rm", "spell": 823764, "stacks": 1},
     {"action": "learn", "actor": "rm", "spell": 197},
     {"action": "learn", "actor": "other", "spell": 197},
     {"action": "add_item", "actor": "rm", "item": 12784},

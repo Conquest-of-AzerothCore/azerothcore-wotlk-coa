@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "name": "Primal Rush does not climb onto another floor where the navmesh is missing (#16095)",
+  "contract": [
+    "Primal Rush 502724 effect 1 is SPELL_EFFECT_CHARGE_DEST to TARGET_DEST_CASTER_FRONT, about 20 yd. In the",
+    "Warsong Gulch Alliance base (map 489) the tunnel ramps are stacked and the spot (1418, 1462, 343.0) has no",
+    "navmesh within 5 yd below the ramp above. Map::CheckCollisionAndGetValidCoords rejects the raycast there",
+    "(PATHFIND_FARFROMPOLY_START), so the destination stays the caster's own position. PointMovementGenerator then",
+    "nudges that destination 0.2 yd forward (client facing workaround) and pathed it: the path search attached the",
+    "start to the ramp poly 6.6 yd above, and a rush facing 3.927 lifted the caster to z 349.6 through the ceiling",
+    "(a floor below would drop it under the map). The nudge is no longer pathed, so the caster stays within 1.5 yd",
+    "of its start z. Control: a rush up the open ramp from (1426, 1462, 337.0) facing east, inside the same",
+    "building, still covers 19 to 21 yd and climbs 4 to 6.5 yd (floor z 336.6 to 342.3). Battleground maps are",
+    "refused by the fixture teleport, so the caster enters with .gm on and .go xyz",
+    "(gm-teleport-into-battleground-map idiom)."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8854,
+    "y": 650,
+    "z": 96.7,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 60,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "command",
+      "actor": "primalist",
+      "command": ".gm on"
+    },
+    {
+      "action": "command",
+      "actor": "primalist",
+      "command": ".go xyz 1450 1470 342.8 489"
+    },
+    {
+      "action": "assert",
+      "label": "Fixture: the Primalist is in Warsong Gulch",
+      "actor": "primalist",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 12000
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 489,
+      "x": 1418,
+      "y": 1462,
+      "z": 343.0,
+      "o": 3.927
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "position_z",
+      "save_as": "ramp_start_z"
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 502724,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The rush under the upper ramp stays on the caster's floor",
+      "actor": "primalist",
+      "metric": "position_z",
+      "relative_to": "ramp_start_z",
+      "min": -1.5,
+      "max": 1.5
+    },
+    {
+      "action": "command",
+      "actor": "primalist",
+      "command": ".cooldown"
+    },
+    {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 489,
+      "x": 1426,
+      "y": 1462,
+      "z": 337.0,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "position_x",
+      "save_as": "open_start_x"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "position_z",
+      "save_as": "open_start_z"
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 502724,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Control: a rush up the open ramp covers the full distance",
+      "actor": "primalist",
+      "metric": "position_x",
+      "relative_to": "open_start_x",
+      "min": 19,
+      "max": 21
+    },
+    {
+      "action": "assert",
+      "label": "Control: a rush up the open ramp climbs it",
+      "actor": "primalist",
+      "metric": "position_z",
+      "relative_to": "open_start_z",
+      "min": 4,
+      "max": 6.5
+    }
+  ]
+}

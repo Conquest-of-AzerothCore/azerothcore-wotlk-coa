@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "name": "Tarren Mill's cook cauldron counts as a Cooking Fire (#16622)",
+  "contract": "Issue #16622: the cauldron behind the Tarren Mill cook Derak Nightfall is a client map doodad with no spell focus, so Roasted Boar Meat 2540 (RequiresSpellFocus 4) was refused there. The stock Cauldron gameobjects (for example 20870, the same Cauldron.mdx) are Cooking Fire focuses with a 10-yard radius. Expected: away from any fire cooking still makes nothing, and at the reporter's position one Chunk of Boar Meat 769 cooks into a Roasted Boar Meat 2681.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": 7.0124,
+    "y": -890.352,
+    "z": 58.2,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 5,
+      "class": 1,
+      "level": 20
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "actor": "p",
+      "skill": 185,
+      "value": 75,
+      "maximum": 75
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 2540
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 769,
+      "count": 2
+    },
+    {
+      "action": "set_phase",
+      "label": "Leave the world phase, so no fire or guard is in range",
+      "actor": "p",
+      "value": 4096
+    },
+    {
+      "action": "teleport",
+      "label": "p moves away from every fire",
+      "actor": "p",
+      "map": 0,
+      "x": -8917.41,
+      "y": -115.853,
+      "z": 82.3711
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Cook Roasted Boar Meat away from any fire",
+      "actor": "p",
+      "spell": 2540
+    },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: away from a fire, cooking makes no Roasted Boar Meat",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 2681,
+      "equals": 0
+    },
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "label": "p returns to the reporter's position beside the cauldron",
+      "actor": "p",
+      "map": 0,
+      "x": 7.0124,
+      "y": -890.352,
+      "z": 58.2
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Cook Roasted Boar Meat at the cauldron",
+      "actor": "p",
+      "spell": 2540
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at the cauldron, Chunk of Boar Meat cooks into Roasted Boar Meat",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 2681,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "one Chunk of Boar Meat was used",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 769,
+      "equals": 1
+    }
+  ]
+}

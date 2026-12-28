@@ -54,6 +54,7 @@ void ApplyAirEngravingDamageCopy(SpellInfo* info)
         return;
 
     info->AscensionInheritsResolvedAmount = true;
+    info->AscensionInheritsPowerScaling = true;
     info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
     info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
     info->AttributesCu |= SPELL_ATTR0_CU_IGNORE_ARMOR;

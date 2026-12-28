@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "name": "Ice Beard's Furled Finger worldforged pickup (#16255)",
+  "contract": "Ice Beard's Furled Finger shows the flat ring display at size 0.25 on the ground instead of an upright necklace, has at least 0.3 yd of clearance, and opens and offers loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -5658.203,
+    "y": -94.848,
+    "z": 420.292,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16255: Ice Beard's Furled Finger is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95515,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16255: Ice Beard's Furled Finger stands at the corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6940517,
+      "spawn_type": "gameobject",
+      "x": -5658.703,
+      "y": -94.848,
+      "z": 419.892,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#16255: Ice Beard's Furled Finger rests on the floor",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940517,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "label": "#16255: Ice Beard's Furled Finger has open space around it",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6940517,
+      "spawn_type": "gameobject",
+      "min": 0.3
+    },
+    {
+      "action": "assert",
+      "label": "#16255: Ice Beard's Furled Finger is drawn at size 0.25",
+      "actor": "p",
+      "metric": "nearby_gameobject_scale",
+      "entry": 95515,
+      "min": 0.24,
+      "max": 0.26
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95515
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16255: Ice Beard's Furled Finger opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16255: Ice Beard's Furled Finger offers loot",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}

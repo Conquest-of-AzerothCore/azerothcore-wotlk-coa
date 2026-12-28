@@ -1201,6 +1201,11 @@ float AuraEffect::CalcPeriodicCritChance(Unit const* caster, Unit const* target)
                     if (GetSpellInfo()->SpellFamilyFlags[0] & 0x100000)
                         critChance = modOwner->SpellDoneCritChance(nullptr, GetSpellInfo(), GetSpellInfo()->GetSchoolMask(), BASE_ATTACK, true);
                     break;
+                case 38:
+                    if (GetSpellInfo()->Id == 653210 || GetSpellInfo()->Id == 520097)
+                        critChance = modOwner->SpellDoneCritChance(nullptr, GetSpellInfo(),
+                            GetSpellInfo()->GetSchoolMask(), BASE_ATTACK, true);
+                    break;
             }
         }
     }
@@ -1314,6 +1319,10 @@ bool AuraEffect::CheckEffectProc(AuraApplication* aurApp, ProcEventInfo& eventIn
     switch (GetAuraType())
     {
         case SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT:
+            // Charred Barrel: the wearer's own damaging auto shots
+            if (GetSpellInfo()->Effects[GetEffIndex()].TriggerSpell == 201122)
+                return eventInfo.GetActor() == aurApp->GetTarget() && eventInfo.GetDamageInfo() &&
+                    eventInfo.GetDamageInfo()->GetDamage();
             if (GetId() == 277785 || GetId() == 280375 || GetId() == 277082 || GetId() == 280220 ||
                 GetId() == 280225 || GetId() == 280365 || GetId() == 281050 || GetId() == 289261 ||
                 GetId() == 707615)
@@ -4929,6 +4938,33 @@ void AuraEffect::HandleAuraModWeaponCritPercent(AuraApplication const* aurApp, u
     target->UpdateAllWeaponDependentCritAuras();
 }
 
+// CoA: creatures keep running hit and spell crit totals, so an effect adds only what it raises the total that
+// Unit::GetTotalAuraModifier gives a player for the same two aura types.
+static int32 GetCappedContribution(Unit const& target, AuraEffect const& effect, AuraType first, AuraType second)
+{
+    std::map<SpellGroup, int32> strongest;
+    auto const addToGroups = [&strongest](AuraEffect const& candidate)
+    {
+        return sSpellMgr->AddSameEffectStackRuleSpellGroups(candidate.GetSpellInfo(), candidate.GetEffIndex(),
+            candidate.GetAuraType(), candidate.GetAmount(), strongest);
+    };
+    auto const sumGroups = [&strongest]
+    {
+        int32 sum = 0;
+        for (auto const& [_, amount] : strongest)
+            sum += amount;
+        return sum;
+    };
+
+    for (AuraType type : { first, second })
+        for (AuraEffect const* other : target.GetAuraEffectsByType(type))
+            if (other != &effect)
+                addToGroups(*other);
+
+    int32 const withoutEffect = sumGroups();
+    return addToGroups(effect) ? sumGroups() - withoutEffect : effect.GetAmount();
+}
+
 void AuraEffect::HandleModHitChance(AuraApplication const* aurApp, uint8 mode, bool apply) const
 {
     if (!(mode & (AURA_EFFECT_HANDLE_CHANGE_AMOUNT_MASK | AURA_EFFECT_HANDLE_STAT)))
@@ -4943,8 +4979,10 @@ void AuraEffect::HandleModHitChance(AuraApplication const* aurApp, uint8 mode, b
     }
     else
     {
-        target->m_modMeleeHitChance += (apply) ? GetAmount() : (-GetAmount());
-        target->m_modRangedHitChance += (apply) ? GetAmount() : (-GetAmount());
+        int32 const amount = GetCappedContribution(*target, *this, SPELL_AURA_MOD_HIT_CHANCE,
+            SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT);
+        target->m_modMeleeHitChance += apply ? amount : -amount;
+        target->m_modRangedHitChance += apply ? amount : -amount;
     }
 }
 
@@ -4980,7 +5018,11 @@ void AuraEffect::HandleModSpellHitChance(AuraApplication const* aurApp, uint8 mo
     if (target->IsPlayer())
         target->ToPlayer()->UpdateSpellHitChances();
     else
-        target->m_modSpellHitChance += (apply) ? GetAmount() : (-GetAmount());
+    {
+        int32 const amount = GetCappedContribution(*target, *this, SPELL_AURA_MOD_SPELL_HIT_CHANCE,
+            SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT);
+        target->m_modSpellHitChance += apply ? amount : -amount;
+    }
 }
 
 void AuraEffect::HandleModSpellCritChance(AuraApplication const* aurApp, uint8 mode, bool apply) const
@@ -4993,7 +5035,11 @@ void AuraEffect::HandleModSpellCritChance(AuraApplication const* aurApp, uint8 m
     if (target->IsPlayer())
         target->ToPlayer()->UpdateAllSpellCritChances();
     else
-        target->m_baseSpellCritChance += (apply) ? GetAmount() : -GetAmount();
+    {
+        int32 const amount = GetCappedContribution(*target, *this, SPELL_AURA_MOD_SPELL_CRIT_CHANCE,
+            SPELL_AURA_MOD_CRIT_PCT);
+        target->m_baseSpellCritChance += apply ? amount : -amount;
+    }
 }
 
 void AuraEffect::HandleModSpellCritChanceShool(AuraApplication const* aurApp, uint8 mode, bool /*apply*/) const
@@ -5020,7 +5066,9 @@ void AuraEffect::HandleAuraModCritPct(AuraApplication const* aurApp, uint8 mode,
 
     if (!target->IsPlayer())
     {
-        target->m_baseSpellCritChance += (apply) ? GetAmount() : -GetAmount();
+        int32 const amount = GetCappedContribution(*target, *this, SPELL_AURA_MOD_SPELL_CRIT_CHANCE,
+            SPELL_AURA_MOD_CRIT_PCT);
+        target->m_baseSpellCritChance += apply ? amount : -amount;
         return;
     }
 
@@ -7299,7 +7347,7 @@ void AuraEffect::HandleAscensionPercentEventProc(AuraApplication* aurApp, ProcEv
 {
     if (GetId() != 277785 && GetId() != 280375 && GetId() != 277082 && GetId() != 280220 &&
         GetId() != 280225 && GetId() != 280365 && GetId() != 281050 && GetId() != 289261 &&
-        GetId() != 707615)
+        GetId() != 707615 && GetSpellInfo()->Effects[GetEffIndex()].TriggerSpell != 201122)
         return;
     Unit* owner = aurApp->GetTarget();
     Unit* target = (GetId() == 280225 || GetId() == 280365 || GetId() == 289261) ? owner :

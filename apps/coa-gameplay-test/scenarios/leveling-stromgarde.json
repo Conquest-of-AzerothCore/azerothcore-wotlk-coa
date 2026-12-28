@@ -1,0 +1,3417 @@
+{
+  "schema": 1,
+  "name": "Stromgarde from Refuge Pointe to Stormwind",
+  "contract": "Follow Nials and Galen, turn in all four opening jobs, find the four voices, fight both spellcasters, deliver the surrender order, interrogate two guards, recover the sword, resist Sybell, walk with Lionel and bring his letter to Varian.",
+  "timeout_ms": 480000,
+  "location": {
+    "map": 0,
+    "x": -1274.69,
+    "y": -2516.63,
+    "z": 21.4792,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 54
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 105000,
+      "value": 105000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255108 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255108
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255084 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255084
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255085 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255085
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255086 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255086
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255087 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255087
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255088 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255088
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255089 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255089
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255090 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255090
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255091 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255091
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255092 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255092
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255093 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255093
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255094 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255094
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255095 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255095
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255096 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255096
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255108 from 2700",
+      "quest": 255108,
+      "entry": 2700
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255108 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255108
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255087 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255087
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1528.2,
+      "y": -1887.99,
+      "z": 70.304,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 2607 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 2607
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255393 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 255393
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255415 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 255415
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255108 in at 2607",
+      "quest": 255108,
+      "reward": 0,
+      "entry": 2607
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255108 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255108
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255087 from 2607",
+      "quest": 255087,
+      "entry": 2607
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255087 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255087
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1565.38,
+      "y": -1909.63,
+      "z": 47.338,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 2782 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 2782
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255396 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 255396
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255084 from 2782",
+      "quest": 255084,
+      "entry": 2782
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255084 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255084
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1596.31,
+      "y": -1636.23,
+      "z": 68.235,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255085 from 255344",
+      "quest": 255085,
+      "entry": 255344
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255085 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255085
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1516.55,
+      "y": -1724.91,
+      "z": 68.518,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255086 from 255381",
+      "quest": 255086,
+      "entry": 255381
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255086 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255086
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1656.47,
+      "y": -1701.05,
+      "z": 74.026,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255382 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255382
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 1843401 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 1843401
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 255382
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Single conversation option from 255382",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255086 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255086
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255382 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 255382
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 1843401 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 1843401
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1516.55,
+      "y": -1724.91,
+      "z": 68.518,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255086 in at 255381",
+      "quest": 255086,
+      "reward": 0,
+      "entry": 255381
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255086 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255086
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255088 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255088
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1737.12,
+      "y": -1635.52,
+      "z": 52.265,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 2569,
+      "kill": true,
+      "radius": 95,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 2570,
+      "kill": true,
+      "radius": 95,
+      "all": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255087 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255087
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1528.2,
+      "y": -1887.99,
+      "z": 70.304,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255087 in at 2607",
+      "quest": 255087,
+      "reward": 0,
+      "entry": 2607
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255087 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255087
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255088 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255088
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 105000,
+      "value": 105000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1730,
+      "y": -1858,
+      "z": 81.87,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "wait",
+      "ms": 4100
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 34709,
+      "stacks": 1
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 2588,
+      "kill": true,
+      "radius": 160,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 24477,
+      "kill": true,
+      "radius": 160,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 2590,
+      "kill": true,
+      "radius": 160,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 2591,
+      "kill": true,
+      "radius": 160,
+      "all": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 34709,
+      "stacks": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1622.866,
+      "y": -1848.31,
+      "z": 81.331,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 255048",
+      "entry": 255048,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 255048
+    },
+    {
+      "action": "wait",
+      "ms": 2200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 255048 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355127
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355127",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355127
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1630.275,
+      "y": -1818.066,
+      "z": 80.342,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 255048",
+      "entry": 255048,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 255048
+    },
+    {
+      "action": "wait",
+      "ms": 2200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 255048 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355127
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 2 of item 355127",
+      "metric": "item_count",
+      "equals": 2,
+      "within_ms": 2500,
+      "item": 355127
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1630.003,
+      "y": -1842.483,
+      "z": 81.308,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 255048",
+      "entry": 255048,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 255048
+    },
+    {
+      "action": "wait",
+      "ms": 2200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 255048 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355127
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 3 of item 355127",
+      "metric": "item_count",
+      "equals": 3,
+      "within_ms": 2500,
+      "item": 355127
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1626.788,
+      "y": -1777.476,
+      "z": 81.483,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 255048",
+      "entry": 255048,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 255048
+    },
+    {
+      "action": "wait",
+      "ms": 2200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 255048 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355127
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 4 of item 355127",
+      "metric": "item_count",
+      "equals": 4,
+      "within_ms": 2500,
+      "item": 355127
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1696.726,
+      "y": -1855.724,
+      "z": 81.235,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 255048",
+      "entry": 255048,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 255048
+    },
+    {
+      "action": "wait",
+      "ms": 2200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 255048 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355127
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 5 of item 355127",
+      "metric": "item_count",
+      "equals": 5,
+      "within_ms": 2500,
+      "item": 355127
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255085 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255085
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1633.461,
+      "y": -1889.534,
+      "z": 84.574,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 255048",
+      "entry": 255048,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 255048
+    },
+    {
+      "action": "wait",
+      "ms": 2200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 255048 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355127
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 6 of item 355127",
+      "metric": "item_count",
+      "equals": 6,
+      "within_ms": 2500,
+      "item": 355127
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255085 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255085
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1596.31,
+      "y": -1636.23,
+      "z": 68.235,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255085 in at 255344",
+      "quest": 255085,
+      "reward": 0,
+      "entry": 255344
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255085 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255085
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355127",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355127
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255088 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255088
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1631.5,
+      "y": -1764.85,
+      "z": 86.252,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 255046",
+      "entry": 255046,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 255046
+    },
+    {
+      "action": "wait",
+      "ms": 2200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 255046 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355124
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355124",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355124
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1697.237,
+      "y": -1923.588,
+      "z": 86.492,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 255047",
+      "entry": 255047,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 255047
+    },
+    {
+      "action": "wait",
+      "ms": 2200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 255047 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355126
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355126",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355126
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255084 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255084
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -733.0,
+      "y": -1902.8,
+      "z": 47.686,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 255380,
+      "radius": 60
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255380,
+      "kill": true,
+      "radius": 28
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "p",
+      "entry": 255380
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355125
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355125",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355125
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255084 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255084
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255088 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255088
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1565.38,
+      "y": -1909.63,
+      "z": 47.338,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255084 in at 2782",
+      "quest": 255084,
+      "reward": 0,
+      "entry": 2782
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255084 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255084
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355124",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355124
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355125",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355125
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355126",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355126
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255088 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255088
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255088 from 2782",
+      "quest": 255088,
+      "entry": 2782
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255088 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255088
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355129",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355129
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 3536,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 3536,
+      "slot": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ordinary headgear leaves the voices undiscovered",
+      "metric": "equipped_item",
+      "equals": 3536,
+      "within_ms": 2500,
+      "slot": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1541.83,
+      "y": -1720.12,
+      "z": 66.745,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255088 objective 0 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4500,
+      "quest": 255088,
+      "index": 0
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 355129,
+      "slot": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The lenses are worn",
+      "metric": "equipped_item",
+      "equals": 355129,
+      "within_ms": 2500,
+      "slot": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The equipped lenses confer true sight",
+      "metric": "aura",
+      "equals": 1,
+      "within_ms": 2500,
+      "spell": 355629
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1541.83,
+      "y": -1720.12,
+      "z": 66.745,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255088 objective 0 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 255088,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1592.28,
+      "y": -1700.27,
+      "z": 67.799,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255088 objective 1 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 255088,
+      "index": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1507.8,
+      "y": -1880.04,
+      "z": 68.647,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255088 objective 2 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 255088,
+      "index": 2
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1584.33,
+      "y": -1804.36,
+      "z": 69.261,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255088 objective 3 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 255088,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255088 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255088
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1528.2,
+      "y": -1887.99,
+      "z": 70.304,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255088 in at 2607",
+      "quest": 255088,
+      "reward": 0,
+      "entry": 2607
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255088 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255088
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355129",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355129
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Returning the lenses ends true sight",
+      "metric": "aura",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 355629
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255089 from 2607",
+      "quest": 255089,
+      "entry": 2607
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255089 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255089
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1631.04,
+      "y": -1808.4,
+      "z": 80.541,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255387 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 255387
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 105000,
+      "value": 105000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1709.64,
+      "y": -1894.11,
+      "z": 80.526,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 764784,
+      "damage_pct": 5
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_go_count",
+      "min": 1,
+      "within_ms": 14000,
+      "entry": 764784,
+      "spell": 355627,
+      "label": "Actor 764784 casts 355627"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 764784,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255089 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255089
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1631.04,
+      "y": -1808.4,
+      "z": 80.541,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255387 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255387
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255089 in at 255387",
+      "quest": 255089,
+      "reward": 0,
+      "entry": 255387
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255089 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255089
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255090 from 255387",
+      "quest": 255090,
+      "entry": 255387
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255090 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255090
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -929.307,
+      "y": -2084.04,
+      "z": 48.359,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 764840,
+      "damage_pct": 5
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_go_count",
+      "min": 1,
+      "within_ms": 14000,
+      "entry": 764840,
+      "spell": 355645,
+      "label": "Actor 764840 casts 355645"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 764840,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255090 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255090
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1529.12,
+      "y": -1885.02,
+      "z": 69.61,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The attack changes the keep",
+      "metric": "aura",
+      "equals": 1,
+      "within_ms": 2500,
+      "spell": 355630
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 2607 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 2607
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255393 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255393
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255415 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255415
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255413 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 255413
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255090 in at 255415",
+      "quest": 255090,
+      "reward": 0,
+      "entry": 255415
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255090 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255090
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355159",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355159
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255091 from 255415",
+      "quest": 255091,
+      "entry": 255415
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255091 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255091
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1521.04,
+      "y": -1727.31,
+      "z": 67.177,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255408 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255408
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 255408
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Single conversation option from 255408",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Recorded reply 58511 exists",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 58511
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255091 objective 0 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 255091,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1608.0,
+      "y": -1712.59,
+      "z": 68.73,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255406 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255406
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 255406
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Single conversation option from 255406",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Recorded reply 58507 exists",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 58507
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255091 objective 1 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 255091,
+      "index": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1596.31,
+      "y": -1636.23,
+      "z": 68.235,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255344 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255344
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 255344
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Single conversation option from 255344",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Recorded reply 58508 exists",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 58508
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255091 objective 2 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 255091,
+      "index": 2
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1640.28,
+      "y": -1660.76,
+      "z": 69.642,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255416 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255416
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 255416
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Single conversation option from 255416",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Recorded reply 58513 exists",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 58513
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255091 objective 3 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 255091,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255091 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255091
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1529.12,
+      "y": -1885.02,
+      "z": 69.61,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255091 in at 255415",
+      "quest": 255091,
+      "reward": 0,
+      "entry": 255415
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255091 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255091
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255092 from 255415",
+      "quest": 255092,
+      "entry": 255415
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255092 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255092
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355132",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355132
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 105000,
+      "value": 105000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1504.72,
+      "y": -3014.73,
+      "z": 12.887,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 2619,
+      "radius": 9
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 2619,
+      "radius": 9,
+      "as": "outlying"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "weapon_skill_for_target",
+      "target": "outlying",
+      "min": 0,
+      "label": "Observe melee skill"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "melee_hit_chance",
+      "min": 0,
+      "label": "Observe ordinary melee accuracy"
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 2619,
+      "radius": 9
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": -2.5
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "target": "outlying",
+      "item": 355132,
+      "spell": 355633
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The healthy guard rejects the mace",
+      "metric": "cast_failure",
+      "equals": 12,
+      "within_ms": 2500,
+      "spell": 355633
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Healthy grunt stays in combat",
+      "metric": "nearby_creature_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 255409
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Healthy grunt stays in combat",
+      "metric": "nearby_creature_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 255410
+    },
+    {
+      "action": "wait",
+      "ms": 5100
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 2619,
+      "damage_pct": 12,
+      "radius": 14
+    },
+    {
+      "action": "set_health",
+      "actor": "outlying",
+      "value": 420
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "outlying",
+      "metric": "health_pct",
+      "min": 1,
+      "max": 34,
+      "within_ms": 800,
+      "label": "Bound outlying grunt is below 35%"
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 2619,
+      "radius": 9
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": -2.5
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "target": "outlying",
+      "item": 355132,
+      "spell": 355633
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Mace works on weakened grunt",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 355633
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Mace cast reached the server",
+      "metric": "spell_go_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "spell": 355633
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Subdual yields prisoner 255409",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "entry": 255409
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255409 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255409
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 255409
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Single conversation option from 255409",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Recorded reply 58515 exists",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 58515
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255092 objective 0 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4500,
+      "quest": 255092,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255092 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255092
+    },
+    {
+      "action": "wait",
+      "ms": 5100
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1576.69,
+      "y": -3064.7,
+      "z": 12.98,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 2619,
+      "radius": 9
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 2619,
+      "radius": 9,
+      "as": "informed"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "weapon_skill_for_target",
+      "target": "informed",
+      "min": 0,
+      "label": "Observe melee skill"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "melee_hit_chance",
+      "min": 0,
+      "label": "Observe ordinary melee accuracy"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 2619,
+      "damage_pct": 12,
+      "radius": 14
+    },
+    {
+      "action": "set_health",
+      "actor": "informed",
+      "value": 420
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "informed",
+      "metric": "health_pct",
+      "min": 1,
+      "max": 34,
+      "within_ms": 800,
+      "label": "Bound informed grunt is below 35%"
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 2619,
+      "radius": 9
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": -2.5
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "target": "informed",
+      "item": 355132,
+      "spell": 355633
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Mace works on weakened grunt",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 355633
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Mace cast reached the server",
+      "metric": "spell_go_count",
+      "equals": 2,
+      "within_ms": 2500,
+      "spell": 355633
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Subdual yields prisoner 255410",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "entry": 255410
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255410 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255410
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 255410
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Single conversation option from 255410",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Recorded reply 58517 exists",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 58517
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255092 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255092
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1529.12,
+      "y": -1885.02,
+      "z": 69.61,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255092 in at 255415",
+      "quest": 255092,
+      "reward": 0,
+      "entry": 255415
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255092 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255092
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355132",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355132
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255093 from 255415",
+      "quest": 255093,
+      "entry": 255415
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255093 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255093
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1528.2,
+      "y": -1887.99,
+      "z": 70.304,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255413 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255413
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255414 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 255414
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255093 in at 255413",
+      "quest": 255093,
+      "reward": 0,
+      "entry": 255413
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255093 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255093
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255094 from 255413",
+      "quest": 255094,
+      "entry": 255413
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255094 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255094
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2277.58,
+      "y": -2503.63,
+      "z": 78.507,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 1843400 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 1843400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255388 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 255388
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255411 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255411
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Zengu brought two bodyguards",
+      "metric": "nearby_creature_count",
+      "equals": 2,
+      "within_ms": 2500,
+      "entry": 255412
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255412,
+      "kill": true,
+      "all": true,
+      "radius": 15
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255411,
+      "kill": true
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "p",
+      "entry": 255411
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355130
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355130",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355130
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255094 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255094
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 1843400 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 1843400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2284.42,
+      "y": -2503.06,
+      "z": 78.507,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255094 in at 1843400",
+      "quest": 255094,
+      "reward": 0,
+      "entry": 1843400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255094 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255094
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355130",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355130
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255095 from 1843400",
+      "quest": 255095,
+      "entry": 1843400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255095 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255095
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355130",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355130
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 1843400 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 1843400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255388 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255388
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 105000,
+      "value": 105000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255388,
+      "damage_pct": 4
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_go_count",
+      "min": 1,
+      "within_ms": 14000,
+      "entry": 255388,
+      "spell": 355650,
+      "label": "Actor 255388 casts 355650"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_go_count",
+      "min": 1,
+      "within_ms": 26000,
+      "entry": 255388,
+      "spell": 355648,
+      "label": "Actor 255388 casts 355648"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The Queen conjures two orbs",
+      "metric": "nearby_creature_count",
+      "equals": 2,
+      "within_ms": 4500,
+      "entry": 255419
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_go_count",
+      "min": 1,
+      "within_ms": 6500,
+      "entry": 255419,
+      "spell": 355646,
+      "label": "Actor 255419 casts 355646"
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 355130,
+      "spell": 355640
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The recovered sword grants Light of Trol'kalar",
+      "metric": "aura",
+      "equals": 1,
+      "within_ms": 3500,
+      "spell": 355641
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255388,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255095 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255095
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1529.12,
+      "y": -1885.02,
+      "z": 69.61,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255095 in at 255415",
+      "quest": 255095,
+      "reward": 2,
+      "entry": 255415
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255095 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255095
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355165",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355165
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355130",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355130
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255415 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 255415
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255413 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 255413
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255414 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255414
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1528.2,
+      "y": -1887.99,
+      "z": 70.304,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255096 from 255414",
+      "quest": 255096,
+      "entry": 255414
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255096 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255096
+    },
+    {
+      "action": "wait",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355134",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255096 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255096
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1528.3,
+      "y": -1878.0,
+      "z": 69.61,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "wait",
+      "ms": 6900
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1528.3,
+      "y": -1860.2,
+      "z": 69.6,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "wait",
+      "ms": 5100
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1537.3,
+      "y": -1852.5,
+      "z": 67.7,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "wait",
+      "ms": 6600
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1549.1,
+      "y": -1864.8,
+      "z": 67.4,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "wait",
+      "ms": 5700
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1549.2,
+      "y": -1880.0,
+      "z": 67.65,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "wait",
+      "ms": 6600
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1549.4,
+      "y": -1897.0,
+      "z": 67.84,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "wait",
+      "ms": 7400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1549.6,
+      "y": -1917.0,
+      "z": 68.47,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "wait",
+      "ms": 6400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1549.6,
+      "y": -1931.0,
+      "z": 62.97,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "wait",
+      "ms": 5100
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1556.0,
+      "y": -1939.3,
+      "z": 57.3,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "wait",
+      "ms": 4700
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1564.3,
+      "y": -1933.0,
+      "z": 51.72,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "wait",
+      "ms": 4800
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1564.3,
+      "y": -1920.0,
+      "z": 47.15,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "wait",
+      "ms": 4500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1564.31,
+      "y": -1909.34,
+      "z": 47.338,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Lionel reaches the crypt with the player",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 22000,
+      "quest": 255096
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355134",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255396 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 255396
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 2782 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 2782
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -8364.71,
+      "y": 230.885,
+      "z": 156.99,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255096 in at 29611",
+      "quest": 255096,
+      "reward": 0,
+      "entry": 29611
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255096 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255096
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355134",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355134
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 12 of item 1397885",
+      "metric": "item_count",
+      "equals": 12,
+      "within_ms": 2500,
+      "item": 1397885
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1528.2,
+      "y": -1887.99,
+      "z": 70.304,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 2607 is visible",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5200,
+      "entry": 2607
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Actor 255393 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 5200,
+      "entry": 255393
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The keep returns to normal",
+      "metric": "aura",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 355630
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255108 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255108
+    }
+  ]
+}

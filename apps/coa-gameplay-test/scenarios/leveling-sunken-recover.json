@@ -1,0 +1,291 @@
+{
+  "schema": 1,
+  "name": "An old map and a lost idol",
+  "contract": "Revisit the trunk on a character who has already finished the map. Recover only one missing idol. Neither a new visitor nor a player who already has the idol can farm it.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -10374.58,
+    "y": 2193.88,
+    "z": 20.27,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 20
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -9780.66,
+      "y": 1818.06,
+      "z": -7.61,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 60000,
+      "maximum": 60000
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p",
+      "entry": 96005
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 157017",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 157017
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 17009
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 17009,
+      "choice": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The player has opened the trunk previously",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 17009
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 157017",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 157017
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 157017
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 157017",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 157017
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p",
+      "entry": 96005
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 157017",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 157017
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 100 of item 375250",
+      "metric": "item_count",
+      "equals": 100,
+      "within_ms": 2500,
+      "item": 375250
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p",
+      "entry": 96005
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 157017",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 157017
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 100 of item 375250",
+      "metric": "item_count",
+      "equals": 100,
+      "within_ms": 2500,
+      "item": 375250
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 390,
+      "consumed": false,
+      "fields": [
+        {
+          "item_guid": 157017
+        },
+        {
+          "u32": 17010
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 92,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 17010
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The named objective reaches the client",
+      "metric": "server_packet_contains",
+      "equals": 1,
+      "within_ms": 2500,
+      "opcode": 93,
+      "row": 17010,
+      "text": "Carved Murloc Idol"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 17010 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 17010
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 393,
+      "consumed": false,
+      "fields": [
+        {
+          "item_guid": 157017
+        },
+        {
+          "u32": 17010
+        },
+        {
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 17010 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 17010
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -4631.46,
+      "y": -1324.08,
+      "z": 503.56,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 17010 in at 2916",
+      "quest": 17010,
+      "reward": 0,
+      "entry": 2916
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 17010 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 17010
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 157017",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 157017
+    }
+  ]
+}

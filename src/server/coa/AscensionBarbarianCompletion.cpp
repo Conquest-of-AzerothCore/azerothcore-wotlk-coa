@@ -2,9 +2,11 @@
 
 #include "AscensionBarbarianCompletion.h"
 #include "AscensionBattlegroundCombat.h"
+#include "CharmInfo.h"
 #include "Creature.h"
 #include "DBCStores.h"
 #include "Item.h"
+#include "ObjectMgr.h"
 #include "Pet.h"
 #include "Player.h"
 #include "Random.h"
@@ -34,6 +36,131 @@ Unit* Ancestor(Player* player)
         pet : nullptr;
 }
 
+namespace
+{
+struct AncestorSyncState final : DataMap::Base
+{
+    float InheritedAttackSpeedPct = 1.0f;
+    float InheritedMeleeHit = 0.0f;
+    float InheritedSpellHit = 0.0f;
+    int32 InheritedBaseSpellCritDelta = 0;
+    uint32 SyncTimerMs = 0;
+    bool CrushingBlowAutocastInitialized = false;
+    bool CreatedFresh = false;
+};
+
+struct BarbarianGrabState final : DataMap::Base
+{
+    ObjectGuid CasterGuid;
+};
+
+constexpr uint32 NPC_HONORED_ANCESTOR = 51265;
+constexpr uint32 SPELL_CRUSHING_BLOW = 800478;
+constexpr uint32 SPELL_GRAB = 800477;
+constexpr uint32 SPELL_CLANLORDS_TOTEM_AURA = 560530;
+constexpr uint32 ANCESTOR_SYNC_INTERVAL_MS = 500;
+
+float AttackTimeModPct(float speed)
+{
+    return (1.0f / speed - 1.0f) * 100.0f;
+}
+
+void SyncAncestorTotem(Player* player, Unit* ancestor)
+{
+    if (!player || player->getClass() != CLASS_BARBARIAN || !ancestor ||
+        ancestor->GetEntry() != NPC_HONORED_ANCESTOR)
+        return;
+    Aura const* ownerAura = player->GetAura(SPELL_CLANLORDS_TOTEM_AURA);
+    AuraEffect const* ownerEffect = ownerAura ? ownerAura->GetEffect(EFFECT_0) : nullptr;
+    if (!ownerAura || !ownerEffect || ownerEffect->GetAmount() <= 0 || !ancestor->IsAlive())
+    {
+        ancestor->RemoveAurasDueToSpell(SPELL_CLANLORDS_TOTEM_AURA);
+        return;
+    }
+    Aura* petAura = ancestor->GetAura(SPELL_CLANLORDS_TOTEM_AURA);
+    if (!petAura)
+        petAura = player->AddAura(SPELL_CLANLORDS_TOTEM_AURA, ancestor);
+    if (!petAura)
+        return;
+    if (petAura->GetMaxDuration() != ownerAura->GetMaxDuration())
+        petAura->SetMaxDuration(ownerAura->GetMaxDuration());
+    if (std::abs(petAura->GetDuration() - ownerAura->GetDuration()) > 600)
+        petAura->SetDuration(ownerAura->GetDuration());
+    if (AuraEffect* petEffect = petAura->GetEffect(EFFECT_0); petEffect &&
+        petEffect->GetAmount() != ownerEffect->GetAmount())
+        petEffect->SetAmount(ownerEffect->GetAmount());
+}
+
+void EnsureCrushingBlowAutocast(Player* player, Pet* pet)
+{
+    if (!player || player->getClass() != CLASS_BARBARIAN || !pet ||
+        pet->GetEntry() != NPC_HONORED_ANCESTOR || pet->isBeingLoaded())
+        return;
+    auto* state = pet->CustomData.GetDefault<AncestorSyncState>("barbarian_ancestor_sync");
+    if (state->CrushingBlowAutocastInitialized)
+        return;
+    auto itr = pet->m_spells.find(SPELL_CRUSHING_BLOW);
+    if (itr == pet->m_spells.end())
+        return;
+    state->CrushingBlowAutocastInitialized = true;
+    if (!state->CreatedFresh && itr->second.state != PETSPELL_NEW)
+        return;
+    if (SpellInfo const* crushingBlow = sSpellMgr->GetSpellInfo(SPELL_CRUSHING_BLOW))
+    {
+        pet->ToggleAutocast(crushingBlow, true);
+        if (CharmInfo* charm = pet->GetCharmInfo())
+            charm->SetSpellAutocast(crushingBlow, true);
+        player->PetSpellInitialize();
+    }
+}
+
+void SyncAncestorStats(Player* player, Guardian* ancestor)
+{
+    if (!player || player->getClass() != CLASS_BARBARIAN || !ancestor || ancestor->GetEntry() != NPC_HONORED_ANCESTOR)
+        return;
+
+    CreatureTemplate const* info = ancestor->GetCreatureTemplate();
+    if (!info)
+        return;
+    CreatureBaseStats const* stats = sObjectMgr->GetCreatureBaseStats(ancestor->GetLevel(), info->unit_class);
+    if (!stats)
+        return;
+
+    float const baseDamage = stats->GenerateBaseDamage(info);
+    float const ownerAp = std::max(0.0f, player->GetTotalAttackPowerValue(BASE_ATTACK));
+    float const ownerAgility = std::max(0.0f, player->GetStat(STAT_AGILITY));
+    ancestor->SetBaseWeaponDamage(BASE_ATTACK, MINDAMAGE, baseDamage);
+    ancestor->SetBaseWeaponDamage(BASE_ATTACK, MAXDAMAGE, baseDamage * 1.5f);
+    ancestor->SetStatFlatModifier(UNIT_MOD_ATTACK_POWER, BASE_VALUE,
+        float(stats->AttackPower) + ownerAp + ownerAgility);
+    ancestor->UpdateAttackPowerAndDamage();
+
+    auto* state = ancestor->CustomData.GetDefault<AncestorSyncState>("barbarian_ancestor_sync");
+    float const meleeHit = std::max(0.0f, player->m_modMeleeHitChance);
+    float const spellHit = std::max(0.0f, player->m_modSpellHitChance);
+    int32 const spellCritDelta = std::max<int32>(0,
+        int32(std::lround(player->GetFloatValue(PLAYER_SPELL_CRIT_PERCENTAGE1 + SPELL_SCHOOL_ARCANE))) - 5);
+    ancestor->m_modMeleeHitChance += meleeHit - state->InheritedMeleeHit;
+    state->InheritedMeleeHit = meleeHit;
+    ancestor->m_modSpellHitChance += spellHit - state->InheritedSpellHit;
+    state->InheritedSpellHit = spellHit;
+    ancestor->m_baseSpellCritChance += spellCritDelta - state->InheritedBaseSpellCritDelta;
+    state->InheritedBaseSpellCritDelta = spellCritDelta;
+
+    float const speed = std::clamp(player->m_modAttackSpeedPct[BASE_ATTACK], 0.1f, 1.0f);
+    if (std::abs(speed - state->InheritedAttackSpeedPct) > 0.0001f)
+    {
+        if (state->InheritedAttackSpeedPct != 1.0f)
+            ancestor->ApplyAttackTimePercentMod(BASE_ATTACK, AttackTimeModPct(state->InheritedAttackSpeedPct), false);
+        if (speed != 1.0f)
+            ancestor->ApplyAttackTimePercentMod(BASE_ATTACK, AttackTimeModPct(speed), true);
+        state->InheritedAttackSpeedPct = speed;
+    }
+
+    SyncAncestorTotem(player, ancestor);
+}
+}
+
 class barbarian_ancestor_appearance : public PetScript
 {
 public:
@@ -42,8 +169,14 @@ public:
     void OnPetAddToWorld(Pet* pet) override
     {
         Player* player = pet ? pet->GetOwner() : nullptr;
-        if (!player || player->getClass() != CLASS_BARBARIAN || pet->GetEntry() != 51265)
+        if (!player || player->getClass() != CLASS_BARBARIAN || pet->GetEntry() != NPC_HONORED_ANCESTOR)
             return;
+
+        auto* state = pet->CustomData.GetDefault<AncestorSyncState>("barbarian_ancestor_sync");
+        if (!state->CrushingBlowAutocastInitialized)
+            state->CreatedFresh = !pet->isBeingLoaded();
+
+        SyncAncestorStats(player, pet);
 
         uint32 const displayId = player->getRace() == RACE_DWARF ? 260901 : 173031;
         CreatureDisplayInfoEntry const* display = sCreatureDisplayInfoStore.LookupEntry(displayId);
@@ -54,6 +187,76 @@ public:
         if (!pet->HasAuraType(SPELL_AURA_TRANSFORM) && !pet->HasAuraType(SPELL_AURA_CLONE_CASTER) &&
             !pet->HasAuraType(SPELL_AURA_MOD_SHAPESHIFT))
             pet->SetDisplayId(display->Displayid, pet->GetObjectScale());
+    }
+};
+
+class barbarian_ancestor_sync : public PlayerScript
+{
+public:
+    barbarian_ancestor_sync() : PlayerScript("barbarian_ancestor_sync",
+        { PLAYERHOOK_ON_AFTER_GUARDIAN_INIT_STATS_FOR_LEVEL, PLAYERHOOK_ON_UPDATE }) { }
+
+    void OnPlayerAfterGuardianInitStatsForLevel(Player* player, Guardian* guardian) override
+    {
+        if (player && player->getClass() == CLASS_BARBARIAN && guardian && guardian->GetEntry() == NPC_HONORED_ANCESTOR)
+        {
+            SyncAncestorStats(player, guardian);
+            guardian->UpdateAllStats();
+        }
+    }
+
+    void OnPlayerUpdate(Player* player, uint32 diff) override
+    {
+        if (!player || player->getClass() != CLASS_BARBARIAN)
+            return;
+        if (Pet* pet = player->GetPet())
+            EnsureCrushingBlowAutocast(player, pet);
+        Guardian* ancestor = player->GetGuardianPet();
+        if (!ancestor || ancestor->GetEntry() != NPC_HONORED_ANCESTOR || !ancestor->IsAlive() || !ancestor->IsInWorld())
+            return;
+        auto* state = ancestor->CustomData.GetDefault<AncestorSyncState>("barbarian_ancestor_sync");
+        if (state->SyncTimerMs > diff)
+        {
+            state->SyncTimerMs -= diff;
+            return;
+        }
+        state->SyncTimerMs = ANCESTOR_SYNC_INTERVAL_MS;
+        SyncAncestorStats(player, ancestor);
+    }
+};
+
+class barbarian_ancestor_totem : public UnitScript
+{
+public:
+    barbarian_ancestor_totem() : UnitScript("barbarian_ancestor_totem", true,
+        { UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE }) { }
+
+    void OnAuraApply(Unit* unit, Aura* aura) override
+    {
+        if (!aura)
+            return;
+        if (aura->GetId() == SPELL_GRAB)
+        {
+            if (Unit* caster = aura->GetCaster(); caster && caster->GetEntry() == NPC_HONORED_ANCESTOR)
+                if (Player* owner = Owner(caster->GetOwner()))
+                    owner->CustomData.GetDefault<BarbarianGrabState>("barbarian_grab_state")->CasterGuid =
+                        caster->GetGUID();
+            return;
+        }
+        if (aura->GetId() != SPELL_CLANLORDS_TOTEM_AURA)
+            return;
+        if (Player* player = Owner(unit))
+            if (Unit* ancestor = Ancestor(player))
+                SyncAncestorTotem(player, ancestor);
+    }
+
+    void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode) override
+    {
+        if (!application || application->GetBase()->GetId() != SPELL_CLANLORDS_TOTEM_AURA)
+            return;
+        if (Player* player = Owner(unit))
+            if (Unit* ancestor = Ancestor(player))
+                ancestor->RemoveAurasDueToSpell(SPELL_CLANLORDS_TOTEM_AURA);
     }
 };
 
@@ -242,7 +445,7 @@ void ApplyContracts(SpellInfo* info)
         if (!info->Effects[EFFECT_1].ChainTarget)
             info->Effects[EFFECT_1].ChainTarget = 1;
     }
-    if (Family(info, 0, 262144))
+    if (Family(info, 0, 262144) || id == 805785 || id == 573226 || id == 573227 || id == 573065)
         info->AttributesEx4 |= SPELL_ATTR4_BOUNCY_CHAIN_MISSILES;
     if (id == 806960)
         if (SpellRangeEntry const* range = sSpellRangeStore.LookupEntry(13))
@@ -257,6 +460,8 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[EFFECT_1].ApplyAuraName == SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN &&
         info->Effects[EFFECT_2].ApplyAuraName == SPELL_AURA_MOD_DAMAGE_PERCENT_DONE)
         info->AttributesEx3 &= ~SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
+    if (id == SPELL_GRAB)
+        info->Effects[EFFECT_2].ApplyAuraName = SPELL_AURA_DUMMY;
     if (FlatAfterWeaponPercent(id))
         info->AscensionFlatAfterWeaponPercent = true;
 }
@@ -392,10 +597,18 @@ public:
 
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
     {
+        if (caster && caster->IsPet() && caster->GetEntry() == NPC_HONORED_ANCESTOR &&
+            info && info->Id == SPELL_CRUSHING_BLOW && !index)
+        {
+            value += caster->GetTotalAttackPowerValue(BASE_ATTACK) * 0.22f;
+            return;
+        }
         Player const* player = caster ? caster->ToPlayer() : nullptr;
         if (!player || player->getClass() != CLASS_BARBARIAN || info->SpellFamilyName != 18)
             return;
         AscensionBattlegroundCombat::StatTermReader const terms(const_cast<Player*>(player), info, index);
+        if (index == EFFECT_1 && (info->Id == 805815 || (info->Id >= 807806 && info->Id <= 807810)))
+            value += terms.AttackPower(BASE_ATTACK) * 0.35f;
         if (!index && Family(info, 1, 262144) && player->HasAura(570242))
             value += terms.Stat(STAT_AGILITY) * 0.2f;
         if (player->HasAura(560446) && ((!index && Family(info, 1, 1048576)) ||
@@ -667,6 +880,9 @@ public:
                 player->CastSpell(player, child, true);
         };
         uint32 id = info->Id;
+        if (id == 804834)
+            if (Pet* pet = player->GetPet())
+                EnsureCrushingBlowAutocast(player, pet);
         if (Family(info, 1, 16777216))
         {
             talent(805812, 570106);
@@ -723,8 +939,27 @@ public:
             return;
         SpellInfo const* info = spell->GetSpellInfo();
         float multiplier = 1.0f;
-        if (Family(info, 1, 2048) && !target->IsControlledByPlayer())
-            multiplier *= 1.0f + spell->GetScriptExtraPowerSpent() / 100.0f;
+        if (Family(info, 1, 2048))
+            multiplier *= 1.0f + spell->GetScriptExtraPowerSpent() *
+                (target->IsControlledByPlayer() ? 0.015f : 0.025f);
+        if (Family(info, 1, 1) || info->Id == 805809 || Family(info, 1, 16777216))
+        {
+            AuraEffect* grab = nullptr;
+            if (auto const* grabState = player->CustomData.Get<BarbarianGrabState>("barbarian_grab_state");
+                grabState && !grabState->CasterGuid.IsEmpty())
+                grab = target->GetAuraEffect(SPELL_GRAB, EFFECT_2, grabState->CasterGuid);
+            if (!grab)
+                if (ObjectGuid const petGuid = player->GetPetGUID(); !petGuid.IsEmpty())
+                    grab = target->GetAuraEffect(SPELL_GRAB, EFFECT_2, petGuid);
+            if (grab && grab->GetAmount() > 0)
+            {
+                AddPct(multiplier, grab->GetAmount());
+                bool const kegPrimarySplash = info->Id == 805809 &&
+                    spell->m_targets.GetUnitTargetGUID() == target->GetGUID();
+                if (!kegPrimarySplash)
+                    grab->SetAmount(0);
+            }
+        }
         if (Family(info, 1, 1048576))
             if (Item* weapon = player->GetWeaponForAttack(BASE_ATTACK, true))
                 multiplier *= weapon->GetTemplate()->Delay / 2700.0f;
@@ -791,6 +1026,8 @@ class spell_ascension_spirit_of_bloodshed_aura : public SpellScript
 void AddAscensionBarbarianCompletionScripts()
 {
     new barbarian_ancestor_appearance();
+    new barbarian_ancestor_sync();
+    new barbarian_ancestor_totem();
     new barbarian_barbaric_rage();
     new barbarian_frozen_tankard();
     new barbarian_senjins_guidance_javelin();

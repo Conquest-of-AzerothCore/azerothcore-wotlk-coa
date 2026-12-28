@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Agonizing Burns and Aspect of Eternity haste Blaze without shortening duration",
+  "contract": [
+    "Agonizing Burns (803452) and Aspect of Eternity (520770) grant SPELL_AURA_PERIODIC_HASTE (316) on Blaze.",
+    "Ascension Live keeps Blaze's full duration while spell haste shortens the tick period, adding extra ticks.",
+    "Unit::HasDurationShorteningPeriodicHaste now exempts 803452 and 520770 alongside Venomancer Weaver Form 804981.",
+    "Two level 60 Pyromancers with 10 stacks of Flamecasting (804301, after learning Invocation of Flames 704809) cast Blaze 572160. Agonizing Burns keeps duration in 17000..18000 ms with faster ticks (1500..2100 ms) and >= 9 ticks; Aspect of Eternity keeps duration in 14000..15000 ms with faster ticks (1500..2100 ms) and >= 8 ticks."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "agonizing",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "eternity",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "agonizing_dummy",
+      "owner": "agonizing",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 5
+    },
+    {
+      "id": "eternity_dummy",
+      "owner": "eternity",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 5
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "agonizing",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "eternity",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "agonizing",
+      "spell": 572160
+    },
+    {
+      "action": "learn",
+      "actor": "agonizing",
+      "spell": 704809
+    },
+    {
+      "action": "learn",
+      "actor": "agonizing",
+      "spell": 803452
+    },
+    {
+      "action": "learn",
+      "actor": "eternity",
+      "spell": 572160
+    },
+    {
+      "action": "learn",
+      "actor": "eternity",
+      "spell": 704809
+    },
+    {
+      "action": "learn",
+      "actor": "eternity",
+      "spell": 520770
+    },
+    {
+      "action": "set_aura",
+      "actor": "agonizing",
+      "spell": 804301,
+      "stacks": 10
+    },
+    {
+      "action": "set_aura",
+      "actor": "eternity",
+      "spell": 804301,
+      "stacks": 10
+    },
+    {
+      "action": "set_aura",
+      "actor": "agonizing",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "eternity",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "cast",
+      "actor": "agonizing",
+      "spell": 572160,
+      "target": "agonizing_dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "eternity",
+      "spell": 572160,
+      "target": "eternity_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "Agonizing Burns Blaze is applied",
+      "actor": "agonizing_dummy",
+      "metric": "aura",
+      "spell": 572160,
+      "caster": "agonizing",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Aspect of Eternity Blaze is applied",
+      "actor": "eternity_dummy",
+      "metric": "aura",
+      "spell": 572160,
+      "caster": "eternity",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Agonizing Burns keeps full 18s duration under Flamecasting haste",
+      "actor": "agonizing_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "agonizing",
+      "min": 17000,
+      "max": 18000
+    },
+    {
+      "action": "assert",
+      "label": "Agonizing Burns hastes Blaze tick period",
+      "actor": "agonizing_dummy",
+      "metric": "aura_amplitude_ms",
+      "spell": 572160,
+      "caster": "agonizing",
+      "min": 1500,
+      "max": 2100
+    },
+    {
+      "action": "assert",
+      "label": "Aspect of Eternity keeps full 15s duration under Flamecasting haste",
+      "actor": "eternity_dummy",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "eternity",
+      "min": 14000,
+      "max": 15000
+    },
+    {
+      "action": "assert",
+      "label": "Aspect of Eternity hastes Blaze tick period",
+      "actor": "eternity_dummy",
+      "metric": "aura_amplitude_ms",
+      "spell": 572160,
+      "caster": "eternity",
+      "min": 1500,
+      "max": 2100
+    },
+    {
+      "action": "wait",
+      "label": "Let full 18s Blaze duration finish",
+      "ms": 18500
+    },
+    {
+      "action": "assert",
+      "label": "Agonizing Burns Blaze delivers extra ticks across full 18s",
+      "actor": "agonizing",
+      "metric": "spell_damage_count",
+      "spell": 572160,
+      "target": "agonizing_dummy",
+      "min": 9
+    },
+    {
+      "action": "assert",
+      "label": "Aspect of Eternity Blaze delivers extra ticks across full 15s",
+      "actor": "eternity",
+      "metric": "spell_damage_count",
+      "spell": 572160,
+      "target": "eternity_dummy",
+      "min": 8
+    }
+  ]
+}

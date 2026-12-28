@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "name": "Bloodforged Heart of Hakkar drops as High-Risk raid loot",
+  "contract": "Requires Bloodforged.Enable = 1. The Bloodforged Heart of Hakkar (120498) is one entry of the Zul'Gurub Bloodforged raid pool. An Epic Hidden Cache (gameobject loot 9672) gives a raid item from High-Risk stage 3 (Zul'Gurub) on, so 10,000 caches hold the heart at stage 3 and none at stage 2.",
+  "players": [
+    {
+      "id": "opener",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "console",
+      "command": "hr stage set 2",
+      "restore": "hr stage clear"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no heart before the Zul'Gurub stage",
+      "actor": "opener",
+      "metric": "gameobject_loot_item_rate",
+      "entry": 9672,
+      "item": 120498,
+      "equals": 0
+    },
+    {
+      "action": "console",
+      "command": "hr stage set 3",
+      "restore": "hr stage clear"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the heart drops from the Zul'Gurub stage",
+      "actor": "opener",
+      "metric": "gameobject_loot_item_rate",
+      "entry": 9672,
+      "item": 120498,
+      "min": 0.05,
+      "max": 5
+    }
+  ]
+}

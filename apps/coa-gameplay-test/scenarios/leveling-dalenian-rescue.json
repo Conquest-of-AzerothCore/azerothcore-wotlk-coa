@@ -1,0 +1,1219 @@
+{
+  "schema": 1,
+  "name": "The missing groundskeeper and Trapped in Darkness",
+  "contract": "A Horde visitor must find the cave, fight through the two galleries and free Dalenian. Follow him to safety and report to Aerithel before receiving Duties credit.",
+  "timeout_ms": 355000,
+  "location": {
+    "map": 1,
+    "x": 4845.28,
+    "y": -6952.55,
+    "z": 105.986,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85007 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85007
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85003,
+      "complete": false
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4845.28,
+      "y": -6952.55,
+      "z": 105.986,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Dalenian is missing from his post",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 916177
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85007 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85007
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85008 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85008
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85013 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85013
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85007 from 10190",
+      "quest": 85007,
+      "gameobject": 10190
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85007 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85007
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85003 objective 1 has 0 credit",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4600,
+      "quest": 85003,
+      "index": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85007 objective 0 has 0 credit",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4600,
+      "quest": 85007,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4892.29,
+      "y": -7005.2,
+      "z": 104.191,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85007 objective 0 has 1 credit",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4600,
+      "quest": 85007,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4900.0,
+      "y": -6984.0,
+      "z": 103.361,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916201,
+      "kill": true,
+      "radius": 13
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4916.0,
+      "y": -6961.0,
+      "z": 105.483,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916202,
+      "kill": true,
+      "radius": 13
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4933.007,
+      "y": -6943.206,
+      "z": 101.262,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916201,
+      "kill": true,
+      "radius": 13
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4934.489,
+      "y": -6918.261,
+      "z": 97.044,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916202,
+      "kill": true,
+      "radius": 13
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4939.489,
+      "y": -6899.261,
+      "z": 97.071,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916202,
+      "kill": true,
+      "radius": 13
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4943.04,
+      "y": -6878.44,
+      "z": 97.223,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916201,
+      "kill": true,
+      "radius": 13
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4965.093,
+      "y": -6873.08,
+      "z": 94.126,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916202,
+      "kill": true,
+      "radius": 13
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4989.0,
+      "y": -6858.0,
+      "z": 87.021,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916201,
+      "kill": true,
+      "radius": 13
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4985.0,
+      "y": -6832.0,
+      "z": 83.124,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916202,
+      "kill": true,
+      "radius": 13
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4964.0,
+      "y": -6847.0,
+      "z": 79.011,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916201,
+      "kill": true,
+      "radius": 13
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4965.435,
+      "y": -6867.481,
+      "z": 78.24,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916202,
+      "kill": true,
+      "radius": 13
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4964.811,
+      "y": -6891.948,
+      "z": 78.117,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916202,
+      "kill": true,
+      "radius": 13
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4958.0,
+      "y": -6919.0,
+      "z": 78.102,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916201,
+      "kill": true,
+      "radius": 13
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4974.0,
+      "y": -6918.0,
+      "z": 81.262,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916202,
+      "kill": true,
+      "radius": 13
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4982.811,
+      "y": -6891.948,
+      "z": 89.812,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916202,
+      "kill": true,
+      "radius": 13
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4997.0,
+      "y": -6907.0,
+      "z": 94.345,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916201,
+      "kill": true,
+      "radius": 13
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85007 objective 1 has 5 credit",
+      "metric": "quest_objective_count",
+      "equals": 5,
+      "within_ms": 4600,
+      "quest": 85007,
+      "index": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85007 objective 3 has 7 credit",
+      "metric": "quest_objective_count",
+      "equals": 7,
+      "within_ms": 4600,
+      "quest": 85007,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85007 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85007
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 5000.55,
+      "y": -6918,
+      "z": 95.058,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Xorthal's shackle holds the captive",
+      "metric": "nearby_creature_aura_count",
+      "equals": 1,
+      "within_ms": 6200,
+      "entry": 916192,
+      "spell": 993749
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916200,
+      "kill": true,
+      "radius": 15
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85007 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85007
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Xorthal's death breaks the shackle",
+      "metric": "nearby_creature_aura_count",
+      "equals": 0,
+      "within_ms": 6200,
+      "entry": 916192,
+      "spell": 993749
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4999.91,
+      "y": -6930.3,
+      "z": 95.219,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 85007 in at 916192",
+      "quest": 85007,
+      "reward": 0,
+      "entry": 916192
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85007 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85007
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85003 objective 1 has 0 credit",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4600,
+      "quest": 85003,
+      "index": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85008 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85008
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 916192,
+      "radius": 5,
+      "as": "dalenian"
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85008 from 916192",
+      "quest": 85008,
+      "entry": 916192
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85008 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85008
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Dalenian is on escort",
+      "metric": "nearby_creature_aura_count",
+      "equals": 1,
+      "within_ms": 6200,
+      "entry": 916192,
+      "spell": 355471
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "One protector joins Dalenian",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916377
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4996.184,
+      "y": -6906.079,
+      "z": 94.293,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 5"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4982,
+      "y": -6897,
+      "z": 88.756,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 12"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4974,
+      "y": -6920,
+      "z": 80.569,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 16"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4957,
+      "y": -6918,
+      "z": 78.228,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 21"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4965,
+      "y": -6896,
+      "z": 78.192,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 25"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4964,
+      "y": -6873,
+      "z": 78.223,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 28"
+    },
+    {
+      "action": "assert",
+      "actor": "dalenian",
+      "metric": "position_z",
+      "min": 75.923,
+      "max": 80.523,
+      "within_ms": 4800,
+      "label": "Dalenian takes the correct gallery at point 28"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4963,
+      "y": -6850,
+      "z": 78.585,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 33"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4983,
+      "y": -6832,
+      "z": 83.186,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 39"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4991,
+      "y": -6847,
+      "z": 85.433,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 43"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4986,
+      "y": -6865,
+      "z": 88.165,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 46"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4965.66,
+      "y": -6872.0,
+      "z": 93.662,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 49"
+    },
+    {
+      "action": "assert",
+      "actor": "dalenian",
+      "metric": "position_z",
+      "min": 91.36200000000001,
+      "max": 95.962,
+      "within_ms": 4800,
+      "label": "Dalenian takes the correct gallery at point 49"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4948,
+      "y": -6875,
+      "z": 97.116,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 53"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4939.15,
+      "y": -6897.525,
+      "z": 96.892,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 58"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4935.675,
+      "y": -6926.442,
+      "z": 97.621,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 64"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4932.316,
+      "y": -6948.263,
+      "z": 102.44,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 69"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4911,
+      "y": -6964,
+      "z": 105.805,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 74"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4901,
+      "y": -6984,
+      "z": 103.486,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 78"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4895.571,
+      "y": -6995.857,
+      "z": 104.196,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "distance_2d",
+      "target": "dalenian",
+      "max": 5,
+      "within_ms": 29500,
+      "label": "Dalenian reaches cave waypoint 82"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4891,
+      "y": -7015,
+      "z": 102.802,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The escort finishes outside the cave",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 26000,
+      "quest": 85008
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85003 objective 1 has 0 credit",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4600,
+      "quest": 85003,
+      "index": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4659.58,
+      "y": -7058.54,
+      "z": 104.301,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "p",
+      "guid": 12840011
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 85008 in at 916188",
+      "quest": 85008,
+      "reward": 0,
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85008 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85008
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 500858",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 500858
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85003 objective 1 has 1 credit",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4600,
+      "quest": 85003,
+      "index": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85013 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85013
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4849.68,
+      "y": -6949.87,
+      "z": 105.986,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The groundskeeper returns to his post",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5400,
+      "entry": 916177
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4659.58,
+      "y": -7058.54,
+      "z": 104.301,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "p",
+      "guid": 12840011
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    }
+  ]
+}

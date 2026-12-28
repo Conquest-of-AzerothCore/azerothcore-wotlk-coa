@@ -35,10 +35,11 @@ class aura_ascension_felsworn_event : public AuraScript
         bool dodge = event.GetHitMask() & PROC_HIT_DODGE;
         bool parry = event.GetHitMask() & PROC_HIT_PARRY;
         if (id == 707902)
-            return outgoing && event.GetActionTarget() == GetTarget() && damage && crit;
+            return outgoing && event.GetActionTarget() == GetTarget() && damage && crit && !Derived(info);
         if (id == 560542)
             return outgoing && damage && melee && Inner(player) && !Derived(info);
-        if (State(player).event)
+        bool const felspill = info && info->Id == 555742 && (id == 681376 || id == 704606 || id == 572889);
+        if (State(player).event && !felspill)
             return false;
         if (id == 804822 || id == 805249 || id == 300476 || id == 805245)
             return !outgoing && event.GetActionTarget() == player &&
@@ -46,7 +47,7 @@ class aura_ascension_felsworn_event : public AuraScript
                                        (player->HasAura(800209) || player->GetAuraOfRankedSpell(705129))
                                  : dodge || (id == 804822 && parry)) &&
                    Chance(player, id);
-        if (!outgoing || !damage || Derived(info))
+        if (!outgoing || !damage || (Derived(info) && !felspill))
             return false;
         switch (id)
         {

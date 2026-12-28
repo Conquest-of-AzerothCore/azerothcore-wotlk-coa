@@ -10,9 +10,13 @@ Local policy for the undisclosed parts:
   30% block value to Pulverize. An absent or broken shield contributes zero.
 - Defense rating adds 50% of the raw rating to Heavy Blow and 20% to Retaliation.
   These are flat additions before normal damage modifiers, independent of the established AP terms.
-- Shield Combat grants AP equal to the raw block rating. Shieldlord's Strength adds 20% Stamina
-  to Heavy Blow and Hammer of the Law, as named by the visible parent.
-- Repeated damage-conversion bleeds carry their unpaid damage into a refreshed full duration.
+- Shield Combat grants AP equal to the raw block rating. Shieldlord's Strength adds 100% Stamina
+  to Heavy Blow, Hammer of Kings and Hammer of the Law (calibrated from live Vanguard logs;
+  [ADR 0013](../adr/conformance/guardian/0013-guardian-live-parity-audit.md)).
+- Repeated damage-conversion bleeds overwrite the tick amount with `floor(damage * percent / 100)`
+  without rolling unpaid ticks forward and set `AscensionInheritsResolvedAmount` and
+  `AscensionInheritsPowerScaling` so damage-taken modifiers, resilience, and PvE/PvP Power are not
+  applied twice ([ADR 0013](../adr/conformance/guardian/0013-guardian-live-parity-audit.md)).
   They never add a second AP/SP bonus or a second physical armor reduction. Absorbs and immunity
   still apply to the new damage. Shield Unit accumulates 5% of damage taken, refreshes its 60-second
   window, and caps at 20% maximum health in AP to bound growth.
@@ -26,8 +30,9 @@ Local policy for the undisclosed parts:
   ([ADR 0012](../adr/conformance/guardian/0012-battle-drums-are-clickable-spellcaster-objects.md)).
   All three new objects must be created before the previous placement is removed. A partial failed placement
   is removed instead.
-- Echoes of War snapshots and consumes its buff at the launch of the next direct damaging cast.
-  All of that cast's targets, including delayed hits, receive their own 15% echo of final damage.
+- Echoes of War snapshots and consumes its buff at the launch of the next direct damaging cast
+  and clears the snapshot on its first valid damaging target hit so AoE casts echo once
+  ([ADR 0013](../adr/conformance/guardian/0013-guardian-live-parity-audit.md)).
   Failed cast validation, healing-only casts and triggered helpers do not spend the buff; a valid
   damaging cast that misses does spend it. The snapshot belongs to the native Spell lifetime.
 - Earthsplitter's authored three-stack cap is meaningful: consecutive Broad Sweeps maintain and

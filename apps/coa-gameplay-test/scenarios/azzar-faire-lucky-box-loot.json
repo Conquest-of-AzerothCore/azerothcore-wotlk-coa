@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "name": "Azzar Faire Lucky Box gives one of its 74 box-only rewards",
+  "contract": [
+    "Azzar Faire Lucky Box (559842) holds the 74 items whose VanityCollection.dbc source reads only \"Has a chance to drop from Azzar Faire Lucky Box\". Opening one gives exactly one of them, each equally likely, and the box is used up.",
+    "Shattered Wiltedsong Bottle (558550) is one of those rewards, so Glinkora (371951) no longer sells it; her drinks stay on sale."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "visitor",
+      "race": 1,
+      "class": 1,
+      "level": 20
+    }
+  ],
+  "creatures": [
+    {
+      "id": "glinkora",
+      "owner": "visitor",
+      "entry": 371951,
+      "faction": 35,
+      "level": 70,
+      "distance": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Glinkora for her goods",
+      "actor": "visitor",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "glinkora"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "Glinkora opens her goods",
+      "actor": "visitor",
+      "metric": "vendor_list_packets",
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Azzar Faire Soda is still on sale",
+      "actor": "visitor",
+      "metric": "vendor_extended_cost",
+      "item": 559385,
+      "equals": 54013
+    },
+    {
+      "action": "assert",
+      "label": "Shattered Wiltedsong Bottle is no longer sold",
+      "actor": "visitor",
+      "metric": "vendor_price",
+      "item": 558550,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Every box roll is one of the box-only rewards",
+      "actor": "visitor",
+      "metric": "item_loot_item_rate",
+      "entry": 559842,
+      "items": [
+        558550,
+        558801,
+        558802,
+        558803,
+        558804,
+        558805,
+        558806,
+        559420,
+        559438,
+        559688,
+        559689,
+        559690,
+        559691,
+        559692,
+        559694,
+        559695,
+        559696,
+        559698,
+        559699,
+        559701,
+        559702,
+        559703,
+        559704,
+        559705,
+        559707,
+        559708,
+        559709,
+        559710,
+        559711,
+        559713,
+        559714,
+        559715,
+        559716,
+        559717,
+        559719,
+        559720,
+        559721,
+        559722,
+        559723,
+        559725,
+        559726,
+        559727,
+        559728,
+        559729,
+        559731,
+        559732,
+        559733,
+        559734,
+        559735,
+        559737,
+        559738,
+        559739,
+        559740,
+        559741,
+        559743,
+        559744,
+        559746,
+        559748,
+        559749,
+        559750,
+        559751,
+        559752,
+        559753,
+        559754,
+        559756,
+        559757,
+        559758,
+        559759,
+        559760,
+        559762,
+        559763,
+        559764,
+        559765,
+        559766
+      ],
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "Turbo Racer \"Time Is Gold\" drops at about 1 in 74",
+      "actor": "visitor",
+      "metric": "item_loot_item_rate",
+      "entry": 559842,
+      "item": 559420,
+      "min": 0.9,
+      "max": 1.9
+    },
+    {
+      "action": "assert",
+      "label": "Shattered Wiltedsong Bottle drops at about 1 in 74",
+      "actor": "visitor",
+      "metric": "item_loot_item_rate",
+      "entry": 559842,
+      "item": 558550,
+      "min": 0.9,
+      "max": 1.9
+    },
+    {
+      "action": "add_item",
+      "actor": "visitor",
+      "item": 559842,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "actor": "visitor",
+      "item": 559842
+    },
+    {
+      "action": "assert",
+      "label": "The box shows one reward",
+      "actor": "visitor",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "collect_loot",
+      "actor": "visitor"
+    },
+    {
+      "action": "assert",
+      "label": "The reward reaches the bags",
+      "actor": "visitor",
+      "metric": "loot_received",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The box is used up",
+      "actor": "visitor",
+      "metric": "item_count",
+      "item": 559842,
+      "equals": 0,
+      "within_ms": 2000
+    }
+  ]
+}

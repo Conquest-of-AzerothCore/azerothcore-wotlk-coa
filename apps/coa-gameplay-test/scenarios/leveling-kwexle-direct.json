@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "name": "Parts and Payback can be taken directly",
+  "contract": "An Alliance visitor can go straight to the lake. Taking the job retires the Booty Bay breadcrumb.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -11872.1,
+    "y": -309.05,
+    "z": 11.61,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 36
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254048 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254048
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254049 from 65315",
+      "quest": 254049,
+      "entry": 65315
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254049 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254049
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254048 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254048
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254050 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254050
+    }
+  ]
+}

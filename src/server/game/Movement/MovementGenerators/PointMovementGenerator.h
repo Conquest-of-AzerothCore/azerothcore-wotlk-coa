@@ -68,6 +68,7 @@ private:
     std::optional<AnimTier> _animTier;
     bool _stalled{};
     bool _hasBeenStalled{};
+    bool _nudged{};
     std::optional<int32> _pauseTime;
 };
 

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "name": "Shadewell murlocs in Northshire no longer drop Captain Sanders' Treasure Map (#16331)",
+  "contract": [
+    "Report #16331: a level 6 character killing Shadewell Murlocs and Oracles in Northshire Valley looted Captain Sanders' Treasure Map 1357, which starts the Westfall quest Captain Sanders' Hidden Treasure 136 (level 16, minimum level 10).",
+    "In the stock world database only Westfall murlocs (126, 127, 171, 391, 456, 458, 513, 515, 517, 519, 520) carry the map at 1%. The Northshire revamp copied that Westfall loot list onto Shadewell Murloc 161716 and Shadewell Murloc Oracle 161717, map included.",
+    "Expected: neither Shadewell loot template holds the map, while the Westfall Murloc Coastrunner 126 still does.",
+    "Each template is filled 100000 times for a level 6 player without quest 136. Before the change the Shadewell rate is about 1% (about 1000 maps, 0 cannot pass by chance); the control at 1% has a standard deviation of about 0.03 percentage points, so its 0.2% floor is far below any plausible sample."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    { "id": "hero", "race": 1, "class": 1, "level": 6 }
+  ],
+  "steps": [
+    {
+      "action": "assert", "label": "SETUP: the hero has not taken Captain Sanders' Hidden Treasure", "actor": "hero",
+      "metric": "quest_status", "quest": 136, "equals": 0
+    },
+    {
+      "action": "assert", "label": "CONTROL: the Westfall Murloc Coastrunner still drops the map", "actor": "hero",
+      "metric": "creature_loot_item_rate", "entry": 126, "item": 1357, "rolls": 100000, "min": 0.2
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: a Shadewell Murloc never drops the map", "actor": "hero",
+      "metric": "creature_loot_item_rate", "entry": 161716, "item": 1357, "rolls": 100000, "equals": 0
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: a Shadewell Murloc Oracle never drops the map", "actor": "hero",
+      "metric": "creature_loot_item_rate", "entry": 161717, "item": 1357, "rolls": 100000, "equals": 0
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "name": "Azuregos: a member who accepts the instance lock warning gets the save",
+  "contract": [
+    "A group member who enters the saved world boss instance of the leader and accepts the lock warning gets the save",
+    "and stays in the instance."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 1,
+    "x": 2600.0,
+    "y": -5990.0,
+    "z": 104.0
+  },
+  "players": [
+    {
+      "id": "raider",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "mate1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "raider",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate1",
+      "label": "The raider leads a raid group",
+      "loot_method": 0
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "label": "SETUP: the realm is at the Mythic Dungeons release stage",
+      "command": "raidphase set 2",
+      "restore": "raidphase clear"
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "raider",
+      "entry": 280139,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "raider",
+      "entry": 280139
+    },
+    {
+      "action": "gossip_select",
+      "actor": "raider",
+      "option": 0,
+      "label": "Challenge Azuregos"
+    },
+    {
+      "action": "assert",
+      "label": "The leader enters his map",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 881,
+      "within_ms": 8000
+    },
+    {
+      "action": "teleport_to_spawn",
+      "label": "raider walks up to where Azuregos stands",
+      "actor": "raider",
+      "guid": 9780912
+    },
+    {
+      "action": "assert",
+      "label": "Azuregos stands in his map",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 881,
+      "within_ms": 5000
+    },
+    {
+      "action": "summon",
+      "label": "Azuregos in the test's phase",
+      "actor": "raider",
+      "entry": 64601,
+      "as": "azuregos",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "His health is one player's worth for a lone player",
+      "actor": "raider",
+      "metric": "nearby_creature_max_health",
+      "entry": 64601,
+      "equals": 1615022,
+      "within_ms": 3000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 64601,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "The leader has the permanent bind",
+      "actor": "raider",
+      "metric": "permanent_instance_bind",
+      "id": 881,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "The mate is still in Azshara",
+      "actor": "mate1",
+      "metric": "map_id",
+      "equals": 1
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "mate1",
+      "entry": 280139,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "mate1",
+      "entry": 280139
+    },
+    {
+      "action": "gossip_select",
+      "actor": "mate1",
+      "option": 0,
+      "label": "Challenge Azuregos"
+    },
+    {
+      "action": "assert",
+      "label": "The mate is taken into the leader's saved instance",
+      "actor": "mate1",
+      "metric": "map_id",
+      "equals": 881,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Entering does not give the mate the save",
+      "actor": "mate1",
+      "metric": "permanent_instance_bind",
+      "id": 881,
+      "equals": 0
+    },
+    {
+      "action": "instance_lock_response",
+      "actor": "mate1",
+      "accept": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: accepting gives the mate the save",
+      "actor": "mate1",
+      "metric": "permanent_instance_bind",
+      "id": 881,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the mate stays in the instance",
+      "actor": "mate1",
+      "metric": "map_id",
+      "equals": 881
+    },
+    {
+      "action": "console",
+      "label": "CLEANUP: the release stage returns to the configured one",
+      "command": "raidphase clear"
+    }
+  ]
+}

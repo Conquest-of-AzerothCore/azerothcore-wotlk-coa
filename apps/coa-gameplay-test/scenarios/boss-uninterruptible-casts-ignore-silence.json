@@ -1,0 +1,294 @@
+{
+  "schema": 1,
+  "name": "Boss casts without interrupt flags ignore silences",
+  "contract": "Boss casts that no kick can interrupt (no interrupt flag) but that carry the silence prevention type showed an interruptible cast bar and were still cut by silences. Expected: silences no longer interrupt them, while kickable casts such as Pyroblast still get interrupted. A scriptless Darnassus trainer casts them because, unlike most bosses, it is not immune to silence and has no AI casts of its own.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 10,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "p2",
+      "race": 10,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "p3",
+      "race": 10,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "entry": 4090,
+      "as": "b17366",
+      "distance": 3
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "b17366",
+      "spell": 17366,
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the cast starts",
+      "actor": "b17366",
+      "metric": "creature_cast_result",
+      "spell": 17366,
+      "equals": 255,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the caster is casting Fire Nova (17366)",
+      "actor": "b17366",
+      "metric": "casting",
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p1",
+      "target": "b17366",
+      "caster": "p1",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Silence lands on the caster",
+      "actor": "b17366",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the silence does not interrupt Fire Nova (17366)",
+      "actor": "b17366",
+      "metric": "casting",
+      "equals": 1
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p1",
+      "entry": 4090,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: this round's caster is gone",
+      "actor": "b17366",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "summon",
+      "actor": "p2",
+      "entry": 4090,
+      "as": "b2102830",
+      "distance": 3
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "b2102830",
+      "spell": 2102830,
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the cast starts",
+      "actor": "b2102830",
+      "metric": "creature_cast_result",
+      "spell": 2102830,
+      "equals": 255,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the caster is casting Fire Nova (2102830)",
+      "actor": "b2102830",
+      "metric": "casting",
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p2",
+      "target": "b2102830",
+      "caster": "p2",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Silence lands on the caster",
+      "actor": "b2102830",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the silence does not interrupt Fire Nova (2102830)",
+      "actor": "b2102830",
+      "metric": "casting",
+      "equals": 1
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p2",
+      "entry": 4090,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: this round's caster is gone",
+      "actor": "b2102830",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "p3",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "summon",
+      "actor": "p3",
+      "entry": 4090,
+      "as": "b17274",
+      "distance": 3
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "b17274",
+      "spell": 17274,
+      "triggered": false,
+      "target": "p3"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the cast starts",
+      "actor": "b17274",
+      "metric": "creature_cast_result",
+      "spell": 17274,
+      "equals": 255,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the caster is casting Pyroblast (17274)",
+      "actor": "b17274",
+      "metric": "casting",
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p3",
+      "target": "b17274",
+      "caster": "p3",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Silence lands on the caster",
+      "actor": "b17274",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the silence still interrupts the kickable Pyroblast (17274)",
+      "actor": "b17274",
+      "metric": "casting",
+      "equals": 0
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p3",
+      "entry": 4090,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: this round's caster is gone",
+      "actor": "b17274",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    }
+  ]
+}

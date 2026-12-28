@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "name": "Primalist Boulder Dash (500693) caps AoE damage at 6 targets",
+  "contract": "Verifies Primalist ADR 0031 for Boulder Dash (500692 -> 500693): per Ascension live, Boulder Dash scales damage by 6/N above 6 targets, compensating for AzerothCore's built-in 10-target cap in Spell.cpp:8826 when m_UniqueTargetInfo.size() > 10. With 1 target vs 12 targets (m_UniqueTargetInfo.size() == 13), each hit on the 12-target pack deals 0.5x the single-target hit.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "b1",
+      "race": 1,
+      "class": 31,
+      "level": 80,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "b12",
+      "race": 1,
+      "class": 31,
+      "level": 80,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    { "id": "c1_0", "owner": "b1", "entry": 28168, "level": 80, "health": 1000000, "dx": 2.0, "dy": 0.0, "stationary": true },
+    { "id": "c12_0", "owner": "b12", "entry": 28168, "level": 80, "health": 1000000, "dx": 2.0, "dy": 13.5, "stationary": true },
+    { "id": "c12_1", "owner": "b12", "entry": 28168, "level": 80, "health": 1000000, "dx": 2.0, "dy": 14.5, "stationary": true },
+    { "id": "c12_2", "owner": "b12", "entry": 28168, "level": 80, "health": 1000000, "dx": 2.0, "dy": 15.5, "stationary": true },
+    { "id": "c12_3", "owner": "b12", "entry": 28168, "level": 80, "health": 1000000, "dx": 2.0, "dy": 16.5, "stationary": true },
+    { "id": "c12_4", "owner": "b12", "entry": 28168, "level": 80, "health": 1000000, "dx": 1.0, "dy": 13.5, "stationary": true },
+    { "id": "c12_5", "owner": "b12", "entry": 28168, "level": 80, "health": 1000000, "dx": 1.0, "dy": 14.5, "stationary": true },
+    { "id": "c12_6", "owner": "b12", "entry": 28168, "level": 80, "health": 1000000, "dx": 1.0, "dy": 15.5, "stationary": true },
+    { "id": "c12_7", "owner": "b12", "entry": 28168, "level": 80, "health": 1000000, "dx": 1.0, "dy": 16.5, "stationary": true },
+    { "id": "c12_8", "owner": "b12", "entry": 28168, "level": 80, "health": 1000000, "dx": 0.5, "dy": 14.0, "stationary": true },
+    { "id": "c12_9", "owner": "b12", "entry": 28168, "level": 80, "health": 1000000, "dx": 0.5, "dy": 15.0, "stationary": true },
+    { "id": "c12_10", "owner": "b12", "entry": 28168, "level": 80, "health": 1000000, "dx": 0.5, "dy": 16.0, "stationary": true },
+    { "id": "c12_11", "owner": "b12", "entry": 28168, "level": 80, "health": 1000000, "dx": 1.5, "dy": 15.0, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 2000 },
+    { "action": "teleport", "actor": "b12", "map": 0, "x": -9617.06, "y": -273.949, "z": 57.3053, "o": 0 },
+    { "action": "learn", "actor": "b1", "spell": 500692 },
+    { "action": "learn", "actor": "b12", "spell": 500692 },
+    { "action": "set_aura", "actor": "b1", "spell": 18787, "stacks": 1 },
+    { "action": "set_aura", "actor": "b12", "spell": 18787, "stacks": 1 },
+    { "action": "set_aura", "actor": "b1", "target": "c1_0", "spell": 33143, "stacks": 1 },
+    { "action": "set_aura", "actor": "b12", "target": "c12_0", "spell": 33143, "stacks": 1 },
+    { "action": "set_power", "actor": "b1", "power": 0, "value": 5000 },
+    { "action": "set_power", "actor": "b12", "power": 0, "value": 5000 },
+    { "action": "snapshot", "actor": "b1", "metric": "spell_damage_total", "spell": 500693, "target": "c1_0", "save_as": "cap1_before" },
+    { "action": "snapshot", "actor": "b12", "metric": "spell_damage_total", "spell": 500693, "target": "c12_0", "save_as": "cap12_before" },
+    { "action": "snapshot", "actor": "b1", "metric": "spell_damage_count", "spell": 500693, "save_as": "cnt1_before" },
+    { "action": "snapshot", "actor": "b12", "metric": "spell_damage_count", "spell": 500693, "save_as": "cnt12_before" },
+    { "action": "cast", "actor": "b1", "spell": 500692 },
+    { "action": "cast", "actor": "b12", "spell": 500692 },
+    { "action": "wait", "ms": 250 },
+    { "action": "assert", "actor": "b1", "metric": "spell_damage_count", "spell": 500693, "relative_to": "cnt1_before", "equals": 1 },
+    { "action": "assert", "actor": "b12", "metric": "spell_damage_count", "spell": 500693, "relative_to": "cnt12_before", "equals": 12 },
+    { "action": "snapshot", "actor": "b1", "metric": "spell_damage_total", "spell": 500693, "target": "c1_0", "relative_to": "cap1_before", "save_as": "dmg1" },
+    { "action": "assert", "label": "Boulder Dash caps at 6 targets (0.5x per hit at 12 targets)", "actor": "b12", "metric": "spell_damage_total", "spell": 500693, "target": "c12_0", "relative_to": "cap12_before", "ratio_to": "dmg1", "min": 0.47, "max": 0.53 }
+  ]
+}

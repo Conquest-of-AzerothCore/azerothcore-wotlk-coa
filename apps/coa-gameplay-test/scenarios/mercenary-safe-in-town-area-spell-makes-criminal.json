@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "name": "Mercenary: a safe Mercenary's area spell hits a flagged player and makes it a Criminal",
+  "contract": [
+    "The PR author's ruling (2026-12-21) that an unflagged War Mode or High-Risk player's area spells hit PvP",
+    "flagged players also covers a Mercenary for Hire! 9930874 whose flag Entering Town 999119 removed. Its",
+    "single-target attacks already reached a flagged player of its own faction and made it a Criminal",
+    "(mercenary-safe-in-town-attacks-flagged-player), and an area spell must do the same. Three War Mode Humans",
+    "level 60: a Mercenary Mage and a bystander wait in Sentinel Hill until both are unflagged, then a third",
+    "arrives flagged. Arcane Explosion 1449 must hit the arrival once, flag the Mercenary and give it Criminal:",
+    "Blood On Your Hands 9930873, and must not hit the unflagged bystander. The Mage has capped spell hit."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -10235.2,
+    "y": 1222.47,
+    "z": 43.6252,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "mercenary",
+      "race": 1,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "arrival",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "bystander",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "arrival",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "arrival",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "arrival",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "bystander",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "bystander",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "bystander",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "actor": "mercenary",
+      "spell": 9930874
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mage takes up Mercenary for Hire! in open Westfall",
+      "actor": "mercenary",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 9930874,
+      "within_ms": 15000
+    },
+    {
+      "action": "learn",
+      "actor": "mercenary",
+      "spell": 1449
+    },
+    {
+      "action": "teleport",
+      "label": "The Mercenary and a bystander walk into Sentinel Hill",
+      "actor": "mercenary",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "bystander",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let both Entering Town debuffs run out",
+      "ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mercenary is unflagged",
+      "actor": "mercenary",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: so is the bystander",
+      "actor": "bystander",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "label": "A flagged War Mode Human arrives",
+      "actor": "arrival",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the arrival's Entering Town runs",
+      "actor": "arrival",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and the arrival is flagged",
+      "actor": "arrival",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mercenary is still unflagged",
+      "actor": "mercenary",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and not a Criminal",
+      "actor": "mercenary",
+      "metric": "aura",
+      "equals": 0,
+      "spell": 9930873
+    },
+    {
+      "action": "set_power",
+      "actor": "mercenary",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "The unflagged Mercenary casts Arcane Explosion",
+      "actor": "mercenary",
+      "spell": 1449
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: it hits the flagged arrival",
+      "actor": "mercenary",
+      "metric": "spell_damage_count",
+      "equals": 1,
+      "spell": 1449,
+      "target": "arrival",
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The hit flags the Mercenary",
+      "actor": "mercenary",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "and makes it a Criminal",
+      "actor": "mercenary",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 9930873,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: it does not hit the unflagged bystander",
+      "actor": "mercenary",
+      "metric": "spell_damage_count",
+      "equals": 0,
+      "spell": 1449,
+      "target": "bystander"
+    }
+  ]
+}

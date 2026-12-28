@@ -23,14 +23,15 @@ from coverage import (BEHAVIOUR, BY_METRIC, CONSUMED, CONTRAST_PROOF, COVERAGE_F
                       KIND_ROW_OVERRIDES, EvidenceError, acting, kind_row_overrides,
                       clause_coverage, clause_coverage_lines, coverage, TOOL_GAP, TOOL_GAP_ACCEPTED, TOOL_GAP_PENDING,
                       NO_BEHAVIOUR_ROUTE, NO_ROUTE_NOT_DATA, NO_ROUTE_PENDING, NO_ROUTE_TERMINAL,
-                      fragment_entries, load_clauses, metric_evidence, read_fragment, require_claims, states_value,
-                      write_coverage, write_fragment)
+                      fragment_entries, load_clauses, metric_evidence, read_fragment, require_claims,
+                      require_text_sources, states_value, write_coverage, write_fragment)
 from expiry import BEHAVIOUR_EXPIRY
 from profile import (CLASSES_DIR, DBC_DIR, DbcSetMismatch, class_file_paths, ledger_consumption_path, load_class_file,
                      server_dbc_dir, spell_dbc_sha256)
 from hits import NEVER_CAST, NO_HIT_EFFECT, UNMODELLED
 from passives import PASSIVE_DELTA, POWER_NAMES, RATING_NAMES
 from procs import PROC_CHECK
+from streamed import streamed_texts
 from triggers import TRIGGER_CHECK
 from values import GAP_CLOSER_DISTANCE, Expectation
 import coverage as coverage_module
@@ -1294,6 +1295,19 @@ class EvidenceTablesTest(unittest.TestCase):
                          if EVIDENCE[expectation.check] == BY_METRIC
                          and observed(expectation).get('metric') not in metric_evidence()]
             self.assertEqual(unstamped, [], path.name)
+
+    def test_cross_class_guard_every_streamed_spell_in_the_class_ledgers_names_text_source(self):
+        streamed = frozenset(streamed_texts())
+        ledger_paths = sorted(CLASSES_DIR.glob('*_clauses.json'))
+        self.assertTrue(ledger_paths)
+        for path in ledger_paths:
+            with self.subTest(ledger=path.name):
+                require_text_sources(load_clauses(path), streamed)
+        sample = next(entry for path in ledger_paths for entry in load_clauses(path)
+                      if entry.get('spell') in streamed)
+        without_source = {key: value for key, value in sample.items() if key != 'text_source'}
+        with self.assertRaisesRegex(EvidenceError, 'text_source'):
+            require_text_sources([without_source], streamed)
 
     def test_the_summon_remaining_lifetime_is_a_state_read_promised_by_a_lasting_duration(self):
         self.assertEqual(METRIC_EVIDENCE['owned_creature_remaining_ms'], STATE)

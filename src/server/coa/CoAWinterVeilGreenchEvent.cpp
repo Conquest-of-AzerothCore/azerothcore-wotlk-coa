@@ -187,7 +187,7 @@ void Greench::RecordDefeat()
 
 Creature* Greench::FindActiveBoss()
 {
-    ActiveBoss const& active = Active();
+    ActiveBoss const active = Active().Get();
     if (!active.guid)
         return nullptr;
     Map* map = sMapMgr->FindBaseNonInstanceMap(active.mapId);

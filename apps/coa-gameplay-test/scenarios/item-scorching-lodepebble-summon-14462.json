@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "name": "Scorching Lodepebble summons its Fire Elemental (#14462)",
+  "contract": [
+    "Scorching Lodepebble 515253, 304210: 'Summon a Fire Elemental to help you in combat.' The spell summons creature",
+    "304210 as a guardian (SummonProperties 61) for 15 seconds. No creature_template defined 304210, so the cast played",
+    "and nothing appeared. A live combat log of 2026-08-29 shows 304210 summoning a 'Fire Elemental' with creature entry",
+    "304210 that swings for 15 seconds; the AscensionDB creature cache of 2026-09-04 gives its display 5488."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "player",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "player",
+      "item": 515253
+    },
+    {
+      "action": "equip",
+      "label": "On-use trinkets work only while equipped",
+      "actor": "player",
+      "item": 515253,
+      "slot": 12
+    },
+    {
+      "action": "wait",
+      "label": "Equipping an on-use trinket starts its 30 second item cooldown",
+      "ms": 31000
+    },
+    {
+      "action": "assert",
+      "label": "Baseline: no Fire Elemental",
+      "actor": "player",
+      "metric": "owned_creature_count",
+      "entry": 304210,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "player",
+      "metric": "spell_go_count",
+      "spell": 304210,
+      "save_as": "summon_go"
+    },
+    {
+      "action": "use_item",
+      "actor": "player",
+      "item": 515253,
+      "spell": 304210
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the trinket casts Summon Fire Elemental",
+      "actor": "player",
+      "metric": "spell_go_count",
+      "spell": 304210,
+      "relative_to": "summon_go",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the player owns one Fire Elemental",
+      "actor": "player",
+      "metric": "owned_creature_count",
+      "entry": 304210,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: it has the cached display 5488",
+      "actor": "player",
+      "metric": "owned_creature_display",
+      "entry": 304210,
+      "equals": 5488
+    }
+  ]
+}

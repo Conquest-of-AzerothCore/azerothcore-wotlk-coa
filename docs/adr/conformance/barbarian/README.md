@@ -33,6 +33,7 @@ to 1652, renumbered from their provisional numbers just before merge (section 14
 | [0025](0025-barbarian-brutal-form-lets-born-in-blood-heal-critically.md) | Brutal Form lets Born in Blood heal critically | accepted; server fix F-bb-22 |
 | [0026](0026-barbarian-makgora-reads-fresh-health-states.md) | Mak'Gora challenges by the target's current health states | accepted; server fix F-bb-23 |
 | [0027](0027-barbarian-ledger-corrections-before-the-class-end-count.md) | Barbarian ledger corrections and splits before the class-end count | accepted; ledger corrections, no server change |
+| [0028](0028-barbarian-live-parity-fixes.md) | Barbarian live-parity fixes for Honored Ancestor, Ale of The God-King, Clanlord's Totem, Frozen Tankard, and Decapitate | accepted; server fixes, shared `Unit.cpp` and pending world SQL |
 
 ## Count of record
 

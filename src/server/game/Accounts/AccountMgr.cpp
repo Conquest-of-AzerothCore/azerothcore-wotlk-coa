@@ -153,6 +153,17 @@ AccountOpResult AccountMgr::DeleteAccount(uint32 accountId)
     stmt->SetData(0, accountId);
     CharacterDatabase.Execute(stmt);
 
+    // Real ID friendships and invites of this account, on either side
+    stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_REALID_FRIENDS_BY_ACCOUNT);
+    stmt->SetData(0, accountId);
+    stmt->SetData(1, accountId);
+    CharacterDatabase.Execute(stmt);
+
+    stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_REALID_INVITES_BY_ACCOUNT);
+    stmt->SetData(0, accountId);
+    stmt->SetData(1, accountId);
+    CharacterDatabase.Execute(stmt);
+
     LoginDatabaseTransaction trans = LoginDatabase.BeginTransaction();
 
     loginStmt = LoginDatabase.GetPreparedStatement(LOGIN_DEL_ACCOUNT);

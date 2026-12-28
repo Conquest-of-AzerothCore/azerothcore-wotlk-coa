@@ -23,7 +23,7 @@ def main():
             if phase == 'hand':
                 assert triggered == trials, (phase, triggered, trials)
             else:
-                assert all(count in (0, 1, 2) for count in triggered), (phase, triggered)
+                assert all(count in (0, 1) for count in triggered), (phase, triggered)
                 assert [min(count, 1) for count in triggered] == trials, (phase, triggered, trials)
             successes = int(sum(trials))
             assert successes > 0, (phase, successes)

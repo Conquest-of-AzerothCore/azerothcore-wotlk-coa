@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Lava Shard uses Fire spell crit chance and triggers crit Heat passives",
+  "contract": [
+    "Lava Shard (803950, ranks 503231-503239) is SPELL_DAMAGE_CLASS_MAGIC with SPELL_SCHOOL_MASK_NORMAL (Physical).",
+    "Unit::SpellDoneCritChance zeroes base spell crit for SPELL_SCHOOL_MASK_NORMAL, leaving Lava Shard with 0% base crit.",
+    "Ascension Live logs show Lava Shard crits normally (~24%). pyromancer_spells::OnSpellCritChance transfers Fire spell crit chance onto Lava Shard (same pattern as AscensionPrimalistPhysicalCrit.cpp).",
+    "Two level 60 Pyromancers with spell_crit_rating 10000 and spell pen 823764 cast Lava Shard 503237 with Dragon's Edge (300755, +20 Heat on direct crit) and To Ashes (300975, +10 Heat on crit). Control carries Cruelty 705109 at -1000: it lands 0 crits and gains 0 Heat. Fixed lands 1 crit and gains 30 Heat."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "fixed",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "spell_crit_rating": 10000
+    },
+    {
+      "id": "ctrl",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "spell_crit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "fixed_dummy",
+      "owner": "fixed",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 5
+    },
+    {
+      "id": "ctrl_dummy",
+      "owner": "ctrl",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 5
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "fixed",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ctrl",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ctrl",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Control: Cruelty 705109 at -1000 removes critical hits",
+      "actor": "ctrl",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -1000
+    },
+    {
+      "action": "learn",
+      "actor": "fixed",
+      "spell": 503237
+    },
+    {
+      "action": "learn",
+      "actor": "fixed",
+      "spell": 300755
+    },
+    {
+      "action": "learn",
+      "actor": "fixed",
+      "spell": 300975
+    },
+    {
+      "action": "learn",
+      "actor": "ctrl",
+      "spell": 503237
+    },
+    {
+      "action": "learn",
+      "actor": "ctrl",
+      "spell": 300755
+    },
+    {
+      "action": "learn",
+      "actor": "ctrl",
+      "spell": 300975
+    },
+    {
+      "action": "set_aura",
+      "actor": "fixed",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ctrl",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "label": "Fixed: cast Lava Shard with Fire spell crit",
+      "actor": "fixed",
+      "spell": 503237,
+      "target": "fixed_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "Control: cast Lava Shard with crit suppressed",
+      "actor": "ctrl",
+      "spell": 503237,
+      "target": "ctrl_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "Fixed: Lava Shard lands a critical hit",
+      "actor": "fixed",
+      "metric": "spell_damage_count",
+      "spell": 503237,
+      "target": "fixed_dummy",
+      "critical": true,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Fixed: Lava Shard crit triggers Dragon's Edge (+20) and To Ashes (+10) Heat",
+      "actor": "fixed",
+      "metric": "aura_stacks",
+      "spell": 807389,
+      "equals": 30,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Control: Lava Shard lands a non-critical hit",
+      "actor": "ctrl",
+      "metric": "spell_damage_count",
+      "spell": 503237,
+      "target": "ctrl_dummy",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Control: suppressed Lava Shard does not crit",
+      "actor": "ctrl",
+      "metric": "spell_damage_count",
+      "spell": 503237,
+      "target": "ctrl_dummy",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Control: suppressed Lava Shard grants 0 Heat",
+      "actor": "ctrl",
+      "metric": "aura_stacks",
+      "spell": 807389,
+      "equals": 0
+    }
+  ]
+}

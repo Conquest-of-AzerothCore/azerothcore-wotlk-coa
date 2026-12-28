@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "name": "Stratholme: Stonespine keeps fighting beyond 50 yards",
+  "contract": "Stonespine (10809) patrols beyond the old 50-yard circle. Pull a fresh Stonespine along his patrol street and verify that the same creature stays in combat with its victim after crossing the former boundary on Heroic and Mythic.",
+  "timeout_ms": 240000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "heroic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "heroic",
+      "map": 329,
+      "x": 3995.22,
+      "y": -3623.87,
+      "z": 130.04,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Stratholme on heroic",
+      "actor": "heroic",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "heroic",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "heroicboss",
+      "entry": 10809,
+      "distance": 4
+    },
+    {
+      "action": "attack",
+      "actor": "heroic",
+      "target": "heroicboss"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Stonespine targets the player",
+      "actor": "heroicboss",
+      "metric": "victim",
+      "target": "heroic",
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "relocate",
+      "actor": "heroic",
+      "dx": 3,
+      "dy": 19,
+      "dz": -0.5
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "relocate",
+      "actor": "heroic",
+      "dx": 3,
+      "dy": 18,
+      "dz": -0.64
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "relocate",
+      "actor": "heroic",
+      "dx": 3,
+      "dy": 16,
+      "dz": -2
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "relocate",
+      "actor": "heroic",
+      "dx": 3,
+      "dy": 15,
+      "dz": -2
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "assert",
+      "label": "Stonespine followed beyond 50 yards",
+      "actor": "heroic",
+      "metric": "nearby_creature_count",
+      "entry": 10809,
+      "min_home_distance": 53,
+      "min": 1,
+      "within_ms": 7000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Stonespine stays in combat beyond the old leash",
+      "actor": "heroicboss",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The original Stonespine keeps the same target",
+      "actor": "heroicboss",
+      "metric": "victim",
+      "target": "heroic",
+      "equals": 1
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 329,
+      "x": 3995.22,
+      "y": -3623.87,
+      "z": 130.04,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Stratholme on mythic",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "mythicboss",
+      "entry": 10809,
+      "distance": 4
+    },
+    {
+      "action": "attack",
+      "actor": "mythic",
+      "target": "mythicboss"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Stonespine targets the player",
+      "actor": "mythicboss",
+      "metric": "victim",
+      "target": "mythic",
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "relocate",
+      "actor": "mythic",
+      "dx": 3,
+      "dy": 19,
+      "dz": -0.5
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "relocate",
+      "actor": "mythic",
+      "dx": 3,
+      "dy": 18,
+      "dz": -0.64
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "relocate",
+      "actor": "mythic",
+      "dx": 3,
+      "dy": 16,
+      "dz": -2
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "relocate",
+      "actor": "mythic",
+      "dx": 3,
+      "dy": 15,
+      "dz": -2
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "assert",
+      "label": "Stonespine followed beyond 50 yards",
+      "actor": "mythic",
+      "metric": "nearby_creature_count",
+      "entry": 10809,
+      "min_home_distance": 53,
+      "min": 1,
+      "within_ms": 7000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Stonespine stays in combat beyond the old leash",
+      "actor": "mythicboss",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The original Stonespine keeps the same target",
+      "actor": "mythicboss",
+      "metric": "victim",
+      "target": "mythic",
+      "equals": 1
+    }
+  ]
+}

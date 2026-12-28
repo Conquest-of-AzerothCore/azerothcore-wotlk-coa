@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Primalist Hammer of Life resolved damage copies",
-  "contract": "The active CAD spell 803973 heals at most three allies and damages at most three enemies for 20% of actual melee-ability damage, once per melee-damage proc event. Check first/highest Wildclaw, AP/SP, unrelated legacy ID exclusion, baseline and removal; an independent checker validates exact copied amounts. Wildclaw (800140/520560-520566) triggers its offhand copy 504240 as a TRIGGERED melee hit alongside the direct main-hand hit, so each Wildclaw cast is two separate proc events (#8775).",
+  "contract": "The active CAD spell 803973 heals at most three allies for 20% and damages at most three enemies for 30% of actual melee-ability damage, with a 100 ms internal cooldown per Ascension live. Check first/highest Wildclaw, AP/SP, unrelated legacy ID exclusion, baseline and removal; an independent checker validates exact copied amounts. Wildclaw (800140/520560-520566) fires its offhand copy 504240 synchronously before the main-hand hit reaches ProcSkillsAndAuras, so 504240 takes the 100 ms ICD and gates the cast to one Hammer of Life proc (matching Ascension live).",
   "players": [
     {
       "id": "primalist",
@@ -486,21 +486,21 @@
     },
     {
       "action": "assert",
-      "label": "Wildclaw 800140 triggers its offhand copy 504240 too, each proc splitting to 3 allies (#8775)",
+      "label": "Wildclaw 800140 procs Hammer of Life once (offhand 504240 takes the 100 ms ICD, gating main-hand), splitting to 3 allies",
       "actor": "primalist",
       "metric": "spell_heal_count",
       "spell": 806073,
       "relative_to": "first_heal_count_before",
-      "equals": 6
+      "equals": 3
     },
     {
       "action": "assert",
-      "label": "Wildclaw 800140 triggers its offhand copy 504240 too, each proc splitting to 3 enemies (#8775)",
+      "label": "Wildclaw 800140 procs Hammer of Life once (offhand 504240 takes the 100 ms ICD, gating main-hand), splitting to 3 enemies",
       "actor": "primalist",
       "metric": "spell_damage_count",
       "spell": 807651,
       "relative_to": "first_damage_count_before",
-      "equals": 6
+      "equals": 3
     },
     {
       "action": "wait",
@@ -670,21 +670,21 @@
     },
     {
       "action": "assert",
-      "label": "Wildclaw 520566 triggers its offhand copy 504240 too, each proc splitting to 3 allies (#8775)",
+      "label": "Wildclaw 520566 procs Hammer of Life once (offhand 504240 takes the 100 ms ICD, gating main-hand), splitting to 3 allies",
       "actor": "primalist",
       "metric": "spell_heal_count",
       "spell": 806073,
       "relative_to": "highest_heal_count_before",
-      "equals": 6
+      "equals": 3
     },
     {
       "action": "assert",
-      "label": "Wildclaw 520566 triggers its offhand copy 504240 too, each proc splitting to 3 enemies (#8775)",
+      "label": "Wildclaw 520566 procs Hammer of Life once (offhand 504240 takes the 100 ms ICD, gating main-hand), splitting to 3 enemies",
       "actor": "primalist",
       "metric": "spell_damage_count",
       "spell": 807651,
       "relative_to": "highest_damage_count_before",
-      "equals": 6
+      "equals": 3
     },
     {
       "action": "wait",
@@ -866,21 +866,21 @@
     },
     {
       "action": "assert",
-      "label": "Wildclaw 520566 triggers its offhand copy 504240 too, each proc splitting to 3 allies (#8775)",
+      "label": "Wildclaw 520566 procs Hammer of Life once (offhand 504240 takes the 100 ms ICD, gating main-hand), splitting to 3 allies",
       "actor": "primalist",
       "metric": "spell_heal_count",
       "spell": 806073,
       "relative_to": "ap_sp_heal_count_before",
-      "equals": 6
+      "equals": 3
     },
     {
       "action": "assert",
-      "label": "Wildclaw 520566 triggers its offhand copy 504240 too, each proc splitting to 3 enemies (#8775)",
+      "label": "Wildclaw 520566 procs Hammer of Life once (offhand 504240 takes the 100 ms ICD, gating main-hand), splitting to 3 enemies",
       "actor": "primalist",
       "metric": "spell_damage_count",
       "spell": 807651,
       "relative_to": "ap_sp_damage_count_before",
-      "equals": 6
+      "equals": 3
     },
     {
       "action": "wait",

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "name": "Spark of Infernus and Dive's Instruction Manual proc from triggered direct damage (#16082)",
+  "contract": [
+    "Spark of Infernus (312227 family) and Crushim's Tally / Dive's Instruction Manual (313109 family) carry DBC",
+    "SPELL_ATTR3_CAN_PROC_FROM_PROCS, and their payloads 312228 and 313110 already carry SUPPRESS_CASTER_PROCS, so",
+    "they cannot loop. #15658 cleared the attribute anyway, so Aura::GetProcEffectMask dropped every triggered hit,",
+    "such as Chronomancer Shifting Chaos 801269 (cast triggered by ReplicateShiftingChaos), and the trinkets procced",
+    "far less than their 12% and 8% tooltips promise (#16082).",
+    "Both proc chances are forced above 100% with a SPELLMOD_CHANCE_OF_SUCCESS mutant; one triggered Shifting Chaos",
+    "blast then casts each payload once. Before the fix both payload counts read 0."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "chronomancer",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "chronomancer",
+      "entry": 3444,
+      "health": 5000000,
+      "distance": 5,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "set_aura", "label": "Spark of Infernus tier 1 proc aura", "actor": "chronomancer", "spell": 312227, "stacks": 1 },
+    { "action": "set_aura", "label": "Dive's Instruction Manual tier 1 proc aura", "actor": "chronomancer", "spell": 313109, "stacks": 1 },
+    { "action": "spell_mod_mutant", "label": "Force the 12% roll", "actor": "chronomancer", "spell": 312227, "op": 18, "percent": 2000 },
+    { "action": "spell_mod_mutant", "label": "Force the 8% roll", "actor": "chronomancer", "spell": 313109, "op": 18, "percent": 2000 },
+    { "action": "cast", "label": "Triggered Shifting Chaos blast", "actor": "chronomancer", "spell": 801269, "target": "dummy", "triggered": true },
+    { "action": "wait", "ms": 1000 },
+    {
+      "action": "assert",
+      "label": "SETUP: the triggered Shifting Chaos blast hit the dummy",
+      "actor": "chronomancer",
+      "metric": "spell_damage_count",
+      "spell": 801269,
+      "target": "dummy",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Spark of Infernus procs its sear 312228 from the triggered hit",
+      "actor": "chronomancer",
+      "metric": "spell_cast_count",
+      "spell": 312228,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Dive's Instruction Manual procs More Dots! 313110 from the triggered hit",
+      "actor": "chronomancer",
+      "metric": "spell_cast_count",
+      "spell": 313110,
+      "equals": 1
+    }
+  ]
+}

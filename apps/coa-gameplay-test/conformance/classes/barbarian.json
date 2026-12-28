@@ -6454,12 +6454,12 @@
     },
     {
       "spell": 573228,
-      "name": "Decapitate (each additional Energy spent +1% damage against monsters)",
+      "name": "Decapitate (each additional Energy spent +2.5% damage against monsters)",
       "kind": "hit_ratio",
       "variant": "extra_energy",
       "label_suffix": "extra_energy",
       "quote": "Against monsters, each additional Energy spent increases its damage by 1%.",
-      "expected": 1.27,
+      "expected": 1.675,
       "observe_spell": 573228,
       "control": {
         "auras": [
@@ -6485,7 +6485,7 @@
       "fixture": {
         "attack_power": 20000
       },
-      "expected_source": "573228 ManaCost 45, extra Energy = half of the remaining after the base cost up to 55: control cast with 45 Energy spends 0 extra (1.00), treatment with 100 Energy spends 27 extra (1.27, +1% each against a creature dummy): ratio 1.27."
+      "expected_source": "Barbarian ADR 0028 (Ascension live logs): 573228 ManaCost 45, extra Energy = half of the remaining after the base cost up to 55: control cast with 45 Energy spends 0 extra (1.00), treatment with 100 Energy spends 27 extra (+2.5% each against a creature dummy -> 1.675)."
     },
     {
       "kind": "metric_delta",
@@ -20521,7 +20521,7 @@
       },
       "metric": "spell_damage_count",
       "fields": {
-        "spell": 805785,
+        "spell": 573065,
         "target": "dummy",
         "pet": true
       },
@@ -20532,7 +20532,7 @@
       "variant": "ale_hits",
       "quote": "Empower your Honored Ancestor's melee attacks to deal additional Frost damage scaling with your attack power.",
       "name": "573064 ale_hits",
-      "observe_source": "code value base + 0.2 AP (AscensionBarbarianEvents.cpp:340-352); tooltip states no coefficient, so attack_power_arms (direction only)"
+      "observe_source": "code value base + 0.2 AP (AscensionBarbarianEvents.cpp:348-369); tooltip states no coefficient, so attack_power_arms (direction only) (Barbarian ADR 0028)"
     },
     {
       "spell": 573064,
@@ -20568,7 +20568,7 @@
       "metric": "owned_creature_spell_cast_count",
       "fields": {
         "entry": 51265,
-        "spell": 805785
+        "spell": 573065
       },
       "before_expected": 0,
       "expected": 10,
@@ -20576,7 +20576,7 @@
       "variant": "ale_charges",
       "quote": "Lasts for $d or $n attacks.",
       "name": "573064 ale_charges",
-      "observe_source": "573064 DurationIndex 18=20000 ms, ProcCharges 10 (Spell.dbc, /srv/coa/server-data/dbc); the hits are counted as casts of 805785 by the Ancestor (a miss is still a charge); pet hasted by the fixtures Molten 62531 and 6560 so that 10 charges fall inside the 20 s"
+      "observe_source": "573064 DurationIndex 18=20000 ms, ProcCharges 10 (Spell.dbc, /srv/coa/server-data/dbc); the hits are counted as casts of 573065 by the Ancestor (a miss is still a charge); pet hasted by the fixtures Molten 62531 and 6560 so that 10 charges fall inside the 20 s (Barbarian ADR 0028)"
     },
     {
       "spell": 573064,
@@ -20735,7 +20735,7 @@
       "metric": "owned_creature_spell_cast_count",
       "fields": {
         "entry": 51265,
-        "spell": 805785
+        "spell": 573065
       },
       "before_expected": 10,
       "expected": 30,
@@ -20760,7 +20760,7 @@
         ]
       },
       "select_dummy": true,
-      "observe_source": "573064 ProcCharges 10 ($n); 705221 Effect[0] +10 charges ($s1); one charge per proc (SpellAuras.cpp:2229-2234, :2440-2452); hit spell 805785 (AscensionBarbarianEvents.cpp:337-353); Molten 62531 and LeCraft Test Spell Haste 6560 on the Ancestor are fixtures (designs-m12.md D-m12-2); counted as casts of 805785 by the Ancestor (spell_damage_count lost the misses of the Frost hit: 10 and 29, 9 and 28)"
+      "observe_source": "573064 ProcCharges 10 ($n); 705221 Effect[0] +10 charges ($s1); one charge per proc (SpellAuras.cpp:2229-2234, :2440-2452); hit spell 573065 (AscensionBarbarianEvents.cpp:348-369); Molten 62531 and LeCraft Test Spell Haste 6560 on the Ancestor are fixtures (designs-m12.md D-m12-2); counted as casts of 573065 by the Ancestor (spell_damage_count lost the misses of the Frost hit: 10 and 29, 9 and 28) (Barbarian ADR 0028)"
     },
     {
       "spell": 805804,
@@ -21428,7 +21428,7 @@
       },
       "metric": "spell_damage_max",
       "fields": {
-        "spell": 805785,
+        "spell": 573065,
         "target": "dummy",
         "pet": true,
         "critical": false
@@ -21445,7 +21445,7 @@
       "variant": "ale_ap",
       "quote": "Empower your Honored Ancestor's melee attacks to deal additional Frost damage scaling with your attack power.",
       "name": "573064 ale_ap",
-      "observe_source": "tooltip states no coefficient: direction only. The Barbarian's melee attack power is read at each proc (AscensionBarbarianEvents.cpp:339-353, base + 0.2 x AP, a local choice, not judged); the learned arm recasts at the raised attack power; largest non-critical 805785 hit of the pet on the dummy; the rank helper 573065 rolls 25..27 and the code adds 200 per 1000 attack power, so a gain of 30 is far above a flat hit's spread and far below the stated term."
+      "observe_source": "tooltip states no coefficient: direction only. The Barbarian's melee attack power is read at each proc (AscensionBarbarianEvents.cpp:348-369, base + 0.2 x AP, a local choice, not judged); the learned arm recasts at the raised attack power; largest non-critical 573065 hit of the pet on the dummy; the rank helper 573065 rolls 25..27 and the code adds 200 per 1000 attack power, so a gain of 30 is far above a flat hit's spread and far below the stated term. (Barbarian ADR 0028)"
     },
     {
       "kind": "hit_ratio",

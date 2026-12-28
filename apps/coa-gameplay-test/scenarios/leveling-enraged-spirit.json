@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "name": "An Unfortunate End - Enraged Spirit",
+  "contract": "Verify the spirit stays spectral through death and looting, then turn in the kill to Andriel.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 4353.79,
+    "y": -6804.2,
+    "z": 97.446,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 55
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 850191",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 850191
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85010 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85010
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85002 from 916189",
+      "quest": 85002,
+      "entry": 916189
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85002 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85002
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 850191",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 850191
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4688.71,
+      "y": -6872.29,
+      "z": 138.074,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85010 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85010
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 85002 in at 916191",
+      "quest": 85002,
+      "reward": 0,
+      "entry": 916191
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85002 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85002
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 850191",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 850191
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85010 from 916191",
+      "quest": 85010,
+      "entry": 916191
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85010 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85010
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 24000,
+      "value": 24000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4243.5,
+      "y": -6757.4,
+      "z": 90.281,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The living spirit has the ghost visual",
+      "metric": "nearby_creature_count",
+      "entry": 916195,
+      "spell": 365039,
+      "dead": false,
+      "equals": 1,
+      "within_ms": 1800
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 916195,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 2200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The corpse stays spectral after death",
+      "metric": "nearby_creature_count",
+      "entry": 916195,
+      "spell": 365039,
+      "dead": true,
+      "equals": 1,
+      "within_ms": 1800
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "p",
+      "entry": 916195
+    },
+    {
+      "action": "loot_money",
+      "actor": "p"
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The corpse remains spectral after looting",
+      "metric": "nearby_creature_count",
+      "entry": 916195,
+      "spell": 365039,
+      "dead": true,
+      "equals": 1,
+      "within_ms": 1800
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85010 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85010
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4688.71,
+      "y": -6872.29,
+      "z": 138.074,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 85010 in at 916191",
+      "quest": 85010,
+      "reward": 2,
+      "entry": 916191
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85010 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85010
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 500840",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 500840
+    }
+  ]
+}

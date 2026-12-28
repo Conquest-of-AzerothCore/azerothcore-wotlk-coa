@@ -1,0 +1,451 @@
+{
+  "schema": 1,
+  "name": "Runemaster Glyphic Ruin unleashes Glyphs on cast, so a follow-up Primordial Blast grants one",
+  "contract": [
+    "Glyphic Ruin 801179 (2500 ms cast, missile speed 45) unleashes the active Glyphs on its target. Archived",
+    "Ascension live combat logs (late August 2026, reported in review) show the unleash payloads landing before the",
+    "Ruin's missile, so the Ruin now unleashes and removes the Glyphs, and Glyphic Overload 520099, when its cast",
+    "completes (AfterCast); before, the Glyphs stayed up until impact, so a Primordial Blast 800732 or Runic",
+    "Obliteration 805794 (both instant) cast in flight saw all three, granted nothing new, and impact then removed",
+    "all three. Frost Glyph 92152 grants Frost Glyph 520090 when none is up, Flame 705625 and Arcane 805727 follow in",
+    "order. The dummy stands 28 yards away: the missile lands about 620 ms after the cast completes, so the reads",
+    "100 ms after completion (no Glyph up, the Frost and Arcane payloads 520096 and 520098 already landed, no Ruin",
+    "damage yet) prove the order. Spell hit rating 10000 removes misses. Round 1 casts a Primordial Blast in flight",
+    "and, after the Ruin lands, reads one Frost Glyph and no second unleash. Round 2 casts Runic Obliteration in",
+    "flight, whose three missiles 807014 each grant the next Glyph",
+    "(runemaster-runic-obliteration-native-replacement-6381), and after the Ruin lands reads Frost, Flame and Arcane",
+    "all up. The Flame payload 520097 is left out of the counts: its periodic ticks would add to its hit count."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "rm",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "rm",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 28,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "rm",
+      "spell": 801179
+    },
+    {
+      "action": "learn",
+      "actor": "rm",
+      "spell": 800732
+    },
+    {
+      "action": "learn",
+      "actor": "rm",
+      "spell": 92152
+    },
+    {
+      "action": "learn",
+      "actor": "rm",
+      "spell": 705625
+    },
+    {
+      "action": "learn",
+      "actor": "rm",
+      "spell": 805727
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 520090,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Glyph 520090 is up",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520090,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 520091,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Glyph 520091 is up",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520091,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 520092,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Glyph 520092 is up",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520092,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "label": "Round 1: Glyphic Ruin with all three Glyphs up",
+      "actor": "rm",
+      "spell": 801179,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "The cast completes at 2500 ms; the missile is in flight",
+      "ms": 2600
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 1: the completed Ruin cast removed Glyph 520090 before impact",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520090,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 1: the completed Ruin cast removed Glyph 520091 before impact",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520091,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 1: the completed Ruin cast removed Glyph 520092 before impact",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520092,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 1: the completed Ruin cast unleashed payload 520096 before impact",
+      "actor": "rm",
+      "metric": "spell_damage_count",
+      "spell": 520096,
+      "target": "dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 1: the completed Ruin cast unleashed payload 520098 before impact",
+      "actor": "rm",
+      "metric": "spell_damage_count",
+      "spell": 520098,
+      "target": "dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: round 1: the Ruin has not landed yet",
+      "actor": "rm",
+      "metric": "spell_damage_count",
+      "spell": 801179,
+      "target": "dummy",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Round 1: Primordial Blast while the Ruin is in flight",
+      "actor": "rm",
+      "spell": 800732,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: round 1: the Ruin landed",
+      "actor": "rm",
+      "metric": "spell_damage_count",
+      "spell": 801179,
+      "target": "dummy",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 1: the follow-up granted Frost Glyph",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520090,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 1: no Flame Glyph is left over",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520091,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 1: no Arcane Glyph is left over",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520092,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 1: the impact unleashed no second payload 520096",
+      "actor": "rm",
+      "metric": "spell_damage_count",
+      "spell": 520096,
+      "target": "dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 1: the impact unleashed no second payload 520098",
+      "actor": "rm",
+      "metric": "spell_damage_count",
+      "spell": 520098,
+      "target": "dummy",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the first round settle",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "label": "Clear round 1's Frost Glyph",
+      "actor": "rm",
+      "spell": 520090,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Runic Obliteration replaces the next Primordial Blast",
+      "actor": "rm",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 805794
+    },
+    {
+      "action": "set_power",
+      "label": "Mana for the Ruin and Runic Obliteration",
+      "actor": "rm",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 520090,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Glyph 520090 is up",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520090,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 520091,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Glyph 520091 is up",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520091,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 520092,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Glyph 520092 is up",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520092,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rm",
+      "spell": 801179
+    },
+    {
+      "action": "cast",
+      "label": "Round 2: Glyphic Ruin with all three Glyphs up",
+      "actor": "rm",
+      "spell": 801179,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "The cast completes at 2500 ms; the missile is in flight",
+      "ms": 2600
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 2: the completed Ruin cast removed Glyph 520090 before impact",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520090,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 2: the completed Ruin cast removed Glyph 520091 before impact",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520091,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 2: the completed Ruin cast removed Glyph 520092 before impact",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520092,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 2: the completed Ruin cast unleashed payload 520096 before impact",
+      "actor": "rm",
+      "metric": "spell_damage_count",
+      "spell": 520096,
+      "target": "dummy",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 2: the completed Ruin cast unleashed payload 520098 before impact",
+      "actor": "rm",
+      "metric": "spell_damage_count",
+      "spell": 520098,
+      "target": "dummy",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: round 2: the Ruin has not landed yet",
+      "actor": "rm",
+      "metric": "spell_damage_count",
+      "spell": 801179,
+      "target": "dummy",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "Round 2: Runic Obliteration while the Ruin is in flight",
+      "actor": "rm",
+      "spell": 805794,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: round 2: Runic Obliteration fired its three missiles",
+      "actor": "rm",
+      "metric": "spell_damage_count",
+      "spell": 807014,
+      "target": "dummy",
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: round 2: the Ruin landed",
+      "actor": "rm",
+      "metric": "spell_damage_count",
+      "spell": 801179,
+      "target": "dummy",
+      "equals": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 2: the first Runic Obliteration missile granted Frost Glyph",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520090,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 2: the second missile granted Flame Glyph",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520091,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 2: the third missile granted Arcane Glyph",
+      "actor": "rm",
+      "metric": "aura",
+      "spell": 520092,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 2: the impact unleashed no second payload 520096",
+      "actor": "rm",
+      "metric": "spell_damage_count",
+      "spell": 520096,
+      "target": "dummy",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: round 2: the impact unleashed no second payload 520098",
+      "actor": "rm",
+      "metric": "spell_damage_count",
+      "spell": 520098,
+      "target": "dummy",
+      "equals": 2
+    }
+  ]
+}

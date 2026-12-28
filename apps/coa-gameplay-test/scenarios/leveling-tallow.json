@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "name": "Tallow offers both routes to Arathi",
+  "contract": "A troll sees both quests in the inn, accepts Alestone Estate and keeps The Hammer May Fall. Farmer Sal accepts the introduction before offering his own job.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": 7.78,
+    "y": -944.94,
+    "z": 63.29,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 8,
+      "class": 1,
+      "level": 32
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Only one Tallow is in the inn",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 2770
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 2770,
+      "radius": 3,
+      "as": "tallow"
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "target": "tallow"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Tallow lists 255110",
+      "metric": "quest_menu_has",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255110
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Tallow lists 676",
+      "metric": "quest_menu_has",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 676
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255110 from 2770",
+      "quest": 255110,
+      "entry": 2770
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255110 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255110
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255110 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255110
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 676 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 676
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 676 from 2770",
+      "quest": 676,
+      "entry": 2770
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 676 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 676
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1848.54,
+      "y": -4093.68,
+      "z": 9.075,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255110 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255110
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255044 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255044
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255043 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255043
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255045 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255045
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255110 in at 100202",
+      "quest": 255110,
+      "reward": 0,
+      "entry": 100202
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255110 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255110
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255110 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255110
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 676 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 676
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255044 from 100202",
+      "quest": 255044,
+      "entry": 100202
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255044 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255044
+    }
+  ]
+}

@@ -1,14 +1,15 @@
 {
   "schema": 1,
-  "name": "Reaper: Limbo instantly restores 30% of maximum health",
-  "contract": "Limbo 800845 rips the Reaper out of their mortal shell and instantly restores 30% of their maximum health and Runic Power. Effect 0 carries the 30% health value as a dummy that does nothing; effect 1 (SPELL_EFFECT_ENERGIZE_PCT) already restores the Runic Power. A Reaper at 20% health casting Limbo must end at about 50% health.",
+  "name": "Reaper: Limbo restores 30% Runic Power and no longer heals (#15993)",
+  "contract": "Ascension live removed Limbo 800845's 30% max-health heal on 2026-08-22 (212/212 heals through 2026-08-21, 0/70 heals from 2026-08-22 through 2026-08-31) and changed Effect[0] to SPELL_EFFECT_DUMMY in Spell.dbc. A Reaper at 20% health and 0 Runic Power casting Limbo must stay at about 20% health, gain 300 Runic Power (30%), and receive aura 800845.",
   "timeout_ms": 60000,
   "players": [
     {
       "id": "reaper",
       "race": 10,
       "class": 30,
-      "level": 80
+      "level": 80,
+      "allow_regeneration": false
     }
   ],
   "steps": [
@@ -28,6 +29,13 @@
       "actor": "reaper",
       "value": 2000,
       "maximum": 10000
+    },
+    {
+      "action": "set_power",
+      "label": "fixture: Reaper at 0 Runic Power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
     },
     {
       "action": "assert",
@@ -53,11 +61,29 @@
     },
     {
       "action": "assert",
-      "label": "CONTRACT Limbo instantly restores 30% of maximum health",
+      "label": "Limbo aura applied",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 800845,
+      "equals": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT Limbo restores 30% Runic Power",
+      "actor": "reaper",
+      "metric": "power",
+      "power": 6,
+      "equals": 300,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT Limbo no longer restores health (#15993)",
       "actor": "reaper",
       "metric": "health_pct",
-      "min": 49,
-      "max": 51,
+      "min": 19,
+      "max": 21,
       "within_ms": 500
     }
   ]

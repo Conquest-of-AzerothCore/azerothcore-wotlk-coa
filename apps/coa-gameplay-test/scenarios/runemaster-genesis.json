@@ -11,7 +11,8 @@
     "halved and dealt once as 500502 when the brand expires, a resolved copy that neither crits nor takes damage",
     "modifiers twice. Another Runemaster's damage to a target branded by someone else is not stored. The release",
     "then triggers the caster's active Weapon Engraving: with Ice Engraving 653266 (the equip aura of enchant 1004)",
-    "that is one Weapon Engraving: Ice strike 653217. Earth and Air engravings have no resolvable effect spell."
+    "that is one Weapon Engraving: Ice strike 653217. Earth and Air engravings have no resolvable effect spell.",
+    "CoA.MonsterResistance (Enable=1 since #8888) partially resists Elemental release 500502 on the level-80 Harvest Golem, so rm carries 823764 (beeg spellpen) to keep the 50% ratio deterministic."
   ],
   "timeout_ms": 120000,
   "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
@@ -26,6 +27,7 @@
   ],
   "steps": [
     {"action": "wait", "label": "Let spawn AI settle", "ms": 3000},
+    {"action": "set_aura", "label": "Neutralize CoA.MonsterResistance", "actor": "rm", "spell": 823764, "stacks": 1},
     {"action": "learn", "actor": "rm", "spell": 197},
     {"action": "learn", "actor": "other", "spell": 197},
     {"action": "add_item", "actor": "rm", "item": 12784},

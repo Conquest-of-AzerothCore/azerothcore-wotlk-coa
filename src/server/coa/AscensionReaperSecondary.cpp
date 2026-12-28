@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionPvEInstance.h"
 #include "AscensionReaperTalents.h"
 #include "CellImpl.h"
 #include "GridNotifiersImpl.h"
@@ -11,6 +12,7 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <array>
 #include <limits>
 #include <list>
 
@@ -48,7 +50,17 @@ enum ReaperSecondarySpells : uint32
     SPELL_DEATHSTALKER_SPEED = 807775,
     SPELL_ANXIETY = 807776,
     SPELL_DARKREND_SCYTHE = 805205,
-    SPELL_DARKREND_BLEED = 704256
+    SPELL_DARKREND_BLEED = 704256,
+    SPELL_WEAKENED_SOULS = 92146,
+    SPELL_SOULROT_DEBUFF = 804660,
+    SPELL_SOULROT_MURDER_BONUS = 807085,
+    SPELL_WRAITHBLADE = 805258,
+    SPELL_SOULREND = 573316,
+    SPELL_SOULSLAM = 504014
+};
+
+constexpr std::array<uint32, 8> DeathchaserRanks = {
+    805190, 560428, 560429, 561032, 561033, 561034, 573052, 573053
 };
 
 void HealFromDamage(Player* player, uint32 reference, uint32 helper, uint32 damage)
@@ -243,11 +255,20 @@ class aura_ascension_reaper_deathstalker_speed : public AuraScript
     ObjectGuid _mark;
 };
 
+constexpr std::array<uint32, 4> GhastlyScreechRanks = {806146, 807719, 807720, 807721};
+constexpr uint32 GhastlyScreechPvECapMs = 25000;
+
+bool IsGhastlyScreech(uint32 id)
+{
+    return std::find(GhastlyScreechRanks.begin(), GhastlyScreechRanks.end(), id) != GhastlyScreechRanks.end();
+}
+
 class reaper_secondary_hits : public AllSpellScript
 {
 public:
     reaper_secondary_hits() : AllSpellScript("reaper_secondary_hits",
-        {ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_CAST, ALLSPELLHOOK_ON_HIT_RESULT}) { }
+        {ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_CAST, ALLSPELLHOOK_ON_HIT_RESULT,
+            ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT}) { }
 
     void OnSpellBeforeEffects(Spell* spell, Unit* caster, SpellInfo const* info) override
     {
@@ -257,8 +278,21 @@ public:
                 spell->SetScriptValue(SPELL_CRIMSON_STACK, stacks->GetStackAmount());
     }
 
+    void OnSpellSuccessfulInterrupt(Spell* spell, Unit* target) override
+    {
+        Player* player = spell->GetCaster()->ToPlayer();
+        if (player && player->getClass() == CLASS_REAPER && !spell->IsTriggered() &&
+            IsGhastlyScreech(spell->GetSpellInfo()->Id) && AscensionPvE::IsPvEInstanceNpcTarget(player, target))
+            spell->SetScriptValue(GhastlyScreechRanks[0], 1);
+    }
+
     void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* info, bool) override
     {
+        if (Player* player = caster->ToPlayer(); player && player->getClass() == CLASS_REAPER &&
+            !spell->IsTriggered() && IsGhastlyScreech(info->Id) && spell->GetScriptValue(GhastlyScreechRanks[0]))
+            for (uint32 rank : GhastlyScreechRanks)
+                AscensionPvE::CapSpellCooldown(player, rank, GhastlyScreechPvECapMs);
+
         if (info->Id == SPELL_ENDBRINGER && caster->IsPlayer() && caster->getClass() == CLASS_REAPER &&
             !spell->IsTriggered() && caster->HasAura(SPELL_GRAVESITE, caster->GetGUID()))
             caster->CastSpell(caster, SPELL_GRAVESITE_AREA, true);
@@ -294,6 +328,22 @@ public:
         }
         if (root == SPELL_MURDER && spell->GetScriptValue(SPELL_CRIMSON_STACK) >= 5)
             HealFromDamage(player, SPELL_CRIMSON_AMOUNT, SPELL_CRIMSON_HEAL, damage);
+        if ((root == SPELL_MURDER || root == SPELL_WRAITHBLADE || root == SPELL_SOULREND || root == SPELL_SOULSLAM) &&
+            damage && !spell->GetScriptValue(SPELL_SOULROT_MURDER_BONUS) &&
+            target->HasAura(SPELL_SOULROT_DEBUFF, player->GetGUID()))
+        {
+            if (AuraEffect const* weakened = player->GetAuraEffect(SPELL_WEAKENED_SOULS, EFFECT_1, player->GetGUID()))
+            {
+                uint64 const extra = uint64(damage) * std::max(0, weakened->GetAmount()) / 100;
+                if (extra)
+                {
+                    spell->SetScriptValue(SPELL_SOULROT_MURDER_BONUS, 1);
+                    player->CastCustomSpell(SPELL_SOULROT_MURDER_BONUS, SPELLVALUE_BASE_POINT0,
+                        int32(std::min<uint64>(extra, std::numeric_limits<int32>::max())), target,
+                        TRIGGERED_FULL_MASK);
+                }
+            }
+        }
     }
 };
 
@@ -459,6 +509,31 @@ class aura_ascension_reaper_darkrend_scythe : public AuraScript
     }
 };
 
+class reaper_ghostly_weapon_periodic : public UnitScript
+{
+public:
+    reaper_ghostly_weapon_periodic() : UnitScript("reaper_ghostly_weapon_periodic", true,
+        {UNITHOOK_ON_PERIODIC_DAMAGE_RESULT}) { }
+
+    void OnPeriodicDamageResult(Unit* target, Unit* attacker, uint32 damage, SpellInfo const* info) override
+    {
+        Player* player = attacker ? attacker->ToPlayer() : nullptr;
+        if (!player || player->getClass() != CLASS_REAPER || !player->IsAlive() || !player->IsInWorld() || !target ||
+            !target->IsInWorld() || target == player || !target->IsAlive() || player->IsFriendlyTo(target) || !damage ||
+            !info || std::find(DeathchaserRanks.begin(), DeathchaserRanks.end(), info->Id) == DeathchaserRanks.end())
+            return;
+
+        AuraEffect const* ghostly = player->GetAuraEffect(SPELL_GHOSTLY_WEAPON, EFFECT_0, player->GetGUID());
+        if (!ghostly)
+            return;
+
+        uint64 const amount = uint64(damage) * std::max(0, ghostly->GetAmount()) / 100;
+        if (amount)
+            player->CastCustomSpell(SPELL_GHOSTLY_WEAPON_FROST, SPELLVALUE_BASE_POINT0,
+                int32(std::min<uint64>(amount, std::numeric_limits<int32>::max())), target, TRIGGERED_FULL_MASK);
+    }
+};
+
 class reaper_secondary_metadata : public GlobalScript
 {
 public:
@@ -482,7 +557,16 @@ public:
             info->AttributesCu |= SPELL_ATTR0_CU_AURA_CANNOT_BE_SAVED;
         }
         if (info->Id == SPELL_GHOSTLY_WEAPON_FROST)
+        {
             info->AscensionInheritsResolvedAmount = true;
+            info->AscensionInheritsPowerScaling = true;
+            info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
+            info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS | SPELL_ATTR3_SUPPRESS_CASTER_PROCS;
+            info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
+            info->AttributesEx5 |= SPELL_ATTR5_NO_PARTIAL_RESISTS;
+            info->AttributesEx7 |= SPELL_ATTR7_NO_ATTACK_MISS | SPELL_ATTR7_NO_ATTACK_DODGE |
+                SPELL_ATTR7_NO_ATTACK_PARRY;
+        }
     }
 };
 }
@@ -493,6 +577,7 @@ void AddSC_AscensionReaperSecondary()
     new reaper_deathstalker_break();
     new reaper_hard_bargain();
     new reaper_secondary_hits();
+    new reaper_ghostly_weapon_periodic();
     new reaper_secondary_metadata();
     RegisterSpellScript(aura_ascension_gravesite);
     RegisterSpellScript(aura_ascension_crimson_thirst);

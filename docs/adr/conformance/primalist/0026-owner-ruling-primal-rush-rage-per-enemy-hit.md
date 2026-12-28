@@ -30,3 +30,15 @@ enemy grants no Rage. Rage stays capped by `Unit::ModifyPower` at the maximum Ra
   `primal_rush_grant` layout); their expected values are unchanged.
 - Open point for the owner: the video's tooltip read 30 Rage but its gain was 20 per enemy; the talent's +10 is
   applied per enemy here, inside the owner's 20 to 30 range.
+
+## Amendment (2026-12-17, #16093)
+
+A cast with no enemy in its line grants the flat Rage once. Issue #16093 and a tester who played the original report
+a guaranteed 20 Rage (30 with Fury of the Elements) on every cast, which ranged Geomancers rely on; #14984 also
+described the flat 20/30 "from cast". The video above (four hits, 80 Rage) still fits 20 x max(1, enemies hit).
+
+- `spell_ascension_primal_rush_pet` records in `OnObjectAreaTargetSelect` (`Effect[2]`, `TARGET_UNIT_CONE_ENEMY_24`)
+  whether the line selected any enemy, and prevents the `Effect[0]` energize only then.
+- Rage per cast = 20 (or 30) x max(1, enemies hit). A line that selected enemies which all missed or were immune
+  still grants nothing.
+- Scenario `primalist-primal-rush-rage-per-enemy-14984` now expects 200 tenths for the empty line.

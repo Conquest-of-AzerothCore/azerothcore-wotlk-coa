@@ -1,7 +1,7 @@
 {
     "schema":  1,
-    "name":  "Worldforged Defense Crossbow rests on the ground (#11963)",
-    "contract":  "#11963 reported the Defense Crossbow pickup (entry 90498, guid 6941013) floating. Its height belonged to a point 3-5 yd away, so it stood 1.06 yd above the ground the server measures. It now rests on the measured ground at z 77.403. Expected: the pickup is grounded and opens.",
+    "name":  "Worldforged Defense Crossbow rests on the ground (#11963, #14577)",
+    "contract":  "#11963 reported the Defense Crossbow pickup (entry 90498, guid 6941013) floating. Its height belonged to a point 3-5 yd away, so it stood 1.06 yd above the ground the server measures. rev_20261122_89 put its origin on the ground at z 77.403, but the crossbow model reaches 0.248 yd below its origin and the slope rises under its tip, so #14577 reported it sunk into the ground. It now stands at z 77.887, the highest terrain under its footprint plus the model depth. Expected: the pickup rests on the slope and opens.",
     "timeout_ms":  60000,
     "location":  {
                      "map":  0,
@@ -39,22 +39,22 @@
                   {
                       "action":  "assert",
                       "actor":  "p",
-                      "label":  "the crossbow stays at its spot, lowered to the ground",
+                      "label":  "the crossbow stays at its spot, its model resting on the slope",
                       "metric":  "spawn_distance",
                       "x":  1669.7,
                       "y":  -5156.3,
-                      "z":  77.403,
-                      "max":  0.3,
+                      "z":  77.887,
+                      "max":  0.05,
                       "guid":  6941013,
                       "spawn_type":  "gameobject"
                   },
                   {
                       "action":  "assert",
                       "actor":  "p",
-                      "label":  "DISCRIMINATING: the crossbow rests on the ground instead of 1.06 yd above it",
+                      "label":  "DISCRIMINATING: the crossbow model is not buried in the slope (#14577) nor 1.06 yd above it (#11963)",
                       "metric":  "spawn_ground_gap",
-                      "min":  -0.3,
-                      "max":  0.3,
+                      "min":  0.35,
+                      "max":  0.7,
                       "guid":  6941013,
                       "spawn_type":  "gameobject"
                   },

@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "name": "Shattered Strand • use the Sea God altar from the sand",
+  "contract": "The original recipe Salted Naga Tail works on the sand next to the raised altar after the two guards are cleared. It fails at the old position.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 1303749,
+      "count": 5
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4123.84,
+      "y": -6933.991,
+      "z": 1.665
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_phase",
+      "label": "Join world phase 1, where the altar is spawned",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "One Altar of the Sea God on the Strand",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 395912,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Both Chosen are present",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 918578,
+      "min": 2
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 918578,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 918578,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 1303749,
+      "spell": 1979737
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "No refining ten yards away at the former location",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 1303722,
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4116.97,
+      "y": -6933.78,
+      "z": 1.6691
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 1303749,
+      "spell": 1979737
+    },
+    {
+      "action": "assert",
+      "label": "Raw Naga Tail refined from the first bank",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 1303722,
+      "min": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4111.05,
+      "y": -6932.18,
+      "z": 1.6098
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 1303749,
+      "spell": 1979737
+    },
+    {
+      "action": "assert",
+      "label": "Raw Naga Tail refined from the opposite bank",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 1303722,
+      "min": 2,
+      "within_ms": 8000
+    }
+  ]
+}

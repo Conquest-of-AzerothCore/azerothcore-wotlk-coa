@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "name": "Barkeep Nazrim sells the beer for A Tipsy Destiny (#16266)",
+  "contract": [
+    "Issue #16266: at the Azzar Faire tavern Barkeep Nazrim 371975 opens the inn bind prompt at once, so the beer for A Tipsy Destiny (1650220) cannot be bought from him. The client runs a lone gossip option without showing the menu.",
+    "Ascension's creature cache (hertigservices/ascension-data, captured 2026-09-04) lists Mug of the Best Beer in Azzar 558517 as his quest item, and SuperTrack.dbc places the quest's objective at his spawn.",
+    "He offers the inn and his goods, sells the mug for 5 Azzar Faire Tickets 558530 (ItemExtendedCost 54013, as Zanket 371910 does), and the bought mug completes the quest."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "guest", "race": 1, "class": 1, "level": 60 }
+  ],
+  "creatures": [
+    { "id": "mojojuju", "owner": "guest", "entry": 371917, "faction": 35, "level": 70, "distance": 3 },
+    { "id": "nazrim", "owner": "guest", "entry": 371975, "faction": 35, "level": 70, "distance": 2 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 1000 },
+    { "action": "add_item", "actor": "guest", "item": 558530, "count": 5 },
+    { "action": "quest_accept", "label": "Take A Tipsy Destiny from Mojojuju", "actor": "guest", "quest": 1650220,
+      "entry": 371917 },
+    { "action": "assert", "label": "The quest is in progress", "actor": "guest", "metric": "quest_status",
+      "quest": 1650220, "equals": 3, "within_ms": 3000 },
+    { "action": "gossip_hello", "actor": "guest", "target": "nazrim" },
+    { "action": "assert", "label": "DISCRIMINATING: Nazrim offers more than the inn", "actor": "guest",
+      "metric": "gossip_options", "equals": 2, "within_ms": 2000 },
+    { "action": "assert", "label": "The inn stays", "actor": "guest", "metric": "gossip_option_text", "index": 0,
+      "text": "Make this inn your home.", "equals": 1 },
+    { "action": "assert", "label": "His goods are offered", "actor": "guest", "metric": "gossip_option_text", "index": 1,
+      "text": "Let me browse your goods.", "equals": 1 },
+    { "action": "gossip_select", "actor": "guest", "option": 1 },
+    { "action": "assert", "label": "The beer costs 5 tickets", "actor": "guest", "metric": "vendor_extended_cost",
+      "item": 558517, "equals": 54013, "within_ms": 2000 },
+    { "action": "client_packet", "label": "Buy the beer", "actor": "guest", "opcode": 418, "consumed": false,
+      "fields": [{ "actor_guid": "nazrim" }, { "u32": 558517 }, { "vendor_slot": 558517 }, { "u32": 1 }, { "u8": 0 }] },
+    { "action": "assert", "label": "The beer is in the bags", "actor": "guest", "metric": "item_count", "item": 558517,
+      "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "The beer took the 5 tickets", "actor": "guest", "metric": "item_count",
+      "item": 558530, "equals": 0 },
+    { "action": "assert", "label": "The beer completes A Tipsy Destiny", "actor": "guest", "metric": "quest_status",
+      "quest": 1650220, "equals": 1, "within_ms": 2000 }
+  ]
+}

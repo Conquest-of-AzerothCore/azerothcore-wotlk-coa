@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "name": "Stormwitch Staff worldforged pickup (#16358)",
+  "contract": "Stormwitch Staff stands at its recorded spot beside the Durotar harpy nest instead of inside the rock wall, has at least 0.3 yd of clearance, and opens and offers loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 1110.438,
+    "y": -4657.516,
+    "z": 27.245,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16358: Stormwitch Staff is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95623,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16358: Stormwitch Staff stands at the corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6942252,
+      "spawn_type": "gameobject",
+      "x": 1109.938,
+      "y": -4657.516,
+      "z": 26.845,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#16358: Stormwitch Staff rests on the floor",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6942252,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "label": "#16358: Stormwitch Staff has open space around it",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6942252,
+      "spawn_type": "gameobject",
+      "min": 0.3
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95623
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16358: Stormwitch Staff opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16358: Stormwitch Staff offers loot",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}

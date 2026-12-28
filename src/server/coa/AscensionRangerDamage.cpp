@@ -2,7 +2,9 @@
 
 #include "AscensionClientSpellPatches.h"
 #include "AscensionRangerDamage.h"
+#include "Creature.h"
 #include "ItemTemplate.h"
+#include "LocalLevelScaling.h"
 #include "Log.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -13,7 +15,9 @@
 #include "WorldSession.h"
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <limits>
+#include <utility>
 
 namespace
 {
@@ -238,6 +242,78 @@ class spell_ascension_ranger_rusty_shiv_damage : public SpellScript
     }
 };
 
+constexpr std::array<std::pair<uint32, uint32>, 8> ASSAULT_LEGACY_TRIGGERS = {{
+    {803108, 803109},
+    {503099, 582824},
+    {503100, 582825},
+    {503101, 582826},
+    {503102, 582827},
+    {503103, 582828},
+    {503104, 582829},
+    {503105, 582830}
+}};
+
+void ApplyAssaultLegacyTriggerContract(SpellInfo* spellInfo)
+{
+    auto const rank = std::find_if(ASSAULT_LEGACY_TRIGGERS.begin(), ASSAULT_LEGACY_TRIGGERS.end(),
+        [spellInfo](std::pair<uint32, uint32> const& value) { return value.first == spellInfo->Id; });
+    if (rank == ASSAULT_LEGACY_TRIGGERS.end() || spellInfo->SpellFamilyName != RANGER_SPELL_FAMILY)
+        return;
+
+    SpellEffectInfo& legacy = spellInfo->Effects[EFFECT_1];
+    if (legacy.Effect == 0)
+        return;
+
+    if (legacy.Effect == SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE && legacy.TriggerSpell == rank->second)
+    {
+        legacy.Effect = 0;
+        legacy.TriggerSpell = 0;
+        legacy.BasePoints = 0;
+        legacy.DieSides = 0;
+        legacy.RealPointsPerLevel = 0.0f;
+    }
+    else
+        LOG_ERROR("coa", "Skipped unexpected Assault legacy trigger record {}", spellInfo->Id);
+}
+
+class spell_ascension_ranger_wild_strike : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_ranger_wild_strike);
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        return spellInfo->SpellFamilyName == RANGER_SPELL_FAMILY &&
+            spellInfo->Effects[EFFECT_1].Effect == SPELL_EFFECT_TRIGGER_SPELL &&
+            spellInfo->Effects[EFFECT_1].TriggerSpell == SPELL_RANGER_WILD_STRIKE_OFF_HAND &&
+            spellInfo->Effects[EFFECT_2].Effect == SPELL_EFFECT_NORMALIZED_WEAPON_DMG &&
+            ValidateSpellInfo({ SPELL_RANGER_WILD_STRIKE_OFF_HAND });
+    }
+
+    bool Load() override
+    {
+        Unit* caster = GetCaster();
+        return caster && caster->IsPlayer() && caster->ToPlayer()->getClass() == CLASS_RANGER;
+    }
+
+    void LaunchOffHand(SpellEffIndex effIndex)
+    {
+        PreventHitDefaultEffect(effIndex);
+        Player* player = GetCaster()->ToPlayer();
+        Unit* target = GetHitUnit();
+        if (!player || !target || !target->IsAlive() || !player->GetWeaponForAttack(OFF_ATTACK, true))
+            return;
+
+        int32 flatBonus = std::max(0, GetSpellInfo()->Effects[EFFECT_2].CalcValue(player));
+        player->CastCustomSpell(target, SPELL_RANGER_WILD_STRIKE_OFF_HAND, &flatBonus, nullptr, nullptr, true);
+    }
+
+    void Register() override
+    {
+        OnEffectLaunchTarget += SpellEffectFn(spell_ascension_ranger_wild_strike::LaunchOffHand,
+            EFFECT_1, SPELL_EFFECT_TRIGGER_SPELL);
+    }
+};
+
 void ApplyWildStrikeOffHandContract(SpellInfo* spellInfo)
 {
     if (spellInfo->Id != SPELL_RANGER_WILD_STRIKE_OFF_HAND ||
@@ -262,10 +338,18 @@ void ApplyAscensionRangerDamageContracts(SpellInfo* spellInfo)
     if (!spellInfo)
         return;
 
+    ApplyAssaultLegacyTriggerContract(spellInfo);
     ApplyWildStrikeOffHandContract(spellInfo);
     ApplyFalconstrikeWeaponContract(spellInfo);
     ApplyFalconstrikeRangedWeaponContract(spellInfo);
     ApplyFalconstrikeCooldownContract(spellInfo);
+
+    if (spellInfo->Id == SPELL_RANGER_RUSTY_SHIV_DAMAGE && spellInfo->SpellFamilyName == RANGER_SPELL_FAMILY)
+    {
+        spellInfo->AscensionInheritsResolvedAmount = true;
+        spellInfo->AscensionInheritsPowerScaling = true;
+        return;
+    }
 
     if (spellInfo->Id != SPELL_RANGER_RUSTY_SHIV ||
         spellInfo->SpellFamilyName != RANGER_SPELL_FAMILY)
@@ -292,6 +376,27 @@ void ApplyAscensionRangerDamageContracts(SpellInfo* spellInfo)
 
 void AddAscensionRangerDamageScripts()
 {
+    RegisterSpellScript(spell_ascension_ranger_wild_strike);
     RegisterSpellScript(spell_ascension_ranger_rusty_shiv);
     RegisterSpellScript(spell_ascension_ranger_rusty_shiv_damage);
+}
+
+uint32 AscensionRangerShownDamage(Spell const* spell, Player const* player, Unit const* target, uint32 damage)
+{
+    if (!player || !target)
+        return damage;
+    Creature const* creature = target->ToCreature();
+    if (!creature)
+        return damage;
+    uint32 const viewMaxHealth = LocalLevelScaling::ViewMaxHealthFor(player, creature);
+    if (!viewMaxHealth)
+        return damage;
+    uint32 const leechDamage = spell ? spell->GetScriptHealthLeechDamage() : 0;
+    if (leechDamage && target->IsAlive())
+        return leechDamage;
+    uint32 const realMaxHealth = std::max<uint32>(creature->GetMaxHealth(), 1u);
+    uint32 const inverted = damage ? std::max<uint32>(1u, uint32(std::min<double>(
+        std::round(double(damage) * double(viewMaxHealth) / double(realMaxHealth)),
+        double(std::numeric_limits<uint32>::max())))) : 0;
+    return std::max(leechDamage, inverted);
 }

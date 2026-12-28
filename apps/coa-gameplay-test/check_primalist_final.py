@@ -28,6 +28,9 @@ if mode in ['douse', 'sacred-grove']:
 elif mode == 'stone-skin':
     assert values['active_parry'] == values['base_parry'] > 0
     assert 0 < values['rating_parry'] - values['active_parry'] < 100
+    assert values['rating_rating'] - values['active_rating'] == 100
+    assert values['flat_rating'] == values['rating_rating']
+    assert values['flat_parry'] > values['rating_parry']
     controls = {680448, 800178, 803140, 403, 302590}
     for key, baseline in values.items():
         if not key.startswith('base_') or key in ['base_parry', 'base_rating']:
@@ -36,23 +39,28 @@ elif mode == 'stone-skin':
         spell = int(suffix.split('_')[0])
         assert baseline > 0
         for phase in ['active', 'rating']:
-            bonus = 0 if spell in controls else values[phase + '_parry'] / 100
+            bonus = 0 if spell in controls else 0.65 * values[phase + '_rating'] / 100
             expected = baseline * (1 + bonus)
             assert abs(values[phase + '_' + suffix] - expected) <= 2, (phase, key, values, expected)
         assert values['removed_' + suffix] == baseline, (key, values)
-    print('Stone Skin: displayed parry gives the same damage percentage; direct/periodic families, controls and removal verified')
-    print('Observed parry percentages:', values['active_parry'], values['rating_parry'])
+    for key in ['803138_0', '804002_0', '300693_0']:
+        assert values['flat_' + key] == values['rating_' + key], (key, values)
+    print('Stone Skin: parry rating gives 0.65% per point; flat parry chance ignored; controls and removal verified')
+    print('Observed parry ratings:', values['active_rating'], values['rating_rating'], 'parry %:', values['flat_parry'])
 elif mode == 'wildheart':
     expected = int((values['max_mana'] - 1000 + values['wildheart_cost']) * .05)
     assert values['mana_recovery'] == expected, (values, expected)
     print('Wildheart: five percent of missing Mana after the ordinary cast cost')
 elif mode == 'ancient-war':
-    for phase, percent in [('baseline', 20), ('active', 26), ('expired', 20)]:
+    for phase, heal_percent, damage_percent in [('baseline', 20, 30), ('active', 50, 30), ('expired', 20, 30)]:
         hit, offhand = values[phase + 'hit'], values[phase + 'offhand']
-        assert hit > 0 and values[phase + 'white'] == 0, (phase, values)
-        expected = int(hit) * percent // 100 + int(offhand) * percent // 100
-        assert values[phase + 'heal'] == values[phase + 'copy'] == expected, (phase, values, expected)
-        print(phase, hit, 'main-hand and', offhand, 'offhand damage;', expected, 'per Hammer recipient')
+        assert hit > 0 and offhand > 0 and values[phase + 'white'] == 0, (phase, values)
+        expected_heal = int(offhand) * heal_percent // 100
+        expected_damage = int(offhand) * damage_percent // 100
+        assert values[phase + 'heal'] == expected_heal, (phase, values, expected_heal)
+        assert values[phase + 'copy'] == expected_damage, (phase, values, expected_damage)
+        print(phase, offhand, 'offhand fired first (main-hand', hit, 'gated by 100ms ICD);',
+              expected_heal, 'heal /', expected_damage, 'damage per Hammer recipient')
 elif mode == 'neptulon-wrath':
     assert values['crash_available_mana'] >= values['crash_mana_cost'] > 0
     expected = int(values['caster_ap'] * .35)

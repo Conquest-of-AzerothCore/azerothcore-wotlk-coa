@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "name": "Legacy Heroic and Mythic dungeon items apply rescaled ilvl 61 and 64 stats",
+  "contract": [
+    "Twenty-one legacy 151xxxx/161xxxx and 152xxxx/162xxxx Heroic (ilvl 61) and Mythic (ilvl 64) dungeon",
+    "item pairs previously kept their base Classic stat_value1..4 while their armor, block, damage, and",
+    "item level scaled. Rescaling them grants proper ilvl 61/64 stat deltas when equipped: Footpads of the",
+    "Fang (1510411/1610411) grant +19/+23 Agility and Stamina, Kresh's Back (1513245/1613245) grants",
+    "+23/+28 Defense Rating, and Scorn's Focal Dagger (1523168/1623168) grants +54/+65 Spell Power."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn settle",
+      "ms": 4000
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 9077
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 9116
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 1180
+    },
+    {
+      "action": "snapshot",
+      "label": "Baseline Agility",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 1,
+      "save_as": "agi0"
+    },
+    {
+      "action": "snapshot",
+      "label": "Baseline Stamina",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 2,
+      "save_as": "sta0"
+    },
+    {
+      "action": "snapshot",
+      "label": "Baseline Defense Rating",
+      "actor": "p",
+      "metric": "combat_rating",
+      "rating": 1,
+      "save_as": "def0"
+    },
+    {
+      "action": "snapshot",
+      "label": "Baseline Spell Power",
+      "actor": "p",
+      "metric": "spell_power",
+      "school": 2,
+      "save_as": "sp0"
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 1510411
+    },
+    {
+      "action": "equip",
+      "label": "Equip Heroic Footpads of the Fang (1510411)",
+      "actor": "p",
+      "item": 1510411,
+      "slot": 7
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Footpads of the Fang grant +19 Agility",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 1,
+      "relative_to": "agi0",
+      "equals": 19
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Footpads of the Fang grant +19 Stamina",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 2,
+      "relative_to": "sta0",
+      "equals": 19
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 1610411
+    },
+    {
+      "action": "equip",
+      "label": "Equip Mythic Footpads of the Fang (1610411)",
+      "actor": "p",
+      "item": 1610411,
+      "slot": 7
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Footpads of the Fang grant +23 Agility",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 1,
+      "relative_to": "agi0",
+      "equals": 23
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Footpads of the Fang grant +23 Stamina",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 2,
+      "relative_to": "sta0",
+      "equals": 23
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 1523168
+    },
+    {
+      "action": "equip",
+      "label": "Equip Heroic Scorn's Focal Dagger (1523168)",
+      "actor": "p",
+      "item": 1523168,
+      "slot": 15
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Scorn's Focal Dagger grants +54 Spell Power",
+      "actor": "p",
+      "metric": "spell_power",
+      "school": 2,
+      "relative_to": "sp0",
+      "equals": 54
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 1623168
+    },
+    {
+      "action": "equip",
+      "label": "Equip Mythic Scorn's Focal Dagger (1623168)",
+      "actor": "p",
+      "item": 1623168,
+      "slot": 15
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Scorn's Focal Dagger grants +65 Spell Power",
+      "actor": "p",
+      "metric": "spell_power",
+      "school": 2,
+      "relative_to": "sp0",
+      "equals": 65
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 1513245
+    },
+    {
+      "action": "equip",
+      "label": "Equip Heroic Kresh's Back (1513245)",
+      "actor": "p",
+      "item": 1513245,
+      "slot": 16
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Kresh's Back grants +23 Defense Rating",
+      "actor": "p",
+      "metric": "combat_rating",
+      "rating": 1,
+      "relative_to": "def0",
+      "equals": 23
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 1613245
+    },
+    {
+      "action": "equip",
+      "label": "Equip Mythic Kresh's Back (1613245)",
+      "actor": "p",
+      "item": 1613245,
+      "slot": 16
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Kresh's Back grants +28 Defense Rating",
+      "actor": "p",
+      "metric": "combat_rating",
+      "rating": 1,
+      "relative_to": "def0",
+      "equals": 28
+    }
+  ]
+}

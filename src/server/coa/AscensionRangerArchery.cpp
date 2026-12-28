@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionClientSpellPatches.h"
+#include "AscensionRangerDamage.h"
 #include "DBCStores.h"
 #include "Log.h"
 #include "Player.h"
@@ -34,6 +35,7 @@ enum RangerArcherySpells : uint32
     SPELL_INCENDIARY_SHOT = 524870,
     SPELL_INCENDIARY_ARROWS = 524869,
     SPELL_INCENDIARY_EXPLOSION = 570182,
+    SPELL_FIRE_ARROWS = 681109,
     SPELL_HAWKEYE = 800358,
     SPELL_HAWKEYE_ARROW = 801192,
     SPELL_HUNTING_QUIVER = 800262,
@@ -255,6 +257,8 @@ public:
 
         Spell* spender = target != player ? ResolveIncendiarySpender(player, spell, target) : nullptr;
         bool const piercing = IsPiercingShot(info);
+        if (spender || piercing)
+            damage = AscensionRangerShownDamage(spell, player, target, damage);
         if (spender == spell || piercing)
         {
             uint32 const remembered = TakeLandedDamage(player, target, info->Id);
@@ -443,6 +447,18 @@ public:
         ApplySkirmishersQuiverCriticalDamageSchools(info);
         ApplyStuddedArrowsDamageModifier(info);
         ApplyQuickShotRange(info);
+        if (IsRangerSpell(info))
+        {
+            if (info->Id == SPELL_INCENDIARY_EXPLOSION || info->Id == SPELL_PIERCED_BLEED)
+            {
+                info->AscensionInheritsResolvedAmount = true;
+                info->AscensionInheritsPowerScaling = true;
+            }
+            else if (info->Id == SPELL_FIRE_ARROWS)
+            {
+                info->AscensionInheritsPowerScaling = true;
+            }
+        }
     }
 };
 }

@@ -57,13 +57,15 @@ to 1658.
 | [0047](0047-pyromancer-inferno-counts-the-whole-critical-heal.md) | Inferno counts the whole critical heal | accepted; issue #15772 |
 | [0048](0048-pyromancer-scorched-reaches-the-ignis-ultimatus-hit.md) | Scorched reaches the Ignis Ultimatus hit | accepted; issue #15694 |
 | [0049](0049-pyromancer-flame-step-surges-the-swim-speed-in-water.md) | Flame Step surges the swim speed in water | accepted; issue #13794 |
-| [0050](0050-pyromancer-aspect-of-time-copies-flames-of-neltharion-with-504751.md) | Aspect of Time copies Flames of Neltharion with 504751 | accepted; issue #15198 |
+| [0050](0050-pyromancer-aspect-of-time-copies-flames-of-neltharion-with-504751.md) | Aspect of Time copies Flames of Neltharion with 504751 | accepted; issue #15198 (chaining revised by 0058) |
 | [0051](0051-pyromancer-fiery-passion-spreads-from-a-killed-target.md) | Fiery Passion spreads from a killed target | accepted; issue #15668 (owner ruling 2026-12-15) |
 | [0052](0052-pyromancer-fiery-passion-spreads-to-the-enemy-that-needs-it-most.md) | Fiery Passion spreads to the enemy that needs it most | accepted; issue #15671 (owner ruling 2026-12-15) |
 | [0053](0053-pyromancer-draconic-aspect-survives-mounting.md) | Draconic Aspect survives mounting | accepted; issue #13827 (owner ruling 2026-12-15) |
 | [0054](0054-pyromancer-kaels-command-dormancy-is-707060-on-the-phoenix-which-casts-its-heals.md) | Kael's Command dormancy is 707060 on the Phoenix, which casts its heals | accepted; issue #10224 (owner ruling 2026-12-15) |
 | [0055](0055-pyromancer-death-from-above-flies-forward-and-soar-ends-at-landing.md) | Death From Above flies forward and Soar ends at landing | accepted; issue #14407 (owner ruling 2026-12-15) |
 | [0056](0056-pyromancer-explode-returns-to-the-bar-before-the-echo-ranks-are-forgotten.md) | Explode returns to the bar before the Echo ranks are forgotten | accepted; issue #7120 (regression since #11283) |
+| [0057](0057-pyromancer-pillar-of-flame-primary-target-takes-both-effects.md) | Pillar of Flame primary target takes both effects | accepted; reverses #7802 |
+| [0058](0058-pyromancer-aspect-of-time-secondary-pool.md) | Aspect of Time uses Ascension Live's three-secondary-aura pool | accepted; revises 0050 |
 
 ## Count of record
 

@@ -793,8 +793,8 @@ namespace PathToAscension
             169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 193, 200,
             201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218,
             219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 237, 238, 239,
-            240, 241, 242, 244, 245, 247, 249, 250, 251, 258, 259, 260, 261, 265, 266, 267, 268, 269, 270,
-            271, 273, 275, 276, 277
+            240, 241, 242, 244, 245, 246, 247, 249, 250, 251, 258, 259, 260, 261, 265, 266, 267, 268, 269,
+            270, 271, 273, 275, 276, 277
         };
         return std::binary_search(std::begin(ids), std::end(ids), tutorialId);
     }
@@ -1058,6 +1058,9 @@ public:
                 break;
             case CoAProgressEvent::AppearanceCollected:
                 RecordAppearance(player, value);
+                break;
+            case CoAProgressEvent::PetAppearanceCollected:
+                CompleteVerifiedTutorial(player, 246);
                 break;
             case CoAProgressEvent::ExperimentalTeleporter:
                 CompleteVerifiedTutorial(player, 31);

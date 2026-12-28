@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionBattlegroundCombat.h"
 #include "GameTime.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -61,6 +62,8 @@ enum ChronomancerSecondarySpells : uint32
     SPELL_TEMPORAL_ANOMALY = 806315,
     SPELL_TEMPORAL_ANOMALY_HEAL = 807799,
     SPELL_INFINITE_SHIELD_HEAL = 520458,
+    SPELL_CHRONOMANCER_CLASS_TUNING = 887010,
+    SPELL_WAR_DRUMS_HEALING = 570759,
     SPELL_AEON_REND = 583248,
     SPELL_PURE_CHAOS = 807569,
     SPELL_TIME_LOOP = 807571,
@@ -752,6 +755,55 @@ public:
                     effect.ApplyAuraName = SPELL_AURA_DUMMY;
                     effect.TriggerSpell = 0;
                 }
+        if (info->Id == SPELL_RIPPLE_HEAL && info->SpellFamilyName == ChronomancerSpellFamily &&
+            info->Effects[EFFECT_0].Effect == SPELL_EFFECT_HEAL)
+            info->Effects[EFFECT_0].BonusMultiplier = (1.5f / 3.5f) * 1.88f;
+        if (info->Id == SPELL_INFINITE_SHIELD_HEAL && info->SpellFamilyName == ChronomancerSpellFamily)
+            info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
+    }
+};
+
+class chronomancer_infinite_shield_heal : public AllSpellScript
+{
+public:
+    chronomancer_infinite_shield_heal() : AllSpellScript("chronomancer_infinite_shield_heal",
+        {ALLSPELLHOOK_ON_CALCULATED_TARGET}) { }
+
+    void OnSpellCalculatedTarget(Spell* spell, Unit* target, TargetInfo& hit) override
+    {
+        if (!target || hit.missCondition != SPELL_MISS_NONE || hit.damage > 0)
+            return;
+        SpellInfo const* info = spell->GetSpellInfo();
+        if (!info || info->Id != SPELL_INFINITE_SHIELD_HEAL ||
+            info->SpellFamilyName != ChronomancerSpellFamily)
+            return;
+        Unit* caster = spell->GetOriginalCaster() ? spell->GetOriginalCaster() : spell->GetCaster();
+        Player* player = caster ? caster->ToPlayer() : nullptr;
+        if (!player || player->getClass() != CLASS_CHRONOMANCER)
+            return;
+        int32 const base = std::max(0, info->Effects[EFFECT_0].CalcValue(player));
+        AscensionBattlegroundCombat::StatTermScope const scope(player, player, target, info, EFFECT_0);
+        AscensionBattlegroundCombat::StatTermReader const terms(player, info, EFFECT_0);
+        int32 const sp = std::max(0, terms.SpellPower(info->GetSchoolMask()));
+        float const levelPenalty = player->CalculateLevelPenalty(info);
+        int64 const bonus = int64(std::lround(double(sp) * 0.28 * double(levelPenalty)));
+        float doneMod = player->GetTotalAuraMultiplier(SPELL_AURA_MOD_HEALING_DONE_PERCENT,
+            [](AuraEffect const* aurEff) { return aurEff->GetId() != SPELL_CHRONOMANCER_CLASS_TUNING; });
+        if (AuraEffect const* drums = player->GetAuraEffect(SPELL_WAR_DRUMS_HEALING, EFFECT_0))
+            AddPct(doneMod, drums->GetAmount());
+        doneMod *= player->GetTotalAuraMultiplier(
+            SPELL_AURA_ASCENSION_MOD_HEALING_DONE_VERSUS_AURASTATE,
+            [target](AuraEffect const* aurEff)
+            {
+                return target->HasAuraState(AuraStateType(aurEff->GetMiscValue()));
+            });
+        double const raw = double(std::max<int64>(0, int64(base) + bonus)) * double(std::max(0.0f, doneMod));
+        uint32 const beforeTaken = uint32(std::clamp(int64(std::llround(raw)), int64(0),
+            int64(std::numeric_limits<int32>::max())));
+        uint32 const afterTaken = target->SpellHealingBonusTaken(player, info, beforeTaken, HEAL);
+        hit.damageBeforeTakenMods = -int32(std::min<uint32>(beforeTaken,
+            uint32(std::numeric_limits<int32>::max())));
+        hit.damage = -int32(std::min<uint32>(afterTaken, uint32(std::numeric_limits<int32>::max())));
     }
 };
 
@@ -1025,6 +1077,7 @@ void AddSC_AscensionChronomancerSecondary()
     new chronomancer_secondary_casts();
     new chronomancer_secondary_hits();
     new chronomancer_secondary_metadata();
+    new chronomancer_infinite_shield_heal();
     new chronomancer_time_loop_lock();
     new chronomancer_time_loop_channel();
     new chronomancer_bronze_timeways();

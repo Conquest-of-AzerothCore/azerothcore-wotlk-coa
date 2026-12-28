@@ -17521,6 +17521,12 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          1153480,
+          1,
+          "dummy",
+          "caster"
         ]
       ],
       "summoned_pet": {
@@ -17560,7 +17566,7 @@
       "name": "Arclight Core (mark consumption hit amount)",
       "variant": "mark_amount",
       "label_suffix": "mark_amount",
-      "observe_source": "704449 Arclight Core: on Makeshift Dynamite damage (AscensionTinkerEvents.cpp:139, 219) the target gets 524904 (DurationIndex 32, 6000 ms); the next non-periodic spell damage of a permanent device (Scrapmaw 50048) on it casts 524903 and removes the mark (AscensionTinkerEvents.cpp:69-74). Scrapmaw (500242) is summoned, its damaging abilities' autocast off; Makeshift Dynamite 572888 is cast at the dummy (20 yd), the pet is sent at the dummy and 3000 ms later is asked to cast Missile Swarm 807386 (skill line 10041, a periodic trigger of 807532 -> 807387 Physical hits within 10 yd of the pet). Amount of the one 524903 hit (non-critical): EffectBasePoints[0] 61 + DieSides 1 = 62, RealPointsPerLevel 9.33 x (pet level 60 - BaseLevel 14) = 429.18, plus 0.2 x the owner's RAP 236 = 47.2 (AscensionTinkerData.h:39, sp 0.2 on spell power 0): 538.38; the pet casts it (AscensionTinkerEvents.cpp:72), so no 887016; Fire, dummy resistance 0. The pet carries +20% Hit Chance 43689 (aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 19 + 1, set once after the summon by summoned_pet pet_auras): Scrapmaw has no spell hit of its own (owned_creature_spell_hit_chance 0), so 524903 missed at the base 4% magic rate (Unit.cpp:4101, 96 - level difference); with +20 the hit chance is clamped to 100% (Unit.cpp:4145-4148) and every consumption leaves a hit to read (gap G-T9-1, design A)."
+      "observe_source": "704449 Arclight Core: on Makeshift Dynamite damage (AscensionTinkerEvents.cpp:139, 219) the target gets 524904 (DurationIndex 32, 6000 ms); the next non-periodic spell damage of a permanent device (Scrapmaw 50048) on it casts 524903 and removes the mark (AscensionTinkerEvents.cpp:69-74). Scrapmaw (500242) is summoned, its damaging abilities' autocast off; Makeshift Dynamite 572888 is cast at the dummy (20 yd), the pet is sent at the dummy and 3000 ms later is asked to cast Missile Swarm 807386 (skill line 10041, a periodic trigger of 807532 -> 807387 Physical hits within 10 yd of the pet). Amount of the one 524903 hit (non-critical): EffectBasePoints[0] 61 + DieSides 1 = 62, RealPointsPerLevel 9.33 x (pet level 60 - BaseLevel 14) = 429.18, plus 0.2 x the owner's RAP 236 = 47.2 (AscensionTinkerData.h:39, sp 0.2 on spell power 0): 538.38; the pet casts it (AscensionTinkerEvents.cpp:72), so no 887016; Fire, dummy resistance 0. The pet carries +20% Hit Chance 43689 (aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 19 + 1, set once after the summon by summoned_pet pet_auras): Scrapmaw has no spell hit of its own (owned_creature_spell_hit_chance 0), so 524903 missed at the base 4% magic rate (Unit.cpp:4101, 96 - level difference); with +20 the hit chance is clamped to 100% (Unit.cpp:4145-4148) and every consumption leaves a hit to read (gap G-T9-1, design A). The dummy carries Roar of Sacrifice 1153480 (12 s crit immunity) so the single non-critical 524903 hit cannot roll a critical strike now that Scrapmaw inherits owner ranged crit."
     },
     {
       "spell": 707395,
@@ -23567,8 +23573,8 @@
       "cast_in_before": false,
       "metric": "attack_power",
       "fields": {},
-      "before_expected": 121,
-      "expected": 127.05,
+      "before_expected": 236,
+      "expected": 247.8,
       "tolerance": 1,
       "wait_ms": 3000,
       "expire_ms": 500,
@@ -33640,14 +33646,14 @@
       "caster_entry": 500481,
       "creature_cast": true,
       "creature_weapon": {
-        "min_per_level": 1.0,
-        "max_per_level": 1.5,
-        "rap": 0.4,
-        "intellect": 0.4,
+        "min_per_level": 1.3,
+        "max_per_level": 1.9,
+        "rap": 1.0,
+        "intellect": 0.0,
         "attack_time_ms": 2000,
-        "source": "Scale sets the device's attack power to 0.4 x RAP + 0.4 x Intellect and its base weapon damage to level x 1.0 .. x 1.5 (AscensionTinkerSummons.cpp:119-124); creature_template 500481 BaseAttackTime 0 loads as BASE_ATTACK_TIME 2000 (ObjectMgr.cpp:1302-1303), DamageModifier 1, BaseVariance 1 (world DB)"
+        "source": "Scale sets the device's attack power to owner RAP + max(Fire, Nature, Arcane SP) and its base weapon damage to level x 1.3 .. x 1.9 (AscensionTinkerSummons.cpp:120-128); creature_template 500481 BaseAttackTime 0 loads as BASE_ATTACK_TIME 2000 (ObjectMgr.cpp:1302-1303), DamageModifier 1, BaseVariance 1 (world DB)"
       },
-      "observe_source": "807291 tooltip 'forcing your pet to charge to the enemy for ${$805459m2+$805459ppl2} Physical Damage': the 805372 family script effect makes every Permanent device cast Sprocket Strike 805459 at the target (PetCast, AscensionTinkerAbilities.cpp:355-360). 805459 is CHARGE + NORMALIZED_WEAPON_DMG (BasePoints 23 + 1 = 24), DmgClass 2, SchoolMask 4 (Fire, the tooltip says Physical). ZIGGI-6K 500481 (Build: ZIGGI-6K 524840, SUMMON_PET) is summoned once before the arms; the Tinker device aura 707698 routes its damage through Creature::CalculateMinMaxDamage (StatSystem.cpp:1286-1340, 1547-1552): ((level x 1.0 .. x 1.5 + AP/14) x attack time) plus the 24 points, Fire, the dummy's Fire resistance read; spell penetration 823764 and the suit (Scrap 801816 at 100, Mechsuit 801384) on the caster every trial. Diagnostic 2026-12-06: AP 121 = int(0.4 x 236 + 0.4 x 68), weapon minimum 137.2857 = (60 + 121/14) x 2.0, 9 non-critical hits mean 188.9 against 191.29."
+      "observe_source": "807291 tooltip 'forcing your pet to charge to the enemy for ${$805459m2+$805459ppl2} Physical Damage': the 805372 family script effect makes every Permanent device cast Sprocket Strike 805459 at the target (PetCast, AscensionTinkerAbilities.cpp:355-360). 805459 is CHARGE + NORMALIZED_WEAPON_DMG (BasePoints 23 + 1 = 24), DmgClass 2, SchoolMask 4 (Fire, the tooltip says Physical). ZIGGI-6K 500481 (Build: ZIGGI-6K 524840, SUMMON_PET) is summoned once before the arms; the Tinker device aura 707698 routes its damage through Creature::CalculateMinMaxDamage (StatSystem.cpp:1286-1340, 1547-1552): ((level x 1.3 .. x 1.9 + AP/14) x attack time) plus the 24 points, Fire, the dummy's Fire resistance read; spell penetration 823764 and the suit (Scrap 801816 at 100, Mechsuit 801384) on the caster every trial. Diagnostic 2026-12-06: AP 121 = int(0.4 x 236 + 0.4 x 68), weapon minimum 137.2857 = (60 + 121/14) x 2.0, 9 non-critical hits mean 188.9 against 191.29."
     },
     {
       "spell": 504680,

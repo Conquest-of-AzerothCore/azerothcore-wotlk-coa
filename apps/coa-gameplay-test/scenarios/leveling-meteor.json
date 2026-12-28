@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "name": "Meteor impact",
+  "contract": "Place a single hazard on an isolated player. The warning precedes damage and leaves time to escape.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -11872.1,
+    "y": -309.05,
+    "z": 11.61,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 20000,
+      "value": 20000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 254955,
+      "distance": 1,
+      "as": "meteor"
+    },
+    {
+      "action": "wait",
+      "ms": 780
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The warning is harmless",
+      "metric": "health",
+      "equals": 20000,
+      "within_ms": 20
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "health",
+      "max": 18500,
+      "label": "The impact damages a stationary target",
+      "within_ms": 3000
+    }
+  ]
+}

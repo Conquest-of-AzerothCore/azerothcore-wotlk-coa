@@ -39,6 +39,7 @@
     { "action": "summon", "actor": "mythic", "entry": 1720, "as": "mythic_bruegal", "distance": 30,
       "unowned": true },
     { "action": "wait", "ms": 300 },
+    { "action": "set_health", "actor": "mythic", "value": 6000, "maximum": 6000 },
     { "action": "assert", "label": "Heroic Bruegal spawns with 150% health", "actor": "bruegal",
       "metric": "max_health", "equals": 565615 },
     { "action": "assert", "label": "Heroic melee deals 200%", "actor": "hero",

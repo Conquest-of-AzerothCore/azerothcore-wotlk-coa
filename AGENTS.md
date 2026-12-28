@@ -15,6 +15,7 @@ references below.
 - Git safety, branches, worktrees and ownership → @.agents/rules/git-safety.md
 - Client files never enter this repository (UI Lua/XML, assets, client packaging tools) →
   @.agents/rules/client-files.md
+- Id ranges reserved for live-realm content, never used in a change → @.agents/rules/reserved-id-ranges.md
 
 ## Skill
 

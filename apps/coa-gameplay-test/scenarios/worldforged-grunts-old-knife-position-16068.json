@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "name": "Worldforged Grunt's Old Knife lies at its Durotar catalogue spot (#16068)",
+  "contract": "#16068: the Shabby Knife pickup (entry 90606, guid 6941806, item 521084 Grunt's Old Knife) was moved 6.3 yd by the realm-map pass to the Kolkar tent's pin and kept z 50.078, so the blade sank into the ground. The fix restores first-pass row 6901004, the AscensionDB catalogue spot (-830.656, -4557.715, 50.078; 4 sightings), and its rotation. Expected: the knife lies there above the ground and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -831.7,
+    "y": -4556.7,
+    "z": 50.0,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90606,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the knife lies at its catalogue spot instead of 6.3 yd away at the tent pin",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -830.656,
+      "y": -4557.715,
+      "z": 50.078,
+      "max": 0.3,
+      "guid": 6941806,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the knife rests above the ground instead of half buried",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": 0.15,
+      "max": 0.6,
+      "guid": 6941806,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 90606
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the knife is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

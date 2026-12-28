@@ -3,6 +3,8 @@
 #include "AscensionBattlegroundCombat.h"
 #include "AscensionCultist.h"
 #include "AscensionCultistData.h"
+#include "AscensionItemPower.h"
+#include "Config.h"
 #include "DBCStores.h"
 #include "Map.h"
 #include "ObjectAccessor.h"
@@ -37,6 +39,37 @@ int32 ModifiedDuration(Player* player, uint32 id)
     int32 duration = info ? info->GetDuration() : 0;
     player->ApplySpellMod(id, SPELLMOD_DURATION, duration);
     return std::max(0, duration);
+}
+uint32 ScaleFlatHealPower(Player const* player, uint32 amount)
+{
+    if (!amount || !player || !player->GetMap() || player->GetLevel() < PvePower::MinimumLevel)
+        return amount;
+    Map const* map = player->GetMap();
+    auto equipped = [player](bool pvp)
+    {
+        unsigned total = 0;
+        for (uint8 slot = EQUIPMENT_SLOT_START; slot < EQUIPMENT_SLOT_END; ++slot)
+            if (Item const* item = player->GetItemByPos(INVENTORY_SLOT_BAG_0, slot))
+                if (!item->IsBroken())
+                    total += AscensionItemPower::OfItem(item->GetTemplate(), pvp);
+        return std::min(total, PvpPower::Cap);
+    };
+    if (sConfigMgr->GetOption<bool>("PvePower.Enable", true))
+    {
+        PvePower::MapKind kind = map->IsBattlegroundOrArena()
+            ? PvePower::Battleground
+            : (map->Instanceable() ? PvePower::Instance : PvePower::OpenWorld);
+        if (PvePower::Applies(PvePower::HealingMaps, kind))
+            amount = PvpPower::Scale(amount, equipped(false), PvePower::HealingBasisPoints);
+    }
+    if (sConfigMgr->GetOption<bool>("PvpPower.Enable", true))
+    {
+        bool warMode = player->HasAura(1004119) && !player->HasAura(9931032);
+        if (PvpPower::HealingContext(map->Instanceable(), map->IsBattlegroundOrArena(),
+            player->HasAura(1004019), warMode))
+            amount = PvpPower::Scale(amount, equipped(true), 2);
+    }
+    return amount;
 }
 std::vector<TempSummon*> PresenceTentacles(Player* player)
 {
@@ -227,7 +260,8 @@ class aura_ascension_cultist_event : public AuraScript
                         derived = uint32(std::max<long long>(0, std::llround(double(derived) *
                             double(AscensionBattlegroundCombat::UnscaledFactor(
                                 player, ally, sSpellMgr->GetSpellInfo(500748), true)))));
-                    Copy(player, ally, 500748, derived + uint32(std::max(0.0f, flat)));
+                    uint32 flatHeal = ScaleFlatHealPower(player, uint32(std::max(0.0f, flat)));
+                    Copy(player, ally, 500748, derived + flatHeal);
                     MarkVoidTouched(player, ally);
                 }
                 break;

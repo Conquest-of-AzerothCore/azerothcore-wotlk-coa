@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionVenomancer.h"
 #include "AscensionVenomancerData.h"
+#include "Creature.h"
 #include "DynamicObject.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -41,9 +42,6 @@ class aura_ascension_venomancer_lifecycle : public AuraScript
                 GetAura()->SetCharges(id == 504737 ? 2 : id == 505203 ? 5 : id == 808083 ? 12 : 1);
             GetAura()->SetUsingCharges(false);
         }
-        if (Named(GetSpellInfo(),804983) && (mode & AURA_EFFECT_HANDLE_REAPPLY))
-            if (AuraEffect* effect = GetAura()->GetEffect(EFFECT_2))
-                effect->SetAmount(0);
         if (Named(GetSpellInfo(),706962))
         {
             if (mode & AURA_EFFECT_HANDLE_REAPPLY)
@@ -130,8 +128,14 @@ class aura_ascension_venomancer_lifecycle : public AuraScript
             amount = 0;
             recalculate = false;
         }
-        if (id == 808083 || (Named(GetSpellInfo(),706962) && slot == 1))
+        if (id == 808083)
             recalculate = false;
+        if (Named(GetSpellInfo(),706962) && slot == 1)
+        {
+            if (AuraEffect const* source = GetAura()->GetEffect(EFFECT_0))
+                amount = source->GetAmount();
+            recalculate = false;
+        }
         if ((Any(GetSpellInfo(),{800871,804977,706962,804983}) && slot == 2) ||
             (id == 807153 && slot == 0) || (id == 706456 && slot > 0))
         {
@@ -284,11 +288,7 @@ class aura_ascension_venomancer_lifecycle : public AuraScript
         if (id == 807153 || (Named(GetSpellInfo(),804983) && slot == 2))
         {
             PreventDefaultAction();
-            if (!effect->GetAmount())
-            {
-                GetAura()->GetEffect(effect->GetEffIndex())->SetAmount(1);
-                Mushroom(player,*target);
-            }
+            Mushroom(player,*target);
         }
         if (Named(GetSpellInfo(), 800870) && slot == 2)
         {
@@ -391,12 +391,37 @@ class aura_ascension_venomancer_target_cap : public AuraScript
     PrepareAuraScript(aura_ascension_venomancer_target_cap);
     bool Check(Unit* target)
     {
-        return GetAura()->GetApplicationOfTarget(target->GetGUID()) || !GetSpellInfo()->MaxAffectedTargets ||
-            GetAura()->GetApplicationMap().size() < GetSpellInfo()->MaxAffectedTargets;
+        Aura* aura = GetAura();
+        uint32 cap = GetSpellInfo()->MaxAffectedTargets;
+        if (!cap || aura->GetApplicationOfTarget(target->GetGUID()))
+            return true;
+        Unit* caster = aura->GetCaster();
+        Unit* victim = caster && caster->IsCreature() && aura->GetId() == 652702 ? caster->GetVictim() : nullptr;
+        if (victim && target == victim)
+            return aura->GetApplicationMap().size() < cap;
+        uint32 reserve = 0;
+        if (victim && victim->IsAlive() && !aura->GetApplicationOfTarget(victim->GetGUID()) &&
+            !(victim->IsCreature() && (victim->ToCreature()->IsTotem() || victim->ToCreature()->IsAvoidingAOE())) &&
+            caster->IsValidAttackTarget(victim) &&
+            caster->IsWithinDistInMap(victim, Radius(652702), true, false, true) &&
+            !victim->IsImmunedToSpell(GetSpellInfo(), caster) &&
+            !victim->IsImmunedToSpellEffect(GetSpellInfo(), EFFECT_0, caster))
+            reserve = 1;
+        return aura->GetApplicationMap().size() + reserve < cap;
+    }
+    void Periodic(AuraEffect const*)
+    {
+        Unit* caster = GetCaster();
+        Unit* target = GetTarget();
+        if (GetId() == 652702 && caster && caster->IsCreature() && caster->GetEntry() == 45896 &&
+            target && !caster->CanSeeOrDetect(target))
+            PreventDefaultAction();
     }
     void Register() override
     {
         DoCheckAreaTarget += AuraCheckAreaTargetFn(aura_ascension_venomancer_target_cap::Check);
+        OnEffectPeriodic += AuraEffectPeriodicFn(aura_ascension_venomancer_target_cap::Periodic,
+            EFFECT_ALL, SPELL_AURA_ANY);
     }
 };
 uint32 constexpr Lethargic = 801013;

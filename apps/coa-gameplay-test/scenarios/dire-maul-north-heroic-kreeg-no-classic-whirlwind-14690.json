@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "name": "Dire Maul North Heroic: Stomper Kreeg no longer casts the classic Whirlwind (#14690)",
+  "contract": [
+    "#14690: Heroic Stomper Kreeg whirlwinded the melee for the fight's top hits. His kit row (14322, 0, 9002) cast",
+    "classic Whirlwind 15577 8-12 s into the fight and then every 12-16 s in every mode, a spell no Ascension log of",
+    "Kreeg shows (five SUB pulls cast Fierce Blow 975011, Bladestorm, Booze Spit, War Stomp and Drunken Rage). With",
+    "the row removed, a Heroic Kreeg held for 30 s casts Fierce Blow and never Whirlwind 15577, where the old row would",
+    "have cast it at least twice."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6, "o": 0.0 },
+  "players": [
+    { "id": "tank", "race": 1, "class": 1, "level": 60, "melee_hit_rating": 10000, "expertise_rating": 10000 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_health", "actor": "tank", "value": 100000000, "maximum": 100000000 },
+    { "action": "dungeon_difficulty_packet", "actor": "tank", "value": 1 },
+    { "action": "wait", "ms": 250 },
+    { "action": "teleport", "actor": "tank", "map": 429, "x": 491.231, "y": 97.3879, "z": -2.5004, "o": 4.03171 },
+    { "action": "assert", "label": "CONTROL: tank is in Dire Maul", "actor": "tank", "metric": "map_id",
+      "equals": 429, "within_ms": 10000 },
+    { "action": "assert", "label": "CONTROL: Dire Maul on Heroic", "actor": "tank", "metric": "map_difficulty",
+      "equals": 1 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "summon", "actor": "tank", "as": "kreeg", "entry": 14322, "distance": 4 },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "CONTROL: the Heroic template", "actor": "tank",
+      "metric": "nearby_creature_template", "entry": 14322, "equals": 114322 },
+    { "action": "encounter_start", "actor": "tank", "boss_entry": 14322, "radius": 30 },
+    { "action": "attack", "actor": "tank", "target": "kreeg" },
+    { "action": "assert", "label": "CONTROL: Kreeg is in combat", "actor": "kreeg", "metric": "combat",
+      "equals": 1, "within_ms": 10000 },
+    { "action": "assert", "label": "CONTROL: Kreeg casts his Ascension Fierce Blow", "actor": "tank",
+      "metric": "timeline_count", "event": "cast", "spell": 975011, "source_entry": 14322, "min": 1,
+      "within_ms": 30000 },
+    { "action": "wait", "label": "Hold Kreeg past two old Whirlwind timers", "ms": 30000 },
+    { "action": "assert", "label": "CONTROL: Kreeg is still alive and fighting", "actor": "kreeg",
+      "metric": "combat", "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: Kreeg never casts the classic Whirlwind", "actor": "tank",
+      "metric": "timeline_count", "event": "cast", "spell": 15577, "source_entry": 14322, "equals": 0 }
+  ]
+}

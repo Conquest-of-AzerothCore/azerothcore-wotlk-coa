@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "name": "Bonespike Shoulder strikes back at any melee attack (#16463)",
+  "contract": [
+    "Bonespike Shoulder 218034, Bonespike 16550: 'Deals $s1 damage to your target when you block, dodge, parry or are the",
+    "victim of a melee attack. This effect can only occur every 6 seconds.' ProcFlags 8, ProcChance 100. The world row",
+    "still carried the stock hit mask 2 (critical strikes only) and no cooldown, so it almost never fired.",
+    "aura_proc_rate replays the native proc decision for one hit result at a time; the chance is 100%, so every rate is",
+    "exactly 0 or 100. The creature then fights the wearer and must take Bonespike damage."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "wearer",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "attacker",
+      "owner": "wearer",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "wearer",
+      "item": 218034
+    },
+    {
+      "action": "equip",
+      "actor": "wearer",
+      "item": 218034,
+      "slot": 2
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Bonespike is on the wearer",
+      "actor": "wearer",
+      "metric": "aura",
+      "spell": 16550,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let the cooldown that equipping starts run out",
+      "ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: an ordinary melee hit always triggers it",
+      "actor": "wearer",
+      "metric": "aura_proc_rate",
+      "spell": 16550,
+      "target": "attacker",
+      "incoming": true,
+      "type_mask": 8,
+      "hit_mask": 1,
+      "trials": 100,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a dodge triggers it",
+      "actor": "wearer",
+      "metric": "aura_proc_rate",
+      "spell": 16550,
+      "target": "attacker",
+      "incoming": true,
+      "type_mask": 8,
+      "hit_mask": 16,
+      "trials": 100,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a parry triggers it",
+      "actor": "wearer",
+      "metric": "aura_proc_rate",
+      "spell": 16550,
+      "target": "attacker",
+      "incoming": true,
+      "type_mask": 8,
+      "hit_mask": 32,
+      "trials": 100,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a block triggers it",
+      "actor": "wearer",
+      "metric": "aura_proc_rate",
+      "spell": 16550,
+      "target": "attacker",
+      "incoming": true,
+      "type_mask": 8,
+      "hit_mask": 64,
+      "trials": 100,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a critical hit still triggers it",
+      "actor": "wearer",
+      "metric": "aura_proc_rate",
+      "spell": 16550,
+      "target": "attacker",
+      "incoming": true,
+      "type_mask": 8,
+      "hit_mask": 2,
+      "trials": 100,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a miss does not",
+      "actor": "wearer",
+      "metric": "aura_proc_rate",
+      "spell": 16550,
+      "target": "attacker",
+      "incoming": true,
+      "type_mask": 8,
+      "hit_mask": 4,
+      "trials": 100,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: once every 6 seconds",
+      "actor": "wearer",
+      "metric": "spell_proc_cooldown_ms",
+      "spell": 16550,
+      "equals": 6000
+    },
+    {
+      "action": "creature_attack",
+      "label": "The creature fights the wearer",
+      "actor": "attacker",
+      "target": "wearer"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Bonespike hurts the attacker",
+      "actor": "wearer",
+      "metric": "spell_damage_count",
+      "spell": 16550,
+      "target": "attacker",
+      "min": 1,
+      "within_ms": 20000
+    }
+  ]
+}

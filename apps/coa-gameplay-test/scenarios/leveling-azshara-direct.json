@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "name": "A focus without Drienna",
+  "contract": "An Alliance visitor brings the temple report first. Loot the focus from a living Spitelash Enchantress without asking Drienna for directions.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 4530.38,
+    "y": -6822.97,
+    "z": 140.833,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 55
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85020
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 85020,
+      "choice": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Prior quest 85020 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85020
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85021 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85021
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85016
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 85016,
+      "choice": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Prior quest 85016 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85016
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85021 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85021
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85021
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 85021,
+      "choice": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Prior quest 85021 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85021
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85023 from 916182",
+      "quest": 85023,
+      "entry": 916182
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85023 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85023
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 916017",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 916017
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85023, objective 0 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4800,
+      "quest": 85023,
+      "index": 0
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "p",
+      "guid": 35990
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 7886,
+      "kill": true,
+      "radius": 14
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "p",
+      "entry": 7886
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 916017
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 916017",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 916017
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85023, objective 0 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4800,
+      "quest": 85023,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85023 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85023
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4530.38,
+      "y": -6822.97,
+      "z": 140.833,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85024 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85024
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 85023 in at 916182",
+      "quest": 85023,
+      "reward": 0,
+      "entry": 916182
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85023 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85023
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 916017",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 916017
+    }
+  ]
+}

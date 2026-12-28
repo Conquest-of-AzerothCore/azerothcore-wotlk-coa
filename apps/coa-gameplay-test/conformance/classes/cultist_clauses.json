@@ -1759,7 +1759,8 @@
           "520388 behaviour_metric_delta heal_can_crit"
         ]
       }
-    ]
+    ],
+    "reason": "Claim 1 ('and the damage or healing done by this effect can critically strike.') is Status 2 (Conformant by a recorded rule or owner ruling, docs/coa/class-conformance.md section 2) matching Ascension live (Cultist ADR 0039): archived live combat logs record 0/591 crits on 520450 (12 logs) and 0/784 crits on 520497 (11 logs). Server keeps SPELL_ATTR2_CANT_CRIT on 520450/520497 and removes the crit-chance copy in AscensionCultistAuras.cpp; 520388 damage_can_crit and heal_can_crit guard 0 crits."
   },
   {
     "spell": 520405,
@@ -5695,7 +5696,8 @@
           "801153 behaviour_metric_delta damage_ap"
         ]
       }
-    ]
+    ],
+    "reason": "Claims 0 and 2 (804999 damage base and SP/AP scaling) are Status 2 (Conformant by a recorded rule or owner ruling, docs/coa/class-conformance.md section 2) matching Ascension live (Cultist ADR 0039): archived live combat logs (15,276 hits across 60 logs, levels 18 to 60) show 804999 hits ~1.8x-2.0x above the unscaled tooltip formula while 573311 from the same tentacle matches 1.0x. Server applies a 2.0x multiplier to 804999 from entry 50272; 801153 damage_base/damage_sp/damage_ap guard 168/526/302."
   },
   {
     "spell": 801153,
