@@ -20,7 +20,10 @@
 #include "PassiveAI.h"
 #include "ScriptedCreature.h"
 #include "Spell.h"
+#include "SpellAuraEffects.h"
 #include "SpellInfo.h"
+#include "SpellScript.h"
+#include "SpellScriptLoader.h"
 #include "TemporarySummon.h"
 #include "gnomeregan.h"
 
@@ -30,6 +33,8 @@ enum Spells
 {
     SPELL_FIERCE_BLOW           = 975011,
     SPELL_LAG                   = 2102809,
+    SPELL_LOW_PING              = 2102810,
+    SPELL_HIGH_PING             = 2102811,
     SPELL_BAN_HAMMER            = 2102812,
     SPELL_DUPE_BUG_DETECTED     = 2102813,
     SPELL_DUPE                  = 2102815,
@@ -246,8 +251,31 @@ private:
     }
 };
 
+class spell_techbot_lag : public AuraScript
+{
+    PrepareAuraScript(spell_techbot_lag);
+
+    bool Validate(SpellInfo const* /*spellInfo*/) override
+    {
+        return ValidateSpellInfo({ SPELL_LOW_PING, SPELL_HIGH_PING });
+    }
+
+    void OnPeriodic(AuraEffect const* /*aurEff*/)
+    {
+        Unit* target = GetTarget();
+        target->CastSpell(target, RAND(SPELL_LOW_PING, SPELL_HIGH_PING), true);
+    }
+
+    void Register() override
+    {
+        OnEffectPeriodic += AuraEffectPeriodicFn(spell_techbot_lag::OnPeriodic, EFFECT_0,
+            SPELL_AURA_PERIODIC_DUMMY);
+    }
+};
+
 void AddSC_boss_techbot()
 {
     RegisterGnomereganCreatureAI(boss_techbot);
     RegisterGnomereganCreatureAI(npc_techbot_bug);
+    RegisterSpellScript(spell_techbot_lag);
 }

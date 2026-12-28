@@ -5,7 +5,7 @@
     "Issue #16635 and a live Heroic log (2026-07-31): Techbot loses about 371,620 health over the fight, the health of",
     "the dungeon's other Heroic bosses is 372,100, and each bug heals him for exactly 4,261.",
     "He drops one of his three Heroic weapons. With 10000 fills each item's rate stays within 30-37% (7 standard errors).",
-    "The two quest items keep dropping for players on their quests, as on Normal."
+    "The two quest items keep dropping for players on their quests, as on Normal. His corpse uses that loot."
   ],
   "timeout_ms": 240000,
   "location": {
@@ -346,6 +346,36 @@
       "item": 9309,
       "quest_loot": true,
       "equals": 100
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Techbot dies",
+      "actor": "tank",
+      "entry": 6231,
+      "radius": 100,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Techbot is dead",
+      "actor": "techbot",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "loot_creature",
+      "label": "The tank opens his corpse",
+      "actor": "tank",
+      "target": "techbot"
+    },
+    {
+      "action": "assert",
+      "label": "The corpse holds the Heroic loot",
+      "actor": "tank",
+      "metric": "corpse_loot_template",
+      "equals": 106231,
+      "within_ms": 3000
     }
   ]
 }

@@ -2,11 +2,12 @@
   "schema": 1,
   "name": "Techbot patrols the lower platform of Gnomeregan (#16635)",
   "contract": [
-    "Issue #16635: Techbot 6231 had no spawn in Gnomeregan. He now walks a loop of ten points round the lower platform.",
-    "The player stands at waypoints 2, 4, 7, 9 and 1 in turn, unseen in GM mode, and Techbot must come within 4 yards of",
-    "each. Seeing him at 1 and 2 again shows that the loop repeats."
+    "Issue #16635: Techbot 6231 had no spawn in Gnomeregan. He now walks ten points round the lower platform, from 1 to 10",
+    "and back the same way to 1, and then starts again (route confirmed by the reporter in PR #16801).",
+    "The player stands at the points in turn, unseen in GM mode, and Techbot must come within 4 yards of each. From 10 he",
+    "is back at 7 after about 66 s; a shortcut from 10 to 1 would take about 117 s, more than the 90 s allowed."
   ],
-  "timeout_ms": 480000,
+  "timeout_ms": 600000,
   "location": {
     "map": 90,
     "x": -417.62,
@@ -155,6 +156,81 @@
     },
     {
       "action": "teleport",
+      "label": "Look at waypoint 10",
+      "actor": "tank",
+      "map": 90,
+      "x": -417.62,
+      "y": 178.705,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Techbot reaches the last waypoint, 10",
+      "actor": "tank",
+      "metric": "nearest_creature_distance",
+      "entry": 6231,
+      "min": 0,
+      "max": 4,
+      "within_ms": 60000
+    },
+    {
+      "action": "teleport",
+      "label": "Look at waypoint 7",
+      "actor": "tank",
+      "map": 90,
+      "x": -505.535,
+      "y": 76.229,
+      "z": -154.277,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "He turns round: back at waypoint 7",
+      "actor": "tank",
+      "metric": "nearest_creature_distance",
+      "entry": 6231,
+      "min": 0,
+      "max": 4,
+      "within_ms": 90000
+    },
+    {
+      "action": "teleport",
+      "label": "Look at waypoint 4",
+      "actor": "tank",
+      "map": 90,
+      "x": -405.543,
+      "y": 41.588,
+      "z": -154.273,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Back at waypoint 4",
+      "actor": "tank",
+      "metric": "nearest_creature_distance",
+      "entry": 6231,
+      "min": 0,
+      "max": 4,
+      "within_ms": 90000
+    },
+    {
+      "action": "teleport",
       "label": "Look at waypoint 1",
       "actor": "tank",
       "map": 90,
@@ -170,7 +246,7 @@
     },
     {
       "action": "assert",
-      "label": "Techbot walks past waypoint 1",
+      "label": "Back at waypoint 1",
       "actor": "tank",
       "metric": "nearest_creature_distance",
       "entry": 6231,
@@ -195,7 +271,7 @@
     },
     {
       "action": "assert",
-      "label": "Techbot walks past waypoint 2",
+      "label": "He starts again: waypoint 2",
       "actor": "tank",
       "metric": "nearest_creature_distance",
       "entry": 6231,

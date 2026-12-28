@@ -5,7 +5,7 @@
     "Issue #16635: Mythic values follow the dungeon's other Mythic bosses (483,730 for Electrocutioner 6000 and Grubbis).",
     "A bug has the Heroic 4,261 health x 1.30 = 5,539.",
     "He drops one of his three Mythic weapons. With 10000 fills each item's rate stays within 30-37% (7 standard errors).",
-    "The two quest items keep dropping for players on their quests, as on Normal."
+    "The two quest items keep dropping for players on their quests, as on Normal. His corpse uses that loot."
   ],
   "timeout_ms": 240000,
   "location": {
@@ -371,6 +371,28 @@
       "achievement": 120833,
       "equals": 1,
       "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Techbot is dead",
+      "actor": "techbot",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "loot_creature",
+      "label": "The tank opens his corpse",
+      "actor": "tank",
+      "target": "techbot"
+    },
+    {
+      "action": "assert",
+      "label": "The corpse holds the Mythic loot",
+      "actor": "tank",
+      "metric": "corpse_loot_template",
+      "equals": 206231,
+      "within_ms": 3000
     }
   ]
 }
