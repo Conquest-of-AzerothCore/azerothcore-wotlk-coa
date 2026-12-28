@@ -282,7 +282,7 @@ namespace
         SpellNightmareSpores = 9985400,
         SpellHiddenStun = 31248,
         SpellCobraSpit = 9985401,
-        SpellTidalSurge = 38358,
+        SpellTidalSurge = 9985461,
         SpellJawbreaker = 364769,
         SpellNecroticAbsorb = 71951,
         SpellArcingLightning = 9985402,
@@ -7520,7 +7520,7 @@ namespace
         if (!Due(state.first) || !Ready(boss, state))
             return;
         state.first = Now() + 12000;
-        Begin(boss, state, SpellJandiceVolley, nullptr, 2000, true, true, [](Creature* boss, BossState&, Unit*)
+        Begin(boss, state, SpellJandiceVolley, nullptr, 2000, true, false, [](Creature* boss, BossState&, Unit*)
         {
             if (!boss->IsVisible())
                 return;
