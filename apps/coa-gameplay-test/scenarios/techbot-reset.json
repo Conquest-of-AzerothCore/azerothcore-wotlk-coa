@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "name": "Techbot's bugs vanish when he resets, and he walks on (#16635)",
+  "contract": [
+    "Issue #16635: GM mode ends the fight while Dupe Bug Detected and the bugs' own casts are running. All bugs leave, none",
+    "appears later, Techbot is back at full health and continues his route to waypoint 3."
+  ],
+  "timeout_ms": 240000,
+  "location": {
+    "map": 90,
+    "x": -417.62,
+    "y": 178.705,
+    "z": -154.243,
+    "o": 0,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "encounter_start",
+      "actor": "tank",
+      "boss_entry": 6231,
+      "radius": 150
+    },
+    {
+      "action": "teleport",
+      "label": "The player walks up to Techbot",
+      "actor": "tank",
+      "map": 90,
+      "x": -366.731,
+      "y": 135.223,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The fight begins",
+      "actor": "tank",
+      "entry": 6231,
+      "radius": 100,
+      "damage_pct": 10
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Techbot fights",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "enter_combat",
+      "source_entry": 6231,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: bugs are alive",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7732,
+      "min": 3,
+      "within_ms": 36000
+    },
+    {
+      "action": "command",
+      "label": "The fight ends without a kill",
+      "actor": "tank",
+      "command": ".gm on"
+    },
+    {
+      "action": "assert",
+      "label": "Techbot resets",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "evade",
+      "source_entry": 6231,
+      "min": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "No bug is left",
+      "actor": "tank",
+      "metric": "nearby_creature_count",
+      "entry": 7732,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "save_as": "born",
+      "event": "spawn",
+      "source_entry": 7732
+    },
+    {
+      "action": "wait",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "No bug appears later",
+      "actor": "tank",
+      "metric": "nearby_creature_count",
+      "entry": 7732,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "None was summoned",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 7732,
+      "equals": 0,
+      "relative_to": "born"
+    },
+    {
+      "action": "teleport",
+      "label": "Look at waypoint 3",
+      "actor": "tank",
+      "map": 90,
+      "x": -383.705,
+      "y": 62.894,
+      "z": -156.472,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Techbot walks on to waypoint 3",
+      "actor": "tank",
+      "metric": "nearest_creature_distance",
+      "entry": 6231,
+      "min": 0,
+      "max": 4,
+      "within_ms": 90000
+    },
+    {
+      "action": "assert",
+      "label": "Techbot is at full health",
+      "actor": "tank",
+      "metric": "nearby_creature_health_pct",
+      "entry": 6231,
+      "equals": 100
+    }
+  ]
+}
