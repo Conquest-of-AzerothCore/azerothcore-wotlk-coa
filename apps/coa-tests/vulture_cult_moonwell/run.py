@@ -520,14 +520,14 @@ def main():
     source = (ROOT / "src/server/coa/AscensionVultureCultQuests.cpp").read_text(encoding="utf-8")
     check_binding(source)
     compile_and_run(build_harness(source))
-    print("PASS: quest, map and moonwell-reach gates, event 3839 prevented, one remnant per player raised at the pool "
-          "with its rise line whispered to its summoner, personal to and attacking its summoner, defensive so it never "
-          "aggroes on sight and gone 30 s after it idles, re-aimed only by its own summoner, never blocked or taken by "
-          "another player's remnant, raised again after death or out of reach; the newborn rescue cast and effect "
-          "only while the quest is incomplete, credit, a personal butterfly at the baby and the baby's despawn once "
-          "per spawn, with at most three living butterflies and no time limit on them; the butterfly delivered once its "
-          "own summoner stands within interaction range of Eldya, never for a bystander, a stopped follow or a dead "
-          "butterfly; and the spell, gameobject and migration bindings")
+    print("PASS: quest, map and moonwell-reach gates, event 3839 prevented, one remnant per player raised at the "
+          "pool with its rise line whispered to its summoner, personal to and attacking its summoner, defensive so "
+          "it never aggroes on sight and gone 30 s after it idles, re-aimed only by its own summoner, never blocked"
+          " or taken by another player's remnant, raised again after death or out of reach; the newborn rescue cast"
+          " and effect only while the quest is incomplete, credit, a personal butterfly at the baby and the baby's "
+          "despawn once per spawn, with at most three living butterflies and no time limit on them; the butterfly "
+          "delivered once its own summoner stands within interaction range of Eldya, never for a bystander, a "
+          "stopped follow or a dead butterfly; and the spell, gameobject and migration bindings")
 
 
 if __name__ == "__main__":

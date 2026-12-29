@@ -289,8 +289,9 @@ def main():
     compile_and_run(build_harness())
     print("PASS: ordinary SmartAI followers still leave past 60 yards (120 in instances); a persistent follower "
           "catches up to its player's own spot past 40 yards, at any distance and for any time, waits out flights "
-          "and combat, stays loaded only while it follows, and leaves when its player is gone or on another map, its quest is no longer "
-          "incomplete or it spent 10 s outside its area; the script, loader and migration bindings")
+          "and combat, stays loaded only while it follows, and leaves when its player is gone or on another map, "
+          "its quest is no longer incomplete or it spent 10 s outside its area; the script, loader and migration "
+          "bindings")
 
 
 if __name__ == "__main__":
