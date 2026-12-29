@@ -239,6 +239,10 @@ public:
 
     void OnSpellFailed(SpellInfo const* spell) override;
 
+protected:
+    bool IsFollowingPlayer() const { return mFollowGuid.IsPlayer(); }
+    virtual bool CanKeepFollowing(Player* player);
+
 private:
     bool mIsCharmed;
     uint32 mFollowCreditType;

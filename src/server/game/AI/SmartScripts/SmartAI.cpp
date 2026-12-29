@@ -112,6 +112,12 @@ void SmartAI::UpdateDespawn(const uint32 diff)
         mDespawnTime -= diff;
 }
 
+bool SmartAI::CanKeepFollowing(Player* player)
+{
+    float checkDist = me->GetInstanceScript() ? SMART_ESCORT_MAX_PLAYER_DIST * 2 : SMART_ESCORT_MAX_PLAYER_DIST;
+    return me->IsWithinDistInMap(player, checkDist);
+}
+
 void SmartAI::UpdateFollow(const uint32 diff)
 {
     if (!mFollowGuid)
@@ -131,17 +137,8 @@ void SmartAI::UpdateFollow(const uint32 diff)
     {
         if (_followCheckTimer < diff)
         {
-            bool shouldDespawn = false;
-            if (Player* player = ObjectAccessor::FindPlayer(mFollowGuid))
-            {
-                float checkDist = me->GetInstanceScript() ? SMART_ESCORT_MAX_PLAYER_DIST * 2 : SMART_ESCORT_MAX_PLAYER_DIST;
-                if (!me->IsWithinDistInMap(player, checkDist))
-                    shouldDespawn = true;
-            }
-            else
-                shouldDespawn = true;
-
-            if (shouldDespawn)
+            Player* player = ObjectAccessor::FindPlayer(mFollowGuid);
+            if (!player || !CanKeepFollowing(player))
                 me->DespawnOrUnsummon();
 
             _followCheckTimer = 1000;

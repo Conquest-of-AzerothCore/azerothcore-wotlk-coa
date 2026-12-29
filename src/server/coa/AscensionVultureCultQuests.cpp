@@ -13,6 +13,7 @@
 #include "SpellScript.h"
 #include "TemporarySummon.h"
 #include "WorldPacket.h"
+#include <algorithm>
 #include <list>
 
 namespace
@@ -42,7 +43,8 @@ constexpr uint32 KalimdorMapId = 1;
 constexpr float MoonwellReach = 8.0f;
 constexpr float RemnantSearchReach = 20.0f;
 constexpr uint32 RemnantIdleLifetimeMs = 30000;
-constexpr uint32 ButterflyLifetimeMs = 600000;
+constexpr std::ptrdiff_t MaxButterflies = 3;
+constexpr float ButterflySearchReach = 80.0f;
 constexpr Milliseconds ButterflyDeliveryCheckInterval = 1s;
 Position const EyrieMoonwell = { 10834.42f, 545.13f, 1396.39f, 0.0f };
 Position const RemnantRise = { 10834.8f, 544.1f, 1396.25f, 3.14f };
@@ -107,6 +109,16 @@ class spell_coa_channeling_blessing_of_the_moon : public SpellScript
     }
 };
 
+bool HasEveryButterfly(Player* player)
+{
+    std::list<Creature*> butterflies;
+    player->GetCreatureListWithEntryInGrid(butterflies, NPC_BUTTERFLY, ButterflySearchReach);
+    return std::count_if(butterflies.begin(), butterflies.end(), [player](Creature* butterfly)
+    {
+        return butterfly->IsAlive() && butterfly->GetSummonerGUID() == player->GetGUID();
+    }) >= MaxButterflies;
+}
+
 class ButterflyDeliveryAtSummoner : public BasicEvent
 {
 public:
@@ -165,11 +177,14 @@ class spell_coa_rescuing_a_newborn : public SpellScript
             return;
 
         player->KilledMonsterCredit(NPC_NEWBORN_SAVED);
-        if (TempSummon* butterfly = player->SummonCreature(NPC_BUTTERFLY, baby->GetPosition(), TEMPSUMMON_TIMED_DESPAWN,
-                                                           ButterflyLifetimeMs, 0, nullptr, true))
+        baby->DespawnOrUnsummon();
+        if (HasEveryButterfly(player))
+            return;
+
+        if (TempSummon* butterfly = player->SummonCreature(NPC_BUTTERFLY, baby->GetPosition(),
+                                                           TEMPSUMMON_MANUAL_DESPAWN, 0, 0, nullptr, true))
             butterfly->m_Events.AddEventAtOffset(new ButterflyDeliveryAtSummoner(butterfly),
                                                  ButterflyDeliveryCheckInterval);
-        baby->DespawnOrUnsummon();
     }
 
     void Register() override

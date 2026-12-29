@@ -445,6 +445,7 @@ void AddSC_AscensionWarcraftRebornScrollShops();
 void AddSC_CoALevelBoostNpc();
 void AddSC_AscensionFeatherOfAncients();
 void AddSC_AscensionVultureCultQuests();
+void AddSC_CoAPersistentFollower();
 void AddSC_AscensionCaravanCarts();
 void AddSC_AscensionRoamingCreatureGrids();
 void AddSC_AscensionNorthshireRuins();
@@ -779,6 +780,7 @@ void AddCoAScripts()
     AddSC_CoALevelBoostNpc();
     AddSC_AscensionFeatherOfAncients();
     AddSC_AscensionVultureCultQuests();
+    AddSC_CoAPersistentFollower();
     AddSC_AscensionCaravanCarts();
     AddSC_AscensionRoamingCreatureGrids();
     AddSC_AscensionNorthshireRuins();

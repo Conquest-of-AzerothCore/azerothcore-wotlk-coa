@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "name": "A Trail of Petals: the butterfly keeps following however far its rescuer goes",
+  "contract": [
+    "The author's ruling on 2026-12-29: a butterfly (161847) freed for A Trail of Petals (1660017) keeps",
+    "following its rescuer out of range and does not leave before it is delivered to Eldya (161848).",
+    "Cause: SmartAI removes a follower that is more than 60 yards from its player, checked once a second.",
+    "The hero frees one newborn in the Great Nest and goes to the Moonlit Ossuary, more than 150 yards away, for",
+    "5 seconds. With the 60 yard rule no butterfly is left. The butterfly must be there, within 45 yards, and must",
+    "still count as delivered when the hero then goes to Eldya."
+  ],
+  "timeout_ms": 120000,
+  "location": {"map": 1, "x": 10821.991, "y": 448.14206, "z": 1387.287, "o": 0},
+  "players": [
+    {"id": "hero", "race": 4, "class": 1, "level": 60}
+  ],
+  "steps": [
+    {"action": "set_phase", "label": "Join the normal world phase", "actor": "hero", "value": 1},
+    {"action": "wait", "label": "Let the area load", "ms": 3000},
+    {"action": "prepare_quest", "label": "Fixture: the preceding quest is done", "actor": "hero", "quest": 1660016},
+    {"action": "reward_quest", "label": "Fixture: hand in the preceding quest", "actor": "hero", "quest": 1660016},
+    {"action": "prepare_quest", "label": "Fixture: the quest is in progress", "actor": "hero", "quest": 1660017,
+      "complete": false},
+    {"action": "use_nearby_gameobject", "label": "Rescue the west newborn", "actor": "hero", "entry": 2300526,
+      "nearest": true},
+    {"action": "assert", "label": "The butterfly appears", "actor": "hero", "metric": "owned_creature_count",
+      "entry": 161847, "equals": 1, "within_ms": 8000},
+    {"action": "teleport", "label": "Go to the Moonlit Ossuary", "actor": "hero", "map": 1, "x": 10668.931,
+      "y": 437.5289, "z": 1395.186},
+    {"action": "wait", "label": "Several range checks pass", "ms": 5000},
+    {"action": "assert", "label": "DISCRIMINATING: the butterfly still exists", "actor": "hero",
+      "metric": "owned_creature_count", "entry": 161847, "equals": 1},
+    {"action": "assert", "label": "It is not left behind", "actor": "hero", "metric": "owned_creature_count",
+      "entry": 161847, "min_distance": 45, "equals": 0},
+    {"action": "assert", "label": "Control: nothing is delivered yet", "actor": "hero",
+      "metric": "quest_objective_count", "quest": 1660017, "index": 1, "equals": 0},
+    {"action": "teleport", "label": "Go to Eldya", "actor": "hero", "map": 1, "x": 10692.6, "y": 528.19,
+      "z": 1437.811},
+    {"action": "assert", "label": "The butterfly is delivered", "actor": "hero", "metric": "quest_objective_count",
+      "quest": 1660017, "index": 1, "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "The delivered butterfly leaves", "actor": "hero",
+      "metric": "owned_creature_count", "entry": 161847, "equals": 0, "within_ms": 15000}
+  ]
+}

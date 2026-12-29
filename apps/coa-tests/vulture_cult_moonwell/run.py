@@ -11,7 +11,9 @@ ROOT = HERE.parents[2]
 method = runpy.run_path(str(HERE.parent / "client_compat/run.py"))["method"]
 
 HARNESS = r'''
+#include <algorithm>
 #include <cassert>
+#include <cstddef>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
@@ -357,13 +359,25 @@ void NewbornRescue()
     assert(player.credits == std::vector<uint32>{ 161846 });
     assert(map.creatures.size() == 1);
     TempSummon& butterfly = map.creatures.back();
-    assert(butterfly.entry == 161847 && butterfly.type == TEMPSUMMON_TIMED_DESPAWN && butterfly.duration == 600000);
+    assert(butterfly.entry == 161847 && butterfly.type == TEMPSUMMON_MANUAL_DESPAWN && !butterfly.duration);
     assert(butterfly.summoner == player.guid && butterfly.personal && butterfly.pos == baby.pos);
     assert(baby.despawns == 1 && !baby.spawned);
     assert(butterfly.m_Events.queue.size() == 1 && butterfly.m_Events.queue.back().second == 1s);
 
     script.TransformNewborn(EFFECT_0);
     assert(player.credits.size() == 1 && map.creatures.size() == 1 && baby.despawns == 1);
+
+    player.pos = baby.pos;
+    for (std::size_t expected : { 2, 3, 3 })
+    {
+        baby.spawned = true;
+        script.TransformNewborn(EFFECT_0);
+        assert(map.creatures.size() == expected && !baby.spawned);
+    }
+    map.creatures.front().alive = false;
+    baby.spawned = true;
+    script.TransformNewborn(EFFECT_0);
+    assert(map.creatures.size() == 4);
 
     baby.spawned = true;
     Creature npc;
@@ -373,7 +387,7 @@ void NewbornRescue()
     foreign.TransformNewborn(EFFECT_0);
     script.hitGObj = nullptr;
     script.TransformNewborn(EFFECT_0);
-    assert(player.credits.size() == 1 && map.creatures.size() == 1 && baby.despawns == 1);
+    assert(player.credits.size() == 5 && map.creatures.size() == 4 && baby.despawns == 5);
 }
 
 void ButterflyDelivery()
@@ -450,7 +464,7 @@ def build_harness(source):
     methods = "".join(method(source, signature).replace(") override\n", ")\n", 1) + "\n" for signature in (
         "SpellCastResult CheckAtEyrieMoonwell()", "void RaiseAberrantFleshRemnant(",
         "bool OnGossipHello(Player* player, GameObject* baby)", "void TransformNewborn("))
-    delivery = source[source.index("class ButterflyDeliveryAtSummoner"):source.index("class go_coa_baby_night_elf")]
+    delivery = source[source.index("bool HasEveryButterfly"):source.index("class go_coa_baby_night_elf")]
     return (HARNESS.replace("// ENUMS", enums).replace("// SOURCE", body).replace("// DELIVERY", delivery)
             .replace("// METHODS", methods))
 
@@ -511,8 +525,9 @@ def main():
           "aggroes on sight and gone 30 s after it idles, re-aimed only by its own summoner, never blocked or taken by "
           "another player's remnant, raised again after death or out of reach; the newborn rescue cast and effect "
           "only while the quest is incomplete, credit, a personal butterfly at the baby and the baby's despawn once "
-          "per spawn; the butterfly delivered once its own summoner stands within interaction range of Eldya, never "
-          "for a bystander, a stopped follow or a dead butterfly; and the spell, gameobject and migration bindings")
+          "per spawn, with at most three living butterflies and no time limit on them; the butterfly delivered once its "
+          "own summoner stands within interaction range of Eldya, never for a bystander, a stopped follow or a dead "
+          "butterfly; and the spell, gameobject and migration bindings")
 
 
 if __name__ == "__main__":
