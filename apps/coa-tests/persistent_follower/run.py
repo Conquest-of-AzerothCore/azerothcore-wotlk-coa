@@ -426,7 +426,8 @@ def main():
     print("PASS: ordinary SmartAI followers still leave past 60 yards (120 in instances); a persistent follower "
           "walks to its player from any distance and for any time, walks the first part of a path that is too long "
           "and plans the next, stays loaded only while it follows, and leaves when its player is gone or on another "
-          "map, its quest is no longer incomplete or its player spent 10 s outside its area; the script, loader and migration bindings")
+          "map, its quest is no longer incomplete or its player spent 10 s outside its area; the script, loader "
+          "and migration bindings")
 
 
 if __name__ == "__main__":
