@@ -19,7 +19,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0010](0010-deathstalker-applies-anxiety-only-to-humanoids.md) | Deathstalker applies Anxiety only to Humanoids | superseded by 0020 |
 | [0011](0011-soulslam-generates-its-runic-power.md) | Soulslam generates its Runic Power | accepted |
 | [0012](0012-darkrend-scythe-stacks-without-refreshing.md) | Darkrend Scythe stacks without refreshing | accepted |
-| [0013](0013-reliquary-launches-one-soul-bolt-per-stored-soul.md) | Reliquary of the Lost launches one Soul Bolt per stored soul | accepted |
+| [0013](0013-reliquary-launches-one-soul-bolt-per-stored-soul.md) | Reliquary of the Lost launches one Soul Bolt per stored soul | accepted; launch timing superseded by the owner design of 2026-12-28 |
 | [0014](0014-masochistic-rage-self-damage-scales-with-attack-power.md) | Masochistic Rage self damage scales with attack power | accepted |
 | [0015](0015-deathstalker-breaks-when-the-reaper-deals-damage.md) | Deathstalker breaks when the Reaper deals damage | accepted |
 | [0016](0016-spectral-summon-threat-goes-to-the-reaper.md) | Spectral Warden and Spectral Scythe threat goes to the Reaper | accepted |
@@ -27,7 +27,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0018](0018-spectral-summons-get-warden-of-the-lost-on-arrival.md) | Spectral summons get Warden of the Lost on arrival | accepted |
 | [0019](0019-soul-strike-sends-the-spectral-scythes-to-its-target.md) | Soul Strike sends the Spectral Scythes to its target | accepted |
 | [0020](0020-deathstalker-applies-anxiety-to-every-creature-type.md) | Deathstalker applies Anxiety to every creature type | accepted |
-| [0021](0021-decimate-damage-reaches-its-8-yard-cone.md) | Decimate damage reaches its 8 yard cone | accepted |
+| [0021](0021-decimate-damage-reaches-its-8-yard-cone.md) | Decimate damage reaches its 8 yard cone | superseded by the owner design of 2026-12-27 |
 | [0022](0022-jailers-call-scales-with-attack-power.md) | The Jailer's Call scales with attack power | accepted |
 | [0023](0023-deathstalker-speed-only-within-range-of-the-mark.md) | Deathstalker speed only within range of the mark | accepted |
 | [0024](0024-spiritual-reflexes-dodge-through-its-aura.md) | Spiritual Reflexes grants its dodge through its aura | accepted |

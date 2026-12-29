@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "name": "Reliquary of the Lost: one ability use launches one Soul Bolt",
+  "contract": [
+    "Owner change of 2026-12-28 for Reliquary of the Lost 500631: each use of a melee ability launches at most one",
+    "stored Soul Bolt. Dreadwake 803992 strikes two enemies with one use. Dirge 801328 strikes with both weapons",
+    "through its triggered hit 801311. Each use must launch the first orb 500621 and leave 500622 and 500623 stored."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "wake",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "dirge",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "wake_a",
+      "owner": "wake",
+      "entry": 36,
+      "level": 2,
+      "health": 50000000,
+      "dx": 3,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "wake_b",
+      "owner": "wake",
+      "entry": 36,
+      "level": 2,
+      "health": 50000000,
+      "dx": 4,
+      "dy": 1,
+      "stationary": true
+    },
+    {
+      "id": "dirge_a",
+      "owner": "dirge",
+      "entry": 36,
+      "level": 2,
+      "health": 50000000,
+      "dx": 3,
+      "dy": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "wake",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "wake",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "wake",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "wake",
+      "spell": 500631
+    },
+    {
+      "action": "learn",
+      "actor": "wake",
+      "spell": 803992
+    },
+    {
+      "action": "set_aura",
+      "actor": "wake",
+      "spell": 500363,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "wake",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "dirge",
+      "item": 2092
+    },
+    {
+      "action": "equip",
+      "actor": "dirge",
+      "item": 2092,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "dirge",
+      "item": 2092
+    },
+    {
+      "action": "equip",
+      "actor": "dirge",
+      "item": 2092,
+      "slot": 16
+    },
+    {
+      "action": "set_skill",
+      "actor": "dirge",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "dirge",
+      "spell": 500631
+    },
+    {
+      "action": "learn",
+      "actor": "dirge",
+      "spell": 801328
+    },
+    {
+      "action": "set_aura",
+      "actor": "dirge",
+      "spell": 500363,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "dirge",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "wake",
+      "spell": 500631,
+      "target": "wake_a",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Dreadwake: the first orb is stored",
+      "actor": "wake",
+      "metric": "aura",
+      "spell": 500621,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "wake",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wake",
+      "spell": 803992,
+      "target": "wake_a",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Dreadwake: one use hits more than once",
+      "actor": "wake",
+      "metric": "spell_damage_count",
+      "spell": 803992,
+      "min": 2
+    },
+    {
+      "action": "assert",
+      "label": "Dreadwake: the use launches the first bolt",
+      "actor": "wake",
+      "metric": "aura",
+      "spell": 500621,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Dreadwake: the second bolt stays",
+      "actor": "wake",
+      "metric": "aura",
+      "spell": 500622,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Dreadwake: the third bolt stays",
+      "actor": "wake",
+      "metric": "aura",
+      "spell": 500623,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dirge",
+      "spell": 500631,
+      "target": "dirge_a",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Dirge: the first orb is stored",
+      "actor": "dirge",
+      "metric": "aura",
+      "spell": 500621,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "dirge",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "dirge",
+      "spell": 801328,
+      "target": "dirge_a",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Dirge: one use hits more than once",
+      "actor": "dirge",
+      "metric": "spell_damage_count",
+      "spell": 801311,
+      "min": 2
+    },
+    {
+      "action": "assert",
+      "label": "Dirge: the use launches the first bolt",
+      "actor": "dirge",
+      "metric": "aura",
+      "spell": 500621,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Dirge: the second bolt stays",
+      "actor": "dirge",
+      "metric": "aura",
+      "spell": 500622,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Dirge: the third bolt stays",
+      "actor": "dirge",
+      "metric": "aura",
+      "spell": 500623,
+      "equals": 1
+    }
+  ]
+}

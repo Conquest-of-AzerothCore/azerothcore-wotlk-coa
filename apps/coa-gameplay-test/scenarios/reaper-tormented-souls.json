@@ -82,7 +82,7 @@
       "action": "assert",
       "label": "Soulfused Constitution creates two Tormented Souls per Reaped Soul",
       "actor": "fused",
-      "metric": "aura_stacks",
+      "metric": "aura_charges",
       "spell": 500481,
       "equals": 6,
       "within_ms": 1000
@@ -158,7 +158,7 @@
     {
       "action": "assert",
       "actor": "fused",
-      "metric": "aura_stacks",
+      "metric": "aura_charges",
       "spell": 500481,
       "equals": 6,
       "within_ms": 1000
@@ -207,7 +207,7 @@
       "action": "assert",
       "label": "One Tormented Soul per Reaped Soul",
       "actor": "reaper",
-      "metric": "aura_stacks",
+      "metric": "aura_charges",
       "spell": 500481,
       "equals": 3,
       "within_ms": 1000
@@ -229,7 +229,7 @@
       "action": "assert",
       "label": "The stack count survives the cast",
       "actor": "reaper",
-      "metric": "aura_stacks",
+      "metric": "aura_charges",
       "spell": 500481,
       "equals": 3
     },
@@ -290,7 +290,7 @@
       "action": "assert",
       "label": "A landed hit heals and removes one stack",
       "actor": "reaper",
-      "metric": "aura_stacks",
+      "metric": "aura_charges",
       "spell": 500481,
       "max": 2,
       "within_ms": 15000

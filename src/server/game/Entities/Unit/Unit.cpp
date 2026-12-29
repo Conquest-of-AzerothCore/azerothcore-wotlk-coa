@@ -21,6 +21,7 @@
 #include "AbstractFollower.h"
 #include "AreaDefines.h"
 #include "ArenaSpectator.h"
+#include "AscensionArmorPenetration.h"
 #include "AscensionBattlegroundCombat.h"
 #include "AscensionMergedAuraIcons.h"
 #include "AscensionResilientConstitution.h"
@@ -2544,6 +2545,35 @@ bool Unit::IsDamageReducedByArmor(SpellSchoolMask schoolMask, SpellInfo const* s
     return true;
 }
 
+float AscensionArmorPenetration::GetPercent(Player const* player, SpellInfo const* spellInfo)
+{
+    int32 const fromAuras = player->GetTotalAuraModifier(SPELL_AURA_MOD_ARMOR_PENETRATION_PCT,
+        [player, spellInfo](AuraEffect const* aurEff)
+        {
+            if (aurEff->GetMiscValueB() == PercentOfRating)
+                return false;
+            if (aurEff->GetSpellInfo()->EquippedItemClass != -1)
+                return player->HasItemFitToSpellRequirements(aurEff->GetSpellInfo());
+            return !spellInfo || aurEff->IsAffectedOnSpell(spellInfo) ||
+                (aurEff->GetMiscValue() & spellInfo->GetSchoolMask()) ||
+                (!aurEff->GetMiscValue() && !aurEff->HasSpellClassMask());
+        });
+    return float(fromAuras) + player->GetRatingBonusValue(CR_ARMOR_PENETRATION);
+}
+
+int32 AscensionArmorPenetration::GetRatingBonusPercent(Player const* player)
+{
+    return std::max(0, player->GetTotalAuraModifier(SPELL_AURA_MOD_ARMOR_PENETRATION_PCT,
+        [](AuraEffect const* aurEff) { return aurEff->GetMiscValueB() == PercentOfRating; }));
+}
+
+uint32 AscensionArmorPenetration::GetRatingWithoutBonus(Player const* player)
+{
+    uint64 const rating = player->GetUInt32Value(uint32(PLAYER_FIELD_COMBAT_RATING_1) + CR_ARMOR_PENETRATION);
+    uint64 const percent = 100 + GetRatingBonusPercent(player);
+    return uint32((rating * 100 + percent - 1) / percent);
+}
+
 uint32 Unit::CalcArmorReducedDamage(Unit const* attacker, Unit const* victim, const uint32 damage, SpellInfo const* spellInfo, uint8 attackerLevel, WeaponAttackType /*attackType*/)
 {
     float armor = float(victim->GetArmor());
@@ -2612,23 +2642,7 @@ uint32 Unit::CalcArmorReducedDamage(Unit const* attacker, Unit const* victim, co
         float bonusPct = 0;
         if (attacker->IsPlayer())
         {
-            bonusPct += attacker->GetTotalAuraModifier(SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, [spellInfo,attacker](AuraEffect const* aurEff)
-            {
-                if (aurEff->GetSpellInfo()->EquippedItemClass == -1)
-                {
-                    if (!spellInfo || aurEff->IsAffectedOnSpell(spellInfo) || aurEff->GetMiscValue() & spellInfo->GetSchoolMask())
-                        return true;
-                    else if (!aurEff->GetMiscValue() && !aurEff->HasSpellClassMask())
-                        return true;
-                }
-                else
-                {
-                    if (attacker->ToPlayer()->HasItemFitToSpellRequirements(aurEff->GetSpellInfo()))
-                        return true;
-                }
-                return false;
-            });
-            bonusPct += attacker->ToPlayer()->GetRatingBonusValue(CR_ARMOR_PENETRATION);
+            bonusPct = AscensionArmorPenetration::GetPercent(attacker->ToPlayer(), spellInfo);
         }
         else if (attacker->IsPet())
         {
@@ -9714,8 +9728,10 @@ int32 Unit::HealBySpell(HealInfo& healInfo, bool critical)
     // calculate heal absorb and reduce healing
     CalcHealAbsorb(healInfo);
 
+    uint32 const previousHealth = recipient->GetHealth();
     int32 gain = Unit::DealHeal(healInfo.GetHealer(), healInfo.GetTarget(), healInfo.GetHeal());
     healInfo.SetEffectiveHeal(gain);
+    sScriptMgr->OnHealResolved(healInfo, recipient->GetHealth() - std::min(recipient->GetHealth(), previousHealth));
 
     SendHealSpellLog(healInfo, critical);
     return gain;
@@ -14366,6 +14382,15 @@ void Unit::SetMaxHealth(uint32 val)
         SetHealth(val);
     else if (previousMaxHealth != val)
         sScriptMgr->OnHealthChanged(this);
+}
+
+void Unit::SetBonusMaxHealth(uint32 val)
+{
+    if (m_bonusMaxHealth == val)
+        return;
+
+    m_bonusMaxHealth = val;
+    UpdateMaxHealth();
 }
 
 void Unit::SetPower(Powers power, uint32 val, bool withPowerUpdate /*= true*/, bool fromRegenerate /* = false */)

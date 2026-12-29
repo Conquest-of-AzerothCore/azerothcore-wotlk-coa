@@ -653,6 +653,7 @@ public: /* UnitScript */
     void ModifyHealReceived(Unit* first, Unit* second, uint32& addHealth, SpellInfo const* spellInfo,
         Unit* recipient = nullptr);
     void OnBeforeHealAbsorb(HealInfo& healInfo);
+    void OnHealResolved(HealInfo const& healInfo, uint32 restoredHealth);
     void OnAfterAuraEffectCalculateAmount(AuraEffect const* effect, Unit* caster, int32& amount);
     uint32 DealDamage(Unit* AttackerUnit, Unit* pVictim, uint32 damage, DamageEffectType damagetype,
                       std::optional<uint32>* scriptHealthLeechDamage = nullptr);

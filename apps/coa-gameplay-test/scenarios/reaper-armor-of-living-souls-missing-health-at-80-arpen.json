@@ -1,0 +1,891 @@
+{
+  "schema": 1,
+  "name": "Missing-health healing ignores Armor of Living Souls above 80% armor penetration",
+  "contract": [
+    "Owner rule of 2026-12-27: the bonus maximum health of Armor of Living Souls (Dark Soul 706784) does not count",
+    "for heals based on health percentage. 100 rating (823767, 26.2% for a Reaper at level 60), 50% (115411) and 10%",
+    "(804611) give 86.2% armor penetration, so the bonus reaches 86.2% of normal maximum health. At the same 500",
+    "health, Essence Invigoration (3% of missing health), Soul Strike (10%) and Decimate (110% of a Soul Strike heal",
+    "on one enemy) must heal what they heal without the bonus; counting the bonus would about double them. Shadow",
+    "damage taken -99% (34309) removes the damage part of the heal."
+  ],
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 2,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500574
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 805187
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500646
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "target": "enemy",
+      "spell": 34309,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 823767,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 115411,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 804611,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 706784
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "100 armor penetration rating gives a Reaper 26.2%, on top of 60% from auras",
+      "actor": "reaper",
+      "metric": "combat_rating_bonus",
+      "rating": 24,
+      "min": 26.1,
+      "max": 26.3
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "max_health",
+      "save_as": "base"
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 805187,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "save_as": "invigoration",
+      "spell": 805187
+    },
+    {
+      "action": "assert",
+      "label": "Essence Invigoration heals 3% of the missing health",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "spell": 805187,
+      "ratio_to": "base",
+      "min": 0.02,
+      "max": 0.03
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500646,
+      "ignore_gcd": true,
+      "target": "enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "Soul Strike hit",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500646,
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "save_as": "strike",
+      "spell": 500522
+    },
+    {
+      "action": "assert",
+      "label": "Soul Strike heals 10% of the missing health when its damage is negligible",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "spell": 500522,
+      "ratio_to": "base",
+      "min": 0.06,
+      "max": 0.105
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no bonus maximum health yet",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "Soul Strike helper heals filled the health",
+      "actor": "reaper",
+      "metric": "health_pct",
+      "min": 99.9
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "assert",
+      "label": "The bonus stops at 86.2% armor penetration",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "ratio_to": "base",
+      "min": 0.855,
+      "max": 0.8625
+    },
+    {
+      "action": "assert",
+      "label": "The bonus health is full",
+      "actor": "reaper",
+      "metric": "health_pct",
+      "min": 99.9
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "save_as": "before_full",
+      "spell": 500522
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500646,
+      "ignore_gcd": true,
+      "target": "enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Soul Strike hit at full health",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500646,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "Above normal maximum health nothing is missing",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "spell": 500522,
+      "relative_to": "before_full",
+      "ratio_to": "strike",
+      "max": 0.1
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 805187,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "The bonus is up for Essence Invigoration",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "ratio_to": "base",
+      "min": 0.855,
+      "max": 0.8625
+    },
+    {
+      "action": "assert",
+      "label": "Essence Invigoration heals the same as without the bonus",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "spell": 805187,
+      "relative_to": "invigoration",
+      "ratio_to": "invigoration",
+      "min": 0.95,
+      "max": 1.05
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "save_as": "before_wounded",
+      "spell": 500522
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500646,
+      "ignore_gcd": true,
+      "target": "enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "Soul Strike hit while wounded",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500646,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "The bonus is up for Soul Strike",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "ratio_to": "base",
+      "min": 0.855,
+      "max": 0.8625
+    },
+    {
+      "action": "assert",
+      "label": "Soul Strike heals the same as without the bonus",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "spell": 500522,
+      "relative_to": "before_wounded",
+      "ratio_to": "strike",
+      "min": 0.93,
+      "max": 1.07
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 704193
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 573289,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "save_as": "before_decimate",
+      "spell": 500522
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500646,
+      "ignore_gcd": true,
+      "target": "enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "Decimate hit",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The bonus is up for Decimate",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "ratio_to": "base",
+      "min": 0.855,
+      "max": 0.8625
+    },
+    {
+      "action": "assert",
+      "label": "Decimate on one enemy heals 110% of the Soul Strike heal without the bonus",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "spell": 500522,
+      "relative_to": "before_decimate",
+      "ratio_to": "strike",
+      "min": 1.03,
+      "max": 1.18
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "save_as": "helper",
+      "spell": 500574
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "The bonus is up for the percent heal",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "ratio_to": "base",
+      "min": 0.855,
+      "max": 0.8625
+    },
+    {
+      "action": "assert",
+      "label": "A 10% heal still heals 10% of the maximum without the bonus",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "spell": 500574,
+      "relative_to": "helper",
+      "ratio_to": "base",
+      "min": 0.099,
+      "max": 0.1005
+    }
+  ]
+}

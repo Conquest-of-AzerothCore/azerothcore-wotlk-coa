@@ -62,6 +62,7 @@ enum UnitHook
     UNITHOOK_ON_AURA_STACK_AMOUNT_CHANGE,
     UNITHOOK_CAN_UNFLAGGED_AREA_SPELL_HIT_PLAYER,
     UNITHOOK_MODIFY_SPELL_BLOCK_CHANCE,
+    UNITHOOK_ON_HEAL_RESOLVED,
     UNITHOOK_END
 };
 
@@ -85,6 +86,10 @@ public:
 
     // Runs once for direct and periodic healing, before absorbs and overhealing.
     virtual void OnBeforeHealAbsorb(HealInfo& /*healInfo*/) { }
+
+    // Runs once for direct and periodic healing, after absorbs and with the effective heal known.
+    // The effective heal is what OnHeal reports; restoredHealth is the health the target actually regained.
+    virtual void OnHealResolved(HealInfo const& /*healInfo*/, uint32 /*restoredHealth*/) { }
 
     // Runs after spell-specific calculations and before applying aura stacks.
     virtual void OnAfterAuraEffectCalculateAmount(AuraEffect const* /*effect*/, Unit* /*caster*/,

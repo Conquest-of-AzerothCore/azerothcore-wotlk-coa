@@ -1,0 +1,703 @@
+{
+  "schema": 1,
+  "name": "Dark Soul: Armor of Living Souls turns overhealing into temporary health",
+  "contract": [
+    "Owner design of 2026-12-27, tuned 2026-12-28, for Dark Soul 706784: 25% of the overhealing from the Reaper's own",
+    "Reaper spells adds maximum and current health for 25 seconds, each gain on its own timer, capped at the armor",
+    "penetration percentage of maximum health without the bonus. Percent-of-maximum heals ignore the bonus. Soul",
+    "Strike's helper 500574 (SPELL_EFFECT_HEAL_PCT 10) is the overheal fixture: at full health it overheals 10% of",
+    "maximum health, so one cast grants 2.5%. Azzinoth's Rage 804611 supplies 10% armor penetration through aura 280.",
+    "Buff 707099 is up exactly while a gain is held."
+  ],
+  "timeout_ms": 240000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn state settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500574
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 17534
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "max_health",
+      "save_as": "base"
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without Dark Soul the overheal adds no maximum health",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The overheal fixture healed",
+      "actor": "reaper",
+      "metric": "spell_heal_count",
+      "spell": 500574,
+      "min": 1
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 706784
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "Without armor penetration the cap is zero",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 804611,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "Ten percent armor penetration alone adds no maximum health",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No buff without a gain",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707099,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 17534,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "The potion healed",
+      "actor": "reaper",
+      "metric": "spell_heal_count",
+      "spell": 17534,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "A potion overheal is not a Reaper ability and adds nothing",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "25% of a 10% overheal adds 2.5% maximum health",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "ratio_to": "base",
+      "min": 0.0238,
+      "max": 0.0251
+    },
+    {
+      "action": "assert",
+      "label": "The Armor of Living Souls buff shows the gain",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707099,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The buff lasts as long as the newest gain",
+      "actor": "reaper",
+      "metric": "aura_duration_ms",
+      "spell": 707099,
+      "min": 24000,
+      "max": 25000
+    },
+    {
+      "action": "assert",
+      "label": "Current health rises with the maximum",
+      "actor": "reaper",
+      "metric": "health_pct",
+      "min": 99.9
+    },
+    {
+      "action": "wait",
+      "label": "Second gain ten seconds after the first",
+      "ms": 9600
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "The second gain stacks to 5%",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "ratio_to": "base",
+      "min": 0.048,
+      "max": 0.0502
+    },
+    {
+      "action": "wait",
+      "label": "The first gain expires, the second is still running",
+      "ms": 16500
+    },
+    {
+      "action": "assert",
+      "label": "Only the first gain expired",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "ratio_to": "base",
+      "min": 0.0238,
+      "max": 0.0251
+    },
+    {
+      "action": "assert",
+      "label": "The buff stays while a gain is left",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707099,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Full health follows the lower maximum",
+      "actor": "reaper",
+      "metric": "health_pct",
+      "min": 99.9
+    },
+    {
+      "action": "wait",
+      "label": "The second gain expires",
+      "ms": 9500
+    },
+    {
+      "action": "assert",
+      "label": "All gains expired",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The buff ends with the last gain",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707099,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "Seven gains (17.5%) stop at 10% armor penetration",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "ratio_to": "base",
+      "min": 0.0985,
+      "max": 0.1
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "save_as": "healed",
+      "spell": 500574
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "At the cap a 10% heal still heals 10% of the maximum without the bonus",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "spell": 500574,
+      "relative_to": "healed",
+      "ratio_to": "base",
+      "min": 0.099,
+      "max": 0.1005
+    },
+    {
+      "action": "assert",
+      "label": "A further gain keeps the capped total",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "ratio_to": "base",
+      "min": 0.0985,
+      "max": 0.1
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 500
+    },
+    {
+      "action": "wait",
+      "label": "Every gain expires while wounded",
+      "ms": 26000
+    },
+    {
+      "action": "assert",
+      "label": "The wounded Reaper lost the bonus maximum",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Expiry does not cost a wounded Reaper health",
+      "actor": "reaper",
+      "metric": "health",
+      "equals": 500
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "The bonus returns once the Reaper overheals again",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "ratio_to": "base",
+      "min": 0.0985,
+      "max": 0.1
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 804611,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Losing armor penetration removes the bonus at the next Dark Soul tick",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "equals": 0,
+      "within_ms": 12000
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 804611,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "The bonus builds again",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "ratio_to": "base",
+      "min": 0.048,
+      "max": 0.0502
+    },
+    {
+      "action": "unlearn",
+      "actor": "reaper",
+      "spell": 706784
+    },
+    {
+      "action": "assert",
+      "label": "Losing Dark Soul removes the bonus at once",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The buff leaves with Dark Soul",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707099,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 706784
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "The bonus builds again before death",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "ratio_to": "base",
+      "min": 0.048,
+      "max": 0.0502
+    },
+    {
+      "action": "die",
+      "actor": "reaper"
+    },
+    {
+      "action": "assert",
+      "label": "Death clears the bonus",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The buff leaves on death",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707099,
+      "equals": 0
+    }
+  ]
+}

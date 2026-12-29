@@ -1,6 +1,8 @@
 # 0013. Reliquary of the Lost launches one Soul Bolt per stored soul
 
-- Status: accepted (controller decision under the owner rule of 2026-11-30)
+- Status: accepted (controller decision under the owner rule of 2026-11-30); launch timing superseded by the owner
+  design of 2026-12-28 (a landed on-use melee ability launches the next bolt, at most one per 0.5 sec; auto attacks
+  launch none; unused bolts leave by 6 sec)
 - Date: 2026-11-30
 
 ## Context

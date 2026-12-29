@@ -1,14 +1,18 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionBattlegroundCombat.h"
+#include "AscensionReaperSoulStrike.h"
+#include "AscensionReaperTalents.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
 #include "SpellAuraEffects.h"
 #include "SpellAuras.h"
 #include "SpellInfo.h"
+#include "SpellMgr.h"
 #include "SpellScript.h"
-#include <algorithm>
 #include <array>
+#include <span>
 #include <vector>
 
 namespace
@@ -20,22 +24,9 @@ constexpr uint32 SPELL_BLOODSHATTER = 505326;
 constexpr uint32 SPELL_DECIMATION = 704193;
 constexpr uint32 SPELL_DECIMATION_COUNTER = 573289;
 constexpr uint32 SPELL_DECIMATE = 500523;
-constexpr uint32 SPELL_REAP_HEAL = 801327;
 
-constexpr std::array<uint32, 10> ReapRanks = { 354319, 500357, 504056, 504057, 504058, 504557,
-    505151, 573302, 573303, SPELL_REAP_HEAL };
-
-bool IsReap(uint32 spellId)
-{
-    return std::find(ReapRanks.begin(), ReapRanks.end(), spellId) != ReapRanks.end();
-}
-
-bool DecimateReady(Player* player)
-{
-    Aura const* counter = player->GetAura(SPELL_DECIMATION_COUNTER, player->GetGUID());
-    return counter && counter->GetStackAmount() >= counter->GetSpellInfo()->StackAmount &&
-        player->HasActiveSpell(SPELL_DECIMATE);
-}
+constexpr std::array<uint32, 9> ReapRanks = { 354319, 500357, 504056, 504057, 504058, 504557,
+    505151, 573302, 573303 };
 
 uint32 ReapReplacement(Player* player, uint32 ending)
 {
@@ -43,7 +34,7 @@ uint32 ReapReplacement(Player* player, uint32 ending)
         return SPELL_BLOODSHATTER;
     if (ending != SPELL_THRESH_DUMMY && player->HasAura(SPELL_THRESH_DUMMY))
         return SPELL_THRESH;
-    return DecimateReady(player) ? SPELL_DECIMATE : 0;
+    return 0;
 }
 
 bool HasSpellOnActionBar(Player* player, uint32 spellId)
@@ -55,27 +46,19 @@ bool HasSpellOnActionBar(Player* player, uint32 spellId)
     return false;
 }
 
-void ApplyReapReplacement(Player* player, uint32 replacement, bool includeHeal, uint32 onlyIfCurrent = 0)
+void ApplyRankReplacement(Player* player, std::span<uint32 const> ranks, uint32 replacement,
+    uint32 onlyIfCurrent = 0)
 {
     std::vector<uint32> matched;
-    matched.reserve(ReapRanks.size());
-    uint32 highestNonHeal = 0;
-    for (uint32 rank : ReapRanks)
-    {
-        if (!includeHeal && rank == SPELL_REAP_HEAL)
-            continue;
-        if (!player->HasActiveSpell(rank))
-            continue;
-        if (onlyIfCurrent && player->GetTemporarySpellReplacement(rank) != onlyIfCurrent)
-            continue;
-        matched.push_back(rank);
-        if (rank != SPELL_REAP_HEAL)
-            highestNonHeal = rank;
-    }
+    matched.reserve(ranks.size());
+    for (uint32 rank : ranks)
+        if (player->HasActiveSpell(rank) &&
+            (!onlyIfCurrent || player->GetTemporarySpellReplacement(rank) == onlyIfCurrent))
+            matched.push_back(rank);
     if (matched.empty())
         return;
 
-    uint32 const clientRank = highestNonHeal ? highestNonHeal : matched.back();
+    uint32 const clientRank = matched.back();
     std::vector<Player::TemporarySpellReplacementChange> batch;
     batch.reserve(matched.size());
     for (uint32 rank : matched)
@@ -93,7 +76,7 @@ void ApplyReapReplacement(Player* player, uint32 replacement, bool includeHeal, 
 
 void ReplaceReap(Player* player, uint32 ending = 0)
 {
-    ApplyReapReplacement(player, ReapReplacement(player, ending), false);
+    ApplyRankReplacement(player, ReapRanks, ReapReplacement(player, ending));
 }
 
 class aura_ascension_reaper_decimation_counter : public AuraScript
@@ -116,15 +99,13 @@ class aura_ascension_reaper_decimation_counter : public AuraScript
             return;
         if (!player->HasActiveSpell(SPELL_DECIMATE))
             player->addSpell(SPELL_DECIMATE, player->GetActiveSpecMask(), true, true, true);
-        if (player->HasAura(SPELL_THRESH_DUMMY) || player->HasAura(SPELL_BLOODSHATTER_DUMMY))
-            return;
-        ApplyReapReplacement(player, SPELL_DECIMATE, true);
+        ApplyRankReplacement(player, AscensionReaperSoulStrikeRanks, SPELL_DECIMATE);
     }
 
     void Remove(AuraEffect const*, AuraEffectHandleModes)
     {
         Player* player = GetTarget()->ToPlayer();
-        ApplyReapReplacement(player, 0, true, SPELL_DECIMATE);
+        ApplyRankReplacement(player, AscensionReaperSoulStrikeRanks, 0, SPELL_DECIMATE);
     }
 
     void Register() override
@@ -140,7 +121,7 @@ class reaper_decimation_casts : public AllSpellScript
 {
 public:
     reaper_decimation_casts() : AllSpellScript("reaper_decimation_casts",
-        {ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_CAST}) { }
+        {ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_HIT_RESULT, ALLSPELLHOOK_ON_CAST}) { }
 
     void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
     {
@@ -154,9 +135,7 @@ public:
                 result = SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW;
             return;
         }
-        if (!IsReap(spell->GetSpellInfo()->Id) || player->HasAura(SPELL_THRESH_DUMMY) ||
-            player->HasAura(SPELL_BLOODSHATTER_DUMMY) ||
-            player->GetTemporarySpellReplacement(spell->GetSpellInfo()->Id) != SPELL_DECIMATE)
+        if (player->GetTemporarySpellReplacement(spell->GetSpellInfo()->Id) != SPELL_DECIMATE)
             return;
         if (Unit* target = spell->m_targets.GetUnitTarget())
         {
@@ -169,7 +148,35 @@ public:
     {
         if (caster->IsPlayer() && caster->getClass() == CLASS_REAPER && !spell->IsTriggered() &&
             info->Id == SPELL_DECIMATE)
+        {
+            FinishAscensionReaperDecimate(spell, caster->ToPlayer());
             caster->RemoveAurasDueToSpell(SPELL_DECIMATION_COUNTER, caster->GetGUID());
+        }
+    }
+
+    void OnSpellHitResult(Spell* spell, Unit* target, uint8 missInfo, uint32, uint32, bool) override
+    {
+        Player* player = spell->GetSpellInfo()->Id == SPELL_DECIMATE && spell->GetCaster() ?
+            spell->GetCaster()->ToPlayer() : nullptr;
+        if (player && player->getClass() == CLASS_REAPER)
+            HandleAscensionReaperDecimateHit(spell, player, target, missInfo);
+    }
+};
+
+class reaper_decimate_damage : public UnitScript
+{
+public:
+    reaper_decimate_damage() : UnitScript("reaper_decimate_damage", true,
+        {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE}) { }
+
+    void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
+    {
+        if (!caster || !info || info->Id != SPELL_DECIMATE || index > EFFECT_1 || !caster->IsPlayer())
+            return;
+        if (SpellInfo const* rank = sSpellMgr->GetSpellInfo(
+                HighestAscensionReaperRank(caster->ToPlayer(), AscensionReaperSoulStrikeRanks.front())))
+            value = float(AscensionBattlegroundCombat::RankCatchUpBasePoints(caster, rank, index,
+                rank->Effects[index].BasePoints + rank->Effects[index].DieSides));
     }
 };
 
@@ -200,7 +207,7 @@ public:
         unit->RemoveAurasDueToSpell(SPELL_DECIMATION_COUNTER, unit->GetGUID());
         if (Player* player = unit->ToPlayer())
         {
-            ApplyReapReplacement(player, 0, true, SPELL_DECIMATE);
+            ApplyRankReplacement(player, AscensionReaperSoulStrikeRanks, 0, SPELL_DECIMATE);
             player->removeSpell(SPELL_DECIMATE, SPEC_MASK_ALL, true);
         }
     }
@@ -308,6 +315,7 @@ class spell_ascension_reaper_redshade_reap : public SpellScript
 void AddSC_AscensionReaperRedshade()
 {
     new reaper_decimation_casts();
+    new reaper_decimate_damage();
     new reaper_redshade_casts();
     new reaper_decimation_events();
     RegisterSpellScript(aura_ascension_reaper_decimation_counter);

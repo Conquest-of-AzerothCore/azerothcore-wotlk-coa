@@ -16,6 +16,7 @@ constexpr uint32 TormentedSoulsBuff = 500481;
 constexpr uint32 TormentedSoulHeal = 500482;
 constexpr uint32 EnergizeRunicPower = 355461;
 constexpr uint32 BuffRunicPowerEnergizes = 1;
+constexpr uint32 Tormentor = 92147;
 constexpr uint32 SoulfusedConstitution = 561100;
 constexpr uint32 SoulfusedConstitutionWard = 561234;
 constexpr uint32 AdditionalTormentedSouls = 525013;
@@ -35,6 +36,7 @@ class spell_ascension_reaper_tormented_souls : public SpellScript
     {
         Aura const* souls = GetCaster()->GetAura(ReapedSoul, GetCaster()->GetGUID());
         _souls = souls ? souls->GetStackAmount() : 0;
+        _fullSouls = souls && _souls >= souls->GetSpellInfo()->StackAmount;
     }
 
     void SkipDelayedReapplication(SpellEffIndex effIndex)
@@ -49,10 +51,11 @@ class spell_ascension_reaper_tormented_souls : public SpellScript
         if (!buff || !_souls)
             return;
 
-        uint32 stacks = _souls * (caster->HasAura(SoulfusedConstitution) ? 2 : 1);
+        uint32 const created = _souls + (_fullSouls && caster->HasAura(Tormentor) ? 1 : 0);
+        uint32 count = created * (caster->HasAura(SoulfusedConstitution) ? 2 : 1);
         if (caster->HasAura(AdditionalTormentedSouls))
-            stacks += AdditionalTormentedSoulCount;
-        buff->SetStackAmount(uint8(std::min<uint32>(stacks, UINT8_MAX)));
+            count += AdditionalTormentedSoulCount;
+        buff->SetCharges(uint8(std::min<uint32>(count, UINT8_MAX)));
 
         for (uint32 soul = BuffRunicPowerEnergizes; soul < _souls; ++soul)
             caster->CastSpell(caster, EnergizeRunicPower, true);
@@ -73,6 +76,7 @@ class spell_ascension_reaper_tormented_souls : public SpellScript
     }
 
     uint32 _souls = 0;
+    bool _fullSouls = false;
 };
 
 class aura_ascension_reaper_tormented_souls : public AuraScript
@@ -96,7 +100,6 @@ class aura_ascension_reaper_tormented_souls : public AuraScript
         int32 const baseHeal = sSpellMgr->AssertSpellInfo(TormentedSoulHeal)->Effects[EFFECT_0].CalcValue();
         float const heal = baseHeal + HealPerStamina * std::max(0.0f, owner->GetStat(STAT_STAMINA));
         owner->CastCustomSpell(TormentedSoulHeal, SPELLVALUE_BASE_POINT0, int32(std::lround(heal)), owner, true);
-        GetAura()->ModStackAmount(-1);
     }
 
     void Ward(AuraEffect const*, AuraEffectHandleModes)

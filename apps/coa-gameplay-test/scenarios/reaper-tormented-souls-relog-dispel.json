@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "name": "Tormented Souls are used up after a relog and one dispel takes one soul",
+  "contract": [
+    "Owner rule of 2026-12-28: the souls of Tormented Souls 500481 are its charges, one per hit. The client data",
+    "gives 500481 no ProcCharges, and Player::_LoadAuras drops the saved charges of such an aura, so every hit after",
+    "a relog would keep the 10% for the whole duration. 500481 is Magic and dispellable: Purge 370 dispels one effect",
+    "and must take one soul, not all of them. Of the four strikes 41394 after the relog at least one must land and",
+    "use a soul."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "striker",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500483
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 92147
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 561100
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500363,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 803393,
+      "stacks": 1,
+      "target": "striker"
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500483,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "Eight souls before the dispel",
+      "actor": "reaper",
+      "metric": "aura_charges",
+      "spell": 500481,
+      "equals": 8
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 370,
+      "target": "reaper",
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "One dispel takes one soul",
+      "actor": "reaper",
+      "metric": "aura_charges",
+      "spell": 500481,
+      "equals": 7
+    },
+    {
+      "action": "relog",
+      "actor": "reaper"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The souls survive the relog",
+      "actor": "reaper",
+      "metric": "aura_charges",
+      "spell": 500481,
+      "equals": 7
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION hits still use souls after a relog",
+      "actor": "reaper",
+      "metric": "aura_charges",
+      "spell": 500481,
+      "min": 3,
+      "max": 6
+    }
+  ]
+}
