@@ -253,6 +253,106 @@ int main()
 '''
 
 
+PATH_HARNESS = r'''
+#include <cassert>
+#include <cstdint>
+#include <cstring>
+#include <vector>
+using uint32 = std::uint32_t;
+using dtStatus = unsigned int;
+constexpr dtStatus DT_FAILURE = 1u << 31, DT_SUCCESS = 1u << 30, DT_SLOPE_TOO_STEEP = 1u << 7;
+constexpr int VERTEX_SIZE = 3, MAX_POINT_PATH_LENGTH = 74;
+#define LOG_ERROR(...) (void)0
+bool dtStatusFailed(dtStatus status) { return (status & DT_FAILURE) != 0; }
+void dtVcopy(float* to, float const* from) { std::memcpy(to, from, sizeof(float) * VERTEX_SIZE); }
+namespace G3D
+{
+struct Vector3
+{
+    float x = 0.0f, y = 0.0f, z = 0.0f;
+    Vector3() = default;
+    Vector3(float px, float py, float pz) : x(px), y(py), z(pz) { }
+};
+}
+enum PathType
+{
+    PATHFIND_BLANK = 0x00, PATHFIND_NORMAL = 0x01, PATHFIND_INCOMPLETE = 0x04, PATHFIND_NOPATH = 0x08,
+    PATHFIND_NOT_USING_PATH = 0x10, PATHFIND_SHORT = 0x20
+};
+struct Query
+{
+    dtStatus findStraightPath(float const*, float const*, std::uint64_t const*, uint32, float*, unsigned char*,
+                              std::uint64_t*, int*, uint32) const
+    { return DT_FAILURE; }
+};
+struct PathGenerator
+{
+    std::uint64_t _pathPolyRefs[MAX_POINT_PATH_LENGTH] = {};
+    uint32 _polyLength = 5, _pointPathLimit = MAX_POINT_PATH_LENGTH;
+    bool _useRaycast = false, _useStraightPath = false, _forceDestination = false, _keepTruncatedPath = false;
+    PathType _type = PATHFIND_NORMAL;
+    std::vector<G3D::Vector3> _pathPoints;
+    G3D::Vector3 _actualEnd, _end{ 1000.0f, 0.0f, 0.0f }, _start;
+    Query query;
+    Query const* _navMeshQuery = &query;
+    int* _source = nullptr;
+    int points = 0, shortcuts = 0;
+    void BuildShortcut() { ++shortcuts; _pathPoints = { _start, _end }; }
+    void NormalizePath() { }
+    G3D::Vector3 const& GetStartPosition() const { return _start; }
+    G3D::Vector3 const& GetEndPosition() const { return _end; }
+    G3D::Vector3 const& GetActualEndPosition() const { return _actualEnd; }
+    void SetActualEndPosition(G3D::Vector3 const& point) { _actualEnd = point; }
+    bool InRange(G3D::Vector3 const& a, G3D::Vector3 const& b, float range, float) const
+    { return a.x - b.x < range && b.x - a.x < range; }
+    float Dist3DSqr(G3D::Vector3 const& a, G3D::Vector3 const& b) const { return (a.x - b.x) * (a.x - b.x); }
+    dtStatus FindSmoothPath(float const*, float const*, std::uint64_t const*, uint32, float* path, int* size,
+                            uint32 limit)
+    {
+        assert(points <= int(limit));
+        for (int i = 0; i < points; ++i)
+        {
+            path[i * VERTEX_SIZE] = path[i * VERTEX_SIZE + 1] = 0.0f;
+            path[i * VERTEX_SIZE + 2] = 4.0f * i;
+        }
+        *size = points;
+        return points > 0 && points < MAX_POINT_PATH_LENGTH ? DT_SUCCESS : DT_FAILURE;
+    }
+    void BuildPointPath(float const* startPoint, float const* endPoint);
+};
+// SOURCE
+
+PathGenerator Build(int points, bool keep, bool force = false)
+{
+    PathGenerator path;
+    path.points = points;
+    path._keepTruncatedPath = keep;
+    path._forceDestination = force;
+    float const start[] = { 0.0f, 0.0f, 0.0f }, end[] = { 0.0f, 0.0f, 1000.0f };
+    path.BuildPointPath(start, end);
+    return path;
+}
+
+int main()
+{
+    assert(Build(MAX_POINT_PATH_LENGTH, false)._type & PATHFIND_NOPATH);
+    for (bool force : { false, true })
+    {
+        PathGenerator const kept = Build(MAX_POINT_PATH_LENGTH, true, force);
+        assert(kept._type == PATHFIND_INCOMPLETE && !kept.shortcuts);
+        assert(kept._pathPoints.size() == MAX_POINT_PATH_LENGTH && kept._actualEnd.x == 292.0f);
+    }
+    for (bool keep : { false, true })
+    {
+        PathGenerator const whole = Build(20, keep);
+        assert(whole._type == PATHFIND_NORMAL && whole._pathPoints.size() == 20 && !whole.shortcuts);
+        assert(Build(0, keep)._type & PATHFIND_NOPATH);
+    }
+    return 0;
+}
+'''
+
+
 def build_harness():
     smart = (SMART / "SmartAI.cpp").read_text(encoding="utf-8")
     source = (ROOT / "src/server/coa/CoAPersistentFollower.cpp").read_text(encoding="utf-8")
@@ -260,6 +360,12 @@ def build_harness():
         "bool SmartAI::CanKeepFollowing(Player* player)", "void SmartAI::UpdateFollow(const uint32 diff)"))
     body = source[source.index("enum PersistentFollowerData"):source.index("void AddSC_CoAPersistentFollower()")]
     return HARNESS.replace("// SMART", shared).replace("// SOURCE", body[:body.rindex("}")])
+
+
+def build_path_harness():
+    paths = (ROOT / "src/server/game/Movement/MovementGenerators/PathGenerator.cpp").read_text(encoding="utf-8")
+    return PATH_HARNESS.replace("// SOURCE", method(
+        paths, "void PathGenerator::BuildPointPath(float const* startPoint, float const* endPoint)"))
 
 
 def compile_and_run(code):
@@ -289,7 +395,14 @@ def check_binding():
     movement = (ROOT / "src/server/game/Movement/MovementGenerators/TargetedMovementGenerator.cpp").read_text(
         encoding="utf-8")
     stuck = movement[movement.index("// Teleport if stuck and too far away"):]
-    assert "cOwner->AI()->CanTeleportToFollowedPlayer()" in stuck[:stuck.index("NearTeleportTo")]
+    assert "isFollowingPlayer && canTeleport" in stuck[:stuck.index("NearTeleportTo")]
+    follow = movement[movement.index("bool FollowMovementGenerator<T>::DoUpdate"):]
+    follow = follow[:follow.index("i_path->CalculatePath(")]
+    assert "!cOwner->AI() || cOwner->AI()->CanTeleportToFollowedPlayer();" in follow
+    assert "i_path->SetKeepTruncatedPath(!canTeleport);" in follow
+    assert movement.count("SetKeepTruncatedPath") == 1
+    paths = (ROOT / "src/server/game/Movement/MovementGenerators/PathGenerator.h").read_text(encoding="utf-8")
+    assert "bool _keepTruncatedPath = false;" in paths
     creature_ai = (ROOT / "src/server/game/AI/CreatureAI.h").read_text(encoding="utf-8")
     assert "virtual bool CanTeleportToFollowedPlayer() const { return true; }" in creature_ai
     source = (ROOT / "src/server/coa/CoAPersistentFollower.cpp").read_text(encoding="utf-8")
@@ -309,10 +422,11 @@ def check_binding():
 def main():
     check_binding()
     compile_and_run(build_harness())
+    compile_and_run(build_path_harness())
     print("PASS: ordinary SmartAI followers still leave past 60 yards (120 in instances); a persistent follower "
-          "walks to its player from any distance and for any time, plans the next stretch when a path ends short, "
-          "stays loaded only while it follows, and leaves when its player is gone or on another map, its quest is "
-          "no longer incomplete or its player spent 10 s outside its area; the script, loader and migration bindings")
+          "walks to its player from any distance and for any time, walks the first part of a path that is too long "
+          "and plans the next, stays loaded only while it follows, and leaves when its player is gone or on another "
+          "map, its quest is no longer incomplete or its player spent 10 s outside its area; the script, loader and migration bindings")
 
 
 if __name__ == "__main__":
