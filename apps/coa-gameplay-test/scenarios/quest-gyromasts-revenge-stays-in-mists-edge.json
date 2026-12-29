@@ -5,19 +5,22 @@
     "The author's ruling on 2026-12-29: The Threshwackonator 4100 (6669) follows for Gyromast's Revenge (2078) at",
     "any distance, but only inside Mist's Edge (area 452), so nobody takes it away from its quest area. The hero",
     "turns the key and leaves for the Eyrie (area 10206). The machine may catch up, and must be gone once it has",
-    "spent 10 seconds outside its area. The 10 seconds are an implementation choice for players who clip the border."
+    "spent 10 seconds outside its area. The 10 seconds are an implementation choice for players who clip the border.",
+    "The machine is a fixture creature in the test's own phase, so the single world spawn stays free for other tests."
   ],
   "timeout_ms": 120000,
   "location": {"map": 1, "x": 7534.7, "y": -710.6, "z": 3.363, "o": 4.7},
   "players": [
     {"id": "hero", "race": 4, "class": 1, "level": 60}
   ],
+  "creatures": [
+    {"id": "machine", "owner": "hero", "entry": 6669, "distance": 3, "level": 20}
+  ],
   "steps": [
-    {"action": "set_phase", "label": "Join the normal world phase", "actor": "hero", "value": 1},
     {"action": "wait", "label": "Let the area load", "ms": 3000},
     {"action": "prepare_quest", "label": "Fixture: Gyromast's Revenge is in progress", "actor": "hero",
       "quest": 2078, "complete": false},
-    {"action": "gossip_hello", "label": "Talk to the Threshwackonator", "actor": "hero", "entry": 6669},
+    {"action": "gossip_hello", "label": "Talk to the Threshwackonator", "actor": "hero", "target": "machine"},
     {"action": "gossip_select", "label": "Turn the key", "actor": "hero", "option": 0},
     {"action": "wait", "label": "It starts to follow", "ms": 4000},
     {"action": "assert", "label": "Control: it follows inside its area", "actor": "hero",
