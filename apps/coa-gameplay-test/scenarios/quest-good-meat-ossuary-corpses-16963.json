@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "name": "The Moonlit Ossuary has Fallen Aspirant corpses along its upper hall (#16963)",
+  "contract": [
+    "Issue #16963: a player at 10677.4, 436.2, 1395.3 in the Moonlit Ossuary found no corpse for Finding the",
+    "Good Meat. Quest 1660014 needs five Cuts of Good Meat (559143) and a Fallen Aspirant (2300512) holds one.",
+    "An earlier update cut the spawns from 18 to five, all in the deeper rooms, so the upper hall had none.",
+    "Expected: corpses stand in the hall again and are active for a player on the quest. Without the fix the",
+    "hall counts are 0 and at most 1. Positions are the PR author's placement; each corpse must not lie under",
+    "the floor. Loot is not exercised: the chest, lock and loot rows are unchanged."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 1,
+    "x": 10668.931,
+    "y": 437.5289,
+    "z": 1395.186,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 4,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {"action": "set_phase", "label": "Join the normal world phase", "actor": "hero", "value": 1},
+    {"action": "wait", "label": "Let the area load", "ms": 3000},
+    {"action": "prepare_quest", "label": "Fixture: the preceding quest is done", "actor": "hero", "quest": 1660013},
+    {"action": "reward_quest", "label": "Fixture: hand in the preceding quest", "actor": "hero", "quest": 1660013},
+    {"action": "prepare_quest", "label": "Fixture: the quest is in progress", "actor": "hero", "quest": 1660014,
+      "complete": false},
+    {"action": "assert", "label": "DISCRIMINATING: the upper hall has a corpse", "actor": "hero",
+      "metric": "nearby_gameobject_count", "entry": 2300512, "min": 1, "within_ms": 3000},
+    {"action": "assert", "label": "The upper hall corpse is active for the quest", "actor": "hero",
+      "metric": "nearby_gameobject_quest_active", "entry": 2300512, "min": 1},
+    {"action": "teleport", "label": "Go to the lower hall", "actor": "hero", "map": 1, "x": 10635.251,
+      "y": 426.4315, "z": 1392.476},
+    {"action": "wait", "label": "Let the lower hall load", "ms": 2000},
+    {"action": "assert", "label": "DISCRIMINATING: the lower hall has two corpses", "actor": "hero",
+      "metric": "nearby_gameobject_count", "entry": 2300512, "min": 2, "within_ms": 3000},
+    {"action": "assert", "label": "Upper hall corpse stands at its position", "actor": "hero",
+      "metric": "spawn_distance", "guid": 15390043, "spawn_type": "gameobject", "x": 10667.9305, "y": 437.5289,
+      "z": 1394.6857, "max": 0.1},
+    {"action": "assert", "label": "Upper hall corpse is not sunk into the floor", "actor": "hero",
+      "metric": "spawn_ground_gap", "guid": 15390043, "spawn_type": "gameobject", "min": -0.3},
+    {"action": "assert", "label": "Lower hall corpse stands at its position", "actor": "hero",
+      "metric": "spawn_distance", "guid": 15390044, "spawn_type": "gameobject", "x": 10634.2505, "y": 426.4315,
+      "z": 1391.9764, "max": 0.1},
+    {"action": "assert", "label": "Lower hall corpse is not sunk into the floor", "actor": "hero",
+      "metric": "spawn_ground_gap", "guid": 15390044, "spawn_type": "gameobject", "min": -0.3},
+    {"action": "assert", "label": "Hall end corpse stands at its position", "actor": "hero",
+      "metric": "spawn_distance", "guid": 15390045, "spawn_type": "gameobject", "x": 10624.6246, "y": 425.0829,
+      "z": 1389.9089, "max": 0.1},
+    {"action": "assert", "label": "Hall end corpse is not sunk into the floor", "actor": "hero",
+      "metric": "spawn_ground_gap", "guid": 15390045, "spawn_type": "gameobject", "min": -0.3},
+    {"action": "assert", "label": "Coffin corpse stands at its position", "actor": "hero",
+      "metric": "spawn_distance", "guid": 15390046, "spawn_type": "gameobject", "x": 10619.044, "y": 417.2319,
+      "z": 1380.4488, "max": 0.1},
+    {"action": "assert", "label": "Coffin corpse is not sunk into the floor", "actor": "hero",
+      "metric": "spawn_ground_gap", "guid": 15390046, "spawn_type": "gameobject", "min": -0.3}
+  ]
+}
