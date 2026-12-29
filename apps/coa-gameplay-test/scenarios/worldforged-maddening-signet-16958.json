@@ -2,9 +2,9 @@
   "schema": 1,
   "name": "Worldforged Maddening Satchel (Maddening Signet) stands at its corrected spot (#16958)",
   "contract": [
-    "#16958: the Worldforged Maddening Satchel pickup (357440, guid 6940729) was out of reach at (2305.6,",
-    "-2077.4, 229.016). It now stands on the ground below, in the Western Plaguelands. It opens and holds",
-    "Maddening Signet (410114)."
+    "#16958: the Worldforged Maddening Satchel pickup (357440, guid 6940729) stood on the terrain 60 yd higher up",
+    "in the Western Plaguelands, at (2305.6, -2077.4, 229.016). It now stands on the ground 5 yd from where it",
+    "was reported missing. It opens and holds Maddening Signet (410114)."
   ],
   "timeout_ms": 60000,
   "location": {
