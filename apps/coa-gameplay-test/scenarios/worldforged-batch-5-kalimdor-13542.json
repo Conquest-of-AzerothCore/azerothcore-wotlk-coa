@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "name": "Worldforged Batch 5 Kalimdor pickups are unique, reachable and grounded (#13542, #15009, #15872, #15154, #14363)",
+  "name": "Worldforged Batch 5 Kalimdor pickups are unique and grounded (#13542, #15009, #15872, #15154, #14363)",
   "contract": [
     "#13542 hides the buried Shadowglen duplicate 6941971 (90626) while keeping editor-placed Moss Picker's Pouch 6941970 (1344099, drops 450672).",
     "#15009 (guid 6942432), #15872 (guid 6941638 moved off brazier to sighting 6900674), #15154 (guid 6941525)",
