@@ -1,0 +1,1017 @@
+{
+  "schema": 1,
+  "name": "Sunken Temple Mythic: the Dream dragons' Emerald Nightmare never traps the healer (#16294)",
+  "contract": [
+    "#16294: on Mythic, Morphaz, Weaver, Dreamscythe and Hazzas trap a player in Emerald Nightmare 9985035 (a 60 s",
+    "stun with 7% max health nature damage per second) until the group heals them to 90%. The target came from",
+    "RandomNonTank, which only skips the boss's victim and LFG tanks, so it could trap the group's only healer, who then",
+    "could heal no one. RandomDamageDealer, which Galgann's channel already uses, also skips LFG healers.",
+    "A five-player LFG group (tank leader, healer, three damage dealers) enters Sunken Temple Mythic (2718). Two damage",
+    "dealers die so the pick is between the healer and one damage dealer (PlayersNear skips the dead); the tank holds",
+    "Morphaz. Over 8 marks, each healed to full to end it, every trap lands on the damage dealer and none on the healer.",
+    "The fixed pick is deterministic; with the old pick each mark had a 1 in 2 chance to trap the healer, so the case",
+    "misses the defect with probability 2^-8 (0.4%).",
+    "Needs CoA.Mythic.ExtraAbilities.Enable = 1 (environment AC_CO_A_MYTHIC_EXTRA_ABILITIES_ENABLE=1), as",
+    "mythic-soak-indicators does."
+  ],
+  "timeout_ms": 420000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p3",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p4",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p5",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "p1",
+      "target": "p2"
+    },
+    {
+      "action": "group",
+      "actor": "p1",
+      "target": "p3"
+    },
+    {
+      "action": "group",
+      "actor": "p1",
+      "target": "p4"
+    },
+    {
+      "action": "group",
+      "actor": "p1",
+      "target": "p5"
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 1008202
+    },
+    {
+      "action": "equip",
+      "label": "Every member is geared for the queue: Random Classic Dungeon Mythic needs average item level 58 and PvE Power 350; 1942 / 16 = 121.4 item level with the starting pants and boots, 6 x 45 + 96 = 366 PvE Power",
+      "actor": "p1",
+      "item": 1008202,
+      "slot": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 1008243
+    },
+    {
+      "action": "equip",
+      "actor": "p1",
+      "item": 1008243,
+      "slot": 14
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 1008280
+    },
+    {
+      "action": "equip",
+      "actor": "p1",
+      "item": 1008280,
+      "slot": 12
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 30394
+    },
+    {
+      "action": "equip",
+      "actor": "p1",
+      "item": 30394,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 1008283
+    },
+    {
+      "action": "equip",
+      "actor": "p1",
+      "item": 1008283,
+      "slot": 10
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 1008260
+    },
+    {
+      "action": "equip",
+      "actor": "p1",
+      "item": 1008260,
+      "slot": 11
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 1008240
+    },
+    {
+      "action": "equip",
+      "actor": "p1",
+      "item": 1008240,
+      "slot": 13
+    },
+    {
+      "action": "add_item",
+      "actor": "p2",
+      "item": 1008202
+    },
+    {
+      "action": "equip",
+      "actor": "p2",
+      "item": 1008202,
+      "slot": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p2",
+      "item": 1008243
+    },
+    {
+      "action": "equip",
+      "actor": "p2",
+      "item": 1008243,
+      "slot": 14
+    },
+    {
+      "action": "add_item",
+      "actor": "p2",
+      "item": 1008280
+    },
+    {
+      "action": "equip",
+      "actor": "p2",
+      "item": 1008280,
+      "slot": 12
+    },
+    {
+      "action": "add_item",
+      "actor": "p2",
+      "item": 30394
+    },
+    {
+      "action": "equip",
+      "actor": "p2",
+      "item": 30394,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "p2",
+      "item": 1008283
+    },
+    {
+      "action": "equip",
+      "actor": "p2",
+      "item": 1008283,
+      "slot": 10
+    },
+    {
+      "action": "add_item",
+      "actor": "p2",
+      "item": 1008260
+    },
+    {
+      "action": "equip",
+      "actor": "p2",
+      "item": 1008260,
+      "slot": 11
+    },
+    {
+      "action": "add_item",
+      "actor": "p2",
+      "item": 1008240
+    },
+    {
+      "action": "equip",
+      "actor": "p2",
+      "item": 1008240,
+      "slot": 13
+    },
+    {
+      "action": "add_item",
+      "actor": "p3",
+      "item": 1008202
+    },
+    {
+      "action": "equip",
+      "actor": "p3",
+      "item": 1008202,
+      "slot": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p3",
+      "item": 1008243
+    },
+    {
+      "action": "equip",
+      "actor": "p3",
+      "item": 1008243,
+      "slot": 14
+    },
+    {
+      "action": "add_item",
+      "actor": "p3",
+      "item": 1008280
+    },
+    {
+      "action": "equip",
+      "actor": "p3",
+      "item": 1008280,
+      "slot": 12
+    },
+    {
+      "action": "add_item",
+      "actor": "p3",
+      "item": 30394
+    },
+    {
+      "action": "equip",
+      "actor": "p3",
+      "item": 30394,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "p3",
+      "item": 1008283
+    },
+    {
+      "action": "equip",
+      "actor": "p3",
+      "item": 1008283,
+      "slot": 10
+    },
+    {
+      "action": "add_item",
+      "actor": "p3",
+      "item": 1008260
+    },
+    {
+      "action": "equip",
+      "actor": "p3",
+      "item": 1008260,
+      "slot": 11
+    },
+    {
+      "action": "add_item",
+      "actor": "p3",
+      "item": 1008240
+    },
+    {
+      "action": "equip",
+      "actor": "p3",
+      "item": 1008240,
+      "slot": 13
+    },
+    {
+      "action": "add_item",
+      "actor": "p4",
+      "item": 1008202
+    },
+    {
+      "action": "equip",
+      "actor": "p4",
+      "item": 1008202,
+      "slot": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p4",
+      "item": 1008243
+    },
+    {
+      "action": "equip",
+      "actor": "p4",
+      "item": 1008243,
+      "slot": 14
+    },
+    {
+      "action": "add_item",
+      "actor": "p4",
+      "item": 1008280
+    },
+    {
+      "action": "equip",
+      "actor": "p4",
+      "item": 1008280,
+      "slot": 12
+    },
+    {
+      "action": "add_item",
+      "actor": "p4",
+      "item": 30394
+    },
+    {
+      "action": "equip",
+      "actor": "p4",
+      "item": 30394,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "p4",
+      "item": 1008283
+    },
+    {
+      "action": "equip",
+      "actor": "p4",
+      "item": 1008283,
+      "slot": 10
+    },
+    {
+      "action": "add_item",
+      "actor": "p4",
+      "item": 1008260
+    },
+    {
+      "action": "equip",
+      "actor": "p4",
+      "item": 1008260,
+      "slot": 11
+    },
+    {
+      "action": "add_item",
+      "actor": "p4",
+      "item": 1008240
+    },
+    {
+      "action": "equip",
+      "actor": "p4",
+      "item": 1008240,
+      "slot": 13
+    },
+    {
+      "action": "add_item",
+      "actor": "p5",
+      "item": 1008202
+    },
+    {
+      "action": "equip",
+      "actor": "p5",
+      "item": 1008202,
+      "slot": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p5",
+      "item": 1008243
+    },
+    {
+      "action": "equip",
+      "actor": "p5",
+      "item": 1008243,
+      "slot": 14
+    },
+    {
+      "action": "add_item",
+      "actor": "p5",
+      "item": 1008280
+    },
+    {
+      "action": "equip",
+      "actor": "p5",
+      "item": 1008280,
+      "slot": 12
+    },
+    {
+      "action": "add_item",
+      "actor": "p5",
+      "item": 30394
+    },
+    {
+      "action": "equip",
+      "actor": "p5",
+      "item": 30394,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "p5",
+      "item": 1008283
+    },
+    {
+      "action": "equip",
+      "actor": "p5",
+      "item": 1008283,
+      "slot": 10
+    },
+    {
+      "action": "add_item",
+      "actor": "p5",
+      "item": 1008260
+    },
+    {
+      "action": "equip",
+      "actor": "p5",
+      "item": 1008260,
+      "slot": 11
+    },
+    {
+      "action": "add_item",
+      "actor": "p5",
+      "item": 1008240
+    },
+    {
+      "action": "equip",
+      "actor": "p5",
+      "item": 1008240,
+      "slot": 13
+    },
+    {
+      "action": "wait",
+      "ms": 20000
+    },
+    {
+      "action": "lfg_join",
+      "label": "The leader queues the group for Sunken Temple (Mythic) as tank",
+      "actor": "p1",
+      "dungeons": [
+        2718
+      ],
+      "roles": 3
+    },
+    {
+      "action": "lfg_set_roles",
+      "label": "p2 is the group's healer",
+      "actor": "p2",
+      "roles": 4
+    },
+    {
+      "action": "lfg_set_roles",
+      "actor": "p3",
+      "roles": 8
+    },
+    {
+      "action": "lfg_set_roles",
+      "actor": "p4",
+      "roles": 8
+    },
+    {
+      "action": "lfg_set_roles",
+      "actor": "p5",
+      "roles": 8
+    },
+    {
+      "action": "wait",
+      "ms": 20000
+    },
+    {
+      "action": "lfg_accept",
+      "actor": "p1"
+    },
+    {
+      "action": "lfg_accept",
+      "actor": "p2"
+    },
+    {
+      "action": "lfg_accept",
+      "actor": "p3"
+    },
+    {
+      "action": "lfg_accept",
+      "actor": "p4"
+    },
+    {
+      "action": "lfg_accept",
+      "actor": "p5"
+    },
+    {
+      "action": "assert",
+      "label": "p1 enters the Temple of Atal'Hakkar",
+      "actor": "p1",
+      "metric": "map_id",
+      "equals": 109,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "p2 enters the Temple of Atal'Hakkar",
+      "actor": "p2",
+      "metric": "map_id",
+      "equals": 109,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "p3 enters the Temple of Atal'Hakkar",
+      "actor": "p3",
+      "metric": "map_id",
+      "equals": 109,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "p4 enters the Temple of Atal'Hakkar",
+      "actor": "p4",
+      "metric": "map_id",
+      "equals": 109,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "p5 enters the Temple of Atal'Hakkar",
+      "actor": "p5",
+      "metric": "map_id",
+      "equals": 109,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Temple runs on Mythic",
+      "actor": "p1",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p5",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "die",
+      "label": "p3 leaves the pick so the healer and one damage dealer remain",
+      "actor": "p3"
+    },
+    {
+      "action": "assert",
+      "actor": "p3",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "die",
+      "label": "p4 leaves the pick so the healer and one damage dealer remain",
+      "actor": "p4"
+    },
+    {
+      "action": "assert",
+      "actor": "p4",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "summon",
+      "label": "SETUP: the Avatar of Hakkar, one of the two wardens that release the Dream dragons",
+      "actor": "p1",
+      "as": "avatar",
+      "unowned": true,
+      "entry": 8443,
+      "distance": 8
+    },
+    {
+      "action": "cast",
+      "label": "the Avatar of Hakkar casts Suicide (7) on itself",
+      "actor": "avatar",
+      "spell": 7
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Avatar of Hakkar dies",
+      "actor": "avatar",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "summon",
+      "label": "SETUP: Jammal'an the Prophet, one of the two wardens that release the Dream dragons",
+      "actor": "p1",
+      "as": "jammalan",
+      "unowned": true,
+      "entry": 5710,
+      "distance": 8
+    },
+    {
+      "action": "cast",
+      "label": "Jammal'an the Prophet casts Suicide (7) on itself",
+      "actor": "jammalan",
+      "spell": 7
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Jammal'an the Prophet dies",
+      "actor": "jammalan",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "summon",
+      "label": "Morphaz, one of the four Dream dragons",
+      "actor": "p1",
+      "as": "morphaz",
+      "unowned": true,
+      "entry": 5719,
+      "distance": 5
+    },
+    {
+      "action": "encounter_start",
+      "actor": "p1",
+      "boss_entry": 5719,
+      "radius": 30
+    },
+    {
+      "action": "creature_attack",
+      "label": "The tank holds Morphaz",
+      "actor": "morphaz",
+      "target": "p1"
+    },
+    {
+      "action": "assert",
+      "label": "Emerald Nightmare 1 of 8 traps the damage dealer",
+      "actor": "p1",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 9985035,
+      "source_entry": 5719,
+      "target_actors": [
+        "p5"
+      ],
+      "min": 1,
+      "within_ms": 40000
+    },
+    {
+      "action": "set_health",
+      "label": "The damage dealer drops below 90%",
+      "actor": "p5",
+      "value": 40000000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "label": "The healer heals them back to full, which wakes them",
+      "actor": "p5",
+      "value": 50000000
+    },
+    {
+      "action": "assert",
+      "actor": "p5",
+      "metric": "aura",
+      "spell": 9985035,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Emerald Nightmare 2 of 8 traps the damage dealer",
+      "actor": "p1",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 9985035,
+      "source_entry": 5719,
+      "target_actors": [
+        "p5"
+      ],
+      "min": 2,
+      "within_ms": 40000
+    },
+    {
+      "action": "set_health",
+      "label": "The damage dealer drops below 90%",
+      "actor": "p5",
+      "value": 40000000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "label": "The healer heals them back to full, which wakes them",
+      "actor": "p5",
+      "value": 50000000
+    },
+    {
+      "action": "assert",
+      "actor": "p5",
+      "metric": "aura",
+      "spell": 9985035,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Emerald Nightmare 3 of 8 traps the damage dealer",
+      "actor": "p1",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 9985035,
+      "source_entry": 5719,
+      "target_actors": [
+        "p5"
+      ],
+      "min": 3,
+      "within_ms": 40000
+    },
+    {
+      "action": "set_health",
+      "label": "The damage dealer drops below 90%",
+      "actor": "p5",
+      "value": 40000000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "label": "The healer heals them back to full, which wakes them",
+      "actor": "p5",
+      "value": 50000000
+    },
+    {
+      "action": "assert",
+      "actor": "p5",
+      "metric": "aura",
+      "spell": 9985035,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Emerald Nightmare 4 of 8 traps the damage dealer",
+      "actor": "p1",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 9985035,
+      "source_entry": 5719,
+      "target_actors": [
+        "p5"
+      ],
+      "min": 4,
+      "within_ms": 40000
+    },
+    {
+      "action": "set_health",
+      "label": "The damage dealer drops below 90%",
+      "actor": "p5",
+      "value": 40000000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "label": "The healer heals them back to full, which wakes them",
+      "actor": "p5",
+      "value": 50000000
+    },
+    {
+      "action": "assert",
+      "actor": "p5",
+      "metric": "aura",
+      "spell": 9985035,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Emerald Nightmare 5 of 8 traps the damage dealer",
+      "actor": "p1",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 9985035,
+      "source_entry": 5719,
+      "target_actors": [
+        "p5"
+      ],
+      "min": 5,
+      "within_ms": 40000
+    },
+    {
+      "action": "set_health",
+      "label": "The damage dealer drops below 90%",
+      "actor": "p5",
+      "value": 40000000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "label": "The healer heals them back to full, which wakes them",
+      "actor": "p5",
+      "value": 50000000
+    },
+    {
+      "action": "assert",
+      "actor": "p5",
+      "metric": "aura",
+      "spell": 9985035,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Emerald Nightmare 6 of 8 traps the damage dealer",
+      "actor": "p1",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 9985035,
+      "source_entry": 5719,
+      "target_actors": [
+        "p5"
+      ],
+      "min": 6,
+      "within_ms": 40000
+    },
+    {
+      "action": "set_health",
+      "label": "The damage dealer drops below 90%",
+      "actor": "p5",
+      "value": 40000000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "label": "The healer heals them back to full, which wakes them",
+      "actor": "p5",
+      "value": 50000000
+    },
+    {
+      "action": "assert",
+      "actor": "p5",
+      "metric": "aura",
+      "spell": 9985035,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Emerald Nightmare 7 of 8 traps the damage dealer",
+      "actor": "p1",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 9985035,
+      "source_entry": 5719,
+      "target_actors": [
+        "p5"
+      ],
+      "min": 7,
+      "within_ms": 40000
+    },
+    {
+      "action": "set_health",
+      "label": "The damage dealer drops below 90%",
+      "actor": "p5",
+      "value": 40000000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "label": "The healer heals them back to full, which wakes them",
+      "actor": "p5",
+      "value": 50000000
+    },
+    {
+      "action": "assert",
+      "actor": "p5",
+      "metric": "aura",
+      "spell": 9985035,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Emerald Nightmare 8 of 8 traps the damage dealer",
+      "actor": "p1",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 9985035,
+      "source_entry": 5719,
+      "target_actors": [
+        "p5"
+      ],
+      "min": 8,
+      "within_ms": 40000
+    },
+    {
+      "action": "set_health",
+      "label": "The damage dealer drops below 90%",
+      "actor": "p5",
+      "value": 40000000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "label": "The healer heals them back to full, which wakes them",
+      "actor": "p5",
+      "value": 50000000
+    },
+    {
+      "action": "assert",
+      "actor": "p5",
+      "metric": "aura",
+      "spell": 9985035,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Emerald Nightmare never traps the healer",
+      "actor": "p1",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 9985035,
+      "source_entry": 5719,
+      "target_actors": [
+        "p2"
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the tank is never trapped either",
+      "actor": "p1",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 9985035,
+      "source_entry": 5719,
+      "target_actors": [
+        "p1"
+      ],
+      "equals": 0
+    }
+  ]
+}

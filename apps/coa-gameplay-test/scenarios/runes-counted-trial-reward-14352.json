@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "name": "Runes from a trial reward count once for the Runes of Descension achievements (#14352)",
+  "contract": [
+    "Issue #14352: the Runes of Descension achievements miss steps. Every step is one criterion \"obtain item",
+    "375250\" in Achievement_Criteria.dbc (41067 for 100 runes, 41073 for 7,500, 41080 for 25,000), and the server",
+    "counts each rune a character is given.",
+    "Trials send their reward by mail, and taking an item from the mail never counts as obtaining it. The first",
+    "completion of Adventure Mode tier 1 (211) pays 10,000 runes (coa_challenge_reward). They count when the reward",
+    "is sent, and taking them from the mailbox adds nothing more. The 25,000 step carries the count, because a",
+    "finished step starts again at 0."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    { "id": "adventurer", "race": 1, "class": 1, "level": 1 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 5000 },
+    { "action": "start_challenge", "label": "Start Adventure Mode tier 1", "actor": "adventurer", "challenge": 211,
+      "level": 1 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert", "label": "CONTROL: the trial starts", "actor": "adventurer",
+      "metric": "challenge_start_code", "equals": 0 },
+    { "action": "snapshot", "label": "Runes in the bags before the reward", "actor": "adventurer",
+      "metric": "item_count", "item": 375250, "save_as": "runes" },
+    { "action": "snapshot", "label": "Runes counted before the reward", "actor": "adventurer",
+      "metric": "achievement_criteria_progress", "criteria": 41080, "save_as": "counted" },
+
+    { "action": "set_level", "label": "Reaching the level cap completes the trial", "actor": "adventurer",
+      "value": 80 },
+    { "action": "assert", "label": "CONTROL: the trial is complete", "actor": "adventurer",
+      "metric": "server_packet_u32", "opcode": 1432, "index": 1, "equals": 211, "within_ms": 2000 },
+    { "action": "assert", "label": "CONTROL: the runes wait in the mailbox", "actor": "adventurer",
+      "metric": "mail_has_item", "item": 375250, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "CONTROL: and are not in the bags", "actor": "adventurer", "metric": "item_count",
+      "item": 375250, "relative_to": "runes", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: all 10,000 runes are counted", "actor": "adventurer",
+      "metric": "achievement_criteria_progress", "criteria": 41080, "relative_to": "counted", "equals": 10000,
+      "within_ms": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: the 100 rune step is earned", "actor": "adventurer",
+      "metric": "has_achievement", "achievement": 41067, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: and so is the 7,500 rune step", "actor": "adventurer",
+      "metric": "has_achievement", "achievement": 41073, "equals": 1 },
+
+    { "action": "summon_gameobject", "label": "Open a mailbox", "actor": "adventurer", "entry": 142119 },
+    { "action": "client_packet", "label": "Take the runes from the mail", "actor": "adventurer", "opcode": 582,
+      "consumed": false,
+      "fields": [ { "gameobject_guid": 142119 }, { "mail_id": 375250 }, { "mail_item_guid": 375250 } ] },
+    { "action": "assert", "label": "CONTROL: the runes are in the bags", "actor": "adventurer",
+      "metric": "item_count", "item": 375250, "relative_to": "runes", "equals": 10000, "within_ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: taking them does not count them again", "actor": "adventurer",
+      "metric": "achievement_criteria_progress", "criteria": 41080, "relative_to": "counted", "equals": 10000 }
+  ]
+}

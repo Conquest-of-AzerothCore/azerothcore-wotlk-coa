@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: Normal High Priest Venoxis casts Holy Wrath on his tank",
+  "contract": [
+    "Round-17 tester: Venoxis (14507) does not cast Holy Wrath on Normal, and he should. The Normal live log of",
+    "2026-08-02 has 25 Holy Wrath casts (2118020) and 23 hits (2118021). His troll form casts it on the tank",
+    "18 s into the fight, every 15 s after. A Normal hero tanks one Venoxis summoned at the entrance, away",
+    "from his avatar, without wounding him, so he stays in his troll form; Holy Wrath has to land on the hero."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is on Normal",
+      "actor": "hero",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 14507,
+      "as": "venoxis",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack",
+      "label": "Engage Venoxis",
+      "actor": "hero",
+      "target": "venoxis"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Venoxis fights",
+      "actor": "venoxis",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Venoxis casts Holy Wrath 18 s into the fight",
+      "actor": "hero",
+      "metric": "spell_go_count",
+      "caster": "venoxis",
+      "spell": 2118020,
+      "min": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Holy Wrath bolt hits the hero",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "caster": "venoxis",
+      "spell": 2118021,
+      "target": "hero",
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: he is still in his troll form",
+      "actor": "venoxis",
+      "metric": "aura",
+      "spell": 2118023,
+      "equals": 0
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "name": "Blessing of Lei Shen heals for the damage Stormflow shows against a level-scaled creature (#14195)",
+  "contract": [
+    "Blessing of Lei Shen 561228: 'Damage dealt by Stormflow now heals you equal to the damage dealt.' Requires",
+    "DestinyWeaver.Enable=1, DestinyWeaver.LevelScaling=1 and CoA.QuestLevelScaling=1. A level-59 Stormbringer sees the",
+    "level-1 creature at level 55 with a larger health pool, so each tick takes only a fraction of its shown damage from",
+    "the real pool. The heal 561308 used that fraction; it must equal the damage in the tick packets, as Noctis Blade",
+    "(#4713) and Bloodbolt (#12878) do. Aura 823764 (spell penetration) and 10000 spell hit rating keep the channel and",
+    "its ticks from being missed or resisted. Eight ticks of Stormflow Rank 6 572865 land within 8 seconds."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9465,
+    "y": 64,
+    "z": 56,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 16,
+      "level": 59,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy",
+      "owner": "caster",
+      "entry": 1501,
+      "level": 1,
+      "health": 100000,
+      "distance": 10,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "level_scaling_packet",
+      "actor": "caster",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the target is scaled to the viewer's level",
+      "actor": "caster",
+      "metric": "view_level",
+      "target": "enemy",
+      "equals": 55,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "label": "Stormflow Rank 6",
+      "actor": "caster",
+      "spell": 572865
+    },
+    {
+      "action": "learn",
+      "label": "Blessing of Lei Shen",
+      "actor": "caster",
+      "spell": 561228
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the talent aura is on",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 561228,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "100 Static",
+      "actor": "caster",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 100
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 572865,
+      "target": "enemy",
+      "save_as": "damage_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_total",
+      "spell": 561308,
+      "target": "caster",
+      "save_as": "heal_before"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572865,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the ticks show damage",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 572865,
+      "target": "enemy",
+      "relative_to": "damage_before",
+      "min": 60,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the channel end",
+      "ms": 9000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Stormflow was accepted",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 572865,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 572865,
+      "target": "enemy",
+      "relative_to": "damage_before",
+      "save_as": "damage_dealt"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the heal equals the damage shown",
+      "actor": "caster",
+      "metric": "spell_heal_total",
+      "spell": 561308,
+      "target": "caster",
+      "relative_to": "heal_before",
+      "ratio_to": "damage_dealt",
+      "min": 0.98,
+      "max": 1.02
+    }
+  ]
+}

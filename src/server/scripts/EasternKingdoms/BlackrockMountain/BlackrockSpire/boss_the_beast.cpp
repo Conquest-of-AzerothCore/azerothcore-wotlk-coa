@@ -17,6 +17,7 @@
 
 #include "AreaTriggerScript.h"
 #include "CreatureScript.h"
+#include "DungeonMode.h"
 #include "Player.h"
 #include "ScriptedCreature.h"
 #include "blackrock_spire.h"
@@ -108,6 +109,16 @@ struct boss_the_beast : public BossAI
 
         if (_beastReached)
             me->GetMotionMaster()->MoveWaypoint(BEAST_MOVEMENT_ID, true);
+    }
+
+    void EnterEvadeMode(EvadeReason why = EVADE_REASON_OTHER) override
+    {
+        if (why == EVADE_REASON_BOUNDARY)
+        {
+            _beastReached = false;
+            me->GetMotionMaster()->MoveIdle();
+        }
+        BossAI::EnterEvadeMode(why);
     }
 
     void JustEngagedWith(Unit* /*who*/) override
@@ -222,7 +233,7 @@ struct boss_the_beast : public BossAI
             }
             case DATA_BEAST_REACHED:
             {
-                if (!_beastReached)
+                if (!_beastReached && me->IsVisible())
                 {
                     _beastReached = true;
                     me->GetMotionMaster()->MoveWaypoint(BEAST_MOVEMENT_ID, true);
@@ -242,7 +253,8 @@ struct boss_the_beast : public BossAI
         if (!UpdateVictim())
             return;
 
-        if (me->GetPositionY() > FirewalPositionY)
+        if (me->GetPositionY() > FirewalPositionY
+            && !DungeonMode::Allows(me->GetMap(), DungeonMode::Heroic | DungeonMode::Mythic))
         {
             EnterEvadeMode();
             return;

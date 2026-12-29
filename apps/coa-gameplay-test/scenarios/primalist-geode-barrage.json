@@ -307,9 +307,8 @@
       "spell": 500693,
       "target": "bear",
       "relative_to": "base_boulder",
-      "min": 69,
-      "max": 70,
-      "label": "Existing Boulder Dash spell-power coefficient remains intact"
+      "equals": 0,
+      "label": "Boulder Dash has 0 SP coefficient per Ascension live"
     },
     {
       "action": "assert",

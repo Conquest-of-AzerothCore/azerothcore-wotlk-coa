@@ -34,6 +34,8 @@ uint32 LimitReward(Player* player, uint32 itemId, uint32 count);
 
 uint32 Give(Player* player, uint32 count);
 
+std::string LimitMessage(uint32 cap, uint32 windowSeconds, uint32 minutesLeft);
+
 std::string Describe(uint32 accountId);
 
 void Set(uint32 accountId, uint32 earned, uint32 secondsAgo);

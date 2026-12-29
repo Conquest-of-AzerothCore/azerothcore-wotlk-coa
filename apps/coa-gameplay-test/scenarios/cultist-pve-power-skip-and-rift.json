@@ -1,0 +1,663 @@
+{
+  "schema": 1,
+  "name": "Cultist: PvE Power skip on CultistCopies and Rift 807083 cone cleave",
+  "contract": [
+    "Verifies Cultist ADR 0039 inside Deadmines (map 36) at level 60 with Starfire +234 PvE Power gear (+11.7%):",
+    "1) Direct script_spell_damage_dealt controls on base 1000: Horrorbolt 800416 scales to 1117 while derived copies",
+    "807083 (Rift), 520450 (Vision of Doom), 707750 (Voidforged Edge), 525062 (Crystalline Reflection), and 706910",
+    "(Yawning Decay) remain 1000.",
+    "2) End-to-end geared Rift 806250 -> Hammer of Twilight 806830 -> 807083 cleaves all 3 frontal dummies within",
+    "8 yd in one cast and deals 80% of Hammer damage ([0.78, 0.82], rejecting 0.894 PvE Power double-dip).",
+    "3) End-to-end geared Vision of Doom 520388 -> Horrorbolt 800416 -> 520450 deals 100% of Horrorbolt damage",
+    "([0.98, 1.02], rejecting 1.117 PvE Power double-dip).",
+    "4) End-to-end geared Blade of Yogg-Saron Rank 2 (525078 -> 502122 -> 500748) at +20000 SP and +234 PvE Power",
+    "scales only the independent flat heal component by +4.68% while leaving the 70% derived share unscaled."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 36,
+    "x": -16.4,
+    "y": -383.07,
+    "z": 61.78,
+    "o": 0,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "cultist",
+      "race": 1,
+      "class": 25,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "cultist_yogg",
+      "race": 1,
+      "class": 25,
+      "level": 60,
+      "spell_power": 20000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy1",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "dummy2",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 4,
+      "stationary": true
+    },
+    {
+      "id": "dummy3",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 5,
+      "stationary": true
+    },
+    {
+      "id": "far_dummy",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 15,
+      "stationary": true
+    },
+    {
+      "id": "dummy_yogg",
+      "owner": "cultist_yogg",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawns settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist",
+      "item": 2531
+    },
+    {
+      "action": "equip",
+      "actor": "cultist",
+      "item": 2531,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "cultist",
+      "skill": 172,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 9078
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 806830
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 806250
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 800416
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 520388
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 984954,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -1000
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist",
+      "item": 24601
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist",
+      "item": 24603
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist",
+      "item": 24599
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist",
+      "item": 24597
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist",
+      "item": 24602
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist",
+      "item": 24598
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist",
+      "item": 24604
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist",
+      "item": 24600
+    },
+    {
+      "action": "equip",
+      "actor": "cultist",
+      "item": 24601,
+      "slot": 0
+    },
+    {
+      "action": "equip",
+      "actor": "cultist",
+      "item": 24603,
+      "slot": 2
+    },
+    {
+      "action": "equip",
+      "actor": "cultist",
+      "item": 24599,
+      "slot": 4
+    },
+    {
+      "action": "equip",
+      "actor": "cultist",
+      "item": 24597,
+      "slot": 5
+    },
+    {
+      "action": "equip",
+      "actor": "cultist",
+      "item": 24602,
+      "slot": 6
+    },
+    {
+      "action": "equip",
+      "actor": "cultist",
+      "item": 24598,
+      "slot": 7
+    },
+    {
+      "action": "equip",
+      "actor": "cultist",
+      "item": 24604,
+      "slot": 8
+    },
+    {
+      "action": "equip",
+      "actor": "cultist",
+      "item": 24600,
+      "slot": 9
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: +234 PvE Power scales base Horrorbolt 800416 once to 1117",
+      "actor": "cultist",
+      "metric": "script_spell_damage_dealt",
+      "target": "dummy1",
+      "spell": 800416,
+      "equals": 1117
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rift 807083 skips PvE Power",
+      "actor": "cultist",
+      "metric": "script_spell_damage_dealt",
+      "target": "dummy1",
+      "spell": 807083,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Vision of Doom 520450 skips PvE Power",
+      "actor": "cultist",
+      "metric": "script_spell_damage_dealt",
+      "target": "dummy1",
+      "spell": 520450,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Voidforged Edge 707750 skips PvE Power",
+      "actor": "cultist",
+      "metric": "script_spell_damage_dealt",
+      "target": "dummy1",
+      "spell": 707750,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Crystalline Reflection 525062 skips PvE Power",
+      "actor": "cultist",
+      "metric": "script_spell_damage_dealt",
+      "target": "dummy1",
+      "spell": 525062,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Yawning Decay 706910 skips PvE Power",
+      "actor": "cultist",
+      "metric": "script_spell_damage_dealt",
+      "target": "dummy1",
+      "spell": 706910,
+      "equals": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 60
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 680602,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 806250,
+      "target": "cultist"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 806830,
+      "target": "dummy1"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Hammer of Twilight hit dummy1",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 806830,
+      "target": "dummy1",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "cultist",
+      "metric": "spell_damage_total",
+      "spell": 806830,
+      "target": "dummy1",
+      "save_as": "hammer_dmg"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rift 807083 hits dummy1",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 807083,
+      "target": "dummy1",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rift 807083 cleaves dummy2 inside 8 yd cone",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 807083,
+      "target": "dummy2",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rift 807083 cleaves dummy3 inside 8 yd cone",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 807083,
+      "target": "dummy3",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "NEGATIVE CONTROL: Rift 807083 does not hit far_dummy at 15 yd",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 807083,
+      "target": "far_dummy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rift 807083 deals 80% of Hammer damage without PvE Power double-dip",
+      "actor": "cultist",
+      "metric": "spell_damage_total",
+      "spell": 807083,
+      "target": "dummy1",
+      "ratio_to": "hammer_dmg",
+      "min": 0.78,
+      "max": 0.82
+    },
+    {
+      "action": "assert",
+      "label": "Rift buff 806250 is consumed on damaging Hammer hit",
+      "actor": "cultist",
+      "metric": "aura",
+      "spell": 806250,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 520388,
+      "target": "cultist",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 800416,
+      "target": "dummy1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Horrorbolt hit dummy1",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 800416,
+      "target": "dummy1",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "cultist",
+      "metric": "spell_damage_total",
+      "spell": 800416,
+      "target": "dummy1",
+      "save_as": "horrorbolt_dmg"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Vision of Doom 520450 ticks on dummy1",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 520450,
+      "target": "dummy1",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Vision of Doom 520450 deals 100% of Horrorbolt damage without PvE Power double-dip",
+      "actor": "cultist",
+      "metric": "spell_damage_total",
+      "spell": 520450,
+      "target": "dummy1",
+      "ratio_to": "horrorbolt_dmg",
+      "min": 0.98,
+      "max": 1.02
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 2531
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 2531,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "cultist_yogg",
+      "skill": 172,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "cultist_yogg",
+      "spell": 9078
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 24601
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 24603
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 24599
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 24597
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 24602
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 24598
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 24604
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist_yogg",
+      "item": 24600
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 24601,
+      "slot": 0
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 24603,
+      "slot": 2
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 24599,
+      "slot": 4
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 24597,
+      "slot": 5
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 24602,
+      "slot": 6
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 24598,
+      "slot": 7
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 24604,
+      "slot": 8
+    },
+    {
+      "action": "equip",
+      "actor": "cultist_yogg",
+      "item": 24600,
+      "slot": 9
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist_yogg",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist_yogg",
+      "spell": 984954,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist_yogg",
+      "target": "dummy_yogg",
+      "spell": 22856,
+      "stacks": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "cultist_yogg",
+      "value": 500,
+      "maximum": 20000
+    },
+    {
+      "action": "learn",
+      "actor": "cultist_yogg",
+      "spell": 525078
+    },
+    {
+      "action": "learn",
+      "actor": "cultist_yogg",
+      "spell": 502122
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "cast",
+      "actor": "cultist_yogg",
+      "spell": 502122,
+      "target": "dummy_yogg",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Blade of the Empire 502122 hit dummy_yogg",
+      "actor": "cultist_yogg",
+      "metric": "spell_damage_count",
+      "spell": 502122,
+      "target": "dummy_yogg",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "cultist_yogg",
+      "metric": "spell_damage_total",
+      "spell": 502122,
+      "target": "dummy_yogg",
+      "save_as": "blade_dmg"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Blade of Yogg-Saron 500748 healed cultist_yogg once",
+      "actor": "cultist_yogg",
+      "metric": "spell_heal_count",
+      "spell": 500748,
+      "target": "cultist_yogg",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 500748 scales only its flat heal component by PvE Power",
+      "actor": "cultist_yogg",
+      "metric": "spell_heal_total",
+      "spell": 500748,
+      "target": "cultist_yogg",
+      "ratio_to": "blade_dmg",
+      "min": 1.73,
+      "max": 1.78
+    }
+  ]
+}

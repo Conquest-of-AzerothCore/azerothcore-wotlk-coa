@@ -86,6 +86,7 @@
  * Flap and Dive Bomb 40s, Call the Flock 60s.
  */
 
+#include "AscensionWorldBossLoot.h"
 #include "Chat.h"
 #include "Containers.h"
 #include "CreatureScript.h"
@@ -3000,6 +3001,7 @@ void AddCoaCustomWorldBossScripts()
     void AddCoaSoggothInstanceScripts();
     AddCoaSoggothInstanceScripts();
     new coa_world_boss_level_loader();
+    AscensionWorldBossLoot::DropNoRelics(64600);
     new custom_script<boss_setis_coa>("boss_setis_coa");
     new go_setis_altar_coa();
     new go_setis_exit_coa("go_setis_leave_coa");

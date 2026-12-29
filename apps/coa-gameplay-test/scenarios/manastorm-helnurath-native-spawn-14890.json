@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "name": "Manastorm: the Lord Hel'nurath stage starts although he has a native Dire Maul spawn (#14890)",
+  "contract": [
+    "#14890: entering the Dire Maul West stage of Lord Hel'nurath (14506) ended the run with 'Special encounter bootstrap",
+    "failed: Lord Hel'nurath was summoned but did not register as the Manastorm objective'. The stage summons him at the",
+    "ritual pedestal, but since #11380 he also has the native spawn 9429001 in the same grid. That spawn loaded first",
+    "and took the objective, so the summoned one was refused as a duplicate. The stage now suppresses the native spawn",
+    "as it already does for Immol'thar (11496). Expected: segment 687 stays open, no living database spawn of him is",
+    "left on the map, the summoned one stands at the pedestal, and killing him completes the floor."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "n",
+      "race": 5,
+      "class": 23,
+      "level": 60,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "command",
+      "actor": "n",
+      "command": ".cheat god on"
+    },
+    {
+      "action": "command",
+      "actor": "n",
+      "command": ".manastorm segment test 687"
+    },
+    {
+      "action": "assert",
+      "label": "n entered the private Hel'nurath stage",
+      "actor": "n",
+      "metric": "private_instance",
+      "within_ms": 10000,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let a failed bootstrap end the run",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The Hel'nurath stage did not end at the bootstrap",
+      "actor": "n",
+      "metric": "private_instance",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "n",
+      "metric": "map_id",
+      "equals": 429
+    },
+    {
+      "action": "set_phase",
+      "label": "Match the native phase 1 Manastorm room so the bosses are visible to this lane",
+      "actor": "n",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "The native Hel'nurath spawn is suppressed (the metric counts database spawns only)",
+      "actor": "n",
+      "metric": "map_creature_count",
+      "entry": 14506,
+      "equals": 0
+    },
+    {
+      "action": "teleport_to_spawn",
+      "label": "Go to the ritual pedestal, where Immol'thar stands in the ordinary dungeon",
+      "actor": "n",
+      "guid": 248037
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player left the entrance protection",
+      "actor": "n",
+      "metric": "aura",
+      "spell": 93307,
+      "within_ms": 3000,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The summoned Hel'nurath stands at the pedestal",
+      "actor": "n",
+      "metric": "nearest_creature_distance",
+      "entry": 14506,
+      "min": 0,
+      "max": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the floor is not complete before the kill",
+      "actor": "n",
+      "metric": "system_message_contains",
+      "text": "Manastorm: objective complete.",
+      "equals": 0
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "n",
+      "entry": 14506,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Killing Hel'nurath completes the floor",
+      "actor": "n",
+      "metric": "system_message_contains",
+      "text": "Manastorm: objective complete.",
+      "equals": 1,
+      "within_ms": 5000
+    }
+  ]
+}

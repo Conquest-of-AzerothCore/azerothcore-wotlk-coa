@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: Ascended High Priestess Mar'li's Poison Bolt Volley poisons and ticks",
+  "contract": [
+    "Round-17 tester: the damage over time of Poison Bolt Volley does no or too little damage against its",
+    "tooltip and the logs. The volley (2118109, 12 s into the fight, every 15 s) hits everyone with 2118110,",
+    "2118113 on Ascended (SpellDifficulty 2342): 2625-3000 Nature at once and a poison of 1500 Nature every",
+    "3 s for 15 s, stacking up to 100 times. The live logs tick it every 3 s in the same proportion to the hit:",
+    "the Mythic log of 2026-08-04 has a median tick of 994 beside a median hit of 1803 (DBC 1275 and",
+    "2232-2550). An Ascended hero tanks one Mar'li (14510) at the entrance without wounding her; the poison has",
+    "to tick on the hero, at its Ascended value."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "raid_difficulty_packet",
+      "actor": "hero",
+      "value": 3
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is on Ascended",
+      "actor": "hero",
+      "metric": "map_difficulty",
+      "equals": 3
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 14510,
+      "as": "marli",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack",
+      "label": "Engage Mar'li",
+      "actor": "hero",
+      "target": "marli"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mar'li fights",
+      "actor": "marli",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the volley's bolt hits the hero",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "caster": "marli",
+      "spell": 2118113,
+      "target": "hero",
+      "periodic": false,
+      "min": 1,
+      "within_ms": 25000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero carries the poison",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 2118113,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the poison ticks on the hero",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "caster": "marli",
+      "spell": 2118113,
+      "target": "hero",
+      "periodic": true,
+      "min": 2,
+      "within_ms": 7000
+    },
+    {
+      "action": "snapshot",
+      "label": "Largest poison tick",
+      "actor": "hero",
+      "metric": "spell_damage_max",
+      "caster": "marli",
+      "spell": 2118113,
+      "target": "hero",
+      "periodic": true,
+      "save_as": "largest_tick"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a tick reaches the Ascended 1500 less a partial resist",
+      "actor": "hero",
+      "metric": "spell_damage_max",
+      "caster": "marli",
+      "spell": 2118113,
+      "target": "hero",
+      "periodic": true,
+      "min": 1100
+    }
+  ]
+}

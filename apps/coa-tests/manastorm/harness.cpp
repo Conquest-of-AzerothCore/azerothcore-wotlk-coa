@@ -185,16 +185,23 @@ struct Database
 } CharacterDatabase;
 struct AuraEffect
 {
-    uint32 GetId() const
+    int amount = 0;
+    int GetAmount() const
     {
-        return 0;
+        return amount;
     }
+};
+enum PlayerXPSource
+{
+    XPSOURCE_KILL = 0
 };
 struct Player
 {
     ObjectGuid guid;
     uint32 level = 10;
     float xpMultiplier = 1.0f;
+    float recruitAFriendMultiplier = 1.0f;
+    bool noBonusExperience = false;
     std::set<uint32> known;
     std::vector<WorldPacket> sent;
     ObjectGuid GetGUID() const
@@ -205,16 +212,15 @@ struct Player
     {
         return level;
     }
-    bool GetsRecruitAFriendBonus(bool forXP)
-    {
-        assert(forXP);
-        return false;
-    }
     float GetTotalAuraMultiplier(uint32 aura, std::function<bool(AuraEffect const*)> const& predicate) const
     {
         assert(aura == SPELL_AURA_MOD_XP_PCT);
-        AuraEffect const effect;
+        AuraEffect const effect{ int((xpMultiplier - 1.0f) * 100.0f) };
         return predicate(&effect) ? xpMultiplier : 1.0f;
+    }
+    float GetRecruitAFriendXPMultiplier(PlayerXPSource) const
+    {
+        return recruitAFriendMultiplier;
     }
     bool HasSpell(uint32 id) const
     {
@@ -225,6 +231,14 @@ struct Player
         sent.push_back(*p);
     }
 };
+struct ScriptManager
+{
+    bool OnPlayerHasNoBonusExperience(Player* player)
+    {
+        return player->noBonusExperience;
+    }
+} scriptManager;
+auto* sScriptMgr = &scriptManager;
 struct Item
 {
     inline static uint32 next = 900, failEntry = 0;
@@ -529,6 +543,20 @@ int main(int argc, char** argv)
         s.Complete(&boosted, rewardRun);
         assert(CharacterDatabase.Commit(s.transactions.back()));
         assert(CharacterDatabase.xp[boosted.guid.value] == firstXP + repeatXP);
+    }
+    for (auto const& [aura, raf, noBonus, expected] :
+         {std::tuple{1.0f, 3.0f, false, 225u}, {1.5f, 1.0f + 2.0f / 1.5f, false, 262u}, {1.5f, 1.0f, true, 75u},
+          {0.5f, 1.0f, true, 37u}})
+    {
+        Player linked;
+        linked.guid.value = guid++;
+        linked.xpMultiplier = aura;
+        linked.recruitAFriendMultiplier = raf;
+        linked.noBonusExperience = noBonus;
+        Run& rewardRun = s.runs[linked.guid];
+        s.Complete(&linked, rewardRun);
+        assert(CharacterDatabase.Commit(s.transactions.back()));
+        assert(CharacterDatabase.xp[linked.guid.value] == expected && rewardRun.pendingXP == expected);
     }
     return 0;
 }

@@ -37,7 +37,7 @@
     { "action": "wait", "ms": 500 },
     { "action": "snapshot", "actor": "enemy", "metric": "health", "save_as": "enemy_hp_imp_only" },
     { "action": "wait", "ms": 8500 },
-    { "action": "assert", "label": "SETUP: the imp alone hits the enemy", "actor": "enemy", "metric": "health", "ratio_to": "enemy_hp_imp_only", "max": 0.9999 },
+    { "action": "assert", "label": "SETUP: the imp alone hits the enemy", "actor": "enemy", "metric": "health", "relative_to": "enemy_hp_imp_only", "max": -1 },
     { "action": "reset_cooldown", "actor": "knight", "spell": 804883 },
     { "action": "set_power", "actor": "knight", "power": 1, "value": 1000 },
     { "action": "cast", "label": "Call: Hellfire Imp 2", "actor": "knight", "spell": 804883 },

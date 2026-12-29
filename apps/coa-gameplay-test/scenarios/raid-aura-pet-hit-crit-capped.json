@@ -1,0 +1,447 @@
+{
+  "schema": 1,
+  "name": "Raid hit and crit auras of one group count once for a pet",
+  "contract": "Requested behavior: raid auras of one group count once for a pet, as they do for a player. Vigil of the Watchers 680709 and Manhunter 300879 carry SPELL_EFFECT_APPLY_AREA_AURA_RAID with SPELL_AURA_MOD_CRIT_PCT 3 and Moonkin Aura 24907 carries the same area effect with SPELL_AURA_MOD_SPELL_CRIT_CHANCE 5 (spell_group 2000181); Clear Skies 500069 and Grovekeeper's Presence 805443 carry aura 333, 1 percent melee, ranged and spell hit (spell_group 2000183). All five read \"Does not stack with similar effects\" and both groups use stack rule 3, so the strongest amount counts. The spell crit of the Imp 416 must read +3 with one or two 3 percent auras, +5 while the 5 percent aura is up, +3 again from Manhunter alone and +0 at the end. If the amounts were added it would read 3, 6, 11, 8, 3 and 0. The Imp also takes part of its hit from the keeper, who gets the same raid auras, so its hit is compared between one aura and two instead of with a fixed total. No assertion depends on chance.",
+  "timeout_ms": 240000,
+  "players": [
+    {
+      "id": "keeper",
+      "race": 1,
+      "class": 9,
+      "level": 60
+    },
+    {
+      "id": "cleric",
+      "race": 1,
+      "class": 27,
+      "level": 60
+    },
+    {
+      "id": "pyromancer",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "venomancer",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "keeper",
+      "target": "cleric",
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "keeper",
+      "target": "pyromancer"
+    },
+    {
+      "action": "group",
+      "actor": "keeper",
+      "target": "venomancer"
+    },
+    {
+      "action": "learn",
+      "actor": "keeper",
+      "spell": 688
+    },
+    {
+      "action": "cast",
+      "label": "SETUP: the keeper summons an Imp",
+      "actor": "keeper",
+      "spell": 688
+    },
+    {
+      "action": "wait",
+      "label": "Let the Imp arrive and take its owner's stats",
+      "ms": 12000
+    },
+    {
+      "action": "snapshot",
+      "actor": "keeper",
+      "metric": "owned_creature_spell_crit_chance",
+      "entry": 416,
+      "save_as": "crit_none"
+    },
+    {
+      "action": "learn",
+      "actor": "cleric",
+      "spell": 680709
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Vigil of the Watchers is active",
+      "actor": "keeper",
+      "metric": "aura",
+      "spell": 680709,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: one raid crit aura gives the pet 3 percent spell crit",
+      "actor": "keeper",
+      "metric": "owned_creature_spell_crit_chance",
+      "entry": 416,
+      "relative_to": "crit_none",
+      "min": 2.99,
+      "max": 3.01,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "pyromancer",
+      "spell": 300879
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Manhunter is active",
+      "actor": "keeper",
+      "metric": "aura",
+      "spell": 300879,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the area auras reach the pet",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: a second equal raid crit aura adds no spell crit to the pet",
+      "actor": "keeper",
+      "metric": "owned_creature_spell_crit_chance",
+      "entry": 416,
+      "relative_to": "crit_none",
+      "min": 2.99,
+      "max": 3.01,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: a 5 percent spell crit aura of another aura type arrives",
+      "actor": "venomancer",
+      "spell": 24907,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Moonkin Aura is active",
+      "actor": "keeper",
+      "metric": "aura",
+      "spell": 24907,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the area auras reach the pet",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: a stronger raid crit aura counts alone",
+      "actor": "keeper",
+      "metric": "owned_creature_spell_crit_chance",
+      "entry": 416,
+      "relative_to": "crit_none",
+      "min": 4.99,
+      "max": 5.01,
+      "within_ms": 3000
+    },
+    {
+      "action": "unlearn",
+      "actor": "cleric",
+      "spell": 680709
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Vigil of the Watchers ended",
+      "actor": "keeper",
+      "metric": "aura",
+      "spell": 680709,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the area auras leave the pet",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: losing a covered aura changes nothing",
+      "actor": "keeper",
+      "metric": "owned_creature_spell_crit_chance",
+      "entry": 416,
+      "relative_to": "crit_none",
+      "min": 4.99,
+      "max": 5.01,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: the 5 percent aura ends",
+      "actor": "venomancer",
+      "spell": 24907,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Moonkin Aura ended",
+      "actor": "keeper",
+      "metric": "aura",
+      "spell": 24907,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the area auras leave the pet",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the pet had Manhunter all along and falls back to its 3 percent",
+      "actor": "keeper",
+      "metric": "owned_creature_spell_crit_chance",
+      "entry": 416,
+      "relative_to": "crit_none",
+      "min": 2.99,
+      "max": 3.01,
+      "within_ms": 3000
+    },
+    {
+      "action": "unlearn",
+      "actor": "pyromancer",
+      "spell": 300879
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Manhunter ended",
+      "actor": "keeper",
+      "metric": "aura",
+      "spell": 300879,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the area auras leave the pet",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: no spell crit is left behind",
+      "actor": "keeper",
+      "metric": "owned_creature_spell_crit_chance",
+      "entry": 416,
+      "relative_to": "crit_none",
+      "min": -0.01,
+      "max": 0.01,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "keeper",
+      "metric": "owned_creature_spell_hit_chance",
+      "entry": 416,
+      "save_as": "spell_hit_chance_none"
+    },
+    {
+      "action": "snapshot",
+      "actor": "keeper",
+      "metric": "owned_creature_melee_hit_chance",
+      "entry": 416,
+      "save_as": "melee_hit_chance_none"
+    },
+    {
+      "action": "learn",
+      "actor": "cleric",
+      "spell": 500069
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Clear Skies is active",
+      "actor": "keeper",
+      "metric": "aura",
+      "spell": 500069,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the area aura and the owner-scaled hit reach the pet",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: one raid hit aura raises the pet's spell hit chance",
+      "actor": "keeper",
+      "metric": "owned_creature_spell_hit_chance",
+      "entry": 416,
+      "relative_to": "spell_hit_chance_none",
+      "min": 0.99,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "keeper",
+      "metric": "owned_creature_spell_hit_chance",
+      "entry": 416,
+      "save_as": "spell_hit_chance_one"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: one raid hit aura raises the pet's melee hit chance",
+      "actor": "keeper",
+      "metric": "owned_creature_melee_hit_chance",
+      "entry": 416,
+      "relative_to": "melee_hit_chance_none",
+      "min": 0.99,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "keeper",
+      "metric": "owned_creature_melee_hit_chance",
+      "entry": 416,
+      "save_as": "melee_hit_chance_one"
+    },
+    {
+      "action": "learn",
+      "actor": "pyromancer",
+      "spell": 805443
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Grovekeeper's Presence is active",
+      "actor": "keeper",
+      "metric": "aura",
+      "spell": 805443,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the area aura reach the pet",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: a second equal raid hit aura adds no spell hit chance to the pet",
+      "actor": "keeper",
+      "metric": "owned_creature_spell_hit_chance",
+      "entry": 416,
+      "relative_to": "spell_hit_chance_one",
+      "min": -0.01,
+      "max": 0.01,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: a second equal raid hit aura adds no melee hit chance to the pet",
+      "actor": "keeper",
+      "metric": "owned_creature_melee_hit_chance",
+      "entry": 416,
+      "relative_to": "melee_hit_chance_one",
+      "min": -0.01,
+      "max": 0.01,
+      "within_ms": 3000
+    },
+    {
+      "action": "unlearn",
+      "actor": "cleric",
+      "spell": 500069
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Clear Skies ended",
+      "actor": "keeper",
+      "metric": "aura",
+      "spell": 500069,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the area aura leave the pet",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the remaining aura keeps the pet's spell hit chance",
+      "actor": "keeper",
+      "metric": "owned_creature_spell_hit_chance",
+      "entry": 416,
+      "relative_to": "spell_hit_chance_one",
+      "min": -0.01,
+      "max": 0.01,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the remaining aura keeps the pet's melee hit chance",
+      "actor": "keeper",
+      "metric": "owned_creature_melee_hit_chance",
+      "entry": 416,
+      "relative_to": "melee_hit_chance_one",
+      "min": -0.01,
+      "max": 0.01,
+      "within_ms": 3000
+    },
+    {
+      "action": "unlearn",
+      "actor": "pyromancer",
+      "spell": 805443
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Grovekeeper's Presence ended",
+      "actor": "keeper",
+      "metric": "aura",
+      "spell": 805443,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the area aura leave the pet",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: no spell hit chance is left behind",
+      "actor": "keeper",
+      "metric": "owned_creature_spell_hit_chance",
+      "entry": 416,
+      "relative_to": "spell_hit_chance_none",
+      "min": -0.01,
+      "max": 0.01,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: no melee hit chance is left behind",
+      "actor": "keeper",
+      "metric": "owned_creature_melee_hit_chance",
+      "entry": 416,
+      "relative_to": "melee_hit_chance_none",
+      "min": -0.01,
+      "max": 0.01,
+      "within_ms": 3000
+    }
+  ]
+}

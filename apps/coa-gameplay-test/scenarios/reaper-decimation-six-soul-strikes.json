@@ -1,0 +1,444 @@
+{
+  "schema": 1,
+  "name": "Decimation transforms the seventh Soul Strike and cleans up the replacement",
+  "contract": [
+    "Owner design of 2026-12-27: every sixth Soul Strike turns the next Soul Strike into Decimate for 15 seconds. Six",
+    "normal Soul Strikes must be cast before a replacement is granted, the seventh Soul Strike request must resolve as",
+    "Decimate, and consuming, expiring or removing the talent must restore Soul Strike. Reap neither builds the counter",
+    "nor is replaced. The expiry and removal checks use a six-stack fixture after the real acquisition path has been",
+    "proven. Decimate requires a two-handed melee weapon, so the fixture equips a Battleworn Claymore."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "r",
+      "race": 1,
+      "class": 30,
+      "level": 80,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy",
+      "owner": "r",
+      "entry": 36,
+      "level": 80,
+      "distance": 3,
+      "health": 1000000
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 202
+    },
+    {
+      "action": "add_item",
+      "actor": "r",
+      "item": 12282,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "r",
+      "item": 12282,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 500646
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 704193
+    },
+    {
+      "action": "assert",
+      "label": "Soul Strike is initially unchanged",
+      "actor": "r",
+      "metric": "temporary_spell_replacement",
+      "spell": 500646,
+      "equals": 500646
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 500357
+    },
+    {
+      "action": "cast",
+      "actor": "r",
+      "spell": 500357,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "Reap lands",
+      "actor": "r",
+      "metric": "spell_damage_count",
+      "spell": 500357,
+      "target": "enemy",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "stop_attack",
+      "actor": "r"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Reap does not build the counter",
+      "actor": "r",
+      "metric": "aura",
+      "spell": 573289,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "r",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "r",
+      "spell": 500646,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "Soul Strike cast 1 lands",
+      "actor": "r",
+      "metric": "spell_damage_count",
+      "spell": 500646,
+      "target": "enemy",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "stop_attack",
+      "actor": "r"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "The replacement waits for six Soul Strikes",
+      "actor": "r",
+      "metric": "temporary_spell_replacement",
+      "spell": 500646,
+      "equals": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "r",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "r",
+      "spell": 500646,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "Soul Strike cast 2 lands",
+      "actor": "r",
+      "metric": "spell_damage_count",
+      "spell": 500646,
+      "target": "enemy",
+      "equals": 2,
+      "within_ms": 1500
+    },
+    {
+      "action": "stop_attack",
+      "actor": "r"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "The replacement waits for six Soul Strikes",
+      "actor": "r",
+      "metric": "temporary_spell_replacement",
+      "spell": 500646,
+      "equals": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "r",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "r",
+      "spell": 500646,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "Soul Strike cast 3 lands",
+      "actor": "r",
+      "metric": "spell_damage_count",
+      "spell": 500646,
+      "target": "enemy",
+      "equals": 3,
+      "within_ms": 1500
+    },
+    {
+      "action": "stop_attack",
+      "actor": "r"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "The replacement waits for six Soul Strikes",
+      "actor": "r",
+      "metric": "temporary_spell_replacement",
+      "spell": 500646,
+      "equals": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "r",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "r",
+      "spell": 500646,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "Soul Strike cast 4 lands",
+      "actor": "r",
+      "metric": "spell_damage_count",
+      "spell": 500646,
+      "target": "enemy",
+      "equals": 4,
+      "within_ms": 1500
+    },
+    {
+      "action": "stop_attack",
+      "actor": "r"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "The replacement waits for six Soul Strikes",
+      "actor": "r",
+      "metric": "temporary_spell_replacement",
+      "spell": 500646,
+      "equals": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "r",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "r",
+      "spell": 500646,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "Soul Strike cast 5 lands",
+      "actor": "r",
+      "metric": "spell_damage_count",
+      "spell": 500646,
+      "target": "enemy",
+      "equals": 5,
+      "within_ms": 1500
+    },
+    {
+      "action": "stop_attack",
+      "actor": "r"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "The replacement waits for six Soul Strikes",
+      "actor": "r",
+      "metric": "temporary_spell_replacement",
+      "spell": 500646,
+      "equals": 500646
+    },
+    {
+      "action": "set_power",
+      "actor": "r",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "r",
+      "spell": 500646,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "Soul Strike cast 6 lands",
+      "actor": "r",
+      "metric": "spell_damage_count",
+      "spell": 500646,
+      "target": "enemy",
+      "equals": 6,
+      "within_ms": 1500
+    },
+    {
+      "action": "stop_attack",
+      "actor": "r"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "The native counter reaches six",
+      "actor": "r",
+      "metric": "aura_stacks",
+      "spell": 573289,
+      "equals": 6
+    },
+    {
+      "action": "assert",
+      "label": "Six Soul Strikes enable Decimate",
+      "actor": "r",
+      "metric": "temporary_spell_replacement",
+      "spell": 500646,
+      "equals": 500523
+    },
+    {
+      "action": "assert",
+      "label": "Reap keeps its own button",
+      "actor": "r",
+      "metric": "temporary_spell_replacement",
+      "spell": 500357,
+      "equals": 500357
+    },
+    {
+      "action": "set_power",
+      "actor": "r",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "r",
+      "spell": 500646,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "The next Soul Strike deals Decimate damage",
+      "actor": "r",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "target": "enemy",
+      "min": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Decimate consumes the replacement",
+      "actor": "r",
+      "metric": "temporary_spell_replacement",
+      "spell": 500646,
+      "equals": 500646
+    },
+    {
+      "action": "assert",
+      "label": "Decimate consumes the counter",
+      "actor": "r",
+      "metric": "aura",
+      "spell": 573289,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "r",
+      "spell": 573289,
+      "stacks": 6
+    },
+    {
+      "action": "assert",
+      "label": "A fresh six-stack fixture enables replacement",
+      "actor": "r",
+      "metric": "temporary_spell_replacement",
+      "spell": 500646,
+      "equals": 500523
+    },
+    {
+      "action": "wait",
+      "ms": 16000
+    },
+    {
+      "action": "assert",
+      "label": "Expiry restores Soul Strike",
+      "actor": "r",
+      "metric": "temporary_spell_replacement",
+      "spell": 500646,
+      "equals": 500646
+    },
+    {
+      "action": "set_aura",
+      "actor": "r",
+      "spell": 573289,
+      "stacks": 6
+    },
+    {
+      "action": "unlearn",
+      "actor": "r",
+      "spell": 704193
+    },
+    {
+      "action": "assert",
+      "label": "Removing the talent restores Soul Strike",
+      "actor": "r",
+      "metric": "temporary_spell_replacement",
+      "spell": 500646,
+      "equals": 500646
+    }
+  ]
+}

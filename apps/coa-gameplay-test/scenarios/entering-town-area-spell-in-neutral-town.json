@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "name": "Entering Town: area spells in a town of both factions hit a flagged arrival, not a PvE player",
+  "contract": [
+    "Entering Town 999119 also unflags War Mode players in the towns that coa_entering_town gives to both",
+    "factions. By the PR author's ruling (2026-12-21) an unflagged War Mode or High-Risk player's area spells",
+    "hit PvP flagged players, so there they reach an enemy who has just arrived and is still flagged. A PvE",
+    "Mode 9931032 player is not flagged and stays protected in such a town. Level 60 players in Gadgetzan (area",
+    "976): a War Mode Troll Mage waits until it is unflagged next to a PvE Mode Human, then a War Mode Human",
+    "arrives. Arcane Explosion 1449 must hit the War Mode Human once and flag the Troll, and must not hit the",
+    "PvE Mode Human. The Mage has capped spell hit."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 1007.78,
+    "y": -4446.22,
+    "z": 11.2022,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "mage",
+      "race": 8,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "war_human",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "pve_human",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_human",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_human",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_human",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_human",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_human",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_human",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "mage",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "war_human",
+      "enabled": true
+    },
+    {
+      "action": "learn",
+      "actor": "mage",
+      "spell": 1449
+    },
+    {
+      "action": "teleport",
+      "label": "The War Mode Troll enters Gadgetzan",
+      "actor": "mage",
+      "map": 1,
+      "x": -7177.15,
+      "y": -3785.34,
+      "z": 8.36981,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "with a PvE Mode Human",
+      "actor": "pve_human",
+      "map": 1,
+      "x": -7177.15,
+      "y": -3785.34,
+      "z": 8.36981,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Troll gets Entering Town",
+      "actor": "mage",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: which unflags it",
+      "actor": "mage",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: a town of both factions does not flag the PvE Mode Human",
+      "actor": "pve_human",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "label": "A flagged War Mode Human arrives",
+      "actor": "war_human",
+      "map": 1,
+      "x": -7177.15,
+      "y": -3785.34,
+      "z": 8.36981,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human's Entering Town runs",
+      "actor": "war_human",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and the Human is flagged",
+      "actor": "war_human",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Troll is still unflagged",
+      "actor": "mage",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "mage",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "The unflagged Troll casts Arcane Explosion",
+      "actor": "mage",
+      "spell": 1449
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: it hits the arriving War Mode Human",
+      "actor": "mage",
+      "metric": "spell_damage_count",
+      "equals": 1,
+      "spell": 1449,
+      "target": "war_human",
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The hit flags the Troll",
+      "actor": "mage",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: it does not hit the protected PvE Mode Human",
+      "actor": "mage",
+      "metric": "spell_damage_count",
+      "equals": 0,
+      "spell": 1449,
+      "target": "pve_human"
+    }
+  ]
+}

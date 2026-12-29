@@ -105,6 +105,7 @@ public:
         if (info->Id == SPELL_BURNED_ETCHING_FIRE)
         {
             info->AscensionInheritsResolvedAmount = true;
+            info->AscensionInheritsPowerScaling = true;
             info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
         }
         if (info->Id == SPELL_BURNED_ETCHING_EMPOWERMENT)

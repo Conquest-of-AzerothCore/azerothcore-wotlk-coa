@@ -201,6 +201,7 @@ class AscensionCollectionService
 public:
     std::unordered_map<uint32, AppearanceInfo> _appearances;
     std::unordered_map<uint32, uint32> _itemAppearances;
+    std::unordered_set<uint32> _petCategories;
     std::unordered_map<uint32, VanityInfo> _vanityItems;
     std::unordered_set<uint32> BankItems;
     std::unordered_map<uint32, std::shared_ptr<PlayerCollectionState>> _playerStates;
@@ -209,6 +210,7 @@ public:
     bool IsBankVanityItem(uint32 itemId) const { return BankItems.contains(itemId); }
     void LearnOwnedBankSpells(Player* player, PlayerCollectionState&, bool) { ++player->BankSpellCalls; }
     void SendOwnedVanityStoreRecords(Player* player, PlayerCollectionState&) { ++player->VanityStoreCalls; }
+    static void LogVanityCollect(Player*, uint32) { }
 
     void SendVanityCollectionAdded(Player* player, uint32 itemId)
     {
@@ -244,6 +246,7 @@ std::shared_ptr<PlayerCollectionState> Reset(Player& player)
     auto& service = AscensionCollectionService::Instance();
     service._appearances.clear();
     service._itemAppearances.clear();
+    service._petCategories.clear();
     service._vanityItems.clear();
     service.BankItems.clear();
     service._playerStates.clear();
@@ -416,6 +419,29 @@ void PrecollectedProgress(Player& player)
         scripts.Progress[0].Value == 210, "precollected quest appearance must still report equipment progress");
 }
 
+void PetAppearances(Player& player)
+{
+    auto state = Reset(player);
+    AscensionCollectionService::Instance()._petCategories = {33};
+    Appearance(800, 600, 33);
+    Appearance(801, 601, 15);
+    Quest quest{{800, 0, 0, 0, 0, 0}, {1, 0, 0, 0, 0, 0}, {}, {}};
+    scripts.OnPlayerCompleteQuest(&player, &quest);
+    Require(state->CollectedAppearances.empty() && scripts.Progress.empty(),
+        "an unchosen pet item must neither unlock its appearance nor report progress");
+    AwardItem(player, 801);
+    Require(scripts.Progress.empty(), "an obtained item that is neither equipment nor a pet reports no progress");
+    for (std::size_t obtained = 1; obtained <= 2; ++obtained)
+    {
+        AwardItem(player, 800);
+        Require(state->CollectedAppearances.contains(600), "an obtained pet item must unlock its appearance");
+        Require(scripts.Progress.size() == obtained &&
+            scripts.Progress.back().Event == CoAProgressEvent::PetAppearanceCollected &&
+            scripts.Progress.back().Value == 600,
+            "an obtained pet item must report pet progress, also when the account already has the appearance");
+    }
+}
+
 int main()
 {
     try
@@ -429,10 +455,11 @@ int main()
         VanityBoundaries(player);
         MissingStateAndDisabled(player);
         PrecollectedProgress(player);
+        PetAppearances(player);
         std::cout << "PASS: all quest reward appearance slots; real hook registration and dispatch; "
             "account persistence; "
             "client notifications; equipment progress; sparse and shared mappings; repeat rewards; vanity boundaries; "
-            "missing state and compatibility gating; precollected equipment progress\n";
+            "missing state and compatibility gating; precollected equipment progress; pet progress\n";
     }
     catch (std::exception const& error)
     {

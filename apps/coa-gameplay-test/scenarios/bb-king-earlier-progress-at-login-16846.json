@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "name": "BB King: a character that already hit the four leaders earns it at login (#16846)",
+  "contract": [
+    "Issue #16846 with a level cap of 60: a character stored with Thrall, Vol'jin, Sylvanas and Cairne (criteria",
+    "12658, 12659, 12661 and 12662 of achievement 4436) hit them on an earlier build, which kept waiting for",
+    "Lor'themar. It receives BB King at its next login.",
+    "A Horde character with the same stored rows, as after a faction change, receives neither 4436 nor 4437."
+  ],
+  "timeout_ms": 480000,
+  "max_player_level": 60,
+  "location": {
+    "map": 1,
+    "x": 1583.18,
+    "y": -4417.3,
+    "z": 8.35,
+    "o": 0.0
+  },
+  "players": [
+    { "id": "alliance", "race": 1, "class": 20, "level": 60 },
+    { "id": "changed", "race": 2, "class": 20, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 3000 },
+    { "action": "store_criteria_progress", "label": "Thrall was hit on an earlier build", "actor": "alliance",
+      "criteria": 12658, "count": 1 },
+    { "action": "store_criteria_progress", "label": "Vol'jin too", "actor": "alliance", "criteria": 12659,
+      "count": 1 },
+    { "action": "store_criteria_progress", "label": "Sylvanas too", "actor": "alliance", "criteria": 12661,
+      "count": 1 },
+    { "action": "store_criteria_progress", "label": "Cairne too", "actor": "alliance", "criteria": 12662,
+      "count": 1 },
+    { "action": "store_criteria_progress", "label": "The other character hit Thrall as Alliance",
+      "actor": "changed", "criteria": 12658, "count": 1 },
+    { "action": "store_criteria_progress", "label": "Vol'jin too", "actor": "changed", "criteria": 12659,
+      "count": 1 },
+    { "action": "store_criteria_progress", "label": "Sylvanas too", "actor": "changed", "criteria": 12661,
+      "count": 1 },
+    { "action": "store_criteria_progress", "label": "Cairne too", "actor": "changed", "criteria": 12662,
+      "count": 1 },
+    { "action": "assert", "label": "CONTROL: nothing is earned before the login", "actor": "alliance",
+      "metric": "has_achievement", "achievement": 4436, "equals": 0 },
+    { "action": "relog", "label": "The Alliance character logs in", "actor": "alliance" },
+    { "action": "assert", "label": "DISCRIMINATING: it receives BB King", "actor": "alliance",
+      "metric": "has_achievement", "achievement": 4436, "equals": 1, "within_ms": 5000 },
+    { "action": "relog", "label": "The character that changed to Horde logs in", "actor": "changed" },
+    { "action": "assert", "label": "SETUP: its stored progress is loaded", "actor": "changed",
+      "metric": "achievement_criteria_progress", "criteria": 12662, "equals": 1, "within_ms": 5000 },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "CONTROL: no Alliance achievement for the Horde", "actor": "changed",
+      "metric": "has_achievement", "achievement": 4436, "equals": 0 },
+    { "action": "assert", "label": "CONTROL: and not the Horde's either", "actor": "changed",
+      "metric": "has_achievement", "achievement": 4437, "equals": 0 }
+  ]
+}

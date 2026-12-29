@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "name": "Mythic+: Ghamoo-ra's shell burst ignores the keystone when health scaling is off",
+  "contract": [
+    "With CoA.DungeonDifficulty.Mythic.BossSpellHealthScaling = 0 an unbroken shell bursts for 4000 at +10, the damage it had before boss spells followed player health.",
+    "Ghamoo-ra's ordinary spells still take the full keystone factor, x2.07 at +10."
+  ],
+  "timeout_ms": 180000,
+  "dungeon_difficulty": {
+    "mythic": {
+      "boss_spell_health_scaling": false
+    }
+  },
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    },
+    {
+      "id": "dps",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "label": "SETUP: Mythic+ released up to +40",
+      "command": "mythic stage 4",
+      "restore": "mythic stage"
+    },
+    {
+      "action": "console",
+      "command": "mythic week 39",
+      "restore": "mythic week"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "dps"
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "dps",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 189,
+      "x": 855.683,
+      "y": 1321.5,
+      "z": 18.6709,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "dps",
+      "map": 189,
+      "x": 855.683,
+      "y": 1321.5,
+      "z": 18.6709,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank is in Mythic Scarlet Monastery",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: dps is in Mythic Scarlet Monastery",
+      "actor": "dps",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "add_item",
+      "actor": "tank",
+      "item": 1233407,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "actor": "tank",
+      "item": 1233407,
+      "spell": 161
+    },
+    {
+      "action": "client_packet",
+      "actor": "tank",
+      "opcode": 1319
+    },
+    {
+      "action": "wait",
+      "ms": 11000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: keystone run is active",
+      "actor": "tank",
+      "metric": "server_packets",
+      "opcode": 2312,
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 4887,
+      "as": "ghamoora",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "ghamoora"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: ghamoora is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "creature_attack",
+      "actor": "ghamoora",
+      "target": "tank"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 4887,
+      "damage_pct": 75
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: ghamoora fights the tank",
+      "actor": "ghamoora",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: +10 multiplies Ghamoo-ra's ordinary spells by 2.07",
+      "actor": "dps",
+      "metric": "script_spell_damage_taken",
+      "spell": 133,
+      "target": "ghamoora",
+      "equals": 2070
+    },
+    {
+      "action": "wait",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "The shell burst reaches the tank",
+      "actor": "tank",
+      "caster_entry": 4887,
+      "spell": 9985028,
+      "target": "tank",
+      "metric": "spell_damage_count",
+      "equals": 1,
+      "within_ms": 40000
+    },
+    {
+      "action": "assert",
+      "label": "The shell burst reaches the dps",
+      "actor": "dps",
+      "caster_entry": 4887,
+      "spell": 9985028,
+      "target": "dps",
+      "metric": "spell_damage_count",
+      "equals": 1,
+      "within_ms": 40000
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "The tank takes 4000 in one hit",
+      "actor": "tank",
+      "caster": "ghamoora",
+      "target": "tank",
+      "spell": 9985028,
+      "metric": "spell_damage_with_resist_total",
+      "equals": 4000
+    },
+    {
+      "action": "assert",
+      "label": "The tank is hit once",
+      "actor": "tank",
+      "caster_entry": 4887,
+      "spell": 9985028,
+      "target": "tank",
+      "metric": "spell_damage_count",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The dps takes 4000 in one hit",
+      "actor": "dps",
+      "caster": "ghamoora",
+      "target": "dps",
+      "spell": 9985028,
+      "metric": "spell_damage_with_resist_total",
+      "equals": 4000
+    },
+    {
+      "action": "assert",
+      "label": "The dps is hit once",
+      "actor": "dps",
+      "caster_entry": 4887,
+      "spell": 9985028,
+      "target": "dps",
+      "metric": "spell_damage_count",
+      "equals": 1
+    },
+    {
+      "action": "console",
+      "command": "mythic week"
+    }
+  ]
+}

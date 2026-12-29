@@ -442,15 +442,17 @@ class spell_greench_blizzard : public AuraScript
     }
 };
 
-class greench_heart_shrink_tick : public UnitScript
+class greench_percent_tick : public UnitScript
 {
 public:
-    greench_heart_shrink_tick() : UnitScript("greench_heart_shrink_tick", true,
+    greench_percent_tick() : UnitScript("greench_percent_tick", true,
         { UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK }) { }
 
     void ModifyPeriodicDamageAurasTick(Unit*, Unit*, uint32& damage, SpellInfo const* spellInfo) override
     {
-        if (spellInfo && spellInfo->Id == SPELL_HEART_SHRINK && SpellDamagePct() != 100)
+        if (!spellInfo || SpellDamagePct() == 100)
+            return;
+        if (spellInfo->Id == SPELL_HEART_SHRINK || spellInfo->Id == SPELL_GIFT_WRAP)
             damage = uint32(uint64(damage) * SpellDamagePct() / 100);
     }
 };
@@ -464,6 +466,29 @@ public:
     void OnPlayerLeaveCombat(Player* player) override
     {
         player->RemoveAurasDueToSpell(SPELL_HEART_SHRINK);
+    }
+};
+
+class greench_healer_credit : public UnitScript
+{
+public:
+    greench_healer_credit() : UnitScript("greench_healer_credit", true, { UNITHOOK_ON_HEAL }) { }
+
+    void OnHeal(Unit* healer, Unit* receiver, uint32& gain) override
+    {
+        if (!gain || !healer || !receiver)
+            return;
+        Player* player = healer->GetCharmerOrOwnerPlayerOrPlayerItself();
+        if (!player || !receiver->IsPlayer() || receiver->GetCharmerOrOwnerPlayerOrPlayerItself() == player)
+            return;
+        if (healer->GetZoneId() != CoAGreench::WinterspringZone)
+            return;
+        ActiveBoss const active = Active().Get();
+        if (!active.guid || healer->GetMapId() != active.mapId)
+            return;
+        Creature* boss = healer->GetMap()->GetCreature(active.guid);
+        if (boss && boss->IsAlive() && boss->AI() && receiver->IsInCombatWith(boss))
+            boss->AI()->SetGUID(player->GetGUID(), DATA_HEALER);
     }
 };
 
@@ -496,7 +521,8 @@ void AddSC_CoAWinterVeilGreenchAdds()
     RegisterCreatureAI(npc_greench_bomb_bot);
     RegisterCreatureAI(npc_greench_wave_mob);
     new greench_wave_melee();
-    new greench_heart_shrink_tick();
+    new greench_percent_tick();
+    new greench_healer_credit();
     new greench_heart_shrink_leave_combat();
     new npc_greench_greatfather_winter();
     RegisterGameObjectAI(go_greench_tree);

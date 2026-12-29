@@ -31383,11 +31383,11 @@
       "wait_ms": 4000,
       "expire_ms": 1600,
       "void_on_cast_failure": true,
-      "observe_source": "AscensionBloodmageBloodShards.cpp:222-223: on Aortic Assault hit 806502, HasAura(807488) && ConsumeShard(player) calls LaunchShard(player, target, EMPOWERED_SHARD, ...). phase_auras clears Blood Shard counter 505366 before each phase's setup_casts so the unconsumed shard from control does not carry into treatment. One non-crit Bloodbolt 578305 (with 804849 Blood Shards precondition) generates 1 shard; Aortic Assault 807785 (CasterAuraSpell 524861) launches 0 Blood Shards without 807488 (control) and 1 Blood Shard 504115 with 807488. Reference search 2026-11-26: coa-history 504115 Blood Shard 65560 hits in 18 logs, 506639 43 events in 2 logs; bindmysoul lists 807488; installed Spell.dbc governs."
+      "observe_source": "AscensionBloodmageBloodShards.cpp:223-224: on Aortic Assault hit 806502, HasAura(807488) && ConsumeShard(player) calls LaunchShard(player, target, BASIC_SHARD, ...) (Bloodmage ADR 0043). phase_auras clears Blood Shard counter 505366 before each phase's setup_casts so the unconsumed shard from control does not carry into treatment. One non-crit Bloodbolt 578305 (with 804849 Blood Shards precondition) generates 1 shard; Aortic Assault 807785 (CasterAuraSpell 524861) launches 0 Blood Shards without 807488 (control) and 1 Blood Shard 504115 with 807488. Reference search 2026-11-26: coa-history 504115 Blood Shard 65560 hits in 18 logs, 506639 43 events in 2 logs; bindmysoul lists 807488; installed Spell.dbc governs."
     },
     {
       "spell": 807488,
-      "name": "Inhumane (empowered Blood Shard damage at reference stats: 51)",
+      "name": "Inhumane (Blood Shard damage matches basic scaling at reference stats: 29)",
       "kind": "metric_delta",
       "variant": "damage_base",
       "label_suffix": "damage_base",
@@ -31443,16 +31443,16 @@
         "school_mask": 96
       },
       "before_expected": 0,
-      "expected": 51,
+      "expected": 29,
       "tolerance": 0,
       "wait_ms": 4000,
       "expire_ms": 1600,
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip formula ${$504115m1+$504115ppl1+$AP*0.15+$SP*.35}: 504115 BasePoints 17 + DieSides 1 = 18, ppl 0, SchoolMask 96 Spellshadow; ref AP = 223, SP = 0 -> 18 + 223*0.15 = 51.45 -> int32 51 (G-27 truncation, AscensionBloodmageBloodShards.cpp:52,136-139). phase_auras clears 505366 before each phase's setup_casts; 1 shard from non-crit Bloodbolt 578305; Aortic Assault deals 0 without 807488 and 51 Spellshadow damage with it. Reference search 2026-11-26: see launch_count."
+      "observe_source": "Live parity (Bloodmage ADR 0043, coa-log-history log 217 Graf/Buttblood): Inhumane 807488 uses BASIC_SHARD {0.05 AP, 0.10 SP} (AscensionBloodmageBloodShards.cpp:223-224), matching 804849 Veinburst shards rather than the stale tooltip formula (0.15 AP + 0.35 SP). 504115 BasePoints 17 + DieSides 1 = 18, ppl 0, SchoolMask 96 Spellshadow; ref AP = 223, SP = 0 -> 18 + 223*0.05 = 29.15 -> int32 29. phase_auras clears 505366 before each phase's setup_casts; 1 shard from non-crit Bloodbolt 578305; Aortic Assault deals 0 without 807488 and 29 with it."
     },
     {
       "spell": 807488,
-      "name": "Inhumane (empowered Blood Shard damage at +20000 SP: 7051)",
+      "name": "Inhumane (Blood Shard damage matches basic scaling at +20000 SP: 2029)",
       "kind": "metric_delta",
       "variant": "damage_sp",
       "label_suffix": "damage_sp",
@@ -31509,16 +31509,16 @@
         "school_mask": 96
       },
       "before_expected": 0,
-      "expected": 7051,
+      "expected": 2029,
       "tolerance": 0,
       "wait_ms": 4000,
       "expire_ms": 1600,
       "void_on_cast_failure": true,
-      "observe_source": "SP scaling arm for ${$504115m1+$504115ppl1+$AP*0.15+$SP*.35}: 18 + 223*0.15 + 20000*0.35 = 7051.45 -> int32 7051 (delta +7000 over base 51 proves 0.35 SP coefficient). phase_auras clears 505366 before each phase's setup_casts. Reference search 2026-11-26: see launch_count."
+      "observe_source": "Live parity SP arm (Bloodmage ADR 0043, coa-log-history log 217 Graf/Buttblood): BASIC_SHARD {0.05 AP, 0.10 SP} -> 18 + 223*0.05 + 20000*0.10 = 2029.15 -> int32 2029 (delta +2000 over base 29 proves 0.10 SP coefficient). phase_auras clears 505366 before each phase's setup_casts."
     },
     {
       "spell": 807488,
-      "name": "Inhumane (empowered Blood Shard damage at +980 AP: 198)",
+      "name": "Inhumane (Blood Shard damage matches basic scaling at +980 AP: 78)",
       "kind": "metric_delta",
       "variant": "damage_ap",
       "label_suffix": "damage_ap",
@@ -31580,12 +31580,12 @@
         "school_mask": 96
       },
       "before_expected": 0,
-      "expected": 198,
+      "expected": 78,
       "tolerance": 0,
       "wait_ms": 4000,
       "expire_ms": 1600,
       "void_on_cast_failure": true,
-      "observe_source": "AP scaling arm for ${$504115m1+$504115ppl1+$AP*0.15+$SP*.35}: AP = 223 + 980 (fixture 35785) = 1203 -> 18 + 1203*0.15 = 198.45 -> int32 198 (delta +147 over base 51 proves 0.15 AP coefficient). phase_auras clears 505366 before each phase's setup_casts. Reference search 2026-11-26: see launch_count."
+      "observe_source": "Live parity AP arm (Bloodmage ADR 0043, coa-log-history log 217 Graf/Buttblood): BASIC_SHARD {0.05 AP, 0.10 SP} -> AP = 223 + 980 (fixture 35785) = 1203 -> 18 + 1203*0.05 = 78.15 -> int32 78 (delta +49 over base 29 proves 0.05 AP coefficient). phase_auras clears 505366 before each phase's setup_casts."
     },
     {
       "spell": 704653,
@@ -37507,7 +37507,7 @@
           }
         ]
       },
-      "observe_source": "AscensionBloodmageBloodShards.cpp:224-225: Bloodfang Bite 572551 hit while Bloodchaser 523721 is active consumes 1 stored Blood Shard (505366 precondition fixture = 2 stacks) and launches 1 Blood Shard 504115 (EMPOWERED_SHARD). Control casts 572551 without 523721 (0 shard hits, 2 stacks left); treatment earns real 523721 via 553267 -> 562572 and casts 572551 (1 shard hit, 1 stack left). Reference search 2026-11-26: coa-history 504115: 65560 hits in 18 logs."
+      "observe_source": "AscensionBloodmageBloodShards.cpp:225-226: Bloodfang Bite 572551 hit while Bloodchaser 523721 is active consumes 1 stored Blood Shard (505366 precondition fixture = 2 stacks) and launches 1 Blood Shard 504115 (BASIC_SHARD, Bloodmage ADR 0043). Control casts 572551 without 523721 (0 shard hits, 2 stacks left); treatment earns real 523721 via 553267 -> 562572 and casts 572551 (1 shard hit, 1 stack left). Reference search 2026-11-26: coa-history 504115: 65560 hits in 18 logs."
     },
     {
       "spell": 553267,
@@ -37574,13 +37574,13 @@
         "school_mask": 96
       },
       "before_expected": 0,
-      "expected": 55,
-      "after_at_least": 54,
-      "after_at_most": 57,
+      "expected": 30,
+      "after_at_least": 29,
+      "after_at_most": 32,
       "wait_ms": 1500,
       "expire_ms": 1600,
       "void_on_cast_failure": true,
-      "observe_source": "504115 Blood Shard BasePoints 17 + DieSides 1 = 18, ppl = 0, AscensionBloodmageBloodShards.cpp:52,136-139 EMPOWERED_SHARD = {0.15 AP, 0.35 SP}: Accursed Form 562572 applies 804699 (+50% of 60 Agility = +30 AP), raising AP 223 -> 253 at SP 0 -> int32(18 + 253 * 0.15) = 55 Shadow damage (non-crit via 16255 -100% crit, 823764 spellpen precondition fixtures; excludes basic shard 30, 0x 18, and 2x 93). Reference search 2026-11-26: coa-history 504115: 65560 hits."
+      "observe_source": "Live parity (Bloodmage ADR 0043, coa-log-history log 217 Graf/Buttblood): Bloodchaser 523721 uses BASIC_SHARD {0.05 AP, 0.10 SP} (AscensionBloodmageBloodShards.cpp:225-226), matching 804849 Veinburst shards. 504115 Blood Shard BasePoints 17 + DieSides 1 = 18, ppl = 0; Accursed Form 562572 applies 804699 (+50% of 60 Agility = +30 AP), raising AP 223 -> 253 at SP 0 -> int32(18 + 253 * 0.05) = 30 Shadow damage (non-crit via 16255 -100% crit, 823764 spellpen precondition fixtures; excludes stale EMPOWERED_SHARD 55, 0x 18, and 2x 43)."
     },
     {
       "spell": 553267,
@@ -37648,13 +37648,13 @@
         "school_mask": 96
       },
       "before_expected": 0,
-      "expected": 1551,
-      "after_at_least": 1545,
-      "after_at_most": 1560,
+      "expected": 530,
+      "after_at_least": 525,
+      "after_at_most": 535,
       "wait_ms": 1500,
       "expire_ms": 1600,
       "void_on_cast_failure": true,
-      "observe_source": "504115 EMPOWERED_SHARD AP term (0.15 * AP, AscensionBloodmageBloodShards.cpp:52,137): player_attack_power +10000 is additive on base AP 223 (total AP 10223), SP 0 -> 18 + 10223 * 0.15 = 1551.45 Spellshadow damage (non-crit). Reference search 2026-11-26: coa-history 504115: 65560 hits across 18 logs."
+      "observe_source": "Live parity AP arm (Bloodmage ADR 0043, coa-log-history log 217 Graf/Buttblood): BASIC_SHARD {0.05 AP, 0.10 SP} (AscensionBloodmageBloodShards.cpp:225-226): player_attack_power +10000 with Accursed Form 562572 -> 804699 (+30 AP) raises total AP to 10253, SP 0 -> int32(18 + 10253 * 0.05) = 530 Spellshadow damage (non-crit)."
     },
     {
       "spell": 553267,
@@ -37722,13 +37722,13 @@
         "school_mask": 96
       },
       "before_expected": 0,
-      "expected": 3551,
-      "after_at_least": 3545,
-      "after_at_most": 3560,
+      "expected": 1030,
+      "after_at_least": 1025,
+      "after_at_most": 1035,
       "wait_ms": 1500,
       "expire_ms": 1600,
       "void_on_cast_failure": true,
-      "observe_source": "504115 EMPOWERED_SHARD SP term (0.35 * SP, AscensionBloodmageBloodShards.cpp:52,138): at SP 10000, AP 223 -> int32(18 + 33.45 + 3500) = 3551 Shadow damage (non-crit). Reference search 2026-11-26: coa-history 504115: 65560 hits across 18 logs."
+      "observe_source": "Live parity SP arm (Bloodmage ADR 0043, coa-log-history log 217 Graf/Buttblood): BASIC_SHARD {0.05 AP, 0.10 SP} (AscensionBloodmageBloodShards.cpp:225-226): at SP 10000, AP 253 (base 223 + 804699 +30 AP) -> int32(18 + 253 * 0.05 + 10000 * 0.10) = 1030 Spellshadow damage (non-crit)."
     },
     {
       "spell": 704661,
@@ -47065,7 +47065,7 @@
     },
     {
       "spell": 504281,
-      "name": "Vampyr's Kiss (replicates periodic damage at 25% via 504785)",
+      "name": "Vampyr's Kiss (does not self-replicate its own periodic ticks via 504785)",
       "kind": "metric_delta",
       "variant": "periodic_replication",
       "label_suffix": "periodic_replication",
@@ -47106,54 +47106,16 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 1,
+      "expected": 0,
       "tolerance": 0,
       "wait_ms": 6000,
       "expire_ms": 500,
-      "ally_arm": {
-        "allies": 0,
-        "arms": [
-          {
-            "actors": [
-              "caster"
-            ],
-            "metric": "spell_damage_total",
-            "count_metric": "spell_damage_count",
-            "fields": {
-              "spell": 504785,
-              "target": "dummy"
-            },
-            "source": "504785 replicated Shadow damage from bloodmage_kiss_periodic (AscensionBloodmageSecondary.cpp:403)"
-          },
-          {
-            "actors": [
-              "caster"
-            ],
-            "metric": "spell_damage_total",
-            "count_metric": "spell_damage_count",
-            "fields": {
-              "spell": 504281,
-              "target": "dummy"
-            },
-            "source": "504281 periodic tick damage (351 at level 60)"
-          }
-        ],
-        "ratios": [
-          {
-            "numerator": 0,
-            "denominator": 1,
-            "expected": 0.25,
-            "tolerance": 0.015,
-            "source": "681395 Effect[0] BasePoints 24 + DieSides 1 = 25% ($681395s1 = 25; damage / 4 -> 87/351 = 0.2479)"
-          }
-        ]
-      },
       "void_on_cast_failure": true,
-      "observe_source": "681395 Effect[0] aura 354 BasePoints 24 + DieSides 1 = 25% ($681395s1 = 25, Spell.dbc); bloodmage_kiss_periodic::OnPeriodicDamageResult (AscensionBloodmageSecondary.cpp:385-406) copies periodic damage at damage/4 via 504785 (CANT_CRIT | IGNORE_CASTER_MODIFIERS | IGNORE_DAMAGE_TAKEN_MODIFIERS). Uncast control: 0. Treatment after 1 tick (6000 ms): 1 hit of 504785 at ratio 504785/504281 = 0.25 +- 0.015 (87/351 = 0.2479, excludes 0 and 0.50). Paired with periodic_replication_external_dot for another DoT (802580). Reference search 2026-11-26: coa-history 504785: 833 SPELL_DAMAGE across 9 logs."
+      "observe_source": "Live parity (Bloodmage ADR 0043, coa-log-history logs 180/179/88/269/56: 0/554 procs from Vampyr's Kiss ticks): bloodmage_kiss_periodic::OnPeriodicDamageResult (AscensionBloodmageSecondary.cpp) skips Vampyr's Kiss ranks, 504785, non-Shadow ticks, AoE ticks, and other attackers' ticks. Uncast control: 0. Treatment after 1 tick (6000 ms): 0 hits of 504785. Paired with periodic_replication_external_dot proving 802580 replicates at 25%."
     },
     {
       "spell": 504281,
-      "name": "Vampyr's Kiss (replicates another periodic DoT 802580 at 25%)",
+      "name": "Vampyr's Kiss (replicates caster's single-target Shadow DoT 802580 at 25%)",
       "kind": "metric_delta",
       "variant": "periodic_replication_external_dot",
       "label_suffix": "periodic_replication_external_dot",
@@ -47218,7 +47180,45 @@
       "wait_ms": 3200,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Proves 'All periodic damage' replicates DoTs other than Vampyr's Kiss itself: Taldaram's Torment 802580 ticks every 3000 ms. Control (without 504281): 0 hits of 504785. Treatment (504281 cast at t=0, 802580 at t=1600 ms, read at t=4800 ms BEFORE 504281's first 5000 ms tick): 802580's tick at t=4600 ms triggers 1 hit of 504785. Reference search 2026-11-26: see periodic_replication."
+      "observe_source": "Live parity (Bloodmage ADR 0043, coa-log-history logs 1/56/85/86/88/92/177/179/180/269): Vampyr's Kiss replicates the casting Bloodmage's own single-target Shadow DoTs (Taldaram's Torment 802580 ticks every 3000 ms) at 25% via 504785 (CANT_CRIT | IGNORE_CASTER_MODIFIERS | IGNORE_DAMAGE_TAKEN_MODIFIERS | AscensionInheritsResolvedAmount | AscensionInheritsPowerScaling). Control (without 504281): 0 hits of 504785. Treatment (504281 cast at t=0, 802580 at t=1600 ms, read at t=4800 ms BEFORE 504281's first 5000 ms tick): 802580's tick at t=4600 ms triggers 1 hit of 504785 at ratio 504785/802580 = 0.25 +- 0.015.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "count_metric": "spell_damage_count",
+            "fields": {
+              "spell": 504785,
+              "target": "dummy"
+            },
+            "source": "504785 replicated Shadow damage from bloodmage_kiss_periodic (AscensionBloodmageSecondary.cpp)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "count_metric": "spell_damage_count",
+            "fields": {
+              "spell": 802580,
+              "target": "dummy"
+            },
+            "source": "802580 Taldaram's Torment periodic Shadow tick"
+          }
+        ],
+        "ratios": [
+          {
+            "numerator": 0,
+            "denominator": 1,
+            "expected": 0.25,
+            "tolerance": 0.015,
+            "source": "681395 Effect[0] BasePoints 24 + DieSides 1 = 25% ($681395s1 = 25; damage / 4)"
+          }
+        ]
+      }
     },
     {
       "spell": 573357,
@@ -51087,7 +51087,16 @@
   "player_tooltip_readings": [],
   "hit_notes": [],
   "conditional_spells": [],
-  "weapon_percent_before_flat": [800490, 802463, 802464, 802465, 802466, 802467, 802468, 802469],
+  "weapon_percent_before_flat": [
+    800490,
+    802463,
+    802464,
+    802465,
+    802466,
+    802467,
+    802468,
+    802469
+  ],
   "self_stack_bonus": [],
   "dual_target_effects": [],
   "target_aura_gates": [],

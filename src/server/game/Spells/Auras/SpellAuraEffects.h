@@ -374,6 +374,10 @@ namespace Acore
             SpellInfo const* spellProtoA = aurEffA->GetSpellInfo();
             SpellInfo const* spellProtoB = aurEffB->GetSpellInfo();
 
+            // CoA: Agonizing Presence staggers unabsorbed overflow after active shields
+            if (spellProtoA->Id == 807727 || spellProtoB->Id == 807727)
+                return spellProtoA->Id != 807727;
+
             // Wards
             if ((spellProtoA->SpellFamilyName == SPELLFAMILY_MAGE) ||
                     (spellProtoA->SpellFamilyName == SPELLFAMILY_WARLOCK))

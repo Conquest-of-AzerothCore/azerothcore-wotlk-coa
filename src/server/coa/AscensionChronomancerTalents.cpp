@@ -51,7 +51,10 @@ enum ChronomancerTalentSpells : uint32
     SPELL_RESONANCE = 706079,
     SPELL_RESONANCE_HASTEN_CUT = 570084,
     SPELL_CRYSTAL_CANNON = 704481,
-    SPELL_CRYSTAL_CANNON_DAMAGE = 560134
+    SPELL_CRYSTAL_CANNON_DAMAGE = 560134,
+    SPELL_ARTIFICERS_WAND_DAMAGE = 561064,
+    SPELL_SPLITTING_TIME_PASSIVE = 555733,
+    SPELL_SPLITTING_TIME_PROC = 555731
 };
 
 constexpr uint32 TimeguardHeavyHitPercent = 20;
@@ -618,6 +621,31 @@ private:
     }
 };
 
+class chronomancer_splitting_time_proc : public AllSpellScript
+{
+public:
+    chronomancer_splitting_time_proc() : AllSpellScript("chronomancer_splitting_time_proc",
+        {ALLSPELLHOOK_ON_HIT_RESULT}) { }
+
+    void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32 damage, uint32, bool) override
+    {
+        if (!target || miss != SPELL_MISS_NONE || !damage)
+            return;
+        SpellInfo const* info = spell->GetSpellInfo();
+        if (!info || info->Id != SPELL_ARTIFICERS_WAND_DAMAGE)
+            return;
+        Unit* caster = spell->GetOriginalCaster() ? spell->GetOriginalCaster() : spell->GetCaster();
+        Player* player = caster ? caster->ToPlayer() : nullptr;
+        if (!player || player->getClass() != CLASS_CHRONOMANCER || !player->IsAlive() || !player->IsInWorld() ||
+            !target->IsAlive() || !player->IsValidAttackTarget(target) || !player->HasAura(SplittingTime))
+            return;
+        SpellInfo const* passive = sSpellMgr->GetSpellInfo(SPELL_SPLITTING_TIME_PASSIVE);
+        uint32 const chance = passive && passive->ProcChance ? passive->ProcChance : 33;
+        if (roll_chance_i(chance))
+            player->CastSpell(target, SPELL_SPLITTING_TIME_PROC, true);
+    }
+};
+
 constexpr uint32 Timewalking = 572527;
 constexpr uint32 WandOfTimeRankOneFamilyFlag0 = 0x00001000;
 constexpr uint32 WavesOfTimeFamilyFlag1 = 0x00000008;
@@ -810,6 +838,8 @@ void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
         info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
         info->AscensionInheritsResolvedAmount = true;
     }
+    if (info->Id == SPELL_HASTY_STRIKE)
+        info->AscensionInheritsPowerScaling = true;
     if (info->Id == SPELL_HASTEN)
         info->AttributesEx2 |= SPELL_ATTR2_ALLOW_LOW_LEVEL_BUFF;
     if (info->Id != SPELL_SHIMMER)
@@ -823,6 +853,7 @@ void AddSC_AscensionChronomancerTalents()
     new chronomancer_talent_casts();
     new chronomancer_null_orbs_critical_damage();
     new chronomancer_splitting_time_targets();
+    new chronomancer_splitting_time_proc();
     RegisterSpellScript(spell_ascension_dimensional_divergence);
     RegisterSpellScript(spell_ascension_unmaker_of_realities);
     RegisterSpellScript(spell_ascension_infinite_power);

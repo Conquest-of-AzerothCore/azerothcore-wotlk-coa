@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Knight of Xoroth: Burning Blade displays and consumes six plus Demonfire attacks (#5602)",
-  "contract": "Current Spell.dbc524920 promises six attacks plus one per consumed Demonfire. Normal Burning Blade with three Demonfire must therefore display nine remaining uses. Native auto attacks are started and stopped at each landed-hit boundary to observe9\u21920 without waiting through multiple hits. Each attack consumes one use irrespective of its crit roll, and exhaustion removes the aura. Script-controlled counters must remain authoritative; exposing charges must not introduce automatic double consumption. War is selected normally and Burning Blade is bought through entry7889.",
+  "contract": "Current Spell.dbc 524920 promises six attacks plus one per consumed Demonfire, and live logs (Doritoes 123, Castard 276) confirm charges are consumed only by critical melee attacks (ignoring non-crits). Normal Burning Blade with three Demonfire must therefore display nine remaining uses. With forced melee critical strikes (melee_crit_rating 100000), native auto attacks are started and stopped at each landed-hit boundary to observe 9->0, each firing 524919 without applying its zero-duration dummy aura. Script-controlled counters must remain authoritative; exposing charges must not introduce automatic double consumption. War is selected normally and Burning Blade is bought through entry 7889.",
   "timeout_ms": 90000,
   "players": [
     {
@@ -11,7 +11,8 @@
       "level": 60,
       "melee_hit_rating": 10000,
       "expertise_rating": 10000,
-      "spell_hit_rating": 10000
+      "spell_hit_rating": 10000,
+      "melee_crit_rating": 100000
     }
   ],
   "creatures": [
@@ -125,7 +126,7 @@
       "metric": "aura_charges",
       "spell": 524920,
       "equals": 8,
-      "label": "Every landed auto attack consumes exactly one displayed Burning Blade use"
+      "label": "Every landed critical auto attack consumes exactly one displayed Burning Blade use"
     },
     {
       "action": "assert",
@@ -158,7 +159,7 @@
       "metric": "aura_charges",
       "spell": 524920,
       "equals": 7,
-      "label": "Every landed auto attack consumes exactly one displayed Burning Blade use"
+      "label": "Every landed critical auto attack consumes exactly one displayed Burning Blade use"
     },
     {
       "action": "assert",
@@ -191,7 +192,7 @@
       "metric": "aura_charges",
       "spell": 524920,
       "equals": 6,
-      "label": "Every landed auto attack consumes exactly one displayed Burning Blade use"
+      "label": "Every landed critical auto attack consumes exactly one displayed Burning Blade use"
     },
     {
       "action": "assert",
@@ -224,7 +225,7 @@
       "metric": "aura_charges",
       "spell": 524920,
       "equals": 5,
-      "label": "Every landed auto attack consumes exactly one displayed Burning Blade use"
+      "label": "Every landed critical auto attack consumes exactly one displayed Burning Blade use"
     },
     {
       "action": "assert",
@@ -257,7 +258,7 @@
       "metric": "aura_charges",
       "spell": 524920,
       "equals": 4,
-      "label": "Every landed auto attack consumes exactly one displayed Burning Blade use"
+      "label": "Every landed critical auto attack consumes exactly one displayed Burning Blade use"
     },
     {
       "action": "assert",
@@ -290,7 +291,7 @@
       "metric": "aura_charges",
       "spell": 524920,
       "equals": 3,
-      "label": "Every landed auto attack consumes exactly one displayed Burning Blade use"
+      "label": "Every landed critical auto attack consumes exactly one displayed Burning Blade use"
     },
     {
       "action": "assert",
@@ -323,7 +324,7 @@
       "metric": "aura_charges",
       "spell": 524920,
       "equals": 2,
-      "label": "Every landed auto attack consumes exactly one displayed Burning Blade use"
+      "label": "Every landed critical auto attack consumes exactly one displayed Burning Blade use"
     },
     {
       "action": "assert",
@@ -356,7 +357,7 @@
       "metric": "aura_charges",
       "spell": 524920,
       "equals": 1,
-      "label": "Every landed auto attack consumes exactly one displayed Burning Blade use"
+      "label": "Every landed critical auto attack consumes exactly one displayed Burning Blade use"
     },
     {
       "action": "assert",
@@ -389,7 +390,7 @@
       "metric": "aura_charges",
       "spell": 524920,
       "equals": 0,
-      "label": "Every landed auto attack consumes exactly one displayed Burning Blade use"
+      "label": "Every landed critical auto attack consumes exactly one displayed Burning Blade use"
     },
     {
       "action": "assert",
@@ -404,6 +405,21 @@
       "actor": "k",
       "metric": "aura",
       "spell": 524920,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "k",
+      "metric": "spell_damage_count",
+      "spell": 524919,
+      "target": "enemy",
+      "equals": 9
+    },
+    {
+      "action": "assert",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 524919,
       "equals": 0
     }
   ]

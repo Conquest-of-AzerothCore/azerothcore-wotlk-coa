@@ -1,0 +1,472 @@
+{
+  "schema": 1,
+  "name": "Azuregos: the ruleset held before entering his map outlasts a logout inside, a death and a ruleset lock",
+  "contract": [
+    "Entering his map takes PvE Mode (9931032) away until the player leaves, so what they had before must outlast a",
+    "logout there: with CoA.RulesetLoginDefault=0 nothing else gives it back. The War Mode (1004119) player loses",
+    "the aura inside first, so only the remembered choice can return it, as the login default chooses PvE Mode. PvE",
+    "Mode allows dead targets (AttributesEx2 0x1) and lasts through death (AttributesEx3 0x100000), so it returns to",
+    "a player who leaves dead. Criminal: Blood On Your Hands (9930873) locks the ruleset, so PvE Mode is refused on",
+    "leaving; it comes back at the next map change once the lock ended, and is not given a second time."
+  ],
+  "timeout_ms": 480000,
+  "location": {
+    "map": 1,
+    "x": 2600.0,
+    "y": -5990.0,
+    "z": 104.0
+  },
+  "players": [
+    {
+      "id": "war",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "locked",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "fallen",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "locked",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "locked",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "locked",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "fallen",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "fallen",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "fallen",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "group",
+      "actor": "war",
+      "target": "locked",
+      "loot_method": 0,
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "war",
+      "target": "fallen"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "label": "SETUP: the realm is at the release stage that opens Azuregos",
+      "command": "raidphase set 2",
+      "restore": "raidphase clear"
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "war",
+      "entry": 280139,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "war",
+      "entry": 280139
+    },
+    {
+      "action": "gossip_select",
+      "actor": "war",
+      "option": 0,
+      "label": "The War Mode player challenges Azuregos"
+    },
+    {
+      "action": "assert",
+      "label": "The War Mode player is in the boss map",
+      "actor": "war",
+      "metric": "map_id",
+      "equals": 881,
+      "within_ms": 8000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "locked",
+      "entry": 280139,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "locked",
+      "entry": 280139
+    },
+    {
+      "action": "gossip_select",
+      "actor": "locked",
+      "option": 0,
+      "label": "The first PvE Mode player challenges Azuregos"
+    },
+    {
+      "action": "assert",
+      "label": "The first PvE Mode player is in the boss map",
+      "actor": "locked",
+      "metric": "map_id",
+      "equals": 881,
+      "within_ms": 8000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "fallen",
+      "entry": 280139,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "fallen",
+      "entry": 280139
+    },
+    {
+      "action": "gossip_select",
+      "actor": "fallen",
+      "option": 0,
+      "label": "The second PvE Mode player challenges Azuregos"
+    },
+    {
+      "action": "assert",
+      "label": "The second PvE Mode player is in the boss map",
+      "actor": "fallen",
+      "metric": "map_id",
+      "equals": 881,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: War Mode is active on arrival",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: entering removed PvE Mode from the first PvE Mode player",
+      "actor": "locked",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: entering removed PvE Mode from the second PvE Mode player",
+      "actor": "fallen",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: the War Mode player has no ruleset left inside",
+      "actor": "war",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: War Mode is off before the logout",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 0
+    },
+    {
+      "action": "relog",
+      "label": "The War Mode player logs out and in inside the boss map",
+      "actor": "war"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the War Mode player is still in the boss map",
+      "actor": "war",
+      "metric": "map_id",
+      "equals": 881,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the ruleset held before entering is still known after the logout",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "and the login default did not choose PvE Mode instead",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "war",
+      "entry": 978072,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "war",
+      "entry": 978072
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the War Mode player back out",
+      "actor": "war",
+      "metric": "map_id",
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "War Mode is active after leaving",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The War Mode player gained no PvE Mode",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0
+    },
+    {
+      "action": "die",
+      "label": "The second PvE Mode player dies",
+      "actor": "fallen"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player is dead",
+      "actor": "fallen",
+      "metric": "alive",
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "label": "The dead player is taken out of the boss map",
+      "actor": "fallen",
+      "map": 1,
+      "x": 2600.0,
+      "y": -5990.0,
+      "z": 104.0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the dead player is outside",
+      "actor": "fallen",
+      "metric": "map_id",
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and still dead",
+      "actor": "fallen",
+      "metric": "alive",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "A player who leaves dead has PvE Mode back",
+      "actor": "fallen",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: Criminal: Blood On Your Hands locks the ruleset of the first PvE Mode player",
+      "actor": "locked",
+      "spell": 9930873,
+      "stacks": 1
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "locked",
+      "entry": 978072,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "locked",
+      "entry": 978072
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the locked player back out",
+      "actor": "locked",
+      "metric": "map_id",
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the lock refuses PvE Mode on leaving",
+      "actor": "locked",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Criminal ends",
+      "actor": "locked",
+      "spell": 9930873,
+      "stacks": 0
+    },
+    {
+      "action": "teleport",
+      "label": "The player travels to Elwynn Forest",
+      "actor": "locked",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player is in Elwynn Forest",
+      "actor": "locked",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the refused PvE Mode is given back at the next map change",
+      "actor": "locked",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: PvE Mode is taken away in the open world",
+      "actor": "locked",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "teleport",
+      "label": "The player travels back to Azshara",
+      "actor": "locked",
+      "map": 1,
+      "x": 2600.0,
+      "y": -5990.0,
+      "z": 104.0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player is in Azshara",
+      "actor": "locked",
+      "metric": "map_id",
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a ruleset already given back is not given a second time",
+      "actor": "locked",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0
+    },
+    {
+      "action": "console",
+      "label": "CLEANUP: the release stage returns to the configured one",
+      "command": "raidphase clear"
+    }
+  ]
+}

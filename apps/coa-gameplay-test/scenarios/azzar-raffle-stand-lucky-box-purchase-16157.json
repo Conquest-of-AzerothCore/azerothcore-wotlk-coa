@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "name": "Buying the Azzar Faire Lucky Box completes The Raffle Stand (#16157)",
+  "contract": [
+    "Issues #16157 and #16524: The Raffle Stand (1650234) asks to buy an Azzar Faire Lucky Box (559842) from Nix Winncket (371925), but the purchase gives no progress.",
+    "The realm quest cache objective is one credit of 372029 'Azzar Faire Lucky Box bought', described as 'Buy a Azzar Faire Lucky Box from Nix Winncket at the Raffle Stand', so the purchase itself completes it. The box costs 100 Azzar Faire Tickets 558530 (ItemExtendedCost 54003) and the quest rewards 100 tickets, which is the promised refund.",
+    "buyer has the quest and 250 tickets: the purchase takes 100 tickets, gives the box and completes the quest, and Nix's 'I bought a Lucky Box!' option is not offered. Turning in pays the 100 tickets back.",
+    "early bought a box before taking the quest: the purchase credits nothing, and the gossip option then completes the quest."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "buyer",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "early",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "nix",
+      "owner": "buyer",
+      "entry": 371925,
+      "faction": 35,
+      "level": 70,
+      "distance": 2
+    },
+    {
+      "id": "nix_early",
+      "owner": "early",
+      "entry": 371925,
+      "faction": 35,
+      "level": 70,
+      "distance": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the fixture settle",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "buyer",
+      "item": 558530,
+      "count": 250
+    },
+    {
+      "action": "prepare_quest",
+      "label": "buyer takes The Raffle Stand",
+      "actor": "buyer",
+      "quest": 1650234,
+      "complete": false
+    },
+    {
+      "action": "assert",
+      "label": "Nothing is bought yet",
+      "actor": "buyer",
+      "metric": "quest_objective_count",
+      "quest": 1650234,
+      "equals": 0
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Nix for his goods",
+      "actor": "buyer",
+      "opcode": 414,
+      "consumed": false,
+      "fields": [
+        {
+          "actor_guid": "nix"
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "The box costs 100 tickets",
+      "actor": "buyer",
+      "metric": "vendor_extended_cost",
+      "item": 559842,
+      "equals": 54003,
+      "within_ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "label": "Buy the Lucky Box",
+      "actor": "buyer",
+      "opcode": 418,
+      "consumed": false,
+      "fields": [
+        {
+          "actor_guid": "nix"
+        },
+        {
+          "u32": 559842
+        },
+        {
+          "vendor_slot": 559842
+        },
+        {
+          "u32": 1
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "The box is in the bags",
+      "actor": "buyer",
+      "metric": "item_count",
+      "item": 559842,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The box took 100 tickets",
+      "actor": "buyer",
+      "metric": "item_count",
+      "item": 558530,
+      "equals": 150
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the purchase counts for the quest",
+      "actor": "buyer",
+      "metric": "quest_objective_count",
+      "quest": 1650234,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the quest is complete",
+      "actor": "buyer",
+      "metric": "quest_status",
+      "quest": 1650234,
+      "equals": 1
+    },
+    {
+      "action": "reward_quest",
+      "actor": "buyer",
+      "quest": 1650234
+    },
+    {
+      "action": "assert",
+      "label": "The reward pays the box back",
+      "actor": "buyer",
+      "metric": "item_count",
+      "item": 558530,
+      "equals": 250,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "early",
+      "item": 558530,
+      "count": 100
+    },
+    {
+      "action": "client_packet",
+      "label": "early asks Nix for his goods",
+      "actor": "early",
+      "opcode": 414,
+      "consumed": false,
+      "fields": [
+        {
+          "actor_guid": "nix_early"
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "early buys the Lucky Box before taking the quest",
+      "actor": "early",
+      "opcode": 418,
+      "consumed": false,
+      "fields": [
+        {
+          "actor_guid": "nix_early"
+        },
+        {
+          "u32": 559842
+        },
+        {
+          "vendor_slot": 559842
+        },
+        {
+          "u32": 1
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "early carries a box",
+      "actor": "early",
+      "metric": "item_count",
+      "item": 559842,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "prepare_quest",
+      "label": "early takes The Raffle Stand",
+      "actor": "early",
+      "quest": 1650234,
+      "complete": false
+    },
+    {
+      "action": "assert",
+      "label": "The earlier purchase did not count",
+      "actor": "early",
+      "metric": "quest_objective_count",
+      "quest": 1650234,
+      "equals": 0
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "early",
+      "target": "nix_early"
+    },
+    {
+      "action": "assert",
+      "label": "Nix offers the option for a box bought earlier",
+      "actor": "early",
+      "metric": "gossip_option_text",
+      "index": 0,
+      "text": "|cFF0000FF(Quest)|rI bought a Lucky Box! Gizmo said the first one is on the house.",
+      "equals": 1
+    },
+    {
+      "action": "gossip_select",
+      "actor": "early",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "label": "The option completes the quest",
+      "actor": "early",
+      "metric": "quest_status",
+      "quest": 1650234,
+      "equals": 1,
+      "within_ms": 2000
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "schema": 1,
+  "name": "Reliquary of the Lost: melee hits launch the stored Soul Bolts",
+  "contract": [
+    "Owner design of 2026-12-28 for Reliquary of the Lost 500631: each Reaped Soul stores one Soul Bolt 500627 (up to",
+    "3). A landed melee ability launches the next one, at most one per 0.5 sec, at the struck enemy and every enemy",
+    "within 60 degrees and 15 yards of the Reaper's facing at that moment. Orbs 500621-500623 are the stored bolts",
+    "and 500635-500637 their projectiles. Four Soul Strikes in about 1.5 sec launch three bolts: the second one lands",
+    "inside the 0.5 sec gap."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "front",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 2,
+      "health": 50000000,
+      "dx": 3,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "inside",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 2,
+      "health": 50000000,
+      "dx": 11.3,
+      "dy": 4.1,
+      "stationary": true
+    },
+    {
+      "id": "outside",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 2,
+      "health": 50000000,
+      "dx": 5,
+      "dy": 5,
+      "stationary": true
+    },
+    {
+      "id": "behind",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 2,
+      "health": 50000000,
+      "dx": -5,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "far",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 2,
+      "health": 50000000,
+      "dx": 21,
+      "dy": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500631
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500646
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500363,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500631,
+      "target": "front",
+      "ignore_gcd": true
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "game_time_ms",
+      "save_as": "cast_ms"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "The left orb is stored",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500621,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The right orb is stored",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500622,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The head orb is stored",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500623,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Reaper faces the struck enemy",
+      "actor": "reaper",
+      "metric": "target_facing_offset",
+      "target": "front",
+      "max": 5
+    },
+    {
+      "action": "assert",
+      "label": "LAYOUT: the second enemy stands inside the 60 degree cone",
+      "actor": "reaper",
+      "metric": "target_facing_offset",
+      "target": "inside",
+      "min": 15,
+      "max": 27
+    },
+    {
+      "action": "assert",
+      "label": "LAYOUT: the third enemy stands outside it",
+      "actor": "reaper",
+      "metric": "target_facing_offset",
+      "target": "outside",
+      "min": 33,
+      "max": 60
+    },
+    {
+      "action": "assert",
+      "label": "LAYOUT: the fourth enemy stands behind",
+      "actor": "reaper",
+      "metric": "target_facing_offset",
+      "target": "behind",
+      "min": 170
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "front",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "A melee ability launches the first bolt",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500621,
+      "equals": 0,
+      "within_ms": 150
+    },
+    {
+      "action": "assert",
+      "label": "Its projectile leaves",
+      "actor": "reaper",
+      "metric": "spell_cast_count",
+      "spell": 500635,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "front",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "assert",
+      "label": "Both Soul Strikes hit",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500646,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "A second hit within 0.5 sec launches nothing",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500622,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "front",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "A hit after 0.5 sec launches the second bolt",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500622,
+      "equals": 0,
+      "within_ms": 150
+    },
+    {
+      "action": "assert",
+      "label": "The third bolt waits for its own hit",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500623,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "front",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "The next hit launches the third bolt",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500623,
+      "equals": 0,
+      "within_ms": 150
+    },
+    {
+      "action": "assert",
+      "label": "All three bolts left before any timed launch",
+      "actor": "reaper",
+      "metric": "game_time_ms",
+      "relative_to": "cast_ms",
+      "max": 3500
+    },
+    {
+      "action": "assert",
+      "label": "Each bolt restores Runic Power",
+      "actor": "reaper",
+      "metric": "spell_energize_count",
+      "spell": 500631,
+      "power": 6,
+      "equals": 3
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "Three bolts hit the struck enemy",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500627,
+      "target": "front",
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "Three bolts hit the enemy 12 yards away inside the cone",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500627,
+      "target": "inside",
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "No bolt hits the enemy beside the cone",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500627,
+      "target": "outside",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No bolt hits the enemy behind",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500627,
+      "target": "behind",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No bolt hits the enemy beyond 15 yards",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500627,
+      "target": "far",
+      "equals": 0
+    }
+  ]
+}

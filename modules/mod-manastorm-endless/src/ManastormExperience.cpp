@@ -264,16 +264,15 @@ void ManastormExperience::Settle(Player* player)
         return;
     }
 
-    // Use the core's RDF quest rate and quest XP auras, including its RAF exclusion.
-    bool const recruitAFriend = player->GetsRecruitAFriendBonus(true);
+    bool const noBonusExperience = sScriptMgr->OnPlayerHasNoBonusExperience(player);
     double const auraMultiplier = player->GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_QUEST_PCT,
-        [recruitAFriend](AuraEffect const* effect)
+        [noBonusExperience](AuraEffect const* effect)
         {
-            return effect->GetId() != 818059 || !recruitAFriend;
+            return !noBonusExperience || effect->GetAmount() <= 0;
         });
     uint32 amount = ClampXP(double(ClampXP(double(claimed) * player->GetQuestRate(true))) * auraMultiplier);
     sScriptMgr->OnPlayerGiveXP(player, amount, nullptr, PlayerXPSource::XPSOURCE_QUEST_DF);
-    player->GiveXP(amount, nullptr, 1.0f, true);
+    player->GiveXP(amount, nullptr, 1.0f, true, PlayerXPSource::XPSOURCE_QUEST_DF);
 
     // Persist the resulting level/XP and debit together, following the native XP claim contract.
     CharacterDatabaseTransaction transaction = CharacterDatabase.BeginTransaction();

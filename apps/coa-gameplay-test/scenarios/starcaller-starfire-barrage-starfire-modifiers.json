@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "name": "Starfire Barrage receives the five scripted Starfire Shot modifiers without counting as a stack",
+  "contract": [
+    "Starfire Barrage 802682 promises 'Scales with modifiers to Starfire Shot.' AscensionStarcaller::IsStarfireShot",
+    "includes 802682 alongside Named(info, 801978) for five scripted checks: (1) Lo'sho Amplification 500205 Lunar",
+    "Eclipse snapshot and consumption; (2) Lo'sho Amplification Burn 561122 application on hit; (3) Tyrande's",
+    "Training 707751 +25 crit chance against Burning targets; (4) On The Hunt 504006 applying 680811 and Sentinel's",
+    "Focus 704740 casting a free Huntress Shot 680220; and (5) Starfire Power 707639 granting Drawstring of Elune",
+    "801975 via 807673. The Starfire Barrage passive 704739 counter 572318 must stay at 0 when 802682 is cast.",
+    "spell_mod_mutant op 18 percent 1000 deterministically forces the 704740 and 707639 chance rolls."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "star",
+      "race": 4,
+      "class": 26,
+      "level": 80,
+      "spell_hit_rating": 10000,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "target",
+      "owner": "star",
+      "entry": 36,
+      "level": 80,
+      "health": 10000000,
+      "distance": 10
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "add_item", "actor": "star", "item": 2504 },
+    { "action": "equip", "actor": "star", "item": 2504, "slot": 17 },
+    { "action": "learn", "actor": "star", "spell": 680220 },
+    { "action": "learn", "actor": "star", "spell": 500205 },
+    { "action": "learn", "actor": "star", "spell": 504006 },
+    { "action": "learn", "actor": "star", "spell": 704740 },
+    { "action": "learn", "actor": "star", "spell": 707639 },
+    { "action": "learn", "actor": "star", "spell": 704739 },
+    { "action": "spell_mod_mutant", "actor": "star", "spell": 704740, "op": 18, "percent": 1000 },
+    { "action": "spell_mod_mutant", "actor": "star", "spell": 707639, "op": 18, "percent": 1000 },
+    { "action": "set_aura", "actor": "star", "spell": 800386, "stacks": 1 },
+    { "action": "set_aura", "actor": "star", "spell": 572319, "stacks": 1 },
+    { "action": "assert", "label": "SETUP: Starfire Barrage is known", "actor": "star", "metric": "knows_spell", "spell": 802682, "equals": 1, "within_ms": 3000 },
+    { "action": "cast", "label": "Cast Starfire Barrage under Lunar Eclipse", "actor": "star", "spell": 802682, "target": "target" },
+    { "action": "wait", "label": "Let cast, Burn 561122, and free Huntress Shot 680220 finish", "ms": 2600 },
+    { "action": "assert", "label": "Lo'sho Amplification consumes Lunar Eclipse on Barrage", "actor": "star", "metric": "aura", "spell": 800386, "equals": 0 },
+    { "action": "assert", "label": "Lo'sho Amplification applies Burn 561122 on Barrage hit", "actor": "target", "metric": "aura", "spell": 561122, "equals": 1 },
+    { "action": "assert", "label": "On The Hunt applies 680811 on Barrage hit", "actor": "target", "metric": "aura", "spell": 680811, "equals": 1 },
+    { "action": "assert", "label": "Sentinel's Focus fires free Huntress Shot 680220 on Barrage hit", "actor": "star", "metric": "spell_cast_count", "spell": 680220, "equals": 1 },
+    { "action": "assert", "label": "Starfire Power grants Drawstring of Elune 801975 on Barrage cast", "actor": "star", "metric": "aura", "spell": 801975, "equals": 1 },
+    { "action": "assert", "label": "Negative guard: Barrage does not increment 572318 tracker", "actor": "star", "metric": "aura_stacks", "spell": 572318, "equals": 0 },
+    { "action": "snapshot", "actor": "star", "metric": "spell_done_crit_chance_scripted", "spell": 802682, "target": "target", "save_as": "crit_before_tyrande" },
+    { "action": "learn", "actor": "star", "spell": 707751 },
+    { "action": "assert", "label": "Tyrande's Training adds +25 crit chance to Barrage vs Burning target", "actor": "star", "metric": "spell_done_crit_chance_scripted", "spell": 802682, "target": "target", "relative_to": "crit_before_tyrande", "min": 24.9, "max": 25.1 }
+  ]
+}

@@ -74,8 +74,8 @@
     { "action": "set_power", "actor": "primalist", "power": 1, "value": 1000 },
     { "action": "cast", "label": "Phase 1 control: Cast Wildclaw (MH 800140 + OH 504240 SPELL_ATTR3_NOT_A_PROC)", "actor": "primalist", "spell": 800140, "target": "d1" },
     { "action": "assert", "actor": "primalist", "metric": "spell_damage_count", "spell": 504240, "target": "d1", "equals": 1, "within_ms": 2000 },
-    { "action": "assert", "label": "POSITIVE CONTROL: Hammer of Life triggers on MH + OH (6 hits across 3 dummies)", "actor": "primalist", "metric": "spell_damage_count", "spell": 807651, "relative_to": "hol_before_wc", "equals": 6, "within_ms": 1500 },
-    { "action": "assert", "label": "DISCRIMINATING: Protector of the Grove procs twice (MH + OH 504240), ignoring 6 Hammer of Life hits", "actor": "primalist", "metric": "spell_cast_count", "spell": 504199, "relative_to": "grove_before_wc", "equals": 2 },
+    { "action": "assert", "label": "POSITIVE CONTROL: Hammer of Life triggers once per Wildclaw (3 hits across 3 dummies; 100 ms ICD gates second hit)", "actor": "primalist", "metric": "spell_damage_count", "spell": 807651, "relative_to": "hol_before_wc", "equals": 3, "within_ms": 1500 },
+    { "action": "assert", "label": "DISCRIMINATING: Protector of the Grove procs twice (MH + OH 504240), ignoring 3 Hammer of Life hits", "actor": "primalist", "metric": "spell_cast_count", "spell": 504199, "relative_to": "grove_before_wc", "equals": 2 },
 
     { "action": "learn", "actor": "primalist", "spell": 500692 },
     { "action": "wait", "ms": 1600 },

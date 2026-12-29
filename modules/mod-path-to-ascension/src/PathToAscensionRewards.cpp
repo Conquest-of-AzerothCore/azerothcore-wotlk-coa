@@ -428,6 +428,8 @@ namespace PathToAscension
             if (Item* stored = player->GetItemByGuid(notification.guid))
             {
                 player->ItemAddedQuestCheck(stored->GetEntry(), notification.count);
+                player->UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_OWN_ITEM, stored->GetEntry(),
+                    notification.count);
                 player->SendNewItem(stored, notification.count, true, false);
             }
 

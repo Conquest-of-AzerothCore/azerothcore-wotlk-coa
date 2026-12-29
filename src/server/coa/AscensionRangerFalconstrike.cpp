@@ -20,6 +20,7 @@ enum FalconstrikeSpells : uint32
     SPELL_FALCONSTRIKE_COUNTER = 573248,
     SPELL_FALCONSTRIKE_READY = 573338,
     SPELL_FALCONSTRIKE_SUMMON = 520588,
+    SPELL_WAR_FALCON_SCALING_APPLIER = 800247,
     NPC_FALCONS_CALL_FALCON = 50264,
     NPC_WAR_FALCON = 50393,
     NPC_DRAGONHAWK = 52393
@@ -176,7 +177,12 @@ public:
             target = owner->GetVictim();
         if (target && target != owner && target != summon && target->IsAlive() &&
             summon->IsValidAttackTarget(target) && summon->AI())
+        {
+            summon->SetFacingToObject(target);
             summon->AI()->AttackStart(target);
+            if (entry == NPC_WAR_FALCON)
+                summon->AddAura(SPELL_WAR_FALCON_SCALING_APPLIER, summon);
+        }
         if (entry != NPC_WAR_FALCON)
             return;
         std::list<Creature*> falcons;

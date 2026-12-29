@@ -1,16 +1,15 @@
 {
   "schema": 1,
-  "name": "Sun Cleric Rapture adds 1.03734 times Fire spell power to its hit (owner ruling O-5)",
+  "name": "Sun Cleric Rapture adds 2.0 times Fire spell power to its hit (ADR 0046)",
   "contract": [
-    "Owner ruling O-5 (2026-11-21): Rapture uses its tooltip coefficient. Spell.dbc Description[enUS] of 806477 and",
-    "of every rank 807367-807372: 'dealing ${$m1+0+$spfi*1.03734} Fire damage to them and nearby enemies'. The",
-    "sun_cleric_scaling hook adds the SunClericCoefficients sp term to effect 0. Four level 60 Sun Clerics, each",
+    "Sun Cleric ADR 0046 (2026-12-19, superseding ADR 0003 / O-5): Rapture uses its Ascension live coefficient 2.0.",
+    "The sun_cleric_scaling hook adds the SunClericCoefficients sp term to effect 0. Four level 60 Sun Clerics, each",
     "with its own training dummy 8 yards from the next one (radius index 8 is 5 yards), so no cast reaches another",
     "arm's dummy. 984954 keeps critical strikes out and 823764 keeps resistance out. Rank 807372 at level 60: BasePoints",
-    "854 + int32(2 x 10.85) = 875, DieSides 65, so 876..940 at spell power 0 (control) and + 1.03734 x 10000 =",
-    "10373.4 at +10000 spell power: 11249.4..11313.4. Rank 806477 at level 60 (MaxLevel 20, BaseLevel 17): BasePoints",
-    "110 + int32(3 x 2.7) = 118, DieSides 14, so 119..132 at spell power 0 (control) and 10492.4..10505.4 at +10000.",
-    "The former 2.0 coefficient gives 20876..20940 and 20119..20132, outside every band."
+    "854 + int32(2 x 10.85) = 875, DieSides 65, so 876..940 at spell power 0 (control) and + 2.0 x 10000 = 20000 at",
+    "+10000 spell power: 20876..20940. Rank 806477 at level 60 (MaxLevel 20, BaseLevel 17): BasePoints 110 + int32(3 x",
+    "2.7) = 118, DieSides 14, so 119..132 at spell power 0 (control) and 20119..20132 at +10000. The former 1.03734",
+    "coefficient gives 11249..11314 and 10492..10506, outside every band."
   ],
   "timeout_ms": 60000,
   "location": {
@@ -79,8 +78,8 @@
     },
     {
       "action": "assert", "actor": "top_power", "metric": "spell_damage_total", "spell": 807372,
-      "target": "top_power_dummy", "min": 11249, "max": 11314,
-      "label": "DISCRIMINATING: rank 807372 adds 1.03734 x 10000 spell power, not 2.0 x"
+      "target": "top_power_dummy", "min": 20876, "max": 20941,
+      "label": "DISCRIMINATING: rank 807372 adds 2.0 x 10000 spell power, not 1.03734 x"
     },
     {
       "action": "assert", "actor": "first_plain", "metric": "spell_damage_count", "spell": 806477,
@@ -99,8 +98,8 @@
     },
     {
       "action": "assert", "actor": "first_power", "metric": "spell_damage_total", "spell": 806477,
-      "target": "first_power_dummy", "min": 10492, "max": 10506,
-      "label": "DISCRIMINATING: rank 806477 adds 1.03734 x 10000 spell power, not 2.0 x"
+      "target": "first_power_dummy", "min": 20119, "max": 20133,
+      "label": "DISCRIMINATING: rank 806477 adds 2.0 x 10000 spell power, not 1.03734 x"
     }
   ]
 }

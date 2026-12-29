@@ -102,7 +102,10 @@ namespace
                 // Keep the permanent spawn and ordinary instances untouched.
                 door->AllowSaveToDB(false);
                 if (door->GetGoState() != GO_STATE_ACTIVE)
-                    door->SetGoState(GO_STATE_ACTIVE);
+                {
+                    door->SetLootState(GO_READY);
+                    door->UseDoorOrButton();
+                }
 
                 LOG_INFO(
                     LOG_FILTER,

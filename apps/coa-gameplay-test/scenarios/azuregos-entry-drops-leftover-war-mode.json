@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "name": "Azuregos: taking PvE Mode away does not turn a character saved with both auras into a War Mode character",
+  "contract": [
+    "coa.conf.dist, CoA.RulesetLoginDefault: a character carrying the War Mode aura 1004119 next to PvE Mode 9931032",
+    "loses the War Mode aura at login, whatever that setting is. A character saved with both inside the map of",
+    "Azuregos is a PvE Mode character: the map takes PvE Mode away during the login, and War Mode must go with it",
+    "instead of being left as the only ruleset. After leaving, the character has PvE Mode back and no War Mode."
+  ],
+  "timeout_ms": 480000,
+  "location": {
+    "map": 1,
+    "x": 2600.0,
+    "y": -5990.0,
+    "z": 104.0
+  },
+  "players": [
+    {
+      "id": "legacy",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "partner",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "legacy",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "legacy",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "legacy",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "group",
+      "actor": "legacy",
+      "target": "partner",
+      "loot_method": 0,
+      "raid": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "label": "SETUP: the realm is at the release stage that opens Azuregos",
+      "command": "raidphase set 2",
+      "restore": "raidphase clear"
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "legacy",
+      "entry": 280139,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "legacy",
+      "entry": 280139
+    },
+    {
+      "action": "gossip_select",
+      "actor": "legacy",
+      "option": 0,
+      "label": "The PvE Mode character challenges Azuregos"
+    },
+    {
+      "action": "assert",
+      "label": "The PvE Mode character is in the boss map",
+      "actor": "legacy",
+      "metric": "map_id",
+      "equals": 881,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: entering removed PvE Mode",
+      "actor": "legacy",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: the character carries War Mode next to PvE Mode, as an older build saved it",
+      "actor": "legacy",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "legacy",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: PvE Mode is on before the logout",
+      "actor": "legacy",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and so is War Mode",
+      "actor": "legacy",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 1
+    },
+    {
+      "action": "relog",
+      "label": "The character logs out and in inside the boss map",
+      "actor": "legacy"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the character is still in the boss map",
+      "actor": "legacy",
+      "metric": "map_id",
+      "equals": 881,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "PvE Mode is off inside after the login",
+      "actor": "legacy",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: War Mode is not left behind",
+      "actor": "legacy",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 0
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "legacy",
+      "entry": 978072,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "legacy",
+      "entry": 978072
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the character back out",
+      "actor": "legacy",
+      "metric": "map_id",
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: PvE Mode is back after leaving",
+      "actor": "legacy",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The character gained no War Mode",
+      "actor": "legacy",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 0
+    },
+    {
+      "action": "console",
+      "label": "CLEANUP: the release stage returns to the configured one",
+      "command": "raidphase clear"
+    }
+  ]
+}

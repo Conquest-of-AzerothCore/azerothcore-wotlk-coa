@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "name": "Sun Cleric Piety: live SP coefficients, native Struck by the Sun, and equal Rapture AoE (#ADR0046)",
+  "contract": [
+    "Sun Cleric ADR 0046: verifies (1) Rapture 807372 deals equal non-decaying 2.0 SP damage across 4 nearby",
+    "targets (no 0.85^hitIndex decay); (2) Sunflare 502396 scales at 2.5/3.5 SP; (3) Dawnsear 554406 scales at 1.0",
+    "SP; (4) Struck by the Sun 300723 uses native aura 174 (+30% Intellect as Holy/Fire SP, 0 Nature SP)."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "aoe", "race": 1, "class": 27, "level": 60, "spell_hit_rating": 10000, "spell_power": 10000 },
+    { "id": "sf", "race": 1, "class": 27, "level": 60, "spell_hit_rating": 10000, "spell_power": 2000 },
+    { "id": "ds", "race": 1, "class": 27, "level": 60, "spell_hit_rating": 10000, "spell_power": 20000 },
+    { "id": "struck", "race": 1, "class": 27, "level": 60 }
+  ],
+  "creatures": [
+    { "id": "d1", "owner": "aoe", "entry": 36, "level": 60, "health": 5000000, "distance": 3, "stationary": true },
+    { "id": "d2", "owner": "aoe", "entry": 36, "level": 60, "health": 5000000, "distance": 4, "stationary": true },
+    { "id": "d3", "owner": "aoe", "entry": 36, "level": 60, "health": 5000000, "distance": 5, "stationary": true },
+    { "id": "d4", "owner": "aoe", "entry": 36, "level": 60, "health": 5000000, "distance": 6, "stationary": true },
+    { "id": "sf_d", "owner": "sf", "entry": 36, "level": 60, "health": 5000000, "distance": 15, "stationary": true },
+    { "id": "ds_d", "owner": "ds", "entry": 36, "level": 60, "health": 5000000, "distance": 24, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "learn", "actor": "aoe", "spell": 807372 },
+    { "action": "learn", "actor": "sf", "spell": 502396 },
+    { "action": "learn", "actor": "ds", "spell": 554406 },
+    { "action": "set_aura", "actor": "aoe", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "aoe", "spell": 984954, "stacks": 1 },
+    { "action": "set_aura", "actor": "sf", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "sf", "spell": 984954, "stacks": 1 },
+    { "action": "set_aura", "actor": "ds", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "ds", "spell": 984954, "stacks": 1 },
+    { "action": "cast", "actor": "aoe", "spell": 807372, "target": "d2" },
+    { "action": "cast", "actor": "sf", "spell": 502396, "target": "sf_d" },
+    { "action": "cast", "actor": "ds", "spell": 554406, "target": "ds_d" },
+    { "action": "assert", "label": "Rapture hits d1 without decay", "actor": "aoe", "metric": "spell_damage_total", "spell": 807372, "target": "d1", "min": 20876, "max": 20941, "within_ms": 5000 },
+    { "action": "assert", "label": "Rapture hits d2 without decay", "actor": "aoe", "metric": "spell_damage_total", "spell": 807372, "target": "d2", "min": 20876, "max": 20941 },
+    { "action": "assert", "label": "Rapture hits d3 without decay", "actor": "aoe", "metric": "spell_damage_total", "spell": 807372, "target": "d3", "min": 20876, "max": 20941 },
+    { "action": "assert", "label": "Rapture hits d4 without decay", "actor": "aoe", "metric": "spell_damage_total", "spell": 807372, "target": "d4", "min": 20876, "max": 20941 },
+    { "action": "assert", "label": "Sunflare scales at 2.5/3.5 SP", "actor": "sf", "metric": "spell_damage_total", "spell": 502396, "target": "sf_d", "min": 1982, "max": 2010, "within_ms": 5000 },
+    { "action": "assert", "label": "Dawnsear scales at 1.0 SP", "actor": "ds", "metric": "spell_damage_total", "spell": 554406, "target": "ds_d", "min": 20669, "max": 20748, "within_ms": 5000 },
+    { "action": "set_aura", "actor": "struck", "spell": 48100, "stacks": 1 },
+    { "action": "snapshot", "actor": "struck", "metric": "spell_power", "school": 1, "save_as": "holy_before" },
+    { "action": "snapshot", "actor": "struck", "metric": "spell_power", "school": 2, "save_as": "fire_before" },
+    { "action": "snapshot", "actor": "struck", "metric": "spell_power", "school": 3, "save_as": "nature_before" },
+    { "action": "learn", "actor": "struck", "spell": 300723 },
+    { "action": "assert", "label": "Struck by the Sun adds ~30% Int as Holy SP", "actor": "struck", "metric": "spell_power", "school": 1, "relative_to": "holy_before", "min": 49, "max": 51 },
+    { "action": "assert", "label": "Struck by the Sun adds ~30% Int as Fire SP", "actor": "struck", "metric": "spell_power", "school": 2, "relative_to": "fire_before", "min": 49, "max": 51 },
+    { "action": "assert", "label": "Control: Nature SP unchanged", "actor": "struck", "metric": "spell_power", "school": 3, "relative_to": "nature_before", "equals": 0 }
+  ]
+}

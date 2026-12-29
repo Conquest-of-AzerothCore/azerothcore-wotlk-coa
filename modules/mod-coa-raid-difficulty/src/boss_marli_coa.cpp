@@ -157,6 +157,11 @@ namespace
         DATA_EGG_DIED,
     };
 
+    enum EggActions
+    {
+        ACTION_SEAL_EGG = 1,
+    };
+
     enum Events
     {
         EVENT_THRASH = 1,
@@ -257,6 +262,7 @@ namespace
 
         void EnterEvadeMode(EvadeReason why) override
         {
+            StopEggs(false);
             EndDrainLifeSplash();
             EndHunt();
             ResetEncounter(me, why);
@@ -506,8 +512,9 @@ namespace
             {
                 if (egg->IsAlive())
                 {
-                    egg->InterruptNonMeleeSpells(false);
                     egg->RemoveAurasDueToSpell(SPELL_EVOLVE);
+                    if (egg->AI())
+                        egg->AI()->DoAction(ACTION_SEAL_EGG);
                 }
                 else if (restore && !egg->IsSummon())
                     egg->Respawn(true);
@@ -720,6 +727,16 @@ namespace
         }
 
         void AttackStart(Unit* /*who*/) override { }
+
+        void DoAction(int32 action) override
+        {
+            if (action != ACTION_SEAL_EGG)
+                return;
+            me->InterruptNonMeleeSpells(false);
+            Seal(true);
+            _marli.Clear();
+            _hatched = false;
+        }
 
         void SetGUID(ObjectGuid const& guid, int32 id) override
         {

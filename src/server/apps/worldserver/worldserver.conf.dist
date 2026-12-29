@@ -3215,6 +3215,17 @@ CreatureFamilyFleeAssistanceRadius = 30
 CreatureLeashRadius = 50
 
 #
+#    CreatureZoneLeash
+#        Description: Creatures reset when they leave the zone they were pulled in and are outside
+#                     CreatureLeashRadius, even while they are being attacked. Guards, escorts and
+#                     instances are not affected.
+#        Default:     1  - (Elites, rares and bosses)
+#                     0  - (Disabled)
+#                     2  - (All creatures)
+
+CreatureZoneLeash = 1
+
+#
 #    CreatureFamilyAssistanceRadius
 #        Description: Distance for creatures calling for assistance from other creatures without
 #                     moving.
@@ -4911,11 +4922,21 @@ RecruitAFriend.SharedAddressLinks = 2
 
 MaxRecruitAFriendBonusDistance = 100
 
+#    RecruitAFriend.XPBonus
+#        Description: Bonus experience in percent for linked group members, from kills, quests,
+#                     exploration and battlegrounds. It adds to experience auras and rested
+#                     experience instead of multiplying with them: 200 with a 50% aura is
+#                     3.5 times the base experience.
+#        Default:     200 - (Triple experience)
+#                     0   - (Disabled)
+
+RecruitAFriend.XPBonus = 200
+
 #    MaxRecruitAFriendXPDistance
 #        Description: Max distance between linked group members for the Recruit-A-Friend XP bonus.
-#        Default:     200
+#        Default:     300
 
-MaxRecruitAFriendXPDistance = 200
+MaxRecruitAFriendXPDistance = 300
 
 #
 ###################################################################################################

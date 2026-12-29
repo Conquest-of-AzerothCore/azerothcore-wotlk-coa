@@ -1918,6 +1918,8 @@ struct npc_coa_vaults_trash : public ScriptedAI
         if (Creature* phantasm = me->SummonCreature(NPC_PHANTASMAL_BOUND, me->GetPosition(), TEMPSUMMON_CORPSE_TIMED_DESPAWN, 60000))
             if (victim)
                 phantasm->AI()->AttackStart(victim);
+        if (me->HasTakenPlayerDamage())
+            me->LowerPlayerDamageReq(me->GetPlayerDamageReq());
         Unit::Kill(victim ? victim : me, me);
     }
 

@@ -1,0 +1,1451 @@
+{
+  "schema": 1,
+  "name": "A Bitter End",
+  "contract": "Leave and retry the procession. Check privacy, the halt and death, the priestess reaching Aerithel before speaking, and the pause after credit while the other five walk on. Check cleanup, hand-in and follow-up.",
+  "timeout_ms": 270000,
+  "location": {
+    "map": 1,
+    "x": 4790.58,
+    "y": -6827.34,
+    "z": 90.205,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 8,
+      "class": 1,
+      "level": 55
+    },
+    {
+      "id": "w",
+      "race": 2,
+      "class": 1,
+      "level": 55
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_phase",
+      "actor": "w",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85025
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 85025,
+      "choice": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Prior quest 85025 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85025
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85031 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85031
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85029
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 85029,
+      "choice": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Prior quest 85029 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85029
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85031 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85031
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85026 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85026
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85031 from 916188",
+      "quest": 85031,
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85031 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85031
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85031, objective 0 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4800,
+      "quest": 85031,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The departure starts",
+      "metric": "aura",
+      "equals": 1,
+      "within_ms": 2500,
+      "spell": 1844314
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4790.58,
+      "y": -6827.34,
+      "z": 90.205,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Caretaker 916288 has come to the gathering",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916288
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Caretaker 916283 has come to the gathering",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916283
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Caretaker 916282 has come to the gathering",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916282
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Caretaker 916281 has come to the gathering",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916281
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Caretaker 916277 has come to the gathering",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916277
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Caretaker 916287 has come to the gathering",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916287
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Caretaker 916280 has come to the gathering",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916280
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Caretaker 916291 has come to the gathering",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916291
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "nearby_creature_at_client",
+      "entry": 916288,
+      "label": "An earlier visitor sees no gathering",
+      "equals": 0,
+      "within_ms": 2900
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "nearby_creature_at_client",
+      "entry": 916187,
+      "label": "The greeter stays for an earlier visitor",
+      "equals": 1,
+      "within_ms": 2900
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 916288
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The expected conversation with 916288 is open",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85031, objective 0 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4800,
+      "quest": 85031,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85031, objective 1 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4800,
+      "quest": 85031,
+      "index": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The farewell is underway",
+      "metric": "aura",
+      "equals": 1,
+      "within_ms": 2500,
+      "spell": 1844311
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one personal 916288 joined the scene",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916288
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one personal 916283 joined the scene",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916283
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one personal 916282 joined the scene",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916282
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one personal 916281 joined the scene",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916281
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one personal 916277 joined the scene",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916277
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one personal 916287 joined the scene",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916287
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one personal 916280 joined the scene",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916280
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one personal 916291 joined the scene",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916291
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "quest_status",
+      "quest": 85031,
+      "label": "No quest grant to an earlier visitor",
+      "equals": 0,
+      "within_ms": 1400
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "owned_creature_count",
+      "entry": 916288,
+      "label": "No second farewell for a bystander",
+      "equals": 0,
+      "within_ms": 1400
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4813.0,
+      "y": -6827.49,
+      "z": 94.01,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "wait",
+      "ms": 30000
+    },
+    {
+      "action": "wait",
+      "ms": 46300
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The interrupted scene unlocks",
+      "metric": "aura",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 1844311
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85031 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85031
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85031, objective 1 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4800,
+      "quest": 85031,
+      "index": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4790.58,
+      "y": -6827.34,
+      "z": 90.205,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 916288
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The expected conversation with 916288 is open",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85031, objective 0 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4800,
+      "quest": 85031,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85031, objective 1 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4800,
+      "quest": 85031,
+      "index": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The farewell is underway",
+      "metric": "aura",
+      "equals": 1,
+      "within_ms": 2500,
+      "spell": 1844311
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one personal 916288 joined the scene",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916288
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one personal 916283 joined the scene",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916283
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one personal 916282 joined the scene",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916282
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one personal 916281 joined the scene",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916281
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one personal 916277 joined the scene",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916277
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one personal 916287 joined the scene",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916287
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one personal 916280 joined the scene",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916280
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one personal 916291 joined the scene",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916291
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "quest_status",
+      "quest": 85031,
+      "label": "No quest grant to an earlier visitor",
+      "equals": 0,
+      "within_ms": 1400
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "owned_creature_count",
+      "entry": 916288,
+      "label": "No second farewell for a bystander",
+      "equals": 0,
+      "within_ms": 1400
+    },
+    {
+      "action": "wait",
+      "ms": 7800
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aerithel waits during the farewell",
+      "metric": "nearby_creature_count",
+      "entry": 916288,
+      "within_ms": 600,
+      "min_home_distance": 3,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Theladrin waits during the farewell",
+      "metric": "nearby_creature_count",
+      "entry": 916283,
+      "within_ms": 600,
+      "min_home_distance": 3,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ir'lynn waits during the farewell",
+      "metric": "nearby_creature_count",
+      "entry": 916282,
+      "within_ms": 600,
+      "min_home_distance": 3,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Filaria waits during the farewell",
+      "metric": "nearby_creature_count",
+      "entry": 916281,
+      "within_ms": 600,
+      "min_home_distance": 3,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Dalenian waits during the farewell",
+      "metric": "nearby_creature_count",
+      "entry": 916277,
+      "within_ms": 600,
+      "min_home_distance": 3,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Leniara waits during the farewell",
+      "metric": "nearby_creature_count",
+      "entry": 916287,
+      "within_ms": 600,
+      "min_home_distance": 3,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Thiandris waits during the farewell",
+      "metric": "nearby_creature_count",
+      "entry": 916280,
+      "within_ms": 600,
+      "min_home_distance": 3,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Andriel waits during the farewell",
+      "metric": "nearby_creature_count",
+      "entry": 916291,
+      "within_ms": 600,
+      "min_home_distance": 3,
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4787.13,
+      "y": -6801.3,
+      "z": 90.32,
+      "o": 4.71
+    },
+    {
+      "action": "wait",
+      "ms": 8500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aerithel is walking through the gate",
+      "metric": "nearest_creature_distance",
+      "entry": 916288,
+      "within_ms": 600,
+      "min": 9.962,
+      "max": 16.562
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Theladrin is walking through the gate",
+      "metric": "nearest_creature_distance",
+      "entry": 916283,
+      "within_ms": 600,
+      "min": 9.96,
+      "max": 16.56
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ir'lynn is walking through the gate",
+      "metric": "nearest_creature_distance",
+      "entry": 916282,
+      "within_ms": 600,
+      "min": 12.314,
+      "max": 18.914
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Filaria is walking through the gate",
+      "metric": "nearest_creature_distance",
+      "entry": 916281,
+      "within_ms": 600,
+      "min": 12.38,
+      "max": 18.98
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Dalenian is walking through the gate",
+      "metric": "nearest_creature_distance",
+      "entry": 916277,
+      "within_ms": 600,
+      "min": 14.705,
+      "max": 21.305
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Leniara is walking through the gate",
+      "metric": "nearest_creature_distance",
+      "entry": 916287,
+      "within_ms": 600,
+      "min": 14.555,
+      "max": 21.155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Thiandris is walking through the gate",
+      "metric": "nearest_creature_distance",
+      "entry": 916280,
+      "within_ms": 600,
+      "min": 16.831,
+      "max": 23.431
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Andriel is walking through the gate",
+      "metric": "nearest_creature_distance",
+      "entry": 916291,
+      "within_ms": 600,
+      "min": 16.946,
+      "max": 23.546
+    },
+    {
+      "action": "wait",
+      "ms": 7400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aerithel stops beyond the lamps",
+      "metric": "nearest_creature_distance",
+      "entry": 916288,
+      "within_ms": 600,
+      "min": 1.131,
+      "max": 3.431
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Theladrin stops beyond the lamps",
+      "metric": "nearest_creature_distance",
+      "entry": 916283,
+      "within_ms": 600,
+      "min": 1.113,
+      "max": 3.413
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ir'lynn stops beyond the lamps",
+      "metric": "nearest_creature_distance",
+      "entry": 916282,
+      "within_ms": 600,
+      "min": 3.425,
+      "max": 5.725
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Filaria stops beyond the lamps",
+      "metric": "nearest_creature_distance",
+      "entry": 916281,
+      "within_ms": 600,
+      "min": 3.472,
+      "max": 5.772
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Dalenian stops beyond the lamps",
+      "metric": "nearest_creature_distance",
+      "entry": 916277,
+      "within_ms": 600,
+      "min": 5.797,
+      "max": 8.097
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Leniara stops beyond the lamps",
+      "metric": "nearest_creature_distance",
+      "entry": 916287,
+      "within_ms": 600,
+      "min": 5.618,
+      "max": 7.918
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Thiandris stops beyond the lamps",
+      "metric": "nearest_creature_distance",
+      "entry": 916280,
+      "within_ms": 600,
+      "min": 7.856,
+      "max": 10.156
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Andriel stops beyond the lamps",
+      "metric": "nearest_creature_distance",
+      "entry": 916291,
+      "within_ms": 600,
+      "min": 7.958,
+      "max": 10.258
+    },
+    {
+      "action": "wait",
+      "ms": 3450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aerithel holds position during the exchange",
+      "metric": "nearest_creature_distance",
+      "entry": 916288,
+      "within_ms": 600,
+      "min": 1.131,
+      "max": 3.431
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Theladrin holds position during the exchange",
+      "metric": "nearest_creature_distance",
+      "entry": 916283,
+      "within_ms": 600,
+      "min": 1.113,
+      "max": 3.413
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ir'lynn holds position during the exchange",
+      "metric": "nearest_creature_distance",
+      "entry": 916282,
+      "within_ms": 600,
+      "min": 3.425,
+      "max": 5.725
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Filaria holds position during the exchange",
+      "metric": "nearest_creature_distance",
+      "entry": 916281,
+      "within_ms": 600,
+      "min": 3.472,
+      "max": 5.772
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Dalenian holds position during the exchange",
+      "metric": "nearest_creature_distance",
+      "entry": 916277,
+      "within_ms": 600,
+      "min": 5.797,
+      "max": 8.097
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Leniara holds position during the exchange",
+      "metric": "nearest_creature_distance",
+      "entry": 916287,
+      "within_ms": 600,
+      "min": 5.618,
+      "max": 7.918
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Thiandris holds position during the exchange",
+      "metric": "nearest_creature_distance",
+      "entry": 916280,
+      "within_ms": 600,
+      "min": 7.856,
+      "max": 10.156
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Andriel holds position during the exchange",
+      "metric": "nearest_creature_distance",
+      "entry": 916291,
+      "within_ms": 600,
+      "min": 7.958,
+      "max": 10.258
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "She delivers her line alive",
+      "metric": "nearby_creature_count",
+      "entry": 916288,
+      "within_ms": 600,
+      "dead": true,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 4500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Only the private Aerithel has died beyond the arch",
+      "metric": "nearby_creature_count",
+      "entry": 916288,
+      "within_ms": 600,
+      "dead": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aerithel died after walking through the exit",
+      "metric": "nearby_creature_count",
+      "entry": 916288,
+      "within_ms": 600,
+      "dead": true,
+      "min_home_distance": 19,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The speaking Aerithel is no longer alive",
+      "metric": "owned_creature_count",
+      "entry": 916288,
+      "within_ms": 600,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "nearby_creature_at_client",
+      "entry": 916282,
+      "equals": 0,
+      "within_ms": 1500,
+      "label": "Earlier visitor cannot see the speaking priestess"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "quest": 85031,
+      "index": 1,
+      "equals": 0,
+      "within_ms": 1500,
+      "label": "Hearing that Aerithel died does not yet finish the departure"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ir'lynn reaches Aerithel before speaking to Theladrin",
+      "metric": "nearest_creature_distance",
+      "entry": 916282,
+      "within_ms": 600,
+      "min": 2.65,
+      "max": 4.5
+    },
+    {
+      "action": "wait",
+      "ms": 7000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Her body stays while the others gather around her",
+      "metric": "nearby_creature_count",
+      "entry": 916288,
+      "within_ms": 600,
+      "dead": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 1844311,
+      "equals": 1,
+      "within_ms": 1500,
+      "label": "Stay in the scene after the news of her death"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "owned_creature_count",
+      "entry": 916283,
+      "equals": 1,
+      "within_ms": 1400,
+      "label": "Personal actor 916283 remains through the last exchange"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "owned_creature_count",
+      "entry": 916282,
+      "equals": 1,
+      "within_ms": 1400,
+      "label": "Personal actor 916282 remains through the last exchange"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "owned_creature_count",
+      "entry": 916281,
+      "equals": 1,
+      "within_ms": 1400,
+      "label": "Personal actor 916281 remains through the last exchange"
+    },
+    {
+      "action": "wait",
+      "ms": 9200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Her body remains during the last line",
+      "metric": "nearby_creature_count",
+      "entry": 916288,
+      "within_ms": 600,
+      "dead": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85031 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85031
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85031, objective 1 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4800,
+      "quest": 85031,
+      "index": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Only the departing group and the last line release the caretakers",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 10000,
+      "quest": 85031,
+      "index": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85031 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85031
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The original gathering has disbanded",
+      "metric": "aura",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 1844314
+    },
+    {
+      "action": "wait",
+      "ms": 12000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 1844311,
+      "equals": 1,
+      "within_ms": 1500,
+      "label": "The farewell remains active twelve seconds after credit"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aerithel remains beside her mourners after credit",
+      "metric": "nearby_creature_count",
+      "entry": 916288,
+      "within_ms": 600,
+      "dead": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "owned_creature_count",
+      "entry": 916283,
+      "equals": 1,
+      "within_ms": 1400,
+      "label": "Theladrin remains with Aerithel after credit"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_at_client",
+      "entry": 916283,
+      "equals": 1,
+      "within_ms": 1500,
+      "label": "Theladrin is still visible to the owner"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "owned_creature_count",
+      "entry": 916282,
+      "equals": 1,
+      "within_ms": 1400,
+      "label": "Ir'lynn remains with Aerithel after credit"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_at_client",
+      "entry": 916282,
+      "equals": 1,
+      "within_ms": 1500,
+      "label": "Ir'lynn is still visible to the owner"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Filaria continues down the road beyond the mourners",
+      "metric": "nearest_creature_distance",
+      "entry": 916281,
+      "within_ms": 1100,
+      "min": 19,
+      "max": 43
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Dalenian continues down the road beyond the mourners",
+      "metric": "nearest_creature_distance",
+      "entry": 916277,
+      "within_ms": 1100,
+      "min": 19,
+      "max": 43
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Leniara continues down the road beyond the mourners",
+      "metric": "nearest_creature_distance",
+      "entry": 916287,
+      "within_ms": 1100,
+      "min": 19,
+      "max": 43
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Thiandris continues down the road beyond the mourners",
+      "metric": "nearest_creature_distance",
+      "entry": 916280,
+      "within_ms": 1100,
+      "min": 19,
+      "max": 43
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Andriel continues down the road beyond the mourners",
+      "metric": "nearest_creature_distance",
+      "entry": 916291,
+      "within_ms": 1100,
+      "min": 19,
+      "max": 43
+    },
+    {
+      "action": "wait",
+      "ms": 10500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The scene ends without leaving a phase behind",
+      "metric": "aura",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 1844311
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The temporary body disappears with the scene",
+      "metric": "nearby_creature_count",
+      "entry": 916288,
+      "dead": true,
+      "equals": 0,
+      "within_ms": 2100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Personal actor 916288 has gone",
+      "metric": "owned_creature_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 916288
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Personal actor 916283 has gone",
+      "metric": "owned_creature_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 916283
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Personal actor 916282 has gone",
+      "metric": "owned_creature_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 916282
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Personal actor 916281 has gone",
+      "metric": "owned_creature_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 916281
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Personal actor 916277 has gone",
+      "metric": "owned_creature_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 916277
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Personal actor 916287 has gone",
+      "metric": "owned_creature_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 916287
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Personal actor 916280 has gone",
+      "metric": "owned_creature_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 916280
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Personal actor 916291 has gone",
+      "metric": "owned_creature_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 916291
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4652.7,
+      "y": -7054.0,
+      "z": 104.022,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ir’lynn returns as high priestess",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916196
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aerithel no longer walks her vigil",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Theladrin stands by the altar",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916197
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Theladrin has not begun the vigil",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 916199
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85026 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85026
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 85031 in at 916196",
+      "quest": 85031,
+      "reward": 3,
+      "entry": 916196
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85031 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85031
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 500836",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 500836
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85026 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85026
+    }
+  ]
+}

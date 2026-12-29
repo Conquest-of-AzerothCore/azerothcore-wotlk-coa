@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "name": "The level requirement for Tallow's introduction",
+  "contract": "A level 31 Forsaken can take the older Arathi quest. Alestone Estate opens at 32.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": 7.78,
+    "y": -944.94,
+    "z": 63.29,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 5,
+      "class": 1,
+      "level": 31
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 676 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 676
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255110 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255110
+    },
+    {
+      "action": "set_level",
+      "actor": "p",
+      "value": 32
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255110 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255110
+    }
+  ]
+}

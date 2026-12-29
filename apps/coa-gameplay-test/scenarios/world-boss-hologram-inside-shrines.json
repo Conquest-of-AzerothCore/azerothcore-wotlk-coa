@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "name": "World bosses: every boss map has its hologram over the shrine inside",
+  "contract": [
+    "Each world boss shrine outside has a ghostly hologram of the boss (creature 978062 Setis, 978070 Azuregos,",
+    "978074 Kazzak, 978077 Soggoth, 978081 Kaldros, 978095 Snowgrave, 978090 Atal'zul) five yards above it. The",
+    "shrine inside the boss map (880 to 884, 889, 890) must carry the same hologram: standing at the shrine in each",
+    "map, the boss entry's creature is present within 60 yards. Setis, Kazzak and Kaldros had none inside."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": -4745.0,
+    "y": 2700.0,
+    "z": -152.7
+  },
+  "players": [
+    {
+      "id": "raider",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 880,
+      "x": -8098.0,
+      "y": 1668.0,
+      "z": 15.9
+    },
+    {
+      "action": "set_phase",
+      "actor": "raider",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the raider is in the map of Setis",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 880
+    },
+    {
+      "action": "assert",
+      "label": "The hologram of Setis stands over the shrine inside his map",
+      "actor": "raider",
+      "metric": "nearby_creature_count",
+      "entry": 978062,
+      "min": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 881,
+      "x": 2949.676,
+      "y": -4877.643,
+      "z": 249.2
+    },
+    {
+      "action": "set_phase",
+      "actor": "raider",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the raider is in the map of Azuregos",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 881
+    },
+    {
+      "action": "assert",
+      "label": "The hologram of Azuregos stands over the shrine inside his map",
+      "actor": "raider",
+      "metric": "nearby_creature_count",
+      "entry": 978070,
+      "min": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 882,
+      "x": -12564.0,
+      "y": -2377.0,
+      "z": 56.65
+    },
+    {
+      "action": "set_phase",
+      "actor": "raider",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the raider is in the map of Lord Kazzak",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 882
+    },
+    {
+      "action": "assert",
+      "label": "The hologram of Lord Kazzak stands over the shrine inside his map",
+      "actor": "raider",
+      "metric": "nearby_creature_count",
+      "entry": 978074,
+      "min": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 883,
+      "x": 4405.5,
+      "y": 264.3,
+      "z": 81.02
+    },
+    {
+      "action": "set_phase",
+      "actor": "raider",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the raider is in the map of The Will of Soggoth",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 883
+    },
+    {
+      "action": "assert",
+      "label": "The hologram of The Will of Soggoth stands over the shrine inside his map",
+      "actor": "raider",
+      "metric": "nearby_creature_count",
+      "entry": 978077,
+      "min": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 884,
+      "x": -4746.0,
+      "y": 2462.0,
+      "z": -79.41
+    },
+    {
+      "action": "set_phase",
+      "actor": "raider",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the raider is in the map of Kaldros Depthbreaker",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 884
+    },
+    {
+      "action": "assert",
+      "label": "The hologram of Kaldros Depthbreaker stands over the shrine inside his map",
+      "actor": "raider",
+      "metric": "nearby_creature_count",
+      "entry": 978081,
+      "min": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 889,
+      "x": 4746.1,
+      "y": -4929.99,
+      "z": 698.78
+    },
+    {
+      "action": "set_phase",
+      "actor": "raider",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the raider is in the map of Snowgrave",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 889
+    },
+    {
+      "action": "assert",
+      "label": "The hologram of Snowgrave stands over the shrine inside his map",
+      "actor": "raider",
+      "metric": "nearby_creature_count",
+      "entry": 978095,
+      "min": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 890,
+      "x": 3313.0,
+      "y": -4844.6,
+      "z": 171.29
+    },
+    {
+      "action": "set_phase",
+      "actor": "raider",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the raider is in the map of Atal'zul",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 890
+    },
+    {
+      "action": "assert",
+      "label": "The hologram of Atal'zul stands over the shrine inside his map",
+      "actor": "raider",
+      "metric": "nearby_creature_count",
+      "entry": 978090,
+      "min": 1
+    }
+  ]
+}

@@ -1,0 +1,555 @@
+{
+  "schema": 1,
+  "name": "Mythic dungeons: group hits are a health share, big hits arrive over three seconds",
+  "contract": [
+    "Wrath of Arugal and Galgann's keg explosion land in three ticks over three seconds.",
+    "Noxxion's Caustic Vapor deals 25% of the target's maximum health before resistance.",
+    "Call of the Grave takes 15% of maximum health.",
+    "Tsu'zee's Sinister Strike takes 15% of maximum health.",
+    "Antu'sul's Chain Lightning takes at most 50% of maximum health."
+  ],
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "arugal",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "keg",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "vapor",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "grave",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "strike",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "chain",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "arugal",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "arugal",
+      "map": 33,
+      "x": -84.99,
+      "y": 2151.01,
+      "z": 155.62,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic",
+      "actor": "arugal",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "arugal",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "summon",
+      "actor": "arugal",
+      "entry": 3886,
+      "as": "caster",
+      "distance": 4,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "actor": "caster",
+      "target": "arugal"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "target": "arugal",
+      "spell": 2102677,
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "actor": "arugal",
+      "label": "The debuff shows while the hit is arriving",
+      "metric": "aura",
+      "spell": 9985456,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "arugal",
+      "label": "Wrath of Arugal does not land at once",
+      "caster_entry": 3886,
+      "target": "arugal",
+      "spell": 2102677,
+      "metric": "spell_damage_count",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "arugal",
+      "label": "It lands in three parts",
+      "caster_entry": 3886,
+      "target": "arugal",
+      "spell": 2102677,
+      "metric": "spell_damage_count",
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "Wrath of Arugal: the parts are a second apart",
+      "metric": "event_interval_min_ms",
+      "stream": "spell_damage",
+      "actor": "arugal",
+      "caster": "caster",
+      "target": "arugal",
+      "spell": 2102677,
+      "min": 900
+    },
+    {
+      "action": "assert",
+      "label": "Wrath of Arugal: no gap is longer",
+      "metric": "event_interval_max_ms",
+      "stream": "spell_damage",
+      "actor": "arugal",
+      "caster": "caster",
+      "target": "arugal",
+      "spell": 2102677,
+      "max": 1100
+    },
+    {
+      "action": "assert",
+      "label": "Wrath of Arugal: the parts add up to the whole hit, 3000-4000 x0.5",
+      "metric": "spell_damage_with_resist_total",
+      "actor": "arugal",
+      "caster": "caster",
+      "target": "arugal",
+      "spell": 2102677,
+      "min": 1500,
+      "max": 2200
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "keg",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "keg",
+      "map": 70,
+      "x": -235.673,
+      "y": 309.639,
+      "z": -47.5976,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic",
+      "actor": "keg",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "keg",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "summon",
+      "actor": "keg",
+      "entry": 7291,
+      "as": "galgann",
+      "distance": 3
+    },
+    {
+      "action": "creature_attack",
+      "actor": "galgann",
+      "target": "keg"
+    },
+    {
+      "action": "assert",
+      "actor": "keg",
+      "label": "The keg explosion arrives in three parts",
+      "caster_entry": 7291,
+      "target": "keg",
+      "spell": 9985010,
+      "metric": "spell_damage_count",
+      "equals": 3,
+      "within_ms": 45000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "keg",
+      "label": "No single part carries the whole explosion",
+      "caster_entry": 7291,
+      "target": "keg",
+      "spell": 9985010,
+      "metric": "spell_damage_max",
+      "min": 1,
+      "max": 1500
+    },
+    {
+      "action": "assert",
+      "label": "The keg explosion: the parts are a second apart",
+      "metric": "event_interval_min_ms",
+      "stream": "spell_damage",
+      "actor": "keg",
+      "caster": "galgann",
+      "target": "keg",
+      "spell": 9985010,
+      "min": 900
+    },
+    {
+      "action": "assert",
+      "label": "The keg explosion: no gap is longer",
+      "metric": "event_interval_max_ms",
+      "stream": "spell_damage",
+      "actor": "keg",
+      "caster": "galgann",
+      "target": "keg",
+      "spell": 9985010,
+      "max": 1100
+    },
+    {
+      "action": "assert",
+      "label": "The keg explosion: the parts add up to the whole 3928",
+      "metric": "spell_damage_with_resist_total",
+      "actor": "keg",
+      "caster": "galgann",
+      "target": "keg",
+      "spell": 9985010,
+      "min": 3900,
+      "max": 4300
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "vapor",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "vapor",
+      "map": 349,
+      "x": 1019.69,
+      "y": -458.31,
+      "z": -43.43,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic",
+      "actor": "vapor",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "vapor",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "summon",
+      "actor": "vapor",
+      "entry": 13282,
+      "as": "noxxion",
+      "distance": 3
+    },
+    {
+      "action": "creature_attack",
+      "actor": "noxxion",
+      "target": "vapor"
+    },
+    {
+      "action": "assert",
+      "actor": "vapor",
+      "label": "Noxxion releases Caustic Vapor",
+      "caster_entry": 13282,
+      "target": "vapor",
+      "spell": 9985220,
+      "metric": "spell_damage_count",
+      "min": 1,
+      "within_ms": 45000
+    },
+    {
+      "action": "assert",
+      "actor": "vapor",
+      "label": "Caustic Vapor takes 25 percent of maximum health",
+      "caster_entry": 13282,
+      "target": "vapor",
+      "spell": 9985220,
+      "metric": "spell_damage_total",
+      "min": 18000,
+      "max": 25000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "grave",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "grave",
+      "map": 33,
+      "x": -84.99,
+      "y": 2151.01,
+      "z": 155.62,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic",
+      "actor": "grave",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "grave",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "summon",
+      "actor": "grave",
+      "entry": 8891,
+      "as": "spirit",
+      "distance": 4,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "actor": "spirit",
+      "target": "grave"
+    },
+    {
+      "action": "cast",
+      "actor": "spirit",
+      "target": "grave",
+      "spell": 387251,
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "actor": "grave",
+      "label": "Call of the Grave takes its share",
+      "caster_entry": 8891,
+      "target": "grave",
+      "spell": 387251,
+      "metric": "spell_damage_total",
+      "min": 10000,
+      "max": 15000,
+      "within_ms": 70000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "strike",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "strike",
+      "map": 429,
+      "x": 356.795,
+      "y": 258.306,
+      "z": 11.6538,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic",
+      "actor": "strike",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "strike",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "summon",
+      "actor": "strike",
+      "entry": 11467,
+      "as": "tsuzee",
+      "distance": 3
+    },
+    {
+      "action": "creature_attack",
+      "actor": "tsuzee",
+      "target": "strike"
+    },
+    {
+      "action": "assert",
+      "actor": "strike",
+      "label": "Sinister Strike takes its share",
+      "caster_entry": 11467,
+      "target": "strike",
+      "spell": 2100169,
+      "metric": "spell_damage_max",
+      "min": 10000,
+      "max": 16000,
+      "within_ms": 45000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "chain",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "chain",
+      "map": 209,
+      "x": 1213.52,
+      "y": 841.59,
+      "z": 8.93,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic",
+      "actor": "chain",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "chain",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "summon",
+      "actor": "chain",
+      "entry": 8127,
+      "as": "antusul",
+      "distance": 3
+    },
+    {
+      "action": "creature_attack",
+      "actor": "antusul",
+      "target": "chain"
+    },
+    {
+      "action": "assert",
+      "actor": "chain",
+      "label": "Chain Lightning takes at most half the maximum health",
+      "caster_entry": 8127,
+      "target": "chain",
+      "spell": 2100080,
+      "metric": "spell_damage_max",
+      "min": 30000,
+      "max": 50000,
+      "within_ms": 45000
+    }
+  ]
+}

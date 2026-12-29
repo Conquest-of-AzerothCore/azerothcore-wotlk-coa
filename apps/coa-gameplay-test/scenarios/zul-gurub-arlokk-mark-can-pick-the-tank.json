@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: High Priestess Arlokk can put Mark of Arlokk on her tank",
+  "contract": [
+    "The round-17 tester: \"Tank should be eligible for Mark of Arlokk\". The tooltip of Mark of Arlokk (2118310)",
+    "curses the target and jumps to another nearby enemy, with no exception for the tank. Ten seconds into the",
+    "fight Arlokk (14515) marks a player, who then carries 2118311. Here the hero is alone and tanks her, so the",
+    "tank is the only player she can mark: a pick that skips the top of her threat list finds nobody."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer finish",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 14515,
+      "as": "arlokk",
+      "distance": 4
+    },
+    {
+      "action": "attack",
+      "label": "Pull Arlokk before she walks back to her temple",
+      "actor": "hero",
+      "target": "arlokk"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Arlokk fights",
+      "actor": "arlokk",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero tanks her",
+      "actor": "arlokk",
+      "metric": "victim",
+      "target": "hero",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the tank carries Mark of Arlokk after her first mark at 10 s",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 2118311,
+      "equals": 1,
+      "within_ms": 15000
+    }
+  ]
+}

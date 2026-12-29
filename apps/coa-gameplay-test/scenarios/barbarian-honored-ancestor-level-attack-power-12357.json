@@ -1,14 +1,12 @@
 {
   "schema": 1,
-  "name": "The Honored Ancestor keeps the creature attack power of its level (#12357)",
+  "name": "The Honored Ancestor scales with its level and the owner's Agility and attack power (#12357)",
   "contract": [
-    "#7753 gave the Honored Ancestor 51265 (Ancestor's Call 804834), the Spectral Warden 100481 and the Spectral Scythe 250305 the",
-    "creature base damage and attack power of their level through PLAYERHOOK_ON_AFTER_GUARDIAN_INIT_STATS_FOR_LEVEL. The hook's",
-    "UpdateAllStats then ran Guardian::UpdateAttackPowerAndDamage, which replaced the attack power base with 2 x Strength - 20:",
-    "24 for the guardian fallback Strength of 22 at every level. creature_classlevelstats class 1 gives damage_base 5.4601 and",
-    "attackpower 42 at level 12, 33.9625 and 252 at level 60; Guardian::UpdateDamagePhysical adds attack power / 14 x 2.0 s",
-    "(BaseAttackTime 2000) to the weapon minimum. The level-12 Blood Elf of the report and a level-60 Draenei check both levels.",
-    "This does not add any scaling with the owner's Agility or attack power: no source states its size."
+    "#7753 gave the Honored Ancestor 51265 (Ancestor's Call 804834) the creature base damage and attack power of its level",
+    "through PLAYERHOOK_ON_AFTER_GUARDIAN_INIT_STATS_FOR_LEVEL. Barbarian ADR 0028 adds owner Agility and melee attack power",
+    "inheritance (total AP = level_AP + owner_AP + owner_Agility) and periodic sync every 500 ms so buffs update the",
+    "Ancestor. Adding QA Test +1000 Melee and Ranged AP (10031) raises minimum weapon damage by 1000 / 14 x 2.0 = 142.86.",
+    "Adding +200 Agility (8115) raises owner_AP + owner_Agility by 400, raising minimum weapon damage by 400 / 14 x 2.0 = 57.14."
   ],
   "timeout_ms": 60000,
   "players": [
@@ -63,12 +61,41 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: level 12 minimum weapon damage is 5.46 + 42 / 14 x 2 = 11.46, not 8.89 from 24 attack power",
+      "label": "DISCRIMINATING: level 12 minimum weapon damage matches scaled 28..33 (vs unscaled 11.46)",
       "actor": "low",
       "metric": "owned_creature_weapon_damage_min",
       "entry": 51265,
-      "min": 11.0,
-      "max": 12.0
+      "min": 28.0,
+      "max": 33.0
+    },
+    {
+      "action": "snapshot",
+      "actor": "low",
+      "metric": "owned_creature_weapon_damage_min",
+      "entry": 51265,
+      "save_as": "low_before_ap"
+    },
+    {
+      "action": "set_aura",
+      "label": "Add +1000 Melee AP to level 12 Barbarian",
+      "actor": "low",
+      "spell": 10031,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the 500 ms Ancestor sync propagate",
+      "ms": 800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: +1000 owner AP raises level 12 Ancestor weapon min by 1000 / 14 x 2 = 142.86",
+      "actor": "low",
+      "metric": "owned_creature_weapon_damage_min",
+      "entry": 51265,
+      "relative_to": "low_before_ap",
+      "min": 141.0,
+      "max": 144.0
     },
     {
       "action": "specialization",
@@ -102,12 +129,82 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: level 60 minimum weapon damage is 33.96 + 252 / 14 x 2 = 69.96, not 37.39 from 24 attack power",
+      "label": "DISCRIMINATING: level 60 minimum weapon damage matches scaled 140..145 (vs unscaled 69.96)",
       "actor": "high",
       "metric": "owned_creature_weapon_damage_min",
       "entry": 51265,
-      "min": 69.0,
-      "max": 71.0
+      "min": 140.0,
+      "max": 145.0
+    },
+    {
+      "action": "snapshot",
+      "actor": "high",
+      "metric": "owned_creature_weapon_damage_min",
+      "entry": 51265,
+      "save_as": "high_before_agi"
+    },
+    {
+      "action": "set_aura",
+      "label": "Add +200 Agility to level 60 Barbarian",
+      "actor": "high",
+      "spell": 8115,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 200
+    },
+    {
+      "action": "wait",
+      "label": "Let the 500 ms Ancestor sync propagate",
+      "ms": 800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: +200 owner Agility adds 200 AP + 200 Agility -> 400 / 14 x 2 = 57.14 weapon min",
+      "actor": "high",
+      "metric": "owned_creature_weapon_damage_min",
+      "entry": 51265,
+      "relative_to": "high_before_agi",
+      "min": 55.0,
+      "max": 59.0
+    },
+    {
+      "action": "set_aura",
+      "actor": "high",
+      "spell": 8115,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "snapshot",
+      "actor": "high",
+      "metric": "owned_creature_weapon_damage_min",
+      "entry": 51265,
+      "save_as": "high_before_ap"
+    },
+    {
+      "action": "set_aura",
+      "label": "Add +1000 Melee AP to level 60 Barbarian",
+      "actor": "high",
+      "spell": 10031,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the 500 ms Ancestor sync propagate",
+      "ms": 800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: +1000 owner AP raises level 60 Ancestor weapon min by 1000 / 14 x 2 = 142.86",
+      "actor": "high",
+      "metric": "owned_creature_weapon_damage_min",
+      "entry": 51265,
+      "relative_to": "high_before_ap",
+      "min": 141.0,
+      "max": 144.0
     }
   ]
 }

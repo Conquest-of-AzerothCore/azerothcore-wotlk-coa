@@ -850,7 +850,8 @@ void Player::RewardQuest(Quest const* quest, uint32 reward, Object* questGiver, 
     else
     {
         sScriptMgr->OnPlayerGiveXP(this, XP, nullptr, isLFGReward ? PlayerXPSource::XPSOURCE_QUEST_DF : PlayerXPSource::XPSOURCE_QUEST);
-        GiveXP(XP, nullptr, 1.0f, isLFGReward);
+        GiveXP(XP, nullptr, 1.0f, isLFGReward,
+            isLFGReward ? PlayerXPSource::XPSOURCE_QUEST_DF : PlayerXPSource::XPSOURCE_QUEST);
     }
 
     // Give player extra money if GetRewOrReqMoney > 0 and get ReqMoney if negative
@@ -1496,8 +1497,16 @@ bool Player::GiveQuestSourceItem(Quest const* quest)
         if (count <= 0)
             count = 1;
 
+        uint32 noSpaceForCount = 0;
         ItemPosCountVec dest;
-        InventoryResult msg = CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, srcitem, count);
+        InventoryResult msg = CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, srcitem, count, &noSpaceForCount);
+        if (msg == EQUIP_ERR_CANT_CARRY_MORE_OF_THIS && noSpaceForCount < count && !dest.empty())
+        {
+            // player holds part of the source items, give only the missing ones
+            count -= noSpaceForCount;
+            msg = EQUIP_ERR_OK;
+        }
+
         if (msg == EQUIP_ERR_OK)
         {
             Item* item = StoreNewItem(dest, srcitem, true);
@@ -1564,13 +1573,9 @@ uint32 Player::CalculateQuestRewardXP(Quest const* quest)
 
     // handle SPELL_AURA_MOD_XP_QUEST_PCT auras; a NO_BONUS_EXPERIENCE challenge drops
     // the positive bonuses but keeps penalties.
-    bool const recruitAFriend = GetsRecruitAFriendBonus(true);
     bool const noBonusExperience = sScriptMgr->OnPlayerHasNoBonusExperience(this);
-    xp *= GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_QUEST_PCT, [recruitAFriend, noBonusExperience](AuraEffect const* effect)
+    xp *= GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_QUEST_PCT, [noBonusExperience](AuraEffect const* effect)
     {
-        // CoA's party Aura of Experience explicitly excludes the recruit-a-friend bonus.
-        if (effect->GetId() == 818059 && recruitAFriend)
-            return false;
         return !noBonusExperience || effect->GetAmount() <= 0;
     });
 
@@ -2336,6 +2341,7 @@ void Player::KilledMonsterCredit(uint32 entry, ObjectGuid guid)
 
     StartTimedAchievement(ACHIEVEMENT_TIMED_TYPE_CREATURE, real_entry);   // MUST BE CALLED FIRST
     UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_KILL_CREATURE, real_entry, addkillcount, guid ? GetMap()->GetCreature(guid) : nullptr);
+    sScriptMgr->OnPlayerCreatureCredit(this, real_entry, guid ? GetMap()->GetCreature(guid) : nullptr);
 
     for (uint8 i = 0; i < MAX_QUEST_LOG_SIZE; ++i)
     {

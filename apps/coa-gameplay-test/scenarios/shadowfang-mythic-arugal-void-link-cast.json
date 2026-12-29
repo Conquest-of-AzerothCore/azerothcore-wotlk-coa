@@ -1,0 +1,374 @@
+{
+ "schema": 1,
+ "name": "Shadowfang Keep (Mythic): Arugal's Void Link is a 3 second cast",
+ "contract": [
+  "Void Link used to land after one second under the hidden passive Unstable Void (283684), too fast to react to.",
+  "It is now its own spell, 9985462, with a 3 second cast that a kick does not stop.",
+  "New casts of his own wait from 30 seconds on until the link has landed, so his next Wrath does not replace the cast bar.",
+  "Two players, because his Curse charms a lone one and ends the fight. The link picks either of them.",
+  "The Curse resets the raised health of the player it takes, so the health is raised again once it has run out.",
+  "The mage has enough hit rating that Wind Shear cannot miss, and it is cast as the link's cast starts, so its time stands for the start of the cast.",
+  "Needs CoA.Mythic.ExtraAbilities.Enable = 1 (environment AC_CO_A_MYTHIC_EXTRA_ABILITIES_ENABLE=1)."
+ ],
+ "timeout_ms": 180000,
+ "location": {
+  "map": 0,
+  "x": -8914.0,
+  "y": -133.0,
+  "z": 80.6
+ },
+ "players": [
+  {
+   "id": "tank",
+   "race": 1,
+   "class": 1,
+   "level": 60,
+   "allow_regeneration": false
+  },
+  {
+   "id": "mage",
+   "race": 1,
+   "class": 8,
+   "level": 60,
+   "allow_regeneration": false,
+   "spell_hit_rating": 10000
+  }
+ ],
+ "steps": [
+  {
+   "action": "wait",
+   "ms": 1000
+  },
+  {
+   "action": "set_health",
+   "actor": "tank",
+   "value": 5000000,
+   "maximum": 5000000
+  },
+  {
+   "action": "set_health",
+   "actor": "mage",
+   "value": 5000000,
+   "maximum": 5000000
+  },
+  {
+   "action": "group",
+   "actor": "tank",
+   "target": "mage"
+  },
+  {
+   "action": "ascension_dungeon_difficulty_packet",
+   "actor": "tank",
+   "value": 2
+  },
+  {
+   "action": "wait",
+   "ms": 500
+  },
+  {
+   "action": "set_phase",
+   "actor": "tank",
+   "value": 1
+  },
+  {
+   "action": "set_phase",
+   "actor": "mage",
+   "value": 1
+  },
+  {
+   "action": "teleport",
+   "actor": "tank",
+   "map": 33,
+   "x": -80.0,
+   "y": 2152.4,
+   "z": 155.8,
+   "ignore_access": true
+  },
+  {
+   "action": "teleport",
+   "actor": "mage",
+   "map": 33,
+   "x": -80.0,
+   "y": 2152.4,
+   "z": 155.8,
+   "ignore_access": true
+  },
+  {
+   "action": "wait",
+   "ms": 1500
+  },
+  {
+   "action": "set_phase",
+   "actor": "tank",
+   "value": 1
+  },
+  {
+   "action": "set_phase",
+   "actor": "mage",
+   "value": 1
+  },
+  {
+   "action": "assert",
+   "label": "CONTROL: tank is in the Mythic dungeon",
+   "actor": "tank",
+   "metric": "map_difficulty",
+   "equals": 2,
+   "within_ms": 15000
+  },
+  {
+   "action": "assert",
+   "label": "CONTROL: mage is in the Mythic dungeon",
+   "actor": "mage",
+   "metric": "map_difficulty",
+   "equals": 2,
+   "within_ms": 15000
+  },
+  {
+   "action": "learn",
+   "actor": "mage",
+   "spell": 57994
+  },
+  {
+   "action": "bind_nearby",
+   "actor": "tank",
+   "entry": 4275,
+   "as": "arugal",
+   "radius": 40
+  },
+  {
+   "action": "encounter_start",
+   "actor": "tank",
+   "boss_entry": 4275,
+   "radius": 40
+  },
+  {
+   "action": "creature_attack",
+   "actor": "arugal",
+   "target": "tank"
+  },
+  {
+   "action": "assert",
+   "label": "CONTROL: Arugal fights the tank",
+   "actor": "arugal",
+   "metric": "victim",
+   "target": "tank",
+   "equals": 1,
+   "within_ms": 5000
+  },
+  {
+   "action": "wait",
+   "label": "Let his first Curse run out",
+   "ms": 24000
+  },
+  {
+   "action": "set_health",
+   "actor": "tank",
+   "value": 100000000,
+   "maximum": 100000000
+  },
+  {
+   "action": "set_health",
+   "actor": "mage",
+   "value": 100000000,
+   "maximum": 100000000
+  },
+  {
+   "action": "assert",
+   "label": "SETUP: the Void Link cast starts on a player",
+   "actor": "tank",
+   "metric": "spell_start_unit_target",
+   "spell": 9985462,
+   "equals": 1,
+   "within_ms": 20000
+  },
+  {
+   "action": "relocate_to_creature",
+   "label": "The mage follows Arugal after his Shadow Port",
+   "actor": "mage",
+   "entry": 4275,
+   "radius": 60
+  },
+  {
+   "action": "cast",
+   "actor": "mage",
+   "spell": 57994,
+   "target": "arugal"
+  },
+  {
+   "action": "assert",
+   "label": "SETUP: Wind Shear went off",
+   "actor": "mage",
+   "metric": "spell_cast_count",
+   "spell": 57994,
+   "min": 1,
+   "within_ms": 300
+  },
+  {
+   "action": "snapshot",
+   "actor": "tank",
+   "metric": "timeline_first_ms",
+   "event": "cast",
+   "spell": 57994,
+   "save_as": "kick_at"
+  },
+  {
+   "action": "snapshot",
+   "actor": "tank",
+   "metric": "timeline_count",
+   "event": "cast",
+   "source_entry": 4275,
+   "save_as": "arugal_casts"
+  },
+  {
+   "action": "wait",
+   "ms": 1900
+  },
+  {
+   "action": "assert",
+   "label": "DISCRIMINATING: Arugal casts nothing of his own meanwhile",
+   "actor": "arugal",
+   "metric": "casting",
+   "equals": 0
+  },
+  {
+   "action": "assert",
+   "label": "DISCRIMINATING: tank is not linked after two seconds",
+   "actor": "tank",
+   "metric": "aura",
+   "spell": 9985462,
+   "equals": 0
+  },
+  {
+   "action": "assert",
+   "label": "DISCRIMINATING: mage is not linked after two seconds",
+   "actor": "mage",
+   "metric": "aura",
+   "spell": 9985462,
+   "equals": 0
+  },
+  {
+   "action": "wait",
+   "ms": 600
+  },
+  {
+   "action": "assert",
+   "label": "DISCRIMINATING: Arugal still casts nothing of his own shortly before the link",
+   "actor": "arugal",
+   "metric": "casting",
+   "equals": 0
+  },
+  {
+   "action": "assert",
+   "label": "The link lands after three seconds despite the kick",
+   "actor": "tank",
+   "metric": "timeline_count",
+   "event": "aura_applied",
+   "source_entry": 4275,
+   "spell": 9985462,
+   "target_actors": [
+    "tank",
+    "mage"
+   ],
+   "equals": 1,
+   "within_ms": 1500
+  },
+  {
+   "action": "assert",
+   "label": "The link lands three seconds after its cast started",
+   "actor": "tank",
+   "metric": "timeline_first_ms",
+   "event": "aura_applied",
+   "source_entry": 4275,
+   "spell": 9985462,
+   "min": 2850,
+   "max": 3150,
+   "relative_to": "kick_at"
+  },
+  {
+   "action": "assert",
+   "label": "Arugal finished no cast of his own in those three seconds",
+   "actor": "tank",
+   "metric": "timeline_count",
+   "event": "cast",
+   "source_entry": 4275,
+   "equals": 0,
+   "relative_to": "arugal_casts"
+  },
+  {
+   "action": "snapshot",
+   "actor": "tank",
+   "metric": "timeline_first_ms",
+   "event": "aura_applied",
+   "source_entry": 4275,
+   "spell": 9985462,
+   "save_as": "linked_at"
+  },
+  {
+   "action": "snapshot",
+   "actor": "tank",
+   "caster": "arugal",
+   "metric": "spell_go_count",
+   "spell": 2102677,
+   "save_as": "wraths_at_link"
+  },
+  {
+   "action": "assert",
+   "label": "The old spell is not on tank",
+   "actor": "tank",
+   "metric": "aura",
+   "spell": 283684,
+   "equals": 0
+  },
+  {
+   "action": "assert",
+   "label": "The old spell is not on mage",
+   "actor": "mage",
+   "metric": "aura",
+   "spell": 283684,
+   "equals": 0
+  },
+  {
+   "action": "wait",
+   "ms": 5500
+  },
+  {
+   "action": "assert",
+   "label": "tank is free again after five seconds",
+   "actor": "tank",
+   "metric": "aura",
+   "spell": 9985462,
+   "equals": 0
+  },
+  {
+   "action": "assert",
+   "label": "mage is free again after five seconds",
+   "actor": "mage",
+   "metric": "aura",
+   "spell": 9985462,
+   "equals": 0
+  },
+  {
+   "action": "assert",
+   "label": "The link held for five seconds",
+   "actor": "tank",
+   "metric": "timeline_first_ms",
+   "event": "aura_removed",
+   "source_entry": 4275,
+   "spell": 9985462,
+   "min": 4850,
+   "max": 5150,
+   "relative_to": "linked_at"
+  },
+  {
+   "action": "assert",
+   "label": "CONTROL: Arugal goes back to his Wrath",
+   "actor": "tank",
+   "metric": "spell_go_count",
+   "caster": "arugal",
+   "spell": 2102677,
+   "min": 1,
+   "within_ms": 15000,
+   "relative_to": "wraths_at_link"
+  }
+ ]
+}

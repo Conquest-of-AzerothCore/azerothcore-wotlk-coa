@@ -17,7 +17,7 @@ numbers ([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder
 | [0008](0008-eye-of-kimbul-mark-removes-and-refuses-stealth-and-invisibility.md) | The Eye of Kimbul mark removes and refuses stealth and invisibility | accepted |
 | [0009](0009-tiki-splash-joins-the-target-a-ally-list.md) | Tiki Splash joins the target A ally list of dynamic object auras | accepted (contributor decision 2026-11-22); engine file `SpellAuras.cpp`, gated on Witch Doctor ids |
 | [0010](0010-soul-marionette-stuns-an-enemy-once.md) | Soul Marionette: an enemy already stunned takes the other explosions' damage only | accepted |
-| [0011](0011-effigy-concoction-and-godslayer-read-their-spells-radii.md) | Cursed Effigy, Unstable Concoction and Godslayer read their spells' radii | accepted |
+| [0011](0011-effigy-concoction-and-godslayer-read-their-spells-radii.md) | Cursed Effigy, Unstable Concoction and Godslayer read their spells' radii | accepted, Godslayer amended by 0036 |
 | [0012](0012-shadow-effigy-slows-every-enemy-in-its-field.md) | Shadow Effigy slows every enemy in its field radius | accepted |
 | [0013](0013-beast-blood-is-cast-by-each-grouped-member-on-itself.md) | Beast Blood is cast by each grouped member on itself | accepted |
 | [0014](0014-growing-malice-grows-the-hex-through-aura-271-alone.md) | Growing Malice grows the Hex through aura 271 alone | accepted |
@@ -42,3 +42,5 @@ numbers ([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder
 | [0033](0033-mojo-beam-drain-does-not-scale-with-branches.md) | Mojo Beam's drain does not scale with its branches | accepted, needs further investigation |
 | [0034](0034-mojo-beam-grows-one-branch-per-tick.md) | Mojo Beam grows one branch per tick, with no cap of 8 | accepted |
 | [0035](0035-malefic-arrow-keeps-one-rank-per-malefic-wrath-rank.md) | Malefic Arrow keeps one rank per Malefic Wrath rank | accepted |
+| [0036](0036-godslayer-hits-afflicted-target-only.md) | Godslayer hits the afflicted Spirit Glaive target only | accepted; owner ruling 2026-12-18, amends 0011 (Godslayer) |
+| [0037](0037-shadowhunting-live-parity.md) | Shadowhunting Witch Doctor live-parity fixes | accepted; owner ruling 2026-12-19 |

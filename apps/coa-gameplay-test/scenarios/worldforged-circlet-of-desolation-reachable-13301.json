@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "Circlet of Desolation pickup is reachable (#13301)",
-  "contract": "#13301 reported the Worldforged Circlet of Desolation pickup (entry 254270, guid 6941569). At -422.8, 1121.6, 94.238 on map 1 it sat 1.79 yd under the floor. Expected: the pickup stands at -422.8, 1121.6, 96.028, rests on the ground, is not under water and opens with loot.",
+  "contract": "#13301 reported the Worldforged Circlet of Desolation pickup (entry 254270, guid 6941569). At -422.8, 1121.6, 94.238 on map 1 it sat 1.79 yd under the floor. The Desolace Worldforged batch placed it at -422.8, 1122.217, 96.108. Expected: the pickup stands there, rests on the ground, is not under water and opens with loot.",
   "timeout_ms": 60000,
   "location": {
     "map": 1,
     "x": -421.8,
-    "y": 1121.6,
-    "z": 96.528,
+    "y": 1122.217,
+    "z": 96.608,
     "o": 0
   },
   "players": [
@@ -42,8 +42,8 @@
       "label": "DISCRIMINATING: the pickup stands at its corrected spot",
       "metric": "spawn_distance",
       "x": -422.8,
-      "y": 1121.6,
-      "z": 96.028,
+      "y": 1122.217,
+      "z": 96.108,
       "max": 0.3,
       "guid": 6941569,
       "spawn_type": "gameobject"

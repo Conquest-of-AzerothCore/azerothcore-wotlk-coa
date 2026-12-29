@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "name": "Eikta and Mishu",
+  "contract": "Start with the hunt locked to the correct order. Supply the six random quest drops as a fixture, then use the actual sleeping bear's feeding option to complete A Sleeping Bear.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 2437.96,
+    "y": -816.674,
+    "z": 134.973,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 33
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255059 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255059
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255058 from 255341",
+      "quest": 255058,
+      "entry": 255341
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255058 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255058
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 355104,
+      "count": 6
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255058 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255058
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255058 in at 255341",
+      "quest": 255058,
+      "reward": 0,
+      "entry": 255341
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255058 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255058
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355104",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355104
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255059 from 255341",
+      "quest": 255059,
+      "entry": 255341
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255059 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255059
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 2391.33,
+      "y": -876.639,
+      "z": 149.214,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 255340
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255059 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255059
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 2437.96,
+      "y": -816.674,
+      "z": 134.973,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255059 in at 255341",
+      "quest": 255059,
+      "reward": 0,
+      "entry": 255341
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255059 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255059
+    }
+  ]
+}

@@ -1,12 +1,15 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionReaperDeathwind.h"
+#include "AscensionClientSpellPatches.h"
+#include "DBCStores.h"
 #include "SpellInfo.h"
 #include <array>
 
 namespace
 {
 constexpr uint32 REAPER_SPELL_FAMILY = 36;
+constexpr uint32 SPELL_DURATION_12_SECONDS = 29;
 
 struct DeathwindRank
 {
@@ -27,17 +30,28 @@ constexpr std::array<DeathwindRank, 7> DEATHWIND_RANKS =
 }};
 }
 
-void ApplyAscensionReaperDeathwindContracts(SpellInfo* spellInfo)
+bool IsAscensionReaperDeathwind(SpellInfo const* spellInfo)
 {
     if (!spellInfo || spellInfo->SpellFamilyName != REAPER_SPELL_FAMILY ||
         spellInfo->SpellFamilyFlags != flag96(0, 536870912, 0))
-        return;
+        return false;
 
     SpellEffectInfo const& leech = spellInfo->Effects[EFFECT_0];
-    if (leech.Effect != SPELL_EFFECT_PERSISTENT_AREA_AURA || leech.ApplyAuraName != SPELL_AURA_PERIODIC_LEECH ||
-        leech.Amplitude != 2000 || leech.TargetA.GetTarget() != TARGET_UNIT_DEST_AREA_ENEMY ||
-        leech.TargetB.GetTarget() || leech.RealPointsPerLevel || leech.TriggerSpell)
+    return leech.Effect == SPELL_EFFECT_PERSISTENT_AREA_AURA && leech.ApplyAuraName == SPELL_AURA_PERIODIC_LEECH &&
+        leech.Amplitude == 2000 && leech.TargetA.GetTarget() == TARGET_UNIT_DEST_AREA_ENEMY &&
+        !leech.TargetB.GetTarget() && !leech.RealPointsPerLevel && !leech.TriggerSpell;
+}
+
+void ApplyAscensionReaperDeathwindContracts(SpellInfo* spellInfo)
+{
+    if (!IsAscensionReaperDeathwind(spellInfo))
         return;
+
+    if (SpellDurationEntry const* duration = sSpellDurationStore.LookupEntry(SPELL_DURATION_12_SECONDS))
+    {
+        spellInfo->DurationEntry = duration;
+        Ascension::ClientSpellPatches::Instance().Register(spellInfo->Id);
+    }
 
     for (DeathwindRank const& rank : DEATHWIND_RANKS)
     {

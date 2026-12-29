@@ -3,8 +3,8 @@
   "name": "Barbarian: Ale of The God-King attributes God-King's Might to Honored Ancestor",
   "contract": [
     "Ale of The God-King 573064 (rank 4 of 805780) enchants the summoned Honored Ancestor 51265 and triggers",
-    "God-King's Might 805785 on the Ancestor's melee hits for base (573065 CalcValue 25..27) + floor(0.2 *",
-    "Barbarian AP) Frost damage; Spell::SetSpellValue subtracts 1 for DieSides 1 and Convert adds it back.",
+    "God-King's Might 573065 on the Ancestor's melee hits for base (573065 CalcValue 25..27) + floor(0.2 *",
+    "Barbarian AP) Frost damage via native SPELL_EFFECT_SCHOOL_DAMAGE (Barbarian ADR 0028).",
     "The Barbarian's attack power still scales the hit, while originalCaster is the attacking Honored",
     "Ancestor (owner->GetGUID()) so combat logs credit the minion rather than the Barbarian."
   ],
@@ -80,7 +80,7 @@
       "action": "snapshot",
       "actor": "barbarian",
       "metric": "spell_damage_count",
-      "spell": 805785,
+      "spell": 573065,
       "target": "d1",
       "pet": true,
       "save_as": "pet_before"
@@ -89,7 +89,7 @@
       "action": "snapshot",
       "actor": "barbarian",
       "metric": "spell_damage_count",
-      "spell": 805785,
+      "spell": 573065,
       "target": "d1",
       "save_as": "owner_before"
     },
@@ -106,10 +106,10 @@
     { "action": "wait", "label": "Allow Honored Ancestor multiple auto-attacks", "ms": 6000 },
     {
       "action": "assert",
-      "label": "Honored Ancestor receives combat log credit for God-King's Might 805785",
+      "label": "Honored Ancestor receives combat log credit for God-King's Might 573065",
       "actor": "barbarian",
       "metric": "spell_damage_count",
-      "spell": 805785,
+      "spell": 573065,
       "target": "d1",
       "pet": true,
       "relative_to": "pet_before",
@@ -120,7 +120,7 @@
       "label": "Barbarian does not receive minion God-King's Might credit directly",
       "actor": "barbarian",
       "metric": "spell_damage_count",
-      "spell": 805785,
+      "spell": 573065,
       "target": "d1",
       "relative_to": "owner_before",
       "equals": 0
@@ -131,7 +131,7 @@
       "label": "God-King's Might scales unresisted from Barbarian AP (25..27 + floor(0.2 * 1529) = 330..332)",
       "actor": "barbarian",
       "metric": "spell_damage_min",
-      "spell": 805785,
+      "spell": 573065,
       "target": "d1",
       "pet": true,
       "critical": false,
@@ -143,7 +143,7 @@
       "label": "God-King's Might maximum stays within derived unresisted roll [330, 332]",
       "actor": "barbarian",
       "metric": "spell_damage_max",
-      "spell": 805785,
+      "spell": 573065,
       "target": "d1",
       "pet": true,
       "critical": false,

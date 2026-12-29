@@ -1,0 +1,704 @@
+{
+  "schema": 1,
+  "name": "The Secret to Endless Labor",
+  "contract": "Take the job alongside Parts and Payback. Kill the two guards and listen for Malefic Wrath. Check immediate delivery, recovery with full bags and recipients inside and outside the party.",
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -11872.1,
+    "y": -309.05,
+    "z": 11.61,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 8,
+      "class": 1,
+      "level": 45
+    },
+    {
+      "id": "buddy",
+      "race": 8,
+      "class": 1,
+      "level": 45
+    },
+    {
+      "id": "packed",
+      "race": 8,
+      "class": 1,
+      "level": 45
+    },
+    {
+      "id": "unassigned",
+      "race": 8,
+      "class": 1,
+      "level": 45
+    },
+    {
+      "id": "distant",
+      "race": 8,
+      "class": 1,
+      "level": 45
+    },
+    {
+      "id": "stranger",
+      "race": 8,
+      "class": 1,
+      "level": 45
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_phase",
+      "actor": "buddy",
+      "value": 1
+    },
+    {
+      "action": "group",
+      "actor": "p",
+      "target": "buddy",
+      "loot_method": 0
+    },
+    {
+      "action": "set_phase",
+      "actor": "packed",
+      "value": 1
+    },
+    {
+      "action": "group",
+      "actor": "p",
+      "target": "packed",
+      "loot_method": 0
+    },
+    {
+      "action": "set_phase",
+      "actor": "unassigned",
+      "value": 1
+    },
+    {
+      "action": "group",
+      "actor": "p",
+      "target": "unassigned",
+      "loot_method": 0
+    },
+    {
+      "action": "set_phase",
+      "actor": "distant",
+      "value": 1
+    },
+    {
+      "action": "group",
+      "actor": "p",
+      "target": "distant",
+      "loot_method": 0
+    },
+    {
+      "action": "set_phase",
+      "actor": "stranger",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 950
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255027 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255027
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254049 from 65315",
+      "quest": 254049,
+      "entry": 65315
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254049 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254049
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255027 from 65315",
+      "quest": 255027,
+      "entry": 65315
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255027 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255027
+    },
+    {
+      "action": "quest_accept",
+      "actor": "buddy",
+      "quest": 255027,
+      "entry": 65315
+    },
+    {
+      "action": "assert",
+      "actor": "buddy",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "label": "Accept the job independently of the rig",
+      "quest": 255027
+    },
+    {
+      "action": "quest_accept",
+      "actor": "packed",
+      "quest": 255027,
+      "entry": 65315
+    },
+    {
+      "action": "assert",
+      "actor": "packed",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "label": "Accept the job independently of the rig",
+      "quest": 255027
+    },
+    {
+      "action": "quest_accept",
+      "actor": "distant",
+      "quest": 255027,
+      "entry": 65315
+    },
+    {
+      "action": "assert",
+      "actor": "distant",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "label": "Accept the job independently of the rig",
+      "quest": 255027
+    },
+    {
+      "action": "quest_accept",
+      "actor": "stranger",
+      "quest": 255027,
+      "entry": 65315
+    },
+    {
+      "action": "assert",
+      "actor": "stranger",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "label": "Accept the job independently of the rig",
+      "quest": 255027
+    },
+    {
+      "action": "add_item",
+      "actor": "packed",
+      "item": 117,
+      "count": 1
+    },
+    {
+      "action": "fill_bags",
+      "actor": "packed"
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -13478.0,
+      "y": -353.26,
+      "z": -1.15,
+      "o": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "buddy",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "teleport",
+      "actor": "buddy",
+      "map": 0,
+      "x": -13478.0,
+      "y": -353.26,
+      "z": -1.15,
+      "o": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "packed",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "teleport",
+      "actor": "packed",
+      "map": 0,
+      "x": -13478.0,
+      "y": -353.26,
+      "z": -1.15,
+      "o": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "unassigned",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "teleport",
+      "actor": "unassigned",
+      "map": 0,
+      "x": -13478.0,
+      "y": -353.26,
+      "z": -1.15,
+      "o": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "stranger",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "teleport",
+      "actor": "stranger",
+      "map": 0,
+      "x": -13478.0,
+      "y": -353.26,
+      "z": -1.15,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 1490,
+      "kill": true,
+      "all": true,
+      "radius": 11
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355081",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355081
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255027 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255027
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 96,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 255287
+        },
+        {
+          "u64": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "She is an elite",
+      "metric": "creature_query_rank",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 255287
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Her client query lists the letter",
+      "metric": "creature_query_quest_item",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 255287,
+      "item": 355081
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255287,
+      "radius": 18,
+      "as": "lady"
+    },
+    {
+      "action": "assert",
+      "actor": "lady",
+      "metric": "max_health",
+      "min": 27500,
+      "max": 29000,
+      "label": "Roughly 28 thousand health as recorded"
+    },
+    {
+      "action": "assert",
+      "actor": "lady",
+      "metric": "max_power",
+      "min": 3650,
+      "max": 3950,
+      "power": 0,
+      "label": "Mana pool matches the recorded fight"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255287,
+      "damage_pct": 5
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_go_count",
+      "min": 2,
+      "entry": 255287,
+      "spell": 355577,
+      "label": "Lady Sreth’je repeatedly casts Malefic Wrath",
+      "within_ms": 14000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355081",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355081
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255287,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 900
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "label": "Killer receives the sealed letter before opening the corpse",
+      "item": 355081
+    },
+    {
+      "action": "assert",
+      "actor": "buddy",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "label": "A nearby member also gets the letter",
+      "item": 355081
+    },
+    {
+      "action": "assert",
+      "actor": "packed",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "label": "Full bags leave the letter on the corpse",
+      "item": 355081
+    },
+    {
+      "action": "assert",
+      "actor": "unassigned",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "label": "No letter without the quest",
+      "item": 355081
+    },
+    {
+      "action": "assert",
+      "actor": "distant",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "label": "The party member at the lake receives nothing",
+      "item": 355081
+    },
+    {
+      "action": "assert",
+      "actor": "stranger",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "label": "A nearby player outside the group receives nothing",
+      "item": 355081
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255027 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255027
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254049 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254049
+    },
+    {
+      "action": "assert",
+      "actor": "buddy",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "label": "A party member can return to Kwexle",
+      "quest": 255027
+    },
+    {
+      "action": "assert",
+      "actor": "packed",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "label": "Full bags leave the errand unfinished",
+      "quest": 255027
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "p",
+      "entry": 255287
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The first player cannot obtain a second copy",
+      "metric": "loot_offered_item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355081
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "destroy_item",
+      "actor": "packed",
+      "item": 117
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "packed",
+      "entry": 255287
+    },
+    {
+      "action": "assert",
+      "actor": "packed",
+      "metric": "loot_offered_item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "label": "Free a slot and loot a personal copy",
+      "item": 355081
+    },
+    {
+      "action": "loot_slot",
+      "actor": "packed",
+      "item": 355081
+    },
+    {
+      "action": "close_loot",
+      "actor": "packed"
+    },
+    {
+      "action": "assert",
+      "actor": "packed",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "label": "Exactly one recovered letter",
+      "item": 355081
+    },
+    {
+      "action": "assert",
+      "actor": "packed",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "label": "The recovered letter counts",
+      "quest": 255027
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 90,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 14000
+        },
+        {
+          "u64": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The page can be read",
+      "metric": "server_packet_contains",
+      "equals": 1,
+      "within_ms": 2500,
+      "opcode": 91,
+      "row": 14000,
+      "text": "Paymaster"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -11872.1,
+      "y": -309.05,
+      "z": 11.61,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255027 in at 65315",
+      "quest": 255027,
+      "reward": 0,
+      "entry": 65315
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255027 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255027
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355081",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355081
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254049 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254049
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255027 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255027
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Draz’jin overhears the news",
+      "metric": "server_packet_contains",
+      "equals": 1,
+      "within_ms": 4500,
+      "opcode": 150,
+      "row": 12,
+      "text": "buying potions"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Kwexle tries to hush the troll",
+      "metric": "server_packet_contains",
+      "equals": 1,
+      "within_ms": 6500,
+      "opcode": 150,
+      "row": 12,
+      "text": "Five gold"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Draz’jin remembers the price",
+      "metric": "server_packet_contains",
+      "equals": 1,
+      "within_ms": 5000,
+      "opcode": 150,
+      "row": 12,
+      "text": "agreed on ten gold"
+    }
+  ]
+}

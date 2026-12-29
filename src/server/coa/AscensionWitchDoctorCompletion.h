@@ -45,6 +45,7 @@ enum DoctorSpells : uint32
     Volley = 504582,
     VolleyTalent = 503712,
     VolleyReady = 505158,
+    VolleyRequirement = 505211,
     VolleyTrigger = 504583,
     VolleyCooldown = 504584,
     Umbral = 501134,
@@ -361,6 +362,7 @@ struct DoctorState
     uint32 update = 0;
     bool swapping = false;
     bool mojoPair = false;
+    bool deferReplacementSync = false;
 };
 inline bool Family(SpellInfo const* info, uint8 word, uint32 mask)
 {

@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "name": "Bolstered Form gives parry and damage reduction",
+  "contract": [
+    "Owner design of 2026-12-28: Bolstered Form 680337 gives 25% parry chance and 25% less damage taken from every",
+    "school for its 15 seconds (DurationIndex 8), instead of the client data's 30% parry and 30% armor. Armor must",
+    "stay unchanged, and every value must return to normal once the aura ends. The cooldown is 1.5 minutes instead of",
+    "the 1 minute of the client data (owner change of 2026-12-28), and the client row carries it."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 680337
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "parry_chance",
+      "save_as": "parry"
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "armor",
+      "save_as": "armor"
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "melee_damage_taken",
+      "save_as": "melee",
+      "target": "enemy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_damage_taken",
+      "save_as": "frost",
+      "target": "enemy",
+      "spell": 116
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_damage_taken",
+      "save_as": "shadow",
+      "target": "enemy",
+      "spell": 686
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_damage_taken",
+      "save_as": "fire",
+      "target": "enemy",
+      "spell": 348,
+      "periodic": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 680337
+    },
+    {
+      "action": "assert",
+      "label": "The cooldown is 1.5 minutes",
+      "actor": "reaper",
+      "metric": "cooldown_ms",
+      "spell": 680337,
+      "min": 89000,
+      "max": 90000,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "The client is sent the same cooldown",
+      "actor": "reaper",
+      "metric": "client_spell_field",
+      "spell": 680337,
+      "field": 29,
+      "equals": 90000,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Bolstered Form is active",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 680337,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Parry chance rises by 25",
+      "actor": "reaper",
+      "metric": "parry_chance",
+      "relative_to": "parry",
+      "min": 24.99,
+      "max": 25.01
+    },
+    {
+      "action": "assert",
+      "label": "Armor stays the same",
+      "actor": "reaper",
+      "metric": "armor",
+      "relative_to": "armor",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "physical melee damage taken falls by 25%",
+      "actor": "reaper",
+      "metric": "melee_damage_taken",
+      "ratio_to": "melee",
+      "min": 0.749,
+      "max": 0.751,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "Frost damage taken falls by 25%",
+      "actor": "reaper",
+      "metric": "spell_damage_taken",
+      "ratio_to": "frost",
+      "min": 0.749,
+      "max": 0.751,
+      "target": "enemy",
+      "spell": 116
+    },
+    {
+      "action": "assert",
+      "label": "Shadow damage taken falls by 25%",
+      "actor": "reaper",
+      "metric": "spell_damage_taken",
+      "ratio_to": "shadow",
+      "min": 0.749,
+      "max": 0.751,
+      "target": "enemy",
+      "spell": 686
+    },
+    {
+      "action": "assert",
+      "label": "periodic Fire damage taken falls by 25%",
+      "actor": "reaper",
+      "metric": "spell_damage_taken",
+      "ratio_to": "fire",
+      "min": 0.749,
+      "max": 0.751,
+      "target": "enemy",
+      "spell": 348,
+      "periodic": true
+    },
+    {
+      "action": "wait",
+      "ms": 14000
+    },
+    {
+      "action": "assert",
+      "label": "Bolstered Form still holds after 14 sec",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 680337,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Bolstered Form ends after 15 sec",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 680337,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Parry chance returns to normal",
+      "actor": "reaper",
+      "metric": "parry_chance",
+      "relative_to": "parry",
+      "min": -0.01,
+      "max": 0.01
+    },
+    {
+      "action": "assert",
+      "label": "physical melee damage taken returns to normal",
+      "actor": "reaper",
+      "metric": "melee_damage_taken",
+      "ratio_to": "melee",
+      "min": 0.999,
+      "max": 1.001,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "Frost damage taken returns to normal",
+      "actor": "reaper",
+      "metric": "spell_damage_taken",
+      "ratio_to": "frost",
+      "min": 0.999,
+      "max": 1.001,
+      "target": "enemy",
+      "spell": 116
+    },
+    {
+      "action": "assert",
+      "label": "Shadow damage taken returns to normal",
+      "actor": "reaper",
+      "metric": "spell_damage_taken",
+      "ratio_to": "shadow",
+      "min": 0.999,
+      "max": 1.001,
+      "target": "enemy",
+      "spell": 686
+    },
+    {
+      "action": "assert",
+      "label": "periodic Fire damage taken returns to normal",
+      "actor": "reaper",
+      "metric": "spell_damage_taken",
+      "ratio_to": "fire",
+      "min": 0.999,
+      "max": 1.001,
+      "target": "enemy",
+      "spell": 348,
+      "periodic": true
+    }
+  ]
+}

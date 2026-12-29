@@ -17,6 +17,7 @@ namespace
 enum FleshHook : uint32
 {
     SPELL_FLESH_HOOK_PULL = 800605,
+    SPELL_CHAINWHIP_INTERRUPT = 800836,
     SPELL_RANGE_THIRTY_YARDS = 4,
     SPELL_DRAG_THROUGH_HELL = 804773,
     SPELL_RANGE_ANYWHERE = 13
@@ -47,6 +48,8 @@ void ApplyContracts(SpellInfo* info)
         info->DmgClass = SPELL_DAMAGE_CLASS_NONE;
         info->RangeEntry = sSpellRangeStore.LookupEntry(SPELL_RANGE_THIRTY_YARDS);
     }
+    if (id == SPELL_CHAINWHIP_INTERRUPT && info->Effects[EFFECT_0].Effect == SPELL_EFFECT_INTERRUPT_CAST)
+        info->DmgClass = SPELL_DAMAGE_CLASS_NONE;
     if (id == SPELL_DRAG_THROUGH_HELL)
     {
         info->RangeEntry = sSpellRangeStore.LookupEntry(SPELL_RANGE_ANYWHERE);
@@ -73,6 +76,8 @@ void ApplyContracts(SpellInfo* info)
     for (uint32 sid : XorothCopies)
         if (sid == id)
         {
+            info->AscensionInheritsResolvedAmount = id != 681206;
+            info->AscensionInheritsPowerScaling = true;
             info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
             info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
             info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
@@ -115,6 +120,33 @@ void ApplyContracts(SpellInfo* info)
         dummy(0);
         dummy(1);
     }
+    if (id == SPELL_UNLEASH_PESTILENCE)
+    {
+        info->Effects[EFFECT_0].Effect = SPELL_EFFECT_DUMMY;
+        info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_NONE;
+        info->Effects[EFFECT_1].Effect = 0;
+        info->Effects[EFFECT_2].Effect = 0;
+    }
+    for (uint32 sid : {800168, 802416, 802417, 802418, 802419, 802420, 802421, 803899, 803900})
+        if (id == sid)
+        {
+            info->Effects[EFFECT_1].Effect = SPELL_EFFECT_DUMMY;
+            info->Effects[EFFECT_1].ApplyAuraName = SPELL_AURA_NONE;
+            info->Effects[EFFECT_1].BasePoints = 0;
+            info->Effects[EFFECT_1].DieSides = 0;
+            info->Effects[EFFECT_1].RealPointsPerLevel = 0.0f;
+        }
+    if (id == 524919)
+        info->Effects[EFFECT_0].Effect = 0;
+    if (id == 800444)
+        info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
+    if (id == 887094)
+    {
+        info->Effects[EFFECT_1].Effect = SPELL_EFFECT_APPLY_AURA;
+        info->Effects[EFFECT_1].ApplyAuraName = SPELL_AURA_DUMMY;
+    }
+    if (id == 562029)
+        info->Attributes &= ~SPELL_ATTR0_PASSIVE;
     if (id == 92100)
         info->Effects[1].MiscValue = 127;
     if (id == 804284)
@@ -157,6 +189,11 @@ void ApplyContracts(SpellInfo* info)
     {
         info->Effects[0].Effect = SPELL_EFFECT_APPLY_AURA;
         info->Effects[0].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_TARGET_ALLY);
+    }
+    if (id == 800341)
+    {
+        info->Attributes |= SPELL_ATTR0_NO_ACTIVE_DEFENSE;
+        info->AttributesEx7 |= SPELL_ATTR7_NO_ATTACK_MISS;
     }
     if (id == 804879)
     {
@@ -597,6 +634,8 @@ class xoroth_scaling : public UnitScript
                     bonus *= 1.25f;
                 value += bonus;
             }
+        if (info->Id == 800444 && index == EFFECT_0 && caster && caster->GetEntry() == 50375)
+            value *= 2.4f;
         if (Named(info, 801016) && index == 1 && player->HasAura(92100))
             value *= 2;
         if (Named(info, 804353) && index == 1)
@@ -649,7 +688,8 @@ class xoroth_scaling : public UnitScript
                 if (uint32 invasion = player->HasAura(301357) ? 301357u : player->HasAura(300374) ? 300374u : 0u)
                     factor *= 1 + Amount(invasion) / 100.0f;
             }
-            else if (caster->GetEntry() == 50301 && player->GetOwnedAura(807669, player->GetGUID()))
+            else if ((caster->GetEntry() == 50301 || caster->GetEntry() == 510100) &&
+                     player->GetOwnedAura(807669, player->GetGUID()))
                 factor *= 1 + Amount(807669) / 100.0f;
         }
         if (!pet && Named(info, 805671))

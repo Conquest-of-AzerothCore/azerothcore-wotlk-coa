@@ -5,6 +5,7 @@
 
 class SpellInfo;
 
+bool IsAscensionReaperDeathwind(SpellInfo const* spellInfo);
 void ApplyAscensionReaperDeathwindContracts(SpellInfo* spellInfo);
 
 #endif

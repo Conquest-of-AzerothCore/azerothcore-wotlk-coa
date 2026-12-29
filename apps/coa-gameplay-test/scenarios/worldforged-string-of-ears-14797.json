@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "name": "Worldforged String of Ears is only the level 7 pickup on the Echo Isles (#14797)",
+  "contract": [
+    "#14797: a level 60 Worldforged String of Ears (1345143, item 1388738) stood in Ratchet. That spawn (6975031)",
+    "is gone; the level 7 pickup (1345142, guid 6942256) on the Echo Isles stays and holds item 450788."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -943.777,
+    "y": -3700.944,
+    "z": 9.094,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#14797: no level 60 String of Ears in Ratchet",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 1345143,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -1126.76,
+      "y": -5582.11,
+      "z": 12.51,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "#14797: the level 7 pickup stays on the Echo Isles",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 1345142,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 1345142
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#14797: String of Ears opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#14797: String of Ears offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 450788,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}

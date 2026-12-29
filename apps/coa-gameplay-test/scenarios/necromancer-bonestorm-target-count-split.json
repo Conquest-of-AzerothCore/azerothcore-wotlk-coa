@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "name": "Bone Wraith Bonestorm uniform (0.5 + 0.5 / N) target-count split and post-cap count",
+  "contract": [
+    "Verifies Necromancer ADR 0086 for Bonestorm (801411, triggered by Animate: Bone Wraith 805032):",
+    "(1) SpellCustomAttr.dbc f4 = 0x80000000 applies a uniform (0.5 + 0.5 / N) multiplier across N struck targets (1.00x at N=1, 0.75x at N=2, 0.60x at N=5).",
+    "(2) With 7 dummies inside the 5 yd radius (MaxAffectedTargets = 5), ScaleAreaSplit reads post-cap GetUniqueTargetInfo()->size() == 5, yielding 0.60x rather than pre-cap 0.5 + 0.5/7 = 0.5714x."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0 },
+  "players": [
+    { "id": "n1", "race": 5, "class": 23, "level": 60, "spell_hit_rating": 10000, "melee_hit_rating": 10000, "spell_power": 1000 },
+    { "id": "n2", "race": 5, "class": 23, "level": 60, "spell_hit_rating": 10000, "melee_hit_rating": 10000, "spell_power": 1000 },
+    { "id": "n5", "race": 5, "class": 23, "level": 60, "spell_hit_rating": 10000, "melee_hit_rating": 10000, "spell_power": 1000 },
+    { "id": "n7", "race": 5, "class": 23, "level": 60, "spell_hit_rating": 10000, "melee_hit_rating": 10000, "spell_power": 1000 }
+  ],
+  "creatures": [
+    { "id": "s1", "owner": "n1", "entry": 36, "level": 60, "health": 5000000, "dx": 2.5, "dy": 0, "stationary": true },
+
+    { "id": "d1", "owner": "n2", "entry": 36, "level": 60, "health": 5000000, "dx": -15.5, "dy": -18.5, "stationary": true },
+    { "id": "d2", "owner": "n2", "entry": 36, "level": 60, "health": 5000000, "dx": -15.5, "dy": -17.5, "stationary": true },
+
+    { "id": "p1", "owner": "n5", "entry": 36, "level": 60, "health": 5000000, "dx": 20.5, "dy": -18.0, "stationary": true },
+    { "id": "p2", "owner": "n5", "entry": 36, "level": 60, "health": 5000000, "dx": 20.0, "dy": -18.8, "stationary": true },
+    { "id": "p3", "owner": "n5", "entry": 36, "level": 60, "health": 5000000, "dx": 20.0, "dy": -17.2, "stationary": true },
+    { "id": "p4", "owner": "n5", "entry": 36, "level": 60, "health": 5000000, "dx": 21.2, "dy": -18.6, "stationary": true },
+    { "id": "p5", "owner": "n5", "entry": 36, "level": 60, "health": 5000000, "dx": 21.2, "dy": -17.4, "stationary": true },
+
+    { "id": "m1", "owner": "n7", "entry": 36, "level": 60, "health": 5000000, "dx": -15.5, "dy": 18.0, "stationary": true },
+    { "id": "m2", "owner": "n7", "entry": 36, "level": 60, "health": 5000000, "dx": -16.2, "dy": 17.0, "stationary": true },
+    { "id": "m3", "owner": "n7", "entry": 36, "level": 60, "health": 5000000, "dx": -16.2, "dy": 19.0, "stationary": true },
+    { "id": "m4", "owner": "n7", "entry": 36, "level": 60, "health": 5000000, "dx": -15.0, "dy": 17.0, "stationary": true },
+    { "id": "m5", "owner": "n7", "entry": 36, "level": 60, "health": 5000000, "dx": -15.0, "dy": 19.0, "stationary": true },
+    { "id": "m6", "owner": "n7", "entry": 36, "level": 60, "health": 5000000, "dx": -14.6, "dy": 17.6, "stationary": true },
+    { "id": "m7", "owner": "n7", "entry": 36, "level": 60, "health": 5000000, "dx": -14.6, "dy": 18.4, "stationary": true }
+  ],
+  "steps": [
+    { "action": "relocate", "actor": "n2", "dx": -18, "dy": -18 },
+    { "action": "relocate", "actor": "n5", "dx": 18, "dy": -18 },
+    { "action": "relocate", "actor": "n7", "dx": -18, "dy": 18 },
+    { "action": "wait", "ms": 3000 },
+
+    { "action": "learn", "actor": "n1", "spell": 805032 },
+    { "action": "learn", "actor": "n1", "spell": 504868 },
+    { "action": "learn", "actor": "n2", "spell": 805032 },
+    { "action": "learn", "actor": "n2", "spell": 504868 },
+    { "action": "learn", "actor": "n5", "spell": 805032 },
+    { "action": "learn", "actor": "n5", "spell": 504868 },
+    { "action": "learn", "actor": "n7", "spell": 805032 },
+    { "action": "learn", "actor": "n7", "spell": 504868 },
+
+    { "action": "cast", "actor": "n1", "spell": 805032 },
+    { "action": "cast", "actor": "n2", "spell": 805032 },
+    { "action": "cast", "actor": "n5", "spell": 805032 },
+    { "action": "cast", "actor": "n7", "spell": 805032 },
+    { "action": "assert", "actor": "n1", "metric": "owned_creature_count", "entry": 50309, "equals": 1, "within_ms": 8000 },
+    { "action": "assert", "actor": "n2", "metric": "owned_creature_count", "entry": 50309, "equals": 1, "within_ms": 8000 },
+    { "action": "assert", "actor": "n5", "metric": "owned_creature_count", "entry": 50309, "equals": 1, "within_ms": 8000 },
+    { "action": "assert", "actor": "n7", "metric": "owned_creature_count", "entry": 50309, "equals": 1, "within_ms": 8000 },
+    { "action": "wait", "ms": 2000 },
+
+    { "action": "snapshot", "actor": "n1", "metric": "armor_reduced_damage", "spell": 801411, "target": "s1", "save_as": "bs_armor_per_1000" },
+
+    { "action": "set_power", "actor": "n1", "power": 6, "value": 1000 },
+    { "action": "set_power", "actor": "n2", "power": 6, "value": 1000 },
+    { "action": "set_power", "actor": "n5", "power": 6, "value": 1000 },
+    { "action": "set_power", "actor": "n7", "power": 6, "value": 1000 },
+    { "action": "cast", "actor": "n1", "spell": 504868, "target": "s1" },
+    { "action": "cast", "actor": "n2", "spell": 504868, "target": "d1" },
+    { "action": "cast", "actor": "n5", "spell": 504868, "target": "p1" },
+    { "action": "cast", "actor": "n7", "spell": 504868, "target": "m1" },
+    { "action": "wait", "ms": 6000 },
+
+    { "action": "assert", "label": "N=1 plain hits on s1", "actor": "n1", "metric": "spell_damage_count", "caster_entry": 50309, "spell": 801411, "target": "s1", "critical": false, "blocked": false, "min": 5 },
+    { "action": "assert", "label": "N=2 plain hits on d1", "actor": "n2", "metric": "spell_damage_count", "caster_entry": 50309, "spell": 801411, "target": "d1", "critical": false, "blocked": false, "min": 5 },
+    { "action": "assert", "label": "N=2 plain hits on d2", "actor": "n2", "metric": "spell_damage_count", "caster_entry": 50309, "spell": 801411, "target": "d2", "critical": false, "blocked": false, "min": 5 },
+    { "action": "assert", "label": "N=5 plain hits on p1", "actor": "n5", "metric": "spell_damage_count", "caster_entry": 50309, "spell": 801411, "target": "p1", "critical": false, "blocked": false, "min": 5 },
+    { "action": "assert", "label": "N=5 plain hits on p5", "actor": "n5", "metric": "spell_damage_count", "caster_entry": 50309, "spell": 801411, "target": "p5", "critical": false, "blocked": false, "min": 5 },
+    { "action": "assert", "label": "N=7 (capped to 5) plain hits from n7's Bone Wraith", "actor": "n7", "metric": "spell_damage_count", "entry": 50309, "spell": 801411, "critical": false, "blocked": false, "min": 20 },
+
+    { "action": "snapshot", "actor": "n1", "metric": "spell_damage_count", "caster_entry": 50309, "spell": 801411, "target": "s1", "critical": false, "blocked": false, "save_as": "cnt_n1" },
+    { "action": "snapshot", "actor": "n1", "metric": "spell_damage_total", "caster_entry": 50309, "spell": 801411, "target": "s1", "critical": false, "blocked": false, "ratio_to": "cnt_n1", "save_as": "mean_n1" },
+
+    { "action": "snapshot", "actor": "n2", "metric": "spell_damage_count", "caster_entry": 50309, "spell": 801411, "target": "d1", "critical": false, "blocked": false, "save_as": "cnt_d1" },
+    { "action": "snapshot", "actor": "n2", "metric": "spell_damage_total", "caster_entry": 50309, "spell": 801411, "target": "d1", "critical": false, "blocked": false, "ratio_to": "cnt_d1", "save_as": "mean_d1" },
+    { "action": "snapshot", "actor": "n2", "metric": "spell_damage_count", "caster_entry": 50309, "spell": 801411, "target": "d2", "critical": false, "blocked": false, "save_as": "cnt_d2" },
+    { "action": "snapshot", "actor": "n2", "metric": "spell_damage_total", "caster_entry": 50309, "spell": 801411, "target": "d2", "critical": false, "blocked": false, "ratio_to": "cnt_d2", "save_as": "mean_d2" },
+
+    { "action": "snapshot", "actor": "n5", "metric": "spell_damage_count", "caster_entry": 50309, "spell": 801411, "target": "p1", "critical": false, "blocked": false, "save_as": "cnt_p1" },
+    { "action": "snapshot", "actor": "n5", "metric": "spell_damage_total", "caster_entry": 50309, "spell": 801411, "target": "p1", "critical": false, "blocked": false, "ratio_to": "cnt_p1", "save_as": "mean_p1" },
+    { "action": "snapshot", "actor": "n5", "metric": "spell_damage_count", "caster_entry": 50309, "spell": 801411, "target": "p5", "critical": false, "blocked": false, "save_as": "cnt_p5" },
+    { "action": "snapshot", "actor": "n5", "metric": "spell_damage_total", "caster_entry": 50309, "spell": 801411, "target": "p5", "critical": false, "blocked": false, "ratio_to": "cnt_p5", "save_as": "mean_p5" },
+
+    { "action": "snapshot", "actor": "n7", "metric": "spell_damage_count", "entry": 50309, "spell": 801411, "critical": false, "blocked": false, "save_as": "cnt_n7" },
+    { "action": "snapshot", "actor": "n7", "metric": "spell_damage_total", "entry": 50309, "spell": 801411, "critical": false, "blocked": false, "ratio_to": "cnt_n7", "save_as": "mean_n7" },
+
+    { "action": "assert", "label": "N=1 per-hit mean matches 1.00x (30 + 0.4 * 1000) * 0.908 within 2% (theo 390.4)", "actor": "n1", "metric": "spell_damage_total", "caster_entry": 50309, "spell": 801411, "target": "s1", "critical": false, "blocked": false, "ratio_to": "cnt_n1", "min": 382, "max": 399 },
+    { "action": "assert", "label": "N=2 d1 per-hit mean matches 0.75x (30 + 0.4 * 1000) * 0.908 within 2% (theo 292.8)", "actor": "n2", "metric": "spell_damage_total", "caster_entry": 50309, "spell": 801411, "target": "d1", "critical": false, "blocked": false, "ratio_to": "cnt_d1", "min": 286, "max": 299 },
+    { "action": "assert", "label": "N=2 d2 per-hit mean matches 0.75x (30 + 0.4 * 1000) * 0.908 within 2% (theo 292.8)", "actor": "n2", "metric": "spell_damage_total", "caster_entry": 50309, "spell": 801411, "target": "d2", "critical": false, "blocked": false, "ratio_to": "cnt_d2", "min": 286, "max": 299 },
+    { "action": "assert", "label": "N=5 p1 per-hit mean matches 0.60x (30 + 0.4 * 1000) * 0.908 within 2% (theo 234.3)", "actor": "n5", "metric": "spell_damage_total", "caster_entry": 50309, "spell": 801411, "target": "p1", "critical": false, "blocked": false, "ratio_to": "cnt_p1", "min": 229, "max": 239 },
+    { "action": "assert", "label": "N=5 p5 per-hit mean matches 0.60x (30 + 0.4 * 1000) * 0.908 within 2% (theo 234.3)", "actor": "n5", "metric": "spell_damage_total", "caster_entry": 50309, "spell": 801411, "target": "p5", "critical": false, "blocked": false, "ratio_to": "cnt_p5", "min": 229, "max": 239 },
+    { "action": "assert", "label": "N=7 (capped to 5) per-hit mean matches 0.60x (30 + 0.4 * 1000) * 0.908 within 2% (theo 234.3, pre-cap 223.1)", "actor": "n7", "metric": "spell_damage_total", "entry": 50309, "spell": 801411, "critical": false, "blocked": false, "ratio_to": "cnt_n7", "min": 229, "max": 239 }
+  ]
+}

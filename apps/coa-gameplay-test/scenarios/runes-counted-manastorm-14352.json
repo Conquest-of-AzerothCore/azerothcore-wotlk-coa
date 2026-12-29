@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "name": "Runes from a Manastorm run count for the Runes of Descension achievements (#14352)",
+  "contract": [
+    "Issue #14352: the Runes of Descension achievements miss steps. Every step is one criterion \"obtain item",
+    "375250\" in Achievement_Criteria.dbc (41067 for 100 runes, 41080 for 25,000), and the server counts each rune a",
+    "character is given.",
+    "A cleared Manastorm floor pays 200 runes and 100 more on the first clear (manastorm_reward_rule RUNES and",
+    "RUNES_FIRST), before the group and segment multipliers. The run holds them back and pays them when it ends. The",
+    "count grows by exactly the runes that reach the bags. The 25,000 step carries the count, because a finished",
+    "step starts again at 0."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    { "id": "leader", "race": 5, "class": 23, "level": 60, "security": 2 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 3000 },
+    { "action": "snapshot", "label": "Runes in the bags before the run", "actor": "leader", "metric": "item_count",
+      "item": 375250, "save_as": "runes" },
+    { "action": "snapshot", "label": "Runes counted before the run", "actor": "leader",
+      "metric": "achievement_criteria_progress", "criteria": 41080, "save_as": "counted" },
+    { "action": "assert", "label": "CONTROL: no rune step is earned yet", "actor": "leader",
+      "metric": "has_achievement", "achievement": 41067, "equals": 0 },
+
+    { "action": "command", "label": "Start a run in test segment 1", "actor": "leader",
+      "command": ".manastorm segment test 1" },
+    { "action": "assert", "label": "CONTROL: the leader entered a private Manastorm instance", "actor": "leader",
+      "metric": "private_instance", "within_ms": 10000, "equals": 1 },
+    { "action": "set_phase", "label": "Match the phase of the Manastorm room so the boss is visible",
+      "actor": "leader", "value": 1 },
+    { "action": "teleport_to_spawn", "label": "Go to Taragaman", "actor": "leader", "guid": 48706 },
+    { "action": "assert", "label": "CONTROL: the entrance protection is gone", "actor": "leader", "metric": "aura",
+      "spell": 93307, "within_ms": 3000, "equals": 0 },
+    { "action": "attack_nearby", "label": "Clear the floor", "actor": "leader", "entry": 11520, "kill": true },
+    { "action": "assert", "label": "CONTROL: the first clear pays its Bonus Manastorm Cache", "actor": "leader",
+      "metric": "item_count", "item": 1478051, "equals": 1, "within_ms": 12000 },
+
+    { "action": "command", "label": "End the run, which pays its runes", "actor": "leader",
+      "command": ".manastorm stop" },
+    { "action": "assert", "label": "CONTROL: the runes of the floor are in the bags", "actor": "leader",
+      "metric": "item_count", "item": 375250, "relative_to": "runes", "min": 100, "within_ms": 10000 },
+    { "action": "snapshot", "label": "Runes the run paid", "actor": "leader", "metric": "item_count",
+      "item": 375250, "relative_to": "runes", "save_as": "paid" },
+    { "action": "assert", "label": "DISCRIMINATING: every rune the run paid is counted once", "actor": "leader",
+      "metric": "achievement_criteria_progress", "criteria": 41080, "relative_to": "counted", "ratio_to": "paid",
+      "min": 0.9999, "max": 1.0001, "within_ms": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: the 100 rune step is earned", "actor": "leader",
+      "metric": "has_achievement", "achievement": 41067, "equals": 1 }
+  ]
+}

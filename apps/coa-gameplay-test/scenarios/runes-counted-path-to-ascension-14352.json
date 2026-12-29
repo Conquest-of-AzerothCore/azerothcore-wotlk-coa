@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "name": "Runes from a Path to Ascension reward count for the Runes of Descension achievements (#14352)",
+  "contract": [
+    "Issue #14352: the Runes of Descension achievements miss steps. Every step is one criterion \"obtain item",
+    "375250\" in Achievement_Criteria.dbc (41067 for 100 runes, 41068 for 500, 41080 for 25,000), and the server",
+    "counts each rune a character is given.",
+    "Tutorial 74 pays 250 runes (TutorialRewards.dbc). Collecting that reward adds exactly 250 to the count and",
+    "earns the first step, but not the second. The 25,000 step carries the count, because a finished step starts",
+    "again at 0."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8833.38,
+    "y": 628.628,
+    "z": 94.0066,
+    "o": 1.06535
+  },
+  "players": [
+    { "id": "initiate", "race": 1, "class": 1, "level": 9 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login rewards and the tutorial state settle", "ms": 3000 },
+    { "action": "set_level", "label": "Reaching level 10 completes tutorial 74", "actor": "initiate", "value": 10 },
+    { "action": "assert", "label": "CONTROL: tutorial 74 is complete", "actor": "initiate",
+      "metric": "player_setting", "source": "core.ascension.tutorial_verified", "index": 74, "equals": 1,
+      "within_ms": 3000 },
+    { "action": "snapshot", "label": "Runes in the bags before the reward", "actor": "initiate",
+      "metric": "item_count", "item": 375250, "save_as": "runes" },
+    { "action": "snapshot", "label": "Runes counted before the reward", "actor": "initiate",
+      "metric": "achievement_criteria_progress", "criteria": 41080, "save_as": "counted" },
+    { "action": "assert", "label": "CONTROL: no rune step is earned yet", "actor": "initiate",
+      "metric": "has_achievement", "achievement": 41067, "equals": 0 },
+
+    { "action": "client_packet", "label": "Collect the reward of tutorial 74", "actor": "initiate", "opcode": 1704,
+      "fields": [ { "u32": 74 } ] },
+    { "action": "assert", "label": "CONTROL: the reward is collected", "actor": "initiate",
+      "metric": "server_packet_contains", "opcode": 1711, "text": "CLAIM_TUTORIAL_OK", "equals": 1,
+      "within_ms": 3000 },
+    { "action": "assert", "label": "CONTROL: it pays 250 runes", "actor": "initiate", "metric": "item_count",
+      "item": 375250, "relative_to": "runes", "equals": 250 },
+    { "action": "assert", "label": "DISCRIMINATING: all 250 runes are counted", "actor": "initiate",
+      "metric": "achievement_criteria_progress", "criteria": 41080, "relative_to": "counted", "equals": 250,
+      "within_ms": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: the 100 rune step is earned", "actor": "initiate",
+      "metric": "has_achievement", "achievement": 41067, "equals": 1 },
+    { "action": "assert", "label": "CONTROL: the 500 rune step is not", "actor": "initiate",
+      "metric": "has_achievement", "achievement": 41068, "equals": 0 }
+  ]
+}

@@ -10,6 +10,8 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <cmath>
+#include <vector>
 
 namespace
 {
@@ -241,26 +243,33 @@ class aura_ascension_felsworn_lifecycle : public AuraScript
             State(player).carveSteps = ticks;
             uint32 oldCrit = State(player).spenderCrit;
             State(player).spenderCrit = uint32(GetAura()->GetScriptValue(560087));
-            uint32 count = 0;
+            std::vector<Unit*> targets;
             for (Unit* enemy : Nearby(player, 8.0f))
                 if (player->IsValidAttackTarget(enemy) && player->HasInArc(float(M_PI), enemy) &&
                     player->IsWithinLOSInMap(enemy))
+                    targets.push_back(enemy);
+            if (!targets.empty())
+            {
+                float const count = static_cast<float>(targets.size());
+                float factor = 0.5f + 0.5f / count;
+                if (targets.size() > 10)
+                    factor *= 10.0f / count;
+                int32 const percent =
+                    static_cast<int32>(std::lround((20.0f + ticks * (15.0f + .265306f * player->GetLevel())) * factor));
+                for (Unit* enemy : targets)
                 {
-                    float percent =
-                        (20.0f + ticks * (15.0f + .265306f * player->GetLevel())) * std::max(.2f, 1.0f - .1f * count++);
                     for (WeaponAttackType hand : {BASE_ATTACK, OFF_ATTACK})
                         if (hand == BASE_ATTACK || player->GetWeaponForAttack(hand, true))
                         {
                             CustomSpellValues values;
-                            values.AddSpellMod(SPELLVALUE_BASE_POINT0, int32(percent));
+                            values.AddSpellMod(SPELLVALUE_BASE_POINT0, percent);
                             values.AddSpellMod(SPELLVALUE_MELEE_ATTACK_TYPE, hand);
                             player->CastCustomSpell(803715, values, enemy, TRIGGERED_FULL_MASK);
                         }
                     if (Inner(player))
                         Cast(player, enemy, 578317);
-                    if (count >= 25)
-                        break;
                 }
+            }
             State(player).carveSteps = 0;
             State(player).spenderCrit = oldCrit;
             if (full && player->HasAura(520831))
@@ -337,7 +346,7 @@ class aura_ascension_felsworn_resolve : public AuraScript
     {
         amount = 0;
         Player* player = Owner(GetTarget());
-        if (!player || !damage.GetDamage())
+        if (!player || !damage.GetDamage() || (damage.GetSpellInfo() && damage.GetSpellInfo()->Id == PhysicalStagger))
             return;
         uint64 spent = GetAura()->GetScriptValue(804824);
         uint64 cap = player->GetMaxHealth();

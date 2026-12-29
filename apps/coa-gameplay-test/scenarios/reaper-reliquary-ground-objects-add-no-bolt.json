@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "name": "Reliquary of the Lost: objects on the ground add no Soul Bolt",
+  "contract": [
+    "Reliquary of the Lost 500631 launches a Soul Bolt 500627 at the enemy struck and at every enemy in front of the",
+    "Reaper within 15 yards. A chest, door or ground effect in that cone is no enemy. A cast without a unit falls",
+    "back to the selected target (Spell::InitExplicitTargets), so each object would send one more bolt at it. One",
+    "enemy and two chests in the cone must give exactly one bolt."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 2,
+      "health": 50000000,
+      "dx": 3,
+      "dy": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500631
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 803992
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500363,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "reaper",
+      "entry": 2843,
+      "distance": 2
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "reaper",
+      "entry": 2844,
+      "distance": 3
+    },
+    {
+      "action": "select",
+      "actor": "reaper",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500631,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "The first orb is stored",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500621,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 803992,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The ability launched the first bolt",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500621,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION two chests in front add no bolt to the selected enemy",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500627,
+      "equals": 1
+    }
+  ]
+}

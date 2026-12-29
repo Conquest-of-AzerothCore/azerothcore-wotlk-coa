@@ -16,6 +16,7 @@
  */
 
 #include "AchievementMgr.h"
+#include "AscensionArmorPenetration.h"
 #include "AscensionAsyncSaveBridge.h"
 #include "AscensionGlobalCooldown.h"
 #include "AscensionWorldBossMap.h"
@@ -370,9 +371,12 @@ void Player::Update(uint32 p_time)
         if (_pendingBindTimer <= p_time)
         {
             // Player left the instance
-            if (_pendingBindId == GetInstanceId())
+            bool const declined = _pendingBindId == GetInstanceId() && CoAIsWorldBossMap(GetMapId());
+            if (_pendingBindId == GetInstanceId() && !declined)
                 BindToInstance();
             SetPendingBind(0, 0);
+            if (declined)
+                TeleportToEntryPoint();
         }
         else
             _pendingBindTimer -= p_time;
@@ -677,6 +681,8 @@ void Player::UpdateRating(CombatRating cr)
                                          (*i)->GetAmount()));
     if (amount < 0)
         amount = 0;
+    if (cr == CR_ARMOR_PENETRATION)
+        amount += int32(int64(amount) * AscensionArmorPenetration::GetRatingBonusPercent(this) / 100);
     SetUInt32Value(static_cast<uint16>(PLAYER_FIELD_COMBAT_RATING_1) + static_cast<uint16>(cr), uint32(amount));
 
     bool affectStats = CanModifyStats();

@@ -3,6 +3,7 @@
 #include "AscensionTinker.h"
 #include "AscensionTinkerData.h"
 #include "Creature.h"
+#include "GameTime.h"
 #include "MotionMaster.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -73,6 +74,37 @@ void Counter(Player* player, uint32 stack, uint32 buff)
         Grant(player,buff);
     }
 }
+void ApplyShotSummonTriggers(Player* player, Unit* target)
+{
+    if (player->HasAura(707277))
+        if (SpellInfo const* synergy = sSpellMgr->GetSpellInfo(707278))
+        {
+            auto& state = State(player);
+            uint64 const now = uint64(GameTime::GetGameTimeMS().count());
+            uint32 const cap = synergy->CalcMaxAuraStacks(player);
+            state.synergyStacks = state.synergyExpireTime <= now ? 1 :
+                uint8(std::min<uint32>(cap,state.synergyStacks + 1));
+            int32 duration = synergy->GetDuration();
+            player->ApplySpellMod(707278, SPELLMOD_DURATION, duration);
+            state.synergyExpireTime = now + uint64(std::max(0,duration));
+            for (Creature* device : Devices(player))
+                Cast(player,device,707278);
+        }
+    if (player->HasAura(705786))
+        PetCast(player,nullptr,705787);
+    if (player->HasAura(520022))
+        for (Creature* device : Devices(player))
+            if (Turret(device->GetEntry()))
+            {
+                Cast(player,device,578323);
+                if (SpellInfo const* tech = sSpellMgr->GetSpellInfo(578323);
+                    target && tech && Count(device,578323) >= tech->StackAmount)
+                {
+                    device->RemoveAurasDueToSpell(578323);
+                    Cast(device,target,578335);
+                }
+            }
+}
 class tinker_spells : public AllSpellScript
 {
 public:
@@ -120,20 +152,43 @@ public:
     }
     void OnSpellCritChance(Spell* spell, Unit* target, float& chance) override
     {
-        Player* player = Owner(spell->GetCaster());
+        Unit* striker = spell->GetCaster();
+        Player* player = Owner(striker);
         auto* info = spell->GetSpellInfo();
         if (!player || !target || info->SpellFamilyName != 34)
             return;
         if ((Named(info,805351) && target->GetCreatureType() == CREATURE_TYPE_MECHANICAL) || info->Id == 801745 ||
             (info->Id == 500220 && player->HasAura(707244) && target->GetAuraOfRankedSpell(500232,player->GetGUID())) ||
             (Named(info,680196) && player->HasAura(560791) && Nanobots(player,target)))
+        {
             chance = 100;
+            return;
+        }
+        if (striker != player && Owned(player,striker))
+        {
+            if (Permanent(striker->GetEntry()) || info->Id == 500601 || info->Id == 706696)
+                chance += std::max(0.0f,player->GetFloatValue(PLAYER_RANGED_CRIT_PERCENTAGE) - 5.0f);
+            else if (info->Id == 801982 || info->Id == 802477)
+                chance += std::max(0.0f,
+                    player->GetFloatValue(static_cast<uint16>(PLAYER_SPELL_CRIT_PERCENTAGE1)
+                        + SPELL_SCHOOL_FIRE) - 5.0f);
+        }
     }
     void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* info, bool) override
     {
         Player* player = Owner(caster);
-        if (!player || player != caster || info->SpellFamilyName != 34 || spell->IsTriggered())
+        if (!player || player != caster || info->SpellFamilyName != 34)
             return;
+        if (spell->IsTriggered())
+        {
+            if (info->Id == GatlingGunTick)
+            {
+                ApplyShotSummonTriggers(player,spell->m_targets.GetUnitTarget());
+                if (player->HasAura(681003,player->GetGUID()))
+                    Cast(player,player,681002);
+            }
+            return;
+        }
         uint32 id = info->Id;
         Unit* target = spell->m_targets.GetUnitTarget();
         if (id == Mechsuit && player->HasAura(Mechsuit))
@@ -148,12 +203,14 @@ public:
                 Cast(player,player,504749);
         }
         Finish(player,spell);
-        bool shot = Named(info,500549);
+        bool scrapShot = Named(info,500549);
+        bool gatling = id == GatlingGun;
+        bool shot = scrapShot || gatling;
         bool sticky = Named(info,500232);
         bool rocket = Named(info,500235);
         bool bomb = Named(info,801005);
-        if (player->HasAura(92141) && (shot || sticky))
-            Resource(player,Scrap,shot ? 3 : 10);
+        if (player->HasAura(92141) && (scrapShot || sticky))
+            Resource(player,Scrap,scrapShot ? 3 : 10);
         if (NotifySpellAttack(player,info,target))
             for (Creature* device : Devices(player))
                 device->AI()->SetGUID(target->GetGUID(),1);
@@ -163,21 +220,21 @@ public:
                 Counter(player,707251,707250);
             if (player->HasAura(572545) && player->HasAura(653232))
                 Counter(player,653282,653273);
-            if (player->HasAura(707277))
-                for (Creature* device : Devices(player))
-                    if (Permanent(device->GetEntry()) || Turret(device->GetEntry()))
-                        Cast(player,device,707278);
+            ApplyShotSummonTriggers(player,target);
         }
-        if ((shot || Named(info,805351)) && player->HasAura(705786))
+        if (gatling && player->HasAura(681003,player->GetGUID()))
+            Cast(player,player,681002);
+        if (!shot && Named(info,805351) && player->HasAura(705786))
             PetCast(player,nullptr,705787);
         if (MechAbility(info) && player->HasAura(707395))
             PetCast(player,nullptr,805519);
-        if ((shot || MechAbility(info)) && player->HasAura(520022))
+        if (!shot && MechAbility(info) && player->HasAura(520022))
             for (Creature* device : Devices(player))
                 if (Turret(device->GetEntry()))
                 {
                     Cast(player,device,578323);
-                    if (Count(device,578323) >= sSpellMgr->GetSpellInfo(578323)->StackAmount)
+                    if (SpellInfo const* tech = sSpellMgr->GetSpellInfo(578323);
+                        target && tech && Count(device,578323) >= tech->StackAmount)
                     {
                         device->RemoveAurasDueToSpell(578323);
                         Cast(device,target,578335);
@@ -227,8 +284,17 @@ public:
             for (uint32 root : {801387,801389,805372})
                 Reduce(player,root,INT32_MAX);
         if (id == 504594)
+        {
+            if (SpellInfo const* gearGrind = sSpellMgr->GetSpellInfo(505161))
+            {
+                int32 duration = gearGrind->GetDuration();
+                player->ApplySpellMod(505161, SPELLMOD_DURATION, duration);
+                State(player).gearGrindExpireTime = uint64(GameTime::GetGameTimeMS().count()) +
+                    uint64(std::max(0,duration));
+            }
             for (Creature* device : Devices(player))
                 Cast(player,device,505161);
+        }
         if (Build(info))
         {
             Reduce(player,500236,std::abs(Amount(807225)));

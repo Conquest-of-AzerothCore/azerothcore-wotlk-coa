@@ -11,6 +11,7 @@
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SpellAuras.h"
+#include "SpellInfo.h"
 
 namespace
 {
@@ -195,12 +196,37 @@ void LeaveTownFlag(Player* player)
         MakeSafe(player);
 }
 
+void FlagGroundEffectCaster(Unit const* target, Aura const* aura)
+{
+    Unit* caster = aura->GetType() == DYNOBJ_AURA_TYPE ? aura->GetCaster() : nullptr;
+    Player* player = caster ? caster->GetCharmerOrOwnerPlayerOrPlayerItself() : nullptr;
+    if (player && !player->IsPvP() && InPvPRuleset(player) && target->IsPvP()
+        && target->GetCharmerOrOwnerPlayerOrPlayerItself()
+        && caster->IsValidAttackTarget(target, aura->GetSpellInfo()))
+        player->UpdatePvP(true);
+}
+
 class AscensionEnteringTownUnit final : public UnitScript
 {
 public:
     AscensionEnteringTownUnit() : UnitScript("AscensionEnteringTownUnit", true,
         {UNITHOOK_DEAL_DAMAGE, UNITHOOK_ON_HEALTH_CHANGED, UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE,
-            UNITHOOK_ON_UNIT_EXIT_COMBAT}) { }
+            UNITHOOK_ON_UNIT_EXIT_COMBAT, UNITHOOK_CAN_UNFLAGGED_AREA_SPELL_HIT_PLAYER,
+            UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK}) { }
+
+    bool CanUnflaggedAreaSpellHitPlayer(Unit const* attacker, Unit const* target, SpellInfo const*) override
+    {
+        Player const* player = attacker->GetCharmerOrOwnerPlayerOrPlayerItself();
+        return player && InPvPRuleset(player) && target->IsPvP();
+    }
+
+    void ModifyPeriodicDamageAurasTick(Unit* target, Unit* attacker, uint32&, SpellInfo const* info) override
+    {
+        if (!attacker || !info->HasEffect(SPELL_EFFECT_PERSISTENT_AREA_AURA))
+            return;
+        if (Aura const* aura = target->GetAura(info->Id, attacker->GetGUID()))
+            FlagGroundEffectCaster(target, aura);
+    }
 
     uint32 DealDamage(Unit* attacker, Unit* victim, uint32 damage, DamageEffectType damageType,
         std::optional<uint32>*) override
@@ -232,6 +258,7 @@ public:
 
     void OnAuraApply(Unit* unit, Aura* aura) override
     {
+        FlagGroundEffectCaster(unit, aura);
         if (Player* player = unit->ToPlayer(); player && IsSyncAura(aura->GetId()))
             SyncAfterUpdate(player);
     }

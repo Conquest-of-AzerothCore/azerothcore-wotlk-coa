@@ -40,3 +40,14 @@ TEST(PvPVendorRelease, UnrelatedEventsAreNeverStarted)
     EXPECT_FALSE(IsEventReleased(195, PvPVendorRelease::DefaultStage));
     EXPECT_FALSE(IsEventReleased(196, PvPVendorRelease::DefaultStage));
 }
+
+TEST(PvPVendorRelease, EachLaterStageAddsOnePhase)
+{
+    for (std::uint32_t stage = 0; stage <= PvPVendorRelease::StagePhaseFive; ++stage)
+    {
+        std::uint32_t released = 0;
+        for (PvPVendorRelease::VendorEvent const& vendorEvent : PvPVendorRelease::VendorEvents)
+            released += PvPVendorRelease::IsReleased(vendorEvent, stage) ? 1 : 0;
+        EXPECT_EQ(released, stage);
+    }
+}

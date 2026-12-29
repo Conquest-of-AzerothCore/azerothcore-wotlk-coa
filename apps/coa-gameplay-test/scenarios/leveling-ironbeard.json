@@ -1,0 +1,377 @@
+{
+  "schema": 1,
+  "name": "Krazzle and the Icon of Ironbeard",
+  "contract": "An orc recovers the Icon from the ledge after killing Amalus, then deals with all four Mosshide groups. Check both quest gates, item consumption and faction restrictions.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -2857.13,
+    "y": -2379.79,
+    "z": 37.324,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 30
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254076 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254076
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254077 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254077
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254075 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254075
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254074 from 764586",
+      "quest": 254074,
+      "entry": 764586
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254074 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254074
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 3500,
+      "maximum": 3500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2816,
+      "y": -2234,
+      "z": -0.928,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 1033,
+      "kill": true,
+      "all": true,
+      "radius": 25
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 254998,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 254687",
+      "entry": 254687,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 254687
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 254687 with 3365",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 3365
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 354662
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 354662",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 354662
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254074 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254074
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2857.13,
+      "y": -2379.79,
+      "z": 37.324,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254074 in at 764586",
+      "quest": 254074,
+      "reward": 0,
+      "entry": 764586
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254074 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254074
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 354662",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 354662
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254075 from 764586",
+      "quest": 254075,
+      "entry": 764586
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254075 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254075
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 5500,
+      "value": 5500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2963.5,
+      "y": -1991.14,
+      "z": 9.545,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 1012,
+      "kill": true,
+      "radius": 90,
+      "all": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 5500,
+      "value": 5500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2963.5,
+      "y": -1991.14,
+      "z": 9.545,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 1014,
+      "kill": true,
+      "radius": 94,
+      "all": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 5500,
+      "value": 5500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -3089.05,
+      "y": -2262.01,
+      "z": 9.713,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 1010,
+      "kill": true,
+      "radius": 88,
+      "all": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 5500,
+      "value": 5500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -3047.6,
+      "y": -2156.1,
+      "z": 10.838,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 1011,
+      "kill": true,
+      "radius": 90,
+      "all": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254075 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254075
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2857.13,
+      "y": -2379.79,
+      "z": 37.324,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254075 in at 764586",
+      "quest": 254075,
+      "reward": 0,
+      "entry": 764586
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254075 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254075
+    }
+  ]
+}

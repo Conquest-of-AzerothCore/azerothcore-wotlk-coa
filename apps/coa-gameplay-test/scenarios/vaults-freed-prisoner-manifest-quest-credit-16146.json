@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "name": "Vaults of the Inquisition: a Freed Prisoner that Manifests counts for What Levels Us All (#16146)",
+  "contract": [
+    "#16146: the Freed Prisoner objective of What Levels Us All (1660082, index 2: six Freed Prisoners 162735) rarely",
+    "advanced. A prisoner casts Manifest (257167) a few seconds into the fight, summons a Phantasmal Bound and kills",
+    "itself. Unit::Kill rewards that death only when players dealt at least half of the prisoner's health, so a",
+    "prisoner the group had only started on gave no credit. A prisoner that players damaged now counts when it",
+    "Manifests. The player hits the prisoner once for 10% of its health, never attacks it again, and the prisoner",
+    "dies by its own Manifest: the objective reaches 1."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 936, "x": -6658.51, "y": -5569.48, "z": 175.073, "o": 4.72967, "ignore_access": true },
+  "players": [
+    { "id": "p", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 2000 },
+    { "action": "assert", "label": "CONTROL: the player is in Vaults of the Inquisition", "actor": "p",
+      "metric": "map_id", "equals": 936 },
+    { "action": "set_health", "actor": "p", "value": 50000000, "maximum": 50000000 },
+    { "action": "prepare_quest", "label": "SETUP: the player has What Levels Us All", "actor": "p",
+      "quest": 1660082, "complete": false },
+    { "action": "assert", "label": "CONTROL: no Freed Prisoner counted yet", "actor": "p",
+      "metric": "quest_objective_count", "quest": 1660082, "index": 2, "equals": 0 },
+    { "action": "summon", "actor": "p", "as": "prisoner", "unowned": true, "entry": 162735, "distance": 5 },
+    { "action": "encounter_start", "actor": "p", "boss_entry": 162735, "radius": 30 },
+    { "action": "creature_attack", "actor": "prisoner", "target": "p" },
+    { "action": "assert", "label": "CONTROL: the prisoner engages the player", "actor": "prisoner",
+      "metric": "combat", "equals": 1, "within_ms": 10000 },
+    { "action": "set_health_pct", "label": "One hit for a tenth of its health, far below half", "actor": "p",
+      "target": "prisoner", "pct": 90 },
+    { "action": "assert", "label": "CONTROL: the prisoner Manifests and dies by its own hand", "actor": "prisoner",
+      "metric": "alive", "equals": 0, "within_ms": 30000 },
+    { "action": "assert", "label": "CONTROL: it died by Manifest, not by the player", "actor": "p",
+      "metric": "timeline_count", "event": "cast", "spell": 257167, "source_entry": 162735, "min": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: the Manifested prisoner counts for the quest", "actor": "p",
+      "metric": "quest_objective_count", "quest": 1660082, "index": 2, "equals": 1, "within_ms": 3000 }
+  ]
+}

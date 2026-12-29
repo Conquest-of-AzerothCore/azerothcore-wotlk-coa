@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "name": "A hostile spell without damage keeps a creature chasing past its open-world leash area",
+  "contract": [
+    "Outside its 50-yard leash area an open-world creature gives up when its leash timer runs out, 11 seconds for",
+    "a level 2 Timber Wolf (69). Any hostile action against it must restart that timer, not only direct damage:",
+    "Classic tests describe kiting a creature with Curse of Weakness alone (Warcraft Tavern, Leash Behavior &",
+    "Kiting Mobs; azerothcore/azerothcore-wotlk#5116). Three wolves are pulled from 20 yards by Curse of Weakness",
+    "(702) and chase a player who moved 83 yards away; at 6 yards per second they leave the leash area after 8.3",
+    "seconds and could only reach the player after 13. The ignored wolf must give up. A wolf that takes direct",
+    "damage after 9.3 seconds and a wolf that is cursed again after 9.3 seconds must both keep chasing. The",
+    "scenario pauses while a wolf walks home, so a wolf that gave up is measured at its spawn point, and one that",
+    "still chases 5 seconds later stands next to the player, 83 yards from it.",
+    "The player is level 6, the highest level that still sees the wolf at its own level 2: level scaling would",
+    "otherwise shrink the direct damage, and a share that rounds to zero does not restart the timer."
+  ],
+  "timeout_ms": 180000,
+  "location": {"map": 1, "x": -6500.0, "y": -3680.0, "z": -58.75, "o": 0},
+  "players": [
+    {"id": "p", "race": 1, "class": 9, "level": 6}
+  ],
+  "steps": [
+    {"action": "learn", "actor": "p", "spell": 702},
+    {"action": "set_health", "actor": "p", "value": 100000, "maximum": 100000},
+    {"action": "summon", "actor": "p", "as": "ignored", "entry": 69, "distance": 20, "unowned": true},
+    {"action": "wait", "ms": 1000},
+    {
+      "action": "cast",
+      "label": "p pulls ignored with Curse of Weakness from 20 yards",
+      "actor": "p",
+      "spell": 702,
+      "target": "ignored",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ignored is in combat",
+      "actor": "ignored",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {"action": "relocate", "actor": "p", "dx": -20},
+    {"action": "relocate", "actor": "p", "dx": -20},
+    {"action": "relocate", "actor": "p", "dx": -20},
+    {"action": "relocate", "actor": "p", "dx": -3},
+    {"action": "wait", "ms": 9300},
+    {
+      "action": "assert",
+      "label": "SETUP: ignored has left the 50-yard leash area",
+      "actor": "ignored",
+      "metric": "point_distance_2d",
+      "x": -6480.0,
+      "y": -3680.0,
+      "min": 50
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ignored is still in combat",
+      "actor": "ignored",
+      "metric": "combat",
+      "equals": 1
+    },
+    {"action": "wait", "ms": 5000},
+    {
+      "action": "assert",
+      "label": "CONTROL: ignored has turned back 5 seconds later",
+      "actor": "ignored",
+      "metric": "point_distance_2d",
+      "x": -6480.0,
+      "y": -3680.0,
+      "max": 65
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: ignored gives up when nothing hostile reaches it",
+      "actor": "ignored",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: ignored returned to its spawn point",
+      "actor": "ignored",
+      "metric": "point_distance_2d",
+      "x": -6480.0,
+      "y": -3680.0,
+      "max": 5,
+      "within_ms": 30000
+    },
+    {"action": "relocate", "actor": "p", "dx": 20},
+    {"action": "relocate", "actor": "p", "dx": 20},
+    {"action": "relocate", "actor": "p", "dx": 20},
+    {"action": "relocate", "actor": "p", "dx": 3},
+    {"action": "attack_nearby", "actor": "p", "entry": 69, "kill": true},
+    {"action": "summon", "actor": "p", "as": "damaged", "entry": 69, "distance": 20, "unowned": true},
+    {"action": "wait", "ms": 1000},
+    {
+      "action": "cast",
+      "label": "p pulls damaged with Curse of Weakness from 20 yards",
+      "actor": "p",
+      "spell": 702,
+      "target": "damaged",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: damaged is in combat",
+      "actor": "damaged",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {"action": "relocate", "actor": "p", "dx": -20},
+    {"action": "relocate", "actor": "p", "dx": -20},
+    {"action": "relocate", "actor": "p", "dx": -20},
+    {"action": "relocate", "actor": "p", "dx": -3},
+    {"action": "wait", "ms": 9300},
+    {
+      "action": "assert",
+      "label": "SETUP: damaged has left the 50-yard leash area",
+      "actor": "damaged",
+      "metric": "point_distance_2d",
+      "x": -6480.0,
+      "y": -3680.0,
+      "min": 50
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: damaged is still in combat",
+      "actor": "damaged",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "set_health_pct",
+      "label": "p deals direct damage to damaged",
+      "actor": "p",
+      "target": "damaged",
+      "pct": 90
+    },
+    {"action": "wait", "ms": 5000},
+    {
+      "action": "assert",
+      "label": "SETUP: direct damage leaves damaged in combat outside the leash area",
+      "actor": "damaged",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: damaged kept chasing after direct damage",
+      "actor": "damaged",
+      "metric": "point_distance_2d",
+      "x": -6480.0,
+      "y": -3680.0,
+      "min": 70
+    },
+    {"action": "attack_nearby", "actor": "p", "entry": 69, "kill": true},
+    {"action": "relocate", "actor": "p", "dx": 20},
+    {"action": "relocate", "actor": "p", "dx": 20},
+    {"action": "relocate", "actor": "p", "dx": 20},
+    {"action": "relocate", "actor": "p", "dx": 3},
+    {"action": "summon", "actor": "p", "as": "cursed", "entry": 69, "distance": 20, "unowned": true},
+    {"action": "wait", "ms": 1000},
+    {
+      "action": "cast",
+      "label": "p pulls cursed with Curse of Weakness from 20 yards",
+      "actor": "p",
+      "spell": 702,
+      "target": "cursed",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: cursed is in combat",
+      "actor": "cursed",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {"action": "relocate", "actor": "p", "dx": -20},
+    {"action": "relocate", "actor": "p", "dx": -20},
+    {"action": "relocate", "actor": "p", "dx": -20},
+    {"action": "relocate", "actor": "p", "dx": -3},
+    {"action": "wait", "ms": 9300},
+    {
+      "action": "assert",
+      "label": "SETUP: cursed has left the 50-yard leash area",
+      "actor": "cursed",
+      "metric": "point_distance_2d",
+      "x": -6480.0,
+      "y": -3680.0,
+      "min": 50
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: cursed is still in combat",
+      "actor": "cursed",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "p curses cursed again; the curse deals no damage",
+      "actor": "p",
+      "spell": 702,
+      "target": "cursed",
+      "ignore_gcd": true
+    },
+    {"action": "wait", "ms": 5000},
+    {
+      "action": "assert",
+      "label": "SETUP: the curse leaves cursed in combat outside the leash area",
+      "actor": "cursed",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: cursed kept chasing after a curse without damage",
+      "actor": "cursed",
+      "metric": "point_distance_2d",
+      "x": -6480.0,
+      "y": -3680.0,
+      "min": 70
+    }
+  ]
+}

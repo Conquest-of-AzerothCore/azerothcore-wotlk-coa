@@ -10,9 +10,10 @@
  *
  *   Troll form
  *     Shadow Word: Pain  first 2s,  every 20s   the tank
- *     Mark of Arlokk     at 10s                 a player the prowlers hunt;
- *                                               when the mark is gone, it
- *                                               jumps to another player
+ *     Mark of Arlokk     at 10s                 a player the prowlers hunt, the
+ *                                               tank too (tester, live); when the
+ *                                               mark is gone, it jumps to another
+ *                                               player
  *     Kidney Shot        first 15s, every 30s   the tank, 4s stun
  *
  *   Panther form (her Aspect of Bethekk), a 55s cycle
@@ -375,7 +376,7 @@ namespace
         void Mark()
         {
             ClearMarks();
-            if (Unit* target = SelectTarget(SelectTargetMethod::Random, 1, 100.0f, true))
+            if (Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 100.0f, true))
             {
                 _target = target->GetGUID();
                 DoCast(target, SPELL_MARK_OF_ARLOKK, true);

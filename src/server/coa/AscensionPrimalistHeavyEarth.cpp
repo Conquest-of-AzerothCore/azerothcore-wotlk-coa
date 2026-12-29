@@ -113,7 +113,10 @@ public:
     void OnLoadSpellCustomAttr(SpellInfo* info) override
     {
         if (info->Id == HeavyEarthDamage && info->SpellFamilyName == 37)
+        {
             info->AscensionInheritsResolvedAmount = true;
+            info->AscensionInheritsPowerScaling = true;
+        }
     }
 };
 }

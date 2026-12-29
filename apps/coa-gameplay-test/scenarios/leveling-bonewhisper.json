@@ -1,0 +1,575 @@
+{
+  "schema": 1,
+  "name": "Bonewhisper's three requests",
+  "contract": "Grant three probabilistic wind serpent drops. Pick five actual crystals, turn them in, then kill Daegan and return. Check each gate and each currency cache.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": -4510.26,
+    "y": 1842.62,
+    "z": 93.15,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 58
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900451 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 900451
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900452 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 900452
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 900450 from 449450",
+      "quest": 900450,
+      "entry": 449450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900450 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 900450
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 900550,
+      "count": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900450 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900450
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 900450 in at 449450",
+      "quest": 900450,
+      "reward": 0,
+      "entry": 449450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900450 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 900550",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 900550
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 900451 from 449450",
+      "quest": 900451,
+      "entry": 449450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900451 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 900451
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -3351.051,
+      "y": 2742.565,
+      "z": 70.345,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 10003",
+      "entry": 10003,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 10003
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 10003 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 900551
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 900551",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 900551
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -3371.28,
+      "y": 2678.996,
+      "z": 68.231,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 5274,
+      "kill": true,
+      "radius": 36
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 10003",
+      "entry": 10003,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 10003
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 10003 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 900551
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 2 of item 900551",
+      "metric": "item_count",
+      "equals": 2,
+      "within_ms": 2500,
+      "item": 900551
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -3401.679,
+      "y": 2791.268,
+      "z": 74.904,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 10003",
+      "entry": 10003,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 10003
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 10003 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 900551
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 3 of item 900551",
+      "metric": "item_count",
+      "equals": 3,
+      "within_ms": 2500,
+      "item": 900551
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -3422.659,
+      "y": 2778.358,
+      "z": 77.815,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 5274,
+      "kill": true,
+      "radius": 36
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 10003",
+      "entry": 10003,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 10003
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 10003 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 900551
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 4 of item 900551",
+      "metric": "item_count",
+      "equals": 4,
+      "within_ms": 2500,
+      "item": 900551
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -3421.899,
+      "y": 2636.617,
+      "z": 69.95,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 10003",
+      "entry": 10003,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 10003
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 10003 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 900551
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 5 of item 900551",
+      "metric": "item_count",
+      "equals": 5,
+      "within_ms": 2500,
+      "item": 900551
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900451 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900451
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -4510.26,
+      "y": 1842.62,
+      "z": 93.15,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 900451 in at 449450",
+      "quest": 900451,
+      "reward": 0,
+      "entry": 449450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900451 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900451
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 900551",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 900551
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 900452 from 449450",
+      "quest": 900452,
+      "entry": 449450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900452 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 900452
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -3938.97,
+      "y": 1658.75,
+      "z": 134.607,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 900650,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900452 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900452
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -4510.26,
+      "y": 1842.62,
+      "z": 93.15,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 900452 in at 449450",
+      "quest": 900452,
+      "reward": 0,
+      "entry": 449450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900452 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900452
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 3 of item 1397885",
+      "metric": "item_count",
+      "equals": 3,
+      "within_ms": 2500,
+      "item": 1397885
+    }
+  ]
+}

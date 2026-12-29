@@ -1,6 +1,6 @@
 # 0031. Owner ruling Felsworn O-37: the Hellfire Carver and Carve falloff keeps its 20% floor
 
-- Status: accepted (owner ruling Felsworn O-37 (2026-11-24), question N-12)
+- Status: superseded (Hellfire Carver `707444` / `801312` by [0035](0035-tyrant-live-parity-fixes.md); Carve `800206` / `803715` by [0036](0036-carve-uniform-target-count-split.md))
 - Date: 2026-11-24
 
 ## Context
@@ -35,3 +35,4 @@ and every Carve slash target from the 10th are conformant by the ruling.
 - 204.0 (800206 end slash) keeps its two labels; the same floor applies to Carve from the 10th enemy, covered by the
   same ruling.
 - No server, DBC, SQL or client text change.
+- Superseded: Hellfire Carver `707444` / `801312` by [Felsworn ADR 0035](0035-tyrant-live-parity-fixes.md) (`no_falloff`, 2026-12-18); Carve `800206` / `803715` by [Felsworn ADR 0036](0036-carve-uniform-target-count-split.md) (2026-12-19: live Ascension logs show uniform `(0.5 + 0.5 / N)` target-count scaling, `10 / N` cap above 10 targets, no 25-target cap).

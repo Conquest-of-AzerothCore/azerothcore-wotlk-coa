@@ -7484,7 +7484,7 @@
       "variant": "crit_inner",
       "label_suffix": "crit_inner",
       "quote": "In addition, critical strikes with Carve deal $807427s1% increased damage, increasing up to 60% with each strike based on how long you channel.",
-      "expected": 1.5,
+      "expected": 1.6,
       "control": {
         "auras": [
           [
@@ -7520,7 +7520,7 @@
           ]
         ]
       },
-      "observe_source": "807427 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectBasePoints 4 + EffectDieSides 1 = 5 ($807427s1); Carve 800206 channels 2500 ms (DurationIndex 66) with Effect[0] made periodic every 250 ms by the Felsworn contract (AscensionFelswornContracts.cpp:161-163), so a full channel counts 10 steps (AscensionFelswornAuras.cpp:112-118, an expired channel is forced to 10 at :210-216) and releases one Carve strike 803715 per enemy in front. AscensionFelswornAbilities.cpp:192-193 multiplies a critical 803715 hit by 1 + $807427s1 / 100 x min(10, steps) when 805236 is known and Inner Demon 804216 was on the caster when the strike was cast (owner rulings Felsworn O-21 (2026-11-23) and Felsworn O-23 (2026-11-23), Felsworn ADR 0011: +5% of the whole critical hit per step, +50% at 10 steps; the tooltip's 60% is unreachable). Both arms channel Carve to its end at the one dummy with Felfury 800058 set to 4 and Inner Demon 804216 removed and set again before every trial (the harness set_aura keeps the running duration of an aura already present, and the contract gives Inner Demon 10 s: kept, it lapsed before every seventh release in the first pilot), melee crits forced and attack power +20000 (fixtures, the same in both arms), so the weapon dice (17.25-28.75 of about 3450 normalized points) move a hit under 0.2%; the treatment learns 805236 for real. The one-step arm (1.05) needs a channel cancelled after one step, which hit_ratio cannot schedule; the scenario felsworn-grommash-folly-carve-crit.json covers it. Reference search 2026-11-23: coa-history spell 807427: 3 logs, 3-4 stacks per channel that expire 0.5 s after the first step, crit/non-crit median ratio 1.94-1.98 against 1.94 without the talent (no measurable bonus on live); the bindmysoul and coabuildhub snapshots repeat the tooltip with 5%; nothing found that states another value. Expected 1 + 5 x 10 / 100 = 1.5; the previous factor 0.03 per step read 1.3."
+      "observe_source": "Felsworn ADR 0035 (supersedes ADR 0011): 807427 has StackAmount 12, EffectBasePoints 4 + EffectDieSides 1 = 5 ($807427s1, 12 * 5% = 60%). Carve 800206 channels 2500 ms (10 steps at 250 ms). AscensionFelswornAbilities.cpp scales stacks = min(StackAmount, steps * StackAmount / 10), so 10 steps grant 12 stacks = +60% (1.6x) regardless of Inner Demon 804216 (confirmed in August 2026 live Halyaxx fight 2780). One-step arm (1.05x) is covered by felsworn-grommash-folly-carve-crit.json."
     },
     {
       "spell": 805236,
@@ -7537,11 +7537,11 @@
       "fixture": {
         "attack_power": 20000
       },
-      "name": "Grommash's Folly (control: no Carve critical bonus without Inner Demon)",
+      "name": "Grommash's Folly (Carve critical strikes at 10 channel steps without Inner Demon)",
       "variant": "crit_no_inner",
       "label_suffix": "crit_no_inner",
       "quote": "While Inner Demon is active, your melee haste is now increased by $s2% and you now heal equal to $807426s1% of all damage dealt by critical strikes with auto attacks. In addition, critical strikes with Carve deal $807427s1% increased damage,",
-      "expected": 1.0,
+      "expected": 1.6,
       "control": {
         "auras": [
           [
@@ -7561,7 +7561,7 @@
           ]
         ]
       },
-      "observe_source": "Contrast arm of crit_inner for the condition 'While Inner Demon is active' (owner ruling Felsworn O-23 (2026-11-23, Felsworn ADR 0011): it covers the Carve sentence): the same arms with no Inner Demon 804216 on the caster, so the critical Carve strike at 10 steps is unchanged by 805236: 1.0. The previous code ignored Inner Demon and read 1.3. 807427 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectBasePoints 4 + EffectDieSides 1 = 5 ($807427s1); Carve 800206 channels 2500 ms (DurationIndex 66) with Effect[0] made periodic every 250 ms by the Felsworn contract (AscensionFelswornContracts.cpp:161-163), so a full channel counts 10 steps (AscensionFelswornAuras.cpp:112-118, an expired channel is forced to 10 at :210-216) and releases one Carve strike 803715 per enemy in front. AscensionFelswornAbilities.cpp:192-193 multiplies a critical 803715 hit by 1 + $807427s1 / 100 x min(10, steps) when 805236 is known and Inner Demon 804216 was on the caster when the strike was cast (owner rulings Felsworn O-21 (2026-11-23) and Felsworn O-23 (2026-11-23), Felsworn ADR 0011: +5% of the whole critical hit per step, +50% at 10 steps; the tooltip's 60% is unreachable). Both arms channel Carve to its end at the one dummy with Felfury 800058 set to 4 before every trial, melee crits forced and attack power +20000 (fixtures, the same in both arms), so the weapon dice (17.25-28.75 of about 3450 normalized points) move a hit under 0.2%; the treatment learns 805236 for real. The one-step arm (1.05) needs a channel cancelled after one step, which hit_ratio cannot schedule; the scenario felsworn-grommash-folly-carve-crit.json covers it. Reference search 2026-11-23: coa-history spell 807427: 3 logs, 3-4 stacks per channel that expire 0.5 s after the first step, crit/non-crit median ratio 1.94-1.98 against 1.94 without the talent (no measurable bonus on live); the bindmysoul and coabuildhub snapshots repeat the tooltip with 5%; nothing found that states another value."
+      "observe_source": "Felsworn ADR 0035 (supersedes ADR 0011): August 2026 live Halyaxx fight 2780 shows 807427 applied outside Inner Demon 804216 (22:26:35.986, after 804216 dropped). Removing the Inner Demon gate makes 10-step critical Carve strikes gain 12 * 5% = +60% (1.6x) without Inner Demon as well."
     },
     {
       "spell": 805236,
@@ -13952,6 +13952,12 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
         ]
       ],
       "metric": "spell_damage_total",
@@ -13970,7 +13976,7 @@
       "expected": 31.5,
       "after_at_least": 31,
       "after_at_most": 32,
-      "observe_source": "706267 Effect[0] aura 4 DUMMY; AscensionFelsworn.cpp:210-216 casts Felspill 555742 (Effect[0] SPELL_EFFECT_HEALTH_LEECH, Shadowflame SchoolMask 36, SPELL_ATTR2_CANT_CRIT, AscensionFelswornContracts.cpp:289-290) once per Felfury generated while 706267 is known; the tooltip states health leeched of ${$AP*0.1} (reference attack power 312: 31.2). Demonic Will 800209 (generates 1 Felfury) is cast with 706267 known: the damage of the leech on the dummy is read 1500 ms later (0 before the learn, the control, in which the same cast generates the Felfury but leeches nothing). Spell penetration 823764 (aura 123, MiscValue 126, -9999) is a named precondition fixture that removes the dummy's partial resists. Expected int(0.1 x 312 = 31.2) = 31 (the engine truncates the amount): read in [31, 32]. Reference search 2026-11-23: coa-history spell 706267: 0 events in 186 logs (a passive leaves no event; positive control 801904 Azzinoth's Assault: 21 casts); Felspill 555742: 2106 damage events (3..75, mean 32) and 2115 heals in 4 logs; the players' attack power differs, no figure decides; bindmysoul talents snapshot: text 'leeches 10% AP health from 3 nearby enemies within 6 yds' (same figures)."
+      "observe_source": "706267 Effect[0] aura 4 DUMMY; AscensionFelsworn.cpp:210-216 casts Felspill 555742 (Effect[0] SPELL_EFFECT_HEALTH_LEECH, Shadowflame SchoolMask 36, crit-capable per Felsworn ADR 0035, isolated here with no-crit fixture 984954) once per Felfury generated while 706267 is known; the tooltip states health leeched of ${$AP*0.1} (reference attack power 312: 31.2). Demonic Will 800209 (generates 1 Felfury) is cast with 706267 known: the damage of the leech on the dummy is read 1500 ms later (0 before the learn, the control, in which the same cast generates the Felfury but leeches nothing). Spell penetration 823764 (aura 123, MiscValue 126, -9999) is a named precondition fixture that removes the dummy's partial resists. Expected int(0.1 x 312 = 31.2) = 31 (the engine truncates the amount): read in [31, 32]. Reference search 2026-11-23: coa-history spell 706267: 0 events in 186 logs (a passive leaves no event; positive control 801904 Azzinoth's Assault: 21 casts); Felspill 555742: 2106 damage events (3..75, mean 32) and 2115 heals in 4 logs; the players' attack power differs, no figure decides; bindmysoul talents snapshot: text 'leeches 10% AP health from 3 nearby enemies within 6 yds' (same figures). (Felsworn ADR 0035: 555742 can now crit and proc 681376/704606/572889; fixture 984954 isolates deterministic non-crit leech damage.)"
     },
     {
       "spell": 706267,
@@ -13982,6 +13988,12 @@
       "phase_auras": [
         [
           823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
           1,
           "caster",
           "caster"
@@ -14004,7 +14016,7 @@
       "after_at_least": 2031,
       "after_at_most": 2032,
       "player_attack_power": 20000,
-      "observe_source": "706267 Effect[0] aura 4 DUMMY; AscensionFelsworn.cpp:210-216 casts Felspill 555742 (Effect[0] SPELL_EFFECT_HEALTH_LEECH, Shadowflame SchoolMask 36, SPELL_ATTR2_CANT_CRIT, AscensionFelswornContracts.cpp:289-290) once per Felfury generated while 706267 is known; the tooltip states health leeched of ${$AP*0.1} (reference attack power 312: 31.2). Demonic Will 800209 (generates 1 Felfury) is cast with 706267 known: the damage of the leech on the dummy is read 1500 ms later (0 before the learn, the control, in which the same cast generates the Felfury but leeches nothing). Spell penetration 823764 (aura 123, MiscValue 126, -9999) is a named precondition fixture that removes the dummy's partial resists. Contrast arm of the attack power term: +20000 attack power (player_attack_power): int(0.1 x 20312 = 2031.2) = 2031 against 31. Reference search 2026-11-23: coa-history spell 706267: 0 events in 186 logs (a passive leaves no event; positive control 801904 Azzinoth's Assault: 21 casts); Felspill 555742: 2106 damage events (3..75, mean 32) and 2115 heals in 4 logs; the players' attack power differs, no figure decides; bindmysoul talents snapshot: same text as above."
+      "observe_source": "706267 Effect[0] aura 4 DUMMY; AscensionFelsworn.cpp:210-216 casts Felspill 555742 (Effect[0] SPELL_EFFECT_HEALTH_LEECH, Shadowflame SchoolMask 36, crit-capable per Felsworn ADR 0035, isolated here with no-crit fixture 984954) once per Felfury generated while 706267 is known; the tooltip states health leeched of ${$AP*0.1} (reference attack power 312: 31.2). Demonic Will 800209 (generates 1 Felfury) is cast with 706267 known: the damage of the leech on the dummy is read 1500 ms later (0 before the learn, the control, in which the same cast generates the Felfury but leeches nothing). Spell penetration 823764 (aura 123, MiscValue 126, -9999) is a named precondition fixture that removes the dummy's partial resists. Contrast arm of the attack power term: +20000 attack power (player_attack_power): int(0.1 x 20312 = 2031.2) = 2031 against 31. Reference search 2026-11-23: coa-history spell 706267: 0 events in 186 logs (a passive leaves no event; positive control 801904 Azzinoth's Assault: 21 casts); Felspill 555742: 2106 damage events (3..75, mean 32) and 2115 heals in 4 logs; the players' attack power differs, no figure decides; bindmysoul talents snapshot: same text as above. (Felsworn ADR 0035: 555742 can now crit and proc 681376/704606/572889; fixture 984954 isolates deterministic non-crit leech damage.)"
     },
     {
       "spell": 707907,
@@ -20506,9 +20518,9 @@
           5950
         ]
       },
-      "observe_source": "806235 is a scripted passive (AscensionFelswornEvents.cpp:65-66 and :166-167: a non-periodic critical hit of a SpenderImpact spell extends Inner Demon 804216 by $806236s1 = 1000 ms, BasePoints 999 + 1). Sunder 705121 schedules three explosions of 712399 (SPELL_EFFECT_SCHOOL_DAMAGE, a direct hit, a SpenderImpact id) 300 ms apart, centred 4, 11 and 18 yd in front of the caster (AscensionFelswornAbilities.cpp:429-458) with a 5 yd radius (EffectRadiusIndex 14, the 5 yd of the tooltip); the dummy is placed 1 yd in front of the caster (dummy_distance 1), inside the first explosion only, so one critical hit (placed 3 yd in front it was struck by two explosions: Inner Demon present until about 7000 ms, plan fw-vb6b probe1). The strike is forced critical. Inner Demon is set by harness set_aura on the caster before the Felfury fixtures in both phases (precondition fixture); its duration at application is 5000 ms x max(1, Felfury) (AscensionFelswornAbilities.cpp:72-73) = 5000 ms, so 5000 ms without the talent (control: 806235 not learned) and 6000 ms with one critical strike. The aura is read in game time 5925 ms after the cast: present (5915 to 5950 ms): the pair of reads (present at 5925 ms, absent at 6050 ms) puts the extension between 923 and 961 ms against the stated 1000 ms, excluding a value 10% off. Reference search 2026-11-24: coa-history spell 806235: 0 events in 186 logs (a passive leaves no event; positive control 804216 Inner Demon: found); bindmysoul talents snapshot: 'Direct critical strikes with Felfury spenders now extend the duration of Inner Demon by 1 sec' (same figure); nothing else found.",
+      "observe_source": "806235 is a scripted passive (AscensionFelswornEvents.cpp:65-66 and :166-167: a non-periodic critical hit of a SpenderImpact spell extends Inner Demon 804216 by $806236s1 = 1000 ms, BasePoints 999 + 1). Sunder 705121 schedules three explosions of 712399 (SPELL_EFFECT_SCHOOL_DAMAGE, a direct hit, a SpenderImpact id) 300 ms apart, centred 2.2, 6.2 and 10.2 yd in front of the caster (Felsworn ADR 0035) with an 8 yd radius (EffectRadiusIndex 14 = 8 yd); the dummy is placed 17 yd in front of the caster (dummy_distance 17), inside Explosion 3 only (dist 6.8 <= 9.5; Explosion 2 is 10.8 > 9.5), so one critical hit (placed 3 yd in front it was struck by two explosions: Inner Demon present until about 7000 ms, plan fw-vb6b probe1). The strike is forced critical. Inner Demon is set by harness set_aura on the caster before the Felfury fixtures in both phases (precondition fixture); its duration at application is 5000 ms x max(1, Felfury) (AscensionFelswornAbilities.cpp:72-73) = 5000 ms, so 5000 ms without the talent (control: 806235 not learned) and 6000 ms with one critical strike. The aura is read in game time 5925 ms after the cast: present (5915 to 5950 ms): the pair of reads (present at 5925 ms, absent at 6050 ms) puts the extension between 923 and 961 ms against the stated 1000 ms, excluding a value 10% off. Reference search 2026-11-24: coa-history spell 806235: 0 events in 186 logs (a passive leaves no event; positive control 804216 Inner Demon: found); bindmysoul talents snapshot: 'Direct critical strikes with Felfury spenders now extend the duration of Inner Demon by 1 sec' (same figure); nothing else found.",
       "void_on_cast_failure": true,
-      "dummy_distance": 1
+      "dummy_distance": 17
     },
     {
       "spell": 806235,
@@ -20551,9 +20563,9 @@
           6075
         ]
       },
-      "observe_source": "806235 is a scripted passive (AscensionFelswornEvents.cpp:65-66 and :166-167: a non-periodic critical hit of a SpenderImpact spell extends Inner Demon 804216 by $806236s1 = 1000 ms, BasePoints 999 + 1). Sunder 705121 schedules three explosions of 712399 (SPELL_EFFECT_SCHOOL_DAMAGE, a direct hit, a SpenderImpact id) 300 ms apart, centred 4, 11 and 18 yd in front of the caster (AscensionFelswornAbilities.cpp:429-458) with a 5 yd radius (EffectRadiusIndex 14, the 5 yd of the tooltip); the dummy is placed 1 yd in front of the caster (dummy_distance 1), inside the first explosion only, so one critical hit (placed 3 yd in front it was struck by two explosions: Inner Demon present until about 7000 ms, plan fw-vb6b probe1). The strike is forced critical. Inner Demon is set by harness set_aura on the caster before the Felfury fixtures in both phases (precondition fixture); its duration at application is 5000 ms x max(1, Felfury) (AscensionFelswornAbilities.cpp:72-73) = 5000 ms, so 5000 ms without the talent (control: 806235 not learned) and 6000 ms with one critical strike. The aura is read in game time 6050 ms after the cast: absent (6040 to 6075 ms): the pair of reads (present at 5925 ms, absent at 6050 ms) puts the extension between 923 and 1086 ms against the stated 1000 ms, excluding a value 10% off. Reference search 2026-11-24: coa-history spell 806235: 0 events in 186 logs (a passive leaves no event; positive control 804216 Inner Demon: found); bindmysoul talents snapshot: 'Direct critical strikes with Felfury spenders now extend the duration of Inner Demon by 1 sec' (same figure); nothing else found.",
+      "observe_source": "806235 is a scripted passive (AscensionFelswornEvents.cpp:65-66 and :166-167: a non-periodic critical hit of a SpenderImpact spell extends Inner Demon 804216 by $806236s1 = 1000 ms, BasePoints 999 + 1). Sunder 705121 schedules three explosions of 712399 (SPELL_EFFECT_SCHOOL_DAMAGE, a direct hit, a SpenderImpact id) 300 ms apart, centred 2.2, 6.2 and 10.2 yd in front of the caster (Felsworn ADR 0035) with an 8 yd radius (EffectRadiusIndex 14 = 8 yd); the dummy is placed 17 yd in front of the caster (dummy_distance 17), inside Explosion 3 only (dist 6.8 <= 9.5; Explosion 2 is 10.8 > 9.5), so one critical hit (placed 3 yd in front it was struck by two explosions: Inner Demon present until about 7000 ms, plan fw-vb6b probe1). The strike is forced critical. Inner Demon is set by harness set_aura on the caster before the Felfury fixtures in both phases (precondition fixture); its duration at application is 5000 ms x max(1, Felfury) (AscensionFelswornAbilities.cpp:72-73) = 5000 ms, so 5000 ms without the talent (control: 806235 not learned) and 6000 ms with one critical strike. The aura is read in game time 6050 ms after the cast: absent (6040 to 6075 ms): the pair of reads (present at 5925 ms, absent at 6050 ms) puts the extension between 923 and 1086 ms against the stated 1000 ms, excluding a value 10% off. Reference search 2026-11-24: coa-history spell 806235: 0 events in 186 logs (a passive leaves no event; positive control 804216 Inner Demon: found); bindmysoul talents snapshot: 'Direct critical strikes with Felfury spenders now extend the duration of Inner Demon by 1 sec' (same figure); nothing else found.",
       "void_on_cast_failure": true,
-      "dummy_distance": 1
+      "dummy_distance": 17
     },
     {
       "spell": 806235,
@@ -26903,10 +26915,10 @@
     },
     {
       "spell": 707444,
-      "name": "Hellfire Carver (a full Carve channel: each further Fel Fireball target struck takes less damage, 9 targets)",
+      "name": "Hellfire Carver (a full Carve channel: Fel Fireball deals full damage to the 11th target, no falloff)",
       "kind": "metric_delta",
-      "variant": "target_order",
-      "label_suffix": "target_order",
+      "variant": "no_falloff",
+      "label_suffix": "no_falloff",
       "quote": "dealing less damage with each target struck.",
       "trigger_spell": 801312,
       "gate_spell": 707444,
@@ -26916,10 +26928,10 @@
         800206
       ],
       "setup_wait_ms": 3000,
-      "metric": "spell_damage_count",
+      "metric": "spell_damage_total",
       "fields": {
         "spell": 801312,
-        "target": "dummy"
+        "target": "area10"
       },
       "area_dummies": [
         3.2,
@@ -26929,13 +26941,12 @@
         4.0,
         4.2,
         4.4,
-        4.6
+        4.6,
+        4.8,
+        5.0
       ],
-      "area_sum": true,
-      "before_expected": 1,
-      "expected": 10,
-      "tolerance": 0,
-      "expected_gain": 9,
+      "before_expected": 0,
+      "expected": 1.0,
       "wait_ms": 3500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
@@ -26957,46 +26968,49 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
         ]
       ],
-      "target_order": {
-        "spell": 801312,
-        "events": 1,
-        "centre": "dummy",
-        "casts": 16
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 801312,
+          "target": "dummy"
+        },
+        "ratio": 1.0,
+        "tolerance": 0.15,
+        "least": 10,
+        "source": "Felsworn ADR 0035: August 2026 Ascension live logs (Halyaxx fight 2780) show 11 targets taking ~1,008-1,368 non-crit each (0% falloff vs 1,069-1,070 ST); decay block removed from AscensionFelswornAbilities.cpp."
       },
-      "observe_source": "Hellfire Carver 707444 Description (server DBC set): 'Casting Carve now makes your next Fel Fireball instant cast and causes it to strike 1 additional enemy near the primary target based on how long you channeled, up to a maximum of 10 enemies, dealing less damage with each target struck.' The tooltip states a direction only (no figure). A real full Carve 800206 (setup cast, channel ended after 3000 ms) precedes one real Fel Fireball 801312 at the primary dummy (3 yd); eight more dummies stand at 3.2 to 4.6 yd from the caster, so 9 targets, all inside the cap (mentor D-100 (4): 9 targets judged strictly). The plain judge sums the hits (before, Hellfire Carver not learned: 1, the primary; after: 1 + 9). target_order (mentor D-101) repeats the treatment 16 times and reads per cast each target's 801312 damage without critical, resisted or blocked hits and every position: the targets are ranked by their measured distance from the primary (the order key; it is chosen because the server picks the extra targets nearest the primary first, AscensionFelswornAbilities.cpp:148-160 with the sort by distance in AscensionFelsworn.cpp:174-186, and scales the damage by target rank, AscensionFelswornAbilities.cpp:228-238), and the mean damage per rank must fall strictly over the 9 ranks. A cast with two distances within 0.01 yd is void. Sizing: Fel Fireball rolls die 5 (EffectDieSides 5) on a hit of about 24 at the primary, so one cast can invert two adjacent ranks (read 23 then 24 in one cast); the judge takes the mean of 16 casts: a bootstrap of the per-rank reads of two runs (12 casts) gives a non-falling mean with probability 1e-5 per run at 12 casts (2.2e-3 with 8 casts), a conservative bound for the 16 casts used, and a rank is unmeasured only when the target took a critical, resisted or blocked hit in all 16 casts (1 such hit in 124 reads of two runs). The server factor max(0.2, 1 - 0.1 x rank) reaches 0.2 at the 9th target, so its floor binds only from the 10th target struck, outside the 9 judged targets; owner ruling Felsworn O-37 (2026-11-24, question N-12, Felsworn ADR 0031) keeps the floor: targets 9 to 11 are conformant by the ruling. Reference search 2026-11-24: coa-history spell 803715 (Carve end slash): 1086 SPELL_DAMAGE events by players in 5 logs (188 crits, 37 to 1630), no channel length or target rank in the log lines; spell 801312: 0 events (live Fel Fireball logs under 501286-501288 carry no Hellfire Carver marker); bindmysoul snapshot and earlier searches (fw-ea5) found nothing beyond the tooltips."
+      "observe_source": "Felsworn ADR 0035 (partially supersedes ADR 0031 for 707444 only): August 2026 live Halyaxx fight 2780 (22:27:39.813, 22:28:00.187) strikes 11 targets with ~1,008-1,368 non-crit Fel Fireball each (0% falloff; single-target 2782 is 1,069-1,070). A full Carve 800206 precedes one Fel Fireball 801312 on dummy (3 yd) plus 10 extras at 3.2..5.0 yd with no-crit 984954, spell penetration 823764, and player_spell_power +10000 (~5024 +- 2 per target, eliminating die-5 noise). Before 707444 is learned area10 takes 0; after, area10 / dummy is 1.0 within 0.15 (Carve 803715 keeps ADR 0031 falloff).",
+      "player_spell_power": 10000
     },
     {
       "spell": 800206,
-      "name": "Carve (end slash: each further target struck takes less damage, 9 targets)",
+      "name": "Carve (end slash: single target baseline, N = 1)",
       "kind": "metric_delta",
-      "variant": "target_order",
-      "label_suffix": "target_order",
+      "variant": "single_target",
+      "label_suffix": "single_target",
       "quote": "dealing less damage with each target struck.",
       "trigger_spell": 800206,
       "target": "dummy",
       "cast_power": 100,
       "cast_in_before": false,
-      "metric": "spell_damage_count",
+      "metric": "spell_damage_total",
       "fields": {
         "spell": 803715,
-        "target": "dummy"
+        "target": "dummy",
+        "critical": false
       },
-      "area_dummies": [
-        3.5,
-        4.0,
-        4.5,
-        5.0,
-        5.5,
-        6.0,
-        6.5,
-        7.0
-      ],
-      "area_sum": true,
       "before_expected": 0,
-      "expected": 18,
-      "tolerance": 0,
+      "expected": 726,
+      "after_at_least": 640,
+      "after_at_most": 820,
       "wait_ms": 3000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
@@ -27012,15 +27026,85 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
         ]
       ],
-      "target_order": {
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "Felsworn ADR 0036 (owner ruling 2026-12-19, superseding O-37 / ADR 0031 for Carve 800206/803715 only). SpellCustomAttr.dbc marks 803715 and 807422 with f4 = 0x80000000; live Ascension combat logs (2026-08-10, 2026-08-11, 2026-08-20, 2026-08-25) show uniform damage across all struck targets scaled by (0.5 + 0.5 / N) with a 10 / N soft cap above 10 targets and no 25-target break. With the Tyrant weapon set (item 2529 both hands, reference_stats AP 312), a full channel (10 steps) on N = 1 dummy (16255 set to -100 to suppress melee crits) deals 1.00x channel damage (~726 total across both hands; band [640..820], disjoint from N = 9 [340..470])."
+    },
+    {
+      "spell": 800206,
+      "name": "Carve (end slash: less damage per target on 9 targets, N = 9)",
+      "kind": "metric_delta",
+      "variant": "multi_target_falloff",
+      "label_suffix": "multi_target_falloff",
+      "quote": "dealing less damage with each target struck.",
+      "trigger_spell": 800206,
+      "target": "dummy",
+      "cast_power": 100,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
         "spell": 803715,
-        "events": 2,
-        "centre": "caster",
-        "casts": 8
+        "target": "dummy",
+        "critical": false
       },
-      "observe_source": "Carve 800206 Description (server DBC set): 'Upon ending the channel, slash in front of you, dealing increased Weapon Damage with both weapons based on how long you channel, dealing less damage with each target struck.' Direction only (no figure). One real Carve at the dummy (3 yd) with eight more dummies at 3.5 to 7.0 yd in front of the caster; the channel runs out (3000 ms wait against DurationIndex 66, 2500 ms). The plain judge counts the end slash 803715 on the 9 targets, both weapons each (before: no cast, 0; after: 18). target_order (mentor D-101) repeats the full channel 8 times and reads per cast each target's 803715 damage without critical, resisted or blocked hits (both hands) and every position: targets are ranked by measured distance from the caster (the order key; chosen because the server strikes the enemies in front nearest first, AscensionFelswornAuras.cpp:228-246), and the mean per rank must fall strictly over the 9 ranks. Sizing: the weapon roll makes one cast too noisy for adjacent ranks (the first run read 681 at rank 1 and 689 at rank 2 in one cast), hence the mean of 8 casts: a uniform model over the observed per-target spread gives no non-falling mean in 200,000 trials of 8 casts (1.6e-4 with 4); no critical hit in 144 reads of the first run. The 0.2 floor of the server factor (max(0.2, 1 - 0.1 x rank), AscensionFelswornAuras.cpp:237) binds only from the 10th target struck, outside the 9 judged targets; Carve has no target cap (the loop stops at 25, AscensionFelswornAuras.cpp:248), so the slash stays at the floor from the 10th enemy; owner ruling Felsworn O-37 (2026-11-24, question N-12, Felsworn ADR 0031) keeps the floor. Felfury 800058 x6 and 803468 are precondition fixtures. Reference search 2026-11-24: coa-history spell 803715 (Carve end slash): 1086 SPELL_DAMAGE events by players in 5 logs (188 crits, 37 to 1630), no channel length or target rank in the log lines; spell 801312: 0 events (live Fel Fireball logs under 501286-501288 carry no Hellfire Carver marker); bindmysoul snapshot and earlier searches (fw-ea5) found nothing beyond the tooltips."
+      "area_dummies": [
+        3.5,
+        4.0,
+        4.5,
+        5.0,
+        5.5,
+        6.0,
+        6.5,
+        7.0
+      ],
+      "before_expected": 0,
+      "expected": 403,
+      "after_at_least": 340,
+      "after_at_most": 470,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          800058,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          803468,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "Felsworn ADR 0036 (owner ruling 2026-12-19, superseding O-37 / ADR 0031 for Carve 800206/803715 only). Eight additional dummies stand at 3.5 to 7.0 yd in front of the caster (N = 9 targets inside the 8 yd 180-degree cone); area_sum is omitted so only the primary dummy's non-critical 803715 total is read. Uniform (0.5 + 0.5 / 9) = 0.5556x scales the single-target ~726 baseline down to ~403 (band [340..470], disjoint from N = 1 [640..820] and from the old rank-0 primary ~726)."
     },
     {
       "spell": 800206,
@@ -32510,14 +32594,14 @@
     },
     {
       "spell": 705121,
-      "name": "Sunder (3 progressive 712399 explosions at 4, 11, 18 yd in front of caster)",
+      "name": "Sunder (3 progressive 712399 explosions at 2.2, 6.2, 10.2 yd in front of caster)",
       "kind": "metric_delta",
       "variant": "three_explosions",
       "label_suffix": "three_explosions",
       "quote": "Sunder the ground progressively infront of you, causing 3 explosions one after another",
       "trigger_spell": 705121,
       "target": "dummy",
-      "dummy_distance": 11,
+      "dummy_distance": 6,
       "measure_actor": "caster",
       "cast_in_before": false,
       "cast_power": 100,
@@ -32544,13 +32628,13 @@
       "area_dummies": {
         "placed": [
           {
-            "dx": 1.0,
+            "dx": -4.0,
             "dy": 0.0,
             "before_expected": 0,
             "expected": 1
           },
           {
-            "dx": 24.0,
+            "dx": 17.0,
             "dy": 0.0,
             "before_expected": 0,
             "expected": 1
@@ -32568,18 +32652,18 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "AscensionFelswornAbilities.cpp:455-482 schedules 3 casts of 712399 (RadiusIndex 14 = 8 yd + 1.5 yd dummy reach = 9.5 yd) at t=0/300/600 ms at distances 4, 11, 18 yd ahead of caster. Primary dummy at dx=11 yd is within 9.5 yd of all 3 explosions (spell_damage_count 0 -> 3); placed dummy at dx=1 yd is within reach of ONLY Explosion 1 at 4 yd (0 -> 1); placed dummy at dx=24 yd is within reach of ONLY Explosion 3 at 18 yd (0 -> 1). Proves all 3 explosions fire along the 4/11/18 yd line (paired with three_explosions_staged for temporal 0/300/600 ms staging)."
+      "observe_source": "Felsworn ADR 0035: AscensionFelswornAbilities.cpp schedules 3 casts of 712399 (RadiusIndex 14 = 8 yd + 1.5 yd dummy reach = 9.5 yd) at t=0/300/600 ms at distances 2.2, 6.2, 10.2 yd ahead of caster. Primary dummy at dx=6 yd is within 9.5 yd of all 3 explosions (0 -> 3); placed dummy at dx=-4.0 yd is within reach of ONLY Explosion 1 at 2.2 yd (dist 6.2 <= 9.5; Explosion 2 is 10.2 > 9.5) (0 -> 1); placed dummy at dx=17.0 yd is within reach of ONLY Explosion 3 at 10.2 yd (dist 6.8 <= 9.5; Explosion 2 is 10.8 > 9.5) (0 -> 1)."
     },
     {
       "spell": 705121,
-      "name": "Sunder (3 explosions staged over time: 1 hit at 150 ms, 3 hits at 1500 ms, dx=24 unstruck at 150 ms)",
+      "name": "Sunder (3 explosions staged over time: 1 hit at 150 ms, 3 hits at 1500 ms, dx=17 unstruck at 150 ms)",
       "kind": "metric_delta",
       "variant": "three_explosions_staged",
       "label_suffix": "three_explosions_staged",
       "quote": "Sunder the ground progressively infront of you, causing 3 explosions one after another",
       "trigger_spell": 705121,
       "target": "dummy",
-      "dummy_distance": 11,
+      "dummy_distance": 6,
       "measure_actor": "caster",
       "gate_timing": "start",
       "trigger_only_after": true,
@@ -32607,13 +32691,13 @@
       "area_dummies": {
         "placed": [
           {
-            "dx": 1.0,
+            "dx": -4.0,
             "dy": 0.0,
             "before_expected": 0,
             "expected": 1
           },
           {
-            "dx": 24.0,
+            "dx": 17.0,
             "dy": 0.0,
             "before_expected": 0,
             "expected": 0
@@ -32643,7 +32727,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "Temporal staging proof paired with three_explosions: AscensionFelswornAbilities.cpp:455-482 schedules 712399 at t=0/300/600 ms. At 150 ms (between Explosion 1 at 0 ms and Explosion 2 at 300 ms), dummy at dx=11 has received exactly 1 hit (rejecting simultaneous explosions) and placed dummy at dx=24 (within reach of Explosion 3 only) has 0 hits; 1350 ms later (t=1500 ms), dummy at dx=11 reaches 3 total hits."
+      "observe_source": "Felsworn ADR 0035: Temporal staging proof paired with three_explosions. AscensionFelswornAbilities.cpp schedules 712399 at t=0/300/600 ms at 2.2, 6.2, 10.2 yd. At 150 ms, dummy at dx=6 yd has received exactly 1 hit, placed dummy at dx=-4.0 yd (wave 1 only) has 1 hit, and placed dummy at dx=17.0 yd (wave 3 only) has 0 hits; at 1500 ms, dummy at dx=6 yd reaches 3 total hits."
     },
     {
       "spell": 705121,
@@ -32654,7 +32738,7 @@
       "quote": "causing 3 explosions one after another that deal ${$712399m1*$<scalingbp>+$AP*0.2+$SP*.25} Chaos Damage,",
       "trigger_spell": 705121,
       "target": "dummy",
-      "dummy_distance": 24,
+      "dummy_distance": 17,
       "measure_actor": "caster",
       "cast_in_before": false,
       "cast_power": 100,
@@ -32696,7 +32780,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "712399 Effect[0] BP 244 + DS 1 = 245, ScalingBase(60) = 0.9874309669 (AscensionScalingBase.cpp:15), AP coeff 0.20, SP coeff 0.25 (AscensionFelswornData.h:63). Dummy at 24 yd is struck by ONLY Explosion 3 (at 18 yd, dist 6 yd <= 9.5 yd; Explosion 2 at 11 yd is 13 yd away > 9.5 yd). At ref AP 312, SP 0 (no-crit 984954, spellpen 823764): 245 * 0.987431 + 312 * 0.20 = 304.32 -> [303, 306]."
+      "observe_source": "712399 Effect[0] BP 244 + DS 1 = 245, ScalingBase(60) = 0.9874309669 (AscensionScalingBase.cpp:15), AP coeff 0.20, SP coeff 0.25 (AscensionFelswornData.h:63). Dummy at 17 yd is struck by ONLY Explosion 3 (at 10.2 yd, dist 6.8 yd <= 9.5 yd; Explosion 2 at 6.2 yd is 10.8 yd away > 9.5 yd; Felsworn ADR 0035). At ref AP 312, SP 0 (no-crit 984954, spellpen 823764): 245 * 0.987431 + 312 * 0.20 = 304.32 -> [303, 306]."
     },
     {
       "spell": 705121,
@@ -32707,7 +32791,7 @@
       "quote": "causing 3 explosions one after another that deal ${$712399m1*$<scalingbp>+$AP*0.2+$SP*.25} Chaos Damage,",
       "trigger_spell": 705121,
       "target": "dummy",
-      "dummy_distance": 24,
+      "dummy_distance": 17,
       "measure_actor": "caster",
       "cast_in_before": false,
       "cast_power": 100,
@@ -32750,7 +32834,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "As explosion_base with player_attack_power +10000 (total AP 10312): 245 * 0.987431 + 10312 * 0.20 = 2304.32 -> [2302, 2306], proving +0.20 * AP scaling (AscensionFelswornData.h:63)."
+      "observe_source": "As explosion_base with player_attack_power +10000 (total AP 10312): 245 * 0.987431 + 10312 * 0.20 = 2304.32 -> [2302, 2306], proving +0.20 * AP scaling (AscensionFelswornData.h:63). (Felsworn ADR 0035: dummy at 17 yd isolates Explosion 3 at 10.2 yd.)"
     },
     {
       "spell": 705121,
@@ -32761,7 +32845,7 @@
       "quote": "causing 3 explosions one after another that deal ${$712399m1*$<scalingbp>+$AP*0.2+$SP*.25} Chaos Damage,",
       "trigger_spell": 705121,
       "target": "dummy",
-      "dummy_distance": 24,
+      "dummy_distance": 17,
       "measure_actor": "caster",
       "cast_in_before": false,
       "cast_power": 100,
@@ -32804,7 +32888,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "As explosion_base with player_spell_power +10000 (plain int, since trigger spell 705121 has SchoolMask 1 Physical while explosion 712399 is SchoolMask 127 Chaos): 245 * 0.987431 + 312 * 0.20 + 10000 * 0.25 = 2804.32 -> [2802, 2806], proving +0.25 * SP scaling (AscensionFelswornData.h:63)."
+      "observe_source": "As explosion_base with player_spell_power +10000 (plain int, since trigger spell 705121 has SchoolMask 1 Physical while explosion 712399 is SchoolMask 127 Chaos): 245 * 0.987431 + 312 * 0.20 + 10000 * 0.25 = 2804.32 -> [2802, 2806], proving +0.25 * SP scaling (AscensionFelswornData.h:63). (Felsworn ADR 0035: dummy at 17 yd isolates Explosion 3 at 10.2 yd.)"
     },
     {
       "spell": 705121,
@@ -32815,9 +32899,9 @@
       "quote": "split amongst all enemies struck,",
       "trigger_spell": 705121,
       "target": "dummy",
-      "dummy_distance": 24,
+      "dummy_distance": 17,
       "area_dummies": [
-        24.0
+        17.0
       ],
       "measure_actor": "caster",
       "cast_in_before": false,
@@ -32869,9 +32953,9 @@
         "ratio": 1.0,
         "tolerance": 0.02,
         "least": 100,
-        "source": "AscensionFelswornContracts.cpp:308 sets SPELL_ATTR0_CU_SHARE_DAMAGE on 712399; both dummies at 24 yd take equal half shares (~152 each, 0.5x of single-target 304)."
+        "source": "Felsworn ADR 0035: AscensionFelswornAbilities.cpp divides 712399 damage by struck target count in OnSpellCalculatedTarget (replacing dead SPELL_ATTR0_CU_SHARE_DAMAGE). Both dummies at 17 yd take equal half shares (~152 each, 0.5x of single-target 304, matching live fights 2950/2953/2780)."
       },
-      "observe_source": "AscensionFelswornContracts.cpp:308 sets SPELL_ATTR0_CU_SHARE_DAMAGE on 712399. Two dummies placed at 24 yd (struck ONLY by Explosion 3 at 18 yd) each take 304.32 / 2 = 152.16 ([151, 154]), 0.5x of explosion_base (304.32), and same_arm_ratio confirms area1 takes the equal 1.0 share."
+      "observe_source": "Felsworn ADR 0035: dead SPELL_ATTR0_CU_SHARE_DAMAGE removed from 712399; OnSpellCalculatedTarget divides 712399 damage by struck target count (effectMask & 1), matching the tooltip and August 2026 live logs (2950: 585 1T vs 292 2T crit; 2953: 87 4T; 2780: 24-28 AoE). Two dummies at 17 yd (struck ONLY by Explosion 3 at 10.2 yd) each take 304.32 / 2 = 152.16 ([151, 154]), and same_arm_ratio confirms 1.0."
     },
     {
       "spell": 705121,
@@ -32924,7 +33008,7 @@
       "wait_ms": 13000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "556503 Effect[0] PERSISTENT_AREA_AURA PERIODIC_DAMAGE (Radius 5 yd, Dur 12000 ms, Amp 3000 ms = 4 ticks, BP 94, DS 2 -> 95..96), ScalingBase(60) = 0.987431, AP coeff 0.12 (AscensionFelswornData.h:48). Dummy at 4 yd stands inside patch 1 (4 yd) and outside patch 2 (11 yd, dist 7 > 5). 4 ticks at ref AP 312 = 4 * (95..96 * 0.987431 + 312 * 0.12) = 524.98..528.93 -> [520, 534]."
+      "observe_source": "556503 Effect[0] PERSISTENT_AREA_AURA PERIODIC_DAMAGE (Radius 10 yd, RadiusIndex 13, MaxAffectedTargets 0; single patch cast at t=0 at 6.2 yd midpoint per Felsworn ADR 0035, Dur 12000 ms, Amp 3000 ms = 4 ticks, BP 94, DS 2 -> 95..96), ScalingBase(60) = 0.987431, AP coeff 0.12 (AscensionFelswornData.h:48). Dummy at 4 yd stands inside the 10 yd patch (dist 2.2 <= 11.5). 4 ticks at ref AP 312 = 4 * (95..96 * 0.987431 + 312 * 0.12) = 524.98..528.93 -> [520, 534]."
     },
     {
       "spell": 705121,
@@ -32978,7 +33062,7 @@
       "wait_ms": 13000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "As dot_base with player_attack_power +10000 (total AP 10312): 4 ticks = 4 * (95..96 * 0.987431 + 10312 * 0.12) = 5324.98..5328.93 -> [5318, 5336], proving +0.12 * AP per tick (AscensionFelswornData.h:48)."
+      "observe_source": "As dot_base with player_attack_power +10000 (total AP 10312): 4 ticks = 4 * (95..96 * 0.987431 + 10312 * 0.12) = 5324.98..5328.93 -> [5318, 5336], proving +0.12 * AP per tick (AscensionFelswornData.h:48). (Felsworn ADR 0035: single 556503 patch at 6.2 yd, RadiusIndex 13 = 10 yd, MaxAffectedTargets 0.)"
     },
     {
       "spell": 705121,
@@ -33024,7 +33108,7 @@
       "wait_ms": 13000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "556503 DurationIndex 29 = 12000 ms, Amplitude 3000 ms, Attr5 0x0 (no initial tick): dummy at 4 yd receives exactly 4 ticks of 556503 over 13000 ms."
+      "observe_source": "556503 DurationIndex 29 = 12000 ms, Amplitude 3000 ms, Attr5 0x0 (no initial tick): single patch cast at t=0 at 6.2 yd (RadiusIndex 13 = 10 yd, MaxAffectedTargets 0; Felsworn ADR 0035) gives dummy at 4 yd exactly 4 ticks of 556503 over 13000 ms."
     },
     {
       "spell": 705121,
@@ -33156,13 +33240,13 @@
               "target": "dummy"
             },
             "before_expected": 0,
-            "expected": 2,
+            "expected": 3,
             "tolerance": 0,
-            "source": "Confirms 712399 hit dummy at 4 yd (Explosions 1 & 2 = 2 hits) so 803477 absence is due to Inner Demon being off, not a missed cast."
+            "source": "Confirms 712399 hit dummy at 4 yd (Explosions 1, 2 & 3 = 3 hits at 2.2/6.2/10.2 yd; Felsworn ADR 0035) so 803477 absence is due to Inner Demon being off, not a missed cast."
           }
         ]
       },
-      "observe_source": "Control for inner_demon_ap: without Inner Demon 804216 active, Sunder 705121 still hits dummy with 712399 (2 hits at 4 yd) but never applies 803477 (0 -> 0)."
+      "observe_source": "Control for inner_demon_ap: without Inner Demon 804216 active, Sunder 705121 still hits dummy with 712399 (3 hits at 4 yd; Felsworn ADR 0035) but never applies 803477 (0 -> 0)."
     },
     {
       "spell": 705121,
@@ -33230,7 +33314,7 @@
       "quote": "Inner Demon: Affected enemies have their attack power reduced by ${($803477m1+$803477ppl1)*-1} for $/1000;807428s3 sec.",
       "trigger_spell": 705121,
       "target": "dummy",
-      "dummy_distance": 24,
+      "dummy_distance": 17,
       "measure_actor": "dummy",
       "cast_in_before": false,
       "cast_power": 100,
@@ -33276,7 +33360,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "803477 duration lower edge (20000 ms supplied by Inner Demon helper aura 807428 Effect[2] SPELLMOD_DURATION): dummy at 24 yd receives a single 712399 hit at t=600 ms (Explosion 3, no refresh from earlier explosions), so 803477 expires near 20600 ms; aura is held at 19000 ms (18400 ms elapsed > 0.9 * 20000 = 18000 ms)."
+      "observe_source": "803477 duration lower edge (20000 ms supplied by Inner Demon helper aura 807428 Effect[2] SPELLMOD_DURATION): dummy at 17 yd (Explosion 3 at 10.2 yd, dist 6.8 <= 9.5; Felsworn ADR 0035) receives a single 712399 hit at t=600 ms (Explosion 3, no refresh from earlier explosions), so 803477 expires near 20600 ms; aura is held at 19000 ms (18400 ms elapsed > 0.9 * 20000 = 18000 ms)."
     },
     {
       "spell": 705121,
@@ -33287,7 +33371,7 @@
       "quote": "Inner Demon: Affected enemies have their attack power reduced by ${($803477m1+$803477ppl1)*-1} for $/1000;807428s3 sec.",
       "trigger_spell": 705121,
       "target": "dummy",
-      "dummy_distance": 24,
+      "dummy_distance": 17,
       "measure_actor": "dummy",
       "cast_in_before": false,
       "cast_power": 100,
@@ -33333,7 +33417,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "803477 duration upper edge (20000 ms supplied by Inner Demon helper aura 807428 Effect[2] SPELLMOD_DURATION): dummy at 24 yd receives a single 712399 hit at t=600 ms, so 803477 expires near 20600 ms; aura is absent at 21500 ms (20900 ms elapsed < 1.1 * 20000 = 22000 ms), paired with inner_demon_held_19s."
+      "observe_source": "803477 duration upper edge (20000 ms supplied by Inner Demon helper aura 807428 Effect[2] SPELLMOD_DURATION): dummy at 17 yd (Explosion 3 at 10.2 yd, dist 6.8 <= 9.5; Felsworn ADR 0035) receives a single 712399 hit at t=600 ms, so 803477 expires near 20600 ms; aura is absent at 21500 ms (20900 ms elapsed < 1.1 * 20000 = 22000 ms), paired with inner_demon_held_19s."
     },
     {
       "spell": 707901,

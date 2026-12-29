@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "name": "Ragefire Chasm: on Mythic, Taragaman the Hungerer's Fire Nova deals 6.667 times, his Massive Fire Nova twice its damage (#11768)",
+  "name": "Ragefire Chasm: on Mythic, Taragaman the Hungerer's Fire Nova deals 6.667 times, his Massive Fire Nova 1.4 times its damage (#11768)",
   "contract": [
     "Taragaman the Hungerer 11520 casts the SpellDifficulty variant of each nova: on Mythic Fire Nova 381390 and",
     "Massive Fire Nova 2102518. Our tester measured about 300 and 3k there and asked for about 2k and 6k.",
-    "coa_dungeon_creature_damage rows for Taragaman and these spells raise them x6.667 and x2. Other casters keep their damage.",
+    "coa_dungeon_creature_damage rows for Taragaman and these spells raise them x6.667 and x1.4. Other casters keep their damage.",
     "The scenario compares Taragaman with Jergosh the Invoker 11518 casting the same spells, on Mythic."
   ],
   "timeout_ms": 60000,
@@ -89,6 +89,12 @@
       "equals": 2102518
     },
     {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 6000,
+      "maximum": 6000
+    },
+    {
       "action": "snapshot",
       "actor": "hero",
       "metric": "script_spell_damage_taken",
@@ -116,15 +122,15 @@
       "save_as": "plain_massive"
     },
     {
-      "label": "DISCRIMINATING: his Mythic Massive Fire Nova comes out twice as high as Jergosh's",
+      "label": "DISCRIMINATING: his Mythic Massive Fire Nova comes out 1.4 times as high as Jergosh's",
       "action": "assert",
       "actor": "hero",
       "metric": "script_spell_damage_taken",
       "target": "taragaman",
       "spell": 2102518,
       "ratio_to": "plain_massive",
-      "min": 1.98,
-      "max": 2.02
+      "min": 1.38,
+      "max": 1.42
     },
     {
       "action": "snapshot",
@@ -154,15 +160,15 @@
       "save_as": "plain_heroic_massive"
     },
     {
-      "label": "DISCRIMINATING: his Heroic Massive Fire Nova comes out 1.538 times Jergosh's",
+      "label": "DISCRIMINATING: his Heroic Massive Fire Nova comes out 1.077 times Jergosh's",
       "action": "assert",
       "actor": "hero",
       "metric": "script_spell_damage_taken",
       "target": "taragaman",
       "spell": 2102517,
       "ratio_to": "plain_heroic_massive",
-      "min": 1.52,
-      "max": 1.56
+      "min": 1.06,
+      "max": 1.09
     }
   ]
 }

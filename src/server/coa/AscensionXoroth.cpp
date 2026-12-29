@@ -283,6 +283,8 @@ void Refresh(Player* player)
         {
             if (!pet->HasAura(520662))
                 Cast(player, pet, 520662);
+            if (!pet->HasAura(61017))
+                pet->AddAura(61017, pet);
             if (Aura* scaling = pet->GetAura(520662))
             {
                 int32 apBonus = int32(std::max(0.0f, player->GetTotalAttackPowerValue(BASE_ATTACK)));

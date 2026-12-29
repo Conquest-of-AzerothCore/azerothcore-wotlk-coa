@@ -153,6 +153,14 @@ MythicPlus.Caps.StartWeek = 0
 MythicPlus.Spoils.MythicDungeonFinderOnly = 1
 
 #
+#    MythicPlus.MarkOfTriumph.GainRate
+#        Description: Multiplier for the Marks of Triumph a Heroic or Mythic dungeon boss and a
+#                     dungeon completion give. Values below 1 count as 1. Reloadable.
+#        Default:     1
+
+MythicPlus.MarkOfTriumph.GainRate = 1
+
+#
 #    MythicPlus.ExcludedDungeons
 #        Description: LFG dungeons new keys never point at (space or comma separated).
 #        Default:     "2045 2046" (Blackrock Caverns, not restored yet)

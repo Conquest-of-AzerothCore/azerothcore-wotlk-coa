@@ -1,0 +1,359 @@
+{
+  "schema": 1,
+  "name": "Kadriur, the thief and the pretzel",
+  "contract": "Find the box. Make the real thief surrender to a near-lethal blow, turn in there, buy the pretzel from Kala's vendor window and bring it up to Kadriur.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -6584.7,
+    "y": -1271,
+    "z": 339.3,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 54
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Kadriur has his recorded appearance",
+      "metric": "nearby_creature_display",
+      "equals": 14670,
+      "within_ms": 2500,
+      "entry": 255236
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254097 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254097
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254110 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254110
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254096 from 255236",
+      "quest": 254096,
+      "entry": 255236
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254096 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254096
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -6605,
+      "y": -1267.2,
+      "z": 265.7,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254096 in at 255032",
+      "quest": 254096,
+      "reward": 0,
+      "gameobject": 255032
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254096 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254096
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254097 from 255032",
+      "quest": 254097,
+      "gameobject": 255032
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254097 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254097
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -6643,
+      "y": -1335,
+      "z": 253.8,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The thief uses the recorded dwarf",
+      "metric": "nearby_creature_display",
+      "equals": 7799,
+      "within_ms": 2500,
+      "entry": 255235
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255235,
+      "as": "thief"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255235,
+      "damage_pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254097 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254097
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The thief releases his attacker",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The thief yields",
+      "metric": "can_attack",
+      "equals": 0,
+      "within_ms": 2500,
+      "target": "thief"
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254097 in at 255235",
+      "quest": 254097,
+      "reward": 0,
+      "entry": 255235
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254097 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254097
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254110 from 255235",
+      "quest": 254110,
+      "entry": 255235
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254110 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254110
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -6550.133,
+      "y": -1218.197,
+      "z": 318.64,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "set_money",
+      "actor": "p",
+      "value": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355075",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355075
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255181,
+      "as": "kala"
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "target": "kala"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Kala charges 20 silver at neutral reputation",
+      "metric": "vendor_price",
+      "equals": 2000,
+      "within_ms": 2500,
+      "item": 355075
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 418,
+      "consumed": false,
+      "label": "Purchase a Magma-Spiced Pretzel",
+      "fields": [
+        {
+          "actor_guid": "kala"
+        },
+        {
+          "u32": 355075
+        },
+        {
+          "vendor_slot": 355075
+        },
+        {
+          "u32": 1
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355075",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355075
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254110 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254110
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -6584.7,
+      "y": -1271,
+      "z": 339.3,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254110 in at 255236",
+      "quest": 254110,
+      "reward": 0,
+      "entry": 255236
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254110 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254110
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355075",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355075
+    }
+  ]
+}

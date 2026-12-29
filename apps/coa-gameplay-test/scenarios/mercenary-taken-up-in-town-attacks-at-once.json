@@ -11,9 +11,11 @@
     "the server free-for-all flag off in town, so taking up Mercenary sent its client no update of",
     "UNIT_FIELD_BYTES_2 and it kept seeing itself without the flag. A War Mode Human waits in Sentinel Hill (area",
     "108) until Entering Town unflags it and takes up Mercenary for Hire! there. Discriminating: its client is",
-    "sent itself as free-for-all at once. A flagged War Mode Human then walks in under Entering Town: the",
-    "Mercenary is sent it as free-for-all, the server lets it attack, and its melee lands. Rendering of",
-    "nameplates is not observed."
+    "sent itself as free-for-all at once. A flagged War Mode Human then walks in under Entering Town: the server",
+    "lets the Mercenary attack it, and its melee lands. That the arrival is sent as free-for-all is not checked",
+    "here: a player who comes into view already flagged is sent in a create block, which sent_free_for_all_pvp",
+    "does not read (mercenary-attacks-pvp-flagged-player-in-town covers the flag). Rendering of nameplates is not",
+    "observed."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -172,15 +174,6 @@
       "actor": "arrival",
       "metric": "aura",
       "spell": 999119,
-      "equals": 1,
-      "within_ms": 2000
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: the Mercenary is sent it as free-for-all",
-      "actor": "mercenary",
-      "metric": "sent_free_for_all_pvp",
-      "target": "arrival",
       "equals": 1,
       "within_ms": 2000
     },

@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "name": "Whelps at Ram Ranch",
+  "contract": "A dwarf accepts the independent whelp quest alone, defeats four of each color and returns to Dorin.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -3627.659,
+    "y": -2749.037,
+    "z": 19.327,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 3,
+      "class": 1,
+      "level": 28
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254077 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254077
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254076 from 991508",
+      "quest": 254076,
+      "entry": 991508
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254076 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254076
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 5500,
+      "value": 5500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -3549.44,
+      "y": -3021.78,
+      "z": 11.023,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 1042,
+      "kill": true,
+      "radius": 95,
+      "all": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 5500,
+      "value": 5500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -3511.92,
+      "y": -3082.55,
+      "z": 19.87,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 1043,
+      "kill": true,
+      "radius": 90,
+      "all": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 5500,
+      "value": 5500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -3367.2,
+      "y": -3062.04,
+      "z": 22.352,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 1069,
+      "kill": true,
+      "radius": 90,
+      "all": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254076 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254076
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -3627.659,
+      "y": -2749.037,
+      "z": 19.327,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254076 in at 991508",
+      "quest": 254076,
+      "reward": 0,
+      "entry": 991508
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254076 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254076
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 1397885",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 1397885
+    }
+  ]
+}

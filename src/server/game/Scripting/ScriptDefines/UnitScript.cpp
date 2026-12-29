@@ -24,6 +24,11 @@ void ScriptMgr::OnBeforeHealAbsorb(HealInfo& healInfo)
     CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_BEFORE_HEAL_ABSORB, script->OnBeforeHealAbsorb(healInfo));
 }
 
+void ScriptMgr::OnHealResolved(HealInfo const& healInfo, uint32 restoredHealth)
+{
+    CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_HEAL_RESOLVED, script->OnHealResolved(healInfo, restoredHealth));
+}
+
 void ScriptMgr::OnAfterAuraEffectCalculateAmount(AuraEffect const* effect, Unit* caster, int32& amount)
 {
     CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_AFTER_AURA_EFFECT_CALCULATE_AMOUNT,
@@ -63,6 +68,13 @@ void ScriptMgr::ModifyMeleeDamage(Unit* target, Unit* attacker, uint32& damage)
 void ScriptMgr::ModifyMeleeDamageRange(Unit* target, Unit* attacker, float& minDamage, float& maxDamage)
 {
     CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_MODIFY_MELEE_DAMAGE_RANGE, script->ModifyMeleeDamageRange(target, attacker, minDamage, maxDamage));
+}
+
+void ScriptMgr::ModifySpellBlockChance(Unit const* attacker, Unit const* victim,
+    SpellInfo const* spellInfo, float& blockChance)
+{
+    CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_MODIFY_SPELL_BLOCK_CHANCE,
+        script->ModifySpellBlockChance(attacker, victim, spellInfo, blockChance));
 }
 
 void ScriptMgr::OnUnitUpdateRunSpeed(Unit* unit, int32& mainSpeedMod, float& stackBonus, float& nonStackBonus)
@@ -143,6 +155,12 @@ bool ScriptMgr::CanUnitAttack(Unit const* attacker, Unit const* target, SpellInf
 bool ScriptMgr::CanUnitAssist(Unit const* assister, Unit const* target, SpellInfo const* spell)
 {
     CALL_ENABLED_BOOLEAN_HOOKS(UnitScript, UNITHOOK_CAN_UNIT_ASSIST, !script->CanUnitAssist(assister, target, spell));
+}
+
+bool ScriptMgr::CanUnflaggedAreaSpellHitPlayer(Unit const* attacker, Unit const* target, SpellInfo const* spell)
+{
+    CALL_ENABLED_BOOLEAN_HOOKS_WITH_DEFAULT_FALSE(UnitScript, UNITHOOK_CAN_UNFLAGGED_AREA_SPELL_HIT_PLAYER,
+        script->CanUnflaggedAreaSpellHitPlayer(attacker, target, spell));
 }
 
 Unit* ScriptMgr::SpellMagnetTarget(Unit* attacker, Unit* victim, SpellInfo const* spell, bool& ignoreM2Los)

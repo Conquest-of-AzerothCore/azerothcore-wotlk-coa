@@ -50,6 +50,13 @@ ItemLadder::Row RowAt(uint32 level, int32 firstStat)
     return row;
 }
 
+ItemLadder::Row RequiredAt(uint32 level, uint32 requiredLevel)
+{
+    ItemLadder::Row row = RowAt(level, 0);
+    row.RequiredLevel = requiredLevel;
+    return row;
+}
+
 ItemLadder::Row ArmorAt(uint32 level, uint32 armor, uint32 armorReborn)
 {
     ItemLadder::Row row = RowAt(level, 0);
@@ -329,6 +336,19 @@ TEST(AscensionItemLadder, ClientBaseForKeyInvertsTheKeyOrTakesTheLevelBelow)
         EXPECT_EQ(ItemLadder::ClientBaseForKey(ItemLadder::ClientKey(level)), level);
     EXPECT_EQ(ItemLadder::ClientBaseForKey(23), 20u);
     EXPECT_EQ(ItemLadder::ClientBaseForKey(1), 0u);
+}
+
+TEST(AscensionItemLadder, RowsUpToKeySixtyRequireAtMostTheLevelOfTheirLooter)
+{
+    ItemLadder::Ladder const ladder({ RequiredAt(8, 5), RequiredAt(18, 17), RequiredAt(28, 26), RequiredAt(30, 27),
+        RequiredAt(52, 47), RequiredAt(61, 58) });
+
+    EXPECT_EQ(ladder.At(8)->RequiredLevel, 5u);
+    EXPECT_EQ(ladder.At(18)->RequiredLevel, 16u);
+    EXPECT_EQ(ladder.At(28)->RequiredLevel, 25u);
+    EXPECT_EQ(ladder.At(30)->RequiredLevel, 27u);
+    EXPECT_EQ(ladder.At(52)->RequiredLevel, 47u);
+    EXPECT_EQ(ladder.At(61)->RequiredLevel, 58u);
 }
 
 TEST(AscensionItemLadder, DropBaseAndClampedLevels)

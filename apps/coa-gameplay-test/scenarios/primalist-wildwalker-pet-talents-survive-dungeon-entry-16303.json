@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "name": "A Wildwalker's pet keeps its talents when it enters a dungeon (#16303)",
+  "contract": [
+    "A level 54 pet has (54 - 16) / 4 = 9 native talent points; the Wildwalker spec passive Spirit Beast Master",
+    "300716 adds 6 through SPELL_AURA_MOD_PET_TALENT_POINTS, so the pet has 15. Pet::InitTalentForLevel resets",
+    "every pet talent when the spent points exceed the pet's maximum. Expected: a pet that spent 12 of its 15",
+    "points keeps every talent and its 3 free points after its owner enters Ragefire Chasm."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 2090.68,
+    "y": -4663.18,
+    "z": 47.4153,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 31,
+      "level": 54
+    }
+  ],
+  "creatures": [
+    {
+      "id": "beast",
+      "owner": "p",
+      "entry": 1188,
+      "level": 54,
+      "health": 100000,
+      "distance": 5
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "specialization",
+      "actor": "p",
+      "id": 59
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Wildwalker spec passive is applied",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 300716,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "Harness the beast's spirit",
+      "actor": "p",
+      "spell": 574301,
+      "target": "beast"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the beast is tamed",
+      "actor": "p",
+      "metric": "pet_entry",
+      "equals": 1188,
+      "within_ms": 24000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: a level 54 pet has 9 native plus 6 extra talent points",
+      "actor": "p",
+      "metric": "pet_free_talent_points",
+      "equals": 15,
+      "within_ms": 3000
+    },
+    {
+      "action": "client_packet",
+      "label": "Learn Cobra Reflexes rank 2",
+      "actor": "p",
+      "opcode": 1146,
+      "consumed": false,
+      "fields": [
+        {"pet_guid": "p"},
+        {"u32": 26900},
+        {"u32": 1}
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "Learn Great Stamina rank 3",
+      "actor": "p",
+      "opcode": 1146,
+      "consumed": false,
+      "fields": [
+        {"pet_guid": "p"},
+        {"u32": 26902},
+        {"u32": 2}
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "Learn Natural Armor rank 2",
+      "actor": "p",
+      "opcode": 1146,
+      "consumed": false,
+      "fields": [
+        {"pet_guid": "p"},
+        {"u32": 26903},
+        {"u32": 1}
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "Learn Spiked Collar rank 3",
+      "actor": "p",
+      "opcode": 1146,
+      "consumed": false,
+      "fields": [
+        {"pet_guid": "p"},
+        {"u32": 26904},
+        {"u32": 2}
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "Learn Blood of the Rhino rank 2",
+      "actor": "p",
+      "opcode": 1146,
+      "consumed": false,
+      "fields": [
+        {"pet_guid": "p"},
+        {"u32": 26906},
+        {"u32": 1}
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pet knows Spiked Collar rank 3",
+      "actor": "p",
+      "metric": "pet_knows_spell",
+      "spell": 53184,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pet spent 12 of its 15 talent points",
+      "actor": "p",
+      "metric": "pet_free_talent_points",
+      "equals": 3
+    },
+    {
+      "action": "teleport",
+      "label": "The owner enters Ragefire Chasm",
+      "actor": "p",
+      "map": 389,
+      "x": 3.81,
+      "y": -14.82,
+      "z": -17.84,
+      "o": 4.39
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the owner is inside the dungeon",
+      "actor": "p",
+      "metric": "map_id",
+      "equals": 389,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the pet followed its owner",
+      "actor": "p",
+      "metric": "pet_entry",
+      "equals": 1188,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "The pet still knows Spiked Collar rank 3",
+      "actor": "p",
+      "metric": "pet_knows_spell",
+      "spell": 53184,
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "The pet still knows Blood of the Rhino rank 2",
+      "actor": "p",
+      "metric": "pet_knows_spell",
+      "spell": 53482,
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "The pet keeps its 3 free talent points",
+      "actor": "p",
+      "metric": "pet_free_talent_points",
+      "equals": 3,
+      "within_ms": 10000
+    }
+  ]
+}

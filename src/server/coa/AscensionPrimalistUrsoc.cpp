@@ -12,7 +12,7 @@ namespace
 {
 enum UrsocSpells : uint32
 {
-    SavageFrenzy = 806549,
+    SavageFrenzyOwner = 807286,
     SonOfUrsoc = 706176,
     UrsocForm = 806048,
     Bearskin = 800094
@@ -82,7 +82,7 @@ class aura_ascension_son_of_ursoc : public AuraScript
 
     bool Validate(SpellInfo const* info) override
     {
-        return info->Id == SavageFrenzy && ValidateSpellInfo({SonOfUrsoc, UrsocForm});
+        return info->Id == SavageFrenzyOwner && ValidateSpellInfo({SonOfUrsoc, UrsocForm});
     }
 
     bool Load() override

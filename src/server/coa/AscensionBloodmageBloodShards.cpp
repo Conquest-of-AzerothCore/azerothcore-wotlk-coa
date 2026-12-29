@@ -6,6 +6,7 @@
 #include "Random.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
+#include "SpellAuraEffects.h"
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
@@ -220,18 +221,55 @@ public:
             return;
         }
         if (info->Id == SPELL_AORTIC_ASSAULT_HIT && player->HasAura(SPELL_INHUMANE) && ConsumeShard(player))
-            LaunchShard(player, target, EMPOWERED_SHARD, Shards(player));
+            LaunchShard(player, target, BASIC_SHARD, Shards(player));
         if (IsRank(BLOODFANG_BITE_RANKS, info->Id) && player->HasAura(SPELL_BLOODCHASER) && ConsumeShard(player))
-            LaunchShard(player, target, EMPOWERED_SHARD, Shards(player));
+            LaunchShard(player, target, BASIC_SHARD, Shards(player));
         if (player->HasAura(SPELL_BATTLEWEAVER) &&
             AscensionBloodmage::GetEmpowerment(info->Id) == AscensionBloodmage::Bloodbolt && ConsumeShard(player))
             LaunchShard(player, target, BASIC_SHARD, Shards(player));
         bool const shadowShard = player->HasAura(SPELL_BLOOD_SHARDS) &&
+            !info->HasAttribute(SPELL_ATTR3_SUPPRESS_CASTER_PROCS) &&
             (info->GetSchoolMask() & SPELL_SCHOOL_MASK_SHADOW);
         bool const bloodmoonShard = player->HasAura(SPELL_BLOOD_SHARDS_BLOODMOON) &&
             IsRank(BLOODMOON_BLAST_RANKS, info->Id);
         if (shadowShard || bloodmoonShard)
             GenerateShards(player, critical ? 2 : 1);
+    }
+};
+
+class aura_ascension_bloodmage_blood_shards : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_bloodmage_blood_shards);
+
+    bool Validate(SpellInfo const*) override { return ValidateSpellInfo({SPELL_SHARD_DAMAGE}); }
+
+    bool Check(ProcEventInfo& event)
+    {
+        Player* player = Bloodmage(GetTarget());
+        Unit* victim = event.GetActionTarget();
+        SpellInfo const* info = event.GetSpellInfo();
+        DamageInfo const* damage = event.GetDamageInfo();
+        return player && victim && victim != player && IsEnemy(player, victim) &&
+            event.GetActor() == player &&
+            (event.GetTypeMask() & PROC_FLAG_DONE_PERIODIC) &&
+            info && info->Id != SPELL_SHARD_DAMAGE &&
+            !info->HasAttribute(SPELL_ATTR3_SUPPRESS_CASTER_PROCS) &&
+            (info->GetSchoolMask() & SPELL_SCHOOL_MASK_SHADOW) &&
+            damage && damage->GetDamage() > 0;
+    }
+
+    void Proc(AuraEffect const*, ProcEventInfo& event)
+    {
+        PreventDefaultAction();
+        if (Player* player = Bloodmage(GetTarget()))
+            GenerateShards(player, (event.GetHitMask() & PROC_HIT_CRITICAL) ? 2 : 1);
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_bloodmage_blood_shards::Check);
+        OnEffectProc += AuraEffectProcFn(aura_ascension_bloodmage_blood_shards::Proc, EFFECT_0,
+            SPELL_AURA_PROC_TRIGGER_SPELL);
     }
 };
 
@@ -291,6 +329,7 @@ void AddSC_AscensionBloodmageBloodShards()
 {
     new bloodmage_blood_shards();
     new bloodmage_blood_shard_missiles();
+    RegisterSpellScript(aura_ascension_bloodmage_blood_shards);
     RegisterSpellScript(aura_ascension_bloodmage_blood_shard_expiry);
     RegisterSpellScript(aura_ascension_bloodmage_blood_shard_counter);
 }

@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "name": "Worldforged Climbing Pick (Aurorawhirl Pick) stands at its corrected spot (#16923)",
+  "contract": [
+    "#16923: the Worldforged Climbing Pick pickup (356443, guid 6941419) was clipped into the Winterspring",
+    "mountain at (6175.95, -4091.93, 758.744). It now sticks out of the rock face, like a pick left there after",
+    "use. It opens and holds Aurorawhirl Pick (410093)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 6176.1385,
+    "y": -4092.2351,
+    "z": 759.3491,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16923: Climbing Pick is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 356443,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16923: Climbing Pick stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6941419,
+      "spawn_type": "gameobject",
+      "x": 6175.6385,
+      "y": -4092.2351,
+      "z": 758.9491,
+      "max": 0.05
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 356443
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16923: Climbing Pick opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16923: Climbing Pick offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 410093,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}

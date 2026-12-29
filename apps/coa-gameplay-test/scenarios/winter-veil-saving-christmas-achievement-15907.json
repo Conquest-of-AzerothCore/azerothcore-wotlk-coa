@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "name": "Winter Veil: defeating Grumpus earns Saving Christmas! (#15907)",
+  "contract": [
+    "Issue #15907: achievement 26145 Saving Christmas! (Defeat Grumpus during the Feast of Winter Veil) never",
+    "completes. Achievement_Criteria.dbc 34983 is one kill of Grumpus 499455, and the server counts a kill criterion",
+    "only when it has achievement_criteria_data. The description limits it to the Feast of Winter Veil (holiday 141,",
+    "event 2). A Grumpus killed with the event off earns nothing; one killed with the event on earns the achievement."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8816.5,
+    "y": 627.0,
+    "z": 94.1,
+    "o": 3.8
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 23,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {"action": "game_event", "event": 2, "active": false},
+    {"action": "wait", "ms": 1000},
+    {"action": "summon", "actor": "hero", "as": "early", "entry": 499455, "distance": 5, "unowned": true},
+    {"action": "attack_nearby", "label": "Kill Grumpus outside Winter Veil", "actor": "hero", "entry": 499455,
+      "kill": true},
+    {"action": "wait", "ms": 1000},
+    {"action": "assert", "label": "DISCRIMINATING: outside Winter Veil he earns nothing", "actor": "hero",
+      "metric": "has_achievement", "achievement": 26145, "equals": 0},
+    {"action": "game_event", "event": 2, "active": true},
+    {"action": "wait", "ms": 1000},
+    {"action": "summon", "actor": "hero", "as": "grumpus", "entry": 499455, "distance": 5, "unowned": true},
+    {"action": "attack_nearby", "label": "Kill Grumpus during Winter Veil", "actor": "hero", "entry": 499455,
+      "kill": true},
+    {"action": "assert", "label": "DISCRIMINATING: Saving Christmas! is earned", "actor": "hero",
+      "metric": "has_achievement", "achievement": 26145, "equals": 1, "within_ms": 3000}
+  ]
+}

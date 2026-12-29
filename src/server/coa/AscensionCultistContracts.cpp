@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionBattlegroundCombat.h"
+#include "AscensionClientSpellPatches.h"
 #include "AscensionCultist.h"
 #include "AscensionCultistData.h"
 #include "DBCStores.h"
@@ -17,6 +18,8 @@
 #include <vector>
 namespace AscensionCultist
 {
+constexpr uint32 SelfRange = 1;
+
 void ApplyContracts(SpellInfo* info)
 {
     if (!info || info->SpellFamilyName != 31)
@@ -63,17 +66,33 @@ void ApplyContracts(SpellInfo* info)
             info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
             info->AttributesCu |= SPELL_ATTR0_CU_IGNORE_ARMOR;
             info->AscensionInheritsResolvedAmount = true;
-            bool damage = id == 707750 || id == 807083 || id == 525062 || id == 706910 || id == 520450;
-            info->Effects[0].TargetA = SpellImplicitTargetInfo(damage ? TARGET_UNIT_TARGET_ENEMY : TARGET_UNIT_TARGET_ALLY);
-            info->Effects[0].TargetB = SpellImplicitTargetInfo();
+            info->AscensionInheritsPowerScaling = id != 570263 && id != 301983;
+            if (id != 807083)
+            {
+                bool damage = id == 707750 || id == 525062 || id == 706910 || id == 520450;
+                info->Effects[0].TargetA = SpellImplicitTargetInfo(
+                    damage ? TARGET_UNIT_TARGET_ENEMY : TARGET_UNIT_TARGET_ALLY);
+                info->Effects[0].TargetB = SpellImplicitTargetInfo();
+            }
         }
-    if (id == 570263 || id == 500748 || id == 301983 || id == 520450 || id == 520497)
+    if (id == 570263 || id == 301983)
     {
         info->AttributesEx2 &= ~SPELL_ATTR2_CANT_CRIT;
-        info->AscensionInheritsResolvedAmount = id == 520450 || id == 520497;
+        info->AscensionInheritsResolvedAmount = false;
     }
     if (id == 500748)
+    {
+        info->AscensionInheritsResolvedAmount = false;
         info->Effects[0].RealPointsPerLevel = 0.0f;
+    }
+    if (id == 681275)
+    {
+        info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
+        info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
+        info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
+        info->AscensionInheritsResolvedAmount = true;
+        info->AscensionInheritsPowerScaling = true;
+    }
     if (id == 807083)
         info->Effects[1].Effect = 0;
     if (id == 301983 || id == 806175)
@@ -97,6 +116,13 @@ void ApplyContracts(SpellInfo* info)
         info->AscensionIgnoreAbsorb = Named(info, 805116);
     if (Any(info, {806222, 804152}))
         info->AscensionFlatAfterWeaponPercent = true;
+    if (Named(info, EntropicSlam))
+        if (SpellRangeEntry const* range = sSpellRangeStore.LookupEntry(SelfRange))
+        {
+            info->RangeEntry = range;
+            info->AttributesEx &= ~SPELL_ATTR1_INITIATE_COMBAT;
+            Ascension::ClientSpellPatches::Instance().Register(id);
+        }
     if (Named(info, 567524))
         aura(0, SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, 0, SPELL_SCHOOL_MASK_ALL, TARGET_UNIT_CASTER);
     if (id == 500727)
@@ -351,6 +377,8 @@ public:
                          healing * std::max(0, terms.HealingPower(info->GetSchoolMask())) +
                          row.stamina * terms.Stat(STAT_STAMINA) + row.intellect * terms.Stat(STAT_INTELLECT);
             }
+        if (info->Id == CthunDamage && index == EFFECT_0 && caster->GetEntry() == CthunTentacle)
+            value *= 2.0f;
         bool tentacle = caster->GetEntry() == CthunTentacle || caster->GetEntry() == 501464 || caster->GetEntry() == 500465 ||
                         caster->GetEntry() == 50096 || caster->GetEntry() == 500464;
         if (caster != player && tentacle && !Derived(info) && State(player).summons.count(caster->GetGUID()) &&
@@ -361,7 +389,7 @@ public:
     float Factor(Unit* target, Unit* caster, SpellInfo const* info, bool healing)
     {
         Player* player = Owner(caster);
-        if (!player || !info || info->SpellFamilyName != 31 || Derived(info))
+        if (!player || !info || info->SpellFamilyName != 31 || Derived(info) || info->Id == 681275)
             return 1;
         float factor = player->HasAura(Herald) ? 1 + Amount(Herald, 2) / 100.0f : 1;
         if (healing && Any(info, {808050, 808051, 808052}) && player->HasAura(705106))
@@ -378,6 +406,10 @@ public:
                 if (AuraEffect* bonus = obelisk->GetEffect(EFFECT_0);
                     bonus && (info->Id == Thoughtseize || player->IsWithinDistInMap(caster, Radius(560322, 0))))
                     factor *= 1 + bonus->GetAmount() / 100.0f;
+        if (!healing && target && caster != player && State(player).summons.count(caster->GetGUID()))
+            if (AuraEffect const* unrelenting = target->GetAuraEffect(706908, EFFECT_0, player->GetGUID()))
+                if (unrelenting->GetMiscValue() & info->GetSchoolMask())
+                    factor *= 1 + unrelenting->GetAmount() / 100.0f;
         return factor;
     }
     void ModifySpellDamageTaken(Unit* target, Unit* caster, int32& damage, SpellInfo const* info) override
@@ -390,14 +422,16 @@ public:
             return;
         damage = uint32(damage * Factor(target, caster, info, false));
     }
-    void ModifyHealReceived(Unit* target, Unit* caster, uint32& amount, SpellInfo const* info) override
+    void ModifyHealReceivedFor(Unit* recipient, Unit* first, Unit* second, uint32& amount,
+        SpellInfo const* info) override
     {
-        if (target && target->HasAura(520498))
+        if (recipient && recipient->HasAura(520498))
         {
             amount = 0;
             return;
         }
-        amount = uint32(amount * Factor(target, caster, info, true));
+        Unit* caster = recipient == first ? second : first;
+        amount = uint32(amount * Factor(recipient, caster, info, true));
     }
     void ModifyMeleeDamage(Unit*, Unit* attacker, uint32& damage) override
     {

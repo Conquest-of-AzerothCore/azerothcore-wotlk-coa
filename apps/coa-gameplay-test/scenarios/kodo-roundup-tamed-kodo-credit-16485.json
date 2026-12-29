@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "name": "Kodo Roundup credits the player who talks to the tamed kodo beside Smeed (#16485)",
+  "contract": "Quest 5561: the Kodo Kombobulator 13892 tames an Aged Kodo 4700 into Tamed Kodo 11627, which follows the player. Within 10 yards of Smeed Scrabblescrew 11596 the kodo itself, not Smeed, becomes talkable, and talking to it gives one credit.",
+  "timeout_ms": 90000,
+  "location": {"map": 1, "x": -1362.0, "y": 1497.0, "z": 62.6, "o": 3.14},
+  "players": [
+    {"id": "hunter", "race": 2, "class": 1, "level": 40}
+  ],
+  "steps": [
+    {"action": "set_phase", "actor": "hunter", "value": 1},
+    {"action": "prepare_quest", "actor": "hunter", "quest": 5561, "complete": false},
+    {"action": "summon", "actor": "hunter", "as": "kodo", "entry": 4700, "distance": 6, "unowned": true},
+    {"label": "the hunter uses the Kombobulator on the kodo", "action": "use_item", "actor": "hunter",
+     "item": 13892, "spell": 18153, "target": "kodo"},
+    {"label": "the kodo is tamed", "action": "assert", "actor": "hunter", "metric": "nearby_creature_count",
+     "entry": 11627, "min": 1, "within_ms": 5000},
+    {"label": "no credit yet", "action": "assert", "actor": "hunter", "metric": "quest_objective_count",
+     "quest": 5561, "equals": 0},
+    {"label": "the hunter returns to Smeed", "action": "teleport", "actor": "hunter", "map": 1, "x": -1400.0,
+     "y": 1497.0, "z": 61.5, "o": 3.14},
+    {"label": "the kodo follows to Smeed", "action": "assert", "actor": "hunter", "metric": "distance",
+     "target": "kodo", "max": 8, "within_ms": 30000},
+    {"action": "wait", "ms": 1500},
+    {"label": "still no credit before the talk", "action": "assert", "actor": "hunter",
+     "metric": "quest_objective_count", "quest": 5561, "equals": 0},
+    {"label": "the hunter talks to the kodo", "action": "gossip_hello", "actor": "hunter", "target": "kodo"},
+    {"label": "the talk gives one credit", "action": "assert", "actor": "hunter", "metric": "quest_objective_count",
+     "quest": 5561, "equals": 1, "within_ms": 3000}
+  ]
+}

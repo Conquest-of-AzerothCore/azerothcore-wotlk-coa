@@ -18,6 +18,7 @@ namespace AscensionTinker
 constexpr uint32 Scrap = 801816;
 constexpr uint32 Mechsuit = 801384;
 constexpr uint32 GatlingGun = 500213;
+constexpr uint32 GatlingGunTick = 500577;
 constexpr uint32 Napalm = 805315;
 struct TinkerState
 {
@@ -26,6 +27,9 @@ struct TinkerState
     std::set<ObjectGuid> summons;
     ObjectGuid focus, observedVictim, observedAutoRepeatTarget, reconstruction;
     uint64 sequence = 0;
+    uint64 synergyExpireTime = 0;
+    uint64 gearGrindExpireTime = 0;
+    uint8 synergyStacks = 0;
     bool event = false, refreshing = false;
 };
 Player* Owner(Unit const* unit);
@@ -80,6 +84,7 @@ void DeviceEvent(Player* player, Creature* device, Unit* target, SpellInfo const
 void Overcharge(Player* player, Creature* device);
 void Detonate(Player* player);
 void Scale(Player* player, Creature* creature, bool initial);
+void ApplyNapalm(Player* player, Unit* target);
 uint32 SummonVulnerability(Player* player, Unit* attacker, Unit* target);
 void ApplyContracts(SpellInfo* info);
 void ApplyBeaconChargePool(SpellInfo* info);

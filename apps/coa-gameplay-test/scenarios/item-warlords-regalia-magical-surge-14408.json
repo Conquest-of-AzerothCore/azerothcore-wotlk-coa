@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "name": "Warlord's Regalia: Magical Surge hastens one direct damage spell and recovers for 15 s (#14408)",
+  "contract": [
+    "#14408: the 6-piece bonus of Warlord's Regalia (item set 387, worn here as Grunt's Silk) is 954160: 'Reduces the cast",
+    "time of your next direct damage spell by 20%. This effect has a 15 seconds cooldown after being consumed.' It casts",
+    "Magical Surge 954172 every second. Spell.dbc limits 954172 to stock Mage spells (family 3) and gives it no charge, so a",
+    "Pyromancer's spells were not hastened, nothing consumed it, and it came back within a second. Expected for a Pyromancer:",
+    "Flare Bolt 502018 (SCHOOL_DAMAGE, 2.5 s) takes 80% of its cast time, the DoT Ignite 502029 keeps its own, one Flare Bolt",
+    "consumes the buff, it stays away for its 15 s RecoveryTime and then returns. The slippers go on last and have no",
+    "haste rating, so the cast times in five pieces are the baseline."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "pyro",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "wolf",
+      "owner": "pyro",
+      "entry": 299,
+      "level": 60,
+      "distance": 10,
+      "health": 1000000,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login and spawn AI settle",
+      "ms": 4000
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 9078
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 502018
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 502029
+    },
+    {
+      "action": "add_item",
+      "actor": "pyro",
+      "item": 862106
+    },
+    {
+      "action": "equip",
+      "actor": "pyro",
+      "item": 862106,
+      "slot": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "pyro",
+      "item": 862109
+    },
+    {
+      "action": "equip",
+      "actor": "pyro",
+      "item": 862109,
+      "slot": 2
+    },
+    {
+      "action": "add_item",
+      "actor": "pyro",
+      "item": 862108
+    },
+    {
+      "action": "equip",
+      "actor": "pyro",
+      "item": 862108,
+      "slot": 4
+    },
+    {
+      "action": "add_item",
+      "actor": "pyro",
+      "item": 862110
+    },
+    {
+      "action": "equip",
+      "actor": "pyro",
+      "item": 862110,
+      "slot": 6
+    },
+    {
+      "action": "add_item",
+      "actor": "pyro",
+      "item": 862107
+    },
+    {
+      "action": "equip",
+      "actor": "pyro",
+      "item": 862107,
+      "slot": 9
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: five pieces give no set bonus 954160",
+      "actor": "pyro",
+      "metric": "aura",
+      "spell": 954160,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "Flare Bolt cast time in five pieces, haste included",
+      "actor": "pyro",
+      "metric": "spell_cast_time_ms",
+      "spell": 502018,
+      "save_as": "flare"
+    },
+    {
+      "action": "snapshot",
+      "label": "Ignite cast time in five pieces",
+      "actor": "pyro",
+      "metric": "spell_cast_time_ms",
+      "spell": 502029,
+      "save_as": "ignite"
+    },
+    {
+      "action": "add_item",
+      "actor": "pyro",
+      "item": 862111
+    },
+    {
+      "action": "equip",
+      "actor": "pyro",
+      "item": 862111,
+      "slot": 7
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: six pieces give set bonus 954160",
+      "actor": "pyro",
+      "metric": "aura",
+      "spell": 954160,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Magical Surge appears",
+      "actor": "pyro",
+      "metric": "aura",
+      "spell": 954172,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Flare Bolt casts 20% faster",
+      "actor": "pyro",
+      "metric": "spell_cast_time_ms",
+      "spell": 502018,
+      "ratio_to": "flare",
+      "min": 0.795,
+      "max": 0.805
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ignite, only periodic damage, keeps its cast time",
+      "actor": "pyro",
+      "metric": "spell_cast_time_ms",
+      "spell": 502029,
+      "relative_to": "ignite",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Flare Bolt under Magical Surge",
+      "actor": "pyro",
+      "spell": 502018,
+      "target": "wolf"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Flare Bolt was cast",
+      "actor": "pyro",
+      "metric": "spell_cast_count",
+      "spell": 502018,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the cast consumed Magical Surge",
+      "actor": "pyro",
+      "metric": "aura",
+      "spell": 954172,
+      "equals": 0,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Flare Bolt is back to its normal cast time",
+      "actor": "pyro",
+      "metric": "spell_cast_time_ms",
+      "spell": 502018,
+      "relative_to": "flare",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the 15 s cooldown started",
+      "actor": "pyro",
+      "metric": "cooldown_ms",
+      "spell": 954172,
+      "min": 13000,
+      "max": 15000
+    },
+    {
+      "action": "wait",
+      "label": "Most of the cooldown",
+      "ms": 11000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Magical Surge is still recovering",
+      "actor": "pyro",
+      "metric": "aura",
+      "spell": 954172,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Magical Surge returns after the cooldown",
+      "actor": "pyro",
+      "metric": "aura",
+      "spell": 954172,
+      "equals": 1,
+      "within_ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: it hastens Flare Bolt again",
+      "actor": "pyro",
+      "metric": "spell_cast_time_ms",
+      "spell": 502018,
+      "ratio_to": "flare",
+      "min": 0.795,
+      "max": 0.805
+    }
+  ]
+}

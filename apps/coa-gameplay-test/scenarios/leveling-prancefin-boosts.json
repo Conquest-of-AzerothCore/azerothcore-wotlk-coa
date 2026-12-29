@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "name": "Prancefin - borrowed controls",
+  "contract": "An Alliance visitor uses all three controls with normal casts. Check server cooldowns and slow fall. Client steering is a separate manual check.",
+  "timeout_ms": 195000,
+  "location": {
+    "map": 1,
+    "x": -7458.78,
+    "y": -1792.94,
+    "z": -270.02,
+    "o": 4.25
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 611000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Only one option available",
+      "metric": "gossip_options",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ask for the pack",
+      "metric": "gossip_option_text",
+      "index": 0,
+      "text": "Let me try your rocket pack.",
+      "equals": 1
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 0
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Has 992468 on p",
+      "metric": "aura",
+      "spell": 992468,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Temporary ability 992467",
+      "metric": "knows_spell",
+      "spell": 992467,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Temporary ability 992469",
+      "metric": "knows_spell",
+      "spell": 992469,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Temporary ability 992473",
+      "metric": "knows_spell",
+      "spell": 992473,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 992467,
+      "target": "p"
+    },
+    {
+      "action": "wait",
+      "ms": 350
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Boost accepted",
+      "metric": "cast_failure",
+      "spell": 992467,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Five second boost cooldown",
+      "metric": "cooldown_ms",
+      "spell": 992467,
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 5100
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 992469,
+      "destination": {
+        "x": -7446.4,
+        "y": -1790.5,
+        "z": -270.3
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aimed leap accepted",
+      "metric": "cast_failure",
+      "spell": 992469,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Leap cooldown",
+      "metric": "cooldown_ms",
+      "spell": 992469,
+      "min": 1100,
+      "max": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 992473,
+      "target": "p"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Safety accepted",
+      "metric": "cast_failure",
+      "spell": 992473,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Has 992473 on p",
+      "metric": "aura",
+      "spell": 992473,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Temporary slow fall",
+      "metric": "aura_duration_ms",
+      "spell": 992473,
+      "min": 13000,
+      "max": 15000
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "name": "The Forsaken Combatants in Azurelode Mine drop Azurite Ore for Stone for Southshore (#16646)",
+  "contract": [
+    "Stone for Southshore (255141) wants 15 Azurite Ore 355224. The only source was the Hillsbrad Miner 2269, who is",
+    "present only while the miners hold Azurelode Mine. The hostile Forsaken Combatant 41756 holds the mine the rest of",
+    "the time and dropped none. creature_loot_template 41756 now carries the ore as a quest-required row with the same 75%",
+    "chance as the miner's row. Expected: a player on the quest finds ore in about 75% of the loot fills, a player",
+    "without the quest in none, and a killed Combatant uses that loot template. With 10000 fills the standard error is",
+    "0.43 points, so the 72 to 78 window is about seven standard errors wide on each side."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -809.9,
+    "y": 181.0,
+    "z": 20.53,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "quester",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "combatant",
+      "owner": "quester",
+      "entry": 41756,
+      "distance": 3,
+      "level": 25,
+      "health": 100
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the mine load",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "quester",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the quest is not in the log",
+      "actor": "quester",
+      "metric": "quest_status",
+      "quest": 255141,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the quest no Combatant loot holds ore the player may take",
+      "actor": "quester",
+      "metric": "creature_loot_item_rate",
+      "entry": 41756,
+      "item": 355224,
+      "quest_loot": true,
+      "equals": 0
+    },
+    {
+      "action": "prepare_quest",
+      "label": "Take Stone for Southshore",
+      "actor": "quester",
+      "quest": 255141,
+      "complete": false
+    },
+    {
+      "action": "destroy_item",
+      "label": "Destroy the ore the fixture grants",
+      "actor": "quester",
+      "item": 355224
+    },
+    {
+      "action": "assert",
+      "label": "Stone for Southshore is in the log and incomplete",
+      "actor": "quester",
+      "metric": "quest_status",
+      "quest": 255141,
+      "equals": 3,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the miner's own rate",
+      "actor": "quester",
+      "metric": "creature_loot_item_rate",
+      "entry": 2269,
+      "item": 355224,
+      "quest_loot": true,
+      "min": 72,
+      "max": 78
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Combatant loot holds ore at the same rate",
+      "actor": "quester",
+      "metric": "creature_loot_item_rate",
+      "entry": 41756,
+      "item": 355224,
+      "quest_loot": true,
+      "min": 72,
+      "max": 78
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill the Combatant next to the player",
+      "actor": "quester",
+      "entry": 41756,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "The Combatant is dead",
+      "actor": "combatant",
+      "metric": "alive",
+      "equals": 0
+    },
+    {
+      "action": "loot_creature",
+      "label": "Open the corpse",
+      "actor": "quester",
+      "target": "combatant"
+    },
+    {
+      "action": "assert",
+      "label": "The corpse uses the loot template that holds the ore",
+      "actor": "quester",
+      "metric": "corpse_loot_template",
+      "equals": 41756,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_phase",
+      "label": "Enter the normal world phase",
+      "actor": "quester",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "Combatants are spawned in the mine",
+      "actor": "quester",
+      "metric": "nearby_creature_count",
+      "entry": 41756,
+      "min": 5,
+      "within_ms": 5000
+    }
+  ]
+}

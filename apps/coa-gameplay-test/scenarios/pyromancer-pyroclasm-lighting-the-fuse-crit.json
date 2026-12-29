@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Pyroclasm crits under Lighting the Fuse and Pyromaniac reaches all Ember spenders",
+  "contract": [
+    "In Spell.dbc, Lighting the Fuse (807509) Effect[0] (SPELL_AURA_ABILITY_PERIODIC_CRIT) explicitly matches Pyroclasm DoT (520826) via SpellFamilyFlags[1] bit 0x1000000, and 520826 does not have SPELL_ATTR2_CANT_CRIT.",
+    "AscensionPyromancerContracts.cpp previously forced SPELL_ATTR2_CANT_CRIT on 520826, preventing it from critting even with Lighting the Fuse. It also omitted Pyromaniac (500166) from the Ember spender mask unification.",
+    "Two level 60 Pyromancers with spell_crit_rating 10000 cast Pyroclasm 520019 on dummies. Without 807509, 520826 has aura_crit_chance 0 and 0 crits. With 807509, 520826 has positive aura_crit_chance and crits every tick. Pyromaniac 500166 adds +5 crit modifier to Blaze (805500), Echo (802174), Ember Touch (800818), and Pyroclasm (520826), and 0 to Lava Shard (803950) and Flare Bolt (800790)."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "no_fuse",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "spell_crit_rating": 10000
+    },
+    {
+      "id": "with_fuse",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "spell_crit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "no_fuse_dummy",
+      "owner": "no_fuse",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 5
+    },
+    {
+      "id": "with_fuse_dummy",
+      "owner": "with_fuse",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 5
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "no_fuse",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "with_fuse",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "no_fuse",
+      "spell": 520019
+    },
+    {
+      "action": "learn",
+      "actor": "with_fuse",
+      "spell": 520019
+    },
+    {
+      "action": "learn",
+      "actor": "with_fuse",
+      "spell": 807509
+    },
+    {
+      "action": "learn",
+      "actor": "with_fuse",
+      "spell": 500166
+    },
+    {
+      "action": "assert",
+      "label": "Pyromaniac adds +5 crit to Blaze",
+      "actor": "with_fuse",
+      "metric": "spell_modifier",
+      "spell": 805500,
+      "op": 7,
+      "base": 0,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "Pyromaniac adds +5 crit to Echo of Nozdormu",
+      "actor": "with_fuse",
+      "metric": "spell_modifier",
+      "spell": 802174,
+      "op": 7,
+      "base": 0,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "Pyromaniac adds +5 crit to Ember Touch",
+      "actor": "with_fuse",
+      "metric": "spell_modifier",
+      "spell": 800818,
+      "op": 7,
+      "base": 0,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "Pyromaniac adds +5 crit to Pyroclasm DoT",
+      "actor": "with_fuse",
+      "metric": "spell_modifier",
+      "spell": 520826,
+      "op": 7,
+      "base": 0,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "Pyromaniac does not affect Lava Shard crit",
+      "actor": "with_fuse",
+      "metric": "spell_modifier",
+      "spell": 803950,
+      "op": 7,
+      "base": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Pyromaniac does not affect Flare Bolt crit",
+      "actor": "with_fuse",
+      "metric": "spell_modifier",
+      "spell": 800790,
+      "op": 7,
+      "base": 0,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "no_fuse",
+      "spell": 807533,
+      "stacks": 2
+    },
+    {
+      "action": "set_aura",
+      "actor": "with_fuse",
+      "spell": 807533,
+      "stacks": 2
+    },
+    {
+      "action": "cast",
+      "actor": "no_fuse",
+      "spell": 520019,
+      "target": "no_fuse_dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "with_fuse",
+      "spell": 520019,
+      "target": "with_fuse_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no_fuse Pyroclasm DoT is active",
+      "actor": "no_fuse_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "no_fuse",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: with_fuse Pyroclasm DoT is active",
+      "actor": "with_fuse_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "with_fuse",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Without Lighting the Fuse, Pyroclasm DoT cannot crit",
+      "actor": "no_fuse_dummy",
+      "metric": "aura_crit_chance",
+      "spell": 520826,
+      "caster": "no_fuse",
+      "effect": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "With Lighting the Fuse, Pyroclasm DoT can crit",
+      "actor": "with_fuse_dummy",
+      "metric": "aura_crit_chance",
+      "spell": 520826,
+      "caster": "with_fuse",
+      "effect": 0,
+      "min": 90
+    },
+    {
+      "action": "wait",
+      "label": "Wait for Pyroclasm ticks",
+      "ms": 11500
+    },
+    {
+      "action": "assert",
+      "label": "Without Lighting the Fuse, Pyroclasm lands 0 critical ticks",
+      "actor": "no_fuse",
+      "metric": "spell_damage_count",
+      "spell": 520826,
+      "target": "no_fuse_dummy",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "With Lighting the Fuse, Pyroclasm lands critical ticks",
+      "actor": "with_fuse",
+      "metric": "spell_damage_count",
+      "spell": 520826,
+      "target": "with_fuse_dummy",
+      "critical": true,
+      "min": 4
+    }
+  ]
+}

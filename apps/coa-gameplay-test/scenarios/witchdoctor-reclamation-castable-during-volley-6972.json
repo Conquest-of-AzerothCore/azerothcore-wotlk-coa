@@ -31,7 +31,6 @@
   "steps": [
     { "action": "wait", "label": "Let login hooks and class synchronisation settle", "ms": 4000 },
     { "action": "learn", "actor": "caster", "spell": 572345 },
-    { "action": "learn", "actor": "caster", "spell": 503712 },
     { "action": "learn", "actor": "caster", "spell": 504582 },
     {
       "action": "assert", "label": "SETUP: Reclamation is known",

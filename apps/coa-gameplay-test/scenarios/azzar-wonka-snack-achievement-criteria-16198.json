@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "name": "Azzar Wonka Wonka!: a delivered Wonka counts for Wonka Snack (#16198)",
+  "contract": [
+    "Issue #16198: achievement 90226 Wonka Snack (Score a total of 300 wonkas in Wonka Wonka!) never advances.",
+    "Achievement_Criteria.dbc 60376 is kill creature 379184, 300 times. Session::Score sends that credit once per",
+    "delivered Wonka, and the server counts a kill criterion only when it has achievement_criteria_data.",
+    "A banana landing (255758) feeds up to three wild Wonkas within 8 yards; each needs one or two bananas, so two",
+    "land back to back. The rider waits on the platform, so a Wonka that follows is delivered on the next tick.",
+    "One Wonka must count, and no more than the three the bananas can win."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 909,
+    "x": -1602.83,
+    "y": -11968.3,
+    "z": 61.6,
+    "o": 0.55
+  },
+  "players": [
+    {
+      "id": "rider",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {"action": "command", "label": "Start Wonka Wonka!", "actor": "rider",
+      "command": ".azzar wonkawonka session start"},
+    {"action": "assert", "label": "SETUP: arrived in the tent", "actor": "rider", "metric": "map_id",
+      "equals": 960, "within_ms": 15000},
+    {"action": "assert", "label": "SETUP: Otto is in the tent", "actor": "rider",
+      "metric": "nearby_creature_count", "entry": 99730, "equals": 1, "within_ms": 10000},
+    {"action": "relocate", "label": "Walk towards the platform", "actor": "rider", "dx": -20},
+    {"action": "relocate", "label": "Walk onto the platform", "actor": "rider", "dx": -20},
+    {"action": "gossip_hello", "actor": "rider", "entry": 99730},
+    {"action": "gossip_select", "label": "Ready", "actor": "rider", "option": 0},
+    {"action": "assert", "label": "SETUP: seated on a Wonka of any colour at GO", "actor": "rider",
+      "metric": "vehicle_base_entry", "min": 99741, "max": 99745, "within_ms": 15000},
+    {"action": "assert", "label": "CONTROL: no Wonka scored yet", "actor": "rider",
+      "metric": "achievement_criteria_progress", "criteria": 60376, "equals": 0},
+    {"action": "bind_nearby", "label": "Pick the nearest wild Wonka", "actor": "rider", "as": "wonka",
+      "entry": 99749, "radius": 68},
+    {"action": "select", "actor": "rider", "target": "wonka"},
+    {"action": "command", "label": "The first banana lands", "actor": "rider", "command": ".cast 255758 triggered"},
+    {"action": "command", "label": "The second banana lands", "actor": "rider", "command": ".cast 255758 triggered"},
+    {"action": "assert", "label": "DISCRIMINATING: the delivered Wonka counts for Wonka Snack", "actor": "rider",
+      "metric": "achievement_criteria_progress", "criteria": 60376, "min": 1, "max": 3, "within_ms": 5000},
+    {"action": "command", "label": "Stop the session", "actor": "rider", "command": ".azzar wonkawonka session stop"}
+  ]
+}

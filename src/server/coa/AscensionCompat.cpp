@@ -1159,7 +1159,8 @@ public:
           allowedBaselineSpells.contains(spellId) ||
           cls->baselineProficiencies.contains(spellId) ||
           cls->unresolvedTrainerSpells.contains(spellId) ||
-          allowedClassSpells.contains(spellId))
+          allowedClassSpells.contains(spellId) ||
+          IsAutoGrantedPvEInterruptSpell(player->getClass(), activeSpec, spellId))
         return true;
 
       uint32 const root = sSpellMgr->GetFirstSpellInChain(spellId);
@@ -1272,6 +1273,7 @@ public:
         }
 
     ReconcileRunemasterFists(player, activeSpec);
+    ReconcilePvEInterruptGrants(player, activeSpec);
     if (ActiveBatch* active = ActiveBatchFor(player))
       active->fistsDirty = false;
     learned += SynchronizeAutomaticTalents(player, activeSpec);
@@ -2085,8 +2087,38 @@ public:
             slot.ClassId == player->getClass();
     }
 
+    static bool IsAutoGrantedPvEInterruptSpell(uint8 classId, uint32 specializationId, uint32 spellId)
+    {
+        switch (classId)
+        {
+            case CLASS_STARCALLER:
+                return spellId == 805432 &&
+                    (specializationId == 43 || specializationId == 44 || specializationId == 100);
+            case CLASS_WILDWALKER:
+                return spellId == 500615 && (specializationId == 58 || specializationId == 60);
+            case CLASS_SON_OF_ARUGAL:
+                return spellId == 806099 &&
+                    (specializationId == 25 || specializationId == 27 || specializationId == 99);
+            default:
+                return false;
+        }
+    }
+
+    static bool IsAutoGrantedPvEInterruptEntry(Player const* player, uint32 entryId)
+    {
+        if (!player)
+            return false;
+        uint32 const activeSpec = Instance().GetActiveSpecialization(player);
+        return (player->getClass() == CLASS_WILDWALKER && entryId == 6267 &&
+                (activeSpec == 58 || activeSpec == 60)) ||
+            (player->getClass() == CLASS_SON_OF_ARUGAL && entryId == 29628 &&
+                (activeSpec == 25 || activeSpec == 27 || activeSpec == 99));
+    }
+
     static uint32 KnownRank(Player const* player, AscensionCompatData::CoATalentEntry const& entry)
     {
+        if (IsAutoGrantedPvEInterruptEntry(player, entry.EntryId))
+            return 0;
         uint32 const learned = AscensionCoATalentState::KnownRank(entry, SpellbookOf(player));
         if (!learned || !SharedPaidEntries().contains(entry.EntryId))
             return learned;
@@ -2150,27 +2182,34 @@ public:
     std::lock_guard<std::mutex> lock(_stateLock);
     _advancementPending.insert(player->GetGUID().GetCounter());
     _advancementSent.erase(player->GetGUID().GetCounter());
+    if (player->IsInWorld())
+      _clientActiveSpecs.erase(player->GetGUID().GetCounter());
   }
 
   void OnPlayerActiveMover(Player* player)
   {
+    bool activeSpecNeeded = false;
     {
       std::lock_guard<std::mutex> lock(_stateLock);
       if (!_advancementPending.erase(player->GetGUID().GetCounter()))
         return;
       _advancementSent.insert(player->GetGUID().GetCounter());
+      activeSpecNeeded = _clientActiveSpecs.insert(player->GetGUID().GetCounter()).second;
     }
-    SendCharacterAdvancementState(player);
+    SendCharacterAdvancementState(player, activeSpecNeeded);
   }
 
-  void SendCharacterAdvancementState(Player* player)
+  void SendCharacterAdvancementState(Player* player, bool activeSpecNeeded = true)
   {
-    WorldPacket packet(SMSG_CHARACTER_ADVANCEMENT_ACTIVE_SPEC, sizeof(uint32) * 2);
     bool const wildcard = AscensionWildcard::IsWildcardHero(player);
-    packet << (wildcard ? AscensionWildcard::ActiveSpec(player) : ActiveSlot(player))
-           << uint32(wildcard || IsAscensionCustomClass(player) || AscensionFreepick::HasFreepickBuild(player) ?
-        AscensionWildcard::SPECIALIZATION_COUNT : 1);
-    player->GetSession()->SendPacket(&packet);
+    if (activeSpecNeeded)
+    {
+      WorldPacket packet(SMSG_CHARACTER_ADVANCEMENT_ACTIVE_SPEC, sizeof(uint32) * 2);
+      packet << (wildcard ? AscensionWildcard::ActiveSpec(player) : ActiveSlot(player))
+             << uint32(wildcard || IsAscensionCustomClass(player) || AscensionFreepick::HasFreepickBuild(player) ?
+          AscensionWildcard::SPECIALIZATION_COUNT : 1);
+      player->GetSession()->SendPacket(&packet);
+    }
 
     uint32 const sent = SendKnownTalentEntries(player);
     if (wildcard)
@@ -2444,12 +2483,16 @@ public:
     ProgressionBatchScope batch(*this, player, true);
     uint32 removed = 0;
     for (AscensionCompatData::CoATalentEntry const* entry : cls->paidTalents)
+    {
+      if (IsAutoGrantedPvEInterruptEntry(player, entry->EntryId))
+        continue;
       for (uint32 spellId : entry->SpellIds)
         if (spellId && player->HasSpell(spellId))
         {
           player->removeSpell(spellId, SPEC_MASK_ALL, false);
           ++removed;
         }
+    }
 
     RemoveOrphanedAutomaticTalents(player, GetActiveSpecialization(player));
     batch.Flush();
@@ -3358,6 +3401,7 @@ public:
       for (uint32 spellId : entry->SpellIds)
       {
         if (!spellId || (keepSpells && keepSpells->contains(spellId)) ||
+            IsAutoGrantedPvEInterruptSpell(player->getClass(), specializationId, spellId) ||
             !visitedSpellIds.insert(spellId).second ||
             !player->HasSpell(spellId))
           continue;
@@ -3704,7 +3748,10 @@ public:
         {
             std::lock_guard<std::mutex> lock(_stateLock);
             if (!_advancementSent.count(player->GetGUID().GetCounter()))
+            {
+                _clientActiveSpecs.erase(player->GetGUID().GetCounter());
                 return;
+            }
         }
         WorldPacket packet(SMSG_CHARACTER_ADVANCEMENT_ACTIVE_SPEC, sizeof(uint32) * 2);
         packet << ActiveSlot(player) << uint32(AscensionWildcard::SPECIALIZATION_COUNT);
@@ -3804,6 +3851,7 @@ public:
     _proficiencySynchronizations.erase(player->GetGUID().GetCounter());
     _advancementPending.erase(player->GetGUID().GetCounter());
     _advancementSent.erase(player->GetGUID().GetCounter());
+    _clientActiveSpecs.erase(player->GetGUID().GetCounter());
     _unclaimedRankGains.erase(player->GetGUID().GetCounter());
     if (ReceivesClientRequests(player))
       _pendingTalentRequests.erase(player->GetSession()->GetAccountId());
@@ -3899,6 +3947,43 @@ public:
 
         if (!CanGrantAutomaticEntry(player, *fists, specializationId) && player->HasSpell(92153))
             player->removeSpell(92153, player->GetActiveSpecMask(), false);
+    }
+
+    static void ReconcilePvEInterruptGrants(Player* player, uint32 activeSpec)
+    {
+        if (!player || !activeSpec || player->GetLevel() < 10 ||
+            AscensionWildcard::IsWildcardHero(player) || AscensionFreepick::HasFreepickBuild(player))
+            return;
+        switch (player->getClass())
+        {
+            case CLASS_STARCALLER:
+                if (activeSpec == 43 || activeSpec == 44 || activeSpec == 100)
+                {
+                    if (!player->HasSpell(805432) && sSpellMgr->GetSpellInfo(805432))
+                        player->learnSpell(805432, false);
+                }
+                else if (activeSpec == 45 && player->HasSpell(805432))
+                    player->removeSpell(805432, SPEC_MASK_ALL, false);
+                break;
+            case CLASS_WILDWALKER:
+                if (activeSpec == 58 || activeSpec == 60)
+                {
+                    if (!player->HasSpell(500615) && sSpellMgr->GetSpellInfo(500615))
+                        player->learnSpell(500615, false);
+                }
+                else if (activeSpec == 59 && player->HasSpell(500615))
+                    player->removeSpell(500615, SPEC_MASK_ALL, false);
+                break;
+            case CLASS_SON_OF_ARUGAL:
+                if (activeSpec == 25 || activeSpec == 27 || activeSpec == 99)
+                {
+                    if (!player->HasSpell(806099) && sSpellMgr->GetSpellInfo(806099))
+                        player->learnSpell(806099, false);
+                }
+                break;
+            default:
+                break;
+        }
     }
 
 private:
@@ -4086,6 +4171,7 @@ private:
   std::unordered_set<uint32> _proficiencySynchronizations;
   std::unordered_set<uint32> _advancementPending;
   std::unordered_set<uint32> _advancementSent;
+  std::unordered_set<uint32> _clientActiveSpecs;
   std::unordered_map<uint32, std::unordered_set<uint32>> _unclaimedRankGains;
   struct TalentRequest
   {
@@ -4201,6 +4287,7 @@ inline uint32 AscensionClassService::ProgressionBatchScope::Flush()
         _batch->fistsDirty = false;
         ReconcileRunemasterFists(_player, activeSpec);
     }
+    ReconcilePvEInterruptGrants(_player, activeSpec);
     if (_batch->echoesDirty)
     {
         _batch->echoesDirty = false;
@@ -6924,13 +7011,15 @@ private:
       row.Values[SPELL_WIRE_SLOT(SPELL_CATEGORY_FIELD)] = 0;
       row.Values[SPELL_WIRE_SLOT(SPELL_CATEGORY_RECOVERY_TIME_FIELD)] = 0;
     }
-    if (info->Id == 520292 || info->Id == 520857 ||
+    if (info->Id == 520292 || info->Id == 520857 || info->Id == 680337 ||
         (info->SpellFamilyName == 27 && info->Id >= 806437 && info->Id <= 806443))
     {
       row.Values[SPELL_WIRE_SLOT(SPELL_CATEGORY_FIELD)] = info->GetCategory();
       row.Values[SPELL_WIRE_SLOT(SPELL_RECOVERY_TIME_FIELD)] = info->RecoveryTime;
       row.Values[SPELL_WIRE_SLOT(SPELL_CATEGORY_RECOVERY_TIME_FIELD)] = info->CategoryRecoveryTime;
     }
+    if (IsAscensionReaperDeathwind(info) && info->DurationEntry)
+      row.Values[SPELL_WIRE_SLOT(SPELL_DURATION_INDEX_FIELD)] = info->DurationEntry->ID;
     if (info->Id == AscensionPyromancer::ConjureCampfire && info->DurationEntry)
     {
       row.Values[SPELL_WIRE_SLOT(SPELL_DURATION_INDEX_FIELD)] = info->DurationEntry->ID;
@@ -6946,6 +7035,11 @@ private:
     if (info->SpellFamilyName == 27 &&
         (info->Id == 500074 || (info->Id >= 572727 && info->Id <= 572732)) && info->RangeEntry)
       row.Values[SPELL_WIRE_SLOT(SPELL_RANGE_INDEX_FIELD)] = info->RangeEntry->ID;
+    if (AscensionCultist::Named(info, AscensionCultist::EntropicSlam) && info->RangeEntry)
+    {
+      row.Values[SPELL_ATTRIBUTES_FIELD + 1] = info->AttributesEx;
+      row.Values[SPELL_WIRE_SLOT(SPELL_RANGE_INDEX_FIELD)] = info->RangeEntry->ID;
+    }
     if (info->Id == VAULT_CLIENT_SPELL)
       row.Values[SPELL_WIRE_SLOT(SPELL_VISUAL_FIELD)] = CHARGE_SPELL_VISUAL;
     if (info->Id == GUARDIAN_STANDARD_OF_RECOVERY_AURA)
@@ -9474,6 +9568,8 @@ private:
 
         if (IsEquipmentAppearance(appearance->second))
             sScriptMgr->OnPlayerCoAProgress(player, CoAProgressEvent::AppearanceCollected, appearanceId);
+        else if (_petCategories.contains(appearance->second.PrimaryCategory))
+            sScriptMgr->OnPlayerCoAProgress(player, CoAProgressEvent::PetAppearanceCollected, appearanceId);
 
         if (!state.CollectedAppearances.insert(appearanceId).second)
             return;
@@ -11749,8 +11845,9 @@ public:
     {
         if (ascensionCompatConfig.GetConfigValue<bool>(AscensionCompatConfig::ENABLED))
         {
-            AscensionClassService::ReconcileRunemasterFists(player,
-                AscensionClassService::Instance().GetActiveSpecialization(player));
+            uint32 const activeSpec = AscensionClassService::Instance().GetActiveSpecialization(player);
+            AscensionClassService::ReconcileRunemasterFists(player, activeSpec);
+            AscensionClassService::ReconcilePvEInterruptGrants(player, activeSpec);
             AscensionClassService::Instance().SynchronizeTaughtAbilities(player);
             AscensionClassService::Instance().SynchronizeTalentReplacements(player);
             RemoveAscensionPrimalistWeapons(player);

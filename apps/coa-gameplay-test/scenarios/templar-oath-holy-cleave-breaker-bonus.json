@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "name": "Oath: Holy Cleave adds companion 805136 Breaker bonus (#16041)",
+  "contract": "Oath: Holy Cleave 804903 pairs with hidden companion 805136 (Oath: Holy Cleave (SLS), Effect[0] SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE +30%/stack on mask [6, 0, 128], carrying SpellFamilyFlags[2] bit 0x80000000 so Combat Training 706320 raises it to +36%/stack). It must add additively to Oath Breakers (Reckoning 572741, Chastise 503141, Benediction 578276, Righteous Upheaval 572027) and Righteous Tempest 805409 snapshots (damage spell 805410), clear cleanly when removed as the sole Oath, and leave non-Breaker Holy Cleave 573049 unmodified (ADR 1712, #16041).",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "control",
+      "race": 1,
+      "class": 19,
+      "level": 80,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "templar",
+      "race": 1,
+      "class": 19,
+      "level": 80,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    { "id": "control_dummy", "owner": "control", "entry": 36, "level": 80, "health": 10000000, "distance": 3.0, "stationary": true },
+    { "id": "templar_dummy", "owner": "templar", "entry": 36, "level": 80, "health": 10000000, "distance": 3.0, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "control", "spell": 805409 },
+    { "action": "learn", "actor": "templar", "spell": 572741 },
+    { "action": "learn", "actor": "templar", "spell": 503141 },
+    { "action": "learn", "actor": "templar", "spell": 578276 },
+    { "action": "learn", "actor": "templar", "spell": 572027 },
+    { "action": "learn", "actor": "templar", "spell": 805409 },
+    { "action": "learn", "actor": "templar", "spell": 573049 },
+
+    { "action": "set_aura", "actor": "control", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "control", "spell": 64481, "stacks": 1 },
+    { "action": "set_aura", "actor": "control", "spell": 44505, "stacks": 1 },
+    { "action": "set_aura", "actor": "templar", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "templar", "spell": 64481, "stacks": 1 },
+
+    { "action": "set_aura", "actor": "control", "spell": 704576, "stacks": 1 },
+    { "action": "set_power", "actor": "control", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "control", "spell": 805409 },
+    { "action": "wait", "label": "Let Righteous Tempest finish its ticks without Oath: Holy Cleave", "ms": 3800 },
+    { "action": "assert", "label": "SETUP: control Righteous Tempest dealt hits", "actor": "control", "metric": "spell_damage_count", "spell": 805410, "target": "control_dummy", "min": 1 },
+    { "action": "snapshot", "actor": "control", "metric": "spell_damage_total", "spell": 805410, "target": "control_dummy", "save_as": "tempest_base_total" },
+    { "action": "snapshot", "actor": "control", "metric": "spell_damage_count", "spell": 805410, "target": "control_dummy", "save_as": "tempest_base_count" },
+
+    { "action": "set_aura", "actor": "templar", "spell": 804903, "stacks": 1 },
+    { "action": "assert", "label": "Reckoning gains +30% from 1 stack of Oath: Holy Cleave", "actor": "templar", "metric": "spell_modifier", "spell": 572741, "op": 0, "base": 1000, "equals": 1300 },
+    { "action": "assert", "label": "Chastise gains +30% from 1 stack of Oath: Holy Cleave", "actor": "templar", "metric": "spell_modifier", "spell": 503141, "op": 0, "base": 1000, "equals": 1300 },
+    { "action": "assert", "label": "Benediction gains +30% from 1 stack of Oath: Holy Cleave", "actor": "templar", "metric": "spell_modifier", "spell": 578276, "op": 0, "base": 1000, "equals": 1300 },
+    { "action": "assert", "label": "Righteous Upheaval gains +30% from 1 stack of Oath: Holy Cleave", "actor": "templar", "metric": "spell_modifier", "spell": 572027, "op": 0, "base": 1000, "equals": 1300 },
+    { "action": "assert", "label": "CONTROL: non-Breaker Holy Cleave gains no bonus", "actor": "templar", "metric": "spell_modifier", "spell": 573049, "op": 0, "base": 1000, "equals": 1000 },
+
+    { "action": "set_aura", "actor": "templar", "spell": 804903, "stacks": 5 },
+    { "action": "assert", "label": "Reckoning gains +150% from 5 stacks of Oath: Holy Cleave", "actor": "templar", "metric": "spell_modifier", "spell": 572741, "op": 0, "base": 1000, "equals": 2500 },
+    { "action": "assert", "label": "Chastise gains +150% from 5 stacks of Oath: Holy Cleave", "actor": "templar", "metric": "spell_modifier", "spell": 503141, "op": 0, "base": 1000, "equals": 2500 },
+    { "action": "assert", "label": "Benediction gains +150% from 5 stacks of Oath: Holy Cleave", "actor": "templar", "metric": "spell_modifier", "spell": 578276, "op": 0, "base": 1000, "equals": 2500 },
+    { "action": "assert", "label": "Righteous Upheaval gains +150% from 5 stacks of Oath: Holy Cleave", "actor": "templar", "metric": "spell_modifier", "spell": 572027, "op": 0, "base": 1000, "equals": 2500 },
+    { "action": "assert", "label": "CONTROL: non-Breaker Holy Cleave stays unmodified at 5 stacks", "actor": "templar", "metric": "spell_modifier", "spell": 573049, "op": 0, "base": 1000, "equals": 1000 },
+
+    { "action": "set_aura", "actor": "templar", "spell": 44505, "stacks": 1 },
+    { "action": "set_aura", "actor": "templar", "spell": 704576, "stacks": 1 },
+    { "action": "set_power", "actor": "templar", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "templar", "spell": 805409 },
+    { "action": "wait", "label": "Let Righteous Tempest finish its ticks with 5 Oath: Holy Cleave stacks", "ms": 3800 },
+    { "action": "assert", "label": "SETUP: templar Righteous Tempest dealt hits", "actor": "templar", "metric": "spell_damage_count", "spell": 805410, "target": "templar_dummy", "min": 1 },
+    { "action": "assert", "label": "SETUP: templar Righteous Tempest matched control tick count", "actor": "templar", "metric": "spell_damage_count", "spell": 805410, "target": "templar_dummy", "ratio_to": "tempest_base_count", "min": 1.0, "max": 1.0 },
+    { "action": "assert", "label": "DISCRIMINATING: Righteous Tempest snapshots +150% from 5 Oath: Holy Cleave stacks", "actor": "templar", "metric": "spell_damage_total", "spell": 805410, "target": "templar_dummy", "ratio_to": "tempest_base_total", "min": 2.45, "max": 2.55 },
+
+    { "action": "set_aura", "actor": "templar", "spell": 804903, "stacks": 5 },
+    { "action": "set_aura", "actor": "templar", "spell": 804904, "stacks": 1 },
+    { "action": "assert", "label": "Reckoning sums 5 Holy Cleave (+150%) and 1 Lunge (+35%) additively", "actor": "templar", "metric": "spell_modifier", "spell": 572741, "op": 0, "base": 1000, "equals": 2850 },
+    { "action": "assert", "label": "Chastise sums 5 Holy Cleave (+150%) and 1 Lunge (+35%) additively", "actor": "templar", "metric": "spell_modifier", "spell": 503141, "op": 0, "base": 1000, "equals": 2850 },
+    { "action": "assert", "label": "Righteous Upheaval sums 5 Holy Cleave (+150%) and 1 Lunge (+35%) additively", "actor": "templar", "metric": "spell_modifier", "spell": 572027, "op": 0, "base": 1000, "equals": 2850 },
+
+    { "action": "learn", "actor": "templar", "spell": 706320 },
+    { "action": "set_aura", "actor": "templar", "spell": 804904, "stacks": 0 },
+    { "action": "set_aura", "actor": "templar", "spell": 804903, "stacks": 5 },
+    { "action": "assert", "label": "Combat Training scales 805136 to +36%/stack (+180% at 5) on Reckoning", "actor": "templar", "metric": "spell_modifier", "spell": 572741, "op": 0, "base": 1000, "equals": 2800 },
+    { "action": "assert", "label": "Combat Training scales 805136 to +36%/stack (+180% at 5) on Chastise", "actor": "templar", "metric": "spell_modifier", "spell": 503141, "op": 0, "base": 1000, "equals": 2800 },
+    { "action": "assert", "label": "Combat Training scales 805136 to +36%/stack (+180% at 5) on Righteous Upheaval", "actor": "templar", "metric": "spell_modifier", "spell": 572027, "op": 0, "base": 1000, "equals": 2800 },
+
+    { "action": "set_aura", "actor": "templar", "spell": 804903, "stacks": 0 },
+    { "action": "assert", "label": "Removing sole Oath 804903 resets Reckoning to 1000", "actor": "templar", "metric": "spell_modifier", "spell": 572741, "op": 0, "base": 1000, "equals": 1000 },
+    { "action": "assert", "label": "Removing sole Oath 804903 resets Chastise to 1000", "actor": "templar", "metric": "spell_modifier", "spell": 503141, "op": 0, "base": 1000, "equals": 1000 },
+    { "action": "assert", "label": "Removing sole Oath 804903 resets Benediction to 1000", "actor": "templar", "metric": "spell_modifier", "spell": 578276, "op": 0, "base": 1000, "equals": 1000 },
+    { "action": "assert", "label": "Removing sole Oath 804903 resets Righteous Upheaval to 1000", "actor": "templar", "metric": "spell_modifier", "spell": 572027, "op": 0, "base": 1000, "equals": 1000 }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "name": "The Lone Hunter and Lyonel's Note",
+  "contract": "An orc checks the note before the quest, takes the first quest from Erlgadin, uses the meal for the handoff, reads the note twice and returns it. Test both object relations, the quest condition and consumption. Check the three corrected spawn heights, the shelter and the original Panther Claw pickup at its new location.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -11762.8,
+    "y": -143.86,
+    "z": 3.75,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 45
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p",
+      "entry": 254691
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 354315",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 354315
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -11617.21,
+      "y": -49.53,
+      "z": 11.14,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254083 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254083
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Jaquilina at boot height",
+      "metric": "spawn_distance",
+      "max": 0.025,
+      "guid": 529,
+      "spawn_type": "creature",
+      "x": -11622.1,
+      "y": -60.6165,
+      "z": 11.255
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Hemet at boot height",
+      "metric": "spawn_distance",
+      "max": 0.025,
+      "guid": 532,
+      "spawn_type": "creature",
+      "x": -11646.3,
+      "y": -44.67,
+      "z": 11.2602
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Erlgadin at boot height",
+      "metric": "spawn_distance",
+      "max": 0.025,
+      "guid": 533,
+      "spawn_type": "creature",
+      "x": -11617.4,
+      "y": -48.0135,
+      "z": 11.165
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254082 from 718",
+      "quest": 254082,
+      "entry": 718
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254082 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254082
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -11815.01,
+      "y": 438.5201,
+      "z": 48.9209,
+      "o": 1.481
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Highmountain Tent in position",
+      "metric": "spawn_distance",
+      "max": 0.051,
+      "guid": 12823005,
+      "spawn_type": "gameobject",
+      "x": -11814.9138,
+      "y": 439.5858,
+      "z": 48.68
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Timber Platform in position",
+      "metric": "spawn_distance",
+      "max": 0.051,
+      "guid": 12845140,
+      "spawn_type": "gameobject",
+      "x": -11814.9062,
+      "y": 439.6694,
+      "z": 48.57172
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Frostwolf Tent in position",
+      "metric": "spawn_distance",
+      "max": 0.051,
+      "guid": 12823004,
+      "spawn_type": "gameobject",
+      "x": -11815.6272,
+      "y": 441.0257,
+      "z": 49.14261
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Plate of Food in position",
+      "metric": "spawn_distance",
+      "max": 0.051,
+      "guid": 12823000,
+      "spawn_type": "gameobject",
+      "x": -11813.9,
+      "y": 439.916,
+      "z": 50.227
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Panther Claw in position",
+      "metric": "spawn_distance",
+      "max": 0.051,
+      "guid": 6940865,
+      "spawn_type": "gameobject",
+      "x": -11814.6723,
+      "y": 438.4565,
+      "z": 51.423
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254082 in at 254689",
+      "quest": 254082,
+      "reward": 0,
+      "gameobject": 254689
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254082 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254082
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254083 from 254689",
+      "quest": 254083,
+      "gameobject": 254689
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254083 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254083
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 254347
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open Panther Claw from the front of the platform",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The existing worldforged loot is accessible",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -11762.8,
+      "y": -143.86,
+      "z": 3.75,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p",
+      "entry": 254691
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 354315",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 354315
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254083 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254083
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p",
+      "entry": 254691
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 354315",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 354315
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -11617.21,
+      "y": -49.53,
+      "z": 11.14,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254083 in at 718",
+      "quest": 254083,
+      "reward": 0,
+      "entry": 718
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254083 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254083
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 354315",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 354315
+    }
+  ]
+}

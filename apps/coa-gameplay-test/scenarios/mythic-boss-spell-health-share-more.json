@@ -1,0 +1,1395 @@
+{
+  "schema": 1,
+  "name": "Mythic bosses: more spells nobody can stop take a health share",
+  "contract": [
+    "Razorclaw, Fairbanks, Voone, Serpentis, Illyanna, Balnazzar, Landslide, Grimlok, Velratha and Roccor hit for a share of maximum health.",
+    "Agathelos, Ghamoo-ra, Barthilas and Crowd Pummeler do so for everyone but their current target, who keeps the plain hit."
+  ],
+  "timeout_ms": 240000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    },
+    {
+      "id": "dps",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "dps"
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 389,
+      "x": -244.743,
+      "y": 150.085,
+      "z": -18.7494,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "dps",
+      "map": 389,
+      "x": -244.743,
+      "y": 150.085,
+      "z": -18.7494,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank is in Mythic Ragefire Chasm",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: dps is in Mythic Ragefire Chasm",
+      "actor": "dps",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 3886,
+      "as": "razorclaw",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "razorclaw"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: razorclaw is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "razorclaw",
+      "spell": 2102653,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "razorclaw: 2102653 takes 40% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 2102653,
+      "metric": "spell_damage_with_resist_total",
+      "min": 319999,
+      "max": 320001,
+      "within_ms": 5000,
+      "caster": "razorclaw"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 3886,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: razorclaw is gone",
+      "actor": "razorclaw",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 4542,
+      "as": "fairbanks",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "fairbanks"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: fairbanks is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "fairbanks",
+      "spell": 2100702,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "fairbanks: 2100702 takes 35% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 2100702,
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "fairbanks"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 4542,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: fairbanks is gone",
+      "actor": "fairbanks",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 9237,
+      "as": "voone",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "voone"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: voone is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "voone",
+      "spell": 385035,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "voone: 385035 takes 35% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 385035,
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "voone"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 9237,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: voone is gone",
+      "actor": "voone",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 3673,
+      "as": "serpentis",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "serpentis"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: serpentis is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "serpentis",
+      "spell": 2102617,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "serpentis: 2102617 takes 35% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 2102617,
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "serpentis"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 3673,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: serpentis is gone",
+      "actor": "serpentis",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 11488,
+      "as": "illyanna",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "illyanna"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: illyanna is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "illyanna",
+      "spell": 22940,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "illyanna: 22940 takes 35% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 22940,
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "illyanna"
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "illyanna",
+      "spell": 2100050,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "illyanna: 2100050 takes 35% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 2100050,
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "illyanna"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 11488,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: illyanna is gone",
+      "actor": "illyanna",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 10813,
+      "as": "balnazzar",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "balnazzar"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: balnazzar is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "balnazzar",
+      "spell": 17399,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "balnazzar: 17399 takes 35% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 17399,
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "balnazzar"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 10813,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: balnazzar is gone",
+      "actor": "balnazzar",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 12203,
+      "as": "landslide",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "landslide"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: landslide is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "landslide",
+      "spell": 2100734,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "landslide: 2100734 takes 35% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 2100734,
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "landslide"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 12203,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: landslide is gone",
+      "actor": "landslide",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 4854,
+      "as": "grimlok",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "grimlok"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: grimlok is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "grimlok",
+      "spell": 377712,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "grimlok: 377712 takes 35% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 377712,
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "grimlok"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 4854,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: grimlok is gone",
+      "actor": "grimlok",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 7795,
+      "as": "velratha",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "velratha"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: velratha is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "velratha",
+      "spell": 2090114,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "velratha: 2090114 takes 30% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 2090114,
+      "metric": "spell_damage_with_resist_total",
+      "min": 239999,
+      "max": 240001,
+      "within_ms": 5000,
+      "caster": "velratha"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 7795,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: velratha is gone",
+      "actor": "velratha",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 9025,
+      "as": "roccor",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "roccor"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: roccor is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "roccor",
+      "spell": 383148,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "roccor: 383148 takes 35% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 383148,
+      "metric": "spell_damage_with_resist_total",
+      "min": 279999,
+      "max": 280001,
+      "within_ms": 5000,
+      "caster": "roccor"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 9025,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: roccor is gone",
+      "actor": "roccor",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 4422,
+      "as": "agathelos",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "agathelos"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: agathelos is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "creature_attack",
+      "actor": "agathelos",
+      "target": "tank"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 4422,
+      "damage_pct": 10
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: agathelos fights the tank",
+      "actor": "agathelos",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "actor": "agathelos",
+      "spell": 377705,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "agathelos: 377705 takes 40% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 377705,
+      "metric": "spell_damage_with_resist_total",
+      "min": 319999,
+      "max": 320001,
+      "within_ms": 5000,
+      "caster": "agathelos"
+    },
+    {
+      "action": "cast",
+      "actor": "agathelos",
+      "spell": 377705,
+      "target": "tank",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "agathelos: the tank keeps the plain hit of 377705",
+      "actor": "tank",
+      "caster_entry": 4422,
+      "target": "tank",
+      "spell": 377705,
+      "metric": "spell_damage_max",
+      "min": 1,
+      "max": 20000,
+      "within_ms": 5000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 4422,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: agathelos is gone",
+      "actor": "agathelos",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 4887,
+      "as": "ghamoora",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "ghamoora"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: ghamoora is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "creature_attack",
+      "actor": "ghamoora",
+      "target": "tank"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 4887,
+      "damage_pct": 10
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: ghamoora fights the tank",
+      "actor": "ghamoora",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "actor": "ghamoora",
+      "spell": 2102619,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "ghamoora: 2102619 takes 40% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 2102619,
+      "metric": "spell_damage_with_resist_total",
+      "min": 319999,
+      "max": 320001,
+      "within_ms": 5000,
+      "caster": "ghamoora"
+    },
+    {
+      "action": "cast",
+      "actor": "ghamoora",
+      "spell": 2102619,
+      "target": "tank",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "ghamoora: the tank keeps the plain hit of 2102619",
+      "actor": "tank",
+      "caster_entry": 4887,
+      "target": "tank",
+      "spell": 2102619,
+      "metric": "spell_damage_max",
+      "min": 1,
+      "max": 20000,
+      "within_ms": 5000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 4887,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: ghamoora is gone",
+      "actor": "ghamoora",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 10435,
+      "as": "barthilas",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "barthilas"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: barthilas is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "creature_attack",
+      "actor": "barthilas",
+      "target": "tank"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 10435,
+      "damage_pct": 10
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: barthilas fights the tank",
+      "actor": "barthilas",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "actor": "barthilas",
+      "spell": 380307,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "barthilas: 380307 takes 40% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 380307,
+      "metric": "spell_damage_with_resist_total",
+      "min": 319999,
+      "max": 320001,
+      "within_ms": 5000,
+      "caster": "barthilas"
+    },
+    {
+      "action": "cast",
+      "actor": "barthilas",
+      "spell": 380307,
+      "target": "tank",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "barthilas: the tank keeps the plain hit of 380307",
+      "actor": "tank",
+      "caster_entry": 10435,
+      "target": "tank",
+      "spell": 380307,
+      "metric": "spell_damage_max",
+      "min": 1,
+      "max": 20000,
+      "within_ms": 5000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 10435,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: barthilas is gone",
+      "actor": "barthilas",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 6229,
+      "as": "pummeler",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "pummeler"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: pummeler is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "creature_attack",
+      "actor": "pummeler",
+      "target": "tank"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 6229,
+      "damage_pct": 10
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: pummeler fights the tank",
+      "actor": "pummeler",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "actor": "pummeler",
+      "spell": 380307,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "pummeler: 380307 takes 40% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 380307,
+      "metric": "spell_damage_with_resist_total",
+      "min": 319999,
+      "max": 320001,
+      "within_ms": 5000,
+      "caster": "pummeler"
+    },
+    {
+      "action": "cast",
+      "actor": "pummeler",
+      "spell": 380307,
+      "target": "tank",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "pummeler: the tank keeps the plain hit of 380307",
+      "actor": "tank",
+      "caster_entry": 6229,
+      "target": "tank",
+      "spell": 380307,
+      "metric": "spell_damage_max",
+      "min": 1,
+      "max": 20000,
+      "within_ms": 5000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 6229,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: pummeler is gone",
+      "actor": "pummeler",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "name": "Witch Doctor: Mirage's movement speed lasts as long as Mirage with Sen'jin's Wisdom (#16609)",
+  "contract": [
+    "Sen'jin's Wisdom 504774: 'Doubles the duration of Mirage.' (+20000 ms on 501136, 20000 ms). Mirage's movement",
+    "speed is a second aura, 807214 (+50%, 20000 ms), which the server casts with Mirage and removes when Mirage ends. It",
+    "also carries the 500 ms Voodoo Hunger ticks ('While Shadowstalker or Mirage is active'). The talent's modifier does",
+    "not reach 807214, so it ended halfway through the doubled Mirage. It must have Mirage's duration: 20000 ms without",
+    "the talent, 40000 ms with it, also when Shadowstalker 807040, which shares the speed aura, is cast meanwhile.",
+    "Shadowstalker alone keeps its 20000 ms."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "doctor",
+      "race": 1,
+      "class": 13,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks and class synchronisation settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "label": "Mirage",
+      "actor": "doctor",
+      "spell": 501136
+    },
+    {
+      "action": "learn",
+      "label": "Shadowstalker",
+      "actor": "doctor",
+      "spell": 807040
+    },
+    {
+      "action": "set_power",
+      "actor": "doctor",
+      "power": 0,
+      "value": 1400
+    },
+    {
+      "action": "cast",
+      "actor": "doctor",
+      "spell": 501136
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Mirage is on",
+      "actor": "doctor",
+      "metric": "aura",
+      "spell": 501136,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "BASELINE: the speed lasts 20 seconds",
+      "actor": "doctor",
+      "metric": "aura_duration_ms",
+      "spell": 807214,
+      "min": 17000,
+      "max": 20000,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Fixture: end Mirage",
+      "actor": "doctor",
+      "spell": 501136,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "The speed ends with Mirage",
+      "actor": "doctor",
+      "metric": "aura",
+      "spell": 807214,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "learn",
+      "label": "Sen'jin's Wisdom",
+      "actor": "doctor",
+      "spell": 504774
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the talent aura is on",
+      "actor": "doctor",
+      "metric": "aura",
+      "spell": 504774,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown clear",
+      "ms": 1700
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "doctor",
+      "spell": 501136
+    },
+    {
+      "action": "set_power",
+      "actor": "doctor",
+      "power": 0,
+      "value": 1400
+    },
+    {
+      "action": "cast",
+      "actor": "doctor",
+      "spell": 501136
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Mirage is on again",
+      "actor": "doctor",
+      "metric": "aura",
+      "spell": 501136,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Mirage lasts 40 seconds",
+      "actor": "doctor",
+      "metric": "aura_duration_ms",
+      "spell": 501136,
+      "min": 37000,
+      "max": 40000,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the speed lasts 40 seconds",
+      "actor": "doctor",
+      "metric": "aura_duration_ms",
+      "spell": 807214,
+      "min": 37000,
+      "max": 40000,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown clear",
+      "ms": 1700
+    },
+    {
+      "action": "set_power",
+      "actor": "doctor",
+      "power": 0,
+      "value": 1400
+    },
+    {
+      "action": "cast",
+      "label": "Shadowstalker during the doubled Mirage",
+      "actor": "doctor",
+      "spell": 807040
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Shadowstalker is on",
+      "actor": "doctor",
+      "metric": "aura",
+      "spell": 807040,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Shadowstalker does not cut the speed to 20 seconds",
+      "actor": "doctor",
+      "metric": "aura_duration_ms",
+      "spell": 807214,
+      "min": 30000,
+      "max": 40000,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Fixture: end Shadowstalker",
+      "actor": "doctor",
+      "spell": 807040,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "doctor",
+      "spell": 807040
+    },
+    {
+      "action": "set_aura",
+      "label": "Fixture: end Mirage",
+      "actor": "doctor",
+      "spell": 501136,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "The speed ends with Mirage",
+      "actor": "doctor",
+      "metric": "aura",
+      "spell": 807214,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown clear",
+      "ms": 1700
+    },
+    {
+      "action": "set_power",
+      "actor": "doctor",
+      "power": 0,
+      "value": 1400
+    },
+    {
+      "action": "cast",
+      "actor": "doctor",
+      "spell": 807040
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Shadowstalker is on",
+      "actor": "doctor",
+      "metric": "aura",
+      "spell": 807040,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Shadowstalker's speed keeps its 20 seconds",
+      "actor": "doctor",
+      "metric": "aura_duration_ms",
+      "spell": 807214,
+      "min": 17000,
+      "max": 20000,
+      "within_ms": 1000
+    }
+  ]
+}

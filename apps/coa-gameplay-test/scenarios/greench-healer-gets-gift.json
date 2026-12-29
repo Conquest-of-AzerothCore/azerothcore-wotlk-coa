@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: healing the raid earns the gift like damaging the Greench",
+  "contract": "Pitho 12-17: healers who only heal must get the gift too. A player at level 60 in Winterspring is eligible after damaging the Greench or healing another player who is fighting him; someone who did neither gets nothing.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 1,
+      "class": 5,
+      "level": 60
+    },
+    {
+      "id": "p3",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p4",
+      "race": 1,
+      "class": 5,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune minplayers 1",
+      "restore": ".greench tune minplayers 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 0",
+      "restore": ".greench tune spells 100"
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p3",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p4",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "learn",
+      "actor": "p2",
+      "spell": 2061
+    },
+    {
+      "action": "learn",
+      "actor": "p4",
+      "spell": 2061
+    },
+    {
+      "action": "wait",
+      "label": "Let the Greench board his sleigh on his first update",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench",
+      "pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the Greench is in the fight",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 500000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "p2",
+      "spell": 2061,
+      "target": "p1"
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the healer heals the player fighting the Greench",
+      "metric": "health",
+      "min": 500001,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p4",
+      "label": "CONTROL: the self-healer is in the fight",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "p4",
+      "value": 500000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "p4",
+      "spell": 2061
+    },
+    {
+      "action": "assert",
+      "actor": "p4",
+      "label": "CONTROL: the player heals only themself",
+      "metric": "health",
+      "min": 500001,
+      "within_ms": 5000
+    },
+    {
+      "action": "console",
+      "command": ".greench surrender"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the Greench surrenders",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the player who damaged him gets Greench's Returned Present",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "DISCRIMINATING: the player who only healed gets Greench's Returned Present too",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p3",
+      "label": "CONTROL: a player who neither hit nor healed gets nothing",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p4",
+      "label": "DISCRIMINATING: healing only yourself earns nothing",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 0
+    }
+  ]
+}

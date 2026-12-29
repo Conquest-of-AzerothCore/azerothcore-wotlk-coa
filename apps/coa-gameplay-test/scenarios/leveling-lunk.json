@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "name": "Lunk's Lost Club",
+  "contract": "An orc recovers Lunk's club directly from Gerlunk's corpse at Gordunni Outpost. Verify the handoff consumes the club.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": -4516.71,
+    "y": 1895.07,
+    "z": 89.269,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 55
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 900480 from 449181",
+      "quest": 900480,
+      "entry": 449181
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900480 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 900480
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -3526.48,
+      "y": 234.941,
+      "z": 149.445,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 45238,
+      "kill": true
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "p",
+      "entry": 45238
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 300123
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 300123",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 300123
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900480 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900480
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -4516.71,
+      "y": 1895.07,
+      "z": 89.269,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 900480 in at 449181",
+      "quest": 900480,
+      "reward": 0,
+      "entry": 449181
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 900480 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 900480
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 300123",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 300123
+    }
+  ]
+}

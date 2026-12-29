@@ -76,8 +76,10 @@ namespace AzzarFaire::ShadowEye
             uint32 swirlOffAt = 0;
             uint32 placeAt = 0;
             uint32 boardAt = 0;
+            bool seated = false;
             bool announceBoard = true;
             Spot startSpot = {};
+            std::optional<Point> collectedAt;
         };
 
         struct Runner
@@ -179,6 +181,7 @@ namespace AzzarFaire::ShadowEye
         void Tell(std::string const& text, std::optional<std::string> center = std::nullopt) const;
         void TellCentered(std::string const& text) const;
         void Award(Player* player, uint32 achievement) const;
+        void Count(Player* player, uint32 credit, uint32 amount) const;
         void Music(Player* player, uint32 musicId) const;
 
         Creature* Summon(uint32 entry, Point at, float orientation, uint32 lifeMs);
@@ -241,6 +244,7 @@ namespace AzzarFaire::ShadowEye
         void TickLobby();
         void TickCountdown();
         void TickMembers();
+        void TickSeats();
         void TickPlaying();
         void TickRoundEnd();
         void TickStarts();

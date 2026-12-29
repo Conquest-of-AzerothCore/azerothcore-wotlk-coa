@@ -1,0 +1,358 @@
+{
+  "schema": 1,
+  "name": "Heaven's Finest refreshes on DoT casts and Blessing of Aggramar re-snapshots Blade of Faith",
+  "contract": [
+    "Condemn 567539 (zero direct damage) triggers Heaven's Finest 806516 -> 805390 and Unbroken Creed 804932 -> 807648 on landed cast, and Heaven's Finest 805390 refreshes its 12 s duration on subsequent hits (ADR 1711).",
+    "Blessing of Aggramar 300502 refreshes owned Blade of Faith 803880 auras in-place before Oaths clear, re-snapshotting damage, periodic Oath modifiers (804904, 804922), and Might of Aggramar 803164 tick rate (ADR 1711)."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "hf",
+      "race": 1,
+      "class": 19,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "agg",
+      "race": 1,
+      "class": 19,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d_hf",
+      "owner": "hf",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "d_agg",
+      "owner": "agg",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 4000
+    },
+    {
+      "action": "learn",
+      "actor": "hf",
+      "spell": 201
+    },
+    {
+      "action": "add_item",
+      "actor": "hf",
+      "item": 2027
+    },
+    {
+      "action": "equip",
+      "actor": "hf",
+      "item": 2027,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "hf",
+      "spell": 806516
+    },
+    {
+      "action": "learn",
+      "actor": "hf",
+      "spell": 804932
+    },
+    {
+      "action": "learn",
+      "actor": "hf",
+      "spell": 567539
+    },
+    {
+      "action": "learn",
+      "actor": "agg",
+      "spell": 201
+    },
+    {
+      "action": "add_item",
+      "actor": "agg",
+      "item": 2027
+    },
+    {
+      "action": "equip",
+      "actor": "agg",
+      "item": 2027,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "agg",
+      "spell": 300502
+    },
+    {
+      "action": "learn",
+      "actor": "agg",
+      "spell": 803880
+    },
+    {
+      "action": "learn",
+      "actor": "agg",
+      "spell": 501562
+    },
+    {
+      "action": "set_power",
+      "actor": "hf",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "hf",
+      "spell": 567539,
+      "target": "d_hf",
+      "label": "Landed Condemn grants Heaven's Finest and Unbroken Creed"
+    },
+    {
+      "action": "assert",
+      "actor": "hf",
+      "metric": "aura_stacks",
+      "spell": 805390,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "hf",
+      "metric": "aura_stacks",
+      "spell": 807648,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "agg",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "agg",
+      "spell": 64481,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "agg",
+      "spell": 704576,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "agg",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "agg",
+      "spell": 803880,
+      "target": "d_agg",
+      "label": "Apply base Blade of Faith with 0 damage Oaths and 0 Might of Aggramar"
+    },
+    {
+      "action": "wait",
+      "label": "Let Heaven's Finest decay 4 s and first base Blade of Faith tick land",
+      "ms": 4200
+    },
+    {
+      "action": "snapshot",
+      "actor": "hf",
+      "metric": "aura_duration_ms",
+      "spell": 805390,
+      "save_as": "hf_before_refresh"
+    },
+    {
+      "action": "set_power",
+      "actor": "hf",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "hf",
+      "spell": 567539,
+      "target": "d_hf",
+      "label": "Second Condemn refreshes Heaven's Finest duration"
+    },
+    {
+      "action": "assert",
+      "actor": "hf",
+      "metric": "aura_stacks",
+      "spell": 805390,
+      "equals": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Heaven's Finest refreshed back toward 12 s",
+      "actor": "hf",
+      "metric": "aura_duration_ms",
+      "spell": 805390,
+      "relative_to": "hf_before_refresh",
+      "min": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Base Blade of Faith tick landed",
+      "actor": "agg",
+      "metric": "spell_damage_count",
+      "spell": 803880,
+      "target": "d_agg",
+      "critical": false,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Base Blade of Faith tick interval is 3000 ms",
+      "actor": "d_agg",
+      "metric": "aura_amplitude_ms",
+      "spell": 803880,
+      "caster": "agg",
+      "effect": 0,
+      "equals": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "agg",
+      "metric": "spell_damage_total",
+      "spell": 803880,
+      "target": "d_agg",
+      "critical": false,
+      "save_as": "base_tick"
+    },
+    {
+      "action": "snapshot",
+      "actor": "agg",
+      "metric": "spell_damage_count",
+      "spell": 803880,
+      "target": "d_agg",
+      "periodic": true,
+      "save_as": "ticks_before_refresh"
+    },
+    {
+      "action": "set_aura",
+      "actor": "agg",
+      "spell": 704576,
+      "stacks": 10
+    },
+    {
+      "action": "set_aura",
+      "actor": "agg",
+      "spell": 804904,
+      "stacks": 5
+    },
+    {
+      "action": "set_aura",
+      "actor": "agg",
+      "spell": 804922,
+      "stacks": 5
+    },
+    {
+      "action": "set_aura",
+      "actor": "agg",
+      "spell": 803164,
+      "stacks": 5
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "agg",
+      "spell": 501562
+    },
+    {
+      "action": "set_power",
+      "actor": "agg",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "agg",
+      "spell": 501562,
+      "target": "d_agg",
+      "label": "Righteous Upheaval at 10 Oath Chain stacks refreshes and re-snapshots Blade of Faith"
+    },
+    {
+      "action": "assert",
+      "label": "Oaths were cleared after the refresh",
+      "actor": "agg",
+      "metric": "aura",
+      "spell": 704576,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Refreshed Blade of Faith re-snapshotted Might of Aggramar tick interval (1500 ms)",
+      "actor": "d_agg",
+      "metric": "aura_amplitude_ms",
+      "spell": 803880,
+      "caster": "agg",
+      "effect": 0,
+      "equals": 1500
+    },
+    {
+      "action": "assert",
+      "label": "No extra tick landed before measuring refreshed ticks",
+      "actor": "agg",
+      "metric": "spell_damage_count",
+      "spell": 803880,
+      "target": "d_agg",
+      "periodic": true,
+      "critical": false,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Exactly 2 refreshed ticks land within 3.6 s (1500 ms interval)",
+      "actor": "agg",
+      "metric": "spell_damage_count",
+      "spell": 803880,
+      "target": "d_agg",
+      "periodic": true,
+      "critical": false,
+      "relative_to": "ticks_before_refresh",
+      "equals": 2,
+      "within_ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "Refreshed damage over 2 ticks matches 2 * 2.5 (5 Lunge) * 2.25 (5 Condemn) = 11.25x base tick",
+      "actor": "agg",
+      "metric": "spell_damage_total",
+      "spell": 803880,
+      "target": "d_agg",
+      "critical": false,
+      "relative_to": "base_tick",
+      "ratio_to": "base_tick",
+      "min": 11.0,
+      "max": 11.5
+    }
+  ]
+}

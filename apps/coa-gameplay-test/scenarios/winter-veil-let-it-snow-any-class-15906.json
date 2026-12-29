@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "name": "Winter Veil: Let It Snow counts each race whatever its class (#15906)",
+  "contract": [
+    "Issue #15906: achievement 1687 Let It Snow never advances. Its text asks for a Handful of Snowflakes on each",
+    "race listed, and its ten Achievement_Criteria.dbc rows (6237 to 6246, spell 44755) are named by race alone. The",
+    "criteria data also asked for a stock class per race (an Orc Death Knight, a Human Warrior and so on), which a",
+    "player of a CoA class can never be. Seven targets, each of a different race and a CoA class, must each count for",
+    "their own race; Human, which nobody hit, must not. The first target takes the item and the others its spell",
+    "44755, whose 30 second cooldown from the item is reset between throws. PvE Mode (9931032) refuses a throw at the",
+    "other faction, so nobody is in it."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8816.5,
+    "y": 627.0,
+    "z": 94.1,
+    "o": 3.8
+  },
+  "players": [
+    {
+      "id": "thrower",
+      "race": 1,
+      "class": 23,
+      "level": 60
+    },
+    {
+      "id": "orc",
+      "race": 2,
+      "class": 12,
+      "level": 60
+    },
+    {
+      "id": "tauren",
+      "race": 6,
+      "class": 16,
+      "level": 60
+    },
+    {
+      "id": "nightelf",
+      "race": 4,
+      "class": 14,
+      "level": 60
+    },
+    {
+      "id": "undead",
+      "race": 5,
+      "class": 23,
+      "level": 60
+    },
+    {
+      "id": "troll",
+      "race": 8,
+      "class": 12,
+      "level": 60
+    },
+    {
+      "id": "gnome",
+      "race": 7,
+      "class": 28,
+      "level": 60
+    },
+    {
+      "id": "dwarf",
+      "race": 3,
+      "class": 19,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let login scripts settle", "ms": 3000},
+    {"action": "set_aura", "label": "thrower leaves PvE Mode", "actor": "thrower", "spell": 9931032, "stacks": 0},
+    {"action": "set_aura", "label": "orc leaves PvE Mode", "actor": "orc", "spell": 9931032, "stacks": 0},
+    {"action": "set_aura", "label": "tauren leaves PvE Mode", "actor": "tauren", "spell": 9931032, "stacks": 0},
+    {"action": "set_aura", "label": "nightelf leaves PvE Mode", "actor": "nightelf", "spell": 9931032, "stacks": 0},
+    {"action": "set_aura", "label": "undead leaves PvE Mode", "actor": "undead", "spell": 9931032, "stacks": 0},
+    {"action": "set_aura", "label": "troll leaves PvE Mode", "actor": "troll", "spell": 9931032, "stacks": 0},
+    {"action": "set_aura", "label": "gnome leaves PvE Mode", "actor": "gnome", "spell": 9931032, "stacks": 0},
+    {"action": "set_aura", "label": "dwarf leaves PvE Mode", "actor": "dwarf", "spell": 9931032, "stacks": 0},
+    {"action": "add_item", "actor": "thrower", "item": 34191, "count": 1},
+    {"action": "learn", "actor": "thrower", "spell": 44755},
+    {"action": "assert", "label": "CONTROL: no Orc counted yet", "actor": "thrower",
+      "metric": "achievement_criteria_progress", "criteria": 6237, "equals": 0},
+    {"action": "use_item", "label": "Handful of Snowflakes on the Orc", "actor": "thrower", "item": 34191,
+      "spell": 44755, "target": "orc"},
+    {"action": "assert", "label": "DISCRIMINATING: the Orc of a CoA class counts", "actor": "thrower",
+      "metric": "achievement_criteria_progress", "criteria": 6237, "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "CONTROL: no Tauren counted yet", "actor": "thrower",
+      "metric": "achievement_criteria_progress", "criteria": 6239, "equals": 0},
+    {"action": "reset_cooldown", "actor": "thrower", "spell": 44755},
+    {"action": "cast", "label": "Snowflakes on the Tauren", "actor": "thrower", "spell": 44755, "target": "tauren"},
+    {"action": "assert", "label": "DISCRIMINATING: the Tauren of a CoA class counts", "actor": "thrower",
+      "metric": "achievement_criteria_progress", "criteria": 6239, "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "CONTROL: no Night Elf counted yet", "actor": "thrower",
+      "metric": "achievement_criteria_progress", "criteria": 6240, "equals": 0},
+    {"action": "reset_cooldown", "actor": "thrower", "spell": 44755},
+    {"action": "cast", "label": "Snowflakes on the Night Elf", "actor": "thrower", "spell": 44755,
+      "target": "nightelf"},
+    {"action": "assert", "label": "DISCRIMINATING: the Night Elf of a CoA class counts", "actor": "thrower",
+      "metric": "achievement_criteria_progress", "criteria": 6240, "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "CONTROL: no Undead counted yet", "actor": "thrower",
+      "metric": "achievement_criteria_progress", "criteria": 6241, "equals": 0},
+    {"action": "reset_cooldown", "actor": "thrower", "spell": 44755},
+    {"action": "cast", "label": "Snowflakes on the Undead", "actor": "thrower", "spell": 44755, "target": "undead"},
+    {"action": "assert", "label": "DISCRIMINATING: the Undead of a CoA class counts", "actor": "thrower",
+      "metric": "achievement_criteria_progress", "criteria": 6241, "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "CONTROL: no Troll counted yet", "actor": "thrower",
+      "metric": "achievement_criteria_progress", "criteria": 6242, "equals": 0},
+    {"action": "reset_cooldown", "actor": "thrower", "spell": 44755},
+    {"action": "cast", "label": "Snowflakes on the Troll", "actor": "thrower", "spell": 44755, "target": "troll"},
+    {"action": "assert", "label": "DISCRIMINATING: the Troll of a CoA class counts", "actor": "thrower",
+      "metric": "achievement_criteria_progress", "criteria": 6242, "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "CONTROL: no Gnome counted yet", "actor": "thrower",
+      "metric": "achievement_criteria_progress", "criteria": 6243, "equals": 0},
+    {"action": "reset_cooldown", "actor": "thrower", "spell": 44755},
+    {"action": "cast", "label": "Snowflakes on the Gnome", "actor": "thrower", "spell": 44755, "target": "gnome"},
+    {"action": "assert", "label": "DISCRIMINATING: the Gnome of a CoA class counts", "actor": "thrower",
+      "metric": "achievement_criteria_progress", "criteria": 6243, "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "CONTROL: no Dwarf counted yet", "actor": "thrower",
+      "metric": "achievement_criteria_progress", "criteria": 6244, "equals": 0},
+    {"action": "reset_cooldown", "actor": "thrower", "spell": 44755},
+    {"action": "cast", "label": "Snowflakes on the Dwarf", "actor": "thrower", "spell": 44755, "target": "dwarf"},
+    {"action": "assert", "label": "DISCRIMINATING: the Dwarf of a CoA class counts", "actor": "thrower",
+      "metric": "achievement_criteria_progress", "criteria": 6244, "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "CONTROL: no Human was hit, so Human does not count", "actor": "thrower",
+      "metric": "achievement_criteria_progress", "criteria": 6238, "equals": 0},
+    {"action": "assert", "label": "CONTROL: three races are still missing", "actor": "thrower",
+      "metric": "has_achievement", "achievement": 1687, "equals": 0}
+  ]
+}

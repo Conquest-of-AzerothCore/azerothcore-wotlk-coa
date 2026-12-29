@@ -279,3 +279,10 @@ Decision, Witch Hunter code only, no SQL, no engine file:
   the base rate under the aura, leaving no tick and the aura kept (8 of 288 windows, fu-chan2 run 20261117-092802; a
   diagnostic build, never committed, showed all such launches under the aura). `tick_trigger` stays ok and every
   681220 label is re-run. No pre-fix run (verification rules).
+
+## Amendment: attacks that cannot miss
+
+Witchblight respects `SPELL_ATTR7_NO_ATTACK_MISS` when resolving the hit. It still expires through the
+existing damaging-attempt proc. In the archived Ascension combat logs, landed Fierce Blow (975011)
+damage is followed immediately by Witchblight removal from the attacking creature. The immunity to
+a forced miss does not grant immunity to consuming the aura. Ordinary attacks keep the original rule.

@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionReaperTalentProcs.h"
+#include "AscensionClientSpellPatches.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
@@ -30,6 +31,9 @@ constexpr uint32 DeathchaserFirstRank = 805190;
 constexpr uint32 SoulsForSlaughterDamage = 575847;
 constexpr uint32 SoulforgedWeaponryFreeMurder = 705964;
 constexpr uint32 SoulGenerator = 520056;
+constexpr uint32 SoultakerTalent = 704356;
+constexpr uint32 SoultakerBuff = 707135;
+constexpr uint32 ReapFirstRank = 500357;
 
 class reaper_soulforged_weaponry_metadata : public GlobalScript
 {
@@ -164,6 +168,17 @@ class spell_ascension_reaper_talent_proc : public AuraScript
             existing->SetDuration(remaining);
     }
 
+    void StackSoultakerOnReap(AuraEffect const* effect, ProcEventInfo& event)
+    {
+        SpellInfo const* source = event.GetSpellInfo();
+        if (!source || sSpellMgr->GetFirstSpellInChain(source->Id) != ReapFirstRank)
+            return;
+
+        PreventDefaultAction();
+        if (sSpellMgr->GetSpellInfo(SoultakerBuff))
+            GetTarget()->CastSpell(GetTarget(), SoultakerBuff, TRIGGERED_FULL_MASK, nullptr, effect);
+    }
+
     void Register() override
     {
         DoCheckProc += AuraCheckProcFn(spell_ascension_reaper_talent_proc::CheckProc);
@@ -172,6 +187,9 @@ class spell_ascension_reaper_talent_proc : public AuraScript
                 EFFECT_0, SPELL_AURA_PROC_TRIGGER_SPELL);
         else if (m_scriptSpellId == SoulrotTalent)
             OnEffectProc += AuraEffectProcFn(spell_ascension_reaper_talent_proc::StackSoulrotWithoutRefresh,
+                EFFECT_0, SPELL_AURA_PROC_TRIGGER_SPELL);
+        else if (m_scriptSpellId == SoultakerTalent)
+            OnEffectProc += AuraEffectProcFn(spell_ascension_reaper_talent_proc::StackSoultakerOnReap,
                 EFFECT_0, SPELL_AURA_PROC_TRIGGER_SPELL);
     }
 };
@@ -284,6 +302,7 @@ class aura_ascension_reaper_siphon_anima : public AuraScript
 
 void AddSC_AscensionReaperTalentProcs()
 {
+    Ascension::ClientSpellPatches::Instance().Register(SoultakerBuff);
     RegisterSpellScript(aura_ascension_reaper_souls_for_slaughter);
     RegisterSpellScript(aura_ascension_reaper_jailers_will_helper);
     RegisterSpellScript(spell_ascension_reaper_talent_proc);

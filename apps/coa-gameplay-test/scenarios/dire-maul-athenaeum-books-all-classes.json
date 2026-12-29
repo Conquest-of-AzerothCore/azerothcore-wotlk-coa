@@ -1,0 +1,1077 @@
+{
+  "schema": 1,
+  "name": "Every class can use the Dire Maul Athenaeum class books, take their quests and use the reward seals",
+  "contract": [
+    "Request: every class can use the Athenaeum books 18356-18364 and take quests 7498-7506 (Pitho, 2026-12-19). The Seal of Eldre'Thalas rewards 18465-18473 keep the Ascension masks from the AscensionDB item cache (2026-09-04): their stock class, bit 512 and every custom class. The repository had stock single-class masks on the books, seals and quests, and item 18361 was limited to the Hunter family and Witch Doctor.",
+    "Expected: level 60 Necromancer, Barbarian, Witch Doctor, Ranger and Hunter characters pass the native item and quest class checks for all nine books and quests, and the custom classes can use all nine seals. The Hunter can use its own seal 18473 and stays excluded from the Rogue seal 18465, so the seal masks still hold."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "necro",
+      "race": 1,
+      "class": 23,
+      "level": 60
+    },
+    {
+      "id": "barbarian",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    },
+    {
+      "id": "doctor",
+      "race": 1,
+      "class": 13,
+      "level": 60
+    },
+    {
+      "id": "ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60
+    },
+    {
+      "id": "hunter",
+      "race": 4,
+      "class": 3,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Hunter cannot use the Rogue reward Engraved Seal of Eldre'Thalas (18465)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18465,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Hunter can use the Hunter reward Fighter's Seal of Eldre'Thalas (18473)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18473,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can use Garona: A Study on Stealth and Treachery (18356)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18356,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can take quest 7498",
+      "actor": "hunter",
+      "metric": "quest_takeable",
+      "quest": 7498,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can use Codex of Defense (18357)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18357,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can take quest 7499",
+      "actor": "hunter",
+      "metric": "quest_takeable",
+      "quest": 7499,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can use The Arcanist's Cookbook (18358)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18358,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can take quest 7500",
+      "actor": "hunter",
+      "metric": "quest_takeable",
+      "quest": 7500,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can use The Light and How to Swing It (18359)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18359,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can take quest 7501",
+      "actor": "hunter",
+      "metric": "quest_takeable",
+      "quest": 7501,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can use Harnessing Shadows (18360)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18360,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can take quest 7502",
+      "actor": "hunter",
+      "metric": "quest_takeable",
+      "quest": 7502,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can use The Greatest Race of Hunters (18361)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18361,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can take quest 7503",
+      "actor": "hunter",
+      "metric": "quest_takeable",
+      "quest": 7503,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can use Holy Bologna (18362)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18362,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can take quest 7504",
+      "actor": "hunter",
+      "metric": "quest_takeable",
+      "quest": 7504,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can use Frost Shock and You (18363)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18363,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can take quest 7505",
+      "actor": "hunter",
+      "metric": "quest_takeable",
+      "quest": 7505,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can use The Emerald Dream (18364)",
+      "actor": "hunter",
+      "metric": "item_usable",
+      "item": 18364,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Hunter can take quest 7506",
+      "actor": "hunter",
+      "metric": "quest_takeable",
+      "quest": 7506,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use Garona: A Study on Stealth and Treachery (18356)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18356,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can take quest 7498",
+      "actor": "necro",
+      "metric": "quest_takeable",
+      "quest": 7498,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use Codex of Defense (18357)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18357,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can take quest 7499",
+      "actor": "necro",
+      "metric": "quest_takeable",
+      "quest": 7499,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use The Arcanist's Cookbook (18358)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18358,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can take quest 7500",
+      "actor": "necro",
+      "metric": "quest_takeable",
+      "quest": 7500,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use The Light and How to Swing It (18359)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18359,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can take quest 7501",
+      "actor": "necro",
+      "metric": "quest_takeable",
+      "quest": 7501,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use Harnessing Shadows (18360)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18360,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can take quest 7502",
+      "actor": "necro",
+      "metric": "quest_takeable",
+      "quest": 7502,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use The Greatest Race of Hunters (18361)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18361,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can take quest 7503",
+      "actor": "necro",
+      "metric": "quest_takeable",
+      "quest": 7503,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use Holy Bologna (18362)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18362,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can take quest 7504",
+      "actor": "necro",
+      "metric": "quest_takeable",
+      "quest": 7504,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use Frost Shock and You (18363)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18363,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can take quest 7505",
+      "actor": "necro",
+      "metric": "quest_takeable",
+      "quest": 7505,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use The Emerald Dream (18364)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18364,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can take quest 7506",
+      "actor": "necro",
+      "metric": "quest_takeable",
+      "quest": 7506,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use Garona: A Study on Stealth and Treachery (18356)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18356,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can take quest 7498",
+      "actor": "barbarian",
+      "metric": "quest_takeable",
+      "quest": 7498,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use Codex of Defense (18357)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18357,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can take quest 7499",
+      "actor": "barbarian",
+      "metric": "quest_takeable",
+      "quest": 7499,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use The Arcanist's Cookbook (18358)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18358,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can take quest 7500",
+      "actor": "barbarian",
+      "metric": "quest_takeable",
+      "quest": 7500,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use The Light and How to Swing It (18359)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18359,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can take quest 7501",
+      "actor": "barbarian",
+      "metric": "quest_takeable",
+      "quest": 7501,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use Harnessing Shadows (18360)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18360,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can take quest 7502",
+      "actor": "barbarian",
+      "metric": "quest_takeable",
+      "quest": 7502,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use The Greatest Race of Hunters (18361)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18361,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can take quest 7503",
+      "actor": "barbarian",
+      "metric": "quest_takeable",
+      "quest": 7503,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use Holy Bologna (18362)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18362,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can take quest 7504",
+      "actor": "barbarian",
+      "metric": "quest_takeable",
+      "quest": 7504,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use Frost Shock and You (18363)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18363,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can take quest 7505",
+      "actor": "barbarian",
+      "metric": "quest_takeable",
+      "quest": 7505,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use The Emerald Dream (18364)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18364,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can take quest 7506",
+      "actor": "barbarian",
+      "metric": "quest_takeable",
+      "quest": 7506,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use Garona: A Study on Stealth and Treachery (18356)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18356,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can take quest 7498",
+      "actor": "doctor",
+      "metric": "quest_takeable",
+      "quest": 7498,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use Codex of Defense (18357)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18357,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can take quest 7499",
+      "actor": "doctor",
+      "metric": "quest_takeable",
+      "quest": 7499,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use The Arcanist's Cookbook (18358)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18358,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can take quest 7500",
+      "actor": "doctor",
+      "metric": "quest_takeable",
+      "quest": 7500,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use The Light and How to Swing It (18359)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18359,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can take quest 7501",
+      "actor": "doctor",
+      "metric": "quest_takeable",
+      "quest": 7501,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use Harnessing Shadows (18360)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18360,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can take quest 7502",
+      "actor": "doctor",
+      "metric": "quest_takeable",
+      "quest": 7502,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use The Greatest Race of Hunters (18361)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18361,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can take quest 7503",
+      "actor": "doctor",
+      "metric": "quest_takeable",
+      "quest": 7503,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use Holy Bologna (18362)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18362,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can take quest 7504",
+      "actor": "doctor",
+      "metric": "quest_takeable",
+      "quest": 7504,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use Frost Shock and You (18363)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18363,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can take quest 7505",
+      "actor": "doctor",
+      "metric": "quest_takeable",
+      "quest": 7505,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use The Emerald Dream (18364)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18364,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can take quest 7506",
+      "actor": "doctor",
+      "metric": "quest_takeable",
+      "quest": 7506,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use Garona: A Study on Stealth and Treachery (18356)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18356,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can take quest 7498",
+      "actor": "ranger",
+      "metric": "quest_takeable",
+      "quest": 7498,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use Codex of Defense (18357)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18357,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can take quest 7499",
+      "actor": "ranger",
+      "metric": "quest_takeable",
+      "quest": 7499,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use The Arcanist's Cookbook (18358)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18358,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can take quest 7500",
+      "actor": "ranger",
+      "metric": "quest_takeable",
+      "quest": 7500,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use The Light and How to Swing It (18359)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18359,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can take quest 7501",
+      "actor": "ranger",
+      "metric": "quest_takeable",
+      "quest": 7501,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use Harnessing Shadows (18360)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18360,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can take quest 7502",
+      "actor": "ranger",
+      "metric": "quest_takeable",
+      "quest": 7502,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use The Greatest Race of Hunters (18361)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18361,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can take quest 7503",
+      "actor": "ranger",
+      "metric": "quest_takeable",
+      "quest": 7503,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use Holy Bologna (18362)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18362,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can take quest 7504",
+      "actor": "ranger",
+      "metric": "quest_takeable",
+      "quest": 7504,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use Frost Shock and You (18363)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18363,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can take quest 7505",
+      "actor": "ranger",
+      "metric": "quest_takeable",
+      "quest": 7505,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use The Emerald Dream (18364)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18364,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can take quest 7506",
+      "actor": "ranger",
+      "metric": "quest_takeable",
+      "quest": 7506,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use the reward Engraved Seal of Eldre'Thalas (18465)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18465,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use the reward Bontiful Seal of Eldre'Thalas (18466)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18466,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use the reward Soothing Seal of Eldre'Thalas (18468)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18468,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use the reward Brilliant Seal of Eldre'Thalas (18472)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18472,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use the reward Precise Seal of Eldre'Thalas (18467)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18467,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use the reward Fighter's Seal of Eldre'Thalas (18473)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18473,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use the reward Enhanced Seal of Eldre'Thalas (18469)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18469,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use the reward Polished Seal of Eldre'Thalas (18471)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18471,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Necromancer can use the reward Enchanted Seal of Eldre'Thalas (18470)",
+      "actor": "necro",
+      "metric": "item_usable",
+      "item": 18470,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use the reward Engraved Seal of Eldre'Thalas (18465)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18465,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use the reward Bontiful Seal of Eldre'Thalas (18466)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18466,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use the reward Soothing Seal of Eldre'Thalas (18468)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18468,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use the reward Brilliant Seal of Eldre'Thalas (18472)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18472,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use the reward Precise Seal of Eldre'Thalas (18467)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18467,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use the reward Fighter's Seal of Eldre'Thalas (18473)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18473,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use the reward Enhanced Seal of Eldre'Thalas (18469)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18469,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use the reward Polished Seal of Eldre'Thalas (18471)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18471,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Barbarian can use the reward Enchanted Seal of Eldre'Thalas (18470)",
+      "actor": "barbarian",
+      "metric": "item_usable",
+      "item": 18470,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use the reward Engraved Seal of Eldre'Thalas (18465)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18465,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use the reward Bontiful Seal of Eldre'Thalas (18466)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18466,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use the reward Soothing Seal of Eldre'Thalas (18468)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18468,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use the reward Brilliant Seal of Eldre'Thalas (18472)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18472,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use the reward Precise Seal of Eldre'Thalas (18467)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18467,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use the reward Fighter's Seal of Eldre'Thalas (18473)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18473,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use the reward Enhanced Seal of Eldre'Thalas (18469)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18469,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use the reward Polished Seal of Eldre'Thalas (18471)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18471,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Doctor can use the reward Enchanted Seal of Eldre'Thalas (18470)",
+      "actor": "doctor",
+      "metric": "item_usable",
+      "item": 18470,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use the reward Engraved Seal of Eldre'Thalas (18465)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18465,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use the reward Bontiful Seal of Eldre'Thalas (18466)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18466,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use the reward Soothing Seal of Eldre'Thalas (18468)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18468,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use the reward Brilliant Seal of Eldre'Thalas (18472)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18472,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use the reward Precise Seal of Eldre'Thalas (18467)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18467,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use the reward Fighter's Seal of Eldre'Thalas (18473)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18473,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use the reward Enhanced Seal of Eldre'Thalas (18469)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18469,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use the reward Polished Seal of Eldre'Thalas (18471)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18471,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger can use the reward Enchanted Seal of Eldre'Thalas (18470)",
+      "actor": "ranger",
+      "metric": "item_usable",
+      "item": 18470,
+      "equals": 1
+    }
+  ]
+}

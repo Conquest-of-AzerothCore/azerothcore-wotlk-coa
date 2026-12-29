@@ -1,0 +1,392 @@
+{
+  "schema": 1,
+  "name": "Massive Fire Nova cannot be silenced",
+  "contract": "Taragaman's Massive Fire Nova (2102516-2102519) has no interrupt flags, but its Heroic/Mythic ranks 2102517-2102519 carry the silence prevention type, so the Blood Elf Arcane Torrent silence interrupted it. Expected: the cast goes on.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 10,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "p2",
+      "race": 10,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "p3",
+      "race": 10,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p1",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "p1",
+      "map": 389,
+      "x": -244.743,
+      "y": 150.085,
+      "z": -18.7494,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ragefire Chasm on Mythic",
+      "actor": "p1",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "learn",
+      "actor": "p1",
+      "spell": 28730
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "entry": 11520,
+      "as": "boss2102517",
+      "distance": 3
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "boss2102517",
+      "spell": 2102517,
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the cast starts",
+      "actor": "boss2102517",
+      "metric": "creature_cast_result",
+      "spell": 2102517,
+      "equals": 255,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Taragaman is casting Massive Fire Nova (2102517)",
+      "actor": "boss2102517",
+      "metric": "casting",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p1",
+      "spell": 28730,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Arcane Torrent silences Taragaman",
+      "actor": "boss2102517",
+      "metric": "aura",
+      "spell": 28730,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the silence does not interrupt Massive Fire Nova (2102517)",
+      "actor": "boss2102517",
+      "metric": "casting",
+      "equals": 1
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p1",
+      "entry": 11520,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: this round's Taragaman is gone",
+      "actor": "boss2102517",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p2",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "p2",
+      "map": 389,
+      "x": -244.743,
+      "y": 150.085,
+      "z": -18.7494,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ragefire Chasm on Mythic",
+      "actor": "p2",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "learn",
+      "actor": "p2",
+      "spell": 28730
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "summon",
+      "actor": "p2",
+      "entry": 11520,
+      "as": "boss2102518",
+      "distance": 3
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "boss2102518",
+      "spell": 2102518,
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the cast starts",
+      "actor": "boss2102518",
+      "metric": "creature_cast_result",
+      "spell": 2102518,
+      "equals": 255,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Taragaman is casting Massive Fire Nova (2102518)",
+      "actor": "boss2102518",
+      "metric": "casting",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p2",
+      "spell": 28730,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Arcane Torrent silences Taragaman",
+      "actor": "boss2102518",
+      "metric": "aura",
+      "spell": 28730,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the silence does not interrupt Massive Fire Nova (2102518)",
+      "actor": "boss2102518",
+      "metric": "casting",
+      "equals": 1
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p2",
+      "entry": 11520,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: this round's Taragaman is gone",
+      "actor": "boss2102518",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p3",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "p3",
+      "map": 389,
+      "x": -244.743,
+      "y": 150.085,
+      "z": -18.7494,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ragefire Chasm on Mythic",
+      "actor": "p3",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "learn",
+      "actor": "p3",
+      "spell": 28730
+    },
+    {
+      "action": "set_health",
+      "actor": "p3",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "summon",
+      "actor": "p3",
+      "entry": 11520,
+      "as": "boss2102519",
+      "distance": 3
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "boss2102519",
+      "spell": 2102519,
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the cast starts",
+      "actor": "boss2102519",
+      "metric": "creature_cast_result",
+      "spell": 2102519,
+      "equals": 255,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Taragaman is casting Massive Fire Nova (2102519)",
+      "actor": "boss2102519",
+      "metric": "casting",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p3",
+      "spell": 28730,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Arcane Torrent silences Taragaman",
+      "actor": "boss2102519",
+      "metric": "aura",
+      "spell": 28730,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the silence does not interrupt Massive Fire Nova (2102519)",
+      "actor": "boss2102519",
+      "metric": "casting",
+      "equals": 1
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p3",
+      "entry": 11520,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: this round's Taragaman is gone",
+      "actor": "boss2102519",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    }
+  ]
+}

@@ -1284,6 +1284,11 @@ void ScriptMgr::OnPlayerMasterLootItem(Player* player, Item* item, uint32 count,
     CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ON_MASTER_LOOT_ITEM, script->OnPlayerMasterLootItem(player, item, count, lootguid));
 }
 
+void ScriptMgr::OnPlayerCreatureCredit(Player* player, uint32 entry, Creature* creature)
+{
+    CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ON_CREATURE_CREDIT, script->OnPlayerCreatureCredit(player, entry, creature));
+}
+
 std::optional<uint32> ScriptMgr::OnPlayerGetGameModeMask(Player const* player)
 {
     uint32 mask = 0;

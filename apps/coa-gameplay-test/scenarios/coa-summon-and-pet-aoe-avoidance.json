@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "name": "Missing CoA summons and Primalist pets wear Avoidance without touching plain temporary summons",
+  "contract": "Player-owned guardians, pets, totems, puppets, and non-minipet combat minions receive Avoidance by default (32233 Pet Avoidance for non-hunter summons, 65220 Avoidance for HUNTER_PETs) while preserving the five live-verified overrides and never double-stacking. Previously, AscensionSummonAvoidance.cpp only covered a 51-entry allowlist, leaving Necromancer summons (e.g. Skeletal Rogue 50078, Bone Wraith 50309) and Witch Doctor wards (Healing Ward 50104, Shadow Effigy 50119) at 0% AoE DR, and 65220's SpellLevel 60 left sub-60 Primalist pets (and 22 custom families without skill line 270) unprotected. Negative control: a plain fixture TempSummon dummy spawned via player->SummonCreature receives neither 32233 nor 65220. Overlapping casts tame a level-19 beast (tamed at owner level - 5 = 55) and a level-60 beast (tamed at 60) via Harness Animal Spirit 574301; both must wear 65220, not 32233, and keep single application (owned_creature_aura_type_count == 1 for aura types 310 SPELL_AURA_MOD_CREATURE_AOE_DAMAGE_AVOIDANCE and 229 SPELL_AURA_MOD_AOE_DAMAGE_AVOIDANCE).",
+  "timeout_ms": 120000,
+  "players": [
+    { "id": "necro", "race": 1, "class": 23, "level": 60 },
+    { "id": "doctor", "race": 2, "class": 13, "level": 60 },
+    { "id": "primalist_low", "race": 1, "class": 31, "level": 60 },
+    { "id": "primalist_max", "race": 1, "class": 31, "level": 60 }
+  ],
+  "creatures": [
+    { "id": "dummy", "owner": "necro", "entry": 36, "level": 60, "health": 4000000, "distance": 4 },
+    { "id": "beast_low", "owner": "primalist_low", "entry": 1188, "level": 19, "health": 100000, "distance": 5 },
+    { "id": "beast_max", "owner": "primalist_max", "entry": 1188, "level": 60, "health": 100000, "distance": 5 }
+  ],
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "steps": [
+    { "action": "wait", "label": "Let login hooks settle", "ms": 3000 },
+    {
+      "action": "assert", "label": "CONTROL: plain fixture TempSummon does not receive Pet Avoidance 32233",
+      "actor": "dummy", "metric": "aura", "spell": 32233, "equals": 0
+    },
+    {
+      "action": "assert", "label": "CONTROL: plain fixture TempSummon does not receive Avoidance 65220",
+      "actor": "dummy", "metric": "aura", "spell": 65220, "equals": 0
+    },
+    { "action": "specialization", "actor": "primalist_low", "id": 59 },
+    { "action": "specialization", "actor": "primalist_max", "id": 59 },
+    { "action": "learn", "actor": "primalist_low", "spell": 574301 },
+    { "action": "learn", "actor": "primalist_max", "spell": 574301 },
+    { "action": "cast", "label": "Harness Animal Spirit (sub-60 pet)", "actor": "primalist_low", "spell": 574301, "target": "beast_low" },
+    { "action": "cast", "label": "Harness Animal Spirit (level-60 pet)", "actor": "primalist_max", "spell": 574301, "target": "beast_max" },
+    { "action": "learn", "actor": "necro", "spell": 500969 },
+    { "action": "learn", "actor": "necro", "spell": 805032 },
+    { "action": "cast", "label": "Raise: Skeletal Rogue", "actor": "necro", "spell": 500969 },
+    {
+      "action": "assert", "label": "SETUP: Skeletal Rogue is summoned", "actor": "necro",
+      "metric": "owned_creature_count", "entry": 50078, "min": 1, "within_ms": 8000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: Skeletal Rogue wears Pet Avoidance 32233", "actor": "necro",
+      "metric": "owned_creature_count", "entry": 50078, "spell": 32233, "min": 1, "within_ms": 2000
+    },
+    { "action": "wait", "label": "Clear the global cooldown", "ms": 2000 },
+    { "action": "cast", "label": "Animate: Bone Wraith", "actor": "necro", "spell": 805032 },
+    {
+      "action": "assert", "label": "SETUP: Bone Wraith is summoned", "actor": "necro",
+      "metric": "owned_creature_count", "entry": 50309, "min": 1, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: Bone Wraith wears Pet Avoidance 32233", "actor": "necro",
+      "metric": "owned_creature_count", "entry": 50309, "spell": 32233, "min": 1, "within_ms": 2000
+    },
+    { "action": "learn", "actor": "doctor", "spell": 500957 },
+    { "action": "learn", "actor": "doctor", "spell": 505339 },
+    { "action": "cast", "label": "Healing Ward", "actor": "doctor", "spell": 500957, "target": "doctor" },
+    {
+      "action": "assert", "label": "SETUP: Healing Ward is placed", "actor": "doctor",
+      "metric": "owned_creature_count", "entry": 50104, "equals": 1, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: Healing Ward wears Pet Avoidance 32233", "actor": "doctor",
+      "metric": "owned_creature_count", "entry": 50104, "spell": 32233, "equals": 1, "within_ms": 2000
+    },
+    { "action": "wait", "label": "Clear the global cooldown", "ms": 2000 },
+    { "action": "cast", "label": "Shadow Effigy", "actor": "doctor", "spell": 505339, "target": "doctor" },
+    {
+      "action": "assert", "label": "SETUP: Shadow Effigy is placed", "actor": "doctor",
+      "metric": "owned_creature_count", "entry": 50119, "equals": 1, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: Shadow Effigy wears Pet Avoidance 32233", "actor": "doctor",
+      "metric": "owned_creature_count", "entry": 50119, "spell": 32233, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "SETUP: sub-60 Primalist beast is tamed", "actor": "primalist_low",
+      "metric": "pet_entry", "equals": 1188, "within_ms": 25000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: sub-60 Primalist pet wears Avoidance 65220", "actor": "primalist_low",
+      "metric": "owned_creature_count", "entry": 1188, "spell": 65220, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: sub-60 Primalist pet does not double-stack Pet Avoidance 32233", "actor": "primalist_low",
+      "metric": "owned_creature_count", "entry": 1188, "spell": 32233, "equals": 0, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: sub-60 Primalist pet has one creature AoE avoidance aura effect", "actor": "primalist_low",
+      "metric": "owned_creature_aura_type_count", "entry": 1188, "aura_type": 310, "equals": 1, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: sub-60 Primalist pet has one AoE avoidance aura effect", "actor": "primalist_low",
+      "metric": "owned_creature_aura_type_count", "entry": 1188, "aura_type": 229, "equals": 1, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "SETUP: level-60 Primalist beast is tamed", "actor": "primalist_max",
+      "metric": "pet_entry", "equals": 1188, "within_ms": 25000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: level-60 Primalist pet wears Avoidance 65220", "actor": "primalist_max",
+      "metric": "owned_creature_count", "entry": 1188, "spell": 65220, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: level-60 Primalist pet does not double-stack Pet Avoidance 32233", "actor": "primalist_max",
+      "metric": "owned_creature_count", "entry": 1188, "spell": 32233, "equals": 0, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: level-60 Primalist pet has one creature AoE avoidance aura effect", "actor": "primalist_max",
+      "metric": "owned_creature_aura_type_count", "entry": 1188, "aura_type": 310, "equals": 1, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: level-60 Primalist pet has one AoE avoidance aura effect", "actor": "primalist_max",
+      "metric": "owned_creature_aura_type_count", "entry": 1188, "aura_type": 229, "equals": 1, "within_ms": 1000
+    }
+  ]
+}

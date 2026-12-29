@@ -1,0 +1,356 @@
+{
+  "schema": 1,
+  "name": "Dyani and the four Circles of Binding",
+  "contract": "Supply the four chance-based bracers, drink at the indicated gossip option, see the spirits and check that the effect clears on hand-in.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -1002.61,
+    "y": -2459.93,
+    "z": 55.606,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 6,
+      "class": 1,
+      "level": 35
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254105 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 254105
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254104 from 131174",
+      "quest": 254104,
+      "entry": 131174
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254104 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254104
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 487292,
+      "count": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 487293,
+      "count": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 487294,
+      "count": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 487295,
+      "count": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254104 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254104
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254104 in at 131174",
+      "quest": 254104,
+      "reward": 0,
+      "entry": 131174
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254104 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254104
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 487292",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 487292
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 487293",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 487293
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 487294",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 487294
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 487295",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 487295
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 254105 from 131174",
+      "quest": 254105,
+      "entry": 131174
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254105 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 254105
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 1843301 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 1843301
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 1843302 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 1843302
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 1843303 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 1843303
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 1843304 is hidden",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 1843304
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 131174,
+      "as": "dyani"
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "target": "dyani"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Dyani offers the drink",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The drink bestows Sapta Sight",
+      "metric": "aura",
+      "equals": 1,
+      "within_ms": 2500,
+      "spell": 33019
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254105 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254105
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 1843301 appears",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5000,
+      "entry": 1843301
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 1843302 appears",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5000,
+      "entry": 1843302
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 1843303 appears",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5000,
+      "entry": 1843303
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 1843304 appears",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 5000,
+      "entry": 1843304
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 254105 in at 131174",
+      "quest": 254105,
+      "reward": 0,
+      "entry": 131174
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 254105 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 254105
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 2 of item 1397885",
+      "metric": "item_count",
+      "equals": 2,
+      "within_ms": 2500,
+      "item": 1397885
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Sight fades after the quest",
+      "metric": "aura",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 33019
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 1843301 fades",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 1843301
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 1843302 fades",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 1843302
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 1843303 fades",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 1843303
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 1843304 fades",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 1843304
+    }
+  ]
+}

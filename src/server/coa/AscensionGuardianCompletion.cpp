@@ -68,7 +68,7 @@ int32 DynamicAmount(Unit* owner, uint32 id)
             return -int32(std::min(sSpellMgr->GetSpellInfo(id)->MaxAffectedTargets, Nearby(owner, false,
                 sSpellMgr->GetSpellInfo(id)->Effects[EFFECT_1].CalcRadius(owner))));
         case 705381: return int32(player->GetUInt32Value(PLAYER_FIELD_COMBAT_RATING_1 + CR_BLOCK));
-        case 807794: return int32(player->GetStat(STAT_STAMINA) * 0.2f);
+        case 807794: return int32(player->GetStat(STAT_STAMINA));
         case 707662: return 15 + int32(ShieldValue(player) * 0.3f);
         default: return 0;
     }
@@ -269,6 +269,34 @@ void AscensionGuardian::ApplyContracts(SpellInfo* info)
         info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
         info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
         info->AttributesCu |= SPELL_ATTR0_CU_IGNORE_ARMOR;
+        info->AscensionInheritsResolvedAmount = true;
+        info->AscensionInheritsPowerScaling = true;
+        if (id == 575831)
+            info->AttributesEx5 |= SPELL_ATTR5_NO_PARTIAL_RESISTS;
+    }
+    if (id == 573275 || AscensionGuardian::Ballad(id))
+        info->AttributesEx5 |= SPELL_ATTR5_NO_PARTIAL_RESISTS;
+    if (id == 802871 && info->Effects[EFFECT_1].TriggerSpell == 802874)
+        info->Effects[EFFECT_1].Effect = 0;
+    if (id == 92106)
+    {
+        if (info->Effects[EFFECT_1].TriggerSpell == 542238)
+            info->Effects[EFFECT_1].Effect = 0;
+        if (info->Effects[EFFECT_2].TriggerSpell == 542265)
+            info->Effects[EFFECT_2].Effect = 0;
+    }
+    if (id == 803906)
+    {
+        info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
+        info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS | SPELL_ATTR3_SUPPRESS_CASTER_PROCS |
+            SPELL_ATTR3_ALWAYS_HIT;
+        info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
+        info->AttributesCu |= SPELL_ATTR0_CU_IGNORE_ARMOR;
+        info->AscensionInheritsResolvedAmount = true;
+        info->AscensionInheritsPowerScaling = true;
+        info->SpellFamilyFlags = flag96();
+        if (info->Effects[EFFECT_1].TriggerSpell == 504721)
+            info->Effects[EFFECT_1].Effect = 0;
     }
     if (id == 705377)
         info->ProcFlags = 0;

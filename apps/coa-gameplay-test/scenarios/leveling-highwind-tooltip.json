@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "name": "Stag Meat and Courser Eye in both query responses",
+  "contract": "Check both client quest-item slots and the regular cooking drop rate with no quest.",
+  "timeout_ms": 240000,
+  "location": {
+    "map": 1,
+    "x": 1509.88,
+    "y": 659.224,
+    "z": 172.819,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 6,
+      "class": 1,
+      "level": 30
+    }
+  ],
+  "vanity_ownership": {
+    "unlock_all": false,
+    "starter_items": []
+  },
+  "steps": [
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 96,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 4018
+        },
+        {
+          "u64": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Courser 4018 advertises 5585",
+      "metric": "creature_query_quest_item",
+      "entry": 4018,
+      "item": 5585,
+      "equals": 1,
+      "within_ms": 2200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Courser 4018 advertises 5471",
+      "metric": "creature_query_quest_item",
+      "entry": 4018,
+      "item": 5471,
+      "equals": 1,
+      "within_ms": 2200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Courser 4018 ordinary meat outside quest",
+      "metric": "creature_loot_item_rate",
+      "entry": 4018,
+      "item": 5471,
+      "rolls": 10000,
+      "min": 30,
+      "max": 41
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 96,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 4019
+        },
+        {
+          "u64": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Courser 4019 advertises 5585",
+      "metric": "creature_query_quest_item",
+      "entry": 4019,
+      "item": 5585,
+      "equals": 1,
+      "within_ms": 2200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Courser 4019 advertises 5471",
+      "metric": "creature_query_quest_item",
+      "entry": 4019,
+      "item": 5471,
+      "equals": 1,
+      "within_ms": 2200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Courser 4019 ordinary meat outside quest",
+      "metric": "creature_loot_item_rate",
+      "entry": 4019,
+      "item": 5471,
+      "rolls": 10000,
+      "min": 30,
+      "max": 41
+    }
+  ]
+}

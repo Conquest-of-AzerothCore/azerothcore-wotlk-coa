@@ -1,0 +1,603 @@
+{
+  "schema": 1,
+  "name": "Lord Kazzak: PvE Mode goes on entering his map and comes back on leaving, War Mode and High-Risk stay",
+  "contract": [
+    "Ascension footage (World Boss Kazzak QUICK GUIDE, ERMuWlcnPgQ, 0:17 and 0:19, reviewed 2026-12-24) shows the PvE",
+    "Mode icon in The Tainted Scar and not two seconds later in Throne of the Doom Lord, before any fight. Shadow",
+    "Bolt Volley (21341) also triggers 22069, whose one effect is Remove Aura (164) on PvE Mode (9931032), so a",
+    "player who has it again during the fight loses it. Logging in inside the map does not give it back. Project",
+    "ruling: a player who leaves has the ruleset they had before, without a resting area and whether or not they",
+    "logged in inside, where the login default would choose PvE Mode anyway. War Mode and High-Risk are not removed."
+  ],
+  "timeout_ms": 480000,
+  "location": {
+    "map": 0,
+    "x": -11662.0,
+    "y": -2368.0,
+    "z": 1.0
+  },
+  "players": [
+    {
+      "id": "pve",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "war",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "risk",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "pve",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "war",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "risk",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "risk",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "risk",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "risk",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "group",
+      "actor": "pve",
+      "target": "war",
+      "loot_method": 0,
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "pve",
+      "target": "risk"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "label": "SETUP: the realm is at the release stage that opens Lord Kazzak",
+      "command": "raidphase set 4",
+      "restore": "raidphase clear"
+    },
+    {
+      "action": "assert",
+      "label": "PvE Mode is active before the fight",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "War Mode is active before the fight",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "High-Risk is active before the fight",
+      "actor": "risk",
+      "metric": "aura",
+      "spell": 1004019,
+      "equals": 1
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "pve",
+      "entry": 280137,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "pve",
+      "entry": 280137
+    },
+    {
+      "action": "gossip_select",
+      "actor": "pve",
+      "option": 0,
+      "label": "The PvE Mode player challenges Lord Kazzak"
+    },
+    {
+      "action": "assert",
+      "label": "The PvE Mode player is in the boss map",
+      "actor": "pve",
+      "metric": "map_id",
+      "equals": 882,
+      "within_ms": 8000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "war",
+      "entry": 280137,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "war",
+      "entry": 280137
+    },
+    {
+      "action": "gossip_select",
+      "actor": "war",
+      "option": 0,
+      "label": "The War Mode player challenges Lord Kazzak"
+    },
+    {
+      "action": "assert",
+      "label": "The War Mode player is in the boss map",
+      "actor": "war",
+      "metric": "map_id",
+      "equals": 882,
+      "within_ms": 8000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "risk",
+      "entry": 280137,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "risk",
+      "entry": 280137
+    },
+    {
+      "action": "gossip_select",
+      "actor": "risk",
+      "option": 0,
+      "label": "The High-Risk player challenges Lord Kazzak"
+    },
+    {
+      "action": "assert",
+      "label": "The High-Risk player is in the boss map",
+      "actor": "risk",
+      "metric": "map_id",
+      "equals": 882,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "Entering his map removes PvE Mode",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "War Mode is active on arrival",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "High-Risk is active on arrival",
+      "actor": "risk",
+      "metric": "aura",
+      "spell": 1004019,
+      "equals": 1
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "pve",
+      "entry": 978075,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "pve",
+      "entry": 978075
+    },
+    {
+      "action": "assert",
+      "label": "The PvE Mode player leaves without having logged in inside",
+      "actor": "pve",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Leaving gives PvE Mode back without a login in between",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "pve",
+      "entry": 280137,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "pve",
+      "entry": 280137
+    },
+    {
+      "action": "gossip_select",
+      "actor": "pve",
+      "option": 0,
+      "label": "The PvE Mode player challenges Lord Kazzak again"
+    },
+    {
+      "action": "assert",
+      "label": "The PvE Mode player is in the boss map again",
+      "actor": "pve",
+      "metric": "map_id",
+      "equals": 882,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "Entering his map again removes PvE Mode again",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "relog",
+      "label": "The PvE player logs out and in inside his map",
+      "actor": "pve"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player is still in his map after the relog",
+      "actor": "pve",
+      "metric": "map_id",
+      "equals": 882,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "Logging in inside his map does not give PvE Mode back",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "pve",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: the player has PvE Mode again before the pull",
+      "actor": "pve",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: PvE Mode is on before the pull",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1
+    },
+    {
+      "action": "summon",
+      "actor": "pve",
+      "entry": 64604,
+      "as": "boss",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "pve",
+      "entry": 64604
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Shadow Bolt Volley, which triggers 22069, hit the PvE player",
+      "actor": "pve",
+      "caster": "boss",
+      "target": "pve",
+      "metric": "spell_damage_count",
+      "spell": 21341,
+      "min": 1,
+      "within_ms": 40000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The volley removes PvE Mode from a player who had it again",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "War Mode survives the fight",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "High-Risk survives the fight",
+      "actor": "risk",
+      "metric": "aura",
+      "spell": 1004019,
+      "equals": 1
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "pve",
+      "entry": 64604,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "The boss dies",
+      "actor": "boss",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 20000
+    },
+    {
+      "action": "wait",
+      "label": "Let crowd control from the fight run out",
+      "ms": 12000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "pve",
+      "entry": 978075,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "pve",
+      "entry": 978075
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the PvE Mode player back out",
+      "actor": "pve",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "war",
+      "entry": 978075,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "war",
+      "entry": 978075
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the War Mode player back out",
+      "actor": "war",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "risk",
+      "entry": 978075,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "risk",
+      "entry": 978075
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the High-Risk player back out",
+      "actor": "risk",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "PvE Mode is active after leaving",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The client still shows PvE Mode is active after leaving",
+      "actor": "pve",
+      "target": "pve",
+      "metric": "aura_seen_icons",
+      "spell": 9931032,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "War Mode is active after leaving",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The client still shows War Mode is active after leaving",
+      "actor": "war",
+      "target": "war",
+      "metric": "aura_seen_icons",
+      "spell": 1004119,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "High-Risk is active after leaving",
+      "actor": "risk",
+      "metric": "aura",
+      "spell": 1004019,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The client still shows High-Risk is active after leaving",
+      "actor": "risk",
+      "target": "risk",
+      "metric": "aura_seen_icons",
+      "spell": 1004019,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The PvE player gained no War Mode",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The PvE player gained no High-Risk",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 1004019,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The War Mode player gained no PvE Mode",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The High-Risk player gained no PvE Mode",
+      "actor": "risk",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0
+    },
+    {
+      "action": "console",
+      "label": "CLEANUP: the release stage returns to the configured one",
+      "command": "raidphase clear"
+    }
+  ]
+}

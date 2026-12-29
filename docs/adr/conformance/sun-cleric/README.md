@@ -6,7 +6,7 @@ Class 27. Numbered inside this folder (ADR 0583).
 |---|---|
 | [0001](0001-reference-weapon-sets-per-specialization.md) | Reference weapon sets per specialization (superseded by 0025 for the sets) |
 | [0002](0002-bless-restores-five-percent-of-maximum-mana.md) | Bless restores 5% of maximum mana per tick |
-| [0003](0003-rapture-spell-power-coefficient-from-tooltip.md) | Rapture adds 1.03734 times Fire spell power |
+| [0003](0003-rapture-spell-power-coefficient-from-tooltip.md) | Rapture adds 1.03734 times Fire spell power (superseded by 0046) |
 | [0004](0004-solemn-priest-adds-its-own-share-to-the-gavel-heal.md) | Solemn Priest adds its own share to the Gavel of Light heal |
 | [0005](0005-calm-refused-on-a-silence-immune-target.md) | Calm is refused on a silence-immune target |
 | [0006](0006-sun-ray-unlearn-keeps-scorch-marks.md) | The temporary Sun Ray is unlearned only once Scorch Marks is gone |
@@ -29,8 +29,8 @@ Class 27. Numbered inside this folder (ADR 0583).
 | [0023](0023-a-triggered-strike-takes-its-cast-spells-weapon-set.md) | A triggered strike takes its cast spell's weapon set |
 | [0024](0024-valiance-first-auto-attack-is-the-dbc-extra-swing.md) | Valiance's first auto attack on a target is the DBC extra attack, gated by its debuff (one marker per caster, O-21) |
 | [0025](0025-mace-and-shield-replace-the-sword-and-staff-weapon-sets.md) | Mace and shield replace the sword and staff reference weapon sets (supersedes 0001 for the sets) |
-| [0026](0026-dawnsear-and-daybreak-coefficients-follow-the-tooltip.md) | Dawnsear and Daybreak 503625 take their tooltip coefficients |
-| [0027](0027-vow-of-the-valkyr-fulfils-once-per-ability-cast.md) | Vow of the Valkyr's Fulfillment triggers one auto attack per weapon per ability cast |
+| [0026](0026-dawnsear-and-daybreak-coefficients-follow-the-tooltip.md) | Dawnsear and Daybreak 503625 take their tooltip coefficients (Dawnsear superseded by 0046) |
+| [0027](0027-vow-of-the-valkyr-fulfils-once-per-ability-cast.md) | Vow of the Valkyr's Fulfillment triggers one auto attack per weapon per ability cast (Sunslam count superseded by 0047) |
 | [0028](0028-lights-of-absolution-restores-on-solar-flare-damage.md) | Lights of Absolution restores on Solar Flare damage, from missing health, once every 0.5 sec (owner ruling O-13) |
 | [0029](0029-gavel-effectiveness-talents-apply-to-the-whole-hit.md) | Gavel effectiveness talents apply their figure to the whole hit (supersedes 0007 and the Gavel figures of 0008) |
 | [0030](0030-twilight-does-not-blind-raid-or-world-bosses.md) | Twilight does not blind raid encounter or world-boss-rank creatures (mentor decision D-154) |
@@ -48,4 +48,6 @@ Class 27. Numbered inside this folder (ADR 0583).
 | [0042](0042-light-of-the-sun-parry-bonus-is-consumed-by-the-next-melee-attack.md) | Light of the Sun's parry bonus is consumed by the next melee attack taken, parried or not; a spell leaves it (owner O-31) |
 | [0043](0043-valkyrs-calling-lands-on-its-stored-victim.md) | Valkyr's Calling's charge-back lands on its stored victim, whatever the selection (owner O-32, mentor D-302) |
 | [0044](0044-solar-eclipse-and-sunlight-follow-the-displayed-points.md) | Solar Eclipse 704931 and Sunlight 704911 drop the per-level points the tooltip does not display (owner ruling O-37, mentor D-305) |
-| [0045](0045-extra-spells-owner-rulings-and-fixes.md) | Sun Cleric extra spells owner rulings (`Q-sc-ex-1..9`) and settled server fixes (`572390`, `681160`, `807240`, `570125`, `807547`) |
+| [0045](0045-extra-spells-owner-rulings-and-fixes.md) | Sun Cleric extra spells owner rulings (`Q-sc-ex-1..9`) and settled server fixes (`572390`, `681160`, `807240`, `570125`, `807547`) (`Q-sc-ex-2` superseded by 0046; Sunslam `803493` bounce path superseded by 0047) |
+| [0046](0046-piety-live-parity-coefficients-and-mechanics.md) | Piety live parity: stances, Holyfire crit, Dawn, Duality, Rapture, and scaling |
+| [0047](0047-sunslam-vow-of-dawn-stun-dr-and-dawn-charges.md) | Sunslam live parity: Vow of Dawn native chaining, no stun DR, and Dawn charges |

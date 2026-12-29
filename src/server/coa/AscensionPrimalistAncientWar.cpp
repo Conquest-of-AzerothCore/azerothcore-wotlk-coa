@@ -9,22 +9,7 @@ namespace
 {
 enum AncientWarSpells : uint32
 {
-    AncientOfWar = 504222,
     AncientMovement = 504369
-};
-
-class primalist_ancient_war_metadata : public GlobalScript
-{
-public:
-    primalist_ancient_war_metadata() : GlobalScript("primalist_ancient_war_metadata",
-        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
-
-    void OnLoadSpellCustomAttr(SpellInfo* info) override
-    {
-        if (info->Id == AncientOfWar && info->SpellFamilyName == 37 &&
-            info->Effects[EFFECT_1].IsAura(SPELL_AURA_ADD_FLAT_MODIFIER))
-            info->Effects[EFFECT_1].ApplyAuraName = SPELL_AURA_ADD_PCT_MODIFIER;
-    }
 };
 
 class aura_ascension_ancient_war : public AuraScript
@@ -56,6 +41,5 @@ class aura_ascension_ancient_war : public AuraScript
 
 void AddSC_AscensionPrimalistAncientWar()
 {
-    new primalist_ancient_war_metadata();
     RegisterSpellScript(aura_ascension_ancient_war);
 }

@@ -9477,12 +9477,12 @@
         "target": "caster"
       },
       "before_expected": 0,
-      "expected": 152,
+      "expected": 190,
       "tolerance": 6,
       "wait_ms": 500,
       "expire_ms": 2000,
       "void_on_cast_failure": true,
-      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Heal amount of the one proc: the tooltip is m1 190 (BasePoints 189 + 1, no per-level term) + spell power x 0.25; reference character 0 spell power. Re-pointed (M-2-12): x 0.8 of 887010 Effect[2] SPELL_AURA_MOD_HEALING_DONE_PERCENT, -0.4 per level from level 10 = -20 % at 60: 190 x 0.8 = 152. Crits off (16255 -100).",
+      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Chronomancer ADR 0050 (Ascension live parity): 520458 heals 190 + 0.28 * SP with SPELL_ATTR3_IGNORE_CASTER_MODIFIERS bypassing 887010 (-20%) and spell_bonus_data (0.25); reference character 0 spell power gives 190. Crits off (16255 -100).",
       "cast_in_before": false,
       "strike": {
         "spell": 41394,
@@ -9545,12 +9545,12 @@
         "target": "caster"
       },
       "before_expected": 0,
-      "expected": 352,
+      "expected": 470,
       "tolerance": 10,
       "wait_ms": 500,
       "expire_ms": 2000,
       "void_on_cast_failure": true,
-      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Same read with QA Test +1000 spell power (aura 10030 on the caster): 190 + 1000 x 0.25 = 440 by the tooltip. Re-pointed (M-2-12): (190 + 1000 x 0.25) x 0.8 = 352. Crits off (16255 -100).",
+      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Same read with QA Test +1000 spell power (aura 10030 on the caster). Chronomancer ADR 0050 (Ascension live parity): 190 + 1000 x 0.28 = 470 without 887010 (-20%). Crits off (16255 -100).",
       "cast_in_before": false,
       "strike": {
         "spell": 41394,
@@ -22595,8 +22595,8 @@
       "critical": false,
       "trials": 166,
       "parts": 4,
-      "expected": 1.25,
-      "expected_source": "Tooltip 25 %; 572166 aura 108 +25 on the Shatter Echo mask (M-2-4, DBC). Non-critical Shatter Echo 572417 hits without and with 572166 on the caster. The buff is consumed by the next Shatter Echo: the arm aura must be re-set before every treatment trial (check in validate; if the kind sets it once, report and use the F27 regression's read)."
+      "expected": 1.1786,
+      "expected_source": "Additive SPELLMOD_DAMAGE stacking (Chronomancer ADR 0050): with 1 precondition Echo Fragment (+40%) on Shatter Echo, adding Paradox Cannon 572166 (+25%) raises the bonus from +40% to +65%, giving (1 + 0.40 + 0.25) / (1 + 0.40) = 1.65 / 1.40 = 1.1786. Non-critical Shatter Echo 572417 hits without and with 572166 on the caster."
     },
     {
       "spell": 572127,
@@ -25419,12 +25419,12 @@
       "variant": "hw_damage",
       "label_suffix": "hw_damage",
       "quote": "Increases the damage and critical damage of your Shatter Echo by $s1%.",
-      "expected": 1.3,
+      "expected": 1.2143,
       "cast_power": 1376,
       "critical": false,
       "trials": 166,
       "void_on_cast_failure": true,
-      "expected_source": "Spell.dbc 706071 Effect[0] aura 108 SPELLMOD_DAMAGE (misc 0) BasePoints 29 + 1 = 30 on Shatter Echo (mask word 2 16). Player::ApplySpellMod multiplies percent SPELLMOD_DAMAGE modifiers, so the Echo Fragment the harness sets before every Shatter Echo (CasterAuraSpell 804455, +40%) cancels in the ratio. Non-critical hits: 1.30.",
+      "expected_source": "Spell.dbc 706071 Effect[0] aura 108 SPELLMOD_DAMAGE (misc 0) BasePoints 29 + 1 = 30 on Shatter Echo (mask word 2 16). Chronomancer ADR 0050 (Ascension live parity): Player::ApplySpellMod adds percent SPELLMOD_DAMAGE modifiers on the Shatter Echo chain (804503), so with the 1 Echo Fragment the harness sets before every Shatter Echo (+40%), the ratio is (1 + 0.4 + 0.3) / (1 + 0.4) = 1.7 / 1.4 = 1.2143.",
       "observe_spell": 572417,
       "learn": [
         572417
@@ -25457,12 +25457,12 @@
       "variant": "hw_crit",
       "label_suffix": "hw_crit",
       "quote": "Increases the damage and critical damage of your Shatter Echo by $s1%.",
-      "expected": 1.495,
+      "expected": 1.3964,
       "cast_power": 1376,
       "critical": true,
       "trials": 166,
       "void_on_cast_failure": true,
-      "expected_source": "Spell.dbc 706071 Effect[0] SPELLMOD_DAMAGE +30 and Effect[1] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) +30. A DmgClass 3 critical adds 100% of the hit as its bonus (Unit::SpellCriticalDamageBonus); critical damage read as the critical bonus (precedent 706040 crit_discordance, ADR 1441): control 2.0 D, treatment 1.3 D x (1 + 1.3) = 2.99 D: 1.495. Forced ranged crits in both arms.",
+      "expected_source": "Spell.dbc 706071 Effect[0] SPELLMOD_DAMAGE +30 and Effect[1] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) +30. Chronomancer ADR 0050 (Ascension live parity): additive SPELLMOD_DAMAGE with 1 Echo Fragment (+40%) gives 1.7 / 1.4 = 1.2143, times critical bonus (1 + 1.3) / (1 + 1.0) = 1.15 -> 1.3964. Forced ranged crits in both arms.",
       "observe_spell": 572417,
       "learn": [
         572417
@@ -25496,12 +25496,12 @@
       "variant": "pd_se",
       "label_suffix": "pd_se",
       "quote": "Singularity Core now increases the damage of Shatter Echo while its active by $s2% and allows Shatter Echo to trigger its damage.",
-      "expected": 1.3,
+      "expected": 1.2143,
       "cast_power": 1376,
       "critical": false,
       "trials": 83,
       "void_on_cast_failure": true,
-      "expected_source": "Spell.dbc 706121 Effect[1] aura 107 SPELLMOD_EFFECT3 (misc 23) BasePoints 29 + 1 = 30 on Singularity Core 804438 (mask word 2 64), whose Effect[2] is aura 108 SPELLMOD_DAMAGE BasePoints -1 + 1 = 0 on Shatter Echo (mask word 2 16): +30% while it is active. Both arms cast Singularity Core (cooldown reset, 5000 ms + 5000 per fragment) before every Shatter Echo; treatment knows 706121. Non-critical 572417 hits: 1.30.",
+      "expected_source": "Spell.dbc 706121 Effect[1] aura 107 SPELLMOD_EFFECT3 (misc 23) BasePoints 29 + 1 = 30 on Singularity Core 804438 (mask word 2 64), whose Effect[2] is aura 108 SPELLMOD_DAMAGE 0 on Shatter Echo (mask word 2 16): +30% while active. Chronomancer ADR 0050 (Ascension live parity): additive SPELLMOD_DAMAGE with 1 Echo Fragment (+40%) gives (1 + 0.4 + 0.3) / (1 + 0.4) = 1.7 / 1.4 = 1.2143.",
       "observe_spell": 572417,
       "learn": [
         572417,
@@ -25591,12 +25591,12 @@
       "variant": "cb_core",
       "label_suffix": "cb_core",
       "quote": "Your Shatter Echo now deals $s1% additional damage while a Continuum spell is active.",
-      "expected": 1.2,
+      "expected": 1.1429,
       "cast_power": 1376,
       "critical": false,
       "trials": 83,
       "void_on_cast_failure": true,
-      "expected_source": "Spell.dbc 804452 Effect[0] aura 107 SPELLMOD_EFFECT2 (misc 12) BasePoints 19 + 1 = 20 on the Continuum spells (mask word 2 8); Singularity Core 804438 Effect[1] is aura 108 SPELLMOD_DAMAGE 0 on Shatter Echo (mask word 2 16): +20%. Both arms cast Singularity Core before every Shatter Echo; treatment knows 804452: 1.20.",
+      "expected_source": "Spell.dbc 804452 Effect[0] aura 107 SPELLMOD_EFFECT2 (misc 12) BasePoints 19 + 1 = 20 on the Continuum spells (mask word 2 8); Singularity Core 804438 Effect[1] is aura 108 SPELLMOD_DAMAGE 0 on Shatter Echo (mask word 2 16): +20%. Both arms cast Singularity Core before every Shatter Echo; treatment knows 804452: (1 + 0.4 + 0.2) / (1 + 0.4) = 1.6 / 1.4 = 1.1429 (additive SPELLMOD_DAMAGE with 1 Echo Fragment +40%, Chronomancer ADR 0050).",
       "observe_spell": 572417,
       "learn": [
         572417,
@@ -25636,12 +25636,12 @@
       "variant": "cb_flux",
       "label_suffix": "cb_flux",
       "quote": "Your Shatter Echo now deals $s1% additional damage while a Continuum spell is active.",
-      "expected": 1.2,
+      "expected": 1.1429,
       "cast_power": 1376,
       "critical": false,
       "trials": 83,
       "void_on_cast_failure": true,
-      "expected_source": "As cb_core with Flux Emitter 804435 (Effect[1] aura 108 SPELLMOD_DAMAGE 0 on mask word 2 16): 1.20.",
+      "expected_source": "As cb_core with Flux Emitter 804435 (Effect[1] aura 108 SPELLMOD_DAMAGE 0 on mask word 2 16): (1 + 0.4 + 0.2) / (1 + 0.4) = 1.6 / 1.4 = 1.1429 (additive SPELLMOD_DAMAGE with 1 Echo Fragment +40%, Chronomancer ADR 0050).",
       "observe_spell": 572417,
       "learn": [
         572417,
@@ -25681,12 +25681,12 @@
       "variant": "cb_paradox",
       "label_suffix": "cb_paradox",
       "quote": "Your Shatter Echo now deals $s1% additional damage while a Continuum spell is active.",
-      "expected": 1.2,
+      "expected": 1.1429,
       "cast_power": 1376,
       "critical": false,
       "trials": 83,
       "void_on_cast_failure": true,
-      "expected_source": "Tooltip: any Continuum spell. Shipped DBC: Paradox Cannon 806203 Effect[1] is aura 107 misc 18 on mask word 1 0x800000 (Wand Mastery's chance), not a Shatter Echo damage modifier, so 804452's SPELLMOD_EFFECT2 +20 raised Wand Mastery's chance instead. Owner card Q-ch-15 A (follow the text): the class contract moves the Wand Mastery chance to Paradox Cannon's empty Effect[2] and gives Effect[1] the 0% Shatter Echo damage modifier (aura 108 SPELLMOD_DAMAGE, mask word 2 16) the three other Continuum spells carry (class ADR 0044): 1.20.",
+      "expected_source": "Tooltip: any Continuum spell. Shipped DBC: Paradox Cannon 806203 Effect[1] is aura 107 misc 18 on mask word 1 0x800000 (Wand Mastery's chance), not a Shatter Echo damage modifier, so 804452's SPELLMOD_EFFECT2 +20 raised Wand Mastery's chance instead. Owner card Q-ch-15 A (follow the text): the class contract moves the Wand Mastery chance to Paradox Cannon's empty Effect[2] and gives Effect[1] the 0% Shatter Echo damage modifier (aura 108 SPELLMOD_DAMAGE, mask word 2 16) the three other Continuum spells carry (class ADR 0044): (1 + 0.4 + 0.2) / (1 + 0.4) = 1.6 / 1.4 = 1.1429 (additive SPELLMOD_DAMAGE with 1 Echo Fragment +40%, Chronomancer ADR 0050).",
       "observe_spell": 572417,
       "learn": [
         572417,
@@ -26711,12 +26711,12 @@
       "variant": "cadence_ripple",
       "label_suffix": "cadence_ripple",
       "quote": "Your critical strikes with Epoch now grant Cadence of Time, increasing the healing of Ripple by $560398s1% for $560398d.",
-      "expected": 1.1,
+      "expected": 1.0385,
       "cast_power": 1376,
       "critical": false,
       "trials": 20,
       "void_on_cast_failure": true,
-      "expected_source": "Spell.dbc 560398 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 9 + 1 = 10 on mask word 1 16 = the Ripple heal 806298. One stack set before every treatment Ripple; Ripple 806296 runs its 5000 ms channel and heals at the end (cast_spell 806296, observed 806298 on the grouped ally, cast_wait_ms 6000): 1.10.",
+      "expected_source": "Spell.dbc 560398 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 9 + 1 = 10 on mask word 1 16 = the Ripple heal 806298. Chronomancer ADR 0050 (Ascension live parity): Player::ApplySpellMod adds percent SPELLMOD_DAMAGE modifiers on 806298, so 1 stack of Cadence (+10%) with 19-20 stacks of Ripple in Time 806297 (+152% to +160%) yields 2.62 / 2.52 = 1.0397 to 2.70 / 2.60 = 1.0385.",
       "observe_spell": 806298,
       "cast_spell": 806296,
       "learn": [
@@ -34136,7 +34136,7 @@
     },
     {
       "spell": 804438,
-      "name": "Singularity Core hit 804437 spell power term: 0.25",
+      "name": "Singularity Core hit 804437 does not scale with spell power (ratio 1.00)",
       "kind": "hit_ratio",
       "variant": "slope_core_sp",
       "label_suffix": "slope_core_sp",
@@ -34148,8 +34148,8 @@
       ],
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 20,
-      "expected": 0.25,
+      "trials": 80,
+      "expected": 1.0,
       "control": {
         "auras": [
           [
@@ -34159,6 +34159,10 @@
           [
             10030,
             1
+          ],
+          [
+            10031,
+            1
           ]
         ],
         "aura_amounts": [
@@ -34166,6 +34170,11 @@
             10030,
             0,
             1000
+          ],
+          [
+            10031,
+            1,
+            3000
           ]
         ]
       },
@@ -34178,6 +34187,10 @@
           [
             10030,
             1
+          ],
+          [
+            10031,
+            1
           ]
         ],
         "aura_amounts": [
@@ -34185,25 +34198,19 @@
             10030,
             0,
             3000
+          ],
+          [
+            10031,
+            1,
+            3000
           ]
         ]
       },
-      "stat_slope": {
-        "stat": "spell_power",
-        "school": 6,
-        "coefficient": 0.25,
-        "source": "clause of Singularity Core 804438: ${$804437m1+$SP*0.25+$RAP*0.12} (the hit 804437, Arcane); no spell_bonus_data row and BonusMultiplier 0 for 804437; spell power enters the flat only",
-        "held": [
-          "attack_power",
-          "ranged_attack_power"
-        ],
-        "done_factor": true
-      },
-      "expected_source": "clause of 804438 (row 276): $SP*0.25 of the 804437 flat; 804437 cast directly at the dummy (precedent slope_discovery 806201), aura 10030 at 1000 and 3000 spell power, ranged attack power held"
+      "expected_source": "Chronomancer ADR 0050 (Ascension live parity): 804437 deals 50% normalized ranged weapon damage with no flat spell power term (live +60 SP delta ~0). Control +1000 SP vs treatment +3000 SP (aura 10030), with +3000 RAP (aura 10031 effect 1) held constant in both arms to reduce weapon-roll CV, yields ratio 1.00."
     },
     {
       "spell": 804438,
-      "name": "Singularity Core hit 804437 ranged attack power: 0.12 flat + 50 % of the normalized wand roll = 0.22",
+      "name": "Singularity Core hit 804437 ranged attack power: 50 % of the normalized wand roll = 0.10",
       "kind": "hit_ratio",
       "variant": "slope_core_rap",
       "label_suffix": "slope_core_rap",
@@ -34216,7 +34223,7 @@
       "critical": false,
       "void_on_cast_failure": true,
       "trials": 20,
-      "expected": 0.22,
+      "expected": 0.1,
       "control": {
         "auras": [
           [
@@ -34257,8 +34264,8 @@
       },
       "stat_slope": {
         "stat": "ranged_attack_power",
-        "coefficient": 0.22,
-        "source": "clause of 804438: $804437s2% Ranged Weapon Damage (Effect[1] BasePoints 49 + 1 = 50) plus $RAP*0.12 in the flat; the normalized wand roll adds RAP / 14 x 2.8 (ranged wand 5239, inventory type 26, Unit::GetAPMultiplier) = 0.2 per point, times 50 % = 0.10; total 0.22 per point. QA Test 10031 Effect[1] aura 124 at 1000 and 3000 (Barbarian rap_slope precedent)",
+        "coefficient": 0.1,
+        "source": "Chronomancer ADR 0050 (Ascension live parity): 804437 deals 50% normalized ranged weapon damage with no flat RAP term. The normalized wand roll adds RAP / 14 x 2.8 (ranged wand 5239, inventory type 26, Unit::GetAPMultiplier) = 0.2 per point, times 50 % = 0.10 per point. QA Test 10031 Effect[1] aura 124 at 1000 and 3000.",
         "held": [
           "attack_power",
           "spell_power"
@@ -34266,7 +34273,7 @@
         "school": 6,
         "done_factor": true
       },
-      "expected_source": "clause of 804438 (row 276): 0.12 flat + 0.5 x 0.2 weapon roll = 0.22 per ranged attack power point; separates no flat RAP term (0.10), a 100 % percent (0.32) and a flat inside the percent (0.16)"
+      "expected_source": "Chronomancer ADR 0050 (Ascension live parity): 0.5 x 0.2 weapon roll = 0.10 per ranged attack power point (no flat 0.12 RAP term)."
     },
     {
       "spell": 561357,
@@ -35795,13 +35802,13 @@
       "variant": "cb_aether",
       "label_suffix": "cb_aether",
       "quote": "Your Shatter Echo now deals $s1% additional damage while a Continuum spell is active.",
-      "expected": 1.2,
+      "expected": 1.1429,
       "cast_power": 1376,
       "critical": false,
       "trials": 83,
       "parts": 6,
       "void_on_cast_failure": true,
-      "expected_source": "As cb_core with Aether Compression 804436 (SpellFamilyFlags[2] 8, a Continuum spell on 804452's mask; Effect[1] aura 108 SPELLMOD_DAMAGE 0 on mask word 2 16 = Shatter Echo, raised to +20 by 804452 SPELLMOD_EFFECT2): 1.20. Both arms cast Aether Compression before every Shatter Echo; treatment knows 804452.",
+      "expected_source": "As cb_core with Aether Compression 804436 (SpellFamilyFlags[2] 8, a Continuum spell on 804452's mask; Effect[1] aura 108 SPELLMOD_DAMAGE 0 on mask word 2 16 = Shatter Echo, raised to +20 by 804452 SPELLMOD_EFFECT2): (1 + 0.4 + 0.2) / (1 + 0.4) = 1.6 / 1.4 = 1.1429 (additive SPELLMOD_DAMAGE with 1 Echo Fragment +40%, Chronomancer ADR 0050). Both arms cast Aether Compression before every Shatter Echo; treatment knows 804452.",
       "observe_spell": 572417,
       "learn": [
         572417,

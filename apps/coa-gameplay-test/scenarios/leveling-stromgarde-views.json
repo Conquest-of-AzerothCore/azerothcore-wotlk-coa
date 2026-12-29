@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "name": "Different views of Stromgarde",
+  "contract": "Two Alliance players share a scene. One learns Stephana’s fate, sees the fallen prince and questions a wounded guard. Only that visitor should receive those changes.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -2284.42,
+    "y": -2503.06,
+    "z": 78.507,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 54
+    },
+    {
+      "id": "w",
+      "race": 3,
+      "class": 1,
+      "level": 54
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_phase",
+      "actor": "w",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 255086,
+      "complete": false
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_status",
+      "equals": 3,
+      "quest": 255086,
+      "within_ms": 3500,
+      "label": "Visitor p has quest 255086 in state 3"
+    },
+    {
+      "action": "set_health",
+      "actor": "w",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "w",
+      "quest": 255086,
+      "complete": false
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "quest_status",
+      "equals": 3,
+      "quest": 255086,
+      "within_ms": 3500,
+      "label": "Visitor w has quest 255086 in state 3"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1656.47,
+      "y": -1701.05,
+      "z": 74.026,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -1656.47,
+      "y": -1701.05,
+      "z": 74.026,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1250
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_at_client",
+      "entry": 255382,
+      "equals": 1,
+      "within_ms": 4200,
+      "label": "Visitor p sees 255382 1 times"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_at_client",
+      "entry": 1843401,
+      "equals": 0,
+      "within_ms": 4200,
+      "label": "Visitor p sees 1843401 0 times"
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "nearby_creature_at_client",
+      "entry": 255382,
+      "equals": 1,
+      "within_ms": 4200,
+      "label": "Visitor w sees 255382 1 times"
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "nearby_creature_at_client",
+      "entry": 1843401,
+      "equals": 0,
+      "within_ms": 4200,
+      "label": "Visitor w sees 1843401 0 times"
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 255382
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_status",
+      "equals": 1,
+      "quest": 255086,
+      "within_ms": 3500,
+      "label": "Visitor p has quest 255086 in state 1"
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "quest_status",
+      "equals": 3,
+      "quest": 255086,
+      "within_ms": 3500,
+      "label": "Visitor w has quest 255086 in state 3"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_at_client",
+      "entry": 255382,
+      "equals": 0,
+      "within_ms": 4200,
+      "label": "Visitor p sees 255382 0 times"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_at_client",
+      "entry": 1843401,
+      "equals": 1,
+      "within_ms": 4200,
+      "label": "Visitor p sees 1843401 1 times"
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "nearby_creature_at_client",
+      "entry": 255382,
+      "equals": 1,
+      "within_ms": 4200,
+      "label": "Visitor w sees 255382 1 times"
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "nearby_creature_at_client",
+      "entry": 1843401,
+      "equals": 0,
+      "within_ms": 4200,
+      "label": "Visitor w sees 1843401 0 times"
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 255090
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_status",
+      "equals": 1,
+      "quest": 255090,
+      "within_ms": 3500,
+      "label": "Visitor p has quest 255090 in state 1"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1528.2,
+      "y": -1887.99,
+      "z": 70.304,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -1528.2,
+      "y": -1887.99,
+      "z": 70.304,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1250
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_at_client",
+      "entry": 2607,
+      "equals": 0,
+      "within_ms": 4200,
+      "label": "Visitor p sees 2607 0 times"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_at_client",
+      "entry": 255393,
+      "equals": 1,
+      "within_ms": 4200,
+      "label": "Visitor p sees 255393 1 times"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_at_client",
+      "entry": 255415,
+      "equals": 1,
+      "within_ms": 4200,
+      "label": "Visitor p sees 255415 1 times"
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "nearby_creature_at_client",
+      "entry": 2607,
+      "equals": 1,
+      "within_ms": 4200,
+      "label": "Visitor w sees 2607 1 times"
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "nearby_creature_at_client",
+      "entry": 255393,
+      "equals": 0,
+      "within_ms": 4200,
+      "label": "Visitor w sees 255393 0 times"
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "nearby_creature_at_client",
+      "entry": 255415,
+      "equals": 0,
+      "within_ms": 4200,
+      "label": "Visitor w sees 255415 0 times"
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 255092,
+      "complete": false
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_status",
+      "equals": 3,
+      "quest": 255092,
+      "within_ms": 3500,
+      "label": "Visitor p has quest 255092 in state 3"
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "w",
+      "quest": 255092,
+      "complete": false
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "quest_status",
+      "equals": 3,
+      "quest": 255092,
+      "within_ms": 3500,
+      "label": "Visitor w has quest 255092 in state 3"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1532.22,
+      "y": -3170.69,
+      "z": 12.411,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -1532.22,
+      "y": -3170.69,
+      "z": 12.411,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1250
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 2619,
+      "radius": 12
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 2619,
+      "radius": 12,
+      "as": "guard"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 2619,
+      "damage_pct": 10,
+      "radius": 12
+    },
+    {
+      "action": "set_health",
+      "actor": "guard",
+      "value": 420
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 2619,
+      "radius": 9
+    },
+    {
+      "action": "relocate",
+      "actor": "p",
+      "dx": -2.5
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "target": "guard",
+      "item": 355132,
+      "spell": 355633
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The mace was used once",
+      "metric": "spell_go_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "spell": 355633
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_at_client",
+      "entry": 255410,
+      "equals": 1,
+      "within_ms": 4200,
+      "label": "Visitor p sees 255410 1 times"
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "nearby_creature_at_client",
+      "entry": 255410,
+      "equals": 0,
+      "within_ms": 4200,
+      "label": "Visitor w sees 255410 0 times"
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 255410
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_status",
+      "equals": 1,
+      "quest": 255092,
+      "within_ms": 3500,
+      "label": "Visitor p has quest 255092 in state 1"
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "quest_status",
+      "equals": 3,
+      "quest": 255092,
+      "within_ms": 3500,
+      "label": "Visitor w has quest 255092 in state 3"
+    }
+  ]
+}

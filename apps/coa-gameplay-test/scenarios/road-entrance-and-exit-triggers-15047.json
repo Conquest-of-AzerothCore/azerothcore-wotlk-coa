@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "name": "Road to De Other Side: the Sinister Lair pool and the exit take the player in and out (#15047)",
+  "contract": [
+    "#15047: walking into the Sinister Lair pool in Orgrimmar did nothing. areatrigger_teleport had 8004 (to map 937)",
+    "and 8005 (back to map 1), but the areatrigger table had no rows for them, so the server dropped both triggers",
+    "as unknown. With the client AreaTrigger.dbc boxes added (8004 on map 1, 8005 on map 937), a player standing in",
+    "the 8004 box who enters it arrives in Road to De Other Side, and the 8005 box inside takes them back to map 1."
+  ],
+  "timeout_ms": 60000,
+  "location": { "map": 1, "x": -242.0, "y": -4385.0, "z": -48.9, "o": 0.0 },
+  "players": [
+    { "id": "p", "race": 2, "class": 1, "level": 30 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 2000 },
+    { "action": "assert", "label": "CONTROL: the player starts in Kalimdor", "actor": "p", "metric": "map_id",
+      "equals": 1 },
+    { "action": "teleport", "label": "Step into the Sinister Lair pool (trigger 8004 box)", "actor": "p", "map": 1,
+      "x": -214.848, "y": -4403.88, "z": -51.3553, "o": 5.84516 },
+    { "action": "wait", "ms": 500 },
+    { "action": "area_trigger", "label": "Enter the pool", "actor": "p", "id": 8004 },
+    { "action": "assert", "label": "DISCRIMINATING: the pool takes the player into Road to De Other Side",
+      "actor": "p", "metric": "map_id", "equals": 937, "within_ms": 15000 },
+    { "action": "wait", "ms": 2000 },
+    { "action": "teleport", "label": "Step into the exit (trigger 8005 box)", "actor": "p", "map": 937,
+      "x": 482.432, "y": -230.049, "z": 173.485, "o": 5.56162 },
+    { "action": "wait", "ms": 500 },
+    { "action": "area_trigger", "label": "Walk out", "actor": "p", "id": 8005 },
+    { "action": "assert", "label": "DISCRIMINATING: the exit takes the player back to Kalimdor", "actor": "p",
+      "metric": "map_id", "equals": 1, "within_ms": 15000 }
+  ]
+}

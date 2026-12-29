@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "name": "Glass Shards open only for players who still need them (#16220)",
+  "contract": [
+    "Issue #16220: a player who already carries the 12 Glass Shards (558508) of Good Use for Glass (1650211) can still open the shards (2300150), gets nothing and makes them vanish for everyone else.",
+    "Glass Shards 2300150 is a consumable chest whose only loot is the quest item. Stock chests of that kind carry GO_FLAG_INTERACT_COND (4): the client then refuses the object unless the server marks it active for that player's quest.",
+    "Expected: the flag is set, and the object is active only while the player is on the quest with fewer than 12 shards."
+  ],
+  "timeout_ms": 30000,
+  "players": [
+    {
+      "id": "thrower",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "summon_gameobject",
+      "actor": "thrower",
+      "entry": 2300150,
+      "distance": 3
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the client uses the shards only when they are active",
+      "actor": "thrower",
+      "metric": "nearby_gameobject_flags",
+      "entry": 2300150,
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "The shards are not active without the quest",
+      "actor": "thrower",
+      "metric": "nearby_gameobject_quest_active",
+      "entry": 2300150,
+      "equals": 0
+    },
+    {
+      "action": "prepare_quest",
+      "label": "Take Good Use for Glass",
+      "actor": "thrower",
+      "quest": 1650211,
+      "complete": false
+    },
+    {
+      "action": "destroy_item",
+      "label": "Fixture: carry no shards",
+      "actor": "thrower",
+      "item": 558508
+    },
+    {
+      "action": "assert",
+      "label": "The shards are active while shards are missing",
+      "actor": "thrower",
+      "metric": "nearby_gameobject_quest_active",
+      "entry": 2300150,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "add_item",
+      "label": "Carry 11 shards",
+      "actor": "thrower",
+      "item": 558508,
+      "count": 11
+    },
+    {
+      "action": "assert",
+      "label": "The shards stay active for the last one",
+      "actor": "thrower",
+      "metric": "nearby_gameobject_quest_active",
+      "entry": 2300150,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "add_item",
+      "label": "Carry 12 shards",
+      "actor": "thrower",
+      "item": 558508,
+      "count": 1
+    },
+    {
+      "action": "assert",
+      "label": "The shards are no longer active with 12 carried",
+      "actor": "thrower",
+      "metric": "nearby_gameobject_quest_active",
+      "entry": 2300150,
+      "equals": 0,
+      "within_ms": 1000
+    }
+  ]
+}

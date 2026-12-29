@@ -15,6 +15,7 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include "Containers.h"
 #include "CreatureScript.h"
 #include "InstanceMapScript.h"
 #include "InstanceScript.h"
@@ -169,9 +170,35 @@ class spell_gnomeregan_radiation_bolt : public SpellScript
     }
 };
 
+class spell_gnomeregan_activate_bomb : public SpellScript
+{
+    PrepareSpellScript(spell_gnomeregan_activate_bomb);
+
+    static constexpr uint32 PHASE_LIT = 2;
+
+    void SelectUnlitFace(WorldObject*& target)
+    {
+        std::vector<GameObject*> unlit;
+        for (uint32 entry = GO_GNOME_FACE_FIRST; entry <= GO_GNOME_FACE_LAST; ++entry)
+            if (GameObject* face = GetCaster()->FindNearestGameObject(entry, 150.0f))
+                if (!(face->GetPhaseMask() & PHASE_LIT))
+                    unlit.push_back(face);
+
+        if (!unlit.empty())
+            target = Acore::Containers::SelectRandomContainerElement(unlit);
+    }
+
+    void Register() override
+    {
+        OnObjectTargetSelect += SpellObjectTargetSelectFn(
+            spell_gnomeregan_activate_bomb::SelectUnlitFace, EFFECT_1, TARGET_GAMEOBJECT_NEARBY_ENTRY);
+    }
+};
+
 void AddSC_instance_gnomeregan()
 {
     new instance_gnomeregan();
     new npc_kernobee();
     RegisterSpellScript(spell_gnomeregan_radiation_bolt);
+    RegisterSpellScript(spell_gnomeregan_activate_bomb);
 }

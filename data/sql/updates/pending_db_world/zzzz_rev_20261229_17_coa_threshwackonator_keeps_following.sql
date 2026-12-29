@@ -1,0 +1,18 @@
+-- Gyromast's Revenge (2078): The Threshwackonator 4100 (6669) keeps following at any distance inside Mist's Edge (452).
+-- Data 9001 is the quest that must stay incomplete, data 9002 the area the player may not leave
+UPDATE `creature_template` SET `ScriptName` = 'npc_coa_persistent_follower' WHERE `entry` = 6669;
+
+-- It follows behind the player (angle 180), not in front (angle 0)
+UPDATE `smart_scripts` SET `action_param2` = 180
+WHERE `entryorguid` = 666900 AND `source_type` = 9 AND `id` = 3 AND `action_type` = 29;
+
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 666900 AND `source_type` = 9 AND `id` IN (4, 5);
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`,
+    `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `event_param5`,
+    `event_param6`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`,
+    `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_param4`,
+    `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES
+(666900, 9, 4, 0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 45, 9001, 2078, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+    'The Threshwackonator 4100 - Actionlist - Follow only while Gyromast''s Revenge is incomplete'),
+(666900, 9, 5, 0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 45, 9002, 452, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+    'The Threshwackonator 4100 - Actionlist - Follow only inside Mist''s Edge');

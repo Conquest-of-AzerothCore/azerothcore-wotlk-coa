@@ -1,0 +1,1251 @@
+{
+  "schema": 1,
+  "name": "Thel’dralor prayers and memorials",
+  "contract": "An orc prays with each watcher, reads all four plaques, polishes the statues and defeats their guardians. Check distant and unrelated emotes and the spent shrine.",
+  "timeout_ms": 165000,
+  "location": {
+    "map": 1,
+    "x": 4657,
+    "y": -7057,
+    "z": 104.069,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85003
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 85003,
+      "choice": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The prayer is not yet available",
+      "metric": "gossip_options",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85017 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85017
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85011 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85011
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85012 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85012
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85011 from 916188",
+      "quest": 85011,
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85011 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85011
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85012 from 916188",
+      "quest": 85012,
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85012 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85012
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 916010",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 916010
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 74
+        },
+        {
+          "u32": 0
+        },
+        {
+          "nearest_creature_guid": 916180
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85011 objective 0 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4500,
+      "quest": 85011,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4656.997,
+      "y": -7024.314,
+      "z": 104.606,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 17
+        },
+        {
+          "u32": 0
+        },
+        {
+          "nearest_creature_guid": 916180
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85011 objective 0 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4500,
+      "quest": 85011,
+      "index": 0
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 74
+        },
+        {
+          "u32": 0
+        },
+        {
+          "nearest_creature_guid": 916180
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85011 objective 0 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 85011,
+      "index": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4620.002,
+      "y": -6791.766,
+      "z": 214.902,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 74
+        },
+        {
+          "u32": 0
+        },
+        {
+          "actor_guid": "p"
+        }
+      ],
+      "label": "A prayer beside the second watcher counts with self selected"
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85011 objective 1 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 85011,
+      "index": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4354.494,
+      "y": -7079.927,
+      "z": 132.62,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 74
+        },
+        {
+          "u32": 0
+        },
+        {
+          "nearest_creature_guid": 916178
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85011 objective 2 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 85011,
+      "index": 2
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85011 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85011
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 85011 in at 916188",
+      "quest": 85011,
+      "reward": 0,
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85011 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85011
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The blessing is optional",
+      "metric": "aura",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 914752
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aerithel can now give her blessing",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "A voluntary prayer",
+      "metric": "gossip_option_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "index": 0,
+      "text": "May I have your blessing, High Priestess?"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aerithel gives the recorded blessing",
+      "metric": "server_packet_u32",
+      "equals": 23204,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The Light reaches only its recipient",
+      "metric": "aura",
+      "equals": 1,
+      "within_ms": 2500,
+      "spell": 914752
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The blessing cannot stack",
+      "metric": "gossip_options",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85017 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85017
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4623.432,
+      "y": -6861.902,
+      "z": 139.104,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Memorial 10186 is present",
+      "metric": "nearby_gameobject_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 10186
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p",
+      "entry": 10186
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reading 10186 leaves its spirit at rest",
+      "metric": "nearby_creature_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 97524
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Shrine 1000216 can be polished",
+      "metric": "nearby_gameobject_quest_active",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 1000216
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 916010,
+      "spell": 355407,
+      "target_gameobject": 1000216
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Cloth opens the lock on 1000216",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 355407
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Only one 97524 answers the cloth",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 97524
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 97524 has the expected body",
+      "metric": "nearby_creature_display",
+      "equals": 11256,
+      "within_ms": 2500,
+      "entry": 97524
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 96,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 97524
+        },
+        {
+          "u64": 0
+        }
+      ],
+      "label": "Query summoned guardian 97524"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 97524 lists the Sigil",
+      "metric": "creature_query_quest_item",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 97524,
+      "item": 355003
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85012 objective 0 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4500,
+      "quest": 85012,
+      "index": 0
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 97524,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85012 objective 0 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 85012,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 916010",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 916010
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 916010,
+      "spell": 355407,
+      "target_gameobject": 1000216
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spent shrine cannot create a second Champion",
+      "metric": "nearby_creature_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 97524
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4506.909,
+      "y": -6813.233,
+      "z": 135.709,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Memorial 10187 is present",
+      "metric": "nearby_gameobject_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 10187
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p",
+      "entry": 10187
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reading 10187 leaves its spirit at rest",
+      "metric": "nearby_creature_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 97525
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Shrine 1000217 can be polished",
+      "metric": "nearby_gameobject_quest_active",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 1000217
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 916010,
+      "spell": 355407,
+      "target_gameobject": 1000217
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Cloth opens the lock on 1000217",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 355407
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Only one 97525 answers the cloth",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 97525
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 97525 has the expected body",
+      "metric": "nearby_creature_display",
+      "equals": 15476,
+      "within_ms": 2500,
+      "entry": 97525
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 96,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 97525
+        },
+        {
+          "u64": 0
+        }
+      ],
+      "label": "Query summoned guardian 97525"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 97525 lists the Sigil",
+      "metric": "creature_query_quest_item",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 97525,
+      "item": 355003
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85012 objective 1 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4500,
+      "quest": 85012,
+      "index": 1
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 97525,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85012 objective 1 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 85012,
+      "index": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 916010",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 916010
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4300.397,
+      "y": -6835.151,
+      "z": 93.821,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Memorial 10188 is present",
+      "metric": "nearby_gameobject_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 10188
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p",
+      "entry": 10188
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reading 10188 leaves its spirit at rest",
+      "metric": "nearby_creature_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 97527
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Shrine 1000218 can be polished",
+      "metric": "nearby_gameobject_quest_active",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 1000218
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 916010,
+      "spell": 355407,
+      "target_gameobject": 1000218
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Cloth opens the lock on 1000218",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 355407
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Only one 97527 answers the cloth",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 97527
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 97527 has the expected body",
+      "metric": "nearby_creature_display",
+      "equals": 15475,
+      "within_ms": 2500,
+      "entry": 97527
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 96,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 97527
+        },
+        {
+          "u64": 0
+        }
+      ],
+      "label": "Query summoned guardian 97527"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 97527 lists the Sigil",
+      "metric": "creature_query_quest_item",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 97527,
+      "item": 355003
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85012 objective 2 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4500,
+      "quest": 85012,
+      "index": 2
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 97527,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85012 objective 2 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 85012,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 916010",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 916010
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4376.988,
+      "y": -7079.017,
+      "z": 151.312,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Memorial 10189 is present",
+      "metric": "nearby_gameobject_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 10189
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p",
+      "entry": 10189
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Reading 10189 leaves its spirit at rest",
+      "metric": "nearby_creature_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 97526
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Shrine 1000219 can be polished",
+      "metric": "nearby_gameobject_quest_active",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 1000219
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 916010,
+      "spell": 355407,
+      "target_gameobject": 1000219
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Cloth opens the lock on 1000219",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 355407
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Only one 97526 answers the cloth",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 97526
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 97526 has the expected body",
+      "metric": "nearby_creature_display",
+      "equals": 2306,
+      "within_ms": 2500,
+      "entry": 97526
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 96,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 97526
+        },
+        {
+          "u64": 0
+        }
+      ],
+      "label": "Query summoned guardian 97526"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Spirit 97526 lists the Sigil",
+      "metric": "creature_query_quest_item",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 97526,
+      "item": 355003
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85012 objective 3 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4500,
+      "quest": 85012,
+      "index": 3
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 97526,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85012 objective 3 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 85012,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 916010",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 916010
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85012 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85012
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 85012 in at 916188",
+      "quest": 85012,
+      "reward": 0,
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85012 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85012
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 916010",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 916010
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 500848",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 500848
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85017 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85017
+    }
+  ]
+}

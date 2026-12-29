@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "name": "Gatorbite Axe and Kang the Decapitator: the client text states the bleed the server deals (#16339)",
+  "contract": [
+    "#16339: the item texts read 'bleed for 1 damage over 30 sec' (Gatorbite Axe, Rend 21948: ${$m1}) and '75' (Kang the",
+    "Decapitator, Rend 17153: ${$PL*1.25}). The effects are 3 s ticks for 30 s of 1 plus the level term: 21948 gives 1 +",
+    "int(40 * 0.6) = 25 and 17153 gives 1 + int(59 * 1.25) = 74 per tick at level 60, 250 and 740 over ten ticks. The damage was",
+    "right and the texts were wrong, so coa_client_spell_description restates them as ${($m1+$ppl1)*10}, the form of Rend 14118 (Kang then shows about 748, as the text does not truncate per tick).",
+    "No metric reads the text; the scenario proves that the server sends a row for each spell (none was sent before) and pins",
+    "the tick amounts."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "w",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "wolf",
+      "owner": "w",
+      "entry": 299,
+      "level": 60,
+      "distance": 3,
+      "health": 1000000,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login and the spell patch stream settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the client gets a corrected row for Gatorbite Axe's bleed",
+      "actor": "w",
+      "metric": "client_spell_field",
+      "spell": 21948,
+      "field": 0,
+      "equals": 21948,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "label": "Gatorbite Axe's bleed on the wolf",
+      "actor": "w",
+      "target": "wolf",
+      "caster": "w",
+      "spell": 21948,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Gatorbite Axe's bleed ticks for 25 at level 60",
+      "actor": "wolf",
+      "metric": "aura_amount",
+      "spell": 21948,
+      "equals": 25,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the client gets a corrected row for Kang the Decapitator's bleed",
+      "actor": "w",
+      "metric": "client_spell_field",
+      "spell": 17153,
+      "field": 0,
+      "equals": 17153,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "label": "Kang the Decapitator's bleed on the wolf",
+      "actor": "w",
+      "target": "wolf",
+      "caster": "w",
+      "spell": 17153,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Kang the Decapitator's bleed ticks for 74 at level 60",
+      "actor": "wolf",
+      "metric": "aura_amount",
+      "spell": 17153,
+      "equals": 74,
+      "within_ms": 1000
+    }
+  ]
+}

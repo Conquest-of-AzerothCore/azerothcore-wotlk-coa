@@ -45,13 +45,15 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0039](0039-barbed-quills-proc-row-follows-its-later-file.md) | Barbed Quills procs on Wild Strike, Flank and Quills: its spell_proc row follows the later file | accepted |
 | [0040](0040-falconstrike-is-ready-after-the-fifth-quick-shot.md) | Falconstrike is ready after the fifth Quick Shot, not the fourth | accepted |
 | [0041](0041-vipers-bite-strikes-are-nature-on-poisoned-targets.md) | Viper's Bite strikes are Nature damage on poisoned targets | accepted |
-| [0042](0042-sharpshooter-adds-a-quarter-of-each-advantage-bonus.md) | Sharpshooter adds a quarter of each Advantage bonus | accepted |
+| [0042](0042-sharpshooter-adds-a-quarter-of-each-advantage-bonus.md) | Sharpshooter adds a quarter of each Advantage bonus | superseded by 0050 |
 | [0043](0043-poison-quiver-ranged-attack-power-from-live-logs.md) | Poison Quiver ranged attack power calibrated on live logs | accepted; amended by 0048 |
 | [0044](0044-owner-rulings-of-2026-11-29-that-keep-the-server.md) | Owner rulings of 2026-11-29 that keep the server as it is | accepted; no server change |
 | [0045](0045-ranger-client-texts-say-nature.md) | Ranger client texts say Nature where the spell deals Nature damage | accepted; client text only (four rows, two of them with a calibrated RAP term); amended by 0048 |
 | [0046](0046-barbed-quills-ranged-attack-power-from-live-logs.md) | Barbed Quills bleed ranged attack power calibrated on live logs | accepted; amended by 0048 |
 | [0047](0047-horns-follow-the-cross-class-support-buff-categories.md) | Horn of War and Horn of Alacrity follow the cross-class support buff categories | accepted |
 | [0048](0048-ranger-client-texts-valid-dot-formulas.md) | Client spell descriptions use valid DoT expressions without o1 | accepted; client text only (amends 0043, 0045, 0046) |
+| [0049](0049-ranger-live-parity-fixes.md) | Ranger live-parity fixes across Archery, Farstrider, and Brigand | accepted |
+| [0050](0050-sharpshooter-adds-flat-25-to-advantage-bonuses.md) | Sharpshooter adds flat +25 to Advantage bonuses (except Quills targets) | accepted |
 
 ## Count of record
 

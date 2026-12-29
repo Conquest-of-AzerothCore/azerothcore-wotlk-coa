@@ -4,6 +4,7 @@
 #include "ScriptMgr.h"
 #include "Spell.h"
 #include "SpellInfo.h"
+#include "SpellScript.h"
 
 namespace
 {
@@ -14,6 +15,8 @@ enum BoulderSpells : uint32
     BoulderImmunity = 680473,
     BoulderPacify = 681302
 };
+
+constexpr uint32 BoulderDashAoECap = 6;
 
 class primalist_boulder_metadata : public GlobalScript
 {
@@ -58,10 +61,58 @@ public:
             result = SPELL_FAILED_SPELL_IN_PROGRESS;
     }
 };
+
+class spell_ascension_boulder_dash_damage : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_boulder_dash_damage);
+
+    bool Validate(SpellInfo const* info) override
+    {
+        return info->Id == BoulderDamage;
+    }
+
+    void ApplyCap()
+    {
+        int32 const damage = GetHitDamage();
+        if (damage <= 0)
+            return;
+        Spell const* spell = GetSpell();
+        std::list<TargetInfo> const* targets = spell ? spell->GetUniqueTargetInfo() : nullptr;
+        if (!targets)
+            return;
+        uint32 enemyCount = 0;
+        for (TargetInfo const& entry : *targets)
+            if ((entry.effectMask & (1u << EFFECT_0)) != 0)
+                ++enemyCount;
+        uint32 const uniqueTargets = uint32(targets->size());
+        bool const undoCoreCap = GetCaster() && GetCaster()->IsPlayer() && uniqueTargets > 10;
+        if (!undoCoreCap && enemyCount <= BoulderDashAoECap)
+            return;
+        int64 numerator = int64(damage);
+        int64 denominator = 1;
+        if (undoCoreCap)
+        {
+            numerator *= int64(uniqueTargets);
+            denominator *= 10;
+        }
+        if (enemyCount > BoulderDashAoECap)
+        {
+            numerator *= BoulderDashAoECap;
+            denominator *= int64(enemyCount);
+        }
+        SetHitDamage(int32(numerator / denominator));
+    }
+
+    void Register() override
+    {
+        OnHit += SpellHitFn(spell_ascension_boulder_dash_damage::ApplyCap);
+    }
+};
 }
 
 void AddSC_AscensionPrimalistBoulder()
 {
     new primalist_boulder_metadata();
     new primalist_boulder_cast_lock();
+    RegisterSpellScript(spell_ascension_boulder_dash_damage);
 }

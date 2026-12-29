@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "name": "Gyromast's Revenge: the Threshwackonator cannot be led out of Mist's Edge",
+  "contract": [
+    "The author's ruling on 2026-12-29: The Threshwackonator 4100 (6669) follows for Gyromast's Revenge (2078) at",
+    "any distance, but only inside Mist's Edge (area 452), so nobody takes it away from its quest area. The hero",
+    "turns the key and leaves for the Eyrie (area 10206). A 5 second absence changes nothing: with no route to",
+    "the hero the machine waits and does not teleport after them. After 13 seconds the",
+    "machine must be gone; at 8 yards a second it could not have walked out of the 200 yard search by then. The",
+    "10 seconds are an implementation choice for players who clip the border.",
+    "The machine is a fixture creature in the test's own phase, so the single world spawn stays free for other tests.",
+    "The author's in-game check on 2026-12-29 also asks for it to follow behind the player; its data put it in front."
+  ],
+  "timeout_ms": 120000,
+  "location": {"map": 1, "x": 7534.7, "y": -710.6, "z": 3.363, "o": 4.7},
+  "players": [
+    {"id": "hero", "race": 4, "class": 1, "level": 60}
+  ],
+  "creatures": [
+    {"id": "machine", "owner": "hero", "entry": 6669, "distance": 3, "level": 20, "faction": 35}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let the area load", "ms": 3000},
+    {"action": "prepare_quest", "label": "Fixture: Gyromast's Revenge is in progress", "actor": "hero",
+      "quest": 2078, "complete": false},
+    {"action": "gossip_hello", "label": "Talk to the Threshwackonator", "actor": "hero", "target": "machine"},
+    {"action": "gossip_select", "label": "Turn the key", "actor": "hero", "option": 0},
+    {"action": "wait", "label": "It starts to follow", "ms": 4000},
+    {"action": "relocate", "label": "Move a short way so it has to walk to its follow spot", "actor": "hero",
+      "dx": 12},
+    {"action": "assert", "label": "DISCRIMINATING: it follows behind the hero, not in front", "actor": "hero",
+      "metric": "target_facing_offset", "target": "machine", "min": 120, "within_ms": 10000},
+    {"action": "teleport", "label": "Leave Mist's Edge for a moment", "actor": "hero", "map": 1, "x": 10692.6,
+      "y": 528.19, "z": 1437.811},
+    {"action": "wait", "label": "Less than the 10 seconds", "ms": 5000},
+    {"action": "teleport", "label": "Come back", "actor": "hero", "map": 1, "x": 7534.7, "y": -710.6, "z": 3.363},
+    {"action": "wait", "label": "Settle", "ms": 1000},
+    {"action": "assert", "label": "Control: the machine is still there", "actor": "hero",
+      "metric": "nearest_creature_distance", "entry": 6669, "radius": 200, "min": 0, "max": 200},
+    {"action": "teleport", "label": "Leave Mist's Edge for longer", "actor": "hero", "map": 1, "x": 10692.6,
+      "y": 528.19, "z": 1437.811},
+    {"action": "wait", "label": "More than the 10 seconds", "ms": 13000},
+    {"action": "teleport", "label": "Look for it again", "actor": "hero", "map": 1, "x": 7534.7, "y": -710.6,
+      "z": 3.363},
+    {"action": "wait", "label": "Settle again", "ms": 1000},
+    {"action": "assert", "label": "DISCRIMINATING: the machine is gone", "actor": "hero",
+      "metric": "nearest_creature_distance", "entry": 6669, "radius": 200, "equals": -1}
+  ]
+}

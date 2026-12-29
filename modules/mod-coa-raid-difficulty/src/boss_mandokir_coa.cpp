@@ -42,7 +42,9 @@
  *                                            2118423 tooltip), free procs
  *                                            like Clearcasting too, but no
  *                                            heals or buffs, Sentences them
- *                                            to Die and he Decapitates them
+ *                                            to Die and he Decapitates them;
+ *                                            a cast at Ohgan or another enemy
+ *                                            does not count (tester, round 17)
  *   Execute           the tank below 20%, every 7-14s
  *   Fierce Blow       first 30.7-31.6s, every 22.5-44s   the tank; later and
  *                                            rarer than on the other bosses
@@ -722,24 +724,24 @@ namespace
             return requiresPower && info->StartRecoveryTime;
         }
 
-        static bool IsHostile(Player* player, Spell* spell)
+        static bool IsHostileTo(Player* player, Spell* spell, Unit* mandokir)
         {
             if (Unit* target = spell->m_targets.GetUnitTarget())
                 if (target != player && player->IsValidAttackTarget(target))
-                    return true;
+                    return target == mandokir;
             return !spell->GetSpellInfo()->IsPositive();
         }
 
         void OnPlayerSpellCast(Player* player, Spell* spell, bool /*skipCheck*/) override
         {
-            if (spell->IsTriggered() || !IsActiveAction(spell->GetSpellInfo()) || !IsHostile(player, spell))
+            if (spell->IsTriggered() || !IsActiveAction(spell->GetSpellInfo()))
                 return;
             Aura* gaze = player->GetAura(SPELL_MENACING_GAZE);
             if (!gaze)
                 return;
-            if (Creature* mandokir = ObjectAccessor::GetCreature(*player, gaze->GetCasterGUID()))
-                if (mandokir->IsAIEnabled)
-                    mandokir->AI()->SetGUID(player->GetGUID(), GUID_SENTENCED);
+            Creature* mandokir = ObjectAccessor::GetCreature(*player, gaze->GetCasterGUID());
+            if (mandokir && mandokir->IsAIEnabled && IsHostileTo(player, spell, mandokir))
+                mandokir->AI()->SetGUID(player->GetGUID(), GUID_SENTENCED);
         }
     };
 

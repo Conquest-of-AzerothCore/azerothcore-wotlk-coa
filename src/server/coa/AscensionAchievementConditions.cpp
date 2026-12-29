@@ -10,6 +10,7 @@
 #include "ScriptMgr.h"
 #include "World.h"
 #include "WorldSession.h"
+#include <string_view>
 
 namespace
 {
@@ -88,6 +89,20 @@ public:
 
 private:
     Difficulty _spawnMode;
+};
+
+class NightmareModeRealmFirstLock final : public PlayerScript
+{
+public:
+    NightmareModeRealmFirstLock()
+        : PlayerScript("NightmareModeRealmFirstLock", { PLAYERHOOK_ON_BEFORE_ACHI_COMPLETE }) { }
+
+    bool OnPlayerBeforeAchievementComplete(Player*, AchievementEntry const* achievement) override
+    {
+        std::string_view const title = achievement->name[LOCALE_enUS];
+        return title.find("Realm First!") == std::string_view::npos
+            || title.find("Nightmare Mode") == std::string_view::npos;
+    }
 };
 
 class RealmFirstAchievementPermission final : public PlayerScript
@@ -179,6 +194,78 @@ private:
     }
 };
 
+struct UnreleasedCriteria
+{
+    uint32 Achievement;
+    uint32 Criteria;
+    uint32 MinimumLevelCap;
+};
+
+constexpr UnreleasedCriteria BB_KING_ALLIANCE = { 4436, 12660, 70 };
+constexpr UnreleasedCriteria BB_KING_HORDE = { 4437, 12667, 70 };
+
+class ReleasedContentBBKing final : public PlayerScript
+{
+public:
+    ReleasedContentBBKing()
+        : PlayerScript("ReleasedContentBBKing", { PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_CRITERIA_PROGRESS }) { }
+
+    void OnPlayerLogin(Player* player) override
+    {
+        if (!EarnedBBKing(player))
+            return;
+
+        player->m_Events.AddEventAtOffset([guid = player->GetGUID()]
+        {
+            if (Player* current = ObjectAccessor::FindPlayer(guid))
+                CompleteEarnedBBKing(current);
+        }, 1s);
+    }
+
+    void OnPlayerCriteriaProgress(Player* player, AchievementCriteriaEntry const* criteria) override
+    {
+        if (criteria->referredAchievement == BBKingOf(player).Achievement)
+            CompleteEarnedBBKing(player);
+    }
+
+private:
+    static UnreleasedCriteria const& BBKingOf(Player const* player)
+    {
+        return player->GetTeamId(true) == TEAM_ALLIANCE ? BB_KING_ALLIANCE : BB_KING_HORDE;
+    }
+
+    static AchievementEntry const* EarnedBBKing(Player* player)
+    {
+        UnreleasedCriteria const& bbKing = BBKingOf(player);
+        if (sWorld->getIntConfig(CONFIG_MAX_PLAYER_LEVEL) >= bbKing.MinimumLevelCap || player->IsGameMaster()
+            || player->HasAchieved(bbKing.Achievement))
+            return nullptr;
+
+        AchievementCriteriaEntryList const* leaders =
+            sAchievementMgr->GetAchievementCriteriaByAchievement(bbKing.Achievement);
+        if (!leaders)
+            return nullptr;
+
+        for (AchievementCriteriaEntry const* leader : *leaders)
+        {
+            if (leader->ID == bbKing.Criteria)
+                continue;
+
+            CriteriaProgress const* progress = player->GetAchievementMgr()->GetCriteriaProgress(leader);
+            if (!progress || progress->counter < leader->cast_spell.castCount)
+                return nullptr;
+        }
+
+        return sAchievementStore.LookupEntry(bbKing.Achievement);
+    }
+
+    static void CompleteEarnedBBKing(Player* player)
+    {
+        if (AchievementEntry const* bbKing = EarnedBBKing(player))
+            player->CompletedAchievement(bbKing);
+    }
+};
+
 class LearnSkillLineSpellsCriteriaDataGate final : public AchievementScript
 {
 public:
@@ -205,7 +292,9 @@ void AddAscensionAchievementConditionScripts()
     for (DifficultyCriteria const& criteria : DIFFICULTY_CRITERIA)
         new AchievementDifficultyCriteria(criteria);
 
+    new NightmareModeRealmFirstLock();
     new RealmFirstAchievementPermission();
     new ReleasedContentLoremaster();
+    new ReleasedContentBBKing();
     new LearnSkillLineSpellsCriteriaDataGate();
 }

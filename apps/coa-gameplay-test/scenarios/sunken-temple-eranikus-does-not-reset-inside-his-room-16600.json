@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "name": "Shade of Eranikus does not reset at the entrance of his room on Heroic (#16600)",
+  "contract": "Issue #16600: Shade of Eranikus (5709) reset while the group still used his room. On Heroic and Mythic his leash was a 50-yard circle around his spawn point, but the room reaches 51 yards to its entrance and 63 yards to its far corners (server navmesh). Expected: a player walks 68 yards from the spawn point into the entrance passage, Eranikus (combat reach 8) follows past 51 yards and stays in combat; with the 50-yard circle he reset. The seven bosses whose deaths wake him are summoned and die first.",
+  "timeout_ms": 240000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "label": "p stands at Shade of Eranikus's spawn point in a Heroic Sunken Temple",
+      "actor": "p",
+      "map": 109,
+      "x": -658.379,
+      "y": -35.762,
+      "z": -90.6,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Sunken Temple on Heroic",
+      "actor": "p",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "summon",
+      "label": "Summon the Avatar of Hakkar, one of the seven whose deaths wake Eranikus",
+      "actor": "p",
+      "as": "avatar",
+      "entry": 8443,
+      "distance": 4
+    },
+    {
+      "action": "cast",
+      "label": "the Avatar of Hakkar casts Suicide (7) on itself",
+      "actor": "avatar",
+      "spell": 7
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Avatar of Hakkar dies",
+      "actor": "avatar",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "summon",
+      "label": "Summon Jammal'an the Prophet, one of the seven whose deaths wake Eranikus",
+      "actor": "p",
+      "as": "jammalan",
+      "entry": 5710,
+      "distance": 4
+    },
+    {
+      "action": "cast",
+      "label": "Jammal'an the Prophet casts Suicide (7) on itself",
+      "actor": "jammalan",
+      "spell": 7
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Jammal'an the Prophet dies",
+      "actor": "jammalan",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "summon",
+      "label": "Summon Ogom the Wretched, one of the seven whose deaths wake Eranikus",
+      "actor": "p",
+      "as": "ogom",
+      "entry": 5711,
+      "distance": 4
+    },
+    {
+      "action": "cast",
+      "label": "Ogom the Wretched casts Suicide (7) on itself",
+      "actor": "ogom",
+      "spell": 7
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ogom the Wretched dies",
+      "actor": "ogom",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "summon",
+      "label": "Summon Dreamscythe, one of the seven whose deaths wake Eranikus",
+      "actor": "p",
+      "as": "dreamscythe",
+      "entry": 5721,
+      "distance": 4
+    },
+    {
+      "action": "cast",
+      "label": "Dreamscythe casts Suicide (7) on itself",
+      "actor": "dreamscythe",
+      "spell": 7
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Dreamscythe dies",
+      "actor": "dreamscythe",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "summon",
+      "label": "Summon Weaver, one of the seven whose deaths wake Eranikus",
+      "actor": "p",
+      "as": "weaver",
+      "entry": 5720,
+      "distance": 4
+    },
+    {
+      "action": "cast",
+      "label": "Weaver casts Suicide (7) on itself",
+      "actor": "weaver",
+      "spell": 7
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Weaver dies",
+      "actor": "weaver",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "summon",
+      "label": "Summon Hazzas, one of the seven whose deaths wake Eranikus",
+      "actor": "p",
+      "as": "hazzas",
+      "entry": 5722,
+      "distance": 4
+    },
+    {
+      "action": "cast",
+      "label": "Hazzas casts Suicide (7) on itself",
+      "actor": "hazzas",
+      "spell": 7
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Hazzas dies",
+      "actor": "hazzas",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "summon",
+      "label": "Summon Morphaz, one of the seven whose deaths wake Eranikus",
+      "actor": "p",
+      "as": "morphaz",
+      "entry": 5719,
+      "distance": 4
+    },
+    {
+      "action": "cast",
+      "label": "Morphaz casts Suicide (7) on itself",
+      "actor": "morphaz",
+      "spell": 7
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Morphaz dies",
+      "actor": "morphaz",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "summon",
+      "label": "Shade of Eranikus rises at his spawn point",
+      "actor": "p",
+      "as": "eranikus",
+      "entry": 5709,
+      "distance": 1
+    },
+    {
+      "action": "wait",
+      "label": "His script drops his out-of-combat immunity after 5 seconds",
+      "ms": 7000
+    },
+    {
+      "action": "attack",
+      "actor": "p",
+      "target": "eranikus"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Shade of Eranikus is in combat",
+      "actor": "eranikus",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "relocate",
+      "label": "p walks towards the entrance of the room (part 1)",
+      "actor": "p",
+      "dy": 17.0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "relocate",
+      "label": "p walks towards the entrance of the room (part 2)",
+      "actor": "p",
+      "dy": 17.0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "relocate",
+      "label": "p walks towards the entrance of the room (part 3)",
+      "actor": "p",
+      "dy": 17.0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "relocate",
+      "label": "p walks towards the entrance of the room (part 4)",
+      "actor": "p",
+      "dy": 17.0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Eranikus follows p more than 51 yards from his spawn point to the entrance of his room (the 50-yard circle sent him home)",
+      "actor": "eranikus",
+      "metric": "point_distance_2d",
+      "x": -657.379,
+      "y": -35.762,
+      "min": 51,
+      "max": 64,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: he stays in combat at the entrance of his room",
+      "actor": "eranikus",
+      "metric": "combat",
+      "equals": 1
+    }
+  ]
+}

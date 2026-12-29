@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Frostsaber Halberd stands at its corrected spot (#16918)",
+  "contract": [
+    "#16918: the Worldforged Frostsaber Halberd pickup (518568, guid 6941756) was clipped into the Winterspring",
+    "ground at (8064, -3866, 689.006). It is raised and turned so it is visible. It opens and holds Frostsaber",
+    "Halberd (410099)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 8064.6975,
+    "y": -3865.839,
+    "z": 689.5095,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16918: Frostsaber Halberd is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 518568,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16918: Frostsaber Halberd stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6941756,
+      "spawn_type": "gameobject",
+      "x": 8064.1975,
+      "y": -3865.839,
+      "z": 689.1095,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "#16918: Frostsaber Halberd rests on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941756,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 518568
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16918: Frostsaber Halberd opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16918: Frostsaber Halberd offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 410099,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}

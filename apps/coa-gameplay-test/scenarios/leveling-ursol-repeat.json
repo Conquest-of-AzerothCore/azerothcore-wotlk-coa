@@ -1,0 +1,409 @@
+{
+  "schema": 1,
+  "name": "Ashenvale duplicate reward protection",
+  "contract": "Check repeat attempts after acquiring and learning the reward.",
+  "location": {
+    "map": 1,
+    "x": 2437.96,
+    "y": -816.674,
+    "z": 134.973,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 6,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "timeout_ms": 120000,
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255059 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255059
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255058 from 255341",
+      "quest": 255058,
+      "entry": 255341
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255058 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255058
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 355104,
+      "count": 6
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255058 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255058
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255058 in at 255341",
+      "quest": 255058,
+      "reward": 0,
+      "entry": 255341
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255058 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255058
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355104",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355104
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255059 from 255341",
+      "quest": 255059,
+      "entry": 255341
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255059 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255059
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 2391.33,
+      "y": -876.639,
+      "z": 149.214,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 6150
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 255340
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255059 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255059
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 2437.96,
+      "y": -816.674,
+      "z": 134.973,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255059 in at 255341",
+      "quest": 255059,
+      "reward": 0,
+      "entry": 255341
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255059 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255059
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 1 of 355106",
+      "equals": 1,
+      "item": 355106
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 2394.2,
+      "y": -876.03,
+      "z": 148.84,
+      "o": 3.35
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "as": "bear",
+      "entry": 255340,
+      "radius": 18
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 355111,
+      "count": 1
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 355111,
+      "spell": 355604,
+      "target": "bear"
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "channel_object_entry",
+      "label": "Channel targets Mishu",
+      "equals": 255340
+    },
+    {
+      "action": "assert",
+      "actor": "bear",
+      "metric": "aura",
+      "label": "Rod channel reservation",
+      "equals": 1,
+      "spell": 355607
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "combat",
+      "label": "No combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 0 of 559205",
+      "equals": 0,
+      "item": 559205
+    },
+    {
+      "action": "wait",
+      "ms": 5700
+    },
+    {
+      "action": "assert",
+      "actor": "bear",
+      "metric": "aura",
+      "label": "Rod channel reservation",
+      "equals": 0,
+      "spell": 355607
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "combat",
+      "label": "No combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 1 of 559205",
+      "equals": 1,
+      "item": 559205
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 1 of 355111",
+      "equals": 1,
+      "item": 355111
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 355111,
+      "spell": 355604,
+      "target": "bear"
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "casting",
+      "label": "Unlearned mount prevents reuse",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 1 of 559205",
+      "equals": 1,
+      "item": 559205
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 559205,
+      "spell": 55884
+    },
+    {
+      "action": "wait",
+      "ms": 2200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "knows_spell",
+      "label": "Riding Mishu",
+      "equals": 1,
+      "spell": 364443,
+      "within_ms": 3500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 0 of 559205",
+      "equals": 0,
+      "item": 559205
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 355111,
+      "spell": 355604,
+      "target": "bear"
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "casting",
+      "label": "Known mount prevents reuse",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 6400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 0 of 559205",
+      "equals": 0,
+      "item": 559205
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Expect 1 of 355111",
+      "equals": 1,
+      "item": 355111
+    },
+    {
+      "action": "wait",
+      "ms": 5800
+    }
+  ],
+  "vanity_ownership": {
+    "unlock_all": false,
+    "starter_items": []
+  }
+}

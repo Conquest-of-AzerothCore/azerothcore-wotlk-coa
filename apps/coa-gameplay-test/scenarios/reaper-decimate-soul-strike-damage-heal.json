@@ -1,0 +1,436 @@
+{
+  "schema": 1,
+  "name": "Decimate deals Soul Strike damage around the Reaper and heals per target",
+  "contract": [
+    "Owner design of 2026-12-27: Decimate 500523 deals the damage of the highest known Soul Strike rank as Shadow,",
+    "with Soul Strike's modifiers, and heals for one Soul Strike heal plus 10% of it per enemy hit. A Soul Strike",
+    "heals 80% of its damage (573293) plus 10% of missing health; at full health one target gives 88% of the main",
+    "target's damage and three targets 104%. Decimate applies Essence Binder to the main target only and never places",
+    "a Deathwind (owner change of 2026-12-28). Each cast grants one Reaped Soul (500363), as Soul Strike does."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "one",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "main",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": -23,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "left",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": -20,
+      "dy": 5,
+      "stationary": true
+    },
+    {
+      "id": "right",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": -20,
+      "dy": -5,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500646
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 704193
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 573289,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_effect_value",
+      "save_as": "soul_strike_0",
+      "spell": 500646,
+      "effect": 0
+    },
+    {
+      "action": "assert",
+      "label": "Decimate effect 0 equals Soul Strike's",
+      "actor": "reaper",
+      "metric": "spell_effect_value",
+      "spell": 500523,
+      "effect": 0,
+      "ratio_to": "soul_strike_0",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_effect_value",
+      "save_as": "soul_strike_1",
+      "spell": 500646,
+      "effect": 1
+    },
+    {
+      "action": "assert",
+      "label": "Decimate effect 1 equals Soul Strike's",
+      "actor": "reaper",
+      "metric": "spell_effect_value",
+      "spell": 500523,
+      "effect": 1,
+      "ratio_to": "soul_strike_1",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "melee_spell_damage_done",
+      "save_as": "ss_bonus",
+      "spell": 500646,
+      "target": "one"
+    },
+    {
+      "action": "assert",
+      "label": "Decimate takes the same damage bonuses",
+      "actor": "reaper",
+      "metric": "melee_spell_damage_done",
+      "spell": 500523,
+      "target": "one",
+      "ratio_to": "ss_bonus",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500576,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 301986
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500576,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500576,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "A Soul Strike damage talent raises Decimate too",
+      "actor": "reaper",
+      "metric": "melee_spell_damage_done",
+      "spell": 500523,
+      "target": "one",
+      "ratio_to": "ss_bonus",
+      "min": 1.195,
+      "max": 1.205
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500576,
+      "stacks": 0
+    },
+    {
+      "action": "unlearn",
+      "actor": "reaper",
+      "spell": 301986
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "one",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "label": "Decimate hits the lone enemy",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "save_as": "damage_one",
+      "spell": 500523,
+      "target": "one"
+    },
+    {
+      "action": "assert",
+      "label": "One target heals 110% of a Soul Strike heal (80% x 1.1 of the damage)",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "spell": 500522,
+      "ratio_to": "damage_one",
+      "min": 0.87,
+      "max": 0.881
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "save_as": "healed",
+      "spell": 500522
+    },
+    {
+      "action": "stop_attack",
+      "actor": "reaper"
+    },
+    {
+      "action": "relocate",
+      "actor": "reaper",
+      "dx": -20
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 573289,
+      "stacks": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500363,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "main",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "label": "Decimate hits three enemies",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "Decimate grants one Reaped Soul for three enemies",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 500363,
+      "caster": "reaper",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "save_as": "damage_main",
+      "spell": 500523,
+      "target": "main"
+    },
+    {
+      "action": "assert",
+      "label": "Three targets heal 130% of a Soul Strike heal (80% x 1.3 of the main target's damage)",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "spell": 500522,
+      "relative_to": "healed",
+      "ratio_to": "damage_main",
+      "min": 1.03,
+      "max": 1.041
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 560919
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 502994
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 573289,
+      "stacks": 6
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "main",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "label": "The third Decimate hits three enemies",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "equals": 7
+    },
+    {
+      "action": "assert",
+      "label": "Decimate keeps Essence Binder on the Reaper",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 800436,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Essence Binder weakens the main target",
+      "actor": "main",
+      "metric": "aura",
+      "spell": 800437,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Essence Binder spares the other targets",
+      "actor": "left",
+      "metric": "aura",
+      "spell": 800437,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Decimate places no Deathwind, although the Reaper knows it",
+      "actor": "reaper",
+      "metric": "dynamic_object_count",
+      "spell": 502994,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 573289,
+      "stacks": 6
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "main",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "label": "The fourth Decimate hits three enemies",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "label": "Decimate places no Deathwind, although the Reaper knows it",
+      "actor": "reaper",
+      "metric": "dynamic_object_count",
+      "spell": 502994,
+      "equals": 0
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "name": "Necromancer: Decaying Poison from several casters builds one shared 3-stack debuff (#16578)",
+  "contract": [
+    "Raise: Skeletal Rogue (500969) says its Rogues reduce the target's casting speed by 10% for 6 sec, stacking 3",
+    "times (805024: aura 216, amount -10, StackAmount 3). Each Rogue casts 805024 itself on a 40% melee roll, so two",
+    "casters stand in for two Rogues and every application is forced: a triggered cast of a spell that cannot miss",
+    "(SPELL_ATTR7_NO_ATTACK_MISS). Without SPELL_ATTR0_CU_SINGLE_AURA_STACK the second caster's poison removes the",
+    "first one's and the debuff falls back to 1 stack. Expected: 1, 2 and 3 stacks as the casters alternate, no more",
+    "than 3, and casting speed reduced by 10% per stack."
+  ],
+  "timeout_ms": 60000,
+  "location": { "map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0 },
+  "players": [
+    { "id": "first", "race": 5, "class": 23, "level": 60, "allow_regeneration": false },
+    { "id": "second", "race": 5, "class": 23, "level": 60, "allow_regeneration": false }
+  ],
+  "creatures": [
+    { "id": "enemy", "owner": "first", "entry": 36, "level": 60, "health": 1000000, "distance": 5 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI settle", "ms": 3000 },
+    {
+      "action": "assert", "label": "SETUP: the enemy is not poisoned", "actor": "enemy",
+      "metric": "aura", "spell": 805024, "equals": 0
+    },
+    { "action": "cast", "label": "First caster poisons", "actor": "first", "spell": 805024, "target": "enemy", "triggered": true },
+    {
+      "action": "assert", "label": "SETUP: one caster gives 1 stack", "actor": "enemy",
+      "metric": "aura_stacks", "spell": 805024, "equals": 1, "within_ms": 1000
+    },
+    { "action": "cast", "label": "Second caster poisons", "actor": "second", "spell": 805024, "target": "enemy", "triggered": true },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the second caster adds a stack instead of replacing the debuff",
+      "actor": "enemy", "metric": "aura_stacks", "spell": 805024, "equals": 2, "within_ms": 1000
+    },
+    { "action": "cast", "label": "First caster poisons again", "actor": "first", "spell": 805024, "target": "enemy", "triggered": true },
+    {
+      "action": "assert", "label": "DISCRIMINATING: alternating casters reach 3 stacks", "actor": "enemy",
+      "metric": "aura_stacks", "spell": 805024, "equals": 3, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: 3 stacks reduce casting speed by 30%", "actor": "enemy",
+      "metric": "aura_amount", "spell": 805024, "effect": 0, "equals": -30
+    },
+    { "action": "cast", "label": "Second caster poisons at the cap", "actor": "second", "spell": 805024, "target": "enemy", "triggered": true },
+    { "action": "wait", "ms": 300 },
+    {
+      "action": "assert", "label": "The debuff stays at 3 stacks", "actor": "enemy",
+      "metric": "aura_stacks", "spell": 805024, "equals": 3
+    }
+  ]
+}
