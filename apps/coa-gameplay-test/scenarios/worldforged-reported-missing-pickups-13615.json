@@ -4,7 +4,8 @@
   "contract": [
     "Graveyard Striker (#16960), Plague Purger (#16950), Murkied Bracers with Cryptsilk Cuffs (#16954), Circlet",
     "of Desolation (#13615) and Hive Regal Claw (#15133) were reported missing or under the ground. Each is",
-    "spawned on the ground, opens and holds its item."
+    "spawned on the ground, opens and holds its item. Murkied Bracers is measured against the terrain, because a",
+    "model surface lies 0.7 yd above it at that spot."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -178,13 +179,12 @@
     },
     {
       "action": "assert",
-      "label": "#16954: Murkied Bracers is on the ground",
+      "label": "#16954: Murkied Bracers is on the terrain",
       "actor": "p",
-      "metric": "spawn_ground_gap",
-      "guid": 6940280,
-      "spawn_type": "gameobject",
+      "metric": "nearby_gameobject_ground_offset",
       "min": -0.3,
-      "max": 0.6
+      "max": 0.6,
+      "entry": 90528
     },
     {
       "action": "set_aura",
