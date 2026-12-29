@@ -1,0 +1,307 @@
+{
+  "schema": 1,
+  "name": "Essence Binder raises maximum health and lowers the target's Attack Power",
+  "contract": [
+    "Owner design of 2026-12-27 for Essence Binder 560919 (Domination talent): Soul Strike raises the Reaper's",
+    "maximum health by 3% through 800436 and lowers the target's Attack Power by 10% through 800437, both for 12",
+    "seconds, beside the existing 15% Strength. The raised maximum health is ordinary health, so percent-of-maximum",
+    "heals count it: 500574 (SPELL_EFFECT_HEAL_PCT 10) heals 10.3% of the unbuffed maximum."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500646
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500574
+    },
+    {
+      "action": "snapshot",
+      "label": "Snapshot base health",
+      "actor": "reaper",
+      "metric": "max_health",
+      "save_as": "base_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "Snapshot enemy power",
+      "actor": "enemy",
+      "metric": "attack_power",
+      "save_as": "enemy_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "Snapshot enemy damage",
+      "actor": "enemy",
+      "metric": "weapon_damage_max",
+      "save_as": "enemy_damage"
+    },
+    {
+      "action": "attack",
+      "actor": "reaper",
+      "target": "enemy"
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 500646
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Soul Strike lands (1)",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "caster": "reaper",
+      "spell": 500646,
+      "target": "enemy",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the talent Soul Strike adds no maximum health",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the talent the enemy keeps its Attack Power",
+      "actor": "enemy",
+      "metric": "attack_power",
+      "relative_to": "enemy_power",
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 560919
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 500646
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Soul Strike lands (2)",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "caster": "reaper",
+      "spell": 500646,
+      "target": "enemy",
+      "min": 2,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Soul Strike grants the Reaper buff",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 800436,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Soul Strike applies the enemy debuff",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 800437,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The buff keeps its 15% Strength",
+      "actor": "reaper",
+      "metric": "aura_amount",
+      "spell": 800436,
+      "effect": 0,
+      "equals": 15
+    },
+    {
+      "action": "assert",
+      "label": "Maximum health rises by 3%",
+      "actor": "reaper",
+      "metric": "max_health",
+      "ratio_to": "base_health",
+      "min": 1.029,
+      "max": 1.0305
+    },
+    {
+      "action": "assert",
+      "label": "The enemy loses 10% Attack Power",
+      "actor": "enemy",
+      "metric": "attack_power",
+      "ratio_to": "enemy_power",
+      "min": 0.895,
+      "max": 0.905
+    },
+    {
+      "action": "assert",
+      "label": "The enemy hits for less",
+      "actor": "enemy",
+      "metric": "weapon_damage_max",
+      "ratio_to": "enemy_damage",
+      "min": 0.9,
+      "max": 0.99
+    },
+    {
+      "action": "assert",
+      "label": "The buff lasts 12 seconds",
+      "actor": "reaper",
+      "metric": "aura_duration_ms",
+      "spell": 800436,
+      "min": 9000,
+      "max": 12000
+    },
+    {
+      "action": "snapshot",
+      "label": "Snapshot raised health",
+      "actor": "reaper",
+      "metric": "max_health",
+      "save_as": "raised_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "Snapshot healed",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "save_as": "healed",
+      "spell": 500574
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "A 10% heal counts the raised maximum health",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "spell": 500574,
+      "relative_to": "healed",
+      "ratio_to": "base_health",
+      "min": 0.1025,
+      "max": 0.1035
+    },
+    {
+      "action": "stop_attack",
+      "actor": "reaper"
+    },
+    {
+      "action": "assert",
+      "label": "The buff expires",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 800436,
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "Maximum health returns to normal",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The enemy regains its Attack Power",
+      "actor": "enemy",
+      "metric": "attack_power",
+      "relative_to": "enemy_power",
+      "equals": 0,
+      "within_ms": 2000
+    }
+  ]
+}

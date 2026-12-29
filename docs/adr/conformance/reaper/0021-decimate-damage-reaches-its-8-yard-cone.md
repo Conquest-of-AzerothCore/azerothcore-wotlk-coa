@@ -1,6 +1,7 @@
 # 0021. Decimate damage reaches its 8 yard cone
 
-- Status: accepted (owner ruling Q-r9-1 radius_8, 2026-11-30)
+- Status: superseded by the owner design of 2026-12-27 (Decimate replaces Soul Strike and strikes a full 8 yd circle);
+  accepted before (owner ruling Q-r9-1 radius_8, 2026-11-30)
 - Date: 2026-11-30
 
 ## Context
@@ -36,6 +37,7 @@ for `500523` when the DBC still has the shape above (121 then 31, both cone 54, 
 - Both effects now have the same targets and radius, so `Spell::SelectEffectImplicitTargets` selects one target list
   for both: the 10-target cap picks the same enemies for the damage and the per-hit Runic Power and Soul Fragment
   resource contract.
-- Regressions: `scenarios/reaper-decimate-cone-reach-8-yards.json` (struck at 3, 6.5 and 6 yd +-21 degrees; spared at
+- Regressions: `scenarios/reaper-decimate-cone-reach-8-yards.json` (replaced by
+  `reaper-decimate-full-circle-8-yards.json`; struck at 3, 6.5 and 6 yd +-21 degrees; spared at
   6 yd +-33 degrees and at 13 yd) and `scenarios/reaper-decimate-ten-target-cap.json` (12 dummies from 3 to 9 yd: 10
   struck).

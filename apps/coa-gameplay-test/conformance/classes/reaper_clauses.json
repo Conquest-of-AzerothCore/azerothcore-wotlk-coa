@@ -42,7 +42,17 @@
     "clause": "Level 10 Passive",
     "labels": [],
     "kind": "no_claim",
-    "reason": "A level-availability label line, not a gameplay claim."
+    "reason": "A level-availability label line, not a gameplay claim.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261228_03_reaper_tormentor_extra_soul_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 92147,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 92147,
@@ -56,7 +66,34 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-03"
+    "source_prove": "prove-03",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261228_03_reaper_tormentor_extra_soul_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 92147,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 92147,
+    "clause": "Using Tormented Souls with 3 Reaped Souls provides an additional charge.",
+    "labels": [],
+    "kind": "claim",
+    "note": "Not proven through the class file yet; gameplay scenario reaper-tormentor-extra-tormented-soul measures it.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261228_03_reaper_tormentor_extra_soul_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 92147,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 300553,
@@ -841,31 +878,74 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-40"
+    "source_prove": "prove-40",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261228_02_reaper_reliquary_melee_hits_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 500631,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 500631,
-    "clause": "Soul Bolts launch forward over 5 seconds,",
-    "labels": [
-      "500631 behaviour_metric_delta bolts_by_5s",
-      "500631 behaviour_metric_delta bolts_by_7s"
-    ],
+    "clause": "For 6 sec, each melee ability you use launches one Soul Bolt at the enemy struck and all enemies in front of you within 15 yards, up to once every 0.5 sec,",
+    "labels": [],
     "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-40"
+    "note": "Not proven through the class file yet; gameplay scenario reaper-reliquary-melee-hits-launch-bolts measures it.",
+    "dbc_clause": "Soul Bolts launch forward over 5 seconds,",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261228_02_reaper_reliquary_melee_hits_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 500631,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 500631,
-    "clause": "each dealing ${$500627m1*$<scalingbp>+$AP*.4} Shadowfrost Damage to enemies in a line.",
+    "clause": "dealing ${$500627m1*$<scalingbp>+$AP*.4} Shadowfrost Damage.",
     "labels": [
       "500631 effect_value 500627e0 #0",
       "500631 behaviour_hit_ratio soul_bolt_ap"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-40"
+    "dbc_clause": "each dealing ${$500627m1*$<scalingbp>+$AP*.4} Shadowfrost Damage to enemies in a line.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261228_02_reaper_reliquary_melee_hits_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 500631,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500631,
+    "clause": "Unused Soul Bolts launch on their own before the time ends.",
+    "labels": [
+      "500631 behaviour_metric_delta bolts_held",
+      "500631 behaviour_metric_delta bolts_unused"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261228_02_reaper_reliquary_melee_hits_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 500631,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 500631,
@@ -877,7 +957,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-40"
+    "source_prove": "prove-40",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261228_02_reaper_reliquary_melee_hits_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 500631,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 504537,
@@ -1615,11 +1705,28 @@
     "dbc_clause": "Soul Strike now steals some of the target's health and Strength for $800436d, granting it to you at increased value.",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261201_30_reaper_client_texts.sql",
-      "commit": "ce1c40676b",
+      "file": "z_rev_20261227_11_reaper_essence_binder_tooltip.sql",
+      "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 560919,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 560919,
+    "clause": "For the same duration, your maximum health is increased by 3% and the target's Attack Power is reduced by 10%.",
+    "labels": [],
+    "kind": "claim",
+    "note": "Not proven through the class file yet; gameplay scenario reaper-essence-binder-health-attack-power measures it.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261227_11_reaper_essence_binder_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
       "spell": 560919,
       "dbc_differs": "Description differs from Spell.dbc"
     }
@@ -2579,7 +2686,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02"
+    "source_prove": "prove-02",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261228_01_reaper_bolstered_form_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 680337,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 680337,
@@ -2591,21 +2708,54 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02"
+    "source_prove": "prove-02",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261228_01_reaper_bolstered_form_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 680337,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 680337,
-    "clause": "increasing your Armor and your parry chance by $s3%.",
+    "clause": "reducing all damage taken by 25%",
     "labels": [
-      "680337 effect_value e2 #2",
-      "680337 aura_amount e2 #2",
-      "680337 behaviour_metric_delta armor",
+      "680337 behaviour_metric_delta damage_taken"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261228_01_reaper_bolstered_form_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 680337,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 680337,
+    "clause": "and increasing your parry chance by 25%.",
+    "labels": [
       "680337 behaviour_metric_delta parry"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02"
+    "dbc_clause": "increasing your Armor and your parry chance by $s3%.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261228_01_reaper_bolstered_form_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 680337,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 680995,
@@ -2651,41 +2801,96 @@
     "clause": "Level 50 Passive",
     "labels": [],
     "kind": "no_claim",
-    "reason": "A level-availability label line, not a gameplay claim."
+    "reason": "A level-availability label line, not a gameplay claim.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261227_12_reaper_decimation_soul_strike_tooltips.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 704193,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 704193,
-    "clause": "Every 6th cast of Reap transforms your next Reap into Decimate for 15 sec.",
+    "clause": "Every 6th cast of Soul Strike transforms your next Soul Strike into Decimate for 15 sec.",
     "labels": [
-      "704193 behaviour_metric_delta sixth_reap",
-      "704193 behaviour_metric_delta fifth_reap_control",
+      "704193 behaviour_metric_delta sixth_soul_strike",
+      "704193 behaviour_metric_delta fifth_soul_strike_control",
       "704193 behaviour_metric_delta counter_stacks",
       "704193 behaviour_metric_delta window_held",
       "704193 behaviour_metric_delta window_gone"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-21"
+    "dbc_clause": "Every 6th cast of Reap transforms your next Reap into Decimate for 15 sec.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261227_12_reaper_decimation_soul_strike_tooltips.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 704193,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 704193,
-    "clause": "Smash the ground infront of you, dealing $s2% Weapon Damage plus ${$m1+0} Physical damage in an $a1 yd frontal cone to $i enemies.",
+    "clause": "Generates 1 Reaped Soul",
+    "labels": [],
+    "kind": "claim",
+    "note": "Not proven through the class file yet; gameplay scenario reaper-decimate-soul-strike-damage-heal measures it.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261227_12_reaper_decimation_soul_strike_tooltips.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 704193,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 704193,
+    "clause": "Unleash your scythe in a full circle, striking up to $i enemies within $a1 yds for the full damage of Soul Strike as Shadow damage.",
     "labels": [
-      "704193 effect_value 500523e1 #0",
-      "704193 effect_value 500523e0 #1",
-      "704193 effect_radius 500523e0 #2",
-      "704193 effect_value #3",
       "500523 behaviour_hit_ratio ap",
-      "500523 behaviour_metric_delta decimate_rp_three",
-      "500523 behaviour_metric_delta cone_angle",
-      "500523 behaviour_metric_delta cone_cap",
-      "500523 behaviour_metric_delta cone_reach"
+      "500523 behaviour_metric_delta circle_angle",
+      "500523 behaviour_metric_delta circle_cap",
+      "500523 behaviour_metric_delta circle_reach"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-50"
+    "dbc_clause": "Smash the ground infront of you, dealing $s2% Weapon Damage plus ${$m1+0} Physical damage in an $a1 yd frontal cone to $i enemies.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261227_12_reaper_decimation_soul_strike_tooltips.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 704193,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 704193,
+    "clause": "Heals you for the same amount as a Soul Strike, and an additional 10% of your Soul Strike's heal for each enemy hit.",
+    "labels": [],
+    "kind": "claim",
+    "note": "Not proven through the class file yet; gameplay scenario reaper-decimate-soul-strike-damage-heal measures it.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261227_12_reaper_decimation_soul_strike_tooltips.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 704193,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 704193,
@@ -2697,7 +2902,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-50"
+    "source_prove": "prove-50",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261227_12_reaper_decimation_soul_strike_tooltips.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 704193,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 704193,
@@ -2710,7 +2925,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-50"
+    "source_prove": "prove-50",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261227_12_reaper_decimation_soul_strike_tooltips.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 704193,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 704356,
@@ -2724,7 +2949,34 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-03"
+    "source_prove": "prove-03",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261229_02_reaper_soultaker_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-29 for the Domination Reaper.",
+      "spell": 704356,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 704356,
+    "clause": "Reap now causes enemy attacks to miss you by 1% for 8 seconds, stacking up to 9 times.",
+    "labels": [],
+    "kind": "claim",
+    "note": "Not proven through the class file yet; gameplay scenarios reaper-soultaker-reap-stacks and reaper-soultaker-attacks-miss measure it.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261229_02_reaper_soultaker_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-29 for the Domination Reaper.",
+      "spell": 704356,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 704357,
@@ -3279,7 +3531,17 @@
     "clause": "Level 40 Passive",
     "labels": [],
     "kind": "no_claim",
-    "reason": "A level-availability label line, not a gameplay claim."
+    "reason": "A level-availability label line, not a gameplay claim.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261227_10_reaper_armor_of_living_souls_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 706784,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 706784,
@@ -3290,7 +3552,51 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-07"
+    "source_prove": "prove-07",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261227_10_reaper_armor_of_living_souls_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 706784,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 706784,
+    "clause": "25% of the overhealing from your own Reaper abilities and your Spectral Warden is added to your maximum health for 25 sec. Each gain has its own duration.",
+    "labels": [],
+    "kind": "claim",
+    "note": "Not proven through the class file yet; gameplay scenario reaper-armor-of-living-souls measures it.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261227_10_reaper_armor_of_living_souls_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 706784,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 706784,
+    "clause": "This bonus health cannot exceed your Armor penetration percentage of your maximum health, and does not increase healing based on maximum or missing health.",
+    "labels": [],
+    "kind": "claim",
+    "note": "Not proven through the class file yet; gameplay scenario reaper-armor-of-living-souls-missing-health-at-80-arpen measures it.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261227_10_reaper_armor_of_living_souls_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 706784,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 706785,
@@ -3764,13 +4070,10 @@
     "clause": "Create a cloud of mist at the target location for $d.",
     "labels": [
       "502994 behaviour_cast_applies_aura cloud",
-      "502994 behaviour_expiry cloud",
-      "502994 aura_duration_ms #0"
+      "502994 behaviour_expiry cloud"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-15"
+    "note": "The server sets 12 seconds (owner design of 2026-12-29); the value label aura_duration_ms #0 still reads the 10 seconds of Spell.dbc. Gameplay scenario reaper-deathwind-lasts-12-seconds measures it."
   },
   {
     "spell": 502994,
@@ -4063,10 +4366,7 @@
       "801335 behaviour_metric_delta deathwind_duration",
       "801335 behaviour_metric_delta deathwind_duration_ends"
     ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-07"
+    "kind": "claim"
   },
   {
     "spell": 801335,
@@ -4696,15 +4996,40 @@
   },
   {
     "spell": 804671,
-    "clause": "Increases your Strength and Armor penetration by $s1%.",
+    "clause": "Increases your total Strength by $s1%",
     "labels": [
       "804671 behaviour_metric_delta strength",
       "804671 effect_value e0 #0"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02"
+    "dbc_clause": "Increases your Strength and Armor penetration by $s1%.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261228_05_reaper_spectre_strength_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 804671,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 804671,
+    "clause": "and your total Armor penetration by $s2% of its value.",
+    "labels": [],
+    "kind": "claim",
+    "note": "Not proven through the class file yet; gameplay scenario reaper-spectre-strength-stats measures it.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261228_05_reaper_spectre_strength_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 804671,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 805181,
@@ -5716,15 +6041,40 @@
   },
   {
     "spell": 807886,
-    "clause": "Increases your Strength and Armor penetration by $s1%.",
+    "clause": "Increases your total Strength by $s1%",
     "labels": [
       "807886 behaviour_metric_delta strength",
       "807886 effect_value e0 #0"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02"
+    "dbc_clause": "Increases your Strength and Armor penetration by $s1%.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261228_05_reaper_spectre_strength_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 807886,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 807886,
+    "clause": "and your total Armor penetration by $s2% of its value.",
+    "labels": [],
+    "kind": "claim",
+    "note": "Not proven through the class file yet; gameplay scenario reaper-spectre-strength-stats measures it.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261228_05_reaper_spectre_strength_tooltip.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "spell": 807886,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 807888,

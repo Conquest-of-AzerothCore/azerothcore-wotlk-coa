@@ -1,7 +1,12 @@
 {
   "schema": 1,
-  "name": "Decimate strikes its whole 8 yd, 54-degree frontal cone",
-  "contract": "Decimate 500523: 'Smash the ground infront of you, dealing $s2% Weapon Damage plus ${$m1+0} Physical damage in an $a1 yd frontal cone to $i enemies.' Effect[0] 121 NORMALIZED_WEAPON_DMG EffectRadiusIndex 14 (8 yd, $a1), Effect[1] 31 WEAPON_PERCENT_DAMAGE EffectRadiusIndex 0, both TargetA 54 TARGET_UNIT_CONE_ENEMY_54, MaxAffectedTargets 10. Spell::EffectWeaponDmg deals the damage at the last weapon effect only, so before owner ruling Q-r9-1 the damage reached only Effect[1]'s radius-0 cone (leeway 2.66 + combat reach 1.275 = 3.935 yd). The Reaper contract gives Effect[1] the radius of Effect[0], so the reach is 8 + 2.66 + 1.275 = 11.935 yd from the caster with a 27-degree half angle. The caster faces +x; the dummies are placed by planar offsets and their distance is checked first. Expected: the primary at 3 yd, the dummy at 6.5 yd and the two at 6 yd +-21 degrees struck once; the two at 6 yd +-33 degrees and the one at 13 yd not struck. The Decimation counter 573289 is set at 6 stacks (Decimate's enabling state). Reaper ADR 0021.",
+  "name": "Decimate strikes a full 8 yd circle",
+  "contract": [
+    "Owner design of 2026-12-27: Decimate 500523 strikes every enemy within 8 yards around the Reaper instead of the",
+    "frontal cone of Reaper ADR 0021. The Reaper contract moves both weapon effects to TARGET_UNIT_SRC_AREA_ENEMY with",
+    "EffectRadiusIndex 14 (8 yd). The caster faces +x; the dummies ahead, 6 yd off at +-21 and +-33 degrees and 6 yd",
+    "behind are struck once, the dummy at 13 yd is spared."
+  ],
   "timeout_ms": 90000,
   "players": [
     {
@@ -87,6 +92,17 @@
       "level": 60,
       "health": 50000000,
       "dx": 13.0,
+      "dy": 0.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "behind",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": -6.0,
       "dy": 0.0,
       "stationary": true,
       "min_level_armor": true
@@ -265,7 +281,7 @@
     },
     {
       "action": "assert",
-      "label": "a dummy 6.5 yd ahead, past the old 3.9 yd reach, is struck",
+      "label": "a dummy 6.5 yd ahead is struck",
       "actor": "caster",
       "metric": "spell_damage_count",
       "spell": 500523,
@@ -274,7 +290,7 @@
     },
     {
       "action": "assert",
-      "label": "a dummy 6 yd away at +21 degrees (inside the 27-degree half angle) is struck",
+      "label": "a dummy 6 yd away at +21 degrees is struck",
       "actor": "caster",
       "metric": "spell_damage_count",
       "spell": 500523,
@@ -292,30 +308,39 @@
     },
     {
       "action": "assert",
-      "label": "a dummy 6 yd away at +33 degrees (outside the cone) is spared",
+      "label": "a dummy 6 yd away outside the old cone is struck",
       "actor": "caster",
       "metric": "spell_damage_count",
       "spell": 500523,
       "target": "edge_out_left",
-      "equals": 0
+      "equals": 1
     },
     {
       "action": "assert",
-      "label": "a dummy 6 yd away at -33 degrees is spared",
+      "label": "a dummy 6 yd away outside the old cone is struck",
       "actor": "caster",
       "metric": "spell_damage_count",
       "spell": 500523,
       "target": "edge_out_right",
-      "equals": 0
+      "equals": 1
     },
     {
       "action": "assert",
-      "label": "a dummy 13 yd ahead, past 8 yd + leeway 2.66 + combat reach 1.275, is spared",
+      "label": "a dummy 13 yd ahead is spared",
       "actor": "caster",
       "metric": "spell_damage_count",
       "spell": 500523,
       "target": "beyond",
       "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "a dummy 6 yd behind the Reaper is struck",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500523,
+      "target": "behind",
+      "equals": 1
     }
   ]
 }

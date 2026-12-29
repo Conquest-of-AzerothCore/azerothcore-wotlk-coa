@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionArmorPenetration.h"
 #include "Creature.h"
 #include "CreatureAI.h"
 #include "DBCStores.h"
@@ -15,6 +16,7 @@
 #include <array>
 #include <list>
 #include <memory>
+#include <utility>
 
 namespace
 {
@@ -49,8 +51,53 @@ constexpr uint32 SPELL_SOULBENDER_ENERGIZE = 355463;
 constexpr uint32 SPELL_DECIMATE = 500523;
 constexpr uint32 SPELL_WRAITHBLADE = 805258;
 constexpr uint32 SPELL_GHOST_FORM = 561083;
+constexpr uint32 SPELL_ESSENCE_BINDER_BUFF = 800436;
+constexpr uint32 SPELL_ESSENCE_BINDER_DEBUFF = 800437;
+constexpr int32 EssenceBinderMaxHealthPercent = 3;
+constexpr int32 EssenceBinderAttackPowerPercent = -10;
+constexpr uint32 SPELL_TORMENTED_SOULS_BUFF = 500481;
+constexpr std::array<uint32, 2> SpectreStrengthRanks = {804671, 807886};
+constexpr uint32 SPELL_BOLSTERED_FORM = 680337;
+constexpr int32 BolsteredFormDamageTakenPercent = -25;
+constexpr int32 BolsteredFormParryPercent = 25;
+constexpr uint32 BolsteredFormCooldownMs = 90000;
 constexpr std::array<uint32, 3> BattlegroundFlagAuras = {23333, 23335, 34976};
 constexpr std::array<uint32, 4> GhastlyScreechRanks = {806146, 807719, 807720, 807721};
+
+void SetPercentAura(SpellEffectInfo& effect, AuraType aura, int32 percent)
+{
+    effect.ApplyAuraName = aura;
+    effect.BasePoints = percent - 1;
+    effect.DieSides = 1;
+    effect.RealPointsPerLevel = 0.0f;
+    effect.MiscValue = 0;
+}
+
+bool IsSpectreStrength(uint32 spellId)
+{
+    return std::ranges::find(SpectreStrengthRanks, spellId) != SpectreStrengthRanks.end();
+}
+
+class reaper_spectre_strength_rating : public UnitScript
+{
+public:
+    reaper_spectre_strength_rating() : UnitScript("reaper_spectre_strength_rating", true,
+        {UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE}) { }
+
+    void OnAuraApply(Unit* unit, Aura* aura) override { Update(unit, aura); }
+
+    void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode) override
+    {
+        Update(unit, application ? application->GetBase() : nullptr);
+    }
+
+private:
+    static void Update(Unit* unit, Aura const* aura)
+    {
+        if (Player* player = unit && aura && IsSpectreStrength(aura->GetId()) ? unit->ToPlayer() : nullptr)
+            player->UpdateRating(CR_ARMOR_PENETRATION);
+    }
+};
 
 class reaper_spell_contracts : public GlobalScript
 {
@@ -72,6 +119,34 @@ public:
 
         if (sSpellMgr->GetFirstSpellInChain(info->Id) == SPELL_WRAITHBLADE)
             info->AscensionIgnoreAbsorbAndResistance = true;
+
+        if (info->Id == SPELL_ESSENCE_BINDER_BUFF &&
+            info->Effects[EFFECT_1].ApplyAuraName == SPELL_AURA_MOD_INCREASE_HEALTH)
+            SetPercentAura(info->Effects[EFFECT_1], SPELL_AURA_MOD_INCREASE_HEALTH_PERCENT,
+                EssenceBinderMaxHealthPercent);
+        if (info->Id == SPELL_ESSENCE_BINDER_DEBUFF &&
+            info->Effects[EFFECT_0].ApplyAuraName == SPELL_AURA_MOD_STAT)
+            SetPercentAura(info->Effects[EFFECT_0], SPELL_AURA_MOD_ATTACK_POWER_PCT, EssenceBinderAttackPowerPercent);
+        if (info->Id == SPELL_BOLSTERED_FORM &&
+            info->Effects[EFFECT_0].ApplyAuraName == SPELL_AURA_MOD_RESISTANCE_PCT &&
+            info->Effects[EFFECT_2].ApplyAuraName == SPELL_AURA_MOD_PARRY_PERCENT)
+        {
+            SetPercentAura(info->Effects[EFFECT_0], SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN,
+                BolsteredFormDamageTakenPercent);
+            info->Effects[EFFECT_0].MiscValue = SPELL_SCHOOL_MASK_ALL;
+            SetPercentAura(info->Effects[EFFECT_2], SPELL_AURA_MOD_PARRY_PERCENT, BolsteredFormParryPercent);
+            info->RecoveryTime = BolsteredFormCooldownMs;
+        }
+
+        if (IsSpectreStrength(info->Id) &&
+            info->Effects[EFFECT_1].ApplyAuraName == SPELL_AURA_MOD_ARMOR_PENETRATION_PCT)
+            info->Effects[EFFECT_1].MiscValueB = AscensionArmorPenetration::PercentOfRating;
+
+        if (info->Id == SPELL_TORMENTED_SOULS_BUFF)
+        {
+            info->ProcCharges = 1;
+            info->AttributesEx7 |= SPELL_ATTR7_DISPEL_REMOVES_CHARGES;
+        }
 
         if (info->Id == SPELL_SOULBENDER &&
             info->Effects[EFFECT_0].ApplyAuraName == SPELL_AURA_PROC_TRIGGER_SPELL &&
@@ -167,7 +242,18 @@ public:
             info->Effects[EFFECT_0].TargetA.GetTarget() == TARGET_UNIT_CONE_ENEMY_54 &&
             info->Effects[EFFECT_1].TargetA.GetTarget() == TARGET_UNIT_CONE_ENEMY_54 &&
             info->Effects[EFFECT_0].RadiusEntry && !info->Effects[EFFECT_1].RadiusEntry)
+        {
+            std::swap(info->Effects[EFFECT_0].Effect, info->Effects[EFFECT_1].Effect);
+            std::swap(info->Effects[EFFECT_0].BasePoints, info->Effects[EFFECT_1].BasePoints);
+            info->SchoolMask = SPELL_SCHOOL_MASK_SHADOW;
+            info->SpellFamilyFlags = flag96(0, 2048, 0);
             info->Effects[EFFECT_1].RadiusEntry = info->Effects[EFFECT_0].RadiusEntry;
+            for (uint8 index : { EFFECT_0, EFFECT_1 })
+            {
+                info->Effects[index].TargetA = SpellImplicitTargetInfo(TARGET_SRC_CASTER);
+                info->Effects[index].TargetB = SpellImplicitTargetInfo(TARGET_UNIT_SRC_AREA_ENEMY);
+            }
+        }
 
         if (std::find(ReliquaryProjectiles.begin(), ReliquaryProjectiles.end(), info->Id) !=
                 ReliquaryProjectiles.end() &&
@@ -402,6 +488,7 @@ class aura_ascension_reaper_sinister_litany : public AuraScript
 void AddSC_AscensionReaperSpellContracts()
 {
     new reaper_spell_contracts();
+    new reaper_spectre_strength_rating();
     RegisterSpellScript(aura_ascension_reaper_sinister_litany);
     RegisterSpellScript(aura_ascension_reaper_harvesting_grounds);
     new npc_ascension_reaper_harvesting_grounds();

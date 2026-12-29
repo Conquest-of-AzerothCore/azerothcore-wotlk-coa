@@ -130,7 +130,7 @@
     {
       "action": "assert",
       "actor": "reaper",
-      "metric": "aura_stacks",
+      "metric": "aura_charges",
       "spell": 500481,
       "equals": 6,
       "within_ms": 1000

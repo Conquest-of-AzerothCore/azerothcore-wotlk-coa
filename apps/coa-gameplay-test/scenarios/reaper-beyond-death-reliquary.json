@@ -3,7 +3,7 @@
   "name": "Reaper Beyond Death Reliquary chance (#1797)",
   "contract": [
     "Beyond Death gives each Reliquary Soul Bolt damage event an independent 8% chance to launch one additional Soul Bolt.",
-    "Thirty Reliquary casts create thirty first-bolt helper casts and ninety ordinary hits; one to eighteen extra helper casts and hits is consistent with the 8% chance.",
+    "Thirty Reliquary casts give ninety ordinary hits without the helper 500618; one to eighteen helper casts and extra hits is consistent with the 8% chance.",
     "The aura-attributed cast counter includes both the extra helper and its damage child for each proc."
   ],
   "players": [
@@ -70,7 +70,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -97,7 +97,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -124,7 +124,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -151,7 +151,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -178,7 +178,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -205,7 +205,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -232,7 +232,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -259,7 +259,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -286,7 +286,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -313,7 +313,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -340,7 +340,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -367,7 +367,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -394,7 +394,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -421,7 +421,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -448,7 +448,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -475,7 +475,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -502,7 +502,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -529,7 +529,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -556,7 +556,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -583,7 +583,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -610,7 +610,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -637,7 +637,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -664,7 +664,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -691,7 +691,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -718,7 +718,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -745,7 +745,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -772,7 +772,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -799,7 +799,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -826,7 +826,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "reset_cooldown",
@@ -853,7 +853,7 @@
     },
     {
       "action": "wait",
-      "ms": 6100
+      "ms": 7100
     },
     {
       "action": "assert",
@@ -870,8 +870,8 @@
       "actor": "reaper",
       "metric": "spell_cast_count",
       "spell": 500618,
-      "min": 31,
-      "max": 48
+      "min": 1,
+      "max": 18
     },
     {
       "action": "assert",
@@ -893,11 +893,11 @@
     },
     {
       "action": "snapshot",
-      "label": "First Soul Bolt helper casts",
+      "label": "Extra Soul Bolt helper casts",
       "actor": "reaper",
       "metric": "spell_cast_count",
       "spell": 500618,
-      "save_as": "first_bolt_casts"
+      "save_as": "extra_bolt_casts"
     },
     {
       "action": "snapshot",

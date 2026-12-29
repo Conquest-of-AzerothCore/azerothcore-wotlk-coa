@@ -486,6 +486,7 @@ void AddSC_AscensionChronomancerSecondary();
 void AddSC_AscensionVenomancerSerpentFang();
 void AddSC_AscensionVenomancerWasp();
 void AddSC_AscensionSunClericBattleCleric();
+void AddSC_AscensionReaperDarkSoul();
 void AddSC_AscensionReaperTalents();
 void AddSC_AscensionReaperSecondary();
 void AddSC_AscensionReaperReliquary();
@@ -819,6 +820,7 @@ void AddCoAScripts()
     AddSC_AscensionVenomancerSerpentFang();
     AddSC_AscensionVenomancerWasp();
     AddSC_AscensionSunClericBattleCleric();
+    AddSC_AscensionReaperDarkSoul();
     AddSC_AscensionReaperTalents();
     AddSC_AscensionReaperSecondary();
     AddSC_AscensionReaperReliquary();

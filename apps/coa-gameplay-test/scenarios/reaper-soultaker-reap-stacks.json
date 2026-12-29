@@ -1,0 +1,433 @@
+{
+  "schema": 1,
+  "name": "Soultaker: each Reap hit stacks a 1% miss chance buff",
+  "contract": [
+    "Owner design of 2026-12-29 for Soultaker 704356: each damaging Reap (500357 and its ranks) stacks buff 707135 on",
+    "the Reaper: 1% less chance to be hit by melee and ranged attacks per stack, 9 stacks, 8 seconds, refreshed by",
+    "each Reap. The Dreadwake half of the talent (helper 582751) is unchanged and does not run on Reap."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 573303
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500357
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 503531
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Reap without the talent gives no buff",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707135,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 704356
+    },
+    {
+      "action": "assert",
+      "label": "Soultaker is active",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 704356,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "One Reap gives the buff",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The buff lasts 8 seconds",
+      "actor": "reaper",
+      "metric": "aura_duration_ms",
+      "spell": 707135,
+      "min": 7000,
+      "max": 8000
+    },
+    {
+      "action": "assert",
+      "label": "The buff is a positive aura",
+      "actor": "reaper",
+      "metric": "aura_positive",
+      "spell": 707135,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "1% less chance to be hit in melee",
+      "actor": "reaper",
+      "metric": "aura_amount",
+      "spell": 707135,
+      "effect": 0,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "1% less chance to be hit by ranged attacks",
+      "actor": "reaper",
+      "metric": "aura_amount",
+      "spell": 707135,
+      "effect": 1,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Reap does not touch the Tormented Souls cooldown",
+      "actor": "reaper",
+      "metric": "spell_cast_count",
+      "spell": 582751,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500357,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Rank 1 Reap adds a stack too",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 2,
+      "within_ms": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "Stacks after 8 Reaps",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 8
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "Stacks after 9 Reaps",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 9
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "Stacks after 11 Reaps",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 9
+    },
+    {
+      "action": "assert",
+      "label": "Nine stacks: 9% less chance to be hit in melee",
+      "actor": "reaper",
+      "metric": "aura_amount",
+      "spell": 707135,
+      "effect": 0,
+      "equals": -9
+    },
+    {
+      "action": "assert",
+      "label": "Nine stacks: 9% less chance to be hit by ranged attacks",
+      "actor": "reaper",
+      "metric": "aura_amount",
+      "spell": 707135,
+      "effect": 1,
+      "equals": -9
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Four seconds later the buff is running out",
+      "actor": "reaper",
+      "metric": "aura_duration_ms",
+      "spell": 707135,
+      "max": 4000
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "A Reap at nine stacks refreshes the 8 seconds",
+      "actor": "reaper",
+      "metric": "aura_duration_ms",
+      "spell": 707135,
+      "min": 7000,
+      "max": 8000,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Still nine stacks",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 9
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 503531,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Dreadwake still casts the cooldown helper",
+      "actor": "reaper",
+      "metric": "spell_cast_count",
+      "spell": 582751,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Dreadwake gives no buff",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707135,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Reap gives the buff again",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "Still up after 7 seconds",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707135,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Gone after 8.5 seconds",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707135,
+      "equals": 0
+    }
+  ]
+}
