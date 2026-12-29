@@ -14,7 +14,7 @@
     {"id": "hero", "race": 4, "class": 1, "level": 60}
   ],
   "creatures": [
-    {"id": "machine", "owner": "hero", "entry": 6669, "distance": 3, "level": 20}
+    {"id": "machine", "owner": "hero", "entry": 6669, "distance": 3, "level": 20, "faction": 35}
   ],
   "steps": [
     {"action": "wait", "label": "Let the area load", "ms": 3000},
