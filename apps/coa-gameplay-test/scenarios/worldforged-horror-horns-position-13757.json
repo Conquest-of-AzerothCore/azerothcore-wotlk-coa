@@ -1,7 +1,11 @@
 {
   "schema": 1,
   "name": "Worldforged Owlbeast Corpse (Horror Horns) stands at its corrected spot (#13757)",
-  "contract": "#13757 reported the Owlbeast Corpse (Horror Horns) pickup (gameobject entry 518572, guid 6941842) in Moon Horror Den, Winterspring out of place. 2026_09_23_05 moved it 23.4 yd from the realm-dump spot inside the den onto the rock over the den mouth. rev_20261213_41 sets it to (7117.63, -4666.49, 640.851) from the first-pass row 6900710. Expected: the pickup stands there and opens with loot.",
+  "contract": [
+    "#13757 reported the Owlbeast Corpse (Horror Horns) pickup (gameobject entry 518572, guid 6941842) in Moon",
+    "Horror Den, Winterspring out of place: 23.4 yd away, on the rock over the den mouth. rev_20261213_41 moved",
+    "it into the den and #16973 lowered it to the floor. Expected: the pickup stands there and opens with loot."
+  ],
   "timeout_ms": 60000,
   "location": {
     "map": 1,
@@ -41,9 +45,9 @@
       "label": "DISCRIMINATING: the pickup stands at its corrected spot instead of 23.41 yd away",
       "actor": "p",
       "metric": "spawn_distance",
-      "x": 7117.63,
-      "y": -4666.49,
-      "z": 640.851,
+      "x": 7117.6299,
+      "y": -4666.4902,
+      "z": 639.7187,
       "max": 0.3,
       "guid": 6941842,
       "spawn_type": "gameobject"
