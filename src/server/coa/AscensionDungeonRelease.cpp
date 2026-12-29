@@ -11,6 +11,7 @@
 #include "InstanceScript.h"
 #include "LFGMgr.h"
 #include "Map.h"
+#include "MapMgr.h"
 #include "ObjectMgr.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -63,6 +64,16 @@ std::unordered_map<uint32, std::vector<ReleaseCheckpoint>> g_checkpoints;
 std::mutex g_worldBossCheckpointsLock;
 std::unordered_map<uint32, Position> g_worldBossCheckpoints;
 
+struct WorldBossShrine
+{
+    WorldLocation location;
+    uint32 zoneId = 0;
+    uint32 areaId = 0;
+};
+
+std::mutex g_worldBossShrinesLock;
+std::unordered_map<uint32, WorldBossShrine> g_worldBossShrines;
+
 std::mutex g_checkpointRequestsLock;
 std::unordered_set<uint32> g_checkpointRequests;
 std::atomic<uint32> g_checkpointRequestCount{0};
@@ -108,6 +119,19 @@ std::optional<LastCheckpoint> LastCheckpointOf(Map* map)
     if (active && active->position)
         return LastCheckpoint{ *active->position, true };
     return std::nullopt;
+}
+
+GraveyardStruct const* GraveyardNearShrine(Player const* player, TeamId teamId)
+{
+    std::lock_guard<std::mutex> guard(g_worldBossShrinesLock);
+    auto itr = g_worldBossShrines.find(player->GetMapId());
+    if (itr == g_worldBossShrines.end())
+        return nullptr;
+
+    WorldBossShrine const& shrine = itr->second;
+    WorldLocation const& at = shrine.location;
+    return sGraveyard->GetClosestGraveyard(at.GetMapId(), at.GetPositionX(), at.GetPositionY(), at.GetPositionZ(),
+        teamId, shrine.areaId, shrine.zoneId, player->getClass() == CLASS_DEATH_KNIGHT);
 }
 
 void SendCheckpointsEnabled(Player* player, bool enabled)
@@ -380,6 +404,39 @@ public:
         g_runStarts.erase(map->GetInstanceId());
     }
 };
+
+class ascension_world_boss_shrine_zones : public WorldScript
+{
+public:
+    ascension_world_boss_shrine_zones() : WorldScript("ascension_world_boss_shrine_zones", { WORLDHOOK_ON_STARTUP }) { }
+
+    void OnStartup() override
+    {
+        std::lock_guard<std::mutex> guard(g_worldBossShrinesLock);
+        for (auto& [mapId, shrine] : g_worldBossShrines)
+        {
+            WorldLocation const& at = shrine.location;
+            sMapMgr->GetZoneAndAreaId(PHASEMASK_NORMAL, shrine.zoneId, shrine.areaId, at.GetMapId(), at.GetPositionX(),
+                at.GetPositionY(), at.GetPositionZ());
+        }
+    }
+};
+
+class ascension_world_boss_without_group : public PlayerScript
+{
+public:
+    ascension_world_boss_without_group()
+        : PlayerScript("ascension_world_boss_without_group", { PLAYERHOOK_ON_BEFORE_CHOOSE_GRAVEYARD }) { }
+
+    void OnPlayerBeforeChooseGraveyard(Player* player, TeamId teamId, bool, uint32& graveyardOverride) override
+    {
+        if (player->m_InstanceValid)
+            return;
+
+        if (GraveyardStruct const* graveyard = GraveyardNearShrine(player, teamId))
+            graveyardOverride = graveyard->ID;
+    }
+};
 }
 
 void CoASetDungeonReleaseStart(Map* map, Position const& start)
@@ -398,6 +455,12 @@ void CoAAddWorldBossCheckpoint(uint32 mapId, Position const& position)
 {
     std::lock_guard<std::mutex> guard(g_worldBossCheckpointsLock);
     g_worldBossCheckpoints[mapId] = position;
+}
+
+void CoAAddWorldBossShrine(uint32 mapId, uint32 worldMapId, Position const& shrine)
+{
+    std::lock_guard<std::mutex> guard(g_worldBossShrinesLock);
+    g_worldBossShrines[mapId].location = WorldLocation(worldMapId, shrine);
 }
 
 bool CoAIsWorldBossMap(uint32 mapId)
@@ -426,6 +489,8 @@ void AddSC_AscensionDungeonRelease()
 {
     new ascension_dungeon_release_player();
     new ascension_dungeon_release_map();
+    new ascension_world_boss_shrine_zones();
+    new ascension_world_boss_without_group();
     new ascension_dungeon_last_player();
     new ascension_last_checkpoint_packets();
     new ascension_last_checkpoint_player();
