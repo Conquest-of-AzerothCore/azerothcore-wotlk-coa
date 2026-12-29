@@ -118,6 +118,8 @@ struct Creature : Unit
     ObjectGuid GetSummonerGUID() const { return summoner; }
     MotionMaster* GetMotionMaster() { return &motion; }
     TempSummon* ToTempSummon();
+    int despawns = 0;
+    void DespawnOrUnsummon() { ++despawns; }
 };
 struct TempSummon : Creature
 {
@@ -187,6 +189,12 @@ struct Player : Unit
         return nullptr;
     }
     void KilledMonsterCredit(uint32 entry) { credits.push_back(entry); }
+    bool IsAtGroupRewardDistance(Unit const* source) const { return pos.GetExactDist(source->pos) <= 74.0f; }
+    void RewardPlayerAndGroupAtEvent(uint32 entry, Unit const* source)
+    {
+        if (IsAtGroupRewardDistance(source))
+            KilledMonsterCredit(entry);
+    }
     int CastSpell(GameObject* target, uint32 spellId, bool triggered)
     {
         assert(!triggered);
@@ -420,9 +428,18 @@ void ButterflyDelivery()
         assert(butterfly.m_Events.queue.back().second == 1s);
     }
 
+    std::size_t const credits = player.credits.size();
     player.pos = Position(eldya.pos.x + 5.0f, eldya.pos.y, eldya.pos.z);
+    butterfly.pos = Position(player.pos.x + 75.0f, player.pos.y, player.pos.z);
+    butterfly.m_Events.Update();
+    assert(smart.stops.empty() && butterfly.despawns == 1 && butterfly.m_Events.queue.empty());
+    assert(player.credits.size() == credits + 1 && player.credits.back() == 161847 && bystander.credits.empty());
+
+    butterfly.pos = Position(player.pos.x + 73.0f, player.pos.y, player.pos.z);
+    butterfly.m_Events.AddEventAtOffset(new ButterflyDeliveryAtSummoner(&butterfly), 1s);
     butterfly.m_Events.Update();
     assert(smart.stops == std::vector<bool>{ true } && butterfly.m_Events.queue.empty());
+    assert(butterfly.despawns == 1 && player.credits.size() == credits + 1);
 
     butterfly.motion.current = IDLE_MOTION_TYPE;
     butterfly.m_Events.AddEventAtOffset(new ButterflyDeliveryAtSummoner(&butterfly), 1s);
@@ -526,8 +543,9 @@ def main():
           " or taken by another player's remnant, raised again after death or out of reach; the newborn rescue cast"
           " and effect only while the quest is incomplete, credit, a personal butterfly at the baby and the baby's "
           "despawn once per spawn, with at most three living butterflies and no time limit on them; the butterfly "
-          "delivered once its own summoner stands within interaction range of Eldya, never for a bystander, a "
-          "stopped follow or a dead butterfly; and the spell, gameobject and migration bindings")
+          "delivered once its own summoner stands within interaction range of Eldya, credited there when it is too "
+          "far behind for group credit, never for a bystander, a stopped follow or a dead butterfly; and "
+          "the spell, gameobject and migration bindings")
 
 
 if __name__ == "__main__":

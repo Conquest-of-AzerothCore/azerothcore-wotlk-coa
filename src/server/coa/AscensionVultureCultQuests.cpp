@@ -138,7 +138,14 @@ public:
         Player* summoner = summon ? ObjectAccessor::GetPlayer(*_butterfly, summon->GetSummonerGUID()) : nullptr;
         if (summoner && summoner->FindNearestCreature(NPC_ELDYA, INTERACTION_DISTANCE))
         {
-            ai->StopFollow(true);
+            if (summoner->IsAtGroupRewardDistance(_butterfly))
+                ai->StopFollow(true);
+            else
+            {
+                summoner->RewardPlayerAndGroupAtEvent(NPC_BUTTERFLY, summoner);
+                _butterfly->DespawnOrUnsummon();
+            }
+
             return true;
         }
 
