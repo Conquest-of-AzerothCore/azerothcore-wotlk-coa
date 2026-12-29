@@ -681,7 +681,7 @@ bool FollowMovementGenerator<T>::DoUpdate(T* owner, uint32 time_diff)
                 owner->StopMoving();
 
             // Teleport if stuck and too far away
-            if (cOwner && isFollowingPlayer)
+            if (cOwner && isFollowingPlayer && (!cOwner->AI() || cOwner->AI()->CanTeleportToFollowedPlayer()))
             {
                 float const distance = owner->GetDistance2d(target);
                 if (distance > 20.f)

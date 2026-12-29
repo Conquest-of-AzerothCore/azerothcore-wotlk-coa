@@ -4,7 +4,8 @@
   "contract": [
     "The author's ruling on 2026-12-29: The Threshwackonator 4100 (6669) follows for Gyromast's Revenge (2078) at",
     "any distance, but only inside Mist's Edge (area 452), so nobody takes it away from its quest area. The hero",
-    "turns the key and leaves for the Eyrie (area 10206). A 5 second absence changes nothing. After 13 seconds the",
+    "turns the key and leaves for the Eyrie (area 10206). A 5 second absence changes nothing: with no route to",
+    "the hero the machine waits and does not teleport after them. After 13 seconds the",
     "machine must be gone; at 8 yards a second it could not have walked out of the 200 yard search by then. The",
     "10 seconds are an implementation choice for players who clip the border.",
     "The machine is a fixture creature in the test's own phase, so the single world spawn stays free for other tests.",

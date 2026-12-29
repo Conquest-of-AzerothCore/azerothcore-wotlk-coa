@@ -99,6 +99,7 @@ struct SmartAI
     explicit SmartAI(Creature* creature) : me(creature) { }
     virtual ~SmartAI() = default;
     virtual void UpdateAI(uint32 diff) { UpdateFollow(diff); }
+    virtual bool CanTeleportToFollowedPlayer() const { return true; }
     uint32 GetData(uint32 id) const
     {
         auto const found = data.find(id);
@@ -181,6 +182,7 @@ void WalksToThePlayerFromAnyDistance()
     run.player.x = 1000.0f;
     run.Seconds(130, true);
     assert(run.creature.x == 1000.0f && run.creature.motion.restarts && !run.creature.despawns);
+    assert(!run.ai.CanTeleportToFollowedPlayer());
     int const restarts = run.creature.motion.restarts;
     run.Seconds(3600, true);
     assert(run.creature.motion.restarts == restarts && !run.creature.despawns);
@@ -284,6 +286,12 @@ def check_binding():
     assert "virtual bool CanKeepFollowing(Player* player);" in header
     smart = (SMART / "SmartAI.cpp").read_text(encoding="utf-8")
     assert "_followCheckTimer = 1000;" in method(smart, "SmartAI::SmartAI(Creature* c) : CreatureAI(c)")
+    movement = (ROOT / "src/server/game/Movement/MovementGenerators/TargetedMovementGenerator.cpp").read_text(
+        encoding="utf-8")
+    stuck = movement[movement.index("// Teleport if stuck and too far away"):]
+    assert "cOwner->AI()->CanTeleportToFollowedPlayer()" in stuck[:stuck.index("NearTeleportTo")]
+    creature_ai = (ROOT / "src/server/game/AI/CreatureAI.h").read_text(encoding="utf-8")
+    assert "virtual bool CanTeleportToFollowedPlayer() const { return true; }" in creature_ai
     source = (ROOT / "src/server/coa/CoAPersistentFollower.cpp").read_text(encoding="utf-8")
     assert f"RegisterCreatureAI({SCRIPT});" in source
     loader = (ROOT / "src/server/coa/CoAScriptLoader.cpp").read_text(encoding="utf-8")

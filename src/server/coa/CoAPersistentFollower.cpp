@@ -26,6 +26,8 @@ struct npc_coa_persistent_follower : public SmartAI
         SmartAI::UpdateAI(diff);
     }
 
+    bool CanTeleportToFollowedPlayer() const override { return false; }
+
 protected:
     bool CanKeepFollowing(Player* player) override
     {
