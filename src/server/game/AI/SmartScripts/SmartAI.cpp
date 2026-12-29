@@ -66,6 +66,7 @@ SmartAI::SmartAI(Creature* c) : CreatureAI(c)
     mFollowCreditType = 0;
     mFollowArrivedAlive = 0;
     mFollowArrivedTimer = 0;
+    _followCheckTimer = 1000;
     mInvincibilityHpLevel = 0;
     mInvincibilityHpPct = 0;
 

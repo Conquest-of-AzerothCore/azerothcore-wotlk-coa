@@ -271,6 +271,8 @@ def compile_and_run(code):
 def check_binding():
     header = (SMART / "SmartAI.h").read_text(encoding="utf-8")
     assert "virtual bool CanKeepFollowing(Player* player);" in header
+    smart = (SMART / "SmartAI.cpp").read_text(encoding="utf-8")
+    assert "_followCheckTimer = 1000;" in method(smart, "SmartAI::SmartAI(Creature* c) : CreatureAI(c)")
     source = (ROOT / "src/server/coa/CoAPersistentFollower.cpp").read_text(encoding="utf-8")
     assert f"RegisterCreatureAI({SCRIPT});" in source
     loader = (ROOT / "src/server/coa/CoAScriptLoader.cpp").read_text(encoding="utf-8")
