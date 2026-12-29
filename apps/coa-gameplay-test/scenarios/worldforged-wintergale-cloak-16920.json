@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Heavy Fur (Wintergale Cloak) fits its building (#16920)",
+  "contract": [
+    "#16920: the Worldforged Heavy Fur pickup (518175, guid 6942437) was too large for the Starfall Village",
+    "building and clipped into its wall. It is half its former size, stands clear of the wall and holds",
+    "Wintergale Cloak (410097)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 7247.8931,
+    "y": -4054.5854,
+    "z": 715.637,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16920: Heavy Fur is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 518175,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16920: Heavy Fur stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6942437,
+      "spawn_type": "gameobject",
+      "x": 7247.3931,
+      "y": -4054.5854,
+      "z": 715.237,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "#16920: Heavy Fur rests on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6942437,
+      "spawn_type": "gameobject",
+      "min": -0.35,
+      "max": 0.35
+    },
+    {
+      "action": "assert",
+      "label": "#16920: Heavy Fur is half its former size",
+      "actor": "p",
+      "metric": "nearby_gameobject_scale",
+      "entry": 518175,
+      "min": 0.49,
+      "max": 0.51
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 518175
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16920: Heavy Fur opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16920: Heavy Fur offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 410097,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}
