@@ -1,0 +1,387 @@
+{
+  "schema": 1,
+  "name": "Worldforged pickups reported missing are present and open (#13615, #15133, #16950, #16954, #16960)",
+  "contract": [
+    "Graveyard Striker (#16960), Plague Purger (#16950), Murkied Bracers with Cryptsilk Cuffs (#16954), Circlet",
+    "of Desolation (#13615) and Hive Regal Claw (#15133) were reported missing or under the ground. Each is",
+    "spawned on the ground, opens and holds its item. Murkied Bracers is measured against the terrain, because a",
+    "model surface lies 0.7 yd above it at that spot."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": 1839.8,
+    "y": -2158.2,
+    "z": 67.8,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16960: Graveyard Striker is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 340122,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16960: Graveyard Striker is on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940574,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.6
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 340122
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16960: Graveyard Striker opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16960: Graveyard Striker offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 410033,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 3359.5,
+      "y": -4956.4,
+      "z": 160.45,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "#16950: Plague Purger is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 1345107,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16950: Plague Purger is on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940890,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.6
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 1345107
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16950: Plague Purger opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16950: Plague Purger offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 410144,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2885.31,
+      "y": -5005.44,
+      "z": 101.46,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "#16954: Murkied Bracers is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90528,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16954: Murkied Bracers is on the terrain",
+      "actor": "p",
+      "metric": "nearby_gameobject_ground_offset",
+      "min": -0.3,
+      "max": 0.6,
+      "entry": 90528
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 90528
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16954: Murkied Bracers opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16954: Murkied Bracers offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 410150,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -422.3,
+      "y": 1122.22,
+      "z": 96.51,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "#13615: Circlet of Desolation is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 254270,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#13615: Circlet of Desolation is on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941569,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.6
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 254270
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#13615: Circlet of Desolation opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#13615: Circlet of Desolation offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 354170,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -8278.2,
+      "y": 556.4,
+      "z": -85.02,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "#15133: Hive Regal Claw is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 1345071,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#15133: Hive Regal Claw is on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941838,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.6
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 1345071
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#15133: Hive Regal Claw opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15133: Hive Regal Claw offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 354326,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}

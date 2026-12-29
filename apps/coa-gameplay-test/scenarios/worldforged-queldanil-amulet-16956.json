@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "name": "Worldforged Elven Necklace (Quel'Danil Amulet) is a single pickup of sensible size (#16956)",
+  "contract": [
+    "#16956: the Worldforged Elven Necklace pickup (254571) in The Hinterlands was far too large and floated. The",
+    "floating duplicate 6940422 is gone. Spawn 6940918 rests on the ground, is half its former size, opens and",
+    "holds Quel'Danil Amulet (354507)."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": 234.8,
+    "y": -2864.8,
+    "z": 112.138,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16956: the floating duplicate 6940422 is gone",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 254571,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 157.8,
+      "y": -2807,
+      "z": 108.313,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "#16956: Elven Necklace 6940918 is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 254571,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16956: Elven Necklace 6940918 rests on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940918,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "label": "#16956: Elven Necklace 6940918 is half its former size",
+      "actor": "p",
+      "metric": "nearby_gameobject_scale",
+      "entry": 254571,
+      "min": 0.49,
+      "max": 0.51
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 254571
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16956: Elven Necklace 6940918 opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16956: Elven Necklace 6940918 offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 354507,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}

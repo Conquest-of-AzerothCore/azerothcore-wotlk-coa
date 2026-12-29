@@ -25,6 +25,13 @@
       "value": 1
     },
     {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1,
+      "label": "SETUP: survive the elite Scryer that patrols past the pickup"
+    },
+    {
       "action": "wait",
       "ms": 3000
     },
@@ -46,12 +53,6 @@
       "actor": "p",
       "guid": 6942208,
       "spawn_type": "gameobject"
-    },
-    {
-      "action": "set_aura",
-      "actor": "p",
-      "spell": 642,
-      "stacks": 1
     },
     {
       "action": "cast",

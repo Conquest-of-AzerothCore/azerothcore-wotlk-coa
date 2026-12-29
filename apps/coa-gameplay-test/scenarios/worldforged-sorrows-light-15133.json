@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Lantern of Endless Sorrow (Sorrow's Light) stands at its corrected spot (#15133)",
+  "contract": [
+    "#15133: the Worldforged Lantern of Endless Sorrow pickup (254366, guid 6941116) was 1 yd under the Swamp of",
+    "Sorrows terrain at z 17.87 and could not be looted. It now stands above the ground. It opens and holds",
+    "Sorrow's Light (354231)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -10308.5,
+    "y": -3961.8,
+    "z": 19.7927,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#15133: Lantern of Endless Sorrow is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 254366,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#15133: Lantern of Endless Sorrow stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6941116,
+      "spawn_type": "gameobject",
+      "x": -10309,
+      "y": -3961.8,
+      "z": 19.3927,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "#15133: Lantern of Endless Sorrow rests on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941116,
+      "spawn_type": "gameobject",
+      "min": 0,
+      "max": 0.8
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 254366
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#15133: Lantern of Endless Sorrow opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15133: Lantern of Endless Sorrow offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 354231,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}

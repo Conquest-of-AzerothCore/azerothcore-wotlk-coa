@@ -1,7 +1,12 @@
 {
   "schema": 1,
   "name": "Worldforged Night Elf Crate rests on the Starfall Village barrow den floor instead of floating (#15849)",
-  "contract": "#15849 reported the Night Elf Crate pickup (gameobject entry 518566, guid 6941919, holds Lonely Gauntlets) in the barrow den under Starfall Village, Winterspring, floating in front of Grum Redbeard. The realm-map pass placed it at (7099.400, -3817.700) and 2026_09_23_06 gave it the client's recorded height 735.169 from a sighting 2.2 yd away; the den floor at the map spot is lower (Grum stands 2.4 yd away at 734.583, the reporter stood 1.8 yd away at 734.232). rev_20261215_15849 restores that sighting, first-pass row 6900706 (7097.170, -3817.950, 735.169). Expected: the crate stands at that spot, within 0.4 yd of the floor (the old spot was about 0.6 to 0.9 yd above it), and opens with loot.",
+  "contract": [
+    "#15849 reported the Night Elf Crate pickup (gameobject entry 518566, guid 6941919, holds Lonely Gauntlets)",
+    "in the barrow den under Starfall Village, Winterspring, floating in front of Grum Redbeard.",
+    "rev_20261215_15849 moved it 2.2 yd to its recorded sighting and #16922 lowered it to the floor. Expected:",
+    "the crate stands at that spot, within 0.4 yd of the floor, and opens with loot."
+  ],
   "timeout_ms": 60000,
   "location": {
     "map": 1,
@@ -38,12 +43,12 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the crate stands at its recorded sighting (7097.170, -3817.950, 735.169) instead of 2.2 yd away",
+      "label": "DISCRIMINATING: the crate stands on the den floor at its corrected spot",
       "actor": "p",
       "metric": "spawn_distance",
-      "x": 7097.170,
-      "y": -3817.950,
-      "z": 735.169,
+      "x": 7097.1699,
+      "y": -3817.95,
+      "z": 734.4516,
       "max": 0.3,
       "guid": 6941919,
       "spawn_type": "gameobject"
