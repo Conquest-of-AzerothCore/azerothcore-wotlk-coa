@@ -550,6 +550,11 @@ public:
         }
         if (info->Id == SPELL_ENDBRINGER_HEAL)
             info->DmgClass = SPELL_DAMAGE_CLASS_NONE;
+        if (info->Id == SPELL_DEATHSTALKER || info->Id == SPELL_ANXIETY)
+        {
+            info->AttributesEx |= SPELL_ATTR1_NO_THREAT;
+            info->AttributesEx3 |= SPELL_ATTR3_SUPPRESS_TARGET_PROCS;
+        }
         if (info->Id == SPELL_SPIRIT_WALKER_SPEED || info->Id == SPELL_CRIMSON_STACK ||
             info->Id == SPELL_HARD_BARGAIN_HELPER)
         {
