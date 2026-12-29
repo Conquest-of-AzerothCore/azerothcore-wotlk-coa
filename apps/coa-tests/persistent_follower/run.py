@@ -42,9 +42,9 @@ struct Player
         auto const found = quests.find(quest);
         return found == quests.end() ? QUEST_STATUS_NONE : found->second;
     }
-    void GetClosePoint(float& outX, float& outY, float& outZ, float size) const
+    void GetPosition(float& outX, float& outY, float& outZ) const
     {
-        outX = x + size;
+        outX = x;
         outY = 0.0f;
         outZ = 100.0f;
     }
@@ -65,7 +65,6 @@ struct Creature
         return IsInMap(player) && std::fabs(player->x - x) <= distance;
     }
     uint32 GetAreaId() const { return x > border ? areaBeyond : areaWithin; }
-    float GetCombatReach() const { return 1.0f; }
     void UpdateAllowedPositionZ(float, float, float& height) const { height = 5.0f; }
     void NearTeleportTo(float toX, float, float toZ, float)
     {
@@ -161,7 +160,7 @@ void FollowsAtAnyDistance()
     assert(run.creature.active && !run.creature.teleports && !run.creature.despawns);
     run.player.x = 5000.0f;
     run.Seconds(2);
-    assert(run.creature.teleports == 1 && run.creature.x == 5001.0f && run.creature.z == 5.0f);
+    assert(run.creature.teleports == 1 && run.creature.x == 5000.0f && run.creature.z == 5.0f);
     run.Seconds(3600);
     assert(run.creature.teleports == 1 && !run.creature.despawns);
 
@@ -289,7 +288,7 @@ def main():
     check_binding()
     compile_and_run(build_harness())
     print("PASS: ordinary SmartAI followers still leave past 60 yards (120 in instances); a persistent follower "
-          "catches up past 40 yards at any distance and for any time, waits out flights and combat, stays loaded "
+          "catches up to its player's own spot past 40 yards, at any distance and for any time, waits out flights and combat, stays loaded "
           "only while it follows, and leaves when its player is gone or on another map, its quest is no longer "
           "incomplete or it spent 10 s outside its area; the script, loader and migration bindings")
 

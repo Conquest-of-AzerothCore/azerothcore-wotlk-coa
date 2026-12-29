@@ -53,7 +53,7 @@ private:
     void CatchUpWith(Player* player)
     {
         float x, y, z;
-        player->GetClosePoint(x, y, z, me->GetCombatReach());
+        player->GetPosition(x, y, z);
         me->UpdateAllowedPositionZ(x, y, z);
         me->NearTeleportTo(x, y, z, player->GetOrientation());
     }
