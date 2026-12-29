@@ -60,6 +60,11 @@
       "metric": "spawn_distance", "guid": 15390046, "spawn_type": "gameobject", "x": 10619.044, "y": 417.2319,
       "z": 1380.4488, "max": 0.1},
     {"action": "assert", "label": "Coffin corpse is not sunk into the floor", "actor": "hero",
-      "metric": "spawn_ground_gap", "guid": 15390046, "spawn_type": "gameobject", "min": -0.3}
+      "metric": "spawn_ground_gap", "guid": 15390046, "spawn_type": "gameobject", "min": -0.3},
+    {"action": "assert", "label": "Lower stacked coffin corpse stands at its position", "actor": "hero",
+      "metric": "spawn_distance", "guid": 15390047, "spawn_type": "gameobject", "x": 10588.5225, "y": 416.9545,
+      "z": 1388.5758, "max": 0.1},
+    {"action": "assert", "label": "Lower stacked coffin corpse is not sunk into the floor", "actor": "hero",
+      "metric": "spawn_ground_gap", "guid": 15390047, "spawn_type": "gameobject", "min": -0.3}
   ]
 }
