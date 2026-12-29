@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "name": "Worldforged Chewed Knuckle (Borelgore's Chewtoy) stands at its corrected spot (#16951)",
+  "contract": [
+    "#16951: the Worldforged Chewed Knuckle pickup (90612, guid 6940170) was 2.4 yd under the Eastern Plaguelands",
+    "terrain at z 75.024. It now lies on the ground. It opens and holds Borelgore's Chewtoy (410178)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 2978.7,
+    "y": -4342.7998,
+    "z": 78.0328,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16951: Chewed Knuckle is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90612,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16951: Chewed Knuckle stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6940170,
+      "spawn_type": "gameobject",
+      "x": 2978.2,
+      "y": -4342.7998,
+      "z": 77.6328,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "#16951: Chewed Knuckle rests on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940170,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 90612
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16951: Chewed Knuckle opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16951: Chewed Knuckle offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 410178,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}
