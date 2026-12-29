@@ -36,6 +36,8 @@ namespace
 {
     constexpr uint32 MapShadowfangKeep = 33;
     constexpr uint32 CastTime = 1000;
+    constexpr uint32 VoidLinkStart = 30000;
+    constexpr uint32 VoidLinkCastTime = 3000;
 
     enum Npc : uint32
     {
@@ -67,7 +69,7 @@ namespace
         SpellScentOfBlood = 49004,
         SpellScentMark = 24210,
         SpellRavage = 8391,
-        SpellUnstableVoid = 283684,
+        SpellVoidLink = 9985462,
         SpellShadowNova = 9985460,
         SpellLinkTether = 257301,
     };
@@ -190,7 +192,7 @@ namespace
             data << uint32(TARGET_FLAG_NONE);
     }
 
-    void SendCastStart(Unit* caster, uint32 spellId, Unit* target)
+    void SendCastStart(Unit* caster, uint32 spellId, Unit* target, uint32 castTime)
     {
         WorldPacket data(SMSG_SPELL_START, 40);
         data << caster->GetPackGUID();
@@ -198,7 +200,7 @@ namespace
         data << uint8(0);
         data << uint32(spellId);
         data << uint32(CAST_FLAG_HAS_TRAJECTORY);
-        data << int32(CastTime);
+        data << int32(castTime);
         WriteTarget(data, target);
         caster->SendMessageToSet(&data, true);
     }
@@ -310,12 +312,18 @@ namespace
         return state.castEnd != 0;
     }
 
-    void Begin(Creature* boss, BossState& state, uint32 spellId, Unit* target, bool interruptible, Finish finish)
+    bool VoidLinkDue(BossState const& state)
     {
-        SendCastStart(boss, spellId, target);
+        return !state.once && Now() >= state.start + VoidLinkStart;
+    }
+
+    void Begin(Creature* boss, BossState& state, uint32 spellId, Unit* target, bool interruptible, Finish finish,
+        uint32 castTime = CastTime)
+    {
+        SendCastStart(boss, spellId, target, castTime);
         state.castSpell = spellId;
         state.castTarget = target ? target->GetGUID() : ObjectGuid::Empty;
-        state.castEnd = Now() + CastTime;
+        state.castEnd = Now() + castTime;
         state.castInterruptible = interruptible;
         state.castFinish = std::move(finish);
     }
@@ -750,33 +758,36 @@ namespace
                 }
             });
         }
-        if (!state.once && !Casting(state) && Now() >= state.start + 30000)
+        if (VoidLinkDue(state) && !Casting(state) && !boss->HasUnitState(UNIT_STATE_CASTING))
         {
-            state.once = true;
             if (Player* target = RandomOf(PlayersNear(boss)))
             {
+                state.once = true;
                 boss->TextEmote("Archmage Arugal begins to bind his essence to " + target->GetName() + "!", target,
                     true);
-                Begin(boss, state, SpellUnstableVoid, target, false, [](Creature* boss, BossState& state, Unit* unit)
+                Begin(boss, state, SpellVoidLink, target, false, [](Creature* boss, BossState& state, Unit* unit)
                 {
                     Player* target = unit ? unit->ToPlayer() : nullptr;
                     if (!target || !target->IsAlive())
+                    {
+                        state.once = false;
                         return;
-                    SendCastGo(boss, SpellUnstableVoid, target, { target });
-                    Apply(boss, target, SpellUnstableVoid, 5000);
+                    }
+                    SendCastGo(boss, SpellVoidLink, target, { target });
+                    Apply(boss, target, SpellVoidLink, 5000);
                     Apply(boss, target, SpellLinkTether, 5000);
                     boss->TextEmote("Arugal's void link binds " + target->GetName()
                         + "! Damage to Arugal now hurts them too.", target, true);
                     state.link = target->GetGUID();
                     state.linkEnd = Now() + 5000;
-                });
+                }, VoidLinkCastTime);
             }
         }
         if (state.linkEnd)
         {
             Player* target = ObjectAccessor::GetPlayer(*boss, state.link);
             if (state.linkPool && target && target->IsAlive())
-                Hit(boss, target, SpellUnstableVoid, state.linkPool);
+                Hit(boss, target, SpellVoidLink, state.linkPool);
             state.linkPool = 0;
             if (Now() >= state.linkEnd)
             {
@@ -933,7 +944,20 @@ class CoAMythicShadowfangKeepSpells final : public AllSpellScript
 {
 public:
     CoAMythicShadowfangKeepSpells() : AllSpellScript("CoAMythicShadowfangKeepSpells",
-        { ALLSPELLHOOK_ON_HIT_RESULT }) { }
+        { ALLSPELLHOOK_CAN_PREPARE, ALLSPELLHOOK_ON_HIT_RESULT }) { }
+
+    bool CanPrepare(Spell* spell, SpellCastTargets const*, AuraEffect const*) override
+    {
+        Unit* caster = spell ? spell->GetCaster() : nullptr;
+        if (!caster || spell->IsTriggered() || caster->GetEntry() != NpcArugal || !IsMythicShadowfang(caster))
+            return true;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
+        auto it = Bosses.find(KeyOf(caster));
+        if (it == Bosses.end())
+            return true;
+        BossState const& state = it->second;
+        return !VoidLinkDue(state) && !(Casting(state) && state.castSpell == SpellVoidLink);
+    }
 
     void OnSpellHitResult(Spell* spell, Unit* target, uint8 missInfo, uint32, uint32, bool) override
     {
