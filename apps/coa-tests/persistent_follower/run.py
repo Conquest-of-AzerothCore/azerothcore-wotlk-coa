@@ -14,6 +14,7 @@ SCRIPT = "npc_coa_persistent_follower"
 method = runpy.run_path(str(HERE.parent / "client_compat/run.py"))["method"]
 
 HARNESS = r'''
+#include <algorithm>
 #include <cassert>
 #include <cmath>
 #include <cstdint>
@@ -33,30 +34,38 @@ struct Player
     ObjectGuid guid{ 1 };
     float x = 0.0f;
     int map = 1;
-    bool flying = false;
+    uint32 areaBeyond = 452;
+    float border = 1000.0f;
     std::map<uint32, QuestStatus> quests;
-    float GetOrientation() const { return 1.5f; }
-    bool IsInFlight() const { return flying; }
+    uint32 GetAreaId() const { return x > border ? areaBeyond : 452; }
     QuestStatus GetQuestStatus(uint32 quest) const
     {
         auto const found = quests.find(quest);
         return found == quests.end() ? QUEST_STATUS_NONE : found->second;
     }
-    void GetPosition(float& outX, float& outY, float& outZ) const
+};
+constexpr float LongestPath = 296.0f;
+constexpr float RunSpeed = 8.0f;
+struct MotionMaster
+{
+    bool planned = false;
+    int restarts = 0;
+    float plannedFor = 0.0f, pathEnd = 0.0f;
+    void ReinitializeMovement()
     {
-        outX = x;
-        outY = 0.0f;
-        outZ = 100.0f;
+        planned = false;
+        ++restarts;
     }
 };
 struct Creature
 {
-    float x = 0.0f, z = 0.0f;
+    float x = 0.0f;
     int map = 1;
-    uint32 areaBeyond = 452, areaWithin = 452;
-    float border = 1000.0f;
-    bool combat = false, instance = false, active = false;
-    int teleports = 0, despawns = 0;
+    bool combat = false, instance = false, active = false, stopped = true;
+    int despawns = 0;
+    MotionMaster motion;
+    MotionMaster* GetMotionMaster() { return &motion; }
+    bool IsStopped() const { return stopped; }
     bool IsInMap(Player const* player) const { return map == player->map; }
     bool IsInCombat() const { return combat; }
     bool GetInstanceScript() const { return instance; }
@@ -64,13 +73,17 @@ struct Creature
     {
         return IsInMap(player) && std::fabs(player->x - x) <= distance;
     }
-    uint32 GetAreaId() const { return x > border ? areaBeyond : areaWithin; }
-    void UpdateAllowedPositionZ(float, float, float& height) const { height = 5.0f; }
-    void NearTeleportTo(float toX, float, float toZ, float)
+    void Walk(Player const& player, float seconds)
     {
-        x = toX;
-        z = toZ;
-        ++teleports;
+        if (!motion.planned || motion.plannedFor != player.x)
+        {
+            motion.planned = true;
+            motion.plannedFor = player.x;
+            motion.pathEnd = x + std::clamp(player.x - x, -LongestPath, LongestPath);
+        }
+        float const step = RunSpeed * seconds;
+        x += std::clamp(motion.pathEnd - x, -step, step);
+        stopped = x == motion.pathEnd;
     }
     void setActive(bool on) { active = on; }
     void DespawnOrUnsummon() { ++despawns; }
@@ -117,11 +130,14 @@ struct Following
         WorldPlayer = &player;
         ai.mFollowGuid = player.guid;
     }
-    void Seconds(int seconds)
+    void Seconds(int seconds, bool walking = false)
     {
-        for (int tick = 0; tick < seconds * 10; ++tick)
-            if (!creature.despawns)
-                ai.UpdateAI(100);
+        for (int tick = 0; tick < seconds * 10 && !creature.despawns; ++tick)
+        {
+            if (walking)
+                creature.Walk(player, 0.1f);
+            ai.UpdateAI(100);
+        }
     }
 };
 using Plain = Following<SmartAI>;
@@ -132,10 +148,10 @@ void OrdinaryFollowersKeepTheirRange()
     Plain close;
     close.player.x = 60.0f;
     close.Seconds(5);
-    assert(!close.creature.despawns && !close.creature.teleports && !close.creature.active);
+    assert(!close.creature.despawns && !close.creature.active);
     close.player.x = 61.0f;
     close.Seconds(2);
-    assert(close.creature.despawns == 1 && !close.creature.teleports);
+    assert(close.creature.despawns == 1);
 
     Plain instance;
     instance.creature.instance = true;
@@ -152,34 +168,32 @@ void OrdinaryFollowersKeepTheirRange()
     assert(gone.creature.despawns == 1);
 }
 
-void FollowsAtAnyDistance()
+void WalksToThePlayerFromAnyDistance()
 {
     Persistent run;
-    run.player.x = 40.0f;
-    run.Seconds(5);
-    assert(run.creature.active && !run.creature.teleports && !run.creature.despawns);
-    run.player.x = 5000.0f;
-    run.Seconds(2);
-    assert(run.creature.teleports == 1 && run.creature.x == 5000.0f && run.creature.z == 5.0f);
-    run.Seconds(3600);
-    assert(run.creature.teleports == 1 && !run.creature.despawns);
+    run.player.x = 100.0f;
+    run.Seconds(5, true);
+    assert(run.creature.active && !run.creature.despawns);
+    assert(run.creature.x > 35.0f && run.creature.x < 45.0f);
+    run.Seconds(10, true);
+    assert(run.creature.x == 100.0f && !run.creature.motion.restarts);
 
-    run.player.flying = true;
-    run.player.x = 0.0f;
-    run.Seconds(60);
-    assert(run.creature.teleports == 1 && !run.creature.despawns);
-    run.player.flying = false;
+    run.player.x = 1000.0f;
+    run.Seconds(130, true);
+    assert(run.creature.x == 1000.0f && run.creature.motion.restarts && !run.creature.despawns);
+    int const restarts = run.creature.motion.restarts;
+    run.Seconds(3600, true);
+    assert(run.creature.motion.restarts == restarts && !run.creature.despawns);
+
     run.creature.combat = true;
+    run.player.x = 500.0f;
     run.Seconds(5);
-    assert(run.creature.teleports == 1 && !run.creature.despawns);
-    run.creature.combat = false;
-    run.Seconds(2);
-    assert(run.creature.teleports == 2 && !run.creature.despawns);
+    assert(run.creature.motion.restarts == restarts && !run.creature.despawns);
 
     run.ai.StopFollow(true);
-    run.player.x = 9000.0f;
+    run.creature.combat = false;
     run.Seconds(5);
-    assert(!run.creature.active && run.creature.teleports == 2 && !run.creature.despawns);
+    assert(!run.creature.active && run.creature.motion.restarts == restarts && !run.creature.despawns);
 }
 
 void EndsWithThePlayerOrTheQuest()
@@ -192,7 +206,7 @@ void EndsWithThePlayerOrTheQuest()
     Persistent otherMap;
     otherMap.player.map = 0;
     otherMap.Seconds(2);
-    assert(otherMap.creature.despawns == 1 && !otherMap.creature.teleports);
+    assert(otherMap.creature.despawns == 1);
 
     for (QuestStatus status : { QUEST_STATUS_NONE, QUEST_STATUS_COMPLETE, QUEST_STATUS_REWARDED })
     {
@@ -207,33 +221,31 @@ void EndsWithThePlayerOrTheQuest()
     }
 }
 
-void StaysInsideItsArea()
+void EndsWhenThePlayerLeavesItsArea()
 {
     Persistent run;
     run.ai.data[9002] = 452;
-    run.creature.areaBeyond = 443;
+    run.player.areaBeyond = 443;
     run.player.x = 900.0f;
-    run.Seconds(60);
-    assert(run.creature.teleports == 1 && !run.creature.despawns);
-
+    run.Seconds(60, true);
+    assert(!run.creature.despawns);
     run.player.x = 1100.0f;
-    run.Seconds(8);
-    assert(run.creature.teleports == 2 && !run.creature.despawns);
+    run.Seconds(8, true);
+    assert(!run.creature.despawns);
     run.player.x = 900.0f;
-    run.Seconds(60);
-    assert(run.creature.teleports == 3 && !run.creature.despawns);
-
+    run.Seconds(60, true);
+    assert(!run.creature.despawns);
     run.player.x = 1100.0f;
-    run.Seconds(13);
+    run.Seconds(13, true);
     assert(run.creature.despawns == 1);
 }
 
 int main()
 {
     OrdinaryFollowersKeepTheirRange();
-    FollowsAtAnyDistance();
+    WalksToThePlayerFromAnyDistance();
     EndsWithThePlayerOrTheQuest();
-    StaysInsideItsArea();
+    EndsWhenThePlayerLeavesItsArea();
     return 0;
 }
 '''
@@ -290,10 +302,9 @@ def main():
     check_binding()
     compile_and_run(build_harness())
     print("PASS: ordinary SmartAI followers still leave past 60 yards (120 in instances); a persistent follower "
-          "catches up to its player's own spot past 40 yards, at any distance and for any time, waits out flights "
-          "and combat, stays loaded only while it follows, and leaves when its player is gone or on another map, "
-          "its quest is no longer incomplete or it spent 10 s outside its area; the script, loader and migration "
-          "bindings")
+          "walks to its player from any distance and for any time, plans the next stretch when a path ends short, "
+          "stays loaded only while it follows, and leaves when its player is gone or on another map, its quest is "
+          "no longer incomplete or its player spent 10 s outside its area; the script, loader and migration bindings")
 
 
 if __name__ == "__main__":

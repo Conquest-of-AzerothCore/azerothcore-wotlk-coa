@@ -1,5 +1,5 @@
 -- Gyromast's Revenge (2078): The Threshwackonator 4100 (6669) keeps following at any distance inside Mist's Edge (452).
--- Data 9001 is the quest that must stay incomplete, data 9002 the area the follower may not leave
+-- Data 9001 is the quest that must stay incomplete, data 9002 the area the player may not leave
 UPDATE `creature_template` SET `ScriptName` = 'npc_coa_persistent_follower' WHERE `entry` = 6669;
 
 -- It follows behind the player (angle 180), not in front (angle 0)
