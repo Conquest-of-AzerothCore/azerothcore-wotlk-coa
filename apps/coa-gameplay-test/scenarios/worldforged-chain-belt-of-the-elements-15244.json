@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "name": "Worldforged Chain Belt of the Elements is only in Silverpine Forest (#15244)",
+  "contract": [
+    "#15244: the level 10 Worldforged Chain Belt of the Elements (1345021) also stood in the Swamp of Sorrows.",
+    "Spawn 6940230 there is gone; spawn 6940231 in Silverpine Forest stays and holds the belt (521132)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -10283.1,
+    "y": -3069.2,
+    "z": 22.42,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#15244: no Chain Belt of the Elements in the Swamp of Sorrows",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 1345021,
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 462.9,
+      "y": 1896,
+      "z": 0.328,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "#15244: the Silverpine Forest spawn stays",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 1345021,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 1345021
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#15244: Chain Belt of the Elements opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15244: Chain Belt of the Elements offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 521132,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}
