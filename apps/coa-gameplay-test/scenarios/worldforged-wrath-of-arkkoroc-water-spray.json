@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "name": "A water spray plays under The Wrath of Arkkoroc in the Temple of Arkkoran",
+  "contract": [
+    "Ascension footage shows The Wrath of Arkkoroc (pickup 254430) hovering over a white water spray. The PR author",
+    "matched it in the client to display 130275, Water_State.m2. Expected: one Water Spray (9560100) with that",
+    "display is on the floor straight below the pickup, it cannot be selected or attacked, and the pickup still",
+    "opens. The rendered effect itself is not observable here."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 3877.9,
+    "y": -7179.7,
+    "z": 22.4,
+    "o": 2.8
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {"action": "set_health", "label": "Fixture: outlast nearby creatures", "actor": "p", "value": 5000000,
+      "maximum": 5000000},
+    {"action": "set_phase", "label": "Join the normal world phase", "actor": "p", "value": 1},
+    {"action": "wait", "label": "Let the area load", "ms": 3000},
+    {"action": "assert", "label": "DISCRIMINATING: one water spray is in the area", "actor": "p",
+      "metric": "nearby_creature_count", "entry": 9560100, "equals": 1, "within_ms": 3000},
+    {"action": "assert", "label": "The spray is straight below the pickup", "actor": "p",
+      "metric": "spawn_distance", "guid": 15390048, "spawn_type": "creature", "x": 3875.7506, "y": -7179.1525,
+      "z": 22.058, "max": 0.1},
+    {"action": "assert", "label": "The spray is on the floor", "actor": "p", "metric": "spawn_ground_gap",
+      "guid": 15390048, "spawn_type": "creature", "min": -0.1, "max": 0.1},
+    {"action": "bind_nearby", "label": "Watch the spray", "actor": "p", "as": "spray", "entry": 9560100,
+      "radius": 20},
+    {"action": "assert", "label": "The spray shows the water display", "actor": "spray", "metric": "display_id",
+      "equals": 130275},
+    {"action": "assert", "label": "The spray cannot be selected or attacked", "actor": "p",
+      "metric": "unit_flag_set", "target": "spray", "field": 1, "mask": 33555202, "equals": 1},
+    {"action": "set_aura", "label": "Fixture: nothing can interrupt the opening", "actor": "p", "spell": 642,
+      "stacks": 1},
+    {"action": "cast", "label": "Open the pickup through the spray", "actor": "p", "spell": 3365,
+      "target_gameobject": 254430},
+    {"action": "wait", "label": "Wait past the opening cast time", "ms": 5500},
+    {"action": "assert", "label": "CONTROL: the pickup still opens", "actor": "p", "metric": "cast_failure",
+      "spell": 3365, "equals": 0},
+    {"action": "assert", "label": "CONTROL: its loot is shown", "actor": "p", "metric": "loot_count", "min": 1,
+      "within_ms": 3000}
+  ]
+}
