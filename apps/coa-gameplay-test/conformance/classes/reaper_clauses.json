@@ -3545,14 +3545,11 @@
   },
   {
     "spell": 706784,
-    "clause": "Increases your Stamina equal to your Armor penetration rating.",
+    "clause": "Increases your Stamina equal to your Armor penetration rating, excluding the bonus from Spectre Strength.",
     "labels": [
       "706784 behaviour_metric_delta stamina"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-07",
     "text_source": {
       "table": "coa_client_spell_description",
       "file": "z_rev_20261227_10_reaper_armor_of_living_souls_tooltip.sql",
@@ -3562,7 +3559,8 @@
       "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
       "spell": 706784,
       "dbc_differs": "Description differs from Spell.dbc"
-    }
+    },
+    "dbc_clause": "Increases your Stamina equal to your Armor penetration rating."
   },
   {
     "spell": 706784,

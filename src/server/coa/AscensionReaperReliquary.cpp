@@ -51,9 +51,14 @@ void LaunchBolt(Player* reaper, uint32 index, Unit* struck)
     if (!reaper->IsAlive() || !reaper->IsInWorld())
         return;
 
-    if (index + 1 < std::size(SPELL_ORBS))
-        if (Aura* next = reaper->GetAura(SPELL_ORBS[index + 1], reaper->GetGUID()))
-            next->AddProcCooldown(GameTime::SteadyNow() + BOLT_INTERVAL);
+    for (uint32 later = index + 1; later < std::size(SPELL_ORBS); ++later)
+        if (Aura* orb = reaper->GetAura(SPELL_ORBS[later], reaper->GetGUID()))
+        {
+            Milliseconds const earliest = BOLT_INTERVAL * (later - index);
+            orb->AddProcCooldown(GameTime::SteadyNow() + earliest);
+            if (orb->GetDuration() < int32(earliest.count()))
+                orb->SetDuration(int32(earliest.count()));
+        }
 
     if (reaper->CanReceivePowerFromSpell(POWER_RUNIC_POWER))
         reaper->EnergizeBySpell(reaper, SPELL_RELIQUARY_OF_THE_LOST, SOUL_BOLT_RUNIC_POWER, POWER_RUNIC_POWER);

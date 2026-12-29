@@ -2,9 +2,10 @@
   "schema": 1,
   "name": "Soultaker: each Reap hit stacks a 1% miss chance buff",
   "contract": [
-    "Owner design of 2026-12-29 for Soultaker 704356: each damaging Reap (500357 and its ranks) stacks buff 707135 on",
-    "the Reaper: 1% less chance to be hit by melee and ranged attacks per stack, 9 stacks, 8 seconds, refreshed by",
-    "each Reap. The Dreadwake half of the talent (helper 582751) is unchanged and does not run on Reap."
+    "Owner design of 2026-12-29 for Soultaker 704356: each Reap (500357 and its ranks) that hits stacks buff 707135 on the",
+    "Reaper, also when a shield absorbs the damage: 1% less chance to be hit by melee and ranged attacks per stack, 9",
+    "stacks, 8 seconds, refreshed by each Reap. The Dreadwake half of the talent (helper 582751) is unchanged and does",
+    "not run on Reap."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -174,6 +175,57 @@
       "spell": 707135,
       "equals": 2,
       "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 17,
+      "stacks": 1,
+      "amount": 10000000,
+      "target": "dummy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "dummy",
+      "metric": "health",
+      "save_as": "shielded"
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "A fully absorbed Reap still adds a stack",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 3,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the shield absorbed the whole Reap",
+      "actor": "dummy",
+      "metric": "health",
+      "relative_to": "shielded",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 17,
+      "stacks": 0,
+      "target": "dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 2
     },
     {
       "action": "cast",

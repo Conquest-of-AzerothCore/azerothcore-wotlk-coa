@@ -192,15 +192,15 @@ public:
     reaper_armor_of_living_souls_events() : UnitScript("reaper_armor_of_living_souls_events", true,
         {UNITHOOK_ON_HEAL_RESOLVED, UNITHOOK_ON_UNIT_DEATH}) { }
 
-    void OnHealResolved(HealInfo const& heal) override
+    void OnHealResolved(HealInfo const& heal, uint32 restoredHealth) override
     {
         SpellInfo const* info = heal.GetSpellInfo();
         if (!info || info->SpellFamilyName != ReaperSpellFamily || heal.GetHealer() != heal.GetTarget() ||
-            heal.GetHeal() <= heal.GetEffectiveHeal())
+            heal.GetHeal() <= restoredHealth)
             return;
 
         if (Player* player = heal.GetTarget() ? heal.GetTarget()->ToPlayer() : nullptr)
-            AddAscensionReaperLivingSoulArmor(player, heal.GetHeal() - heal.GetEffectiveHeal());
+            AddAscensionReaperLivingSoulArmor(player, heal.GetHeal() - restoredHealth);
     }
 
     void OnUnitDeath(Unit* unit, Unit*) override

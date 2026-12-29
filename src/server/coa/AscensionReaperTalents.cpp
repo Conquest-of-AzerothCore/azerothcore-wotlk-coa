@@ -464,8 +464,10 @@ struct npc_ascension_reaper_spectral_warden : public ScriptedAI
             return;
 
         uint32 const heal = uint32(float(damage) * healPct);
-        uint32 const effective = uint32(std::max(0, Unit::DealHeal(owner, owner, heal)));
-        AddAscensionReaperLivingSoulArmor(owner, heal - std::min(heal, effective));
+        uint32 const previousHealth = owner->GetHealth();
+        Unit::DealHeal(owner, owner, heal);
+        uint32 const restoredHealth = owner->GetHealth() - std::min(owner->GetHealth(), previousHealth);
+        AddAscensionReaperLivingSoulArmor(owner, heal - std::min(heal, restoredHealth));
     }
 };
 

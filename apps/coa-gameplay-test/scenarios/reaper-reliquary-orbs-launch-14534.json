@@ -130,6 +130,12 @@
       "within_ms": 1500
     },
     {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "game_time_ms",
+      "save_as": "left_ms"
+    },
+    {
       "action": "assert",
       "label": "REGRESSION the left orb left 5 sec after the cast (4900 to 5150 ms)",
       "actor": "reaper",
@@ -173,6 +179,21 @@
     },
     {
       "action": "assert",
+      "label": "At least 0.5 sec after the previous bolt",
+      "actor": "reaper",
+      "metric": "game_time_ms",
+      "relative_to": "left_ms",
+      "min": 500,
+      "max": 650
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "game_time_ms",
+      "save_as": "right_ms"
+    },
+    {
+      "action": "assert",
       "label": "REGRESSION the right orb left 5.5 sec after the cast (5400 to 5650 ms)",
       "actor": "reaper",
       "metric": "game_time_ms",
@@ -212,6 +233,21 @@
       "spell": 500623,
       "equals": 0,
       "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "At least 0.5 sec after the previous bolt",
+      "actor": "reaper",
+      "metric": "game_time_ms",
+      "relative_to": "right_ms",
+      "min": 500,
+      "max": 650
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "game_time_ms",
+      "save_as": "head_ms"
     },
     {
       "action": "assert",

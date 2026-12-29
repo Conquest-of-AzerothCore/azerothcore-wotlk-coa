@@ -3,8 +3,8 @@
   "name": "Dark Soul: Armor of Living Souls counts Life Tap healing from the Spectral Warden",
   "contract": [
     "Life Tap 706788 heals the Reaper for 200% of the Spectral Warden's damage. At full health that is overhealing,",
-    "and Dark Soul 706784 turns 25% of it into bonus maximum health, up to the 10% armor penetration of Azzinoth's",
-    "Rage 804611. The Reaper knows no other healing ability and the enemy is passive."
+    "and Dark Soul 706784 turns 25% of it into bonus maximum health: half of the damage the guardian dealt, up to the 10%",
+    "armor penetration of Azzinoth's Rage 804611. The Reaper knows no other healing ability and the enemy is passive."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -92,6 +92,38 @@
       "relative_to": "base",
       "min": 1,
       "within_ms": 20000
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "owned_creature_damage_total",
+      "entry": 100481,
+      "save_as": "dealt"
+    },
+    {
+      "action": "assert",
+      "label": "The bonus is half of the guardian's damage, counted once",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "ratio_to": "dealt",
+      "min": 0.49,
+      "max": 0.501
+    },
+    {
+      "action": "wait",
+      "label": "Let the guardian deal far more than the cap allows",
+      "ms": 18000
+    },
+    {
+      "action": "assert",
+      "label": "The bonus stops at 10% of maximum health",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "ratio_to": "base",
+      "min": 0.0985,
+      "max": 0.1001
     }
   ]
 }

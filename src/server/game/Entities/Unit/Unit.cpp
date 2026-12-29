@@ -9728,9 +9728,10 @@ int32 Unit::HealBySpell(HealInfo& healInfo, bool critical)
     // calculate heal absorb and reduce healing
     CalcHealAbsorb(healInfo);
 
+    uint32 const previousHealth = recipient->GetHealth();
     int32 gain = Unit::DealHeal(healInfo.GetHealer(), healInfo.GetTarget(), healInfo.GetHeal());
     healInfo.SetEffectiveHeal(gain);
-    sScriptMgr->OnHealResolved(healInfo);
+    sScriptMgr->OnHealResolved(healInfo, recipient->GetHealth() - std::min(recipient->GetHealth(), previousHealth));
 
     SendHealSpellLog(healInfo, critical);
     return gain;

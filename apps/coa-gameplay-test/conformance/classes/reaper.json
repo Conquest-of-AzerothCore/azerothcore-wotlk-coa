@@ -14686,7 +14686,7 @@
       "kind": "metric_delta",
       "variant": "stamina",
       "label_suffix": "stamina",
-      "quote": "Increases your Stamina equal to your Armor penetration rating.",
+      "quote": "Increases your Stamina equal to your Armor penetration rating, excluding the bonus from Spectre Strength.",
       "trigger_spell": 60235,
       "gate_spell": 706784,
       "learn": [

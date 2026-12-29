@@ -24,9 +24,9 @@ void ScriptMgr::OnBeforeHealAbsorb(HealInfo& healInfo)
     CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_BEFORE_HEAL_ABSORB, script->OnBeforeHealAbsorb(healInfo));
 }
 
-void ScriptMgr::OnHealResolved(HealInfo const& healInfo)
+void ScriptMgr::OnHealResolved(HealInfo const& healInfo, uint32 restoredHealth)
 {
-    CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_HEAL_RESOLVED, script->OnHealResolved(healInfo));
+    CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_HEAL_RESOLVED, script->OnHealResolved(healInfo, restoredHealth));
 }
 
 void ScriptMgr::OnAfterAuraEffectCalculateAmount(AuraEffect const* effect, Unit* caster, int32& amount)
