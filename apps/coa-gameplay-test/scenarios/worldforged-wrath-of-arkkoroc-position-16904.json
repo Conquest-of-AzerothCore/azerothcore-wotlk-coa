@@ -1,19 +1,20 @@
 {
   "schema": 1,
-  "name": "The Wrath of Arkkoroc stands outside the Altar of the Sea God (#16904)",
+  "name": "The Wrath of Arkkoroc hovers away from the Altar of the Sea God (#16904)",
   "contract": [
     "Issue #16904: The Wrath of Arkkoroc (pickup 254430, guid 6942308) was missing from the Temple of Arkkoran.",
     "It was spawned at 3857.97, -7172.12, the same spot as the Altar of the Sea God, so the altar's model hid it.",
-    "Expected: it stands against the outside of the well, over three yards from the altar's old and new positions,",
-    "and a player beside it on the temple floor can open it. The position is the PR author's placement."
+    "Ascension footage shows it hovering in front of the outer platform's wall, with the player a few yards away at",
+    "map coordinates 76.99, 43.22, which are 3879.7, -7180.4 in the world. Expected: it is over 15 yards from the",
+    "altar, within five yards of that player and clear of the floor, and a player beside it can open it."
   ],
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": 3857.64,
-    "y": -7177.6,
-    "z": 22.6,
-    "o": 1.57
+    "x": 3877.9,
+    "y": -7179.7,
+    "z": 22.4,
+    "o": 2.8
   },
   "players": [
     {
@@ -32,13 +33,15 @@
       "metric": "nearby_gameobject_count", "entry": 254430, "equals": 1},
     {"action": "assert", "label": "DISCRIMINATING: the pickup is outside the altar's old position", "actor": "p",
       "metric": "spawn_distance", "guid": 6942308, "spawn_type": "gameobject", "x": 3857.979, "y": -7172.116,
-      "z": 24.03, "min": 3},
-    {"action": "assert", "label": "The pickup is outside the altar's new position", "actor": "p",
-      "metric": "spawn_distance", "guid": 6942308, "spawn_type": "gameobject", "x": 3858.306, "y": -7172.6069,
-      "z": 23.0279, "min": 3},
+      "z": 24.03, "min": 15},
+    {"action": "assert", "label": "The pickup is beside the footage's player", "actor": "p",
+      "metric": "spawn_distance", "guid": 6942308, "spawn_type": "gameobject", "x": 3879.73, "y": -7180.39,
+      "z": 22.24, "max": 5},
     {"action": "assert", "label": "The pickup stands at its position", "actor": "p",
-      "metric": "spawn_distance", "guid": 6942308, "spawn_type": "gameobject", "x": 3857.6449, "y": -7175.7556,
-      "z": 23.7317, "max": 0.1},
+      "metric": "spawn_distance", "guid": 6942308, "spawn_type": "gameobject", "x": 3875.7506, "y": -7179.1525,
+      "z": 23.7481, "max": 0.1},
+    {"action": "assert", "label": "The pickup hovers over the floor", "actor": "p",
+      "metric": "spawn_ground_gap", "guid": 6942308, "spawn_type": "gameobject", "min": 1.5, "max": 1.9},
     {"action": "set_aura", "label": "Fixture: the guards cannot interrupt the opening", "actor": "p", "spell": 642,
       "stacks": 1},
     {"action": "cast", "label": "Open the pickup", "actor": "p", "spell": 3365, "target_gameobject": 254430},
