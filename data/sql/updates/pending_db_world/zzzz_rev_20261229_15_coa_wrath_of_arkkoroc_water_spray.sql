@@ -15,9 +15,9 @@ ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `minlevel` = VALUES(`minlevel`)
 
 DELETE FROM `creature_template_model` WHERE `CreatureID` = 9560100;
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`) VALUES
-(9560100, 0, 130275, 1, 1);
+(9560100, 0, 130275, 0.7, 1);
 
 DELETE FROM `creature` WHERE `guid` = 15390048;
 INSERT INTO `creature` (`guid`, `id`, `map`, `spawnMask`, `phaseMask`, `equipment_id`, `position_x`, `position_y`,
     `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `MovementType`) VALUES
-(15390048, 9560100, 1, 1, 1, 0, 3875.7506, -7179.1525, 22.058, 0, 60, 0, 0);
+(15390048, 9560100, 1, 1, 1, 0, 3875.6946, -7179.1396, 22.057053, 6.2160954, 60, 0, 0);

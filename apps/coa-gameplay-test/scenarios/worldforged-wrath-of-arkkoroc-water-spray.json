@@ -4,8 +4,8 @@
   "contract": [
     "Ascension footage shows The Wrath of Arkkoroc (pickup 254430) hovering over a white water spray. The PR author",
     "matched it in the client to display 130275, Water_State.m2. Expected: one Water Spray (9560100) with that",
-    "display is on the floor straight below the pickup, it cannot be selected or attacked, and the pickup still",
-    "opens. The rendered effect itself is not observable here."
+    "display, at 0.7 scale, is on the floor below the pickup, it cannot be selected or attacked, and the pickup",
+    "still opens. Position and scale are the PR author's, set in game against the footage. The rendered effect itself is not observable here."
   ],
   "timeout_ms": 60000,
   "location": {
@@ -30,15 +30,17 @@
     {"action": "wait", "label": "Let the area load", "ms": 3000},
     {"action": "assert", "label": "DISCRIMINATING: one water spray is in the area", "actor": "p",
       "metric": "nearby_creature_count", "entry": 9560100, "equals": 1, "within_ms": 3000},
-    {"action": "assert", "label": "The spray is straight below the pickup", "actor": "p",
-      "metric": "spawn_distance", "guid": 15390048, "spawn_type": "creature", "x": 3875.7506, "y": -7179.1525,
-      "z": 22.058, "max": 0.1},
+    {"action": "assert", "label": "The spray is below the pickup", "actor": "p",
+      "metric": "spawn_distance", "guid": 15390048, "spawn_type": "creature", "x": 3875.6946, "y": -7179.1396,
+      "z": 22.057053, "max": 0.1},
     {"action": "assert", "label": "The spray is on the floor", "actor": "p", "metric": "spawn_ground_gap",
       "guid": 15390048, "spawn_type": "creature", "min": -0.1, "max": 0.1},
     {"action": "bind_nearby", "label": "Watch the spray", "actor": "p", "as": "spray", "entry": 9560100,
       "radius": 20},
     {"action": "assert", "label": "The spray shows the water display", "actor": "spray", "metric": "display_id",
       "equals": 130275},
+    {"action": "assert", "label": "The spray is at 0.7 scale", "actor": "spray", "metric": "object_scale",
+      "min": 0.69, "max": 0.71},
     {"action": "assert", "label": "The spray cannot be selected or attacked", "actor": "p",
       "metric": "unit_flag_set", "target": "spray", "field": 1, "mask": 33555202, "equals": 1},
     {"action": "set_aura", "label": "Fixture: nothing can interrupt the opening", "actor": "p", "spell": 642,
