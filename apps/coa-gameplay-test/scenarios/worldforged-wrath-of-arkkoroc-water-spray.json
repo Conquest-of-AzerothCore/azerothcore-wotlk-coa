@@ -2,10 +2,11 @@
   "schema": 1,
   "name": "A water spray plays under The Wrath of Arkkoroc in the Temple of Arkkoran",
   "contract": [
-    "Ascension footage shows The Wrath of Arkkoroc (pickup 254430) hovering over a white water spray. The PR author",
-    "matched it in the client to display 130275, Water_State.m2. Expected: one Water Spray (9560100) with that",
-    "display, at 0.7 scale, is on the floor below the pickup, it cannot be selected or attacked, and the pickup",
-    "still opens. Position and scale are the PR author's, set in game against the footage. The rendered effect itself is not observable here."
+    "Ascension footage shows The Wrath of Arkkoroc (pickup 254430) hovering over a white water spray. The PR",
+    "author matched it in the client to display 130275, Water_State.m2. Expected: one Water Spray (9560100) with",
+    "that display, at 0.7 scale, is on the floor below the pickup, it cannot be selected or attacked, and the",
+    "pickup still opens. Position and scale are the PR author's, set in game against the footage. The rendered",
+    "effect itself is not observable here."
   ],
   "timeout_ms": 60000,
   "location": {
