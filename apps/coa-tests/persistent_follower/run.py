@@ -281,6 +281,8 @@ def check_binding():
             ("17_coa_threshwackonator_keeps_following", 6669, ("9001, 2078", "9002, 452"))):
         sql = (PENDING / f"zzzz_rev_20261229_{name}.sql").read_text(encoding="utf-8")
         assert f"SET `ScriptName` = '{SCRIPT}' WHERE `entry` = {entry};" in sql
+        if entry == 6669:
+            assert "SET `action_param2` = 180" in sql
         assert re.findall(r" 45, (900\d, \d+), 0, 0, 0, 0, 1,", sql) == list(limits)
 
 

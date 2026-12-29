@@ -2,6 +2,10 @@
 -- Data 9001 is the quest that must stay incomplete, data 9002 the area the follower may not leave
 UPDATE `creature_template` SET `ScriptName` = 'npc_coa_persistent_follower' WHERE `entry` = 6669;
 
+-- It follows behind the player (angle 180), not in front (angle 0)
+UPDATE `smart_scripts` SET `action_param2` = 180
+WHERE `entryorguid` = 666900 AND `source_type` = 9 AND `id` = 3 AND `action_type` = 29;
+
 DELETE FROM `smart_scripts` WHERE `entryorguid` = 666900 AND `source_type` = 9 AND `id` IN (4, 5);
 INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`,
     `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `event_param5`,
