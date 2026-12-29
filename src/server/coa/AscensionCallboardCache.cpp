@@ -46,6 +46,7 @@ constexpr uint32 ReachedItemLevelRecountIndex = 1;
 constexpr uint32 ReachedItemLevelRecountVersion = 2;
 constexpr uint32 HighestItemLevelReachedCriterion = 80129;
 constexpr uint32 PointsPerDisplayedPoint = 10;
+constexpr std::size_t FewestUpgradeChoices = 10;
 
 struct StagedCache
 {
@@ -284,6 +285,8 @@ bool PickReward(Player* player, CallboardPool const& pool, uint32 averageItemLev
         if (reward->itemLevel >= averageItemLevel)
             upgrades.push_back(reward);
     }
+    if (upgrades.size() < FewestUpgradeChoices)
+        upgrades.clear();
 
     auto const templateOf = [](AscensionCacheRewards::Reward const* reward)
     {
