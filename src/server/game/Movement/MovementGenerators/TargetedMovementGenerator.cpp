@@ -666,6 +666,9 @@ bool FollowMovementGenerator<T>::DoUpdate(T* owner, uint32 time_diff)
         else
             i_path->Clear();
 
+        bool const canTeleport = !cOwner || !cOwner->AI() || cOwner->AI()->CanTeleportToFollowedPlayer();
+        i_path->SetKeepTruncatedPath(!canTeleport);
+
         target->MovePositionToFirstCollision(targetPosition, owner->GetCombatReach() + _range, target->ToAbsoluteAngle(_angle.RelativeAngle) - target->GetOrientation());
 
         float x, y, z;
@@ -681,7 +684,7 @@ bool FollowMovementGenerator<T>::DoUpdate(T* owner, uint32 time_diff)
                 owner->StopMoving();
 
             // Teleport if stuck and too far away
-            if (cOwner && isFollowingPlayer)
+            if (cOwner && isFollowingPlayer && canTeleport)
             {
                 float const distance = owner->GetDistance2d(target);
                 if (distance > 20.f)

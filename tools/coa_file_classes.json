@@ -500,6 +500,7 @@
     "src/server/coa/CoAOtherSideEmbryo.cpp": "encounter scripts of one dungeon's creatures, spells and doors",
     "src/server/coa/CoAOtherSideMuzah.cpp": "encounter scripts of one dungeon's creatures, spells and doors",
     "src/server/coa/CoAOtherSideTrash.cpp": "encounter scripts of one dungeon's creatures, spells and doors",
+    "src/server/coa/CoAPersistentFollower.cpp": "opt-in quest follower range rule, no class behavior",
     "src/server/coa/CoAPlayerTicket.cpp": "player ticket service and its commands",
     "src/server/coa/CoAPlayerTicketService.h": "player ticket service and its commands",
     "src/server/coa/CoAProbeRelay.cpp": "client lab addon-message relay: chat hook and line parsing",
