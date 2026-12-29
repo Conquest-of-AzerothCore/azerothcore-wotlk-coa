@@ -30,6 +30,12 @@
       "value": 1
     },
     {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
       "action": "wait",
       "ms": 3000
     },
@@ -50,12 +56,6 @@
       "spawn_type": "gameobject",
       "min": -0.3,
       "max": 0.6
-    },
-    {
-      "action": "set_aura",
-      "actor": "p",
-      "spell": 642,
-      "stacks": 1
     },
     {
       "action": "cast",
@@ -89,6 +89,18 @@
       "actor": "p"
     },
     {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
       "action": "teleport",
       "actor": "p",
       "map": 0,
@@ -118,12 +130,6 @@
       "spawn_type": "gameobject",
       "min": -0.3,
       "max": 0.6
-    },
-    {
-      "action": "set_aura",
-      "actor": "p",
-      "spell": 642,
-      "stacks": 1
     },
     {
       "action": "cast",
@@ -157,6 +163,18 @@
       "actor": "p"
     },
     {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
       "action": "teleport",
       "actor": "p",
       "map": 0,
@@ -185,12 +203,6 @@
       "min": -0.3,
       "max": 0.6,
       "entry": 90528
-    },
-    {
-      "action": "set_aura",
-      "actor": "p",
-      "spell": 642,
-      "stacks": 1
     },
     {
       "action": "cast",
@@ -224,6 +236,18 @@
       "actor": "p"
     },
     {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
       "action": "teleport",
       "actor": "p",
       "map": 1,
@@ -253,12 +277,6 @@
       "spawn_type": "gameobject",
       "min": -0.3,
       "max": 0.6
-    },
-    {
-      "action": "set_aura",
-      "actor": "p",
-      "spell": 642,
-      "stacks": 1
     },
     {
       "action": "cast",
@@ -292,6 +310,18 @@
       "actor": "p"
     },
     {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
       "action": "teleport",
       "actor": "p",
       "map": 1,
@@ -321,12 +351,6 @@
       "spawn_type": "gameobject",
       "min": -0.3,
       "max": 0.6
-    },
-    {
-      "action": "set_aura",
-      "actor": "p",
-      "spell": 642,
-      "stacks": 1
     },
     {
       "action": "cast",

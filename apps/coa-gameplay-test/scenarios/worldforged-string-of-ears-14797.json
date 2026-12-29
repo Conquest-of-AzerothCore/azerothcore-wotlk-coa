@@ -28,6 +28,12 @@
       "value": 1
     },
     {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
       "action": "wait",
       "ms": 3000
     },
@@ -38,6 +44,18 @@
       "metric": "nearby_gameobject_count",
       "entry": 1345143,
       "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
     },
     {
       "action": "teleport",
@@ -59,12 +77,6 @@
       "metric": "nearby_gameobject_count",
       "entry": 1345142,
       "equals": 1
-    },
-    {
-      "action": "set_aura",
-      "actor": "p",
-      "spell": 642,
-      "stacks": 1
     },
     {
       "action": "cast",

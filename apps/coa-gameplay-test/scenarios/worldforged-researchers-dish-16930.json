@@ -29,6 +29,12 @@
       "value": 1
     },
     {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
       "action": "wait",
       "ms": 3000
     },
@@ -51,12 +57,6 @@
       "y": -2431.9012,
       "z": 553.5995,
       "max": 0.05
-    },
-    {
-      "action": "set_aura",
-      "actor": "p",
-      "spell": 642,
-      "stacks": 1
     },
     {
       "action": "cast",
