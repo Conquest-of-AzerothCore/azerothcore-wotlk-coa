@@ -276,7 +276,8 @@ def check_binding():
     loader = (ROOT / "src/server/coa/CoAScriptLoader.cpp").read_text(encoding="utf-8")
     assert loader.count("AddSC_CoAPersistentFollower();") == 2
     for name, entry, limits in (
-            ("16_coa_petals_butterflies_keep_following", 161847, ("9001, 1660017",)),):
+            ("16_coa_petals_butterflies_keep_following", 161847, ("9001, 1660017",)),
+            ("17_coa_threshwackonator_keeps_following", 6669, ("9001, 2078", "9002, 452"))):
         sql = (PENDING / f"zzzz_rev_20261229_{name}.sql").read_text(encoding="utf-8")
         assert f"SET `ScriptName` = '{SCRIPT}' WHERE `entry` = {entry};" in sql
         assert re.findall(r" 45, (900\d, \d+), 0, 0, 0, 0, 1,", sql) == list(limits)
