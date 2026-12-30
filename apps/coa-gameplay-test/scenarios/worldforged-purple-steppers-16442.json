@@ -1,16 +1,17 @@
 {
   "schema": 1,
-  "name": "Worldforged Twilight Post Supplies (Purple Steppers) stands at its corrected spot (#16442)",
+  "name": "Worldforged Twilight Post Supplies (Purple Steppers) stands between the crates (#16442)",
   "contract": [
     "#16442: the Worldforged Twilight Post Supplies pickup (356432, guid 6942047) floated 1.1 yd above the ground",
-    "in Silithus at z 8.183. It now stands on the ground. It opens and holds Purple Steppers (410076)."
+    "in Silithus at (-6678.1, 1527.2, 8.183). It is back at its recorded position on the ground between the",
+    "Twilight Post's crates, 17 yd away. It opens and holds Purple Steppers (410076)."
   ],
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": -6677.1,
-    "y": 1527.2,
-    "z": 7.09,
+    "x": -6686.38,
+    "y": 1541.91,
+    "z": 8.16,
     "o": 3.14
   },
   "players": [
@@ -52,9 +53,9 @@
       "metric": "spawn_distance",
       "guid": 6942047,
       "spawn_type": "gameobject",
-      "x": -6678.1001,
-      "y": 1527.2,
-      "z": 7.1003,
+      "x": -6687.383,
+      "y": 1541.912,
+      "z": 8.183,
       "max": 0.05
     },
     {
@@ -64,8 +65,8 @@
       "metric": "spawn_ground_gap",
       "guid": 6942047,
       "spawn_type": "gameobject",
-      "min": -0.3,
-      "max": 0.3
+      "min": -0.2,
+      "max": 0.2
     },
     {
       "action": "cast",
