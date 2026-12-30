@@ -686,6 +686,7 @@ namespace AzzarFaire::VerticalAscent
         Tell(PlaceText(place) + " place: " + member.name, true);
         Tell(AscentTag + "Goal reached by: " + member.name);
         Unsuit(member, player);
+        player->RemoveAurasDueToSpell(SpellCheckpointReached);
         Award(member, player, place);
     }
 
@@ -697,6 +698,7 @@ namespace AzzarFaire::VerticalAscent
 
         bool const wasInside = member.vehicle && member.suited;
         Unsuit(member, player);
+        player->RemoveAurasDueToSpell(SpellCheckpointReached);
         Spot const spot = LobbySlot(member.slot);
         member.ownMoveUntil = _now + LobbyMoveMs;
         if (wasInside)

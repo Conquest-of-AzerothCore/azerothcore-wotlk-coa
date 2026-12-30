@@ -51,6 +51,9 @@ achievements count every match that pays tickets, its win achievements every mat
 sprint achievements count Escapist's Jump (255592) and Wonka Sprint (257449) while the match runs; 50 jumps in one match
 earn Leap of Faith.
 
+Checkpoint Reached (992661) counts the checkpoints of one Vertical Ascent climb. It ends at the goal, in the lobby and
+on every other map, also at login.
+
 ## Commands
 
 Each command row in the world database carries its full syntax; `.help azzar <game>` lists it.
