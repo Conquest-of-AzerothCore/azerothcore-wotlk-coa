@@ -43,7 +43,7 @@ namespace
 
     void ShowMountAsWonka(Unit* rider)
     {
-        uint32 const shown = rider->GetMountID();
+        uint32 const shown = rider->HasMountedAura() ? rider->GetMountID() : 0;
         if (!shown)
             return;
 
