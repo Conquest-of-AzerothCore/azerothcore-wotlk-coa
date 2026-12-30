@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "name": "Worldforged Pristine Feather (Pristine Tethis Feather) stands at its corrected spot (#16898)",
+  "name": "Worldforged Pristine Feather (Pristine Tethis Feather) lies at its recorded spot (#16898)",
   "contract": [
     "#16898: the Worldforged Pristine Feather pickup (95725, guid 6940910) was 1.9 yd under the ground of the",
-    "Cape of Stranglethorn at z 15.491. It now lies on the ground. It opens and holds Pristine Tethis Feather",
-    "(415066)."
+    "Cape of Stranglethorn at (-13081, 373, 15.491). It is back at its recorded position on the ground, 20 yd",
+    "away. It opens and holds Pristine Tethis Feather (415066)."
   ],
   "timeout_ms": 60000,
   "location": {
     "map": 0,
-    "x": -13080,
-    "y": 373,
-    "z": 17.31,
+    "x": -13070.51,
+    "y": 390.22,
+    "z": 15.58,
     "o": 3.14
   },
   "players": [
@@ -53,9 +53,9 @@
       "metric": "spawn_distance",
       "guid": 6940910,
       "spawn_type": "gameobject",
-      "x": -13081,
-      "y": 373,
-      "z": 17.3978,
+      "x": -13071.507,
+      "y": 390.22,
+      "z": 15.491,
       "max": 0.05
     },
     {
@@ -65,8 +65,8 @@
       "metric": "spawn_ground_gap",
       "guid": 6940910,
       "spawn_type": "gameobject",
-      "min": -0.3,
-      "max": 0.3
+      "min": -0.2,
+      "max": 0.2
     },
     {
       "action": "cast",
