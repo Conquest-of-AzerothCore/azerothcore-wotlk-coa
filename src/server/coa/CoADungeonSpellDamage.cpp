@@ -105,7 +105,7 @@ namespace
     float GrownBossSpell(Unit const* target, Unit const* attacker, SpellInfo const* spellInfo, float damage)
     {
         if (!spellInfo || DungeonSpellDamage::IsHealthShare(spellInfo)
-            || !DungeonSpellDamage::IsMythicBossSpell(target, attacker))
+            || !DungeonSpellDamage::IsMythicBossSpell(target, attacker, spellInfo))
             return damage;
         float const cap = CoADamage::SpreadDebuff(spellInfo->Id)
             ? DungeonSpellDamage::KeystoneHitCap / CoADamage::SpreadTicks : DungeonSpellDamage::KeystoneHitCap;
@@ -254,7 +254,7 @@ public:
     {
         float multiplier = Multiplier(attacker, spellInfo) * CreatureMultiplier(attacker, spellInfo);
         if (!DungeonSpellDamage::IsHealthShare(spellInfo))
-            multiplier *= DungeonSpellDamage::HealthFactor(target, attacker);
+            multiplier *= DungeonSpellDamage::HealthFactor(target, attacker, spellInfo);
         float const dealt = GrownBossSpell(target, attacker, spellInfo, damage * multiplier);
         if (dealt != float(damage))
             damage = int32(dealt);
@@ -267,7 +267,7 @@ public:
     {
         float multiplier = Multiplier(attacker, spellInfo) * CreatureMultiplier(attacker, spellInfo);
         if (spellInfo && !spellInfo->HasAura(SPELL_AURA_PERIODIC_DAMAGE_PERCENT))
-            multiplier *= DungeonSpellDamage::HealthFactor(target, attacker);
+            multiplier *= DungeonSpellDamage::HealthFactor(target, attacker, spellInfo);
         float const dealt = GrownBossSpell(target, attacker, spellInfo, damage * multiplier);
         if (dealt != float(damage))
             damage = uint32(dealt);
@@ -332,14 +332,15 @@ Creature const* DungeonSpellDamage::MythicBossBehind(Unit const* attacker)
     return boss && Bosses.count(boss->GetEntry()) ? boss : nullptr;
 }
 
-bool DungeonSpellDamage::IsMythicBossSpell(Unit const* target, Unit const* attacker)
+bool DungeonSpellDamage::IsMythicBossSpell(Unit const* target, Unit const* attacker, SpellInfo const* spellInfo)
 {
-    return BossSpellHealthScaling() && target && target->IsPlayer() && MythicBossBehind(attacker);
+    return !CoAFierceBlowSpell::Is(spellInfo) && BossSpellHealthScaling() && target && target->IsPlayer()
+        && MythicBossBehind(attacker);
 }
 
-float DungeonSpellDamage::HealthFactor(Unit const* target, Unit const* attacker)
+float DungeonSpellDamage::HealthFactor(Unit const* target, Unit const* attacker, SpellInfo const* spellInfo)
 {
-    if (!IsMythicBossSpell(target, attacker) || MythicBossBehind(attacker)->GetVictim() == target)
+    if (!IsMythicBossSpell(target, attacker, spellInfo) || MythicBossBehind(attacker)->GetVictim() == target)
         return 1.0f;
     return std::min(float(target->GetMaxHealth()), HighestReferenceHealth) / ReferenceHealth;
 }

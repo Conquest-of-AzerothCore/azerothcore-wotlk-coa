@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "name": "Mythic Guard Fengus: his swing factors apply to Fierce Blow",
+  "contract": [
+    "Guard Fengus's swings deal 90% x 85% x 80% on Mythic: 612 of 1000. Fierce Blow replaces a swing and deals the same.",
+    "Needs CoA.Mythic.ExtraAbilities.Enable = 1 (environment AC_CO_A_MYTHIC_EXTRA_ABILITIES_ENABLE=1)."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    },
+    {
+      "id": "dps",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "dps"
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "dps",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 189,
+      "x": 855.683,
+      "y": 1321.5,
+      "z": 18.6709,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "dps",
+      "map": 189,
+      "x": 855.683,
+      "y": 1321.5,
+      "z": 18.6709,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank is in Mythic Scarlet Monastery",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: dps is in Mythic Scarlet Monastery",
+      "actor": "dps",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 14321,
+      "as": "fengus",
+      "distance": 35,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "actor": "fengus",
+      "target": "tank"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic: a 1000 swing of Guard Fengus becomes 612 on his current target",
+      "actor": "tank",
+      "metric": "script_melee_damage_taken",
+      "target": "fengus",
+      "equals": 612
+    },
+    {
+      "action": "assert",
+      "label": "Mythic: a 1000 Fierce Blow of Guard Fengus becomes the same 612 on his current target",
+      "actor": "tank",
+      "metric": "script_spell_damage_taken",
+      "spell": 975011,
+      "target": "fengus",
+      "equals": 612
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 12000,
+      "maximum": 12000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic: a 1000 swing of Guard Fengus becomes 612 on another player with 12000 health",
+      "actor": "dps",
+      "metric": "script_melee_damage_taken",
+      "target": "fengus",
+      "equals": 612
+    },
+    {
+      "action": "assert",
+      "label": "Mythic: a 1000 Fierce Blow of Guard Fengus becomes the same 612 on another player with 12000 health",
+      "actor": "dps",
+      "metric": "script_spell_damage_taken",
+      "spell": 975011,
+      "target": "fengus",
+      "equals": 612
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 14321,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: fengus is gone",
+      "actor": "fengus",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    }
+  ]
+}

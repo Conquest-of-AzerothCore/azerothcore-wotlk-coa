@@ -4,6 +4,7 @@
 #include "AscensionSpecialization.h"
 #include "Chat.h"
 #include "ChatCommand.h"
+#include "CoAFierceBlow.h"
 #include "CoAMythicExtras.h"
 #include "CoAShareDamage.h"
 #include "CommandScript.h"
@@ -10862,6 +10863,34 @@ public:
             heal = 0;
     }
 
+    static uint32 SwingDamage(Unit* attacker, uint32 damage)
+    {
+        if (IsDireMaulNorthBoss(attacker))
+            damage = damage * 85 / 100;
+        switch (attacker->GetEntry())
+        {
+            case NpcFengus: return damage * 4 / 5;
+            case NpcNoxxionSpawn: return urand(400, 600);
+            case NpcTidalMurloc: return 511;
+            case NpcLokseyHound: return 886;
+            case NpcGraveZombie: return 824;
+            case NpcBloodhound: return 303;
+            case NpcGreenskin:
+                if (BossState* state = StateOf(attacker))
+                    return damage * (100 + 5 * state->stacks) / 100;
+                return damage;
+            case NpcRioter:
+            {
+                auto minion = Minions.find(KeyOf(attacker));
+                if (minion == Minions.end())
+                    return damage;
+                auto owner = Bosses.find(minion->second.owner);
+                return owner == Bosses.end() ? damage : damage * (100 + 10 * owner->second.stacks) / 100;
+            }
+            default: return damage;
+        }
+    }
+
     void ModifyMeleeDamage(Unit* target, Unit* attacker, uint32& damage) override
     {
         if (!InMythicDungeon(attacker))
@@ -10875,18 +10904,7 @@ public:
         if (!attacker || !damage || !attacker->ToCreature() || !IsMythicClassic(attacker))
             return;
         uint32 const entry = attacker->GetEntry();
-        if (IsDireMaulNorthBoss(attacker))
-            damage = damage * 85 / 100;
-        if (entry == NpcFengus)
-        {
-            damage = damage * 4 / 5;
-            return;
-        }
-        if (entry == NpcNoxxionSpawn)
-        {
-            damage = urand(400, 600);
-            return;
-        }
+        damage = SwingDamage(attacker, damage);
         if (entry == NpcBazzalan)
         {
             if (BossState* state = StateOf(attacker); state && target && InToxicTrail(attacker->ToCreature(), *state))
@@ -10935,43 +10953,8 @@ public:
                 Spark(attacker->ToCreature(), *state);
             return;
         }
-        if (entry == NpcGreenskin)
-        {
-            if (BossState* state = StateOf(attacker))
-                damage = damage * (100 + 5 * state->stacks) / 100;
-            return;
-        }
-        if (entry == NpcTidalMurloc)
-        {
-            damage = 511;
-            return;
-        }
-        if (entry == NpcLokseyHound)
-        {
-            damage = 886;
-            return;
-        }
-        if (entry == NpcGraveZombie)
-        {
-            damage = 824;
-            return;
-        }
-        if (entry == NpcBloodhound)
-        {
-            damage = 303;
-            if (target)
-                CastAura(attacker, target, SpellLaceratingBite, 6000);
-            return;
-        }
-        if (entry == NpcRioter)
-        {
-            auto minion = Minions.find(KeyOf(attacker));
-            if (minion == Minions.end())
-                return;
-            auto owner = Bosses.find(minion->second.owner);
-            if (owner != Bosses.end())
-                damage = damage * (100 + 10 * owner->second.stacks) / 100;
-        }
+        if (entry == NpcBloodhound && target)
+            CastAura(attacker, target, SpellLaceratingBite, 6000);
     }
 
     void OnDamage(Unit* attacker, Unit* victim, uint32& damage) override
@@ -11033,6 +11016,12 @@ public:
         if (damage > 0 && DuelBlocked(attacker, target))
         {
             damage = 0;
+            return;
+        }
+        if (CoAFierceBlowSpell::Is(spellInfo))
+        {
+            if (attacker && attacker->IsCreature() && damage > 0 && IsMythicClassic(attacker))
+                damage = int32(SwingDamage(attacker, uint32(damage)));
             return;
         }
         if (damage > 0 && IsPhysical(spellInfo) && IsDireMaulNorthBoss(attacker))
