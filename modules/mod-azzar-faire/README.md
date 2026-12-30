@@ -60,8 +60,9 @@ on every other map, also at login.
 
 The seven Wonka flags (spells 364412 to 364417 and 364746, objects 2300357 to 2300362 and 2300597) stand for 15 min.
 A click by the owner or a member of their party gives a 15 min buff: every mount looks like the wonka of the flag's
-color and keeps its own speed. A new color replaces the old one. The Rainbow Flag gives a random one of the six colors
-per click. That is this fork's own rule, as the client record of that flag names no spell.
+color and keeps its own speed. A new color replaces the old one. When the buff ends during a ride, the mount looks as it
+did before. The Rainbow Flag gives a random one of the six colors per click. That is this fork's own rule, as the client
+record of that flag names no spell.
 
 ## Commands
 

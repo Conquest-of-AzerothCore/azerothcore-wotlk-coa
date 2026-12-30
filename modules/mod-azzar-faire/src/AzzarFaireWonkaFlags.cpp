@@ -1,11 +1,11 @@
 #include "Containers.h"
+#include "DataMap.h"
 #include "GameObject.h"
 #include "GameObjectScript.h"
 #include "Group.h"
-#include "MountDisplayFallback.h"
 #include "ObjectMgr.h"
 #include "Player.h"
-#include "SpellAuraEffects.h"
+#include "SpellAuras.h"
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
 #include "UnitScript.h"
@@ -27,31 +27,51 @@ namespace
     constexpr WonkaLook Yellow = { 364428, 373562 };
     constexpr std::array Looks = { Red, Cyan, Purple, Orange, Green, Yellow };
 
-    uint32 MountDisplay(uint32 mountCreature)
+    constexpr char const* WonkaRideKey = "AzzarFaireWonkaRide";
+
+    struct WonkaRide : DataMap::Base
+    {
+        uint32 ownDisplay = 0;
+        uint32 wonkaDisplay = 0;
+    };
+
+    uint32 WonkaDisplay(uint32 mountCreature)
     {
         CreatureTemplate const* creature = sObjectMgr->GetCreatureTemplate(mountCreature);
-        if (!creature)
-            return MountDisplayFallback::For(mountCreature);
-
-        CreatureModel model = *ObjectMgr::ChooseDisplayId(creature);
-        sObjectMgr->GetCreatureModelRandomGender(&model, creature);
-        return model.CreatureDisplayID;
-    }
-
-    void ShowMountAs(Unit* rider, uint32 mountCreature)
-    {
-        if (!rider->GetMountID())
-            return;
-
-        if (uint32 const display = MountDisplay(mountCreature))
-            rider->SetUInt32Value(UNIT_FIELD_MOUNTDISPLAYID, display);
+        return creature ? ObjectMgr::ChooseDisplayId(creature)->CreatureDisplayID : 0;
     }
 
     void ShowMountAsWonka(Unit* rider)
     {
+        uint32 const shown = rider->GetMountID();
+        if (!shown)
+            return;
+
         for (WonkaLook const& look : Looks)
-            if (rider->HasAura(look.buff))
-                ShowMountAs(rider, look.mountCreature);
+        {
+            uint32 const wonka = rider->HasAura(look.buff) ? WonkaDisplay(look.mountCreature) : 0;
+            if (!wonka)
+                continue;
+
+            WonkaRide* ride = rider->CustomData.GetDefault<WonkaRide>(WonkaRideKey);
+            if (shown != ride->wonkaDisplay)
+                ride->ownDisplay = shown;
+
+            ride->wonkaDisplay = wonka;
+            rider->SetUInt32Value(UNIT_FIELD_MOUNTDISPLAYID, wonka);
+        }
+    }
+
+    void ShowOwnMount(Unit* rider)
+    {
+        WonkaRide const* ride = rider->CustomData.Get<WonkaRide>(WonkaRideKey);
+        if (!ride)
+            return;
+
+        if (rider->GetMountID() == ride->wonkaDisplay)
+            rider->SetUInt32Value(UNIT_FIELD_MOUNTDISPLAYID, ride->ownDisplay);
+
+        rider->CustomData.Erase(WonkaRideKey);
     }
 }
 
@@ -68,31 +88,36 @@ class spell_azzar_wonka_mount : public AuraScript
         ShowMountAsWonka(GetTarget());
     }
 
-    void ShowOwnMount(AuraEffect const* /*effect*/, AuraEffectHandleModes /*mode*/)
+    void EndWonkaLook(AuraEffect const* /*effect*/, AuraEffectHandleModes /*mode*/)
     {
-        Unit::AuraEffectList const& mounts = GetTarget()->GetAuraEffectsByType(SPELL_AURA_MOUNTED);
-        if (!mounts.empty())
-            ShowMountAs(GetTarget(), mounts.front()->GetMiscValue());
+        ShowOwnMount(GetTarget());
     }
 
     void Register() override
     {
         AfterEffectApply += AuraEffectApplyFn(spell_azzar_wonka_mount::ReplaceOtherColors,
             EFFECT_0, SPELL_AURA_DUMMY, AURA_EFFECT_HANDLE_REAL);
-        AfterEffectRemove += AuraEffectRemoveFn(spell_azzar_wonka_mount::ShowOwnMount,
+        AfterEffectRemove += AuraEffectRemoveFn(spell_azzar_wonka_mount::EndWonkaLook,
             EFFECT_0, SPELL_AURA_DUMMY, AURA_EFFECT_HANDLE_REAL);
     }
 };
 
-class AzzarFaireWonkaMountUp final : public UnitScript
+class AzzarFaireWonkaMounts final : public UnitScript
 {
 public:
-    AzzarFaireWonkaMountUp() : UnitScript("AzzarFaireWonkaMountUp", true, { UNITHOOK_ON_AURA_APPLY }) { }
+    AzzarFaireWonkaMounts() : UnitScript("AzzarFaireWonkaMounts", true,
+        { UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE }) { }
 
     void OnAuraApply(Unit* unit, Aura* aura) override
     {
         if (aura->HasEffectType(SPELL_AURA_MOUNTED))
             ShowMountAsWonka(unit);
+    }
+
+    void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode /*mode*/) override
+    {
+        if (application->GetBase()->HasEffectType(SPELL_AURA_MOUNTED))
+            unit->CustomData.Erase(WonkaRideKey);
     }
 };
 
@@ -115,6 +140,6 @@ public:
 void AddSC_azzar_faire_wonka_flags()
 {
     RegisterSpellScript(spell_azzar_wonka_mount);
-    new AzzarFaireWonkaMountUp();
+    new AzzarFaireWonkaMounts();
     new go_azzar_faire_rainbow_flag();
 }
