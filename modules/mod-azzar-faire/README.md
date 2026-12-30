@@ -6,10 +6,10 @@ maps 960 and 968. The Faire's world data is in the world database updates.
 ## Layout
 
 `src/` holds the Faire-wide code: the portal switch, the candy, the Raffle Stand purchase credit, the login credit for
-the achievements of two quests, the achievement for resting in your own beach chair (object 2300290), the `.azzar`
-command root, the shared mini-game framework (`AzzarFaireGame`), the instance scripts of maps 960 and 968 that host one
-game session each, and the shared exit portal (creatures 9997810 and 99652) and return spell (255753). Each mini-game
-has its own folder, `src/<Game>/` and `tests/<Game>/`.
+the achievements of two quests, the achievement for resting in your own beach chair (object 2300290), the Wonka flags,
+the `.azzar` command root, the shared mini-game framework (`AzzarFaireGame`), the instance scripts of maps 960 and 968
+that host one game session each, and the shared exit portal (creatures 9997810 and 99652) and return spell (255753).
+Each mini-game has its own folder, `src/<Game>/` and `tests/<Game>/`.
 
 ## Configuration
 
@@ -54,6 +54,13 @@ platform field starts beyond it.
 
 Checkpoint Reached (992661) counts the checkpoints of one Vertical Ascent climb. It ends at the goal, in the lobby and
 on every other map, also at login.
+
+## Wonka flags
+
+The seven Wonka flags (spells 364412 to 364417 and 364746, objects 2300357 to 2300362 and 2300597) stand for 15 min.
+A click by the owner or a member of their party gives a 15 min buff: every mount looks like the wonka of the flag's
+color and keeps its own speed. A new color replaces the old one. The Rainbow Flag gives a random one of the six colors
+per click. That is this fork's own rule, as the client record of that flag names no spell.
 
 ## Commands
 
