@@ -49,7 +49,8 @@ Vertical Ascent, Wonka Wonka!, Rainbow Race, Bullet Romper and Shadow Eye give t
 quest starters. A.B.Y.S.S. keeps the original quest credit calls; its quests are not in the database. Its match
 achievements count every match that pays tickets, its win achievements every match the player survives. The jump and
 sprint achievements count Escapist's Jump (255592) and Wonka Sprint (257449) while the match runs; 50 jumps in one match
-earn Leap of Faith.
+earn Leap of Faith. The temple model has an invisible wall at x 719.7, between the spectators and the abyss, so the
+platform field starts beyond it.
 
 Checkpoint Reached (992661) counts the checkpoints of one Vertical Ascent climb. It ends at the goal, in the lobby and
 on every other map, also at login.

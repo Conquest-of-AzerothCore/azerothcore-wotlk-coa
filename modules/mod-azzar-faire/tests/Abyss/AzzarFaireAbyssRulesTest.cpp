@@ -6,15 +6,24 @@ using namespace AzzarFaire::Abyss;
 TEST(AzzarFaireAbyss, TilesSitOnTheTempleGrid)
 {
     Point const corner = TilePosition(1, 1);
-    EXPECT_FLOAT_EQ(corner.x, 766.4f - 3.5f * 14.2f);
+    EXPECT_FLOAT_EQ(corner.x, 780.6f - 3.5f * 14.2f);
     EXPECT_FLOAT_EQ(corner.y, 800.0f - 5.0f * 14.2f);
     EXPECT_FLOAT_EQ(corner.z, 101.0f);
     Point const middle = TilePosition(4, 6);
-    EXPECT_FLOAT_EQ(middle.x, 766.4f - 0.5f * 14.2f);
+    EXPECT_FLOAT_EQ(middle.x, 780.6f - 0.5f * 14.2f);
     EXPECT_FLOAT_EQ(middle.y, 800.0f);
     Point const start = PathStart();
-    EXPECT_FLOAT_EQ(start.x, 766.4f + 3.5f * 14.2f);
+    EXPECT_FLOAT_EQ(start.x, 780.6f + 3.5f * 14.2f);
     EXPECT_FLOAT_EQ(start.y, 800.0f);
+}
+
+TEST(AzzarFaireAbyss, FirstRowLeavesRoomToFallBeforeTheInvisibleWall)
+{
+    float const invisibleWallX = 719.7f;
+    float const vortexWidth = 2.031f;
+    for (int32_t column = 1; column <= Columns; ++column)
+        EXPECT_GT(TilePosition(1, column).x - TileHalf, invisibleWallX + vortexWidth);
+    EXPECT_LT(Lobby.x, invisibleWallX);
 }
 
 TEST(AzzarFaireAbyss, PatternsLeaveTheLuaHoles)

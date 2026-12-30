@@ -107,7 +107,7 @@ namespace AzzarFaire::Abyss
     constexpr uint32_t TicketsWin = 500;
     constexpr uint32_t TicketsOut = 50;
 
-    constexpr Point Center = { 766.4f, 800.0f, 101.0f };
+    constexpr Point Center = { 780.6f, 800.0f, 101.0f };
     constexpr Spot Lobby = { 681.4f, 800.0f, 111.6f, 0.0f };
     constexpr float LobbySpread = 7.0f;
     constexpr Point PortalAt = { 676.4f, 830.0f, 111.3f };
