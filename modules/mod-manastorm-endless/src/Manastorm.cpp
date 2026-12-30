@@ -955,9 +955,7 @@ public:
 
         if (Map const* map = player->FindMap(); map && map->IsScriptedPrivateInstance() &&
             ManastormDataStore::Instance().IsStageMap(map->GetId()))
-        {
             return false;
-        }
 
         ManastormRun const* run =
             ManastormMgr::Instance()
