@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Felhound Corpse (Felhound Tendril) stands at its corrected spot (#16814)",
+  "contract": [
+    "#16814: the Worldforged Felhound Corpse pickup (517232, guid 6941731) was 3.1 yd under the cave floor of the",
+    "Shrine of the Deceiver in Felwood at z 276.742. It now lies on the floor. It opens and holds Felhound",
+    "Tendril (515318)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 4768.3,
+    "y": -577,
+    "z": 279.9,
+    "o": 3.14
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16814: Felhound Corpse is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 517232,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16814: Felhound Corpse stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6941731,
+      "spawn_type": "gameobject",
+      "x": 4767.2998,
+      "y": -577,
+      "z": 279.8567,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "#16814: Felhound Corpse rests on the cave floor",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941731,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 517232
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16814: Felhound Corpse opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16814: Felhound Corpse offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 515318,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}
