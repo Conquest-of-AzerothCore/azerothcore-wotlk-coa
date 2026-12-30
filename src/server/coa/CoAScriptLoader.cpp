@@ -116,6 +116,7 @@ void AddSC_AscensionBazaarTokenCapQuestRewards();
 void AddSC_CoAPtrCharacterCopy();
 void AddSC_CoADungeonBossSpells();
 void AddSC_CoADungeonPetHealth();
+void AddSC_CoADungeonSummonHealth();
 void AddSC_AscensionProfessionSpellAffect();
 void AddSC_AscensionPerforatingShots();
 void AddSC_AscensionSummonedEffects();
@@ -1041,6 +1042,7 @@ void AddCoAScripts()
     AddSC_CoAPtrCharacterCopy();
     AddSC_CoADungeonBossSpells();
     AddSC_CoADungeonPetHealth();
+    AddSC_CoADungeonSummonHealth();
     AddSC_AscensionProfessionSpellAffect();
     AddSC_AscensionPerforatingShots();
     AddSC_AscensionSummonedEffects();
