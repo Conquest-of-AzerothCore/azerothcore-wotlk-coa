@@ -20,30 +20,30 @@
     { "action": "snapshot", "label": "Armor without debuffs", "actor": "armor_dummy", "metric": "armor", "save_as": "armor0" },
     { "action": "assert", "label": "SETUP: the dummy has armor to reduce", "actor": "armor_dummy", "metric": "armor", "min": 100 },
 
-    { "action": "set_aura", "label": "Ram at 5 stacks (-20%)", "actor": "b", "target": "armor_dummy", "spell": 807184, "stacks": 5 },
+    { "action": "set_aura", "label": "Ram at 5 stacks (-20%)", "actor": "b", "caster": "b", "target": "armor_dummy", "spell": 807184, "stacks": 5 },
     {
       "action": "assert", "label": "Ram alone lowers armor by 20%", "actor": "armor_dummy", "metric": "armor",
       "ratio_to": "armor0", "min": 0.795, "max": 0.805, "within_ms": 2000
     },
-    { "action": "set_aura", "label": "Sunder Armor at 5 stacks (-20%)", "actor": "c", "target": "armor_dummy", "spell": 58567, "stacks": 5 },
-    { "action": "set_aura", "label": "Withering Touch (-20%)", "actor": "d", "target": "armor_dummy", "spell": 573071, "stacks": 1 },
+    { "action": "set_aura", "label": "Sunder Armor at 5 stacks (-20%)", "actor": "c", "caster": "c", "target": "armor_dummy", "spell": 58567, "stacks": 5 },
+    { "action": "set_aura", "label": "Withering Touch (-20%)", "actor": "d", "caster": "d", "target": "armor_dummy", "spell": 573071, "stacks": 1 },
     { "action": "wait", "ms": 1000 },
     {
       "action": "assert", "label": "Ram, Sunder Armor and Withering Touch still lower armor by 20% only (not 48.8%)",
       "actor": "armor_dummy", "metric": "armor", "ratio_to": "armor0", "min": 0.795, "max": 0.805
     },
-    { "action": "set_aura", "label": "Linebreaker (-25%)", "actor": "e", "target": "armor_dummy", "spell": 806220, "stacks": 1 },
+    { "action": "set_aura", "label": "Linebreaker (-25%)", "actor": "e", "caster": "e", "target": "armor_dummy", "spell": 806220, "stacks": 1 },
     {
       "action": "assert", "label": "The stronger Linebreaker takes over: armor lowered by 25%", "actor": "armor_dummy",
       "metric": "armor", "ratio_to": "armor0", "min": 0.745, "max": 0.755, "within_ms": 2000
     },
-    { "action": "set_aura", "label": "Faerie Fire (-5%, minor armor debuff)", "actor": "a", "target": "armor_dummy", "spell": 770, "stacks": 1 },
+    { "action": "set_aura", "label": "Faerie Fire (-5%, minor armor debuff)", "actor": "a", "caster": "a", "target": "armor_dummy", "spell": 770, "stacks": 1 },
     {
       "action": "assert", "label": "A minor armor debuff still stacks once with the major one (0.75 x 0.95)",
       "actor": "armor_dummy", "metric": "armor", "ratio_to": "armor0", "min": 0.707, "max": 0.718, "within_ms": 2000
     },
-    { "action": "set_aura", "actor": "e", "target": "armor_dummy", "spell": 806220, "stacks": 0 },
-    { "action": "set_aura", "actor": "a", "target": "armor_dummy", "spell": 770, "stacks": 0 },
+    { "action": "set_aura", "actor": "e", "caster": "e", "target": "armor_dummy", "spell": 806220, "stacks": 0 },
+    { "action": "set_aura", "actor": "a", "caster": "a", "target": "armor_dummy", "spell": 770, "stacks": 0 },
     {
       "action": "assert", "label": "Removing the strongest restores the next one (20%)", "actor": "armor_dummy",
       "metric": "armor", "ratio_to": "armor0", "min": 0.795, "max": 0.805, "within_ms": 2000
@@ -59,7 +59,7 @@
     { "action": "assert", "label": "SETUP: base window ticked", "actor": "a", "metric": "spell_damage_count", "spell": 48125, "target": "magic_dummy", "relative_to": "n0_start", "min": 2 },
     { "action": "assert", "label": "SETUP: without spell power the base tick is the DBC 230 points", "actor": "a", "metric": "spell_damage_with_resist_total", "periodic": true, "spell": 48125, "target": "magic_dummy", "relative_to": "d0_start", "ratio_to": "n0", "min": 229, "max": 231 },
 
-    { "action": "set_aura", "label": "Festering Decay (+10%)", "actor": "b", "target": "magic_dummy", "spell": 806325, "stacks": 1 },
+    { "action": "set_aura", "label": "Festering Decay (+10%)", "actor": "b", "caster": "b", "target": "magic_dummy", "spell": 806325, "stacks": 1 },
     { "action": "cast", "label": "Refresh Shadow Word: Pain", "actor": "a", "spell": 48125, "target": "magic_dummy", "ignore_gcd": true },
     { "action": "snapshot", "actor": "a", "metric": "spell_damage_count", "spell": 48125, "target": "magic_dummy", "save_as": "n1_start" },
     { "action": "snapshot", "actor": "a", "metric": "spell_damage_with_resist_total", "periodic": true, "spell": 48125, "target": "magic_dummy", "save_as": "d1_start" },
@@ -68,8 +68,8 @@
     { "action": "assert", "label": "SETUP: Festering Decay window ticked", "actor": "a", "metric": "spell_damage_count", "spell": 48125, "target": "magic_dummy", "relative_to": "n1_start", "min": 2 },
     { "action": "assert", "label": "Festering Decay alone raises the tick by 10%", "actor": "a", "metric": "spell_damage_with_resist_total", "periodic": true, "spell": 48125, "target": "magic_dummy", "relative_to": "d1_start", "ratio_to": "n1", "min": 251, "max": 255 },
 
-    { "action": "set_aura", "label": "Touch of the Void (+10%)", "actor": "c", "target": "magic_dummy", "spell": 572046, "stacks": 1 },
-    { "action": "set_aura", "label": "Enduring Moon (+10%)", "actor": "d", "target": "magic_dummy", "spell": 572181, "stacks": 1 },
+    { "action": "set_aura", "label": "Touch of the Void (+10%)", "actor": "c", "caster": "c", "target": "magic_dummy", "spell": 572046, "stacks": 1 },
+    { "action": "set_aura", "label": "Enduring Moon (+10%)", "actor": "d", "caster": "d", "target": "magic_dummy", "spell": 572181, "stacks": 1 },
     { "action": "cast", "label": "Refresh Shadow Word: Pain", "actor": "a", "spell": 48125, "target": "magic_dummy", "ignore_gcd": true },
     { "action": "snapshot", "actor": "a", "metric": "spell_damage_count", "spell": 48125, "target": "magic_dummy", "save_as": "n2_start" },
     { "action": "snapshot", "actor": "a", "metric": "spell_damage_with_resist_total", "periodic": true, "spell": 48125, "target": "magic_dummy", "save_as": "d2_start" },
@@ -78,7 +78,7 @@
     { "action": "assert", "label": "SETUP: three-debuff window ticked", "actor": "a", "metric": "spell_damage_count", "spell": 48125, "target": "magic_dummy", "relative_to": "n2_start", "min": 2 },
     { "action": "assert", "label": "Three +10% debuffs still raise the tick by 10% only (not 33.1%)", "actor": "a", "metric": "spell_damage_with_resist_total", "periodic": true, "spell": 48125, "target": "magic_dummy", "relative_to": "d2_start", "ratio_to": "n2", "min": 251, "max": 255 },
 
-    { "action": "set_aura", "label": "Curse of the Elements (+13%)", "actor": "e", "target": "magic_dummy", "spell": 47865, "stacks": 1 },
+    { "action": "set_aura", "label": "Curse of the Elements (+13%)", "actor": "e", "caster": "e", "target": "magic_dummy", "spell": 47865, "stacks": 1 },
     { "action": "cast", "label": "Refresh Shadow Word: Pain", "actor": "a", "spell": 48125, "target": "magic_dummy", "ignore_gcd": true },
     { "action": "snapshot", "actor": "a", "metric": "spell_damage_count", "spell": 48125, "target": "magic_dummy", "save_as": "n3_start" },
     { "action": "snapshot", "actor": "a", "metric": "spell_damage_with_resist_total", "periodic": true, "spell": 48125, "target": "magic_dummy", "save_as": "d3_start" },
