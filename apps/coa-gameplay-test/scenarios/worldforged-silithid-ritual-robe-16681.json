@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "name": "Worldforged Ritual Chest (Silithid Ritual Robe) stands at its corrected spot (#16681)",
+  "contract": [
+    "#16681: the Worldforged Ritual Chest pickup (96220, guid 6942180) floated 0.7 yd above the ground in Un'Goro",
+    "Crater at z -261.784. It now stands on the ground. It opens and holds Silithid Ritual Robe (515398)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -7795.5,
+    "y": -1103.8,
+    "z": -262.63,
+    "o": 3.14
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16681: Ritual Chest is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 96220,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16681: Ritual Chest stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6942180,
+      "spawn_type": "gameobject",
+      "x": -7796.5,
+      "y": -1103.8,
+      "z": -262.4536,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "#16681: Ritual Chest rests on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6942180,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 96220
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16681: Ritual Chest opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16681: Ritual Chest offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 515398,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}
