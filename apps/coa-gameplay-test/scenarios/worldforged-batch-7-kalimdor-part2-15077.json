@@ -27,8 +27,28 @@
     { "action": "wait", "ms": 3000 },
 
     { "action": "assert", "label": "#15077: Last Stand (515782) is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 515782, "equals": 1 },
-    { "action": "assert", "label": "#15077: Last Stand stands at z -37.457", "actor": "p", "metric": "spawn_distance", "guid": 6941902, "spawn_type": "gameobject", "x": -9210.0, "y": -3985.4, "z": -37.457, "max": 0.2 },
-    { "action": "assert", "label": "#15077: Last Stand rests on terrain", "actor": "p", "metric": "spawn_ground_gap", "guid": 6941902, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
+    {
+      "action": "assert",
+      "label": "#15077: Last Stand stands at z -37.382",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6941902,
+      "spawn_type": "gameobject",
+      "x": -9210,
+      "y": -3985.3999,
+      "z": -37.3821,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#15077: Last Stand rests on terrain",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941902,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
     { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
     { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 515782 },
     { "action": "wait", "ms": 5500 },
