@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "name": "Shockzip's Saw Blade is no Worldforged pickup in Stranglethorn Vale (#16813)",
+  "contract": [
+    "#16813: the pickup Shockzip's Saw Blade (1345126, guid 6975029) at (-12253.6, -867.9, 13.6) held a copy of a",
+    "reward (500658) of the quest Executive Malfunction (254050). It is gone. leveling-kwexle covers the reward",
+    "itself."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -12253.6,
+    "y": -867.9,
+    "z": 13.7,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16813: the actor is at the removed spot",
+      "actor": "p",
+      "metric": "position_x",
+      "min": -12255.6,
+      "max": -12251.6
+    },
+    {
+      "action": "assert",
+      "label": "#16813: the Shockzip's Saw Blade pickup is gone",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 1345126,
+      "equals": 0
+    }
+  ]
+}
