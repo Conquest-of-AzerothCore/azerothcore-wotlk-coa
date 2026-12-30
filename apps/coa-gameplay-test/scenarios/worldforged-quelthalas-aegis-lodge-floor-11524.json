@@ -1,14 +1,18 @@
 {
   "schema": 1,
-  "name": "The Quel'thalas Commander Aegis pickup rests on the Quel'Lithien Lodge floor (#11524)",
-  "contract": "#11524 reported the Quel'thalas Commander Aegis pickup (gameobject entry 90531, guid 6940920) missing from Quel'Lithien Lodge. It stood at the terrain height 156.189 with a vmap model 2.64 yd directly above it, under the Lodge floor. It now rests on the floor, so no model sits over it and the chest opens.",
+  "name": "The Quel'thalas Commander Aegis pickup is above the Quel'Lithien Lodge floor (#11524)",
+  "contract": [
+    "#11524 reported the Quel'thalas Commander Aegis pickup (90531, guid 6940920) missing from Quel'Lithien",
+    "Lodge: it stood under the Lodge floor, with a model 2.64 yd above it. It was raised to the floor, and #16873",
+    "and #16561 then hung it on the wall, 3.4 yd above the floor. No model sits over it and the chest opens."
+  ],
   "timeout_ms": 60000,
   "location": {
     "map": 0,
-    "x": 3329.8,
-    "y": -4226.3,
-    "z": 160.0,
-    "o": 0
+    "x": 3330.33,
+    "y": -4224.56,
+    "z": 159.17,
+    "o": 1.57
   },
   "players": [
     {
@@ -47,13 +51,13 @@
     },
     {
       "action": "assert",
-      "label": "the pickup rests on the floor",
+      "label": "the pickup hangs 3.4 yd above the floor",
       "actor": "p",
       "metric": "spawn_ground_gap",
       "guid": 6940920,
       "spawn_type": "gameobject",
-      "min": -0.3,
-      "max": 0.3
+      "min": 3.2,
+      "max": 3.5
     },
     {
       "action": "set_aura",
