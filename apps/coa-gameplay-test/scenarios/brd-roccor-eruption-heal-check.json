@@ -2,10 +2,16 @@
   "schema": 1,
   "name": "Mythic BRD: double Crystalline Eruption leaves a healing window",
   "contract": [
+    "With CoA.DungeonDifficulty.Mythic.BossSpellHealthScaling = 0 each crystal deals 3928 in one hit, so two deal 7856 at once.",
     "Requires CoA.Mythic.ExtraAbilities.Enable = 1. Leave both Magma Crystals (9980028) alive.",
     "Observe damage on a non-tank. Both eruptions (9985125) share the same first-second budget, then keep dealing damage over several seconds."
   ],
   "timeout_ms": 180000,
+  "dungeon_difficulty": {
+    "mythic": {
+      "boss_spell_health_scaling": false
+    }
+  },
   "location": {
     "map": 0,
     "x": -8914.0,
