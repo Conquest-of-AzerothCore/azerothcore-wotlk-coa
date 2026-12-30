@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "name": "Emperor Thaurissan and Princess Moira are leashed to the throne room on Heroic",
+  "contract": [
+    "Emperor Dagran Thaurissan (9019) reset 50 yards from his spawn, inside his own throne room, and Princess Moira Bronzebeard (8929) had no leash.",
+    "On Heroic and Mythic both now keep fighting in the whole room and reset once they leave it through the north exit."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 230,
+      "x": 1381.5,
+      "y": -831.5,
+      "z": -87.6,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Depths on Heroic",
+      "actor": "p",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 20000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 9019,
+      "as": "dagran",
+      "distance": 2,
+      "unowned": true
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 8929,
+      "as": "moira",
+      "distance": 2,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "actor": "dagran",
+      "target": "p"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Thaurissan fights",
+      "actor": "dagran",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "creature_attack",
+      "actor": "moira",
+      "target": "p"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Moira fights",
+      "actor": "moira",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "p stands in the middle of the throne room, about 71 yards from the spawn",
+      "actor": "p",
+      "map": 230,
+      "x": 1381.0,
+      "y": -760.0,
+      "z": -92.6,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Thaurissan follows more than 55 yards from the spawn point",
+      "actor": "dagran",
+      "metric": "point_distance_2d",
+      "x": 1381.5,
+      "y": -831.5,
+      "min": 55,
+      "within_ms": 40000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Moira follows more than 55 yards from the spawn point",
+      "actor": "moira",
+      "metric": "point_distance_2d",
+      "x": 1381.5,
+      "y": -831.5,
+      "min": 55,
+      "within_ms": 40000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Thaurissan still fights there",
+      "actor": "dagran",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Thaurissan has not been sent back",
+      "actor": "dagran",
+      "metric": "point_distance_2d",
+      "x": 1381.5,
+      "y": -831.5,
+      "min": 55
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Moira still fights there",
+      "actor": "moira",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Moira has not been sent back",
+      "actor": "moira",
+      "metric": "point_distance_2d",
+      "x": 1381.5,
+      "y": -831.5,
+      "min": 55
+    },
+    {
+      "action": "teleport",
+      "label": "p leaves the throne room through the north exit",
+      "actor": "p",
+      "map": 230,
+      "x": 1380.7,
+      "y": -680.0,
+      "z": -91.9,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Thaurissan resets to the spawn point outside the leash",
+      "actor": "dagran",
+      "metric": "point_distance_2d",
+      "x": 1381.5,
+      "y": -831.5,
+      "max": 6,
+      "within_ms": 40000
+    },
+    {
+      "action": "assert",
+      "label": "Thaurissan is out of combat",
+      "actor": "dagran",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Moira resets to the spawn point outside the leash",
+      "actor": "moira",
+      "metric": "point_distance_2d",
+      "x": 1381.5,
+      "y": -831.5,
+      "max": 6,
+      "within_ms": 40000
+    },
+    {
+      "action": "assert",
+      "label": "Moira is out of combat",
+      "actor": "moira",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 2000
+    }
+  ]
+}
