@@ -88,7 +88,8 @@
       "x": -236.7,
       "y": 2141.0,
       "z": 100.2,
-      "ignore_access": true
+      "ignore_access": true,
+      "o": 1.5708
     },
     {
       "action": "wait",
@@ -158,6 +159,12 @@
       "stacks": 1
     },
     {
+      "action": "set_health",
+      "actor": "venomancer",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
       "action": "bind_nearby",
       "actor": "tank",
       "entry": 4279,
@@ -193,6 +200,13 @@
       "actor": "odo",
       "metric": "casting",
       "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the venomancer is alive",
+      "actor": "venomancer",
+      "metric": "alive",
+      "equals": 1
     },
     {
       "action": "cast",
