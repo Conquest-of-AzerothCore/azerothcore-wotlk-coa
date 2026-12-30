@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "name": "Manastorm: a boss kill in a stage earns no dungeon achievement, the normal dungeon does",
+  "contract": [
+    "Kills in a Manastorm run must not count for kill achievements. The rule covered every private map, so it also",
+    "stopped the achievements of A.B.Y.S.S. (#17061, #17063), whose map 968 is no Manastorm stage. It now covers",
+    "the maps of the Manastorm stages. Stage 1 is Ragefire Chasm (map 389) with Taragaman the Hungerer (11520),",
+    "whose kill earns Ragefire Chasm (629, criterion 525). Killing him in the stage must complete the floor and",
+    "earn nothing. The same character then kills him in the normal Ragefire Chasm, which must earn it."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    { "id": "runner", "race": 1, "class": 1, "level": 60, "security": 3 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "set_health", "actor": "runner", "value": 50000000, "maximum": 50000000 },
+    { "action": "command", "label": "Start the Ragefire Chasm stage", "actor": "runner",
+      "command": ".manastorm segment test 1" },
+    { "action": "assert", "label": "SETUP: the runner entered the private stage", "actor": "runner",
+      "metric": "private_instance", "equals": 1, "within_ms": 10000 },
+    { "action": "set_phase", "label": "See the placed creatures", "actor": "runner", "value": 1 },
+    { "action": "teleport_to_spawn", "label": "Go to Taragaman", "actor": "runner", "guid": 48706 },
+    { "action": "assert", "label": "SETUP: the entrance protection is gone", "actor": "runner", "metric": "aura",
+      "spell": 93307, "equals": 0, "within_ms": 3000 },
+    { "action": "assert", "label": "CONTROL: no Ragefire Chasm achievement yet", "actor": "runner",
+      "metric": "has_achievement", "achievement": 629, "equals": 0 },
+    { "action": "attack_nearby", "label": "Kill Taragaman in the stage", "actor": "runner", "entry": 11520,
+      "kill": true },
+    { "action": "assert", "label": "SETUP: the kill completes the floor", "actor": "runner",
+      "metric": "system_message_contains", "text": "Manastorm: objective complete.", "equals": 1,
+      "within_ms": 5000 },
+    { "action": "assert", "label": "DISCRIMINATING: the kill in the stage earns no achievement", "actor": "runner",
+      "metric": "has_achievement", "achievement": 629, "equals": 0 },
+    { "action": "command", "label": "Leave the run", "actor": "runner", "command": ".manastorm stop" },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert", "label": "SETUP: the runner left the private stage", "actor": "runner",
+      "metric": "private_instance", "equals": 0, "within_ms": 10000 },
+    { "action": "teleport", "label": "Go to the normal Ragefire Chasm", "actor": "runner", "map": 389,
+      "x": -244.74, "y": 150.09, "z": -18.75, "ignore_access": true },
+    { "action": "assert", "label": "SETUP: in Ragefire Chasm", "actor": "runner", "metric": "map_id",
+      "equals": 389, "within_ms": 15000 },
+    { "action": "assert", "label": "SETUP: this copy is no private stage", "actor": "runner",
+      "metric": "private_instance", "equals": 0 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "attack_nearby", "label": "Kill Taragaman in the normal dungeon", "actor": "runner",
+      "entry": 11520, "kill": true },
+    { "action": "assert", "label": "CONTROL: the normal kill earns Ragefire Chasm", "actor": "runner",
+      "metric": "has_achievement", "achievement": 629, "equals": 1, "within_ms": 3000 }
+  ]
+}
