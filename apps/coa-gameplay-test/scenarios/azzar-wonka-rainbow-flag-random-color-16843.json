@@ -8,7 +8,8 @@
     "ones, so its color has no source. Each click gives a random one of the six colors: this fork's ruling.",
     "The friend, in the owner's party, clicks the flag from the saddle of a Brown Horse (458, own model 2404), is",
     "dismounted as at the other flags, and must ride a wonka after mounting again. The six wonka models are 137654",
-    "to 137657, 138758 and 138759, so the check holds for every color. A stranger outside the party gets nothing",
+    "to 137657, 138758 and 138759. The color is random, so the steps accept that whole range and the result",
+    "checker check_azzar_wonka_rainbow_flag.py accepts only these six. A stranger outside the party gets nothing",
     "from that flag, and a color from the flag they place alone."
   ],
   "timeout_ms": 90000,
