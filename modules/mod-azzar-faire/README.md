@@ -59,6 +59,9 @@ on every other map, also at login.
 ## Wonka flags
 
 The seven Wonka flags (spells 364412 to 364417 and 364746, objects 2300357 to 2300362 and 2300597) stand for 15 min.
+A colored flag goes away earlier once it has given its buff 100 times, the limit in its client record. The Rainbow Flag
+has no such limit.
+
 A click by the owner or a member of their party gives a 15 min buff: every mount looks like the wonka of the flag's
 color and keeps its own speed. A new color replaces the old one. When the buff ends during a ride, the mount looks as it
 did before. The Rainbow Flag gives a random one of the six colors per click. That is this fork's own rule, as the client
