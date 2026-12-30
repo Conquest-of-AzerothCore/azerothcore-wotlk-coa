@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "name": "Worldforged Twilight Post Supplies (Purple Steppers) stands at its corrected spot (#16442)",
+  "contract": [
+    "#16442: the Worldforged Twilight Post Supplies pickup (356432, guid 6942047) floated 1.1 yd above the ground",
+    "in Silithus at z 8.183. It now stands on the ground. It opens and holds Purple Steppers (410076)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -6677.1,
+    "y": 1527.2,
+    "z": 7.09,
+    "o": 3.14
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16442: Twilight Post Supplies is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 356432,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16442: Twilight Post Supplies stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6942047,
+      "spawn_type": "gameobject",
+      "x": -6678.1001,
+      "y": 1527.2,
+      "z": 7.1003,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "#16442: Twilight Post Supplies rests on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6942047,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 356432
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16442: Twilight Post Supplies opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16442: Twilight Post Supplies offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 410076,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}
