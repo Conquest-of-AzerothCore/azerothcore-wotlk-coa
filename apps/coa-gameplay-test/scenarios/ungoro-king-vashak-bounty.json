@@ -7,7 +7,8 @@
     "3052 * 5.5 = 16786 health at level 60, times 1.17 + 0.013 * 60 = 1.95 from CoA's open world creature scaling,",
     "so 32733. His position is the PR author's. Vicious Rend (14331), Devilsaur Meat (100596) and the other combat",
     "values are King Mosh's (6584), since no source holds his own. The quest also pays 50 Bazaar Tokens (975001)",
-    "beside the 0-6 of any quest, twice its 25 cache points, as this fork's dailies do."
+    "beside the 0-6 of any quest, twice its 25 cache points, as this fork's dailies do. The 0-2 tokens for the",
+    "kill itself come up to 2 seconds after it, so they are in the bags before the payout is counted."
   ],
   "timeout_ms": 120000,
   "creature_scaling": true,
@@ -222,6 +223,11 @@
     {
       "action": "close_loot",
       "actor": "hero"
+    },
+    {
+      "action": "wait",
+      "label": "Let the kill's own 0-2 Bazaar Tokens arrive",
+      "ms": 2500
     },
     {
       "action": "snapshot",
