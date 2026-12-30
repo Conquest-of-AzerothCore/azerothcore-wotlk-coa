@@ -1,3 +1,4 @@
+#include "AscensionTransformMounts.h"
 #include "Containers.h"
 #include "DataMap.h"
 #include "GameObject.h"
@@ -41,6 +42,13 @@ namespace
         return creature ? ObjectMgr::ChooseDisplayId(creature)->CreatureDisplayID : 0;
     }
 
+    void SetMountDisplay(Unit* rider, uint32 display)
+    {
+        rider->SetUInt32Value(UNIT_FIELD_MOUNTDISPLAYID, display);
+        if (Player* player = rider->ToPlayer())
+            AscensionTransformMounts::UpdateRider(player);
+    }
+
     void ShowMountAsWonka(Unit* rider)
     {
         uint32 const shown = rider->HasMountedAura() ? rider->GetMountID() : 0;
@@ -58,7 +66,7 @@ namespace
                 ride->ownDisplay = shown;
 
             ride->wonkaDisplay = wonka;
-            rider->SetUInt32Value(UNIT_FIELD_MOUNTDISPLAYID, wonka);
+            SetMountDisplay(rider, wonka);
         }
     }
 
@@ -69,7 +77,7 @@ namespace
             return;
 
         if (rider->GetMountID() == ride->wonkaDisplay)
-            rider->SetUInt32Value(UNIT_FIELD_MOUNTDISPLAYID, ride->ownDisplay);
+            SetMountDisplay(rider, ride->ownDisplay);
 
         rider->CustomData.Erase(WonkaRideKey);
     }

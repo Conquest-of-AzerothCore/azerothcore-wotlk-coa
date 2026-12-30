@@ -66,6 +66,21 @@ void ShowTransformedRider(Player* player)
 }
 }
 
+namespace AscensionTransformMounts
+{
+void UpdateRider(Player* player)
+{
+    if (IsWorn(player))
+    {
+        HideTransformedRider(player);
+        for (uint8 slot : WeaponSlots)
+            ClearVisibleWeapon(player, slot);
+    }
+    else if (player->GetDisplayId() == HiddenRiderDisplay)
+        ShowTransformedRider(player);
+}
+}
+
 class coa_transform_mount_rider : public UnitScript
 {
 public:
@@ -75,21 +90,15 @@ public:
     void OnAuraApply(Unit* unit, Aura* aura) override
     {
         Player* player = unit->ToPlayer();
-        if (!player || !aura->GetSpellInfo()->HasAura(SPELL_AURA_MOUNTED) ||
-            !AscensionTransformMounts::IsWorn(player))
-            return;
-
-        HideTransformedRider(player);
-        for (uint8 slot : WeaponSlots)
-            ClearVisibleWeapon(player, slot);
+        if (player && aura->GetSpellInfo()->HasAura(SPELL_AURA_MOUNTED) && AscensionTransformMounts::IsWorn(player))
+            AscensionTransformMounts::UpdateRider(player);
     }
 
     void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode) override
     {
         Player* player = unit->ToPlayer();
-        if (player && application->GetBase()->GetSpellInfo()->HasAura(SPELL_AURA_MOUNTED) &&
-            player->GetDisplayId() == HiddenRiderDisplay && !AscensionTransformMounts::IsWorn(player))
-            ShowTransformedRider(player);
+        if (player && application->GetBase()->GetSpellInfo()->HasAura(SPELL_AURA_MOUNTED))
+            AscensionTransformMounts::UpdateRider(player);
     }
 
     void OnDisplayIdChange(Unit* unit, uint32) override

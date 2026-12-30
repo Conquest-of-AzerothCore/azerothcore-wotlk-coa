@@ -64,9 +64,10 @@ has no such limit.
 
 A click by the owner or a member of their party gives a 15 min buff: every mount looks like the wonka of the flag's
 color and keeps its own speed. A new color replaces the old one. When the buff ends during a ride, the mount looks as it
-did before. Divine Charge, Huntress Saber and Moonchaser Kodo keep their steeds: they use a mount model without a mount
-aura, and end their ride only while that model is shown. The Rainbow Flag gives a random one of the six colors per
-click. That is this fork's own rule, as the client record of that flag names no spell.
+did before. The mounts that hide their rider, such as The Hivemind, show the rider while they look like a wonka. Divine
+Charge, Huntress Saber and Moonchaser Kodo keep their steeds: they use a mount model without a mount aura, and end their
+ride only while that model is shown. The Rainbow Flag gives a random one of the six colors per click. That is this
+fork's own rule, as the client record of that flag names no spell.
 
 ## Commands
 
