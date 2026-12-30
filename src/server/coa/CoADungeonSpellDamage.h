@@ -36,8 +36,8 @@ bool BossSpellHealthScaling();
 bool IsDungeonBossEntry(std::uint32_t entry);
 bool IsHealthShare(SpellInfo const* spellInfo);
 Creature const* MythicBossBehind(Unit const* attacker);
-bool IsMythicBossSpell(Unit const* target, Unit const* attacker);
-float HealthFactor(Unit const* target, Unit const* attacker);
+bool IsMythicBossSpell(Unit const* target, Unit const* attacker, SpellInfo const* spellInfo = nullptr);
+float HealthFactor(Unit const* target, Unit const* attacker, SpellInfo const* spellInfo = nullptr);
 
 constexpr float KeystoneGrowthPerLevel = 0.02f;
 constexpr float KeystoneHitCap = 0.6f;

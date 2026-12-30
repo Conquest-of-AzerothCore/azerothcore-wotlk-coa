@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "name": "Mythic bosses: Fierce Blow scales exactly like a melee swing",
+  "contract": [
+    "Fierce Blow (975011) replaces a swing and always deals the damage of one.",
+    "Mythic boss spells follow player health and gain 2% per keystone level. Fierce Blow is exempt: at +10 it takes the full keystone factor of a swing, x2.07, on the current target and on other players."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    },
+    {
+      "id": "dps",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "label": "SETUP: Mythic+ released up to +40",
+      "command": "mythic stage 4",
+      "restore": "mythic stage"
+    },
+    {
+      "action": "console",
+      "command": "mythic week 39",
+      "restore": "mythic week"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "dps"
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "dps",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 189,
+      "x": 855.683,
+      "y": 1321.5,
+      "z": 18.6709,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "dps",
+      "map": 189,
+      "x": 855.683,
+      "y": 1321.5,
+      "z": 18.6709,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank is in Mythic Scarlet Monastery",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: dps is in Mythic Scarlet Monastery",
+      "actor": "dps",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 11517,
+      "as": "oggleflint",
+      "distance": 35,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "actor": "oggleflint",
+      "target": "tank"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic: a 1000 swing of Oggleflint becomes 1000 on his current target",
+      "actor": "tank",
+      "metric": "script_melee_damage_taken",
+      "target": "oggleflint",
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Mythic: a 1000 Fierce Blow of Oggleflint becomes the same 1000 on his current target",
+      "actor": "tank",
+      "metric": "script_spell_damage_taken",
+      "spell": 975011,
+      "target": "oggleflint",
+      "equals": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 12000,
+      "maximum": 12000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic: a 1000 swing of Oggleflint becomes 1000 on another player with 12000 health",
+      "actor": "dps",
+      "metric": "script_melee_damage_taken",
+      "target": "oggleflint",
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Mythic: a 1000 Fierce Blow of Oggleflint becomes the same 1000 on another player with 12000 health",
+      "actor": "dps",
+      "metric": "script_spell_damage_taken",
+      "spell": 975011,
+      "target": "oggleflint",
+      "equals": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 11517,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: oggleflint is gone",
+      "actor": "oggleflint",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "add_item",
+      "actor": "tank",
+      "item": 1233407,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "actor": "tank",
+      "item": 1233407,
+      "spell": 161
+    },
+    {
+      "action": "client_packet",
+      "actor": "tank",
+      "opcode": 1319
+    },
+    {
+      "action": "wait",
+      "ms": 11000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: keystone run is active",
+      "actor": "tank",
+      "metric": "server_packets",
+      "opcode": 2312,
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 3976,
+      "as": "mograine",
+      "distance": 35,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "actor": "mograine",
+      "target": "tank"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Keystone +10: a 1000 swing of Mograine becomes 2070 on his current target",
+      "actor": "tank",
+      "metric": "script_melee_damage_taken",
+      "target": "mograine",
+      "equals": 2070
+    },
+    {
+      "action": "assert",
+      "label": "Keystone +10: a 1000 Fierce Blow of Mograine becomes the same 2070 on his current target",
+      "actor": "tank",
+      "metric": "script_spell_damage_taken",
+      "spell": 975011,
+      "target": "mograine",
+      "equals": 2070
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Keystone +10: other spells of Mograine keep the 2% growth",
+      "actor": "tank",
+      "metric": "script_spell_damage_taken",
+      "spell": 133,
+      "target": "mograine",
+      "equals": 1200
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 12000,
+      "maximum": 12000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Keystone +10: a 1000 swing of Mograine becomes 2070 on another player with 12000 health",
+      "actor": "dps",
+      "metric": "script_melee_damage_taken",
+      "target": "mograine",
+      "equals": 2070
+    },
+    {
+      "action": "assert",
+      "label": "Keystone +10: a 1000 Fierce Blow of Mograine becomes the same 2070 on another player with 12000 health",
+      "actor": "dps",
+      "metric": "script_spell_damage_taken",
+      "spell": 975011,
+      "target": "mograine",
+      "equals": 2070
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "console",
+      "command": "mythic week"
+    }
+  ]
+}

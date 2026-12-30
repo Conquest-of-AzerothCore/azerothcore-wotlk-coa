@@ -2,15 +2,9 @@
   "schema": 1,
   "name": "Scholomance Normal: Lord Alexei Barov's kit Fierce Blow deals one weapon swing",
   "contract": [
-    "Fierce Blow (975011) is a single melee weapon strike: its only damaging effect is Weapon Percent Damage with",
-    "base points 99 and one die side, so it deals 100% of the caster's weapon damage. rev_20261009_20_dungeon_fixes",
-    "set every kit Fierce Blow to an untriggered custom cast with base points 100, but #10512 re-inserted Lord Alexei",
-    "Barov's (10504) block with the older triggered 200 cast. A landed noncritical Fierce Blow takes his weapon roll,",
-    "between weapon_damage_min and at most 1.5 times that, reduced by at most 10% by the hero's armor (600 or less).",
-    "CoADungeonNormal then applies its Normal factor 0.512 from coa_dungeon_normal_spell_damage (the CoA damage",
-    "control reads 512), and no other modifier changes it. One hit is therefore 0.46-0.77 weapon minimums, while a",
-    "200% hit is at least 0.92. The metric reads only Barov's 975011 damage logs, so his melee swings, Shadow Cleave",
-    "and Unholy Aura do not count."
+    "Lord Alexei Barov (10504) deals one melee swing with Fierce Blow (975011). The reference is his average",
+    "melee swing against the hero before armor. Only noncritical Fierce Blow damage is compared to it,",
+    "excluding white swings, Shadow Cleave and Unholy Aura."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -85,19 +79,20 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: only the Normal-dungeon factor 0.512 scales Fierce Blow on the hero",
+      "label": "CONTROL: no Normal-dungeon spell factor scales Fierce Blow on the hero",
       "actor": "hero",
       "metric": "script_spell_damage_taken",
       "spell": 975011,
       "target": "barov",
-      "equals": 512
+      "equals": 1000
     },
     {
       "action": "snapshot",
-      "label": "Barov's minimum weapon damage",
-      "actor": "barov",
-      "metric": "weapon_damage_min",
-      "save_as": "weapon_min"
+      "label": "The average melee swing the boss lands on the hero before armor",
+      "actor": "hero",
+      "metric": "script_melee_hit_taken",
+      "target": "barov",
+      "save_as": "swing"
     },
     {
       "action": "attack",
@@ -136,16 +131,16 @@
     },
     {
       "action": "assert",
-      "label": "The first noncritical Fierce Blow deals one weapon swing, not two",
+      "label": "The Fierce Blow deals one melee swing of the boss",
       "actor": "hero",
       "metric": "spell_damage_total",
       "caster": "barov",
       "spell": 975011,
       "target": "hero",
       "critical": false,
-      "ratio_to": "weapon_min",
-      "min": 0.43,
-      "max": 0.82
+      "ratio_to": "swing",
+      "min": 0.55,
+      "max": 1.45
     },
     {
       "action": "assert",

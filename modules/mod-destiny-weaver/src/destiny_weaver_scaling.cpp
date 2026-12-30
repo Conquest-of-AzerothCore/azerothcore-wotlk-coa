@@ -43,6 +43,7 @@
 #include "destiny_weaver.h"
 #include "destiny_weaver_view_damage.h"
 
+#include "CoAFierceBlow.h"
 #include "Config.h"
 #include "Creature.h"
 #include "DBCStores.h"
@@ -1081,11 +1082,11 @@ public:
     }
 
     /// The same for a creature's spells.
-    void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const* /*spellInfo*/) override
+    void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const* spellInfo) override
     {
         Creature* creature = attacker ? attacker->ToCreature() : nullptr;
         Player* player = OwningPlayer(target);
-        if (!creature || !player || damage <= 0)
+        if (!creature || !player || damage <= 0 || CoAFierceBlowSpell::Is(spellInfo))
             return;
 
         CreatureView view;

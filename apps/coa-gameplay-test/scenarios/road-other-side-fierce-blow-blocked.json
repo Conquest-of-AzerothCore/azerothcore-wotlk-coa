@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "name": "Road to De Other Side: Fierce Blow can be blocked like everywhere else",
+  "contract": [
+    "Vaults of Inquisition (936) and Road to De Other Side (937) had their own Fierce Blow (975011) script, which",
+    "dropped the spell's damage and dealt a hand-made swing past the block, crit and resilience rolls. Fierce Blow now",
+    "uses one script everywhere that only sets the amount, so the spell's own rolls apply. A shielded tank under Shield",
+    "Block (2565, +100% block chance, at least 90% after the level roll) faces a creature casting 10 Fierce Blows in",
+    "Road to De Other Side: at least 6 of them are blocked (below 0.1% to miss), where the old script blocked none."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 937,
+    "x": 304.429,
+    "y": -206.081,
+    "z": 341.841,
+    "o": 0.0,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "spider",
+      "owner": "tank",
+      "entry": 9583,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the tank is in Road to De Other Side",
+      "actor": "tank",
+      "metric": "map_id",
+      "equals": 937,
+      "within_ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "tank",
+      "item": 629951
+    },
+    {
+      "action": "equip",
+      "label": "One-handed weapon so a shield fits",
+      "actor": "tank",
+      "item": 629951,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "tank",
+      "item": 2362
+    },
+    {
+      "action": "equip",
+      "label": "Shield in the off hand",
+      "actor": "tank",
+      "item": 2362,
+      "slot": 16
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Shield Block: +100% block chance",
+      "actor": "tank",
+      "spell": 2565,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the tank blocks at least 90% of frontal attacks",
+      "actor": "tank",
+      "metric": "block_chance",
+      "min": 90
+    },
+    {
+      "action": "cast",
+      "actor": "spider",
+      "target": "tank",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "spider",
+      "target": "tank",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "spider",
+      "target": "tank",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "spider",
+      "target": "tank",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "spider",
+      "target": "tank",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "spider",
+      "target": "tank",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "spider",
+      "target": "tank",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "spider",
+      "target": "tank",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "spider",
+      "target": "tank",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "spider",
+      "target": "tank",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the blows landed",
+      "actor": "tank",
+      "metric": "spell_damage_count",
+      "spell": 975011,
+      "caster": "spider",
+      "target": "tank",
+      "min": 10,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Fierce Blow in Road to De Other Side can be blocked: at least 6 of 10",
+      "actor": "tank",
+      "metric": "spell_damage_count",
+      "spell": 975011,
+      "caster": "spider",
+      "target": "tank",
+      "blocked": true,
+      "min": 6
+    }
+  ]
+}

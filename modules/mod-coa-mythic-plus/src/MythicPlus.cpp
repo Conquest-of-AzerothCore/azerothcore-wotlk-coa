@@ -1811,7 +1811,8 @@ public:
             damage = 0;
             return;
         }
-        if (DungeonSpellDamage::IsHealthShare(spellInfo) || DungeonSpellDamage::IsMythicBossSpell(target, attacker))
+        if (DungeonSpellDamage::IsHealthShare(spellInfo)
+            || DungeonSpellDamage::IsMythicBossSpell(target, attacker, spellInfo))
             return;
         if (float f = Factor(attacker, IsPhysical(spellInfo)); f != 1.0f)
             damage = int32(damage * f);
@@ -1824,7 +1825,7 @@ public:
             damage = 0;
             return;
         }
-        if (DungeonSpellDamage::IsMythicBossSpell(target, attacker))
+        if (DungeonSpellDamage::IsMythicBossSpell(target, attacker, spellInfo))
             return;
         if (float f = Factor(attacker, IsPhysical(spellInfo)); f != 1.0f)
             damage = uint32(damage * f);
