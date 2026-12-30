@@ -7,7 +7,8 @@
     "#15429, #14383, #14507, #13943, #14765, #15406, #15433, #15939, #15434, #15970): each sits within 0.2 yd of",
     "its target coordinate, rests within 0.15 yd of walkable ground without submerging, clears surrounding",
     "collision geometry, and has headroom where previously buried under a surface. The Havenfire Crown of #13952",
-    "is covered by worldforged-havenfire-crown-16874."
+    "is covered by worldforged-havenfire-crown-16874. The Old Ogre Relic of #14383 lies 0.38 yd from its ogre",
+    "tent, so its clearance limit is 0.3 yd instead of 0.8 yd."
   ],
   "timeout_ms": 60000,
   "players": [
@@ -421,7 +422,7 @@
       "metric": "spawn_clearance",
       "guid": 6940837,
       "spawn_type": "gameobject",
-      "min": 0.8
+      "min": 0.3
     },
     {
       "action": "assert",

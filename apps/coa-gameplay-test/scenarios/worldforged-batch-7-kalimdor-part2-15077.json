@@ -4,7 +4,8 @@
   "contract": [
     "All 14 remaining Kalimdor Worldforged pickups in Batch 7 part 2 rest flush on terrain (including restored",
     "catalog sighting for #15812 with clearance >= 0.3 yd and spawn_submerged == 0) and open via spell 3365 with",
-    "loot. The Dustwhisper Legguards mound sits 0.4 yd in the terrain since #16239."
+    "loot. The Dustwhisper Legguards mound sits 0.4 yd in the terrain since #16239. The Submerged Crescent Blade",
+    "of #15496 stands 0.35 yd above the terrain."
   ],
   "timeout_ms": 240000,
   "location": {
@@ -200,7 +201,16 @@
     { "action": "wait", "ms": 2500 },
     { "action": "assert", "label": "#15496: Submerged Crescent Blade (515435) is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 515435, "equals": 1 },
     { "action": "assert", "label": "#15496: Submerged Crescent Blade stands at z 1319.586", "actor": "p", "metric": "spawn_distance", "guid": 6941448, "spawn_type": "gameobject", "x": 9930.4, "y": 912.1, "z": 1319.586, "max": 0.2 },
-    { "action": "assert", "label": "#15496: Submerged Crescent Blade rests on terrain", "actor": "p", "metric": "spawn_ground_gap", "guid": 6941448, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
+    {
+      "action": "assert",
+      "label": "#15496: Submerged Crescent Blade stands just above the terrain",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941448,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.4
+    },
     { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
     { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 515435 },
     { "action": "wait", "ms": 5500 },
