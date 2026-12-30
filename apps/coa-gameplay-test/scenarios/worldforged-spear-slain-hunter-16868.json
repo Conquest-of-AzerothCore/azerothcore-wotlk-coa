@@ -3,16 +3,17 @@
   "name": "Worldforged Spear of a Slain Hunter (Talon Ripper) stands in its bone pile (#16868)",
   "contract": [
     "#16868: the Worldforged Spear of a Slain Hunter (96180, guid 6942285, holds Talon Ripper 515367) was 0.8 yd",
-    "under the Un'Goro terrain at (-7022.4, -213.8, -215.089). It now stands at its recorded position, held up by the",
-    "Pile of Bones (98052) and next to the Dragon Bones (98053), both missing before. The player carries Divine",
-    "Shield, since King Vashak (354070) stands 10 yd away."
+    "under the Un'Goro terrain at (-7022.4, -213.8, -215.089). It now stands tilted in the Pile of Bones (98052), next",
+    "to the Dragon Bones (98053), both missing before. That is its recorded place, 0.84 yd lower than recorded, since",
+    "a level spear floats there. The player stands on the ground and carries Divine Shield, since King Vashak (354070)",
+    "stands 10 yd away."
   ],
   "timeout_ms": 60000,
   "location": {
     "map": 1,
     "x": -7018.7,
     "y": -217.967,
-    "z": -214.689,
+    "z": -216.9,
     "o": 0
   },
   "players": [
@@ -65,14 +66,14 @@
     },
     {
       "action": "assert",
-      "label": "#16868: the spear stands at its recorded position",
+      "label": "#16868: the spear stands at its corrected position",
       "actor": "p",
       "metric": "spawn_distance",
       "guid": 6942285,
       "spawn_type": "gameobject",
-      "x": -7019.2,
+      "x": -7019.2002,
       "y": -217.967,
-      "z": -215.089,
+      "z": -215.9285,
       "max": 0.05
     },
     {
@@ -101,13 +102,13 @@
     },
     {
       "action": "assert",
-      "label": "#16868: the spear is above the terrain",
+      "label": "#16868: the spear's grip is about 1 yd above the terrain",
       "actor": "p",
       "metric": "spawn_ground_gap",
       "guid": 6942285,
       "spawn_type": "gameobject",
-      "min": 1.5,
-      "max": 2.2
+      "min": 0.8,
+      "max": 1.2
     },
     {
       "action": "cast",

@@ -1,9 +1,11 @@
 -- #16868: Worldforged Spear of a Slain Hunter (96180, holds Talon Ripper) was 0.8 yd under the Un'Goro terrain at
--- (-7022.4, -213.8, -215.089). It returns to the position recorded for it, where it sticks out of a bone pile that
--- was missing here, as were the dragon bones beside it. Source of the three positions and both bone objects:
--- AscensionDB archive, world-object records 96180, 98052 and 98053 (snapshot 2026-12-17). The bones' facing was not
--- recorded and is 0.
-UPDATE `gameobject` SET `position_x` = -7019.2, `position_y` = -217.967, `position_z` = -215.089
+-- (-7022.4, -213.8, -215.089). It returns to the place recorded for it, beside a bone pile that was missing here, as
+-- were the dragon bones. No tilt was recorded and a level spear floats there, so it is tilted and 0.84 yd lower, with
+-- its lower end in the bones. Source of the three positions and both bone objects: AscensionDB archive, world-object
+-- records 96180, 98052 and 98053 (snapshot 2026-12-17). The bones' facing was not recorded and is 0.
+UPDATE `gameobject` SET `position_x` = -7019.2002, `position_y` = -217.967, `position_z` = -215.9285,
+    `orientation` = 6.2421, `rotation0` = -0.009199, `rotation1` = -0.448055, `rotation2` = -0.01835,
+    `rotation3` = 0.89377
 WHERE `guid` = 6942285 AND `id` = 96180 AND `map` = 1;
 
 INSERT INTO `gameobject_template` (`entry`, `type`, `displayId`, `name`, `size`)
