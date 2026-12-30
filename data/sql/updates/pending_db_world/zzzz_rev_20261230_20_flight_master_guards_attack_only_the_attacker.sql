@@ -9,3 +9,9 @@ UPDATE `creature_template` SET `flags_extra` = `flags_extra` | 2 WHERE `entry` I
 UPDATE `smart_scripts` SET `action_param4` = 2
 WHERE `source_type` = 0 AND `event_type` IN (4, 61) AND `action_type` = 12
     AND `action_param1` IN (9297, 9521, 9526, 9527) AND `action_param4` = 0;
+
+-- Greer Orehammer summons his two gryphons from an action list whose target is the attacker; attackInvoker 1 sends them
+-- at that target.
+UPDATE `smart_scripts` SET `action_param4` = 1
+WHERE `entryorguid` = 2385900 AND `source_type` = 9 AND `action_type` = 12 AND `action_param1` = 9526
+    AND `target_type` = 7 AND `action_param4` = 0;
