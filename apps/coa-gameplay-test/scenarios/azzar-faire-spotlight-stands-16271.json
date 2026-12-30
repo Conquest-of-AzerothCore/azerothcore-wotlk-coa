@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "name": "Faire Spotlight places its spotlight (#16271)",
+  "contract": [
+    "Issue #16271: 'Skill goes on cooldown and nothing happens'. Faire Spotlight (364765, 'Place a Faire Spotlight.",
+    "Something will light up...') places the object 2300598, which had no gameobject_template row.",
+    "The client cache record captured on 2026-09-04 has a generic object (type 5) with the floodlight model 300468",
+    "at size 0.7. The spell's own duration is 300 s.",
+    "One cast must leave one spotlight with that model, size and lifetime. These are the server's values, not the",
+    "picture or the light in the client."
+  ],
+  "timeout_ms": 45000,
+  "players": [
+    { "id": "caster", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "learn", "actor": "caster", "spell": 364765 },
+    { "action": "assert", "label": "CONTROL: no spotlight yet", "actor": "caster",
+      "metric": "owned_gameobject_count", "entry": 2300598, "equals": 0 },
+    { "action": "cast", "label": "Place the spotlight", "actor": "caster", "spell": 364765,
+      "destination_unit": "caster" },
+    { "action": "assert", "label": "DISCRIMINATING: one spotlight stands", "actor": "caster",
+      "metric": "owned_gameobject_count", "entry": 2300598, "equals": 1, "within_ms": 6000 },
+    { "action": "assert", "label": "DISCRIMINATING: it is the floodlight", "actor": "caster",
+      "metric": "gameobject_display", "entry": 2300598, "equals": 300468 },
+    { "action": "assert", "label": "It has the captured size", "actor": "caster", "metric": "gameobject_scale",
+      "entry": 2300598, "min": 0.69, "max": 0.71 },
+    { "action": "assert", "label": "It stands for the spell's 300 s", "actor": "caster",
+      "metric": "gameobject_remaining_ms", "entry": 2300598, "min": 290000, "max": 300000 }
+  ]
+}
