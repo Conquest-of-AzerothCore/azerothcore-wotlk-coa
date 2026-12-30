@@ -646,6 +646,7 @@ public: /* UnitScript */
     void ModifySpellBlockChance(Unit const* attacker, Unit const* victim,
         SpellInfo const* spellInfo, float& blockChance);
     void OnUnitUpdateRunSpeed(Unit* unit, int32& mainSpeedMod, float& stackBonus, float& nonStackBonus);
+    void ModifyResolvedSpellDamage(class DamageInfo& damage);
     void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const* spellInfo);
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* spellInfo,
         uint8 effectIndex, float& value);
