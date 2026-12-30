@@ -1,7 +1,14 @@
 {
   "schema": 1,
   "name": "Worldforged Batch 8 pickups are grounded, reachable, and clear of obstacles (#13944)",
-  "contract": "Verifies all 16 moved or re-grounded Worldforged pickup spawns in rev_20261217_13944_coa_worldforged_objects_batch8.sql (#13944, #13952, #14686, #15933, #15868, #14991, #16054, #15429, #14383, #14507, #13943, #14765, #15406, #15433, #15939, #15434, #15970): each sits within 0.2 yd of its target coordinate, rests within 0.15 yd of walkable ground without submerging, clears surrounding collision geometry, and has headroom where previously buried under a surface.",
+  "contract": [
+    "Verifies 15 of the 16 moved or re-grounded Worldforged pickup spawns in",
+    "rev_20261217_13944_coa_worldforged_objects_batch8.sql (#13944, #14686, #15933, #15868, #14991, #16054,",
+    "#15429, #14383, #14507, #13943, #14765, #15406, #15433, #15939, #15434, #15970): each sits within 0.2 yd of",
+    "its target coordinate, rests within 0.15 yd of walkable ground without submerging, clears surrounding",
+    "collision geometry, and has headroom where previously buried under a surface. The Havenfire Crown of #13952",
+    "is covered by worldforged-havenfire-crown-16874."
+  ],
   "timeout_ms": 60000,
   "players": [
     {
@@ -63,56 +70,6 @@
       "actor": "p",
       "metric": "spawn_clearance",
       "guid": 6941319,
-      "spawn_type": "gameobject",
-      "min": 0.8
-    },
-    {
-      "action": "assert",
-      "label": "#13952 Havenfire Crown 6940602 stays at target spot",
-      "actor": "p",
-      "metric": "spawn_distance",
-      "guid": 6940602,
-      "spawn_type": "gameobject",
-      "x": 3354.6,
-      "y": -3173.8,
-      "z": 146.791,
-      "max": 0.2
-    },
-    {
-      "action": "assert",
-      "label": "#13952 Havenfire Crown 6940602 rests on ground",
-      "actor": "p",
-      "metric": "spawn_ground_gap",
-      "guid": 6940602,
-      "spawn_type": "gameobject",
-      "min": -0.15,
-      "max": 0.15
-    },
-    {
-      "action": "assert",
-      "label": "#13952 Havenfire Crown 6940602 placement is grounded",
-      "actor": "p",
-      "metric": "spawn_placement",
-      "guid": 6940602,
-      "spawn_type": "gameobject",
-      "tolerance": 0.5,
-      "equals": 0
-    },
-    {
-      "action": "assert",
-      "label": "#13952 Havenfire Crown 6940602 is not submerged",
-      "actor": "p",
-      "metric": "spawn_submerged",
-      "guid": 6940602,
-      "spawn_type": "gameobject",
-      "equals": 0
-    },
-    {
-      "action": "assert",
-      "label": "#13952 Havenfire Crown 6940602 clearance",
-      "actor": "p",
-      "metric": "spawn_clearance",
-      "guid": 6940602,
       "spawn_type": "gameobject",
       "min": 0.8
     },
