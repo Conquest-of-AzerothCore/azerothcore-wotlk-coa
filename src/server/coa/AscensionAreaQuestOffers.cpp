@@ -19,7 +19,8 @@
 namespace
 {
 constexpr float OfferRange = 10.0f;
-constexpr float LeaveRange = 14.0f;
+constexpr float DungeonOfferRange = 25.0f;
+constexpr float LeaveMargin = 4.0f;
 constexpr float AcceptRange = 60.0f;
 constexpr uint32 ScanIntervalMs = 1000;
 
@@ -74,10 +75,12 @@ struct npc_coa_area_quest_offer : public ScriptedAI
             return;
         _sinceScan = 0;
 
+        float const offerRange = me->GetMap()->IsDungeon() ? DungeonOfferRange : OfferRange;
+        float const leaveRange = offerRange + LeaveMargin;
         std::list<Player*> players;
-        Acore::AnyPlayerInObjectRangeCheck check(me, LeaveRange);
+        Acore::AnyPlayerInObjectRangeCheck check(me, leaveRange);
         Acore::PlayerListSearcher<Acore::AnyPlayerInObjectRangeCheck> searcher(me, players, check);
-        Cell::VisitObjects(me, searcher, LeaveRange);
+        Cell::VisitObjects(me, searcher, leaveRange);
 
         std::unordered_set<ObjectGuid> inside;
         for (Player* player : players)
@@ -85,7 +88,7 @@ struct npc_coa_area_quest_offer : public ScriptedAI
             if (!player->InSamePhase(me))
                 continue;
 
-            bool const entered = me->IsWithinDistInMap(player, OfferRange);
+            bool const entered = me->IsWithinDistInMap(player, offerRange);
             bool const wasInside = _inside.count(player->GetGUID()) != 0;
             if (!entered && !wasInside)
                 continue;

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "name": "Blackrock Caverns quest markers offer their quest instead of adding it (#11649)",
+  "contract": [
+    "The four markers put their quest straight into the log while the quest window was still open. They now offer it within",
+    "25 yards; the quest enters the log when the player accepts it."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {"id": "p", "race": 1, "class": 1, "level": 60}
+  ],
+  "steps": [
+    {"action": "teleport", "actor": "p", "map": 645, "x": 293.68, "y": 775.0, "z": 103.6, "ignore_access": true},
+    {"action": "assert", "label": "CONTROL: Blackrock Caverns", "actor": "p", "metric": "map_difficulty", "equals": 0, "within_ms": 20000},
+    {"action": "set_phase", "actor": "p", "value": 1},
+    {"action": "set_health", "actor": "p", "value": 10000000, "maximum": 10000000},
+    {"action": "wait", "ms": 1000},
+    {"action": "teleport", "label": "Walk up to Karsh's quest marker", "actor": "p", "map": 645, "x": 293.68, "y": 800.0, "z": 103.6, "ignore_access": true},
+    {"action": "wait", "ms": 3000},
+    {"action": "assert", "label": "DISCRIMINATING: the quest is only offered, not in the log", "actor": "p", "metric": "quest_status", "quest": 28738, "equals": 0},
+    {"action": "client_packet", "actor": "p", "opcode": 393, "fields": [{"actor_guid": "p"}, {"u32": 28738}, {"u32": 0}], "early": false, "label": "Accept the offered quest"},
+    {"action": "assert", "label": "Accepting puts the quest in the log", "actor": "p", "metric": "quest_status", "quest": 28738, "equals": 3, "within_ms": 3000}
+  ]
+}
