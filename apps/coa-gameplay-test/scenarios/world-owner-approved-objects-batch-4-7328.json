@@ -1,7 +1,15 @@
 {
   "schema": 1,
-  "name": "Owner-approved Runeforges, grounded Worldforged pickups, and Darnassus portal batch 4 (#7328, #10963, #9271, #4493)",
-  "contract": "rev_20261216_4476_coa_owner_approved_world_batch4.sql adds gameobject_template 2201001-2201003 for Portable Runeforges (#7328), spawns permanent Stormwind portal 195139 (guid 9020020) in Darnassus (#4493), lowers Prancefin Ring 6942038 onto server ground (-7493.1, -1808.5, -271.869) (#9271), and moves Plains Bolter 6940897 to LootCollector pin (-862.6, -2309.6, 53.642) (#10963). Expected: all 3 Portable Runeforges spawn on peaceful item use in Darnassus, the Darnassus Stormwind portal is active and grounded, and both pickups rest grounded and active at their updated coordinates.",
+  "name": "Owner-approved Runeforges, grounded Plains Bolter, and Darnassus portal batch 4 (#7328, #10963, #4493)",
+  "contract": [
+    "rev_20261216_4476_coa_owner_approved_world_batch4.sql adds gameobject_template 2201001-2201003 for Portable",
+    "Runeforges (#7328), spawns permanent Stormwind portal 195139 (guid 9020020) in Darnassus (#4493), and moves",
+    "Plains Bolter 6940897 to LootCollector pin (-862.6, -2309.6, 53.642) (#10963). Expected: all 3 Portable",
+    "Runeforges spawn on peaceful item use in Darnassus, the Darnassus Stormwind portal is active and grounded,",
+    "and the Plains Bolter rests grounded and active at its updated coordinates.",
+    "The file also lowered the Prancefin Ring to the ground (#9271). It is back on top of its tree since #16861,",
+    "which worldforged-prancefin-ring-16861 covers."
+  ],
   "timeout_ms": 120000,
   "location": {
     "map": 1,
@@ -103,58 +111,6 @@
       "label": "#4493 Portal 9020020 is active",
       "metric": "spawn_active",
       "spawn": 9020020,
-      "equals": 1
-    },
-
-    { "action": "teleport", "actor": "p", "map": 1, "x": -7491.5, "y": -1808.5, "z": -271.5, "o": 0 },
-    { "action": "wait", "ms": 3000 },
-    {
-      "action": "assert",
-      "actor": "p",
-      "label": "DISCRIMINATING: #9271 Prancefin Ring 6942038 sits at grounded height instead of -189.603",
-      "metric": "spawn_distance",
-      "spawn_type": "gameobject",
-      "guid": 6942038,
-      "x": -7493.1,
-      "y": -1808.5,
-      "z": -271.869,
-      "max": 0.3
-    },
-    {
-      "action": "assert",
-      "actor": "p",
-      "label": "#9271 Prancefin Ring 6942038 rests on server ground",
-      "metric": "spawn_ground_gap",
-      "spawn_type": "gameobject",
-      "guid": 6942038,
-      "min": -0.35,
-      "max": 0.35
-    },
-    {
-      "action": "assert",
-      "actor": "p",
-      "label": "#9271 Prancefin Ring 6942038 passes placement verdict",
-      "metric": "spawn_placement",
-      "spawn_type": "gameobject",
-      "guid": 6942038,
-      "tolerance": 0.8,
-      "equals": 0
-    },
-    {
-      "action": "assert",
-      "actor": "p",
-      "label": "#9271 Prancefin Ring 6942038 is not submerged",
-      "metric": "spawn_submerged",
-      "spawn_type": "gameobject",
-      "guid": 6942038,
-      "equals": 0
-    },
-    {
-      "action": "assert",
-      "actor": "p",
-      "label": "#9271 Prancefin Ring 6942038 is active",
-      "metric": "spawn_active",
-      "spawn": 6942038,
       "equals": 1
     },
 
