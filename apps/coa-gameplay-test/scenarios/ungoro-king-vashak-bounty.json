@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "name": "King Vashak stands in Un'Goro Crater and pays the Wanted: King Vashak bounty",
+  "contract": [
+    "The CoA client captures hold King Vashak (354070), an elite devilsaur with health modifier 5.5, and the daily",
+    "Wanted: King Vashak (18077), which pays 2000 Runes of Ascension (375250). Both faction boards offer it. He has",
+    "3052 * 5.5 = 16786 health at level 60. His position is the PR author's. Vicious Rend (14331), Devilsaur Meat",
+    "(100596) and the other combat values are King Mosh's (6584), since no source holds his own. The quest also pays",
+    "50 Bazaar Tokens (975001) beside the 0-6 of any quest, twice its 25 cache points, as this fork's dailies do."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "horde",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "hero",
+      "entry": 402000
+    },
+    {
+      "action": "use_gameobject",
+      "label": "Open the call board",
+      "actor": "hero",
+      "entry": 402000
+    },
+    {
+      "action": "gossip_select",
+      "label": "Choose PvE Quests",
+      "actor": "hero",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "label": "Wanted: King Vashak is offered",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 18077,
+      "equals": 1
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "horde",
+      "entry": 402001
+    },
+    {
+      "action": "use_gameobject",
+      "label": "Open the call board",
+      "actor": "horde",
+      "entry": 402001
+    },
+    {
+      "action": "gossip_select",
+      "label": "Choose PvE Quests",
+      "actor": "horde",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "label": "Wanted: King Vashak is offered",
+      "actor": "horde",
+      "metric": "quest_menu_has",
+      "quest": 18077,
+      "equals": 1
+    },
+    {
+      "action": "quest_accept",
+      "label": "Take the bounty",
+      "actor": "hero",
+      "quest": 18077,
+      "gameobject": 402000
+    },
+    {
+      "action": "assert",
+      "label": "The bounty is in progress",
+      "actor": "hero",
+      "metric": "quest_status",
+      "quest": 18077,
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 155000,
+      "maximum": 155000
+    },
+    {
+      "action": "set_phase",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 1,
+      "x": -7012.0,
+      "y": -228.0,
+      "z": -217.4,
+      "o": 3.0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "One King Vashak is there",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 354070,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "He stands at his position",
+      "actor": "hero",
+      "metric": "spawn_distance",
+      "guid": 15390100,
+      "spawn_type": "creature",
+      "x": -7015.991,
+      "y": -227.27315,
+      "z": -217.93234,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "He stands on the ground",
+      "actor": "hero",
+      "metric": "spawn_ground_gap",
+      "guid": 15390100,
+      "spawn_type": "creature",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "label": "He looks like the red devilsaur",
+      "actor": "hero",
+      "metric": "nearby_creature_display",
+      "entry": 354070,
+      "equals": 5240
+    },
+    {
+      "action": "assert",
+      "label": "He has 16786 health",
+      "actor": "hero",
+      "metric": "nearby_creature_max_health",
+      "entry": 354070,
+      "equals": 16786
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Fight him",
+      "actor": "hero",
+      "entry": 354070
+    },
+    {
+      "action": "assert",
+      "label": "He casts Vicious Rend",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 14331,
+      "equals": 1,
+      "within_ms": 40000
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill him",
+      "actor": "hero",
+      "entry": 354070,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "The bounty is complete",
+      "actor": "hero",
+      "metric": "quest_status",
+      "quest": 18077,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "hero",
+      "entry": 354070
+    },
+    {
+      "action": "assert",
+      "label": "He drops Devilsaur Meat",
+      "actor": "hero",
+      "metric": "loot_count",
+      "item": 100596,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "hero"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 375250,
+      "save_as": "runes"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 975001,
+      "save_as": "tokens"
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "hero",
+      "entry": 402000
+    },
+    {
+      "action": "quest_turn_in",
+      "label": "Hand the bounty in",
+      "actor": "hero",
+      "quest": 18077,
+      "gameobject": 402000
+    },
+    {
+      "action": "assert",
+      "label": "The bounty is rewarded",
+      "actor": "hero",
+      "metric": "quest_rewarded",
+      "quest": 18077,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "It pays 2000 Runes of Ascension",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 375250,
+      "relative_to": "runes",
+      "equals": 2000
+    },
+    {
+      "action": "assert",
+      "label": "It pays 50 Bazaar Tokens beside the 0-6 of any quest",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 975001,
+      "relative_to": "tokens",
+      "min": 50,
+      "max": 56
+    }
+  ]
+}
