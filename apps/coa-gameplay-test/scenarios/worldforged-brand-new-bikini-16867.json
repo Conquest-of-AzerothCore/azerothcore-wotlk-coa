@@ -1,16 +1,17 @@
 {
   "schema": 1,
-  "name": "Worldforged Beach Bag (Brand New Bikini) stands at its corrected spot (#16867)",
+  "name": "Worldforged Beach Bag (Brand New Bikini) is at its recorded spot (#16867)",
   "contract": [
     "#16867: the Worldforged Beach Bag pickup (96213, guid 6941491) floated 0.3 yd above the ground in Un'Goro",
-    "Crater at z -272.518. It now stands on the ground. It opens and holds Brand New Bikini (515368)."
+    "Crater at (-7215, -422.1, -272.518). That height belongs to its recorded position 5.3 yd away, where it now",
+    "stands on the ground. It opens and holds Brand New Bikini (515368)."
   ],
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": -7214,
-    "y": -422.1,
-    "z": -272.95,
+    "x": -7211.4,
+    "y": -417.51,
+    "z": -272.37,
     "o": 3.14
   },
   "players": [
@@ -52,9 +53,9 @@
       "metric": "spawn_distance",
       "guid": 6941491,
       "spawn_type": "gameobject",
-      "x": -7215,
-      "y": -422.1,
-      "z": -272.8141,
+      "x": -7212.4,
+      "y": -417.514,
+      "z": -272.518,
       "max": 0.05
     },
     {
