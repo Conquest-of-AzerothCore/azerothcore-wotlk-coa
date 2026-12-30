@@ -1,17 +1,18 @@
 {
   "schema": 1,
-  "name": "Worldforged Crystal Resonator Coffer (Crystal Fused Carapace) stands at its corrected spot (#16852)",
+  "name": "Worldforged Crystal Resonator Coffer (Crystal Fused Carapace) stands only once, in the hive (#16852)",
   "contract": [
-    "#16852: the Worldforged Crystal Resonator Coffer pickup (95920, guid 6941593) stood on the cliff above The",
-    "Slithering Scar in Un'Goro Crater at z -218.762, where nobody can reach it. It now stands on the hive floor",
-    "below. It opens and holds Crystal Fused Carapace (515394)."
+    "#16852: the Worldforged Crystal Resonator Coffer pickup (95920) stood twice in Un'Goro Crater. Spawn 6941593",
+    "at (-8145.9, -1172.3, -218.762), on the cliff above The Slithering Scar where nobody can reach it, is gone.",
+    "Spawn 6941595 inside the hive stays. It was stuck in the raised hive floor and now stands 3.3 yd beside it.",
+    "It opens and holds Crystal Fused Carapace (515394)."
   ],
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": -8144.9,
-    "y": -1172.3,
-    "z": -332.65,
+    "x": -7968.92,
+    "y": -1073.01,
+    "z": -327.99,
     "o": 3.14
   },
   "players": [
@@ -51,11 +52,11 @@
       "label": "#16852: Crystal Resonator Coffer stands at its corrected position",
       "actor": "p",
       "metric": "spawn_distance",
-      "guid": 6941593,
+      "guid": 6941595,
       "spawn_type": "gameobject",
-      "x": -8145.8999,
-      "y": -1172.3,
-      "z": -332.5538,
+      "x": -7969.922,
+      "y": -1073.0094,
+      "z": -328.10764,
       "max": 0.05
     },
     {
@@ -63,10 +64,10 @@
       "label": "#16852: Crystal Resonator Coffer rests on the hive floor",
       "actor": "p",
       "metric": "spawn_ground_gap",
-      "guid": 6941593,
+      "guid": 6941595,
       "spawn_type": "gameobject",
-      "min": -0.3,
-      "max": 0.3
+      "min": -0.2,
+      "max": 0.2
     },
     {
       "action": "cast",
@@ -98,6 +99,47 @@
     {
       "action": "close_loot",
       "actor": "p"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -8145.9,
+      "y": -1172.3,
+      "z": -218.66,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "#16852: the actor is at the removed spot",
+      "actor": "p",
+      "metric": "position_x",
+      "min": -8147.9,
+      "max": -8143.9
+    },
+    {
+      "action": "assert",
+      "label": "#16852: the second coffer 6941593 is gone",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95920,
+      "equals": 0
     }
   ]
 }
