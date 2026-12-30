@@ -70,6 +70,8 @@ namespace AzzarFaire::Abyss
     constexpr uint32_t OrbEntry = 99778;
     constexpr uint32_t MatchCreditEntry = 379164;
     constexpr uint32_t WinCreditEntry = 379165;
+    constexpr uint32_t JumpCreditEntry = 379166;
+    constexpr uint32_t SprintCreditEntry = 379167;
     constexpr uint32_t CreditTwoEntry = 372022;
     constexpr std::array<Style, 4> Styles = { { { 99496, 2300104 }, { 99500, 2300105 }, { 99501, 2300106 },
         { 99502, 2300107 } } };
@@ -78,6 +80,7 @@ namespace AzzarFaire::Abyss
 
     constexpr uint32_t SpellVortex = 255586;
     constexpr uint32_t SpellPreGame = 255876;
+    constexpr uint32_t SpellSprint = 257449;
     constexpr uint32_t SpellCrack = 255878;
     constexpr uint32_t SpellFall = 255877;
     constexpr uint32_t SpellHeart = 255879;
@@ -95,6 +98,7 @@ namespace AzzarFaire::Abyss
 
     constexpr uint32_t AchievementWin = 90248;
     constexpr uint32_t AchievementUntouched = 90282;
+    constexpr uint32_t AchievementLeapOfFaith = 90356;
     constexpr uint32_t QuestTwo = 1650265;
     constexpr uint32_t TextGreet = 9997143;
     constexpr uint32_t TextRules = 1200144;
@@ -123,6 +127,7 @@ namespace AzzarFaire::Abyss
     constexpr uint32_t SetDownSafeMs = 4000;
     constexpr uint32_t GameSeconds = 360;
     constexpr uint32_t Lives = 3;
+    constexpr uint32_t LeapOfFaithJumps = 50;
     constexpr int32_t Columns = 11;
     constexpr int32_t Rows = 8;
     constexpr float Pitch = 14.2f;

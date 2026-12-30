@@ -1014,6 +1014,23 @@ namespace AzzarFaire::Abyss
         return true;
     }
 
+    void Session::OnAbility(Player* player, uint32 spell)
+    {
+        Member* member = FindMember(player->GetGUID());
+        if (_state != State::Playing || !member || !IsActive(*member))
+            return;
+
+        if (spell == SpellSprint)
+        {
+            player->KilledMonsterCredit(SprintCreditEntry);
+            return;
+        }
+
+        player->KilledMonsterCredit(JumpCreditEntry);
+        if (++member->jumps == LeapOfFaithJumps)
+            Award(player, AchievementLeapOfFaith);
+    }
+
     void Session::FinishArriving()
     {
         std::vector<ObjectGuid> absent;
@@ -1070,6 +1087,7 @@ namespace AzzarFaire::Abyss
                 member.out = false;
                 member.playedMs = 0;
                 member.falls = 0;
+                member.jumps = 0;
                 player->AddAura(SpellVortex, player);
                 player->AddAura(SpellPreGame, player);
                 player->GetSession()->SendAreaTriggerMessage(EntityName);

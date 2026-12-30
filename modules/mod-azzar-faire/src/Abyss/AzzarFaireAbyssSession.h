@@ -31,6 +31,7 @@ namespace AzzarFaire::Abyss
         bool IsFinished() const override { return _finished; }
         bool OnPortalHello(Player* player, Creature* portal) override;
         bool OnPortalSelect(Player* player, Creature* portal, uint32 action) override;
+        void OnAbility(Player* player, uint32 spell);
 
         bool SkipLobby();
         bool SetTimeLeft(uint32 seconds);
@@ -52,6 +53,7 @@ namespace AzzarFaire::Abyss
             bool present = false;
             bool out = false;
             uint32 playedMs = 0;
+            uint32 jumps = 0;
         };
 
         struct Tile
