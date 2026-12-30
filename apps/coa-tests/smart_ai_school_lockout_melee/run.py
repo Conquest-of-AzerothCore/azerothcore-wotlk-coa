@@ -139,7 +139,9 @@ struct MapEntry
 struct Map
 {
     MapEntry const* entry = nullptr;
+    bool nonRaidDungeon = false;
     MapEntry const* GetEntry() const { return entry; }
+    bool IsNonRaidDungeon() const { return nonRaidDungeon; }
 };
 struct Player {};
 struct CreatureTemplate
@@ -158,6 +160,7 @@ struct Creature
     bool rooted = false;
     bool pet = false;
     bool summon = false;
+    bool dungeonBoss = false;
     CreatureTemplate creatureTemplate;
     bool HasSpellCooldown(uint32 id) const { return cooldown && id == 20822; }
     bool HasFlag(unsigned field, unsigned flag) const { return field == UNIT_FIELD_FLAGS && (flags & flag); }
@@ -168,6 +171,7 @@ struct Creature
     bool IsRooted() const { return rooted; }
     bool IsPet() const { return pet; }
     bool IsSummon() const { return summon; }
+    bool IsDungeonBoss() const { return dungeonBoss; }
     CreatureTemplate const* GetCreatureTemplate() const { return &creatureTemplate; }
 ''' + is_elite + '\n' + is_world_boss + r'''
 };
@@ -281,7 +285,7 @@ int main()
     Player player;
     unsigned states = 0;
     for (unsigned guards = 0; guards < 256; ++guards)
-        for (unsigned mapState = 0; mapState < 3; ++mapState)
+        for (unsigned mapState = 0; mapState < 5; ++mapState)
             for (uint32 rank = 0; rank <= CREATURE_ELITE_RARE; ++rank)
                 for (bool bossFlag : {false, true})
                     for (unsigned legacy = 0; legacy < 24; ++legacy)
@@ -299,7 +303,8 @@ int main()
                             unsigned flags = (legacy & 2 ? UNIT_FLAG_SILENCED : 0) | (legacy & 4 ? UNIT_FLAG_PACIFIED : 0);
                             SpellPreventionType prevention = SpellPreventionType(legacy / 8);
 
-                            Map map{mapState == 0 ? nullptr : mapState == 1 ? &instance : &continent};
+                            bool dungeonBoss = mapState == 4;
+                            Map map{mapState == 0 ? nullptr : mapState == 2 ? &continent : &instance, mapState >= 3};
                             Creature creature;
                             creature.cooldown = cooldown;
                             creature.flags = flags;
@@ -310,6 +315,7 @@ int main()
                             creature.rooted = rooted;
                             creature.pet = pet;
                             creature.summon = summon;
+                            creature.dungeonBoss = dungeonBoss;
                             creature.creatureTemplate.rank = rank;
                             creature.creatureTemplate.type_flags = bossFlag ? CREATURE_TYPE_FLAG_BOSS_MOB : 0;
                             SmartAI ai{&creature, false, SMART_ESCORT_NONE, SmartScript{}};
@@ -323,7 +329,7 @@ int main()
 
                             bool elite = !pet && rank != CREATURE_ELITE_NORMAL && rank != CREATURE_ELITE_RARE;
                             bool worldBoss = !pet && bossFlag;
-                            bool eligible = !charmed && !scriptControls && mapState == 2 && !scripted && !owned
+                            bool eligible = !charmed && !scriptControls && (mapState == 2 || mapState == 3) && !scripted && !owned
                                 && !rooted && !summon && !escorting && rank != CREATURE_ELITE_WORLDBOSS && !worldBoss
                                 && (INCLUDES_ELITES || !elite);
                             assert(ai.MeleesThroughSchoolLockout() == eligible);
