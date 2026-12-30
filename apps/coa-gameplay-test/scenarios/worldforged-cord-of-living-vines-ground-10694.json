@@ -3,16 +3,16 @@
   "name": "Worldforged Cord of Living Vines in Un'Goro rests on the ground and opens (#10694)",
   "contract": [
     "#10694 reported the Cord of Living Vines pickup (96219, guid 6941583, item 515396) missing in Un'Goro: it",
-    "was 1.71 yd under the ground surface. It was raised, and #16869 and #16649 then moved it into the hollow",
-    "stump beside it. It rests on the ground with nothing over it and opens with the Opening cast 3365 from 1 yd",
-    "away."
+    "was 1.71 yd under the ground surface. It was raised, and #16869 and #16649 then moved it 19 yd to its",
+    "recorded position. It rests on the ground with nothing over it and opens with the Opening cast 3365 from 1",
+    "yd away."
   ],
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": -6957.72,
-    "y": -658.07,
-    "z": -268.82,
+    "x": -6969.18,
+    "y": -641.1,
+    "z": -270.4,
     "o": 3.14
   },
   "players": [

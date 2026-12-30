@@ -1,17 +1,18 @@
 {
   "schema": 1,
-  "name": "Worldforged Bert's Box of Success (Cord of Living Vines) stands at its corrected spot (#16869, #16649)",
+  "name": "Worldforged Bert's Box of Success (Cord of Living Vines) is at its recorded spot (#16869, #16649)",
   "contract": [
     "#16869, #16649: the Worldforged Bert's Box of Success pickup (96219, guid 6941583) floated 0.7 yd above the",
-    "ground in Un'Goro Crater, clipped into a hollow tree stump at (-6962.7, -658.4, -268.59). It now stands on",
-    "the ground inside the stump. It opens and holds Cord of Living Vines (515396)."
+    "ground in Un'Goro Crater, clipped into a hollow tree stump at (-6962.7, -658.4, -268.59). It is back at its",
+    "recorded position on the ground between two trees, 19 yd away. It opens and holds Cord of Living Vines",
+    "(515396)."
   ],
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": -6957.72,
-    "y": -658.07,
-    "z": -268.82,
+    "x": -6969.18,
+    "y": -641.1,
+    "z": -270.4,
     "o": 3.14
   },
   "players": [
@@ -53,9 +54,9 @@
       "metric": "spawn_distance",
       "guid": 6941583,
       "spawn_type": "gameobject",
-      "x": -6958.7183,
-      "y": -658.0732,
-      "z": -268.9533,
+      "x": -6970.18,
+      "y": -641.104,
+      "z": -270.602,
       "max": 0.05
     },
     {
@@ -65,8 +66,8 @@
       "metric": "spawn_ground_gap",
       "guid": 6941583,
       "spawn_type": "gameobject",
-      "min": -0.3,
-      "max": 0.3
+      "min": -0.2,
+      "max": 0.2
     },
     {
       "action": "cast",
