@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "name": "Revitalizing Coffee cures drunkenness (#16325)",
+  "contract": [
+    "Issue #16325: 'The Coffee at the Faire doesn't cure the drunk effect...hic'. Revitalizing Coffee (558543, sold by",
+    "371932) casts Drinking Coffee (255840), a dummy spell that nothing on the server acted on.",
+    "Spell text: 'Counteracts even the most extreme effects of the worst hangover.' Item text: 'It's also great for",
+    "curing even the worst hangovers.' So one coffee must sober up a completely drunk player.",
+    "SMSG_CROSSED_INEBRIATION_THRESHOLD (961) carries the drunk state at byte 8, from 0 (sober) to 3 (smashed), and",
+    "is only sent when the state changes. Drunkenness fades by 1 point every 9 s on its own, so a player at 100",
+    "points stays smashed for over 90 s: a sober state within 5 s can only come from the coffee."
+  ],
+  "timeout_ms": 30000,
+  "players": [
+    { "id": "drinker", "race": 1, "class": 1, "level": 60, "security": 3 }
+  ],
+  "steps": [
+    { "action": "add_item", "label": "Carry one coffee", "actor": "drinker", "item": 558543 },
+    { "action": "command", "label": "Get completely drunk", "actor": "drinker", "command": ".modify drunk 100" },
+    { "action": "assert", "label": "SETUP: smashed", "actor": "drinker", "metric": "server_packet_u32",
+      "opcode": 961, "offset": 8, "equals": 3, "within_ms": 1000 },
+    { "action": "use_item", "label": "Drink the coffee", "actor": "drinker", "item": 558543, "spell": 255840 },
+    { "action": "assert", "label": "DISCRIMINATING: sober again", "actor": "drinker",
+      "metric": "server_packet_u32", "opcode": 961, "offset": 8, "equals": 0, "within_ms": 5000 },
+    { "action": "assert", "label": "The coffee is used up", "actor": "drinker", "metric": "item_count",
+      "item": 558543, "equals": 0, "within_ms": 1000 }
+  ]
+}

@@ -2180,7 +2180,7 @@ void ObserveExtensionPacket(Actor& actor, WorldPacket const& packet)
         packet.GetOpcode() != SMSG_LOOT_START_ROLL && packet.GetOpcode() != SMSG_LOOT_ROLL &&
         packet.GetOpcode() != SMSG_GUILD_BANK_LIST && packet.GetOpcode() != SMSG_TAXINODE_STATUS &&
         packet.GetOpcode() != SMSG_LFG_PLAYER_REWARD && packet.GetOpcode() != SMSG_SEND_UNLEARN_SPELLS &&
-        packet.GetOpcode() != SMSG_STANDSTATE_UPDATE)
+        packet.GetOpcode() != SMSG_STANDSTATE_UPDATE && packet.GetOpcode() != SMSG_CROSSED_INEBRIATION_THRESHOLD)
         return;
 
     ++actor.extensionPackets[packet.GetOpcode()];

@@ -1,5 +1,6 @@
 void AddSC_azzar_faire_portal();
 void AddSC_azzar_faire_candy();
+void AddSC_azzar_faire_coffee();
 void AddSC_azzar_faire_raffle_stand();
 void AddSC_azzar_faire_quest_achievements();
 void AddSC_azzar_faire_beach_chair();
@@ -19,6 +20,7 @@ void Addmod_azzar_faireScripts()
 {
     AddSC_azzar_faire_portal();
     AddSC_azzar_faire_candy();
+    AddSC_azzar_faire_coffee();
     AddSC_azzar_faire_raffle_stand();
     AddSC_azzar_faire_quest_achievements();
     AddSC_azzar_faire_beach_chair();
