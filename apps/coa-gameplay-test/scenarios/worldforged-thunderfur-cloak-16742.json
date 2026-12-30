@@ -4,15 +4,16 @@
   "contract": [
     "#16742: the Worldforged Gregan Tanning Rack pickup (515866, guid 6942320) stood on a hillside in Feralas and",
     "again in Mulgore, and Everdark Shard (254402) also stood in Mulgore and in Teldrassil. Spawns 6942321,",
-    "6941703 and 6941705 are gone. The rack now stands in Gregan Brewspewer's camp at 0.455 size, opens and holds",
-    "Thunderfur Cloak (515193). The Everdark Shard in Dustwallow Marsh stays."
+    "6941703 and 6941705 are gone. The rack is back at its recorded position in Gregan Brewspewer's camp, 24 yd",
+    "from the hillside, at 0.455 size. It opens and holds Thunderfur Cloak (515193). The Everdark Shard in",
+    "Dustwallow Marsh stays."
   ],
   "timeout_ms": 120000,
   "location": {
     "map": 1,
-    "x": -3555.59,
-    "y": 2309.82,
-    "z": 62.97,
+    "x": -3553.14,
+    "y": 2298.33,
+    "z": 62.79,
     "o": 3.14
   },
   "players": [
@@ -54,9 +55,9 @@
       "metric": "spawn_distance",
       "guid": 6942320,
       "spawn_type": "gameobject",
-      "x": -3556.5918,
-      "y": 2309.823,
-      "z": 62.912,
+      "x": -3554.143,
+      "y": 2298.331,
+      "z": 62.661,
       "max": 0.05
     },
     {
@@ -66,8 +67,8 @@
       "metric": "spawn_ground_gap",
       "guid": 6942320,
       "spawn_type": "gameobject",
-      "min": -0.3,
-      "max": 0.3
+      "min": -0.2,
+      "max": 0.2
     },
     {
       "action": "assert",
