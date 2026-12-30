@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "name": "Jed Runewatcher's leash reaches 62.5 yards on Heroic",
+  "contract": [
+    "Jed Runewatcher (10509) reset 50 yards from his spawn. On Heroic and Mythic his leash is now 62.5 yards, 125% of that."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 229,
+      "x": 165.094,
+      "y": -341.963,
+      "z": 111.0,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Upper Blackrock Spire on Heroic",
+      "actor": "p",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 20000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 10509,
+      "as": "jed",
+      "distance": 2,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "actor": "jed",
+      "target": "p"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Jed fights",
+      "actor": "jed",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "p stands about 60 yards from the spawn",
+      "actor": "p",
+      "map": 229,
+      "x": 160.1,
+      "y": -282.0,
+      "z": 110.7,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Jed follows more than 52 yards from the spawn point",
+      "actor": "jed",
+      "metric": "point_distance_2d",
+      "x": 165.094,
+      "y": -341.963,
+      "min": 52,
+      "within_ms": 40000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Jed still fights there",
+      "actor": "jed",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Jed has not been sent back",
+      "actor": "jed",
+      "metric": "point_distance_2d",
+      "x": 165.094,
+      "y": -341.963,
+      "min": 52
+    },
+    {
+      "action": "teleport",
+      "label": "p stands about 92 yards from the spawn",
+      "actor": "p",
+      "map": 229,
+      "x": 156.0,
+      "y": -250.0,
+      "z": 110.9,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Jed resets to the spawn point outside the leash",
+      "actor": "jed",
+      "metric": "point_distance_2d",
+      "x": 165.094,
+      "y": -341.963,
+      "max": 6,
+      "within_ms": 40000
+    },
+    {
+      "action": "assert",
+      "label": "Jed is out of combat",
+      "actor": "jed",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 2000
+    }
+  ]
+}
