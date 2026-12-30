@@ -1,18 +1,18 @@
 {
   "schema": 1,
-  "name": "Worldforged Dirge of the Dead stands at its corrected spot (#16821)",
+  "name": "Worldforged Dirge of the Dead is at its recorded spot (#16821)",
   "contract": [
     "#16821: the Worldforged Dirge of the Dead pickup (515444, guid 6941637) floated 1.2 yd above the ground in a",
-    "tent at Bathran's Haunt in Ashenvale at z 1.685. It is now on the ground. It opens and holds Dirge of the",
-    "Dead (515444)."
+    "tent at Bathran's Haunt in Ashenvale at (3790, -146.8, 1.685). It is back at its recorded position on the",
+    "ground of the same tent, 5.6 yd away. It opens and holds Dirge of the Dead (515444)."
   ],
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": 3788.91,
-    "y": -145.78,
-    "z": 0.49,
-    "o": 4.71
+    "x": 3785.8,
+    "y": -142.02,
+    "z": 0.75,
+    "o": 0
   },
   "players": [
     {
@@ -53,9 +53,9 @@
       "metric": "spawn_distance",
       "guid": 6941637,
       "spawn_type": "gameobject",
-      "x": 3788.9067,
-      "y": -146.7752,
-      "z": 0.5672,
+      "x": 3787.304,
+      "y": -142.023,
+      "z": 0.626,
       "max": 0.05
     },
     {
@@ -65,8 +65,8 @@
       "metric": "spawn_ground_gap",
       "guid": 6941637,
       "spawn_type": "gameobject",
-      "min": -0.3,
-      "max": 0.3
+      "min": -0.2,
+      "max": 0.2
     },
     {
       "action": "cast",
