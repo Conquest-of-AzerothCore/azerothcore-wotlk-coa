@@ -4,7 +4,8 @@
   "contract": [
     "#16212: the Worldforged Stylish Racing Hat pickup (515839, guid 6942267) was clipped into the sand in",
     "Tanaris at (-7027.88, -3532.76, 10.5). It is back at its recorded position on the crashed gnome race car, 19",
-    "yd away. It opens and holds Stylish Racing Hat (515839)."
+    "yd away. It leans like the car and faces its nose, so that its brim lies on the rim of the driver's box. The",
+    "scenario checks the facing, not the lean. It opens and holds Stylish Racing Hat (515839)."
   ],
   "timeout_ms": 60000,
   "location": {
@@ -76,6 +77,15 @@
       "guid": 6942267,
       "spawn_type": "gameobject",
       "max": 0.5
+    },
+    {
+      "action": "assert",
+      "label": "#16212: Stylish Racing Hat faces the nose of the car",
+      "actor": "p",
+      "metric": "nearby_gameobject_orientation",
+      "entry": 515839,
+      "min": 6.2,
+      "max": 6.215
     },
     {
       "action": "cast",
