@@ -1207,13 +1207,15 @@ namespace AzzarFaire::Abyss
             if (reward.tickets)
                 GiveItem(player, ItemTicket, reward.tickets);
             if (reward.win)
+            {
                 Award(player, AchievementWin);
+                player->KilledMonsterCredit(WinCreditEntry);
+            }
             if (reward.untouched)
                 Award(player, AchievementUntouched);
-            if (!reward.questCredit)
+            if (!reward.completed)
                 continue;
-            if (player->GetQuestStatus(QuestOne) == QUEST_STATUS_INCOMPLETE)
-                player->KilledMonsterCredit(CreditOneEntry);
+            player->KilledMonsterCredit(MatchCreditEntry);
             if (player->GetQuestStatus(QuestTwo) == QUEST_STATUS_INCOMPLETE)
                 player->KilledMonsterCredit(CreditTwoEntry);
         }

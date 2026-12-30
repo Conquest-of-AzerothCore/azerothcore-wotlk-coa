@@ -68,7 +68,8 @@ namespace AzzarFaire::Abyss
     constexpr uint32_t SerpentEntry = 99764;
     constexpr uint32_t MarkEntry = 99775;
     constexpr uint32_t OrbEntry = 99778;
-    constexpr uint32_t CreditOneEntry = 379164;
+    constexpr uint32_t MatchCreditEntry = 379164;
+    constexpr uint32_t WinCreditEntry = 379165;
     constexpr uint32_t CreditTwoEntry = 372022;
     constexpr std::array<Style, 4> Styles = { { { 99496, 2300104 }, { 99500, 2300105 }, { 99501, 2300106 },
         { 99502, 2300107 } } };
@@ -94,7 +95,6 @@ namespace AzzarFaire::Abyss
 
     constexpr uint32_t AchievementWin = 90248;
     constexpr uint32_t AchievementUntouched = 90282;
-    constexpr uint32_t QuestOne = 1650226;
     constexpr uint32_t QuestTwo = 1650265;
     constexpr uint32_t TextGreet = 9997143;
     constexpr uint32_t TextRules = 1200144;
@@ -368,7 +368,7 @@ namespace AzzarFaire::Abyss
         uint32_t tickets = 0;
         bool win = false;
         bool untouched = false;
-        bool questCredit = false;
+        bool completed = false;
     };
 
     constexpr Reward RewardAtFinish(Standing standing)

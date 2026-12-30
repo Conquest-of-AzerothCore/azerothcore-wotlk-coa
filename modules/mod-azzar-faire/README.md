@@ -46,7 +46,8 @@ rewards that do not fit in the bags arrive by mail.
 | A.B.Y.S.S. | Mizzle (371920) | 968 | Survive the serpent's phases on a breaking floor; a player out of lives after a full 150 s serpent cycle gets the out-of-lives tickets at match end, earlier drop-outs get nothing. |
 
 Vertical Ascent, Wonka Wonka!, Rainbow Race, Bullet Romper and Shadow Eye give their Faire quest givers back their two
-quest starters. A.B.Y.S.S. keeps the original quest credit calls; its quests are not in the database.
+quest starters. A.B.Y.S.S. keeps the original quest credit calls; its quests are not in the database. Its match
+achievements count every match that pays tickets, its win achievements every match the player survives.
 
 ## Commands
 
