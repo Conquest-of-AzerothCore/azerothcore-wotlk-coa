@@ -1,8 +1,9 @@
 # Server-sent interface Lua
 
 Some features send interface Lua to the client: the Manastorm UI fixes and the Fel Commutation
-window at login (`Manastorm.ClientUIFixes`), and the Extra Quests window once a quest goes past the
-25-slot log (`Quests.LogSize`). Each builds an `AscensionClientLuaChunk` and calls `RunAscensionClientLua`
+window at login (`Manastorm.ClientUIFixes`), the Extra Quests window once a quest goes past the
+25-slot log (`Quests.LogSize`), and the stop of the start countdown when an arena ends during its
+preparation. Each builds an `AscensionClientLuaChunk` and calls `RunAscensionClientLua`
 (`src/server/coa/AscensionClientLua.{h,cpp}`).
 
 ## Only the hot-patch channel
@@ -13,7 +14,8 @@ and was triggered by completing a fake criterion of challenge 5 ("Partner Up!").
 gone: hot-patch clients refuse such rows, so on them it ran nothing and left a stray
 "Partner Up! <token> Completed!" banner. Clients without the channel, including the genuine
 Ascension DLL, receive no interface Lua, so the Fel Commutation window, the Manastorm UI fixes,
-the Extra Quests window and the Bazaar Token cap quest rewards are unavailable to them.
+the Extra Quests window and the Bazaar Token cap quest rewards are unavailable to them, and the start
+countdown of an arena that ended during its preparation runs on.
 
 The `RequirementTypeId` and `RequirementId` of a chunk are unused by the sender. The
 `.clientpush reqtype` GM command still sends a raw `0x5BC` formatter row on request,
@@ -34,6 +36,10 @@ the chunk's token and the Lua is the chunk exactly as built. An empty target add
 the patch when that addon loads, with that addon's trust. Outcomes are 0 ran, 1 applied,
 2 deferred, 3 skipped, 4 duplicate, 5 refused by the player, 6 refused by the client's guards,
 7 error; the server logs each one under `coa.hotpatch` at Info.
+
+Until a relog or `/reload`, the client skips a chunk that equals the last one it ran under the same token
+(outcome 4), so a chunk sent more than once needs something unique in its Lua. After a `/reload` the client
+runs the latest chunk of every token again.
 
 The server forgets an account's capability at logout. `0x8F1` is handled on the network thread
 as it arrives, so it can land before the world thread runs the login hook; the login hook therefore
