@@ -80,6 +80,7 @@ void AddSC_AscensionAdventureModeRandomAggro();
 void AddSC_AscensionDungeonRelease();
 void AddSC_AscensionBattlegroundCatchUp();
 void AddSC_AscensionBattlegroundSpiritQueue();
+void AddSC_AscensionBattlegroundCountdown();
 void AddSC_CoABattlegroundRewards();
 void AddSC_AscensionRaidRelease();
 void AddSC_AscensionPvPVendorRelease();
@@ -1011,6 +1012,7 @@ void AddCoAScripts()
     AddSC_AscensionBattlegroundCatchUp();
     AddSC_AscensionBloodmageInfuse();
     AddSC_AscensionBattlegroundSpiritQueue();
+    AddSC_AscensionBattlegroundCountdown();
     AddSC_CoABattlegroundRewards();
     AddSC_AscensionRaidRelease();
     AddSC_AscensionPvPVendorRelease();

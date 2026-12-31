@@ -1,7 +1,13 @@
 {
   "schema": 1,
   "name": "Arena ready crystal: the countdown drops to 15 seconds once every player of both teams clicked it",
-  "contract": "Each arena start room holds an Arena Ready Crystal (gameobject 9900053) during preparation. One player clicking it does not change the 60 second preparation. Once every player of both full teams clicked it, the countdown drops to 15 seconds, so the gates open well before the default minute, and the crystals are removed.",
+  "contract": [
+    "Each arena start room holds an Arena Ready Crystal (gameobject 9900053) during preparation. One player",
+    "clicking it does not change the 60 second preparation. Once every player of both full teams clicked it, the",
+    "countdown drops to 15 seconds, so the gates open well before the default minute, and the crystals are",
+    "removed. The arena uses the same start code as a battleground but sends no battleground start countdown",
+    "(opcode 1416)."
+  ],
   "timeout_ms": 480000,
   "players": [
     {
@@ -206,6 +212,22 @@
       "actor": "second",
       "metric": "nearby_gameobject_count",
       "entry": 9900053,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the arena sends the first player no battleground start countdown",
+      "actor": "first",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the arena sends the second player no battleground start countdown",
+      "actor": "second",
+      "metric": "server_packets",
+      "opcode": 1416,
       "equals": 0
     }
   ]

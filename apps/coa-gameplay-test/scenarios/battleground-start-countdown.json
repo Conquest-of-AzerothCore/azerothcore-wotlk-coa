@@ -1,0 +1,451 @@
+{
+  "schema": 1,
+  "name": "Battleground start countdown: the client counts down the preparation and ends when the gates open",
+  "contract": [
+    "While a battleground prepares, the server sends SMSG_BATTLEGROUND_COUNTDOWN_UPDATE (0x588, opcode 1416): one",
+    "uint32 with the milliseconds until the gates open. The client starts its animated countdown from it and",
+    "reads 0 as started. The first player inside receives the whole Battleground.PrepTime (120 seconds) once the",
+    "preparation is set up and nothing earlier, because the time left is still 0 before the setup. An invited",
+    "player who is still outside receives nothing. A later arrival receives the time that is left, and the",
+    "countdown of the players inside is not restarted. When the gates open, everyone inside receives 0 once. A",
+    "player who joins the running match receives nothing. Winter Veil (game_event 2) is stopped so that the queue",
+    "starts Warsong Gulch 489 on any date. The animation, its sounds and the emblem are client work and are not",
+    "observed here."
+  ],
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "alliance",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "horde",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "late",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "after_start",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the characters settle",
+      "ms": 3000
+    },
+    {
+      "action": "game_event",
+      "label": "Winter Veil is stopped so the queue starts Warsong Gulch 489",
+      "event": 2,
+      "active": false
+    },
+    {
+      "action": "client_packet",
+      "label": "The Alliance player queues for Warsong Gulch",
+      "actor": "alliance",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "label": "A distinct join time",
+      "ms": 200
+    },
+    {
+      "action": "client_packet",
+      "label": "The Horde player queues for Warsong Gulch",
+      "actor": "horde",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "label": "Let the queue invite both players",
+      "ms": 5000
+    },
+    {
+      "action": "client_packet",
+      "label": "The Alliance player enters first",
+      "actor": "alliance",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "alliance"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Alliance player is in Warsong Gulch",
+      "actor": "alliance",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the countdown starts with the whole preparation",
+      "actor": "alliance",
+      "metric": "server_packet_u32",
+      "opcode": 1416,
+      "equals": 120000,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: nothing reports a start before the preparation is set up",
+      "actor": "alliance",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the invited Horde player outside receives nothing",
+      "actor": "horde",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 0
+    },
+    {
+      "action": "client_packet",
+      "label": "The Horde player enters",
+      "actor": "horde",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "horde"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Horde player is in Warsong Gulch",
+      "actor": "horde",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "The Horde player's countdown starts on arrival",
+      "actor": "horde",
+      "metric": "server_packet_u32",
+      "opcode": 1416,
+      "min": 90000,
+      "max": 120000,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "The Horde player receives one countdown",
+      "actor": "horde",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Part of the preparation passes",
+      "ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "label": "A late player queues for Warsong Gulch",
+      "actor": "late",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "label": "Let the queue invite the late player",
+      "ms": 5000
+    },
+    {
+      "action": "client_packet",
+      "label": "The late player enters",
+      "actor": "late",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "late"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the late player is in Warsong Gulch",
+      "actor": "late",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the late player receives only the time that is left",
+      "actor": "late",
+      "metric": "server_packet_u32",
+      "opcode": 1416,
+      "min": 50000,
+      "max": 86000,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the late arrival does not restart the Alliance player's countdown",
+      "actor": "alliance",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the late arrival does not restart the Horde player's countdown",
+      "actor": "horde",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the gates open",
+      "actor": "alliance",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 120000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Alliance player's countdown ends with the start",
+      "actor": "alliance",
+      "metric": "server_packet_u32",
+      "opcode": 1416,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Horde player's countdown ends with the start",
+      "actor": "horde",
+      "metric": "server_packet_u32",
+      "opcode": 1416,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the late player's countdown ends with the start",
+      "actor": "late",
+      "metric": "server_packet_u32",
+      "opcode": 1416,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The Alliance player receives the start once",
+      "actor": "alliance",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "The Horde player receives the start once",
+      "actor": "horde",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "The late player receives the start once",
+      "actor": "late",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 2
+    },
+    {
+      "action": "client_packet",
+      "label": "Another player queues for the running match",
+      "actor": "after_start",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "label": "Let the queue invite the last player",
+      "ms": 5000
+    },
+    {
+      "action": "client_packet",
+      "label": "The last player enters the running match",
+      "actor": "after_start",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "after_start"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the last player is in Warsong Gulch",
+      "actor": "after_start",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "label": "Give a wrongly sent countdown time to arrive",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a player who joins the running match receives no countdown",
+      "actor": "after_start",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 0
+    }
+  ]
+}

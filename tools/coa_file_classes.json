@@ -448,6 +448,7 @@
     "src/server/coa/AscensionAccountReputationPolicy.h": "account-wide reputation applied at login",
     "src/server/coa/AscensionAreaQuestOffers.cpp": "quest clue, quest log, quest marker and quest object scripts",
     "src/server/coa/AscensionBankVoucher.cpp": "bank and guild-vault vouchers and bank tabs",
+    "src/server/coa/AscensionBattlegroundCountdown.cpp": "battleground start countdown packet; no class mechanics",
     "src/server/coa/AscensionBazaarTokenCap.cpp": "bazaar token cap: command, addon message and account reserve",
     "src/server/coa/AscensionBazaarTokenCapQuestRewards.cpp":
       "bazaar token cap: command, addon message and account reserve",
