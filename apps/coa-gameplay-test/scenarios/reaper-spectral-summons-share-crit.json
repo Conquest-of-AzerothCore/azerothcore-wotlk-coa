@@ -194,15 +194,275 @@
       "ignore_gcd": true
     },
     {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
       "action": "assert",
-      "label": "SETUP: Spectral Sweep hits",
+      "label": "SETUP: five hits of Scythe Sweep",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "entry": 250305,
+      "spell": 500489,
+      "target": "dummy",
+      "min": 5,
+      "within_ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: five hits of Spectral Sweep",
       "actor": "reaper",
       "metric": "spell_damage_count",
       "entry": 250305,
       "spell": 500486,
       "target": "dummy",
-      "min": 1,
-      "within_ms": 5000
+      "min": 5,
+      "within_ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: five hits of Spectral Smash",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "entry": 100481,
+      "spell": 500492,
+      "target": "dummy",
+      "min": 5,
+      "within_ms": 12000
     },
     {
       "action": "wait",

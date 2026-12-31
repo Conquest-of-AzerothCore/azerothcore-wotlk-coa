@@ -125,7 +125,10 @@ class aura_ascension_reaper_backswing : public AuraScript
 {
     PrepareAuraScript(aura_ascension_reaper_backswing);
 
-    bool Validate(SpellInfo const* info) override { return info->Id == SPELL_BACKSWING; }
+    bool Validate(SpellInfo const* info) override
+    {
+        return info->Id == SPELL_BACKSWING;
+    }
 
     bool Check(ProcEventInfo& event)
     {

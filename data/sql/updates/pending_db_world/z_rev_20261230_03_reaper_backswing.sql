@@ -3,11 +3,11 @@
 -- The first sentence of the text is the unchanged Spell.dbc text.
 DELETE FROM `spell_proc` WHERE `SpellId` = 706790;
 INSERT INTO `spell_proc`
-  (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
-   `SpellFamilyMask2`, `ProcFlags`, `SpellTypeMask`, `SpellPhaseMask`, `HitMask`, `AttributesMask`,
-   `DisableEffectsMask`, `ProcsPerMinute`, `Chance`, `Cooldown`, `Charges`)
+    (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
+    `SpellFamilyMask2`, `ProcFlags`, `SpellTypeMask`, `SpellPhaseMask`, `HitMask`, `AttributesMask`,
+    `DisableEffectsMask`, `ProcsPerMinute`, `Chance`, `Cooldown`, `Charges`)
 VALUES
-  (706790, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 100, 0, 0);
+    (706790, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 100, 0, 0);
 
 DELETE FROM `spell_script_names` WHERE `spell_id` = 706790 AND `ScriptName` = 'aura_ascension_reaper_backswing';
 INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES

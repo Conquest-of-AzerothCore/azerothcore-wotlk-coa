@@ -15,7 +15,10 @@ class aura_ascension_reaper_spirit_render : public AuraScript
 {
     PrepareAuraScript(aura_ascension_reaper_spirit_render);
 
-    bool Validate(SpellInfo const* info) override { return info->Id == SpiritRender; }
+    bool Validate(SpellInfo const* info) override
+    {
+        return info->Id == SpiritRender;
+    }
 
     bool Load() override
     {

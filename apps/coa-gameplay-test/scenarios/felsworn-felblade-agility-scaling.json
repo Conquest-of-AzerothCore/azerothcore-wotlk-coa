@@ -5,7 +5,7 @@
     "Felblade 574146 (level 40 passive) makes Fel Fireball, Sargeron Smite and Twin Slice additionally scale with Agility; its client aura 804105 only carries placeholder 1-point modifiers, so the amount is server side.",
     "Recorded Ascension combat logs put level 60 Fel Fireball 501288 non-critical hits at 1.4k-1.6k median against a 499-532 base and no spell power conversion; the per-Agility factors 2.5 (Fel Fireball), 1.0 (Sargeron Smite) and 0.5 (each Twin Slice strike) are estimates from those logs.",
     "Agility is fixed at 1130 through the Agility aura 8115 on three fixtures: f without bonus power, s with 600 spell power only and a with 1500 attack power only. On each, the effect-0 value gained by learning Felblade, divided by Agility, must match each factor within the spell's random die range, for Fel Fireball, Sargeron Smite and both Twin Slice strikes, so the Agility term does not depend on spell power or attack power.",
-    "f also casts Fel Fireball and Sargeron Smite three times before and after learning Felblade, each phase on its own target, with level resistance removed by a -100000 target resistance aura 570338; the plain hits must land in the unmodified range before and exactly 2825 (2.5 x 1130) and 1130 (1.0 x 1130) higher after, so the final hit carries the term once."
+    "f also casts Fel Fireball and Sargeron Smite three times before and after learning Felblade, each phase on its own target, with level resistance removed by the target resistance aura 823764; the plain hits must land in the unmodified range before and exactly 2825 (2.5 x 1130) and 1130 (1.0 x 1130) higher after, so the final hit carries the term once."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -210,9 +210,26 @@
     {
       "action": "set_aura",
       "actor": "f",
-      "spell": 570338,
-      "stacks": 1,
-      "amount": -100000
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "e1",
+      "equals": 0,
+      "label": "SETUP: e1 resists no Fire damage"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "e2",
+      "equals": 0,
+      "label": "SETUP: e2 resists no Fire damage"
     },
     {
       "action": "snapshot",

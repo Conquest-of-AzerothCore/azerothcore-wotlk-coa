@@ -4,7 +4,8 @@
   "contract": [
     "Owner design of 2026-12-31: Soul Strike 500646 deals 85% weapon damage plus 157, a Soul Splinter 805720 tick 13% attack",
     "power and 8% Stamina, Scythe Sweep 500489 14%, Spectral Sweep 500486 15% and Spectral Smash 500492 22% of the Reaper's",
-    "attack power. 200000 attack power makes the base values and weapon rolls negligible; the Stamina part is read alone."
+    "attack power. 200000 attack power makes the base values and weapon rolls negligible; the Stamina part is read alone.",
+    "The summons roll the Reaper's critical strike chance (under 10%), so five hits leave no plain hit once in 100000 runs."
   ],
   "timeout_ms": 240000,
   "players": [
@@ -116,6 +117,13 @@
       "max": 200600
     },
     {
+      "action": "assert",
+      "label": "SETUP: a low critical strike chance",
+      "actor": "reaper",
+      "metric": "melee_crit_chance_refreshed",
+      "max": 10
+    },
+    {
       "action": "set_aura",
       "actor": "reaper",
       "spell": 500363,
@@ -195,15 +203,275 @@
       "ignore_gcd": true
     },
     {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
       "action": "assert",
-      "label": "SETUP: Spectral Sweep hits",
+      "label": "SETUP: five hits of Scythe Sweep",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "entry": 250305,
+      "spell": 500489,
+      "target": "dummy",
+      "min": 5,
+      "within_ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: five hits of Spectral Sweep",
       "actor": "reaper",
       "metric": "spell_damage_count",
       "entry": 250305,
       "spell": 500486,
       "target": "dummy",
-      "min": 1,
-      "within_ms": 5000
+      "min": 5,
+      "within_ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: five hits of Spectral Smash",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "entry": 100481,
+      "spell": 500492,
+      "target": "dummy",
+      "min": 5,
+      "within_ms": 12000
     },
     {
       "action": "assert",
@@ -240,112 +508,6 @@
       "critical": false,
       "min": 43591,
       "max": 44919
-    },
-    {
-      "action": "wait",
-      "ms": 1500
-    },
-    {
-      "action": "set_power",
-      "actor": "reaper",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "reaper",
-      "spell": 500646,
-      "target": "dummy",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "set_power",
-      "actor": "reaper",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "reaper",
-      "spell": 500646,
-      "target": "dummy",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "set_power",
-      "actor": "reaper",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "reaper",
-      "spell": 500646,
-      "target": "dummy",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "set_power",
-      "actor": "reaper",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "reaper",
-      "spell": 500646,
-      "target": "dummy",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "set_power",
-      "actor": "reaper",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "reaper",
-      "spell": 500646,
-      "target": "dummy",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "set_power",
-      "actor": "reaper",
-      "power": 6,
-      "value": 1000
-    },
-    {
-      "action": "cast",
-      "actor": "reaper",
-      "spell": 500646,
-      "target": "dummy",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 400
     },
     {
       "action": "assert",

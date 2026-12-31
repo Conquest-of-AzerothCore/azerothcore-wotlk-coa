@@ -23,10 +23,16 @@ class aura_ascension_reaper_pact : public AuraScript
     PrepareAuraScript(aura_ascension_reaper_pact);
 
 public:
-    bool TakePendingShare() { return std::exchange(_sharePending, false); }
+    bool TakePendingShare()
+    {
+        return std::exchange(_sharePending, false);
+    }
 
 private:
-    bool Validate(SpellInfo const* info) override { return info->Id == ReapersPact; }
+    bool Validate(SpellInfo const* info) override
+    {
+        return info->Id == ReapersPact;
+    }
 
     bool Load() override
     {

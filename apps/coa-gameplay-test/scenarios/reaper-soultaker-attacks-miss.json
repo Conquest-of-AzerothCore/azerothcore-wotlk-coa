@@ -5,7 +5,7 @@
     "Owner design of 2026-12-29, tuned 2026-12-31: buff 707135 raises the enemy's miss chance by 1% per stack. Sixteen",
     "level 60 attackers swing at a level 60 Reaper with 300 defense for 222 seconds without the buff (5% base miss) and",
     "with six stacks (11%). With at least 1200 swings per phase the 7.5% limit lies more than 3.8 standard deviations",
-    "from both; about 1310 swings are expected."
+    "from both; about 1310 swings are expected. The 14.5% limit rejects a doubled effect (17%)."
   ],
   "timeout_ms": 600000,
   "players": [
@@ -1819,7 +1819,7 @@
       "relative_to": "buffed_m0",
       "ratio_to": "buffed_swings",
       "min": 0.075,
-      "max": 0.2
+      "max": 0.145
     }
   ]
 }
