@@ -1,6 +1,8 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionRunemasterBrand.h"
+#include "AscensionRunemasterEngravingPolicy.h"
+#include "AscensionSpecialization.h"
 #include "GameTime.h"
 #include "Player.h"
 #include "Random.h"
@@ -17,6 +19,7 @@
 
 namespace
 {
+constexpr uint32 SPECIALIZATION_ENGRAVEMENT = 61;
 constexpr uint32 SPELL_RUNIC_BRAND_MARK = 712323;
 constexpr uint32 SPELL_RUNIC_EXPLOSION = 712324;
 constexpr uint32 SPELL_GENESIS = 500501;
@@ -409,6 +412,63 @@ bool IsWeaponEngravingPayload(uint32 spellId)
             return false;
     }
 }
+
+bool IsWeaponScaledEngravingDamage(uint32 spellId)
+{
+    return spellId == SPELL_FIREBRAND || spellId == SPELL_ICE_ENGRAVING_STRIKE ||
+        spellId == SPELL_ARCANE_ENGRAVING_MARK || spellId == SPELL_EARTH_ENGRAVING_DAMAGE;
+}
+
+float EquippedWeaponDps(Player const* player, WeaponAttackType attackType)
+{
+    float minimumDamage = 0.0f;
+    float maximumDamage = 0.0f;
+    for (uint8 i = 0; i < MAX_ITEM_PROTO_DAMAGES; ++i)
+    {
+        minimumDamage += player->GetWeaponDamageRange(attackType, MINDAMAGE, i);
+        maximumDamage += player->GetWeaponDamageRange(attackType, MAXDAMAGE, i);
+    }
+    return AscensionRunemasterEngravingPolicy::WeaponDps(minimumDamage, maximumDamage,
+        player->GetAttackTime(attackType));
+}
+
+float AverageMeleeWeaponDps(Player const* player)
+{
+    float const mainHand = EquippedWeaponDps(player, BASE_ATTACK);
+    if (!player->HasOffhandWeaponForAttack())
+        return mainHand;
+    return (mainHand + EquippedWeaponDps(player, OFF_ATTACK)) / 2.0f;
+}
+
+class runemaster_engraving_weapon_scaling : public UnitScript
+{
+public:
+    runemaster_engraving_weapon_scaling() : UnitScript("runemaster_engraving_weapon_scaling", true,
+        {UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN, UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK}) { }
+
+    void ModifySpellDamageTaken(Unit*, Unit* attacker, int32& damage, SpellInfo const* info) override
+    {
+        Scale(attacker, damage, info);
+    }
+
+    void ModifyPeriodicDamageAurasTick(Unit*, Unit* attacker, uint32& damage, SpellInfo const* info) override
+    {
+        Scale(attacker, damage, info);
+    }
+
+private:
+    template<class Amount>
+    static void Scale(Unit const* attacker, Amount& damage, SpellInfo const* info)
+    {
+        if (!info || !IsWeaponScaledEngravingDamage(info->Id) || !IsRunemaster(attacker))
+            return;
+        Player const* player = attacker->ToPlayer();
+        if (GetAscensionActiveSpecialization(player) != SPECIALIZATION_ENGRAVEMENT)
+            return;
+        damage = Amount(float(damage) * AscensionRunemasterEngravingPolicy::DamageFactor(
+            AverageMeleeWeaponDps(player), player->GetLevel()));
+    }
+};
 }
 
 void ForgetRunemasterEngravingDraws()
@@ -477,6 +537,7 @@ void AddAscensionRunemasterBrandScripts()
     RegisterSpellScript(spell_ascension_runemaster_brand);
     RegisterSpellScript(spell_ascension_runemaster_brand_runeblade);
     new runemaster_genesis_accumulation();
+    new runemaster_engraving_weapon_scaling();
     RegisterSpellScript(aura_ascension_runemaster_genesis);
     RegisterSpellScript(aura_ascension_runemaster_frigid_fusion);
     RegisterSpellScript(spell_ascension_runemaster_genesis_damage);

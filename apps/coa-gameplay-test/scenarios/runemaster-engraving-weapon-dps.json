@@ -1,0 +1,605 @@
+{
+  "schema": 1,
+  "name": "Runemaster Engravement engraving damage follows weapon DPS",
+  "contract": "Runemaster ADR 0017 (proposed 2026-12-30): in Engravement (ChrSpecs 61) the damage of Weapon Engraving: Fire 653210, Ice 653217, Arcane 653263 and Earth 653272 is multiplied by 0.5 + 0.5 x average equipped melee weapon DPS / character level; other specializations keep the unscaled damage. At level 60 Zweihander 2529 (73.62-103.34 every 2800 ms, Runemaster ADR 0002: 31.60 DPS) gives 0.7633 and two Worn Daggers 2092 (1.1607-3.4821 every 1600 ms, ADR 1299: 1.45 DPS) give 0.5121, a ratio of 0.671. Ice covers the direct hook and Fire the periodic one. Neither weapon has stats, so spell power and attack power are the same on both arms. Penetration 823764 removes partial resists; 984954 removes spell crits.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "engravement",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_power": 20000
+    },
+    {
+      "id": "glyphic",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_power": 20000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "engravement",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "engravement",
+      "item": 2529
+    },
+    {
+      "action": "add_item",
+      "actor": "engravement",
+      "item": 2092,
+      "count": 2
+    },
+    {
+      "action": "set_skill",
+      "actor": "engravement",
+      "skill": 55,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "engravement",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "equip",
+      "label": "Zweihander: (73.62 + 103.34) / 2 / 2.8 = 31.60 DPS",
+      "actor": "engravement",
+      "item": 2529,
+      "slot": 15
+    },
+    {
+      "action": "specialization",
+      "label": "Choose ChrSpecs 61",
+      "actor": "engravement",
+      "id": 61
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "learn",
+      "actor": "engravement",
+      "spell": 653217
+    },
+    {
+      "action": "learn",
+      "actor": "engravement",
+      "spell": 653210
+    },
+    {
+      "action": "set_aura",
+      "actor": "engravement",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "engravement",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Ice payload 1 with the Zweihander",
+      "actor": "engravement",
+      "spell": 653217,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Ice payload 2 with the Zweihander",
+      "actor": "engravement",
+      "spell": 653217,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Ice payload 3 with the Zweihander",
+      "actor": "engravement",
+      "spell": 653217,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Firebrand with the Zweihander",
+      "actor": "engravement",
+      "spell": 653210,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Firebrand lands",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 653210,
+      "caster": "engravement",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Firebrand expires",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 653210,
+      "caster": "engravement",
+      "equals": 0,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Ice payloads landed",
+      "actor": "engravement",
+      "metric": "spell_damage_count",
+      "spell": 653217,
+      "equals": 3,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Firebrand detonated",
+      "actor": "engravement",
+      "metric": "spell_damage_count",
+      "spell": 653210,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "engravement",
+      "metric": "spell_damage_total",
+      "spell": 653217,
+      "save_as": "engravement_ice"
+    },
+    {
+      "action": "snapshot",
+      "actor": "engravement",
+      "metric": "spell_damage_total",
+      "spell": 653210,
+      "save_as": "engravement_fire"
+    },
+    {
+      "action": "equip",
+      "label": "Worn Dagger: (1.1607 + 3.4821) / 2 / 1.6 = 1.45 DPS",
+      "actor": "engravement",
+      "item": 2092,
+      "slot": 15
+    },
+    {
+      "action": "wait",
+      "label": "Weapon swap cooldown in combat",
+      "ms": 1600
+    },
+    {
+      "action": "equip",
+      "label": "Worn Dagger in the off hand",
+      "actor": "engravement",
+      "item": 2092,
+      "slot": 16
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Ice payload 1 with two Worn Daggers",
+      "actor": "engravement",
+      "spell": 653217,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Ice payload 2 with two Worn Daggers",
+      "actor": "engravement",
+      "spell": 653217,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Ice payload 3 with two Worn Daggers",
+      "actor": "engravement",
+      "spell": 653217,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Firebrand with two Worn Daggers",
+      "actor": "engravement",
+      "spell": 653210,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Firebrand lands",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 653210,
+      "caster": "engravement",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Firebrand expires",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 653210,
+      "caster": "engravement",
+      "equals": 0,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Ice payloads landed",
+      "actor": "engravement",
+      "metric": "spell_damage_count",
+      "spell": 653217,
+      "equals": 6,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Firebrand detonated",
+      "actor": "engravement",
+      "metric": "spell_damage_count",
+      "spell": 653210,
+      "equals": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Engravement Ice deals 0.5121 / 0.7633 = 0.671 of the damage with the weak weapons",
+      "actor": "engravement",
+      "metric": "spell_damage_total",
+      "spell": 653217,
+      "relative_to": "engravement_ice",
+      "ratio_to": "engravement_ice",
+      "min": 0.665,
+      "max": 0.677
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Engravement Firebrand deals 0.5121 / 0.7633 = 0.671 of the damage with the weak weapons",
+      "actor": "engravement",
+      "metric": "spell_damage_total",
+      "spell": 653210,
+      "relative_to": "engravement_fire",
+      "ratio_to": "engravement_fire",
+      "min": 0.665,
+      "max": 0.677
+    },
+    {
+      "action": "add_item",
+      "actor": "glyphic",
+      "item": 2529
+    },
+    {
+      "action": "add_item",
+      "actor": "glyphic",
+      "item": 2092,
+      "count": 2
+    },
+    {
+      "action": "set_skill",
+      "actor": "glyphic",
+      "skill": 55,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "glyphic",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "equip",
+      "label": "Zweihander: (73.62 + 103.34) / 2 / 2.8 = 31.60 DPS",
+      "actor": "glyphic",
+      "item": 2529,
+      "slot": 15
+    },
+    {
+      "action": "specialization",
+      "label": "Choose ChrSpecs 62",
+      "actor": "glyphic",
+      "id": 62
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "learn",
+      "actor": "glyphic",
+      "spell": 653217
+    },
+    {
+      "action": "learn",
+      "actor": "glyphic",
+      "spell": 653210
+    },
+    {
+      "action": "set_aura",
+      "actor": "glyphic",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "glyphic",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Ice payload 1 with the Zweihander",
+      "actor": "glyphic",
+      "spell": 653217,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Ice payload 2 with the Zweihander",
+      "actor": "glyphic",
+      "spell": 653217,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Ice payload 3 with the Zweihander",
+      "actor": "glyphic",
+      "spell": 653217,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Firebrand with the Zweihander",
+      "actor": "glyphic",
+      "spell": 653210,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Firebrand lands",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 653210,
+      "caster": "glyphic",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Firebrand expires",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 653210,
+      "caster": "glyphic",
+      "equals": 0,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Ice payloads landed",
+      "actor": "glyphic",
+      "metric": "spell_damage_count",
+      "spell": 653217,
+      "equals": 3,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Firebrand detonated",
+      "actor": "glyphic",
+      "metric": "spell_damage_count",
+      "spell": 653210,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "glyphic",
+      "metric": "spell_damage_total",
+      "spell": 653217,
+      "save_as": "glyphic_ice"
+    },
+    {
+      "action": "snapshot",
+      "actor": "glyphic",
+      "metric": "spell_damage_total",
+      "spell": 653210,
+      "save_as": "glyphic_fire"
+    },
+    {
+      "action": "equip",
+      "label": "Worn Dagger: (1.1607 + 3.4821) / 2 / 1.6 = 1.45 DPS",
+      "actor": "glyphic",
+      "item": 2092,
+      "slot": 15
+    },
+    {
+      "action": "wait",
+      "label": "Weapon swap cooldown in combat",
+      "ms": 1600
+    },
+    {
+      "action": "equip",
+      "label": "Worn Dagger in the off hand",
+      "actor": "glyphic",
+      "item": 2092,
+      "slot": 16
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Ice payload 1 with two Worn Daggers",
+      "actor": "glyphic",
+      "spell": 653217,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Ice payload 2 with two Worn Daggers",
+      "actor": "glyphic",
+      "spell": 653217,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Ice payload 3 with two Worn Daggers",
+      "actor": "glyphic",
+      "spell": 653217,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Firebrand with two Worn Daggers",
+      "actor": "glyphic",
+      "spell": 653210,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Firebrand lands",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 653210,
+      "caster": "glyphic",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Firebrand expires",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 653210,
+      "caster": "glyphic",
+      "equals": 0,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Ice payloads landed",
+      "actor": "glyphic",
+      "metric": "spell_damage_count",
+      "spell": 653217,
+      "equals": 6,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Firebrand detonated",
+      "actor": "glyphic",
+      "metric": "spell_damage_count",
+      "spell": 653210,
+      "equals": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Glyphic Ice damage does not follow weapon DPS",
+      "actor": "glyphic",
+      "metric": "spell_damage_total",
+      "spell": 653217,
+      "relative_to": "glyphic_ice",
+      "ratio_to": "glyphic_ice",
+      "min": 0.99,
+      "max": 1.01
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Glyphic Firebrand damage does not follow weapon DPS",
+      "actor": "glyphic",
+      "metric": "spell_damage_total",
+      "spell": 653210,
+      "relative_to": "glyphic_fire",
+      "ratio_to": "glyphic_fire",
+      "min": 0.99,
+      "max": 1.01
+    }
+  ]
+}
