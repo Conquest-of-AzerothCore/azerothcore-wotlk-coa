@@ -1,49 +1,186 @@
 {
   "schema": 1,
-  "name": "Reaper Spirit Render grants spell penetration (#2156)",
+  "name": "Reaper Spirit Render: spell penetration from level and armor penetration (#2156)",
   "contract": [
-    "Spirit Render 570338 reads 'Increases your spell penetration by ${-($m1+0)}, scaling with your level.'",
-    "Spell.dbc gives it a single effect: aura 123 (SPELL_AURA_MOD_TARGET_RESISTANCE), MiscValue 126 (all magic schools), BasePoints -21, EffectRealPointsPerLevel -0.5, TargetA caster.",
-    "SPELL_AURA_MOD_TARGET_RESISTANCE is native and generic (AuraEffect::HandleModTargetResistance); the same aura backs the already-working #651 Forbidden Power spell-penetration clause.",
-    "Negative amount is spell penetration (Unit::CalcAbsorbResist subtracts the caster's own MOD_TARGET_RESISTANCE total from the victim's resistance). At level 80 the level-scaled amount must be at least as negative as the raw -21 base."
+    "Owner design of 2026-12-30: Spirit Render becomes class spell 570340 for every Reaper specialization, 'Increases your",
+    "spell penetration by 20, scaling with your level and 20% of armor penetration'. The base is the former Soul passive:",
+    "20 at level 20 and 0.5 more per level, 40 at level 60 (aura 123, MiscValue 126). QA Test +100 ARP 823767 gives 100",
+    "armor penetration rating per stack, so 300 rating must give 100 spell penetration. A level 60 creature has 60",
+    "resistance and 5 resistance are 1% (CoA.MonsterResistance defaults)."
   ],
-  "timeout_ms": 60000,
+  "timeout_ms": 120000,
   "players": [
     {
       "id": "reaper",
-      "race": 2,
+      "race": 1,
       "class": 30,
-      "level": 80
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 500000000,
+      "distance": 3,
+      "stationary": true
     }
   ],
   "steps": [
-    { "action": "wait", "label": "Let level scaling settle", "ms": 5000 },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
     {
       "action": "assert",
       "label": "Fixture precondition: aura absent before learning",
       "actor": "reaper",
       "metric": "aura",
-      "spell": 570338,
+      "spell": 570340,
       "equals": 0
     },
-    { "action": "learn", "actor": "reaper", "spell": 570338 },
+    {
+      "action": "assert",
+      "label": "CONTROL: a level 60 enemy resists part of Shadow damage",
+      "actor": "reaper",
+      "metric": "spell_resist_chance",
+      "school": 5,
+      "target": "dummy",
+      "min": 11.99,
+      "max": 12.01
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 570340
+    },
     {
       "action": "assert",
       "label": "Spirit Render aura is active",
       "actor": "reaper",
       "metric": "aura",
-      "spell": 570338,
+      "spell": 570340,
       "equals": 1,
       "within_ms": 3000
     },
     {
       "action": "assert",
-      "label": "Spirit Render grants spell penetration (negative target-resistance amount)",
+      "label": "40 spell penetration at level 60",
       "actor": "reaper",
       "metric": "aura_amount",
-      "spell": 570338,
+      "spell": 570340,
       "effect": 0,
-      "max": -21,
+      "equals": -40
+    },
+    {
+      "action": "assert",
+      "label": "It lowers the Shadow resistance of the enemy by 40",
+      "actor": "reaper",
+      "metric": "spell_resist_chance",
+      "school": 5,
+      "target": "dummy",
+      "min": 3.99,
+      "max": 4.01
+    },
+    {
+      "action": "assert",
+      "label": "It lowers the Frost resistance of the enemy by 40",
+      "actor": "reaper",
+      "metric": "spell_resist_chance",
+      "school": 4,
+      "target": "dummy",
+      "min": 3.99,
+      "max": 4.01
+    },
+    {
+      "action": "set_aura",
+      "label": "100 armor penetration rating",
+      "actor": "reaper",
+      "spell": 823767,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 100 armor penetration rating",
+      "actor": "reaper",
+      "metric": "combat_rating",
+      "rating": 24,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "100 armor penetration rating adds 20",
+      "actor": "reaper",
+      "metric": "aura_amount",
+      "spell": 570340,
+      "effect": 0,
+      "equals": -60,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "60 spell penetration removes the whole resistance",
+      "actor": "reaper",
+      "metric": "spell_resist_chance",
+      "school": 5,
+      "target": "dummy",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "300 armor penetration rating",
+      "actor": "reaper",
+      "spell": 823767,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "300 armor penetration rating gives 100 spell penetration",
+      "actor": "reaper",
+      "metric": "aura_amount",
+      "spell": 570340,
+      "effect": 0,
+      "equals": -100,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 823767,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Back to 40 without the rating",
+      "actor": "reaper",
+      "metric": "aura_amount",
+      "spell": 570340,
+      "effect": 0,
+      "equals": -40,
+      "within_ms": 3000
+    },
+    {
+      "action": "relog",
+      "actor": "reaper"
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Still 40 after a relog",
+      "actor": "reaper",
+      "metric": "aura_amount",
+      "spell": 570340,
+      "effect": 0,
+      "equals": -40,
       "within_ms": 3000
     }
   ]

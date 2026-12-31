@@ -4,7 +4,7 @@
   "contract": [
     "The challenge Festering Wound 94 (CHALLENGE_RULES_TYPE_NO_HEALING) makes OnHeal report every heal as 0 after the health",
     "was restored. Armor of Living Souls (Dark Soul 706784) counts the health really restored: the fixture 500574 heals",
-    "10% of maximum health, and at half health nothing of it is overhealing. At full health all of it is, which adds 2.5%."
+    "10% of maximum health, and at half health nothing of it is overhealing. At full health all of it is, which adds 3%."
   ],
   "timeout_ms": 60000,
   "players": [
@@ -133,13 +133,13 @@
     },
     {
       "action": "assert",
-      "label": "At full health the whole heal is overhealing: 2.5%",
+      "label": "At full health the whole heal is overhealing: 3%",
       "actor": "reaper",
       "metric": "max_health",
       "relative_to": "base",
       "ratio_to": "base",
-      "min": 0.024,
-      "max": 0.0252
+      "min": 0.029,
+      "max": 0.0302
     }
   ]
 }

@@ -1,0 +1,875 @@
+{
+  "schema": 1,
+  "name": "Reaper Backswing: Reap below 25 Runic Power deals 20% more damage",
+  "contract": [
+    "Owner design of 2026-12-30 for Backswing 706790: using Reap below 25 Runic Power increases its damage by 20%, all",
+    "ranks. The Runic Power before the cast counts, not what Reap generates; exactly 25 gives no bonus. 200000 attack power",
+    "makes the weapon roll and the flat part of Reap negligible, and every hit is a critical strike and the total of 8 casts is compared."
+  ],
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "a",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 500000000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "b",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 500000000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "c",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 500000000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "d",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 500000000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "e",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 500000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 573303
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500357
+    },
+    {
+      "action": "set_aura",
+      "label": "A large attack power hides the weapon roll",
+      "actor": "reaper",
+      "spell": 836935,
+      "stacks": 4
+    },
+    {
+      "action": "set_aura",
+      "label": "Every Reap is a critical strike",
+      "actor": "reaper",
+      "spell": 10036,
+      "stacks": 50
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "a",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "a",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "a",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "a",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "a",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "a",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "a",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "a",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: all 8 casts are critical strikes",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 573303,
+      "target": "a",
+      "critical": true,
+      "equals": 8
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "save_as": "plain",
+      "spell": 573303,
+      "target": "a",
+      "critical": true
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 706790
+    },
+    {
+      "action": "assert",
+      "label": "Backswing is active",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 706790,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 250
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "b",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 250
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "b",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 250
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "b",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 250
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "b",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 250
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "b",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 250
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "b",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 250
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "b",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 250
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "b",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "At 25 Runic Power Reap is unchanged",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "ratio_to": "plain",
+      "min": 0.98,
+      "max": 1.02,
+      "spell": 573303,
+      "target": "b",
+      "critical": true
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 249
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "c",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 249
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "c",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 249
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "c",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 249
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "c",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 249
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "c",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 249
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "c",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 249
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "c",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 249
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "c",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Below 25 Runic Power Reap deals 20% more damage",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "ratio_to": "plain",
+      "min": 1.18,
+      "max": 1.22,
+      "spell": 573303,
+      "target": "c",
+      "critical": true
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 250
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500357,
+      "target": "d",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 250
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500357,
+      "target": "d",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 250
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500357,
+      "target": "d",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 250
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500357,
+      "target": "d",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 250
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500357,
+      "target": "d",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 250
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500357,
+      "target": "d",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 250
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500357,
+      "target": "d",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 250
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500357,
+      "target": "d",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "save_as": "rank1",
+      "spell": 500357,
+      "target": "d",
+      "critical": true
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500357,
+      "target": "e",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500357,
+      "target": "e",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500357,
+      "target": "e",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500357,
+      "target": "e",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500357,
+      "target": "e",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500357,
+      "target": "e",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500357,
+      "target": "e",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500357,
+      "target": "e",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Rank 1 Reap deals 20% more damage at 0 Runic Power",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "ratio_to": "rank1",
+      "min": 1.18,
+      "max": 1.22,
+      "spell": 500357,
+      "target": "e",
+      "critical": true
+    }
+  ]
+}

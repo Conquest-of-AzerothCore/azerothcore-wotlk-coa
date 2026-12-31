@@ -21,7 +21,7 @@ constexpr uint32 DarkSoul = 706784;
 constexpr uint32 DarkSoulStamina = 707091;
 constexpr uint32 LivingSoulArmorBuff = 707099;
 constexpr uint32 ReaperSpellFamily = 36;
-constexpr uint32 LivingSoulArmorOverhealPercent = 25;
+constexpr uint32 LivingSoulArmorOverhealPercent = 30;
 constexpr Milliseconds LivingSoulArmorDuration = 25s;
 constexpr char DarkSoulScript[] = "aura_ascension_reaper_dark_soul";
 

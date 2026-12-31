@@ -3,6 +3,8 @@
 - Status: accepted
 - Date: 2026-12-20
 - Decided by: owner-requested live-parity audit of Reaper (class 30) against Ascension live logs
+- Amended: owner design of 2026-12-31. `500486`, `500489` and `500492` no longer carry `SPELL_ATTR2_CANT_CRIT`; they roll
+  the owner's melee critical strike chance and scale with 15%, 14% and 22% of the owner's attack power.
 
 ## Context
 

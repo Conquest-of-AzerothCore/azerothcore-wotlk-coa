@@ -1,0 +1,703 @@
+{
+  "schema": 1,
+  "name": "Reaper's Pact: shares damage for 12 seconds and breaks by its four rules",
+  "contract": [
+    "Owner design of 2026-12-30 for Reaper's Pact 804001: a 12 sec link to one ally with 60 sec cooldown. The ally takes 5%",
+    "less damage and 20% of the rest goes to the Reaper, so a 1000 Holy hit (45648) costs the ally 760 and the Reaper 190.",
+    "The link breaks beyond 30 yards, below 20% health of the Reaper and after a share that costs the Reaper more than 12%",
+    "of the maximum health; the share itself still lands. What an absorb shield takes does not count."
+  ],
+  "timeout_ms": 240000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "second",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 500000000,
+      "distance": 3,
+      "stationary": true,
+      "reaction": 0
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "reaper",
+      "target": "ally"
+    },
+    {
+      "action": "group",
+      "actor": "reaper",
+      "target": "second"
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 804001
+    },
+    {
+      "action": "set_aura",
+      "label": "The spells of the enemy cannot miss",
+      "actor": "reaper",
+      "spell": 530123,
+      "stacks": 1,
+      "target": "enemy",
+      "amount": 100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the enemy has 100% more spell hit chance",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 530123,
+      "equals": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 10000,
+      "maximum": 10000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "health",
+      "save_as": "r_control_no_lin"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "health",
+      "save_as": "a_control_no_lin"
+    },
+    {
+      "action": "cast",
+      "actor": "enemy",
+      "spell": 45648,
+      "target": "ally",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL no link: damage the ally takes",
+      "actor": "ally",
+      "metric": "health",
+      "relative_to": "a_control_no_lin",
+      "min": -1031.0,
+      "max": -969.0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL no link: damage the Reaper takes",
+      "actor": "reaper",
+      "metric": "health",
+      "relative_to": "r_control_no_lin",
+      "min": -1.0,
+      "max": 1.0,
+      "within_ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 804001
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 804001,
+      "target": "ally",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "The link is up",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 804001,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "It lasts 12 seconds",
+      "actor": "ally",
+      "metric": "aura_duration_ms",
+      "spell": 804001,
+      "min": 11000,
+      "max": 12000
+    },
+    {
+      "action": "assert",
+      "label": "60 seconds cooldown",
+      "actor": "reaper",
+      "metric": "cooldown_ms",
+      "spell": 804001,
+      "min": 58000,
+      "max": 60000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 10000,
+      "maximum": 10000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "health",
+      "save_as": "r_linked"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "health",
+      "save_as": "a_linked"
+    },
+    {
+      "action": "cast",
+      "actor": "enemy",
+      "spell": 45648,
+      "target": "ally",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "Linked: damage the ally takes",
+      "actor": "ally",
+      "metric": "health",
+      "relative_to": "a_linked",
+      "min": -783.8000000000001,
+      "max": -736.1999999999999,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Linked: damage the Reaper takes",
+      "actor": "reaper",
+      "metric": "health",
+      "relative_to": "r_linked",
+      "min": -196.70000000000002,
+      "max": -183.29999999999998,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "A small share keeps the link",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 804001,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 12500
+    },
+    {
+      "action": "assert",
+      "label": "Gone after 12 seconds",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 804001,
+      "equals": 0,
+      "within_ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 804001
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 804001,
+      "target": "ally",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "The link is up",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 804001,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 804001
+    },
+    {
+      "action": "cast",
+      "label": "A second ally",
+      "actor": "reaper",
+      "spell": 804001,
+      "target": "second",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "The link is up",
+      "actor": "second",
+      "metric": "aura",
+      "spell": 804001,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Only one ally at a time",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 804001,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "second",
+      "spell": 804001,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 804001
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 804001,
+      "target": "ally",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "The link is up",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 804001,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "relocate",
+      "label": "25 yards apart",
+      "actor": "reaper",
+      "dx": 10
+    },
+    {
+      "action": "relocate",
+      "label": "25 yards apart",
+      "actor": "reaper",
+      "dx": 10
+    },
+    {
+      "action": "relocate",
+      "label": "25 yards apart",
+      "actor": "reaper",
+      "dx": 5
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 10000,
+      "maximum": 10000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "The link holds within 30 yards",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 804001,
+      "equals": 1
+    },
+    {
+      "action": "relocate",
+      "label": "45 yards apart",
+      "actor": "reaper",
+      "dx": 10
+    },
+    {
+      "action": "relocate",
+      "label": "45 yards apart",
+      "actor": "reaper",
+      "dx": 10
+    },
+    {
+      "action": "assert",
+      "label": "The link breaks beyond 30 yards",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 804001,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "relocate",
+      "actor": "reaper",
+      "dx": -10
+    },
+    {
+      "action": "relocate",
+      "actor": "reaper",
+      "dx": -10
+    },
+    {
+      "action": "relocate",
+      "actor": "reaper",
+      "dx": -10
+    },
+    {
+      "action": "relocate",
+      "actor": "reaper",
+      "dx": -10
+    },
+    {
+      "action": "relocate",
+      "actor": "reaper",
+      "dx": -5
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 804001
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 804001,
+      "target": "ally",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "The link is up",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 804001,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_health",
+      "label": "21% health",
+      "actor": "reaper",
+      "value": 2100,
+      "maximum": 10000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "The link holds at 21% health",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 804001,
+      "equals": 1
+    },
+    {
+      "action": "set_health",
+      "label": "19% health",
+      "actor": "reaper",
+      "value": 1900,
+      "maximum": 10000
+    },
+    {
+      "action": "assert",
+      "label": "The link breaks below 20% health",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 804001,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 10000,
+      "maximum": 10000
+    },
+    {
+      "action": "set_aura",
+      "label": "The ally takes ten times the damage",
+      "actor": "ally",
+      "spell": 10035,
+      "stacks": 1,
+      "amount": 900
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 804001
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 804001,
+      "target": "ally",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "The link is up",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 804001,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "A shield that takes the whole share",
+      "actor": "reaper",
+      "spell": 17,
+      "stacks": 1,
+      "amount": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 10000,
+      "maximum": 10000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "health",
+      "save_as": "r_absorbed_share"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "health",
+      "save_as": "a_absorbed_share"
+    },
+    {
+      "action": "cast",
+      "actor": "enemy",
+      "spell": 45648,
+      "target": "ally",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "Absorbed share: damage the ally takes",
+      "actor": "ally",
+      "metric": "health",
+      "relative_to": "a_absorbed_share",
+      "min": -7829.0,
+      "max": -7371.0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Absorbed share: damage the Reaper takes",
+      "actor": "reaper",
+      "metric": "health",
+      "relative_to": "r_absorbed_share",
+      "min": -1.0,
+      "max": 1.0,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "A heavy share the shield absorbs keeps the link",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 804001,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 17,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 16000,
+      "maximum": 16000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "health",
+      "save_as": "r_share_of_11_9_"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "health",
+      "save_as": "a_share_of_11_9_"
+    },
+    {
+      "action": "cast",
+      "actor": "enemy",
+      "spell": 45648,
+      "target": "ally",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "Share of 11.9% of the maximum health: damage the ally takes",
+      "actor": "ally",
+      "metric": "health",
+      "relative_to": "a_share_of_11_9_",
+      "min": -7623.799999999999,
+      "max": -7576.2,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Share of 11.9% of the maximum health: damage the Reaper takes",
+      "actor": "reaper",
+      "metric": "health",
+      "relative_to": "r_share_of_11_9_",
+      "min": -1906.6999999999998,
+      "max": -1893.3,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "11.9% keeps the link",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 804001,
+      "equals": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 15000,
+      "maximum": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "health",
+      "save_as": "r_share_of_12_7_"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "health",
+      "save_as": "a_share_of_12_7_"
+    },
+    {
+      "action": "cast",
+      "actor": "enemy",
+      "spell": 45648,
+      "target": "ally",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "Share of 12.7% of the maximum health: damage the ally takes",
+      "actor": "ally",
+      "metric": "health",
+      "relative_to": "a_share_of_12_7_",
+      "min": -7623.799999999999,
+      "max": -7576.2,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Share of 12.7% of the maximum health: damage the Reaper takes",
+      "actor": "reaper",
+      "metric": "health",
+      "relative_to": "r_share_of_12_7_",
+      "min": -1906.6999999999998,
+      "max": -1893.3,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "A share above 12% of the maximum health breaks the link",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 804001,
+      "equals": 0,
+      "within_ms": 300
+    }
+  ]
+}

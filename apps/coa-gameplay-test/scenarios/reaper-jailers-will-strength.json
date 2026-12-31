@@ -2,11 +2,11 @@
   "schema": 1,
   "name": "Jailer's Will Soul Strike bonus scales with Strength (#926)",
   "contract": [
-    "Jailer's Will 524939 says Soul Strike gains damage equal to 0.3 times Strength.",
+    "Jailer's Will 524939 says Soul Strike gains damage equal to 0.4 times Strength.",
     "Its periodic helper 578264 is a flat SPELLMOD_EFFECT2 modifier selected by Soul Strike ranks 500517 and 500646.",
     "Two identical Reapers provide no-talent and talented controls at recorded base Strength and base+100 Strength.",
     "TEST 100 STR DND 24653 supplies the verified +100 Strength. The talent-specific modifier and effect-2 value",
-    "must each gain 30, while no-talent values stay unchanged. Native spell-value queries avoid combat damage variance."
+    "must each gain 40, while no-talent values stay unchanged. Native spell-value queries avoid combat damage variance."
   ],
   "timeout_ms": 60000,
   "players": [
@@ -266,45 +266,45 @@
     },
     {
       "action": "assert",
-      "label": "Rank 1 talent bonus gains 30 from 100 Strength",
+      "label": "Rank 1 talent bonus gains 40 from 100 Strength",
       "actor": "talented",
       "metric": "spell_modifier",
       "spell": 500517,
       "op": 12,
       "base": 0,
       "relative_to": "rank1_bonus_base",
-      "equals": 30
+      "equals": 40
     },
     {
       "action": "assert",
-      "label": "Rank 6 talent bonus gains 30 from 100 Strength",
+      "label": "Rank 6 talent bonus gains 40 from 100 Strength",
       "actor": "talented",
       "metric": "spell_modifier",
       "spell": 500646,
       "op": 12,
       "base": 0,
       "relative_to": "rank6_bonus_base",
-      "equals": 30
+      "equals": 40
     },
     {
       "action": "assert",
-      "label": "Rank 1 effect-2 damage value gains 30",
+      "label": "Rank 1 effect-2 damage value gains 40",
       "actor": "talented",
       "metric": "spell_effect_value",
       "spell": 500517,
       "effect": 1,
       "relative_to": "talented_rank1_base",
-      "equals": 30
+      "equals": 40
     },
     {
       "action": "assert",
-      "label": "Rank 6 effect-2 damage value gains 30",
+      "label": "Rank 6 effect-2 damage value gains 40",
       "actor": "talented",
       "metric": "spell_effect_value",
       "spell": 500646,
       "effect": 1,
       "relative_to": "talented_rank6_base",
-      "equals": 30
+      "equals": 40
     }
   ]
 }

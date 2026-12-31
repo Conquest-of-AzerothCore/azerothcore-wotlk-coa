@@ -260,8 +260,8 @@
       "metric": "max_health",
       "relative_to": "base",
       "ratio_to": "base",
-      "min": 0.35,
-      "max": 0.42
+      "min": 0.43,
+      "max": 0.5
     },
     {
       "action": "set_health",

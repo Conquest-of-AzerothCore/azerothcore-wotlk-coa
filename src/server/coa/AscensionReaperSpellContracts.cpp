@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionArmorPenetration.h"
+#include "AscensionReaperSoulStrike.h"
 #include "Creature.h"
 #include "CreatureAI.h"
 #include "DBCStores.h"
@@ -39,9 +40,7 @@ constexpr uint32 SPELL_REAPER_PASSIVE = 805684;
 constexpr uint32 SPELL_SOUL_FRAGMENT = 805077;
 constexpr uint32 SPELL_ANIMA_AMBUSH = 705425;
 constexpr uint32 SPELL_SOULROT_MURDER_BONUS = 807085;
-constexpr uint32 SPELL_SPECTRAL_SWEEP = 500486;
-constexpr uint32 SPELL_SCYTHE_SWEEP = 500489;
-constexpr uint32 SPELL_SPECTRAL_SMASH = 500492;
+constexpr int32 SoulStrikeWeaponPercent = 85;
 constexpr std::array<uint32, 6> ResolvedHealSpells = {500522, 504306, 504565, 520419, 807420, 807545};
 constexpr uint32 SPELL_SINISTER_LITANY = 805185;
 constexpr uint32 SPELL_RELIQUARY_SOUL_BOLT = 500627;
@@ -227,8 +226,9 @@ public:
             info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_MOD_INCREASES_SPELL_PCT_TO_HIT;
         }
 
-        if (info->Id == SPELL_SPECTRAL_SWEEP || info->Id == SPELL_SCYTHE_SWEEP || info->Id == SPELL_SPECTRAL_SMASH)
-            info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
+        if (std::ranges::find(AscensionReaperSoulStrikeRanks, info->Id) != AscensionReaperSoulStrikeRanks.end() &&
+            info->Effects[EFFECT_0].Effect == SPELL_EFFECT_WEAPON_PERCENT_DAMAGE)
+            info->Effects[EFFECT_0].BasePoints = SoulStrikeWeaponPercent - info->Effects[EFFECT_0].DieSides;
 
         if (info->Id == SPELL_APPARITION &&
             info->Effects[EFFECT_1].ApplyAuraName == SPELL_AURA_ADD_PCT_MODIFIER &&

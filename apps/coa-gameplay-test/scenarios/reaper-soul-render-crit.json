@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "name": "Reaper Soul Render: 25% critical strike damage bonus",
+  "contract": [
+    "Owner design of 2026-12-30: Soul Render 570338 takes the level 20 passive slot of the Soul specialization. Aura 163 (25,",
+    "all schools) raises the critical strike bonus: magic spells from 50% to 62.5%, melee-class abilities from 100% to 125%.",
+    "It gives no critical strike chance. The former spell penetration moved to 570340."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 500000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "melee_crit_chance_refreshed",
+      "save_as": "melee"
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_crit_chance",
+      "save_as": "spell",
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a spell critical strike adds 50%",
+      "actor": "reaper",
+      "metric": "spell_critical_damage",
+      "spell": 504622,
+      "target": "dummy",
+      "equals": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a Dirge critical strike adds 100%",
+      "actor": "reaper",
+      "metric": "spell_critical_damage",
+      "spell": 801311,
+      "target": "dummy",
+      "equals": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 570338
+    },
+    {
+      "action": "assert",
+      "label": "Soul Render aura is active",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 570338,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The melee critical strike chance is unchanged",
+      "actor": "reaper",
+      "metric": "melee_crit_chance_refreshed",
+      "relative_to": "melee",
+      "min": -0.01,
+      "max": 0.01
+    },
+    {
+      "action": "assert",
+      "label": "The spell critical strike chance is unchanged",
+      "actor": "reaper",
+      "metric": "spell_crit_chance",
+      "school": 5,
+      "relative_to": "spell",
+      "min": -0.01,
+      "max": 0.01
+    },
+    {
+      "action": "assert",
+      "label": "Spell critical strikes add 62.5%",
+      "actor": "reaper",
+      "metric": "spell_critical_damage",
+      "spell": 504622,
+      "target": "dummy",
+      "equals": 1625
+    },
+    {
+      "action": "assert",
+      "label": "Dirge critical strikes add 125%",
+      "actor": "reaper",
+      "metric": "spell_critical_damage",
+      "spell": 801311,
+      "target": "dummy",
+      "equals": 2250
+    },
+    {
+      "action": "assert",
+      "label": "Physical critical strikes add 125%",
+      "actor": "reaper",
+      "metric": "spell_critical_damage",
+      "spell": 573303,
+      "target": "dummy",
+      "equals": 2250
+    },
+    {
+      "action": "assert",
+      "label": "It no longer gives spell penetration",
+      "actor": "reaper",
+      "metric": "spell_resist_chance",
+      "school": 5,
+      "target": "dummy",
+      "min": 11.99,
+      "max": 12.01
+    },
+    {
+      "action": "unlearn",
+      "actor": "reaper",
+      "spell": 570338
+    },
+    {
+      "action": "assert",
+      "label": "The bonus goes away with it",
+      "actor": "reaper",
+      "metric": "spell_critical_damage",
+      "spell": 801311,
+      "target": "dummy",
+      "equals": 2000,
+      "within_ms": 2000
+    }
+  ]
+}

@@ -222,7 +222,14 @@
   ],
   "disabled_foreign_effects": [],
   "foreign_aura_grants": [],
-  "effect_overrides": [],
+  "effect_overrides": [
+    {
+      "spell": 570338,
+      "effect": 0,
+      "base_points": 44,
+      "citation": "z_rev_20261230_02_reaper_soul_render.sql replaces the Spell.dbc record (Spirit Render, spell penetration) with Soul Render: Effect[0] aura 163 MOD_CRIT_DAMAGE_BONUS, BasePoints 24 (+25%) without points per level, owner design of 2026-12-30; the tool adds the -0.5 points per level of the Spell.dbc record for 40 levels, so 44 reads as 24"
+    }
+  ],
   "item_armor_subclass_effects": [],
   "unmodelled_effects": [
     {
@@ -9045,59 +9052,6 @@
       "expected_source": "Spirit Chaser 560434 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE (MiscValue 7) BasePoints 9 + 1 = +10, Effect[1] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS (MiscValue 15) BasePoints 14 + 1 = +15 (the tooltip says $s1 = 10 for both: owner question Q-r2-1, M-r2-10), class masks word 1 = 1 = Reap 573303 SpellFamilyFlags[1]. Reap 573303 DmgClass 2 (melee), physical. M-r1-16 a: probe Reap, not the periodic Deathchaser. Reference search 2026-11-30: coa-history 560434: see progress; nothing found beyond the tooltip and the DBC. Forced melee crits of Reap without and with the talent. A melee-class spell crit is D x (1 + (1 + c/100) x (1 + m/100)): bonus +100%, then the caster's crit damage auras c, then SPELLMOD_CRIT_DAMAGE_BONUS m on the bonus part only (Unit.cpp:1815-1839). With c = 0: m = 15 (DBC) gives 2.15 / 2.00 = 1.075; m = 10 (tooltip) gives 1.050, outside the 2-point band around +7.5 (5.5 to 9.5). Attack power fixture 20000 so the weapon die is small against the hit. This entry records which value the server applies (feeds Q-r2-1). Owner ruling Q-r2-1 dbc_wins (2026-11-30): the crit damage part is the DBC 15%; prove-09 read 1.0739 / 1.0751 ok (m = 15); the tooltip's 10% for this part is a text-align case."
     },
     {
-      "spell": 570338,
-      "name": "Spirit Render (spell penetration 40, level 60)",
-      "kind": "metric_delta",
-      "variant": "spell_pen",
-      "label_suffix": "spell_pen",
-      "quote": "Increases your spell penetration by ${-($m1+$ppl1)}, scaling with your level.",
-      "trigger_spell": 561083,
-      "gate_spell": 570338,
-      "target": "caster",
-      "measure_actor": "dummy",
-      "metric": "resistance",
-      "fields": {
-        "school": 5
-      },
-      "before_expected": 150,
-      "expected": 150,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "phase_auras": [
-        [
-          976,
-          1,
-          "dummy",
-          "dummy"
-        ]
-      ],
-      "phase_aura_amounts": [
-        [
-          976,
-          0,
-          150
-        ]
-      ],
-      "evidence_metric": "spell_resist_chance",
-      "shifted_control": {
-        "aura": [
-          976,
-          0
-        ],
-        "amount": 150,
-        "shift": 40,
-        "shift_spell": [
-          570338,
-          0
-        ],
-        "school": 5,
-        "tolerance_share": 0.05,
-        "discrimination_share": 0.5,
-        "source": "the shift is -(570338 Effect[0]) at the caster level, 40 at level 60 (M-r2-9); equality within 5% of the control span separates a penetration 10% off (36 or 44), and at least half the span below the control excludes no penetration and 20 (a base-only reading)"
-      },
-      "observe_source": "Spirit Render 570338 Effect[0] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE, MiscValue 126 (all magic schools), EffectBasePoints -21, EffectRealPointsPerLevel -0.5, BaseLevel 20 (server DBC): -21 + (60 - 20) x -0.5 + 1 = -40 at level 60, penetration 40 (mentor M-r2-9: the tooltip's own $m1 'scaling with your level', not O-37). Unit::GetEffectiveResistChance adds the caster's MOD_TARGET_RESISTANCE total to the victim's resistance before the floor at 0 (Unit.cpp:2672-2683). Fixture: Shadow Protection 976 set on the dummy at 150 Shadow resistance (above 40, so the floor is not reached). Shape of Felsworn Unphased 803645 spell_pen (ADR 1281, shifted control on spell_resist_chance); the trigger is a Ghost Form 561083 self cast in each phase (no effect on the read). Reference search 2026-11-30: coa-history Spirit Render: see progress; nothing found beyond the tooltip and the DBC."
-    },
-    {
       "spell": 520371,
       "name": "Death's Presence group stack cap",
       "kind": "group_stack_cap",
@@ -15690,11 +15644,11 @@
     },
     {
       "spell": 524939,
-      "name": "Jailer's Will (Soul Strike bonus amount = 30% of Strength)",
+      "name": "Jailer's Will (Soul Strike bonus amount = 40% of Strength)",
       "kind": "metric_delta",
       "variant": "str_amount",
       "label_suffix": "str_amount",
-      "quote": "Soul Strike now deals ${$STR*0.3} increased damage, scaling with Strength.",
+      "quote": "Soul Strike now deals increased damage equal to 40% of your Strength.",
       "trigger_spell": 60235,
       "gate_spell": 524939,
       "target": "caster",
@@ -15704,19 +15658,19 @@
         "effect": 0
       },
       "before_expected": 0,
-      "expected": 25,
+      "expected": 33,
       "tolerance": 0,
       "wait_ms": 2500,
       "expire_ms": 500,
-      "observe_source": "524939 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 578264 every 2000 ms; 578264 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2) on Soul Strike 500646 (mask word 1 0x800), amount set by aura_ascension_reaper_jailers_will_helper::Calculate (AscensionReaperTalentProcs.cpp:105-109) to int(Strength x 0.3). Reference Strength 84 (reaper.json 'stat 0'): ${$STR*0.3} = 25.2 -> 25. Without the talent 578264 is absent (0), with it learned between the phases 25, read 2500 ms after the timed self-cast."
+      "observe_source": "524939 Effect[0] aura 23 triggers 578264 every 2000 ms; 578264 Effect[0] SPELLMOD_EFFECT2 on Soul Strike with int(Strength x 0.4) (aura_ascension_reaper_jailers_will_helper::Calculate), owner design of 2026-12-31. Reference Strength 84: 33.6 -> 33. Without the talent 578264 is absent (0)."
     },
     {
       "spell": 524939,
-      "name": "Jailer's Will (Soul Strike Shadow part 157 -> 182)",
+      "name": "Jailer's Will (Soul Strike Shadow part 157 -> 190)",
       "kind": "metric_delta",
       "variant": "soul_strike_value",
       "label_suffix": "soul_strike_value",
-      "quote": "Soul Strike now deals ${$STR*0.3} increased damage, scaling with Strength.",
+      "quote": "Soul Strike now deals increased damage equal to 40% of your Strength.",
       "trigger_spell": 60235,
       "gate_spell": 524939,
       "target": "caster",
@@ -15726,20 +15680,20 @@
         "effect": 1
       },
       "before_expected": 157,
-      "expected": 182,
+      "expected": 190,
       "tolerance": 0,
       "wait_ms": 2500,
       "expire_ms": 500,
-      "observe_source": "Soul Strike 500646 Effect[1] 121 NORMALIZED_WEAPON_DMG BasePoints 156 + 1 = 157 ($s2, 'plus $s2 as Shadow damage'); 578264's SPELLMOD_EFFECT2 adds int(84 x 0.3) = 25: the caster's effect value of Soul Strike effect 1 reads 157 without the talent and 182 with it."
+      "observe_source": "Soul Strike 500646 Effect[1] 157 ($s2); 578264 adds int(84 x 0.4) = 33 (owner design of 2026-12-31): 157 without the talent and 190 with it."
     },
     {
       "spell": 524939,
       "kind": "hit_ratio",
-      "name": "Jailer's Will (Soul Strike damage +0.3 x Strength)",
+      "name": "Jailer's Will (Soul Strike damage +0.4 x Strength)",
       "variant": "soul_strike_damage",
       "label_suffix": "soul_strike_damage",
-      "quote": "Soul Strike now deals ${$STR*0.3} increased damage, scaling with Strength.",
-      "expected": 1.08453,
+      "quote": "Soul Strike now deals increased damage equal to 40% of your Strength.",
+      "expected": 1.10502,
       "observe_spell": 500646,
       "cast_power": 1000,
       "control": {
@@ -15767,10 +15721,10 @@
         [
           578264,
           0,
-          25
+          33
         ]
       ],
-      "expected_source": "Design 2 for claim 96 (mentor M-r13-3; design 1 = the str_amount and soul_strike_value readbacks). 524939 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 578264 every 2000 ms; 578264 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_EFFECT2 on Soul Strike 500646 with the amount int(Strength x 0.3) (aura_ascension_reaper_jailers_will_helper::Calculate, AscensionReaperTalentProcs.cpp:105-109): ${$STR*0.3} at the reference Strength 84 = 25.2 -> 25, computed before the run. Soul Strike 500646: Effect[0] 31 WEAPON_PERCENT_DAMAGE 75% then Effect[1] 121 NORMALIZED_WEAPON_DMG 157 Shadow; Spell::EffectWeaponDmg applies the percent to the weapon roll first and adds the fixed bonus after it (SpellEffects.cpp, effects in index order; Shadow school, so no weapon_total_pct), so the talent adds 25 per hit before the melee damage multipliers, none at the reference character. Control mean (corrected, mentor M-r14-2): both arms carry beeg spellpen 823764, so the hit is unresisted; the class hit model of 500646 at the reference stats and Harvest set with the resistance mitigation removed (hits.rank_hit with 500646 in unresisted_rank_hits, computed by the tool, P/flow/rowE/unresisted_b.py) gives 295.75 per non-critical hit (sigma 6.92; the resisted model 260.62 is the hit_mean label's dummy without 823764). Expected per-hit ratio (295.75 + 25) / 295.75 = 1.08453 (+8.453%); the G-19 band is the 2-point floor, +6.453% to +10.453%: a talent adding nothing (+0%), 0.2 x Strength (16, +5.41%) or 0.4 x Strength (33, +11.16%) alerts. Non-critical hits of 500646 at the dummy without the talent (control) and with 524939 learned (treatment); two warmup Soul Strikes per arm (3200 ms) let the first 578264 tick land before the start reading, and treatment_amounts reads 578264 effect 0 = 25 before every treatment cast. beeg spellpen 823764 on the caster in both arms removes partial resists. Reference search 2026-11-30: coa-history Jailer's Will 0 events in 186 logs; Soul Strike 500646 14 SPELL_DAMAGE in 5 logs (285 to 2868, gear and talents unknown, no Strength figure): evidence of live hits, not of the +0.3 x Strength term; nothing found beyond the tooltip, the DBC and the code. Sizing kept from design 2: 13 parts of 154 trials (trial limit 164), 2002 per arm; the unresisted sigma 6.92 per hit (2.34% of 295.75) gives a 99% half-width of about 2.6 x 2.34 x sqrt(2 / 2002) = 0.19 points, well inside the 1-point power limit.",
+      "expected_source": "Jailer's Will adds int(84 x 0.4) = 33 per hit after the weapon percentage (owner design of 2026-12-31). Control mean per non-critical unresisted hit: weapon roll mean 185.0 x 0.85 + 157 = 314.22 (class hit model, unresisted) (it was 185.0 x 0.75 + 157 = 295.75 before the change to 85%). Expected ratio (314.22 + 33) / 314.22 = 1.10502. Two warmup Soul Strikes per arm let the first 578264 tick land; treatment_amounts reads 33.",
       "warmup": [
         500646,
         500646
@@ -17217,12 +17171,12 @@
     },
     {
       "spell": 805719,
-      "name": "Soul Splinters (Soul Splinter tick, +1000 attack power: the $AP*0.05 term over the Stamina base)",
+      "name": "Soul Splinters (Soul Splinter tick, +1000 attack power: the $AP*0.13 term over the Stamina base)",
       "kind": "hit_ratio",
       "variant": "splinter_ap",
       "label_suffix": "splinter_ap",
-      "quote": "Erupt with ghastly force whenever you harvest a Reaped Soul, dealing ${($805720d*1000/$805720T1+1)*($805720m1+$805720ppl1+$STA*0.035+$AP*0.05)} Spellshadow Damage to nearby enemies over $805720d.",
-      "expected": 2.35135,
+      "quote": "Erupt with ghastly force whenever you harvest a Reaped Soul, dealing ${($805720d*1000/$805720T1+1)*($805720m1+$805720ppl1+$STA*0.08+$AP*0.13)} Spellshadow Damage to nearby enemies over $805720d.",
+      "expected": 2.80556,
       "observe_spell": 805720,
       "cast_spell": 500646,
       "cast_wait_ms": 7500,
@@ -17262,7 +17216,7 @@
       },
       "critical": false,
       "trials": 10,
-      "expected_source": "A real Soul Strike 500646 at the dummy harvests one Reaped Soul (AscensionCustomResourceData.h:346, FirstSuccessfulHostileTarget; souls cleared to 0 before each trial so the gain is never capped), and HandleAscensionReaperResource casts Soul Splinter 805720 when 805719 is known (AscensionReaperTalents.cpp:646-664). 805720 Effect[0] aura 3 PERIODIC_DAMAGE every 2000 ms ($805720T1) for 6000 ms (DurationIndex 32, $805720d), BasePoints 3 + 1 = 4 plus RealPointsPerLevel 0.35 x (60 - BaseLevel 27) = 11.55 ($805720m1+$805720ppl1); the base-value hook adds Stamina x 0.035 (AscensionReaperTalents.cpp:639-641): 80 x 0.035 = 2.8, so int32(18.35) = 18 per tick. spell_bonus_data (805720, ap_dot_bonus 0.05) of rev_20260914_05_reaper_talents.sql adds int32(0.05 x AP) per tick (Unit.cpp:10031-10040): 19 at the reference 394, 69 at 1394 (QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only): 37 against 87, ratio 2.35135 (+135.1%, band 6.8 points). Without the Stamina part 2.47 (outside the band); without the AP term 1.0. 805720 SPELL_ATTR2_CANT_CRIT and SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS; beeg spellpen 823764 in both arms (no partial resists). The per-tick mean is judged; the tooltip's tick count (6000 / 2000 = 3) is not."
+      "expected_source": "One Soul Strike harvests one Reaped Soul and casts Soul Splinter 805720 (owner design of 2026-12-31). Tick: base 4 + 0.35 x (60 - 27) = 15.55 plus Stamina 80 x 0.08 = 6.4, int32(21.95) = 21, plus int32(0.13 x attack power) (spell_bonus_data ap_dot_bonus 0.13): 51 at the reference 394 and 181 at 1394 (QA Test 10031 in the treatment arm only). 72 against 202, ratio 2.80556. Without the attack power term 1.0. 805720 cannot strike critically; 823764 in both arms (no partial resists)."
     },
     {
       "spell": 300969,
@@ -19209,7 +19163,7 @@
       "kind": "metric_delta",
       "variant": "resistance_shadow",
       "label_suffix": "resistance_shadow",
-      "quote": "and increases your magic resistances by ${$m2+$ppl2}.",
+      "quote": "and increases your magic resistances by ${1+$ppl2}.",
       "trigger_spell": 807397,
       "gate_spell": 300553,
       "target": "caster",
@@ -19231,7 +19185,7 @@
       "kind": "metric_delta",
       "variant": "resistance_fire",
       "label_suffix": "resistance_fire",
-      "quote": "and increases your magic resistances by ${$m2+$ppl2}.",
+      "quote": "and increases your magic resistances by ${1+$ppl2}.",
       "trigger_spell": 807397,
       "gate_spell": 300553,
       "target": "caster",
@@ -23779,14 +23733,6 @@
         "504014 behaviour_metric_delta damage_ap"
       ],
       "arithmetic": "${$AP*0.342}: 504014 Effect[1] SCHOOL_DAMAGE base 2 (EffectBasePoints 1 + DieSides 1, server DBC set 4e4ed9ba) plus int(0.342 x AP): 136 at the reference AP 394 (damage_base, 134..138) and 3556 at AP 10394 (damage_ap, 3552..3560), so the AP slope is (3556 - 136) / 10000 = 0.342 (lot A prove-18)"
-    },
-    {
-      "label": "524939 effect_value #0",
-      "checked_by": [
-        "524939 behaviour_metric_delta str_amount",
-        "524939 behaviour_metric_delta soul_strike_value"
-      ],
-      "arithmetic": "${$STR*0.3} at the reference Strength 84 = 25.2 -> int 25 (aura_ascension_reaper_jailers_will_helper::Calculate, AscensionReaperTalentProcs.cpp:105-109): str_amount reads the 578264 SPELLMOD_EFFECT2 amount 25 exactly (0.25 gives 21, 0.35 gives 29) and soul_strike_value Soul Strike effect 1 at 157 without and 182 with the talent (lot C prove-16)"
     },
     {
       "label": "561376 aura_duration_ms #0",

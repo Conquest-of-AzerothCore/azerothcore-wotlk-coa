@@ -500,6 +500,8 @@ void AddSC_AscensionReaperMindScreech();
 void AddSC_AscensionReaperBloodBinding();
 void AddSC_AscensionReaperTormentedSouls();
 void AddSC_AscensionReaperRunicPowerGains();
+void AddSC_AscensionReaperSpiritRender();
+void AddSC_AscensionReaperPact();
 void AddSC_AscensionReaperSpectralScythe();
 void AddSC_AscensionPrimalistSecondary();
 void AddSC_AscensionRunemasterSecondary();
@@ -835,6 +837,8 @@ void AddCoAScripts()
     AddSC_AscensionReaperBloodBinding();
     AddSC_AscensionReaperTormentedSouls();
     AddSC_AscensionReaperRunicPowerGains();
+    AddSC_AscensionReaperSpiritRender();
+    AddSC_AscensionReaperPact();
     AddSC_AscensionReaperSpectralScythe();
     AddSC_AscensionPrimalistSecondary();
     AddSC_AscensionRunemasterSecondary();
