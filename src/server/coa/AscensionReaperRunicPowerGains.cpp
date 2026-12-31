@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "Item.h"
 #include "Player.h"
 #include "Random.h"
 #include "ScriptMgr.h"
@@ -7,8 +8,10 @@
 #include "SpellAuraEffects.h"
 #include "SpellInfo.h"
 #include "SpellMgr.h"
+#include "SpellScript.h"
 #include <algorithm>
 #include <array>
+#include <limits>
 #include <utility>
 
 namespace
@@ -19,6 +22,10 @@ constexpr uint32 SPELL_BACKSWING = 706790;
 constexpr uint8 REAPER_RUNIC_POWER_GAIN_EVENT = 24;
 constexpr uint32 SOUL_INFUSION_SPENDER_RUNIC_POWER_MINIMUM = 200;
 constexpr uint32 SOUL_INFUSION_SPENDER_RUNIC_POWER_MAXIMUM = 300;
+constexpr int32 RunicPowerPerOneHandedHit = 10;
+constexpr int32 RunicPowerPerTwoHandedHit = 30;
+constexpr uint32 EmpoweredReapRunicPowerLimit = 250;
+constexpr int64 EmpoweredReapDamagePercent = 120;
 
 using SpellIdRange = std::pair<uint32, uint32>;
 
@@ -104,10 +111,89 @@ public:
         player->EnergizeBySpell(player, energizeId, amount, POWER_RUNIC_POWER);
     }
 };
+
+int32 RunicPowerForHit(Player const* player, WeaponAttackType attackType)
+{
+    Item const* weapon = attackType == RANGED_ATTACK ? nullptr : player->GetWeaponForAttack(attackType, true);
+    if (!weapon)
+        return 0;
+    return weapon->GetTemplate()->InventoryType == INVTYPE_2HWEAPON ? RunicPowerPerTwoHandedHit :
+        RunicPowerPerOneHandedHit;
+}
+
+class aura_ascension_reaper_backswing : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_reaper_backswing);
+
+    bool Validate(SpellInfo const* info) override
+    {
+        return info->Id == SPELL_BACKSWING;
+    }
+
+    bool Check(ProcEventInfo& event)
+    {
+        Player* player = GetTarget()->ToPlayer();
+        return player && player->getClass() == CLASS_REAPER && player->IsAlive() && event.GetActor() == player &&
+            !event.GetSpellInfo() && event.GetDamageInfo() &&
+            (event.GetTypeMask() & PROC_FLAG_DONE_MELEE_AUTO_ATTACK);
+    }
+
+    void GainRunicPower(ProcEventInfo& event)
+    {
+        PreventDefaultAction();
+        Player* player = GetTarget()->ToPlayer();
+        if (int32 const amount = RunicPowerForHit(player, event.GetDamageInfo()->GetAttackType()))
+            player->ModifyPower(POWER_RUNIC_POWER, amount);
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_reaper_backswing::Check);
+        OnProc += AuraProcFn(aura_ascension_reaper_backswing::GainRunicPower);
+    }
+};
+
+class spell_ascension_reaper_backswing_reap : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_reaper_backswing_reap);
+
+    bool Validate(SpellInfo const* info) override
+    {
+        return IsInRanges(ReapRanks, info->Id) && ValidateSpellInfo({SPELL_BACKSWING});
+    }
+
+    bool Load() override
+    {
+        return GetCaster()->IsPlayer() && GetCaster()->getClass() == CLASS_REAPER;
+    }
+
+    void ReadRunicPower()
+    {
+        _empowered = GetCaster()->HasAura(SPELL_BACKSWING) &&
+            GetCaster()->GetPower(POWER_RUNIC_POWER) < EmpoweredReapRunicPowerLimit;
+    }
+
+    void EmpowerHit()
+    {
+        if (_empowered)
+            SetHitDamage(int32(std::min<int64>(int64(GetHitDamage()) * EmpoweredReapDamagePercent / 100,
+                std::numeric_limits<int32>::max())));
+    }
+
+    void Register() override
+    {
+        BeforeCast += SpellCastFn(spell_ascension_reaper_backswing_reap::ReadRunicPower);
+        OnHit += SpellHitFn(spell_ascension_reaper_backswing_reap::EmpowerHit);
+    }
+
+    bool _empowered = false;
+};
 }
 
 void AddSC_AscensionReaperRunicPowerGains()
 {
     new reaper_runic_power_gains();
     new reaper_backswing_reach();
+    RegisterSpellScript(aura_ascension_reaper_backswing);
+    RegisterSpellScript(spell_ascension_reaper_backswing_reap);
 }

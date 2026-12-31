@@ -2,11 +2,11 @@
   "schema": 1,
   "name": "Dark Soul: Armor of Living Souls turns overhealing into temporary health",
   "contract": [
-    "Owner design of 2026-12-27, tuned 2026-12-28, for Dark Soul 706784: 25% of the overhealing from the Reaper's own",
+    "Owner design of 2026-12-27, tuned 2026-12-31, for Dark Soul 706784: 30% of the overhealing from the Reaper's own",
     "Reaper spells adds maximum and current health for 25 seconds, each gain on its own timer, capped at the armor",
     "penetration percentage of maximum health without the bonus. Percent-of-maximum heals ignore the bonus. Soul",
     "Strike's helper 500574 (SPELL_EFFECT_HEAL_PCT 10) is the overheal fixture: at full health it overheals 10% of",
-    "maximum health, so one cast grants 2.5%. Azzinoth's Rage 804611 supplies 10% armor penetration through aura 280.",
+    "maximum health, so one cast grants 3%. Azzinoth's Rage 804611 supplies 10% armor penetration through aura 280.",
     "Buff 707099 is up exactly while a gain is held."
   ],
   "timeout_ms": 240000,
@@ -150,13 +150,13 @@
     },
     {
       "action": "assert",
-      "label": "25% of a 10% overheal adds 2.5% maximum health",
+      "label": "30% of a 10% overheal adds 3% maximum health",
       "actor": "reaper",
       "metric": "max_health",
       "relative_to": "base",
       "ratio_to": "base",
-      "min": 0.0238,
-      "max": 0.0251
+      "min": 0.0288,
+      "max": 0.0301
     },
     {
       "action": "assert",
@@ -199,13 +199,13 @@
     },
     {
       "action": "assert",
-      "label": "The second gain stacks to 5%",
+      "label": "The second gain stacks to 6%",
       "actor": "reaper",
       "metric": "max_health",
       "relative_to": "base",
       "ratio_to": "base",
-      "min": 0.048,
-      "max": 0.0502
+      "min": 0.058,
+      "max": 0.0602
     },
     {
       "action": "wait",
@@ -219,8 +219,8 @@
       "metric": "max_health",
       "relative_to": "base",
       "ratio_to": "base",
-      "min": 0.0238,
-      "max": 0.0251
+      "min": 0.0288,
+      "max": 0.0301
     },
     {
       "action": "assert",
@@ -330,7 +330,7 @@
     },
     {
       "action": "assert",
-      "label": "Seven gains (17.5%) stop at 10% armor penetration",
+      "label": "Seven gains (21%) stop at 10% armor penetration",
       "actor": "reaper",
       "metric": "max_health",
       "relative_to": "base",
@@ -619,8 +619,8 @@
       "metric": "max_health",
       "relative_to": "base",
       "ratio_to": "base",
-      "min": 0.048,
-      "max": 0.0502
+      "min": 0.058,
+      "max": 0.0602
     },
     {
       "action": "unlearn",
@@ -675,8 +675,8 @@
       "metric": "max_health",
       "relative_to": "base",
       "ratio_to": "base",
-      "min": 0.048,
-      "max": 0.0502
+      "min": 0.058,
+      "max": 0.0602
     },
     {
       "action": "die",

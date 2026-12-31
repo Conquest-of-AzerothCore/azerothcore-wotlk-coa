@@ -109,18 +109,18 @@
     "source_prove": "prove-17",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261201_30_reaper_client_texts.sql",
-      "commit": "ce1c40676b",
+      "file": "z_rev_20261230_05_reaper_soul_protector_tooltip.sql",
+      "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "ruling": "Owner design of 2026-12-30 for the Reaper.",
       "spell": 300553,
       "dbc_differs": "Description differs from Spell.dbc"
     }
   },
   {
     "spell": 300553,
-    "clause": "and increases your magic resistances by ${$m2+$ppl2}.",
+    "clause": "and increases your magic resistances by ${1+$ppl2}.",
     "labels": [
       "300553 behaviour_metric_delta resistance_shadow",
       "300553 behaviour_metric_delta resistance_fire",
@@ -133,11 +133,11 @@
     "dbc_clause": "and increases your magic resistances by ${$ppl2}.",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261201_30_reaper_client_texts.sql",
-      "commit": "ce1c40676b",
+      "file": "z_rev_20261230_05_reaper_soul_protector_tooltip.sql",
+      "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "ruling": "Owner design of 2026-12-30 for the Reaper.",
       "spell": 300553,
       "dbc_differs": "Description differs from Spell.dbc"
     }
@@ -764,11 +764,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-08"
+    "source_prove": "prove-08",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261231_01_reaper_domination_damage_scaling.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-31 for the Domination Reaper.",
+      "spell": 500646,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 500646,
-    "clause": "Strikes an enemy for $s1% Weapon Damage plus $s2 as Shadow damage,",
+    "clause": "Strikes an enemy for ${$m1+10}% Weapon Damage plus $s2 as Shadow damage,",
     "labels": [
       "500646 effect_value e0 #0",
       "500646 effect_value e1 #1",
@@ -778,7 +788,17 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "lot-d hits-15 compare-1/-2 (controller fold)",
-    "note": "Controller fold (M-r6-10, M-r11-10): 500646 hit_mean ok in both runs of lot D hits-15 (compare-1/-2, verify_all 20261130-152409 and -152548): 259.57 / 259.52 against 260.62 (258.49-262.75). Compare, not prove: counts from the class-end pair (G-16)."
+    "note": "Controller fold (M-r6-10, M-r11-10): 500646 hit_mean ok in both runs of lot D hits-15 (compare-1/-2, verify_all 20261130-152409 and -152548): 259.57 / 259.52 against 260.62 (258.49-262.75). Compare, not prove: counts from the class-end pair (G-16).",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261231_01_reaper_domination_damage_scaling.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-31 for the Domination Reaper.",
+      "spell": 500646,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 500646,
@@ -790,7 +810,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-08"
+    "source_prove": "prove-08",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261231_01_reaper_domination_damage_scaling.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-31 for the Domination Reaper.",
+      "spell": 500646,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 500646,
@@ -802,7 +832,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-08"
+    "source_prove": "prove-08",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261231_01_reaper_domination_damage_scaling.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-31 for the Domination Reaper.",
+      "spell": 500646,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 500542,
@@ -1496,9 +1536,8 @@
   },
   {
     "spell": 524939,
-    "clause": "Soul Strike now deals ${$STR*0.3} increased damage, scaling with Strength.",
+    "clause": "Soul Strike now deals increased damage equal to 40% of your Strength.",
     "labels": [
-      "524939 effect_value #0",
       "524939 behaviour_metric_delta str_amount",
       "524939 behaviour_metric_delta soul_strike_value",
       "524939 behaviour_hit_ratio soul_strike_damage"
@@ -1506,7 +1545,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "rowE/20261130-214441+20261130-214614"
+    "source_prove": "rowE/20261130-214441+20261130-214614",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261231_01_reaper_domination_damage_scaling.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-31 for the Domination Reaper.",
+      "spell": 524939,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 560412,
@@ -2117,34 +2166,30 @@
     "reason": "A level-availability label line, not a gameplay claim.",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261201_30_reaper_client_texts.sql",
-      "commit": "ce1c40676b",
+      "file": "z_rev_20261230_02_reaper_soul_render.sql",
+      "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "ruling": "Owner design of 2026-12-30 for the Reaper.",
       "spell": 570338,
       "dbc_differs": "Description differs from Spell.dbc"
     }
   },
   {
     "spell": 570338,
-    "clause": "Increases your spell penetration by ${-($m1+$ppl1)}, scaling with your level.",
+    "clause": "Increases your critical strike damage bonus by $s1%.",
     "labels": [
-      "570338 effect_value e0 #0",
-      "570338 behaviour_metric_delta spell_pen"
+      "570338 effect_value e0 #0"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-09",
-    "dbc_clause": "Increases your spell penetration by ${-($m1+0)}, scaling with your level.",
+    "note": "Not proven through the class file yet; gameplay scenario reaper-soul-render-crit measures it.",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261201_30_reaper_client_texts.sql",
-      "commit": "ce1c40676b",
+      "file": "z_rev_20261230_02_reaper_soul_render.sql",
+      "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "ruling": "Owner design of 2026-12-30 for the Reaper.",
       "spell": 570338,
       "dbc_differs": "Description differs from Spell.dbc"
     }
@@ -2952,28 +2997,28 @@
     "source_prove": "prove-03",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "z_rev_20261229_02_reaper_soultaker_tooltip.sql",
+      "file": "z_rev_20261231_02_reaper_soultaker_armor_of_living_souls.sql",
       "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner design of 2026-12-29 for the Domination Reaper.",
+      "ruling": "Owner design of 2026-12-29, tuned 2026-12-31, for the Domination Reaper.",
       "spell": 704356,
       "dbc_differs": "Description differs from Spell.dbc"
     }
   },
   {
     "spell": 704356,
-    "clause": "Reap now causes enemy attacks to miss you by 1% for 8 seconds, stacking up to 9 times.",
+    "clause": "Reap now causes enemy attacks to miss you by 1% for 9 seconds, stacking up to 6 times.",
     "labels": [],
     "kind": "claim",
     "note": "Not proven through the class file yet; gameplay scenarios reaper-soultaker-reap-stacks and reaper-soultaker-attacks-miss measure it.",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "z_rev_20261229_02_reaper_soultaker_tooltip.sql",
+      "file": "z_rev_20261231_02_reaper_soultaker_armor_of_living_souls.sql",
       "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner design of 2026-12-29 for the Domination Reaper.",
+      "ruling": "Owner design of 2026-12-29, tuned 2026-12-31, for the Domination Reaper.",
       "spell": 704356,
       "dbc_differs": "Description differs from Spell.dbc"
     }
@@ -3534,11 +3579,11 @@
     "reason": "A level-availability label line, not a gameplay claim.",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "z_rev_20261227_10_reaper_armor_of_living_souls_tooltip.sql",
+      "file": "z_rev_20261231_02_reaper_soultaker_armor_of_living_souls.sql",
       "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28, tuned 2026-12-31, for the Domination Reaper.",
       "spell": 706784,
       "dbc_differs": "Description differs from Spell.dbc"
     }
@@ -3552,11 +3597,11 @@
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "z_rev_20261227_10_reaper_armor_of_living_souls_tooltip.sql",
+      "file": "z_rev_20261231_02_reaper_soultaker_armor_of_living_souls.sql",
       "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28, tuned 2026-12-31, for the Domination Reaper.",
       "spell": 706784,
       "dbc_differs": "Description differs from Spell.dbc"
     },
@@ -3564,17 +3609,17 @@
   },
   {
     "spell": 706784,
-    "clause": "25% of the overhealing from your own Reaper abilities and your Spectral Warden is added to your maximum health for 25 sec. Each gain has its own duration.",
+    "clause": "30% of the overhealing from your own Reaper abilities and your Spectral Warden is added to your maximum health for 25 sec. Each gain has its own duration.",
     "labels": [],
     "kind": "claim",
     "note": "Not proven through the class file yet; gameplay scenario reaper-armor-of-living-souls measures it.",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "z_rev_20261227_10_reaper_armor_of_living_souls_tooltip.sql",
+      "file": "z_rev_20261231_02_reaper_soultaker_armor_of_living_souls.sql",
       "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28, tuned 2026-12-31, for the Domination Reaper.",
       "spell": 706784,
       "dbc_differs": "Description differs from Spell.dbc"
     }
@@ -3587,11 +3632,11 @@
     "note": "Not proven through the class file yet; gameplay scenario reaper-armor-of-living-souls-missing-health-at-80-arpen measures it.",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "z_rev_20261227_10_reaper_armor_of_living_souls_tooltip.sql",
+      "file": "z_rev_20261231_02_reaper_soultaker_armor_of_living_souls.sql",
       "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner design of 2026-12-27 and 2026-12-28 for the Domination Reaper.",
+      "ruling": "Owner design of 2026-12-27 and 2026-12-28, tuned 2026-12-31, for the Domination Reaper.",
       "spell": 706784,
       "dbc_differs": "Description differs from Spell.dbc"
     }
@@ -3680,7 +3725,51 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "reapdbc/cmp-20261201-113214"
+    "source_prove": "reapdbc/cmp-20261201-113214",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261230_03_reaper_backswing.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-30 for the Reaper.",
+      "spell": 706790,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 706790,
+    "clause": "Using Reap below 25 Runic Power increases its damage by 20%.",
+    "labels": [],
+    "kind": "claim",
+    "note": "Not proven through the class file yet; gameplay scenario reaper-backswing-low-runic-power-reap measures it.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261230_03_reaper_backswing.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-30 for the Reaper.",
+      "spell": 706790,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 706790,
+    "clause": "Your Auto Attacks generate Runic Power.",
+    "labels": [],
+    "kind": "claim",
+    "note": "Not proven through the class file yet; gameplay scenario reaper-backswing-auto-attack-runic-power measures it.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "z_rev_20261230_03_reaper_backswing.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner design of 2026-12-30 for the Reaper.",
+      "spell": 706790,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 706792,
@@ -5747,7 +5836,7 @@
   },
   {
     "spell": 805719,
-    "clause": "Erupt with ghastly force whenever you harvest a Reaped Soul, dealing ${($805720d*1000/$805720T1+1)*($805720m1+$805720ppl1+$STA*0.035+$AP*0.05)} Spellshadow Damage to nearby enemies over $805720d.",
+    "clause": "Erupt with ghastly force whenever you harvest a Reaped Soul, dealing ${($805720d*1000/$805720T1+1)*($805720m1+$805720ppl1+$STA*0.08+$AP*0.13)} Spellshadow Damage to nearby enemies over $805720d.",
     "labels": [
       "805719 effect_value 805720e0 #0",
       "805719 spell_duration 805720 #1",
@@ -5760,11 +5849,11 @@
     "dbc_clause": "Erupt with ghastly force whenever you harvest a Reaped Soul, dealing ${($805720d*1000/$805720T1)*($805720m1+$805720ppl1+$STA*0.035+$AP*0.05)} Spellshadow Damage to nearby enemies over $805720d.",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261201_30_reaper_client_texts.sql",
-      "commit": "ce1c40676b",
+      "file": "z_rev_20261231_01_reaper_domination_damage_scaling.sql",
+      "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner ruling of 2026-12-01 (Reaper ADR 0035): the client text is aligned to the server value under the trust order of ADR 0029 (live logs, then DBC values, then tooltip text).",
+      "ruling": "Owner design of 2026-12-31 for the Domination Reaper.",
       "spell": 805719,
       "dbc_differs": "Description differs from Spell.dbc"
     }

@@ -91,7 +91,8 @@ constexpr std::array<uint32, 8> DeathchaserRanks = {
 };
 constexpr float SpectralGuardianDamageScale = 1.3f;
 constexpr float SoulrotAttackPowerCoefficient = 0.20f;
-constexpr float SpectralSmashAttackPowerCoefficient = 0.15f;
+constexpr float SpectralSmashAttackPowerCoefficient = 0.22f;
+constexpr float SoulSplinterStaminaCoefficient = 0.08f;
 constexpr uint32 SpectralReaperCastInterval = 1250;
 constexpr float SpectralReaperSearchRange = 30.0f;
 
@@ -755,7 +756,7 @@ public:
 
         if (caster && caster->IsPlayer() && caster->getClass() == CLASS_REAPER && info->Id == SPELL_SOUL_SPLINTER &&
             info->SpellFamilyName == 36 && index == EFFECT_0 && info->Effects[index].IsAura(SPELL_AURA_PERIODIC_DAMAGE))
-            value += std::max(0.0f, caster->GetStat(STAT_STAMINA)) * 0.035f;
+            value += std::max(0.0f, caster->GetStat(STAT_STAMINA)) * SoulSplinterStaminaCoefficient;
 
         if (caster && caster->IsPlayer() && caster->getClass() == CLASS_REAPER && info->Id == SPELL_SOULROT_DEBUFF &&
             info->SpellFamilyName == 36 && index == EFFECT_1 && info->Effects[index].IsAura(SPELL_AURA_PERIODIC_DAMAGE))

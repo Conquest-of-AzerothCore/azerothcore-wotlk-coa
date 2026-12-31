@@ -1,0 +1,538 @@
+{
+  "schema": 1,
+  "name": "Reaper Spectral Scythe and Spectral Warden share the critical strike chance of the Reaper",
+  "contract": [
+    "Owner design of 2026-12-31: Scythe Sweep 500489, Spectral Sweep 500486 and Spectral Smash 500492 roll the melee critical",
+    "strike chance of the Reaper, not their own. With 5000 critical strike rating every hit must be a critical strike."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 500000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_aura",
+      "label": "No resisted Shadow damage",
+      "actor": "reaper",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "The target has no armor",
+      "actor": "reaper",
+      "spell": 986897,
+      "stacks": 1,
+      "target": "dummy"
+    },
+    {
+      "action": "set_aura",
+      "label": "200000 attack power hides the base values",
+      "actor": "reaper",
+      "spell": 836935,
+      "stacks": 4
+    },
+    {
+      "action": "set_aura",
+      "label": "A critical strike chance above 100%",
+      "actor": "reaper",
+      "spell": 10036,
+      "stacks": 50
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500646
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 805716
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500484
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 805719
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Reaper always strikes critically",
+      "actor": "reaper",
+      "metric": "melee_crit_chance_refreshed",
+      "min": 100
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500363,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "One Spectral Scythe",
+      "actor": "reaper",
+      "spell": 500484,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "label": "The Spectral Warden",
+      "actor": "reaper",
+      "spell": 805716,
+      "ignore_gcd": true
+    },
+    {
+      "action": "attack",
+      "actor": "reaper",
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one scythe",
+      "actor": "reaper",
+      "metric": "owned_creature_count",
+      "entry": 250305,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one Warden",
+      "actor": "reaper",
+      "metric": "owned_creature_count",
+      "entry": 100481,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the scythe hits",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "entry": 250305,
+      "spell": 500489,
+      "target": "dummy",
+      "min": 2,
+      "within_ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Warden hits",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "entry": 100481,
+      "spell": 500492,
+      "target": "dummy",
+      "min": 2,
+      "within_ms": 12000
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Soul Strike sends the scythe",
+      "actor": "reaper",
+      "spell": 500646,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: five hits of Scythe Sweep",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "entry": 250305,
+      "spell": 500489,
+      "target": "dummy",
+      "min": 5,
+      "within_ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: five hits of Spectral Sweep",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "entry": 250305,
+      "spell": 500486,
+      "target": "dummy",
+      "min": 5,
+      "within_ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: five hits of Spectral Smash",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "entry": 100481,
+      "spell": 500492,
+      "target": "dummy",
+      "min": 5,
+      "within_ms": 12000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Scythe Sweep strikes critically like the Reaper",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "entry": 250305,
+      "spell": 500489,
+      "target": "dummy",
+      "critical": true,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "No normal Scythe Sweep hit is left",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "entry": 250305,
+      "spell": 500489,
+      "target": "dummy",
+      "critical": false,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Spectral Sweep strikes critically like the Reaper",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "entry": 250305,
+      "spell": 500486,
+      "target": "dummy",
+      "critical": true,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "No normal Spectral Sweep hit is left",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "entry": 250305,
+      "spell": 500486,
+      "target": "dummy",
+      "critical": false,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Spectral Smash strikes critically like the Reaper",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "entry": 100481,
+      "spell": 500492,
+      "target": "dummy",
+      "critical": true,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "No normal Spectral Smash hit is left",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "entry": 100481,
+      "spell": 500492,
+      "target": "dummy",
+      "critical": false,
+      "equals": 0
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "contract": [
     "Owner rule of 2026-12-28: Armor of Living Souls (Dark Soul 706784) grows only from healing for which no missing",
     "health is left. The fixture 500574 heals 10% of maximum health. At 50% health all of it lands and nothing is",
-    "added; at 95% health 5% lands and 25% of the other 5% is added; a wounded Reaper who already holds bonus health",
+    "added; at 95% health 5% lands and 30% of the other 5% is added; a wounded Reaper who already holds bonus health",
     "gains no more. Azzinoth's Rage 804611 gives the 10% armor penetration cap."
   ],
   "timeout_ms": 60000,
@@ -112,13 +112,13 @@
     },
     {
       "action": "assert",
-      "label": "At 95% health only the 5% above full health counts: 1.25%",
+      "label": "At 95% health only the 5% above full health counts: 1.5%",
       "actor": "reaper",
       "metric": "max_health",
       "relative_to": "base",
       "ratio_to": "base",
-      "min": 0.0115,
-      "max": 0.0128
+      "min": 0.014,
+      "max": 0.0153
     },
     {
       "action": "assert",

@@ -2,10 +2,10 @@
   "schema": 1,
   "name": "Soultaker: each Reap hit stacks a 1% miss chance buff",
   "contract": [
-    "Owner design of 2026-12-29 for Soultaker 704356: each Reap (500357 and its ranks) that hits stacks buff 707135 on the",
-    "Reaper, also when a shield absorbs the damage: 1% less chance to be hit by melee and ranged attacks per stack, 9",
-    "stacks, 8 seconds, refreshed by each Reap. The Dreadwake half of the talent (helper 582751) is unchanged and does",
-    "not run on Reap."
+    "Owner design of 2026-12-29, tuned 2026-12-31, for Soultaker 704356: each Reap (500357 and its ranks) that hits stacks",
+    "buff 707135 on the Reaper, also when a shield absorbs the damage: 1% less chance to be hit by melee and ranged",
+    "attacks per stack, 6 stacks, 9 seconds, refreshed by each Reap. The Dreadwake half of the talent (helper 582751)",
+    "is unchanged and does not run on Reap."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -119,12 +119,12 @@
     },
     {
       "action": "assert",
-      "label": "The buff lasts 8 seconds",
+      "label": "The buff lasts 9 seconds",
       "actor": "reaper",
       "metric": "aura_duration_ms",
       "spell": 707135,
-      "min": 7000,
-      "max": 8000
+      "min": 8000,
+      "max": 9000
     },
     {
       "action": "assert",
@@ -261,6 +261,14 @@
       "ms": 400
     },
     {
+      "action": "assert",
+      "label": "Stacks after 5 Reaps",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 5
+    },
+    {
       "action": "cast",
       "actor": "reaper",
       "spell": 573303,
@@ -270,6 +278,14 @@
     {
       "action": "wait",
       "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "Stacks after 6 Reaps",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
     },
     {
       "action": "cast",
@@ -299,74 +315,25 @@
       "actor": "reaper",
       "metric": "aura_stacks",
       "spell": 707135,
-      "equals": 8
-    },
-    {
-      "action": "cast",
-      "actor": "reaper",
-      "spell": 573303,
-      "target": "dummy",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 400
+      "equals": 6
     },
     {
       "action": "assert",
-      "label": "Stacks after 9 Reaps",
-      "actor": "reaper",
-      "metric": "aura_stacks",
-      "spell": 707135,
-      "equals": 9
-    },
-    {
-      "action": "cast",
-      "actor": "reaper",
-      "spell": 573303,
-      "target": "dummy",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "cast",
-      "actor": "reaper",
-      "spell": 573303,
-      "target": "dummy",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 400
-    },
-    {
-      "action": "assert",
-      "label": "Stacks after 11 Reaps",
-      "actor": "reaper",
-      "metric": "aura_stacks",
-      "spell": 707135,
-      "equals": 9
-    },
-    {
-      "action": "assert",
-      "label": "Nine stacks: 9% less chance to be hit in melee",
+      "label": "Six stacks: 6% less chance to be hit in melee",
       "actor": "reaper",
       "metric": "aura_amount",
       "spell": 707135,
       "effect": 0,
-      "equals": -9
+      "equals": -6
     },
     {
       "action": "assert",
-      "label": "Nine stacks: 9% less chance to be hit by ranged attacks",
+      "label": "Six stacks: 6% less chance to be hit by ranged attacks",
       "actor": "reaper",
       "metric": "aura_amount",
       "spell": 707135,
       "effect": 1,
-      "equals": -9
+      "equals": -6
     },
     {
       "action": "wait",
@@ -378,7 +345,7 @@
       "actor": "reaper",
       "metric": "aura_duration_ms",
       "spell": 707135,
-      "max": 4000
+      "max": 5000
     },
     {
       "action": "cast",
@@ -389,21 +356,21 @@
     },
     {
       "action": "assert",
-      "label": "A Reap at nine stacks refreshes the 8 seconds",
+      "label": "A Reap at six stacks refreshes the 9 seconds",
       "actor": "reaper",
       "metric": "aura_duration_ms",
       "spell": 707135,
-      "min": 7000,
-      "max": 8000,
+      "min": 8000,
+      "max": 9000,
       "within_ms": 1000
     },
     {
       "action": "assert",
-      "label": "Still nine stacks",
+      "label": "Still six stacks",
       "actor": "reaper",
       "metric": "aura_stacks",
       "spell": 707135,
-      "equals": 9
+      "equals": 6
     },
     {
       "action": "set_power",
@@ -459,11 +426,11 @@
     },
     {
       "action": "wait",
-      "ms": 7000
+      "ms": 8000
     },
     {
       "action": "assert",
-      "label": "Still up after 7 seconds",
+      "label": "Still up after 8 seconds",
       "actor": "reaper",
       "metric": "aura",
       "spell": 707135,
@@ -475,7 +442,7 @@
     },
     {
       "action": "assert",
-      "label": "Gone after 8.5 seconds",
+      "label": "Gone after 9.5 seconds",
       "actor": "reaper",
       "metric": "aura",
       "spell": 707135,

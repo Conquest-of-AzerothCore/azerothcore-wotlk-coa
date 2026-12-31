@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "name": "Reaper Spirit Render is bought from the trainer at level 20 by every specialization",
+  "contract": [
+    "Owner design of 2026-12-30: Spirit Render 570340 is a class spell learned at level 20 from the Reaper trainer (900030,",
+    "creature 50289) or the Book of Ascension. It stays through a change of specialization. Soul gets Soul Render 570338 in",
+    "its level 20 passive slot, the other specializations do not. The spell belongs to the Soul tab (SkillLine 107), without",
+    "which the client leaves it out of the Book."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "young",
+      "race": 1,
+      "class": 30,
+      "level": 19,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "ready",
+      "race": 1,
+      "class": 30,
+      "level": 20,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "trainer_y",
+      "owner": "young",
+      "entry": 50289,
+      "distance": 2,
+      "faction": 35
+    },
+    {
+      "id": "trainer_r",
+      "owner": "ready",
+      "entry": 50289,
+      "distance": 2,
+      "faction": 35
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Spirit Render is in the Soul tab",
+      "actor": "young",
+      "metric": "skill_line_for_spell",
+      "spell": 570340,
+      "equals": 107
+    },
+    {
+      "action": "assert",
+      "label": "The client gets the Soul tab for it at login",
+      "actor": "young",
+      "metric": "skill_line_ability",
+      "spell": 570340,
+      "equals": 107
+    },
+    {
+      "action": "money",
+      "actor": "young",
+      "copper": 1000000
+    },
+    {
+      "action": "money",
+      "actor": "ready",
+      "copper": 1000000
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "young",
+      "target": "trainer_y"
+    },
+    {
+      "action": "gossip_select",
+      "label": "open the class training window",
+      "actor": "young",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Reaper trainer shows Spirit Render as unavailable at level 19",
+      "actor": "young",
+      "metric": "trainer_window_state",
+      "spell": 570340,
+      "equals": 1
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "ready",
+      "target": "trainer_r"
+    },
+    {
+      "action": "gossip_select",
+      "label": "open the class training window",
+      "actor": "ready",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Reaper trainer offers Spirit Render at level 20",
+      "actor": "ready",
+      "metric": "trainer_window_state",
+      "spell": 570340,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Book of Ascension offers it too",
+      "actor": "ready",
+      "metric": "spellbook_offers_spell",
+      "spell": 570340,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: not known before buying it",
+      "actor": "ready",
+      "metric": "knows_spell",
+      "spell": 570340,
+      "equals": 0
+    },
+    {
+      "action": "trainer_buy",
+      "label": "buy Spirit Render",
+      "actor": "ready",
+      "target": "trainer_r",
+      "spell": 570340
+    },
+    {
+      "action": "assert",
+      "label": "Spirit Render is learned",
+      "actor": "ready",
+      "metric": "knows_spell",
+      "spell": 570340,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "20 spell penetration at level 20",
+      "actor": "ready",
+      "metric": "aura_amount",
+      "spell": 570340,
+      "effect": 0,
+      "equals": -20,
+      "within_ms": 2000
+    },
+    {
+      "action": "specialization",
+      "actor": "ready",
+      "id": 57
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "A Domination Reaper keeps it",
+      "actor": "ready",
+      "metric": "knows_spell",
+      "spell": 570340,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "A Domination Reaper has no Soul Render",
+      "actor": "ready",
+      "metric": "knows_spell",
+      "spell": 570338,
+      "equals": 0
+    },
+    {
+      "action": "specialization",
+      "actor": "ready",
+      "id": 55
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "A Soul Reaper keeps it",
+      "actor": "ready",
+      "metric": "knows_spell",
+      "spell": 570340,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "A Soul Reaper has Soul Render from level 20",
+      "actor": "ready",
+      "metric": "knows_spell",
+      "spell": 570338,
+      "equals": 1,
+      "within_ms": 2000
+    }
+  ]
+}

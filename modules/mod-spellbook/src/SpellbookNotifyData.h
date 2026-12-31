@@ -42,7 +42,7 @@ struct Row
 // Sorted by SpellId; the id a row of our own takes starts just past the table's last.
 inline constexpr std::uint32_t FIRST_FRESH_ROW_ID = 58653;
 inline constexpr std::uint32_t ROW_COUNT = 7535;
-inline constexpr std::array<Row, 7536> Rows =
+inline constexpr std::array<Row, 7537> Rows =
 {{
     { 75, 58653, 0, 0, 1024, 0, 0, 0, 0, 0, 0 },
     { 81, 58654, 0, 0, 1024, 0, 0, 0, 0, 0, 0 },
@@ -3029,6 +3029,7 @@ inline constexpr std::array<Row, 7536> Rows =
     { 570252, 59862, 0, 0, 1024, 0, 0, 0, 0, 0, 0 },
     { 570336, 21179, 0, 0, 1024, 0, 0, 0, 0, 0, 0 },
     { 570338, 59863, 0, 0, 1024, 0, 0, 0, 0, 0, 0 },
+    { 570340, 61983, 0, 0, 1024, 0, 0, 0, 0, 0, 0 },
     { 570713, 59864, 0, 0, 1024, 0, 0, 0, 0, 0, 0 },
     { 570722, 59865, 0, 0, 1024, 0, 0, 0, 0, 0, 0 },
     { 570726, 59866, 0, 0, 1024, 0, 0, 0, 0, 0, 0 },
@@ -7583,7 +7584,7 @@ inline constexpr std::array<Row, 7536> Rows =
 }};
 
 /// How many offered spells the table has no row for.
-inline constexpr std::uint32_t FRESH_ROWS = 3330;
+inline constexpr std::uint32_t FRESH_ROWS = 3331;
 
 /// The table's first row, byte for byte. Resent unchanged after one of our own rows
 /// is added: the client rebuilds the table's spell index only when a pushed row updates

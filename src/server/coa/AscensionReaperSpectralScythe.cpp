@@ -5,7 +5,9 @@
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "ScriptedCreature.h"
+#include "Spell.h"
 #include "SpellAuras.h"
+#include "SpellInfo.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include "Unit.h"
@@ -17,11 +19,12 @@ namespace
 constexpr uint32 SpellReapedSoul = 500363;
 constexpr uint32 SpellSpectralSweep = 500486;
 constexpr uint32 SpellScytheSweep = 500489;
+constexpr uint32 SpellSpectralSmash = 500492;
 constexpr uint32 SpellSpectralScythe = 500484;
 constexpr uint32 SpellSpectralScytheSpiritCulling = 500576;
 constexpr uint32 NpcSpectralScythe = 250305;
-constexpr float ScytheSweepAttackPowerCoefficient = 0.08f;
-constexpr float SpectralSweepAttackPowerCoefficient = 0.085f;
+constexpr float ScytheSweepAttackPowerCoefficient = 0.14f;
+constexpr float SpectralSweepAttackPowerCoefficient = 0.15f;
 
 class spell_ascension_reaper_spectral_scythe : public SpellScript
 {
@@ -90,6 +93,24 @@ public:
         if (Unit* owner = caster->GetOwner(); owner && owner->IsPlayer() && owner->getClass() == CLASS_REAPER)
             value += std::max(0.0f, owner->GetTotalAttackPowerValue(BASE_ATTACK)) *
                 SpectralSweepAttackPowerCoefficient;
+    }
+};
+
+class reaper_spectral_summon_crits : public AllSpellScript
+{
+public:
+    reaper_spectral_summon_crits() : AllSpellScript("reaper_spectral_summon_crits",
+        {ALLSPELLHOOK_ON_CRIT_CHANCE}) { }
+
+    void OnSpellCritChance(Spell* spell, Unit*, float& chance) override
+    {
+        uint32 const id = spell->GetSpellInfo()->Id;
+        if (id != SpellSpectralSmash && id != SpellScytheSweep && id != SpellSpectralSweep)
+            return;
+
+        if (Unit const* owner = spell->GetCaster()->GetOwner();
+            owner && owner->IsPlayer() && owner->getClass() == CLASS_REAPER)
+            chance = owner->GetFloatValue(PLAYER_CRIT_PERCENTAGE);
     }
 };
 
@@ -216,5 +237,6 @@ void AddSC_AscensionReaperSpectralScythe()
     RegisterSpellScript(spell_ascension_reaper_spectral_scythe);
     RegisterSpellScript(spell_ascension_reaper_scythe_sweep);
     new reaper_spectral_scythe_scaling();
+    new reaper_spectral_summon_crits();
     RegisterCreatureAI(npc_ascension_reaper_spectral_scythe);
 }

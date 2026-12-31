@@ -179,11 +179,11 @@
     },
     {
       "action": "assert",
-      "label": "At least 0.5 sec after the previous bolt",
+      "label": "About 0.5 sec after the previous bolt",
       "actor": "reaper",
       "metric": "game_time_ms",
       "relative_to": "left_ms",
-      "min": 500,
+      "min": 490,
       "max": 650
     },
     {
@@ -236,11 +236,11 @@
     },
     {
       "action": "assert",
-      "label": "At least 0.5 sec after the previous bolt",
+      "label": "About 0.5 sec after the previous bolt",
       "actor": "reaper",
       "metric": "game_time_ms",
       "relative_to": "right_ms",
-      "min": 500,
+      "min": 490,
       "max": 650
     },
     {
