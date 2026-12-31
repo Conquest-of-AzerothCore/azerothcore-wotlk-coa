@@ -3,10 +3,12 @@
   "name": "Great Treasure-Extractor G-3000 is a two-person mount (#17102)",
   "contract": [
     "Item 559419, which teaches spell 364468, says: This is a two-person ground mount. Its mount creature 371878 uses",
-    "the client's one-seat vehicle 774, whose seat 7770 sits behind the rider. Boarding is the client's",
-    "CMSG_PLAYER_VEHICLE_ENTER 1192, which the core accepts from party or raid members within 5 yards. A player",
-    "outside the party must be refused, one member must get the seat, a second member must be refused while the first",
-    "stays seated, and dismounting must drop the passenger. Seat looks are client rendering."
+    "vehicle 8222, a copy of the client's one-seat vehicle 774 whose seat 9995 loops the Mount pose 91 on the whole",
+    "body, so the passenger keeps it after a gesture. Login streams both rows with SMSG_PATCH_VEHICLE 0x97A and",
+    "SMSG_PATCH_VEHICLE_SEAT 0x97B. Boarding is the client's CMSG_PLAYER_VEHICLE_ENTER 1192, which the core accepts",
+    "from party or raid members within 5 yards. A player outside the party must be refused, one member must get the",
+    "seat, a second member must be refused while the first stays seated, and dismounting must drop the passenger. Seat",
+    "looks are client rendering."
   ],
   "timeout_ms": 90000,
   "location": { "map": 0, "x": -9377.45, "y": -1295.63, "z": 56.7373, "o": 0 },
@@ -18,6 +20,35 @@
   ],
   "steps": [
     { "action": "wait", "ms": 4000 },
+    { "action": "client_packet", "actor": "owner", "opcode": 1377 },
+    {
+      "action": "assert", "label": "Vehicle 8222 is streamed to the client",
+      "actor": "owner", "metric": "server_packets", "opcode": 2426, "row": 8222, "equals": 1, "within_ms": 10000
+    },
+    {
+      "action": "assert", "label": "Vehicle 8222 uses seat 9995",
+      "actor": "owner", "metric": "server_packet_u32", "opcode": 2426, "row": 8222, "index": 7, "equals": 9995
+    },
+    {
+      "action": "assert", "label": "Seat 9995 is streamed to the client",
+      "actor": "owner", "metric": "server_packets", "opcode": 2427, "row": 9995, "equals": 1
+    },
+    {
+      "action": "assert", "label": "Seat 9995 is at the passenger point of the model",
+      "actor": "owner", "metric": "server_packet_u32", "opcode": 2427, "row": 9995, "index": 2, "equals": 13
+    },
+    {
+      "action": "assert", "label": "The legs of the passenger loop the riding pose",
+      "actor": "owner", "metric": "server_packet_u32", "opcode": 2427, "row": 9995, "index": 16, "equals": 91
+    },
+    {
+      "action": "assert", "label": "The upper body of the passenger starts in the riding pose",
+      "actor": "owner", "metric": "server_packet_u32", "opcode": 2427, "row": 9995, "index": 17, "equals": 91
+    },
+    {
+      "action": "assert", "label": "The upper body of the passenger loops the riding pose",
+      "actor": "owner", "metric": "server_packet_u32", "opcode": 2427, "row": 9995, "index": 18, "equals": 91
+    },
     { "action": "set_skill", "actor": "owner", "skill": 762, "value": 75, "maximum": 75 },
     { "action": "learn", "actor": "owner", "spell": 364468 },
     { "action": "group", "actor": "owner", "target": "friend" },

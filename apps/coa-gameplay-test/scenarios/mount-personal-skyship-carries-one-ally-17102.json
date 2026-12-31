@@ -3,9 +3,9 @@
   "name": "Personal Skyship is a two-person mount (#17102)",
   "contract": [
     "The model of Personal Skyship 9934305 has a second seat behind the rider, and the PR author ruled that it",
-    "carries a passenger. Its mount creature 11000211 uses the client's one-seat vehicle 774, whose seat 7770 sits",
-    "behind the rider. Boarding is the client's CMSG_PLAYER_VEHICLE_ENTER 1192, which the core accepts from party or",
-    "raid members within 5 yards. A player outside the party must be refused, one member must get the seat, a second",
+    "carries a passenger. Its mount creature 11000211 uses vehicle 8222, whose one passenger seat 9995 sits behind",
+    "the rider. Boarding is the client's CMSG_PLAYER_VEHICLE_ENTER 1192, which the core accepts from party or raid",
+    "members within 5 yards. A player outside the party must be refused, one member must get the seat, a second",
     "member must be refused while the first stays seated, and dismounting must drop the passenger. Seat looks are",
     "client rendering."
   ],
