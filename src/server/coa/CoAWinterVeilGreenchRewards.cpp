@@ -29,9 +29,7 @@ using namespace Greench;
 namespace
 {
 constexpr uint32 ITEM_BAZAAR_TOKEN = 975001;
-constexpr uint32 ITEM_MARK_OF_TRIUMPH = 1414502;
 constexpr uint32 GIFT_TOKENS = 500;
-constexpr uint32 GIFT_MARKS = 100;
 
 std::int64_t LocalDayNumber(int year, int month, int day)
 {
@@ -111,7 +109,6 @@ void Greench::GrantRewards(Creature* boss, Participants const& participants)
         }
         GiveOrMail(player, ITEM_RETURNED_PRESENT, 1, trans);
         GiveOrMail(player, ITEM_BAZAAR_TOKEN, GIFT_TOKENS, trans);
-        GiveOrMail(player, ITEM_MARK_OF_TRIUMPH, GIFT_MARKS, trans);
         player->SaveInventoryAndGoldToDB(trans);
         CharacterDatabase.CommitTransaction(trans);
         CoAEconomyLog::AddTokensEarned(player, int32(GIFT_TOKENS), CoATokenSource::Other);
