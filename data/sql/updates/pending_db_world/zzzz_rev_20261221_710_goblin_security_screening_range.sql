@@ -1,0 +1,9 @@
+-- Synix 371902 aimed Scanner Check 255831 at the player, but its range is 0 yd (SpellRange 1, target caster), so anyone
+-- further than touching distance was never scanned (#16234, #16319). She casts it on herself; credit covers 15 yd.
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 371902 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `event_param5`, `event_param6`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_param4`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES
+(371902, 0, 0, 1, 19, 0, 100, 0, 1650202, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0.0, 0.0, 0.0, 0.0, 'Synix - On Quest Goblin Security Screening Accepted - Say Don\'t move'),
+(371902, 0, 1, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 11, 255831, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0.0, 0.0, 0.0, 0.0, 'Synix - Linked - Cast Scanner Check on herself (range 0)'),
+(371902, 0, 2, 0, 8, 0, 100, 0, 255831, 0, 0, 0, 0, 0, 33, 9997103, 0, 0, 0, 0, 0, 18, 15, 0, 0, 0, 0.0, 0.0, 0.0, 0.0, 'Synix - On Scanner Check landed - Quest credit Scanned (players within 15 yd on the quest)'),
+(371902, 0, 3, 0, 8, 0, 100, 0, 255831, 0, 0, 0, 0, 0, 11, 10689, 2, 0, 0, 0, 0, 18, 15, 0, 0, 0, 0.0, 0.0, 0.0, 0.0, 'Synix - On Scanner Check landed - Knockback 10689 at players within 15 yd (Rowan 2026-11-07: the player must fly like Synix; 991607 self-cast only shoved)'),
+(371902, 0, 4, 0, 10, 0, 100, 0, 1, 15, 1000, 1000, 1, 0, 33, 9997102, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0.0, 0.0, 0.0, 0.0, 'Synix - OOC LOS player within 15 yd - Quest credit Azzar Faire Portal Used (any way onto the island)');

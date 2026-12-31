@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "name": "Paragon Smash keeps its block chance buff and each block shortens Brace (#16517)",
+  "contract": [
+    "Paragon Smash 802629 reads 'Increases your chance to block by $803432s1% and each block reduces the cooldown",
+    "of Brace by $/1000;712295s1 sec. Lasts for 5 blocks or $803432d.' Spell.dbc: 803432 is a 10 second aura with",
+    "MOD_BLOCK_PERCENT 10 and a block proc for 712295, which takes 2000 ms off Brace 800313. The spell triggers",
+    "803432 on the caster. AscensionGuardianTalents.cpp then unlearned the temporary spell 802629 within 100 ms of",
+    "707138 being consumed, and Player::removeSpell removes every aura a removed spell triggers, so the buff was gone",
+    "at once. Expected: one second after the cast the buff is present and block chance is 10 points higher; with every",
+    "frontal swing blocked (QA Test 100% Block 10021, attacker hit and expertise ratings remove misses, dodges and",
+    "parries) nine seconds hold at least three swings at a weapon speed of 3 seconds or faster, so Brace loses at",
+    "least 6 seconds on top of the elapsed time. Heavy Blow 503126 returns once the ready aura is spent."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
+  "players": [
+    {
+      "id": "guardian", "race": 1, "class": 18, "level": 80, "melee_hit_rating": 10000, "expertise_rating": 10000,
+      "allow_regeneration": false
+    },
+    { "id": "attacker", "race": 2, "class": 1, "level": 80, "melee_hit_rating": 10000, "expertise_rating": 10000 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login and level scaling settle", "ms": 3000 },
+    { "action": "set_aura", "label": "War Mode", "actor": "guardian", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "guardian", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "guardian", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "guardian", "enabled": true },
+    { "action": "set_aura", "label": "War Mode", "actor": "attacker", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "attacker", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "attacker", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "attacker", "enabled": true },
+    { "action": "learn", "label": "Block, needed for CanBlock", "actor": "guardian", "spell": 107 },
+    { "action": "learn", "label": "Shield proficiency", "actor": "guardian", "spell": 9116 },
+    { "action": "add_item", "actor": "guardian", "item": 2362 },
+    { "action": "equip", "label": "Equip a shield in the off hand", "actor": "guardian", "item": 2362, "slot": 16 },
+    { "action": "learn", "label": "Tower Formation, needed for Brace", "actor": "guardian", "spell": 800317 },
+    { "action": "learn", "label": "Brace", "actor": "guardian", "spell": 800313 },
+    { "action": "learn", "label": "Heavy Blow", "actor": "guardian", "spell": 503126 },
+    { "action": "learn", "label": "Paragon", "actor": "guardian", "spell": 706514 },
+    {
+      "action": "set_aura", "label": "Every frontal swing is blocked", "actor": "guardian", "spell": 10021, "stacks": 1
+    },
+    { "action": "set_health", "actor": "guardian", "maximum": 1000000, "value": 1000000 },
+    { "action": "set_health", "actor": "attacker", "maximum": 1000000, "value": 1000000 },
+    { "action": "teleport", "actor": "guardian", "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "attacker", "map": 0, "x": -9614.06, "y": -288.949, "z": 57.3053, "o": 3.14159 },
+    { "action": "set_power", "actor": "guardian", "power": 3, "value": 100 },
+    { "action": "cast", "label": "Enter Tower Formation", "actor": "guardian", "spell": 800317, "target": "guardian" },
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "guardian", "power": 3, "value": 100 },
+    { "action": "cast", "label": "Start Brace's cooldown", "actor": "guardian", "spell": 800313, "target": "guardian" },
+    { "action": "wait", "ms": 1600 },
+    {
+      "action": "assert", "label": "SETUP: Brace is on its 3 minute cooldown", "actor": "guardian",
+      "metric": "cooldown_ms", "spell": 800313, "min": 170000
+    },
+    { "action": "set_aura", "label": "Paragon Smash is ready", "actor": "guardian", "spell": 707138, "stacks": 1 },
+    { "action": "wait", "label": "Let the replacement synchronize", "ms": 1000 },
+    {
+      "action": "assert", "label": "SETUP: Heavy Blow is replaced by Paragon Smash", "actor": "guardian",
+      "metric": "temporary_spell_replacement", "spell": 503126, "equals": 802629
+    },
+    { "action": "assert", "label": "SETUP: every swing is a block", "actor": "guardian", "metric": "block_chance", "min": 90 },
+    { "action": "snapshot", "actor": "guardian", "metric": "block_chance", "save_as": "block_before" },
+    { "action": "set_power", "actor": "guardian", "power": 3, "value": 100 },
+    { "action": "cast", "label": "Paragon Smash", "actor": "guardian", "spell": 802629 },
+    { "action": "wait", "label": "Ten replacement passes after the cast", "ms": 1000 },
+    {
+      "action": "assert", "label": "SETUP: Paragon Smash was accepted", "actor": "guardian", "metric": "cast_failure",
+      "spell": 802629, "equals": 0
+    },
+    {
+      "action": "assert", "label": "SETUP: the ready aura is consumed", "actor": "guardian", "metric": "aura",
+      "spell": 707138, "equals": 0
+    },
+    {
+      "action": "assert", "label": "SETUP: Heavy Blow is back", "actor": "guardian",
+      "metric": "temporary_spell_replacement", "spell": 503126, "equals": 503126
+    },
+    {
+      "action": "assert", "label": "CONTRACT: the Paragon Smash buff stays", "actor": "guardian", "metric": "aura",
+      "spell": 803432, "equals": 1
+    },
+    {
+      "action": "assert", "label": "CONTRACT: block chance is 10 points higher", "actor": "guardian",
+      "metric": "block_chance", "relative_to": "block_before", "min": 9.9, "max": 10.1
+    },
+    { "action": "snapshot", "actor": "guardian", "metric": "cooldown_ms", "spell": 800313, "save_as": "brace_before" },
+    { "action": "attack", "label": "Hostile player swings at the guardian", "actor": "attacker", "target": "guardian" },
+    { "action": "wait", "label": "Blocked swings while the buff lasts", "ms": 9000 },
+    {
+      "action": "assert", "label": "CONTRACT: at least three blocks each took 2 seconds off Brace", "actor": "guardian",
+      "metric": "cooldown_ms", "spell": 800313, "relative_to": "brace_before", "min": -21000, "max": -14500
+    },
+    { "action": "stop_attack", "actor": "attacker" },
+    { "action": "wait", "label": "Let the buff run out", "ms": 2000 },
+    {
+      "action": "assert", "label": "CONTRACT: the buff ends after 10 seconds or 5 blocks", "actor": "guardian",
+      "metric": "aura", "spell": 803432, "equals": 0
+    },
+    {
+      "action": "assert", "label": "CONTRACT: the temporary spell is unlearned with the buff", "actor": "guardian",
+      "metric": "knows_spell", "spell": 802629, "equals": 0
+    }
+  ]
+}

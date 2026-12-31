@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "name": "Blackrock Caverns can be entered and left on foot (#16716)",
+  "contract": "#16716: walking into the Blackrock Caverns doorway did nothing. The client's trigger boxes 6108 (map 0) and 6011 (map 645) had no areatrigger or areatrigger_teleport rows, so the server dropped both. A player standing in the 6108 box who enters it arrives at the dungeon's entrance, and the 6011 box inside takes them back in front of the doorway. The client's portals stand on the floor on both sides.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -7570.48,
+    "y": -1318.0,
+    "z": 245.6,
+    "o": 4.71239
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player starts in the Eastern Kingdoms",
+      "actor": "p",
+      "metric": "map_id",
+      "equals": 0
+    },
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The normal portal stands in the doorway",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 6300939,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The normal portal stands on the floor",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 7912700,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "label": "The heroic portal stands in the doorway",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 6300940,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The heroic portal stands on the floor",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 7912701,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "label": "The mythic portal stands in the doorway",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 6300941,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The mythic portal stands on the floor",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 7912702,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "teleport",
+      "label": "Step into the doorway (trigger 6108 box)",
+      "actor": "p",
+      "map": 0,
+      "x": -7570.48,
+      "y": -1329,
+      "z": 246,
+      "o": 4.71239
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "area_trigger",
+      "label": "Enter",
+      "actor": "p",
+      "id": 6108
+    },
+    {
+      "action": "assert",
+      "label": "The doorway takes the player into Blackrock Caverns",
+      "actor": "p",
+      "metric": "map_id",
+      "equals": 645,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The player arrives at the entrance",
+      "actor": "p",
+      "metric": "point_distance_2d",
+      "x": 209.903,
+      "y": 1133.02,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "The player stands on the floor inside",
+      "actor": "p",
+      "metric": "position_z",
+      "min": 205,
+      "max": 206.5
+    },
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The exit portal stands inside",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 6300942,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The exit portal stands on the floor",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 7912703,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "teleport",
+      "label": "Step into the exit (trigger 6011 box)",
+      "actor": "p",
+      "map": 645,
+      "x": 214.39,
+      "y": 1141,
+      "z": 207.2,
+      "o": 1.5708
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "area_trigger",
+      "label": "Walk out",
+      "actor": "p",
+      "id": 6011
+    },
+    {
+      "action": "assert",
+      "label": "The exit takes the player back outside",
+      "actor": "p",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The player arrives in front of the doorway",
+      "actor": "p",
+      "metric": "point_distance_2d",
+      "x": -7570.48,
+      "y": -1318,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "The player stands on the floor outside",
+      "actor": "p",
+      "metric": "position_z",
+      "min": 245,
+      "max": 246.5
+    }
+  ]
+}

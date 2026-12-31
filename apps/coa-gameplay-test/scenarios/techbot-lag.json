@@ -1,0 +1,936 @@
+{
+  "schema": 1,
+  "name": "Techbot's Lag gives each player Low Ping or High Ping (#16635)",
+  "contract": [
+    "Live Heroic log (2026-07-31): Lag 2102809 gives every player it hits Low Ping 2102810 or High Ping 2102811 at once,",
+    "and one again 8 s later while Lag is up. Each lasts 6 s. The log shows no rule for the choice, so it is an even roll.",
+    "Two Lags, two Pings each, five players: 20 rolls. The chance that all are the same kind is 2 x 0.5^20, about 2 in a",
+    "million."
+  ],
+  "timeout_ms": 240000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "second",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "third",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "fourth",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "fifth",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "second",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "third",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "fourth",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "fifth",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "second",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "third",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "fourth",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "fifth",
+      "value": 1
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "second"
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "third"
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "fourth"
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "fifth"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "label": "Into Gnomeregan: tank",
+      "actor": "tank",
+      "map": 90,
+      "x": -417.62,
+      "y": 178.705,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "label": "Into Gnomeregan: second",
+      "actor": "second",
+      "map": 90,
+      "x": -415.62,
+      "y": 178.705,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "label": "Into Gnomeregan: third",
+      "actor": "third",
+      "map": 90,
+      "x": -413.62,
+      "y": 178.705,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "label": "Into Gnomeregan: fourth",
+      "actor": "fourth",
+      "map": 90,
+      "x": -411.62,
+      "y": 178.705,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "label": "Into Gnomeregan: fifth",
+      "actor": "fifth",
+      "map": 90,
+      "x": -409.62,
+      "y": 178.705,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Gnomeregan on Normal",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "encounter_start",
+      "actor": "tank",
+      "boss_entry": 6231,
+      "radius": 150
+    },
+    {
+      "action": "teleport",
+      "label": "Up to Techbot: tank",
+      "actor": "tank",
+      "map": 90,
+      "x": -366.731,
+      "y": 135.223,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "teleport",
+      "label": "Up to Techbot: second",
+      "actor": "second",
+      "map": 90,
+      "x": -365.731,
+      "y": 135.223,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "teleport",
+      "label": "Up to Techbot: third",
+      "actor": "third",
+      "map": 90,
+      "x": -364.731,
+      "y": 135.223,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "teleport",
+      "label": "Up to Techbot: fourth",
+      "actor": "fourth",
+      "map": 90,
+      "x": -363.731,
+      "y": 135.223,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "teleport",
+      "label": "Up to Techbot: fifth",
+      "actor": "fifth",
+      "map": 90,
+      "x": -362.731,
+      "y": 135.223,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "tank",
+      "entry": 6231,
+      "as": "techbot"
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The fight begins",
+      "actor": "tank",
+      "entry": 6231,
+      "radius": 100,
+      "damage_pct": 10
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Joins the fight: second",
+      "actor": "second",
+      "entry": 6231,
+      "radius": 100,
+      "damage_pct": 1
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Joins the fight: third",
+      "actor": "third",
+      "entry": 6231,
+      "radius": 100,
+      "damage_pct": 1
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Joins the fight: fourth",
+      "actor": "fourth",
+      "entry": 6231,
+      "radius": 100,
+      "damage_pct": 1
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Joins the fight: fifth",
+      "actor": "fifth",
+      "entry": 6231,
+      "radius": 100,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Ping before Lag: tank",
+      "actor": "tank",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Ping before Lag: second",
+      "actor": "second",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Ping before Lag: third",
+      "actor": "third",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Ping before Lag: fourth",
+      "actor": "fourth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Ping before Lag: fifth",
+      "actor": "fifth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "First Lag",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 2102809,
+      "source_entry": 6231,
+      "equals": 1,
+      "within_ms": 35000
+    },
+    {
+      "action": "assert",
+      "label": "First Lag gives one Ping: tank",
+      "actor": "tank",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "First Lag gives one Ping: second",
+      "actor": "second",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "First Lag gives one Ping: third",
+      "actor": "third",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "First Lag gives one Ping: fourth",
+      "actor": "fourth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "First Lag gives one Ping: fifth",
+      "actor": "fifth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Techbot gets no Ping",
+      "actor": "techbot",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 6300
+    },
+    {
+      "action": "assert",
+      "label": "The Ping ends after 6 s: tank",
+      "actor": "tank",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Ping ends after 6 s: second",
+      "actor": "second",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Ping ends after 6 s: third",
+      "actor": "third",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Ping ends after 6 s: fourth",
+      "actor": "fourth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Ping ends after 6 s: fifth",
+      "actor": "fifth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "First Lag gives one Ping again after 8 s: tank",
+      "actor": "tank",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "First Lag gives one Ping again after 8 s: second",
+      "actor": "second",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "First Lag gives one Ping again after 8 s: third",
+      "actor": "third",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "First Lag gives one Ping again after 8 s: fourth",
+      "actor": "fourth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "First Lag gives one Ping again after 8 s: fifth",
+      "actor": "fifth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "wait",
+      "ms": 6300
+    },
+    {
+      "action": "assert",
+      "label": "That Ping ends too: tank",
+      "actor": "tank",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "That Ping ends too: second",
+      "actor": "second",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "That Ping ends too: third",
+      "actor": "third",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "That Ping ends too: fourth",
+      "actor": "fourth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "That Ping ends too: fifth",
+      "actor": "fifth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Second Lag",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 2102809,
+      "source_entry": 6231,
+      "equals": 2,
+      "within_ms": 35000
+    },
+    {
+      "action": "assert",
+      "label": "Second Lag gives one Ping: tank",
+      "actor": "tank",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Second Lag gives one Ping: second",
+      "actor": "second",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Second Lag gives one Ping: third",
+      "actor": "third",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Second Lag gives one Ping: fourth",
+      "actor": "fourth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Second Lag gives one Ping: fifth",
+      "actor": "fifth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Techbot gets no Ping",
+      "actor": "techbot",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 6300
+    },
+    {
+      "action": "assert",
+      "label": "The Ping ends after 6 s: tank",
+      "actor": "tank",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Ping ends after 6 s: second",
+      "actor": "second",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Ping ends after 6 s: third",
+      "actor": "third",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Ping ends after 6 s: fourth",
+      "actor": "fourth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Ping ends after 6 s: fifth",
+      "actor": "fifth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Second Lag gives one Ping again after 8 s: tank",
+      "actor": "tank",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "Second Lag gives one Ping again after 8 s: second",
+      "actor": "second",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "Second Lag gives one Ping again after 8 s: third",
+      "actor": "third",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "Second Lag gives one Ping again after 8 s: fourth",
+      "actor": "fourth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "Second Lag gives one Ping again after 8 s: fifth",
+      "actor": "fifth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "wait",
+      "ms": 6300
+    },
+    {
+      "action": "assert",
+      "label": "That Ping ends too: tank",
+      "actor": "tank",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "That Ping ends too: second",
+      "actor": "second",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "That Ping ends too: third",
+      "actor": "third",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "That Ping ends too: fourth",
+      "actor": "fourth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "That Ping ends too: fifth",
+      "actor": "fifth",
+      "metric": "carried_aura_count",
+      "spells": [
+        2102810,
+        2102811
+      ],
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Some of the 20 Pings are Low Ping",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 2102810,
+      "target_actors": [
+        "tank",
+        "second",
+        "third",
+        "fourth",
+        "fifth"
+      ],
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "Some of the 20 Pings are High Ping",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 2102811,
+      "target_actors": [
+        "tank",
+        "second",
+        "third",
+        "fourth",
+        "fifth"
+      ],
+      "min": 1
+    }
+  ]
+}

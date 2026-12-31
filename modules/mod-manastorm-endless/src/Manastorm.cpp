@@ -1,6 +1,7 @@
 #include "ManastormModuleConfig.h"
 #include "ManastormClientBridge.h"
 #include "ManastormClientUIFixes.h"
+#include "ManastormDataStore.h"
 #include "ManastormMobilityClient.h"
 #include "ManastormPotionClient.h"
 #include "ManastormProgression.h"
@@ -952,7 +953,8 @@ public:
             return true;
         }
 
-        if (Map const* map = player->FindMap(); map && map->IsScriptedPrivateInstance())
+        if (Map const* map = player->FindMap(); map && map->IsScriptedPrivateInstance() &&
+            ManastormDataStore::Instance().IsStageMap(map->GetId()))
             return false;
 
         ManastormRun const* run =

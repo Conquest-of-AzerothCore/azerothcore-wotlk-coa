@@ -1,0 +1,406 @@
+{
+  "schema": 1,
+  "name": "Brothers in Ale and Supplies for Burndural",
+  "contract": "Meet Helbrek, report upstairs to Arnith. Open three objects in the inn including the cellar bags, then take all three back.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -3827.93,
+    "y": -831.901,
+    "z": 10.1,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 3,
+      "class": 1,
+      "level": 38
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 85000,
+      "value": 85000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255031 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255031
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255030 from 1464",
+      "quest": 255030,
+      "entry": 1464
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255030 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255030
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255031 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255031
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -3942.12,
+      "y": -1812.83,
+      "z": 156.562,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255030 in at 255293",
+      "quest": 255030,
+      "reward": 0,
+      "entry": 255293
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255030 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255030
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255031 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255031
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255032 from 255293",
+      "quest": 255032,
+      "entry": 255293
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255032 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255032
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -3915.48,
+      "y": -1842.05,
+      "z": 134.633,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 255037",
+      "entry": 255037,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 255037
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 255037 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355084
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355084",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355084
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -3892.05,
+      "y": -1840.24,
+      "z": 135.192,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 255035",
+      "entry": 255035,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 255035
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 255035 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355086
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355086",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355086
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -3916.4,
+      "y": -1837.66,
+      "z": 127.967,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 255036",
+      "entry": 255036,
+      "within_ms": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 255036
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 255036 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355087
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355087",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355087
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255032 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255032
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -3942.12,
+      "y": -1812.83,
+      "z": 156.562,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255032 in at 255293",
+      "quest": 255032,
+      "reward": 0,
+      "entry": 255293
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255032 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255032
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355084",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355084
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355086",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355086
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 355087",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 355087
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255293,
+      "as": "Arnith"
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "target": "Arnith"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Arnith offers the recorded goods",
+      "metric": "vendor_items",
+      "equals": 17,
+      "within_ms": 2500
+    }
+  ]
+}

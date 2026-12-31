@@ -184,25 +184,10 @@ namespace
             bonusControl = player->GetPlayerSetting("core.destiny_weaver", 1).value == 1;
 #endif
 
-        bool const recruitAFriend = player->GetsRecruitAFriendBonus(true);
         double external = 1.0;
         if (!bonusControl)
-        {
-            constexpr int32 XP_SOURCE_MASK_KILL = 1;
-            external *= player->GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_PCT,
-                [recruitAFriend](AuraEffect const* effect)
-                {
-                    if (effect->GetAmount() <= 0)
-                        return false;
-                    if ((effect->GetMiscValue() & XP_SOURCE_MASK_KILL) == 0)
-                        return false;
-                    if (effect->GetId() == 818059 && recruitAFriend)
-                        return false;
-                    return true;
-                });
-            if (recruitAFriend)
-                external *= 1.5;
-        }
+            external = double(player->GetXPBonusAuraMultiplier(XPSOURCE_KILL)) *
+                player->GetRecruitAFriendXPMultiplier(XPSOURCE_KILL);
 
 #if __has_include("CoA.Prestige.API.h") && __has_include("CoA.Challenges.Review.h")
         constexpr uint32 SPELL_PRESTIGE_CHALLENGE = 9930831;
@@ -462,6 +447,10 @@ namespace
     constexpr uint32 SEGMENT_GAHZRILLA_ENDGAME = 392;
     constexpr uint32 SEGMENT_VELRATHA_NORMAL = 538;
     constexpr uint32 SEGMENT_VELRATHA_ENDGAME = 548;
+    constexpr uint32 NPC_CHIEF_UKORZ_SANDSCALP = 7267;
+    constexpr uint32 NPC_RUUZLU = 7797;
+    constexpr uint32 SEGMENT_UKORZ_NORMAL = 696;
+    constexpr uint32 SEGMENT_UKORZ_ENDGAME = 695;
 
     // Native Zul'Farrak gong-event (2488) summon position in the pool.
     // Source: historical DB-event summon coordinates, not the player
@@ -1505,23 +1494,25 @@ namespace
         }
 
         // Load the actual ritual arena, not the entire dungeon. Immol'thar
-        // normally occupies it; suppress his native DB spawn in this copy.
+        // normally occupies it, and Hel'nurath has a native spawn in the same
+        // grid; suppress both DB spawns in this copy.
         map->LoadGrid(
             HELNURATH_RITUAL_POSITION.GetPositionX(),
             HELNURATH_RITUAL_POSITION.GetPositionY());
 
-        std::vector<ObjectGuid> immoltharGuids;
+        std::vector<ObjectGuid> nativeBossGuids;
         for (auto const& spawn : map->GetCreatureBySpawnIdStore())
         {
             Creature* creature = spawn.second;
             if (creature && creature->IsInWorld() &&
-                creature->GetEntry() == NPC_IMMOLTHAR)
+                (creature->GetEntry() == NPC_IMMOLTHAR ||
+                 creature->GetEntry() == NPC_LORD_HELNURATH))
             {
-                immoltharGuids.push_back(creature->GetGUID());
+                nativeBossGuids.push_back(creature->GetGUID());
             }
         }
 
-        for (ObjectGuid const& guid : immoltharGuids)
+        for (ObjectGuid const& guid : nativeBossGuids)
             if (Creature* creature = map->GetCreature(guid))
                 creature->DespawnOrUnsummon(0ms, 24h);
 
@@ -3498,6 +3489,45 @@ namespace
 
         return !objectiveGuid.IsEmpty() &&
             creature->GetGUID() == objectiveGuid;
+    }
+
+    // DungeonEncounter 600/2600 names both trolls, so the client asks for both kills.
+    bool IsUkorzAndRuuzluStage(ManastormSegment const& segment)
+    {
+        return segment.MapId == MANASTORM_MAP_ZUL_FARRAK &&
+            segment.ObjectiveCreatureEntry == NPC_CHIEF_UKORZ_SANDSCALP &&
+            (segment.SegmentId == SEGMENT_UKORZ_NORMAL ||
+             segment.SegmentId == SEGMENT_UKORZ_ENDGAME);
+    }
+
+    Creature const* FindLivingRuuzlu(Map* map)
+    {
+        for (auto const& spawn : map->GetCreatureBySpawnIdStore())
+            if (spawn.second && spawn.second->GetEntry() == NPC_RUUZLU &&
+                spawn.second->IsAlive())
+            {
+                return spawn.second;
+            }
+
+        return nullptr;
+    }
+
+    bool IsRuuzluAfterUkorz(
+        Creature const* creature,
+        ManastormRun const& run)
+    {
+        if (creature->GetEntry() != NPC_RUUZLU ||
+            !IsUkorzAndRuuzluStage(run.GetSegment()) ||
+            run.GetObjectiveCreatureGuid().IsEmpty())
+        {
+            return false;
+        }
+
+        Creature const* ukorz =
+            creature->GetMap()->GetCreature(
+                run.GetObjectiveCreatureGuid());
+
+        return !ukorz || !ukorz->IsAlive();
     }
 
     ManastormSubstitutedObjectives::NativeTemplate const*
@@ -8870,8 +8900,10 @@ void ManastormMgr::OnCreatureAddWorld(Creature* creature)
         return;
 
     // This private stage replaces Immol'thar with the original ritual boss.
+    // Hel'nurath's own DB spawn must not take the objective from the summoned one.
     // Guard later grid loads as well as the initial encounter bootstrap.
-    if (creature->GetEntry() == NPC_IMMOLTHAR &&
+    if ((creature->GetEntry() == NPC_IMMOLTHAR ||
+         (creature->GetEntry() == NPC_LORD_HELNURATH && creature->GetSpawnId())) &&
         map->GetId() == MANASTORM_MAP_DIRE_MAUL &&
         map->IsScriptedPrivateInstance() &&
         run->GetInstanceId() == map->GetInstanceId() &&
@@ -9476,6 +9508,10 @@ void ManastormMgr::OnCreatureRemoveWorld(Creature* creature)
     if (run->GetObjectiveCreatureGuid() != creature->GetGUID())
         return;
 
+    // Ukorz's decayed corpse still counts as his kill while Ruuzlu lives.
+    if (!creature->IsAlive() && IsUkorzAndRuuzluStage(run->GetSegment()))
+        return;
+
     LOG_INFO(LOG_FILTER,
         "Cleared Manastorm objective GUID for run {} because creature {} "
         "left map={} instance={} before stage completion.",
@@ -9873,8 +9909,14 @@ void ManastormMgr::OnUnitDeath(
         objectiveGuid ==
         creature->GetGUID();
 
+    bool const isFinalRuuzluKill =
+        IsRuuzluAfterUkorz(
+            creature,
+            *run);
+
     bool const isObjectiveCreature =
         isObjectiveBoss ||
+        isFinalRuuzluKill ||
         creature->GetEntry() ==
             segment.ObjectiveCreatureEntry;
 
@@ -9921,7 +9963,7 @@ void ManastormMgr::OnUnitDeath(
     // - that spawn has not already been consumed during this stage;
     // - at least one Chaotic Link remains.
     //
-    if (!isObjectiveBoss)
+    if (!isObjectiveBoss && !isFinalRuuzluKill)
     {
         //
         // Never treat the objective entry itself as trash, even if the
@@ -10036,7 +10078,8 @@ void ManastormMgr::OnUnitDeath(
     // OBJECTIVE BOSS DEATH
     //
     if (creature->GetEntry() !=
-        segment.ObjectiveCreatureEntry)
+        segment.ObjectiveCreatureEntry &&
+        !isFinalRuuzluKill)
     {
         LOG_ERROR(
             LOG_FILTER,
@@ -10048,6 +10091,18 @@ void ManastormMgr::OnUnitDeath(
             segment.ObjectiveCreatureEntry);
 
         return;
+    }
+
+    if (isObjectiveBoss && IsUkorzAndRuuzluStage(segment))
+    {
+        if (Creature const* ruuzlu = FindLivingRuuzlu(map))
+        {
+            SetEndlessObjectiveSkull(
+                *run,
+                ruuzlu->GetGUID());
+
+            return;
+        }
     }
 
     //

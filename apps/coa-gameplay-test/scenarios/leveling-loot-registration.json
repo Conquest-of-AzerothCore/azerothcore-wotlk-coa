@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "name": "Quest drops in creature query responses",
+  "contract": "Read each quest item from the actual creature response. Retain both old items alongside the additions. Probe common Stag Meat in the two ordinary Courser loot templates.",
+  "timeout_ms": 180000,
+  "location": {
+    "map": 1,
+    "x": 1509.88,
+    "y": 659.224,
+    "z": 172.819,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 6,
+      "class": 1,
+      "level": 30
+    }
+  ],
+  "steps": [
+    {"action": "client_packet", "actor": "p", "opcode": 96, "consumed": false, "fields": [{"u32": 4014}, {"u64": 0}], "label": "Query Pridewing Consort"},
+    {"action": "assert", "actor": "p", "label": "Pridewing Consort advertises 5808", "metric": "creature_query_quest_item", "entry": 4014, "item": 5808, "equals": 1, "within_ms": 2000},
+    {"action": "assert", "actor": "p", "label": "Pridewing Consort advertises 354664", "metric": "creature_query_quest_item", "entry": 4014, "item": 354664, "equals": 1, "within_ms": 2000},
+    {"action": "client_packet", "actor": "p", "opcode": 96, "consumed": false, "fields": [{"u32": 3817}, {"u64": 0}], "label": "Query Shadowhorn Stag"},
+    {"action": "assert", "actor": "p", "label": "Shadowhorn Stag advertises 355104", "metric": "creature_query_quest_item", "entry": 3817, "item": 355104, "equals": 1, "within_ms": 2000},
+    {"action": "client_packet", "actor": "p", "opcode": 96, "consumed": false, "fields": [{"u32": 5308}, {"u64": 0}], "label": "Query Rogue Vale Screecher"},
+    {"action": "assert", "actor": "p", "label": "Rogue Vale Screecher advertises 900550", "metric": "creature_query_quest_item", "entry": 5308, "item": 900550, "equals": 1, "within_ms": 2000},
+    {"action": "client_packet", "actor": "p", "opcode": 96, "consumed": false, "fields": [{"u32": 45238}, {"u64": 0}], "label": "Query Gerlunk"},
+    {"action": "assert", "actor": "p", "label": "Gerlunk advertises 300123", "metric": "creature_query_quest_item", "entry": 45238, "item": 300123, "equals": 1, "within_ms": 2000},
+    {"action": "client_packet", "actor": "p", "opcode": 96, "consumed": false, "fields": [{"u32": 255428}, {"u64": 0}], "label": "Query Moonlight Echo"},
+    {"action": "assert", "actor": "p", "label": "Moonlight Echo advertises 900561", "metric": "creature_query_quest_item", "entry": 255428, "item": 900561, "equals": 1, "within_ms": 2000},
+    {"action": "client_packet", "actor": "p", "opcode": 96, "consumed": false, "fields": [{"u32": 900751}, {"u64": 0}], "label": "Query Gordunni Musician"},
+    {"action": "assert", "actor": "p", "label": "Gordunni Musician advertises 900562", "metric": "creature_query_quest_item", "entry": 900751, "item": 900562, "equals": 1, "within_ms": 2000},
+    {"action": "client_packet", "actor": "p", "opcode": 96, "consumed": false, "fields": [{"u32": 2592}, {"u64": 0}], "label": "Query Rumbling Exile"},
+    {"action": "assert", "actor": "p", "label": "Rumbling Exile advertises 487292", "metric": "creature_query_quest_item", "entry": 2592, "item": 487292, "equals": 1, "within_ms": 2000},
+    {"action": "client_packet", "actor": "p", "opcode": 96, "consumed": false, "fields": [{"u32": 2762}, {"u64": 0}], "label": "Query Thundering Exile"},
+    {"action": "assert", "actor": "p", "label": "Thundering Exile advertises 487293", "metric": "creature_query_quest_item", "entry": 2762, "item": 487293, "equals": 1, "within_ms": 2000},
+    {"action": "client_packet", "actor": "p", "opcode": 96, "consumed": false, "fields": [{"u32": 2760}, {"u64": 0}], "label": "Query Burning Exile"},
+    {"action": "assert", "actor": "p", "label": "Burning Exile advertises 6991", "metric": "creature_query_quest_item", "entry": 2760, "item": 6991, "equals": 1, "within_ms": 2000},
+    {"action": "assert", "actor": "p", "label": "Burning Exile advertises 487294", "metric": "creature_query_quest_item", "entry": 2760, "item": 487294, "equals": 1, "within_ms": 2000},
+    {"action": "client_packet", "actor": "p", "opcode": 96, "consumed": false, "fields": [{"u32": 2761}, {"u64": 0}], "label": "Query Cresting Exile"},
+    {"action": "assert", "actor": "p", "label": "Cresting Exile advertises 487295", "metric": "creature_query_quest_item", "entry": 2761, "item": 487295, "equals": 1, "within_ms": 2000},
+    {"action": "assert", "actor": "p", "label": "Courser loot 4018 can supply common Stag Meat outside the quest", "metric": "creature_loot_item_rate", "entry": 4018, "item": 5471, "rolls": 512, "min": 1},
+    {"action": "assert", "actor": "p", "label": "Courser loot 4019 can supply common Stag Meat outside the quest", "metric": "creature_loot_item_rate", "entry": 4019, "item": 5471, "rolls": 512, "min": 1}
+  ]
+}

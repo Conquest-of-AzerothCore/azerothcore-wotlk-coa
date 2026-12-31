@@ -1,0 +1,1063 @@
+{
+  "schema": 1,
+  "name": "Purging the Plaguewood",
+  "contract": "Check the four greetings and accept the field assignment without Sutures. Count all twenty actual undead kills in order, then return to the map and collect 190 Runes of Descension.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": 2224.43,
+    "y": -4651.1,
+    "z": 73.848,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 57
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 105000,
+      "value": 105000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader camp actor 254801",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 254801
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader camp actor 254803",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 254803
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader camp actor 254798",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 254798
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader camp actor 254900",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 254900
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader camp actor 254901",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 254901
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 254803
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Greeting 24200 is registered",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 24200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader 254803 opens menu 24200",
+      "metric": "server_packet_u32",
+      "equals": 24200,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader 254803 sends greeting 24200",
+      "metric": "server_packet_u32",
+      "equals": 24200,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader 254803 has no service options",
+      "metric": "gossip_options",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Field assignment availability from 254803",
+      "metric": "quest_menu_has",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 550001
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 254798
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Greeting 24201 is registered",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 24201
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader 254798 opens menu 24201",
+      "metric": "server_packet_u32",
+      "equals": 24201,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader 254798 sends greeting 24201",
+      "metric": "server_packet_u32",
+      "equals": 24201,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader 254798 has no service options",
+      "metric": "gossip_options",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Field assignment availability from 254798",
+      "metric": "quest_menu_has",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 550001
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 254801
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Greeting 25700 is registered",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 25700
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader 254801 opens menu 25700",
+      "metric": "server_packet_u32",
+      "equals": 25700,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader 254801 sends greeting 25700",
+      "metric": "server_packet_u32",
+      "equals": 25700,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader 254801 has no service options",
+      "metric": "gossip_options",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Field assignment availability from 254801",
+      "metric": "quest_menu_has",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 550001
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2224.43,
+      "y": -4651.1,
+      "z": 73.848,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 254802
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Greeting 25701 is registered",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 25701
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader 254802 opens menu 25701",
+      "metric": "server_packet_u32",
+      "equals": 25701,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader 254802 sends greeting 25701",
+      "metric": "server_packet_u32",
+      "equals": 25701,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader 254802 has no service options",
+      "metric": "gossip_options",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Field assignment availability from 254802",
+      "metric": "quest_menu_has",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 550001
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 550001 from 254802",
+      "quest": 550001,
+      "entry": 254802
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 550001 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 550001
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 550000 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 550000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2807.19,
+      "y": -3828.71,
+      "z": 103.828,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8523,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 1 for 8523",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2851.03,
+      "y": -3851.83,
+      "z": 106.169,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8523,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 2 for 8523",
+      "metric": "quest_objective_count",
+      "equals": 2,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2880.34,
+      "y": -3824.89,
+      "z": 110.611,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8523,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 3 for 8523",
+      "metric": "quest_objective_count",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2821.93,
+      "y": -3676.3,
+      "z": 106.365,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8523,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 4 for 8523",
+      "metric": "quest_objective_count",
+      "equals": 4,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2917.14,
+      "y": -3638.91,
+      "z": 118.673,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8523,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 5 for 8523",
+      "metric": "quest_objective_count",
+      "equals": 5,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2886.49,
+      "y": -3550.06,
+      "z": 117.797,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8523,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 6 for 8523",
+      "metric": "quest_objective_count",
+      "equals": 6,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2930.25,
+      "y": -3588.69,
+      "z": 117.399,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8530,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 1 for 8530",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2946.3,
+      "y": -3629.25,
+      "z": 132.109,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8530,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 2 for 8530",
+      "metric": "quest_objective_count",
+      "equals": 2,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2883.32,
+      "y": -3678.68,
+      "z": 117.137,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8530,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 3 for 8530",
+      "metric": "quest_objective_count",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2854.81,
+      "y": -3654.9,
+      "z": 113.533,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8530,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 4 for 8530",
+      "metric": "quest_objective_count",
+      "equals": 4,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2948.0,
+      "y": -3813.81,
+      "z": 125.442,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8530,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 5 for 8530",
+      "metric": "quest_objective_count",
+      "equals": 5,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 3040.34,
+      "y": -3613.83,
+      "z": 123.922,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8530,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 6 for 8530",
+      "metric": "quest_objective_count",
+      "equals": 6,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2882.52,
+      "y": -3754.58,
+      "z": 109.954,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8543,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 1 for 8543",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 2
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2910.51,
+      "y": -3796.48,
+      "z": 117.068,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8543,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 2 for 8543",
+      "metric": "quest_objective_count",
+      "equals": 2,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 2
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2909.38,
+      "y": -3851.38,
+      "z": 117.919,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8543,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 3 for 8543",
+      "metric": "quest_objective_count",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 2
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2888.09,
+      "y": -3872.99,
+      "z": 115.441,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8543,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 4 for 8543",
+      "metric": "quest_objective_count",
+      "equals": 4,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 2
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 3119.07,
+      "y": -3691.56,
+      "z": 133.406,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8541,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 1 for 8541",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 3
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 3218.19,
+      "y": -3657.55,
+      "z": 141.825,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8541,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 2 for 8541",
+      "metric": "quest_objective_count",
+      "equals": 2,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 3
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 3236.47,
+      "y": -3683.02,
+      "z": 140.703,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8541,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 3 for 8541",
+      "metric": "quest_objective_count",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 550001 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 550001
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 3183.98,
+      "y": -3554.36,
+      "z": 152.892,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8541,
+      "kill": true,
+      "radius": 18
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Count 4 for 8541",
+      "metric": "quest_objective_count",
+      "equals": 4,
+      "within_ms": 2500,
+      "quest": 550001,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 550001 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 550001
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2224.43,
+      "y": -4651.1,
+      "z": 73.848,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 550001 in at 254802",
+      "quest": 550001,
+      "reward": 0,
+      "entry": 254802
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 550001 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 550001
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 190 of item 375250",
+      "metric": "item_count",
+      "equals": 190,
+      "within_ms": 2500,
+      "item": 375250
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 550001 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 550001
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 550000 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 550000
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 254802
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Greeting 25701 is registered",
+      "metric": "gossip_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "id": 25701
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader 254802 opens menu 25701",
+      "metric": "server_packet_u32",
+      "equals": 25701,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader 254802 sends greeting 25701",
+      "metric": "server_packet_u32",
+      "equals": 25701,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Crusader 254802 has no service options",
+      "metric": "gossip_options",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Field assignment availability from 254802",
+      "metric": "quest_menu_has",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 550001
+    }
+  ]
+}

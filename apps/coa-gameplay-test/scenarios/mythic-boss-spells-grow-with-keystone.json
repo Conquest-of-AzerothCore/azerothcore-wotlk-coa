@@ -1,0 +1,653 @@
+{
+  "schema": 1,
+  "name": "Mythic bosses: spells follow player health and gain 2% per keystone level",
+  "contract": [
+    "In Mythic dungeons the spells of bosses and their summons are scaled by the victim's maximum health over 6000. A keystone adds 2% of that per level, x1.2 at +10, instead of the x2.07 other creatures get.",
+    "The growth never lifts a hit above 60% of maximum health, and a hit that is already above that keeps its Mythic damage.",
+    "The current target of the boss keeps the plain hit, with the same growth. Shares of maximum health grow too: Zum'rah's Shadow Bolt Volley goes from 40% to 48%. Antu'sul's Chain Lightning stays at 50%. The Pack Tactics week raises both by its own x1.2236 (33% more damage taken, 8% less near an ally): 587328 and 611800 of 1000000 health.",
+    "Other creatures still scale with the keystone: 1000 damage is capped at 620 and becomes 1283 at +10."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    },
+    {
+      "id": "dps",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "label": "SETUP: Mythic+ released up to +40",
+      "command": "mythic stage 4",
+      "restore": "mythic stage"
+    },
+    {
+      "action": "console",
+      "command": "mythic week 39",
+      "restore": "mythic week"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "dps"
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "dps",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 189,
+      "x": 855.683,
+      "y": 1321.5,
+      "z": 18.6709,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "dps",
+      "map": 189,
+      "x": 855.683,
+      "y": 1321.5,
+      "z": 18.6709,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank is in Mythic Scarlet Monastery",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: dps is in Mythic Scarlet Monastery",
+      "actor": "dps",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "tank",
+      "entry": 4295,
+      "as": "trash",
+      "radius": 60
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 11517,
+      "as": "oggleflint",
+      "distance": 35,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "actor": "oggleflint",
+      "target": "tank"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Mythic: trash spells keep their cap",
+      "actor": "dps",
+      "metric": "script_spell_damage_taken",
+      "spell": 133,
+      "target": "trash",
+      "equals": 620
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 6000,
+      "maximum": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Mythic: 1000 spell damage stays 1000 at 6000 health",
+      "actor": "dps",
+      "metric": "script_spell_damage_taken",
+      "spell": 133,
+      "target": "oggleflint",
+      "equals": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 12000,
+      "maximum": 12000
+    },
+    {
+      "action": "assert",
+      "label": "Mythic: the same spell takes 2000 at 12000 health",
+      "actor": "dps",
+      "metric": "script_spell_damage_taken",
+      "spell": 133,
+      "target": "oggleflint",
+      "equals": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "assert",
+      "label": "Mythic: the health that counts ends at 20000",
+      "actor": "dps",
+      "metric": "script_spell_damage_taken",
+      "spell": 133,
+      "target": "oggleflint",
+      "equals": 3333
+    },
+    {
+      "action": "assert",
+      "label": "Mythic: Oggleflint's current target keeps the plain hit",
+      "actor": "tank",
+      "metric": "script_spell_damage_taken",
+      "spell": 133,
+      "target": "oggleflint",
+      "equals": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 11517,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Oggleflint is gone",
+      "actor": "oggleflint",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "add_item",
+      "actor": "tank",
+      "item": 1233407,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "actor": "tank",
+      "item": 1233407,
+      "spell": 161
+    },
+    {
+      "action": "client_packet",
+      "actor": "tank",
+      "opcode": 1319
+    },
+    {
+      "action": "wait",
+      "ms": 11000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: keystone run is active",
+      "actor": "tank",
+      "metric": "server_packets",
+      "opcode": 2312,
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 3976,
+      "as": "mograine",
+      "distance": 35,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "actor": "mograine",
+      "target": "tank"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1800,
+      "maximum": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Keystone +10: the growth stops at 60% of maximum health",
+      "actor": "tank",
+      "metric": "script_spell_damage_taken",
+      "spell": 133,
+      "target": "mograine",
+      "equals": 1080
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1500,
+      "maximum": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Keystone +10: a hit above 60% keeps its Mythic damage",
+      "actor": "tank",
+      "metric": "script_spell_damage_taken",
+      "spell": 133,
+      "target": "mograine",
+      "equals": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "assert",
+      "label": "Keystone +10: trash spells scale with the keystone",
+      "actor": "dps",
+      "metric": "script_spell_damage_taken",
+      "spell": 133,
+      "target": "trash",
+      "equals": 1283
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 6000,
+      "maximum": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Keystone +10: 1000 spell damage becomes 1200 at 6000 health",
+      "actor": "dps",
+      "metric": "script_spell_damage_taken",
+      "spell": 133,
+      "target": "mograine",
+      "equals": 1200
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 12000,
+      "maximum": 12000
+    },
+    {
+      "action": "assert",
+      "label": "Keystone +10: the same spell takes 2400 at 12000 health",
+      "actor": "dps",
+      "metric": "script_spell_damage_taken",
+      "spell": 133,
+      "target": "mograine",
+      "equals": 2400
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "assert",
+      "label": "Keystone +10: the health that counts ends at 20000",
+      "actor": "dps",
+      "metric": "script_spell_damage_taken",
+      "spell": 133,
+      "target": "mograine",
+      "min": 3999,
+      "max": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Keystone +10: Mograine's current target takes the plain hit x1.2",
+      "actor": "tank",
+      "metric": "script_spell_damage_taken",
+      "spell": 133,
+      "target": "mograine",
+      "equals": 1200
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 7271,
+      "as": "zumrah",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "zumrah"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: zumrah is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "zumrah",
+      "spell": 2090114,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "zumrah",
+      "spell": 2090114,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "zumrah",
+      "spell": 2090114,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "zumrah",
+      "spell": 2090114,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "zumrah",
+      "spell": 2090114,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert",
+      "label": "Keystone +10: Zum'rah's 2090114 takes 48% of maximum health, x1.2236 from Pack Tactics",
+      "actor": "dps",
+      "caster_entry": 7271,
+      "target": "dps",
+      "spell": 2090114,
+      "metric": "spell_damage_max",
+      "min": 587000,
+      "max": 587400,
+      "within_ms": 5000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 7271,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: zumrah is gone",
+      "actor": "zumrah",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 8127,
+      "as": "antusul",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "antusul"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: antusul is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "antusul",
+      "spell": 2100080,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "antusul",
+      "spell": 2100080,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "antusul",
+      "spell": 2100080,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "antusul",
+      "spell": 2100080,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "antusul",
+      "spell": 2100080,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert",
+      "label": "Keystone +10: Antu'sul's 2100080 stays at 50% of maximum health, x1.2236 from Pack Tactics",
+      "actor": "dps",
+      "caster_entry": 8127,
+      "target": "dps",
+      "spell": 2100080,
+      "metric": "spell_damage_max",
+      "min": 611500,
+      "max": 611900,
+      "within_ms": 5000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 8127,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: antusul is gone",
+      "actor": "antusul",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "console",
+      "command": "mythic week"
+    }
+  ]
+}

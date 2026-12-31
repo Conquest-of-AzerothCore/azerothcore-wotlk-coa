@@ -2,20 +2,21 @@
   "schema": 1,
   "name": "Reaper Spectre Strength boosts Strength and Armor Penetration natively",
   "contract": [
-    "Spectre Strength rank 1 (804671) and rank 2 (807886) promise 'Increases your Strength and Armor",
-    "penetration by 5%/10%'.",
-    "Their DBC effect 0 is SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE (137) with EffectMiscValue 0 (STAT_STRENGTH),",
-    "and effect 1 is SPELL_AURA_MOD_ARMOR_PENETRATION_PCT (280). Both are generic native unit-stat auras applied",
-    "by Unit::UpdateStatBuffMod and the armor-penetration calculation whenever the aura is present, requiring no",
-    "CoA-specific handler. The harness exposes no metric for the armor-penetration percentage itself, so this",
-    "scenario only asserts the Strength half of the tooltip."
+    "Spectre Strength rank 1 (804671) and rank 2 (807886): 'Increases your Strength and Armor penetration by 5%/10%'.",
+    "Effect 0 is SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE (137) for Strength. Effect 1 is",
+    "SPELL_AURA_MOD_ARMOR_PENETRATION_PCT (280), which adds flat points for every other spell; by the owner change of",
+    "2026-12-28 the Reaper contract marks it PercentOfRating, so it raises the armor penetration rating by 5%/10%,",
+    "which is what the character sheet shows. Dark Soul's Stamina keeps following the rating without that bonus. The",
+    "cap of Armor of Living Souls (Dark Soul 706784) equals the armor penetration and measures it: 100 rating",
+    "(823767) is 26.19% at level 60."
   ],
   "players": [
     {
       "id": "reaper",
       "race": 2,
       "class": 30,
-      "level": 60
+      "level": 60,
+      "allow_regeneration": false
     }
   ],
   "steps": [
@@ -98,6 +99,950 @@
       "stat": 0,
       "relative_to": "base_strength",
       "min": 1
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500574
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 706784
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "max_health",
+      "save_as": "no_rating"
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "assert",
+      "label": "Without armor penetration the talent adds none: the health cap stays zero",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "no_rating",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 823767,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "The character sheet shows 110 rating: 100 raised by 10%",
+      "actor": "reaper",
+      "metric": "combat_rating",
+      "rating": 24,
+      "equals": 110
+    },
+    {
+      "action": "unlearn",
+      "actor": "reaper",
+      "spell": 706784
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 706784
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "max_health",
+      "save_as": "rank2"
+    },
+    {
+      "action": "snapshot",
+      "save_as": "stamina_rank2",
+      "actor": "reaper",
+      "metric": "stat",
+      "stat": 2
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "assert",
+      "label": "Rank 2: 26.19% becomes 28.81%",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "rank2",
+      "ratio_to": "rank2",
+      "min": 0.2874,
+      "max": 0.2883
+    },
+    {
+      "action": "unlearn",
+      "actor": "reaper",
+      "spell": 807886
+    },
+    {
+      "action": "assert",
+      "label": "Without the talent the sheet is back to 100 rating",
+      "actor": "reaper",
+      "metric": "combat_rating",
+      "rating": 24,
+      "equals": 100
+    },
+    {
+      "action": "unlearn",
+      "actor": "reaper",
+      "spell": 706784
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 804671
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 706784
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Rank 1 shows 105 rating",
+      "actor": "reaper",
+      "metric": "combat_rating",
+      "rating": 24,
+      "equals": 105
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "max_health",
+      "save_as": "rank1"
+    },
+    {
+      "action": "assert",
+      "label": "Dark Soul Stamina follows the 100 rating without the talent bonus",
+      "relative_to": "stamina_rank2",
+      "equals": 0,
+      "actor": "reaper",
+      "metric": "stat",
+      "stat": 2
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "assert",
+      "label": "Rank 1: 26.19% becomes 27.50%",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "rank1",
+      "ratio_to": "rank1",
+      "min": 0.2743,
+      "max": 0.2752
     }
   ]
 }

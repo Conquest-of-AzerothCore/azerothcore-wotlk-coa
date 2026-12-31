@@ -36,7 +36,9 @@ constexpr uint32 NPC_MANASTORM_HEART = 900025;
 constexpr uint32 PLAYER_FLAGS_NO_XP_GAIN = 0x02000000;
 constexpr uint32 PLAYER_FLAGS_NO_PLAY_TIME = 0x00400000;
 constexpr uint32 SPELL_AURA_MOD_XP_PCT = 200;
-enum ConfigIndex { CONFIG_MAX_PLAYER_LEVEL };
+enum ConfigIndex { CONFIG_MAX_PLAYER_LEVEL, CONFIG_RECRUIT_A_FRIEND_XP_BONUS };
+constexpr uint32 SPELL_AURA_MOD_XP_QUEST_PCT = 291;
+// ACTUAL_XP_SOURCES
 enum StatementIndex { CHAR_SEL_MANASTORM_XP_LEVEL, CHAR_ADD_MANASTORM_FLOOR_XP };
 
 struct Map
@@ -75,6 +77,7 @@ struct Unit
     Map const* map = nullptr;
     uint32 maxHealth = 1000;
     Creature* ToCreature() { return creature; }
+    bool IsPlayer() const { return playerSelf != nullptr; }
     Player const* ToPlayer() const { return playerSelf; }
     Player const* GetCharmerOrOwnerPlayerOrPlayerItself() const { return ownerPlayer; }
     Map const* FindMap() const { return map; }
@@ -138,6 +141,9 @@ struct Player : Unit
     uint32 GetMapId() const { return mapId; }
     uint32 GetInstanceId() const { return instanceId; }
     bool GetsRecruitAFriendBonus(bool) const { return raf; }
+    bool GetsRecruitAFriendXPBonus(PlayerXPSource xpSource);
+    float GetXPBonusAuraMultiplier(PlayerXPSource xpSource, Unit const* victim = nullptr);
+    float GetRecruitAFriendXPMultiplier(PlayerXPSource xpSource, Unit const* victim = nullptr);
     bool IsWithinDistInMap(Creature const* target, float dist) const
     {
         return target && target->mapId == mapId && std::fabs(x - target->x) <= dist;
@@ -242,7 +248,7 @@ namespace ObjectAccessor
 
 struct WorldStub
 {
-    uint32 getIntConfig(ConfigIndex) const { return 60; }
+    uint32 getIntConfig(ConfigIndex index) const { return index == CONFIG_RECRUIT_A_FRIEND_XP_BONUS ? 200 : 60; }
 } worldStub;
 #define sWorld (&worldStub)
 
@@ -314,6 +320,8 @@ namespace
 {
 // ACTUAL_HELPERS
 }
+
+// ACTUAL_PLAYER_METHODS
 
 // ACTUAL_METHODS
 
@@ -433,7 +441,7 @@ int main()
     CHECK(KillXP(mgr, player, creature, 1500) * 3 == 1500);
 
     player.raf = true;
-    CHECK(std::fabs(ResolveExternalKillXPMultiplier(&player, 60) - 4.5) < 1e-9);
+    CHECK(std::fabs(ResolveExternalKillXPMultiplier(&player, 60) - 10.5) < 1e-5);
 
     player.bonusControlSetting = 1;
     CHECK(std::fabs(ResolveExternalKillXPMultiplier(&player, 60) - 3.0) < 1e-9);

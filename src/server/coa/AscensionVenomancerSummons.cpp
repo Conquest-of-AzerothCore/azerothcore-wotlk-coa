@@ -129,6 +129,7 @@ void ExitParasite(Player* player)
     WorldPacket packet;
     player->BuildCooldownPacket(packet,SPELL_COOLDOWN_FLAG_NONE,800921,cooldown);
     player->SendDirectMessage(&packet);
+    player->SendCooldownEvent(info,0,nullptr,false);
     player->removeSpell(803537,SPEC_MASK_ALL,true);
     state.parasiteExit = false;
 }

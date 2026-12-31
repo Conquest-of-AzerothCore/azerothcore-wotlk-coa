@@ -1,0 +1,708 @@
+{
+  "schema": 1,
+  "name": "When Light Fades",
+  "contract": "An orc accepts, abandons and retakes the hunt, fights the real elite and returns to Ir’lynn. A second orc at the altar remains outside the fight and its area spells.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 4654.29,
+    "y": -7052.53,
+    "z": 104.012,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 54
+    },
+    {
+      "id": "w",
+      "race": 2,
+      "class": 1,
+      "level": 54
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_phase",
+      "actor": "w",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85026 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85026
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85031
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 85031,
+      "choice": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Prior quest 85031 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85031
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4654.29,
+      "y": -7052.53,
+      "z": 104.012,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ir’lynn has returned to the heart",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916196
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Theladrin stays with the priestesses",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916197
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The vigil has not yet begun",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 916199
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 916197
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Theladrin stares at the remnants",
+      "metric": "server_packet_u32",
+      "equals": 556840,
+      "within_ms": 2500,
+      "opcode": 381,
+      "index": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85026 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85026
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85028 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85028
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The altar is veiled before acceptance",
+      "metric": "aura",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 1844313
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85026 from 916196",
+      "quest": 85026,
+      "entry": 916196
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85026 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85026
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The quest grants sight of the shade",
+      "metric": "aura",
+      "equals": 1,
+      "within_ms": 2500,
+      "spell": 1844313
+    },
+    {
+      "action": "quest_abandon",
+      "actor": "p",
+      "quest": 85026
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85026 is absent",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85026
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Abandoning the hunt removes sight of the shade",
+      "metric": "aura",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 1844313
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85026 from 916196",
+      "quest": 85026,
+      "entry": 916196
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85026 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85026
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "A second acceptance restores sight of the shade",
+      "metric": "aura",
+      "equals": 1,
+      "within_ms": 2500,
+      "spell": 1844313
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 1,
+      "x": 4814.28,
+      "y": -7055.13,
+      "z": 98.619,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 850
+    },
+    {
+      "action": "set_health",
+      "actor": "w",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "aura",
+      "equals": 0,
+      "label": "The bystander has no phase aura",
+      "within_ms": 500,
+      "spell": 1844313
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "nearby_creature_count",
+      "equals": 0,
+      "label": "The ordinary phase excludes the shade before the fight",
+      "within_ms": 500,
+      "entry": 97530
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "combat",
+      "equals": 0,
+      "label": "The bystander stays out of combat before the fight",
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "health",
+      "equals": 150000,
+      "label": "The bystander stays unharmed before the fight",
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ir’lynn remains visible in the shared world",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916196
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4814.28,
+      "y": -7055.13,
+      "z": 98.619,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aerithel is visible at the altar",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 97530
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Aerithel has a spectral appearance",
+      "metric": "nearby_creature_aura_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 97530,
+      "spell": 30987
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 96,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 97530
+        },
+        {
+          "u64": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The client sees an elite",
+      "metric": "creature_query_rank",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 97530
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The shade lists the sigil",
+      "metric": "creature_query_quest_item",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 97530,
+      "item": 355003
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 97530,
+      "radius": 12,
+      "as": "aerithel_shade"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 97530,
+      "damage_pct": 4
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The hunter is in combat",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_go_count",
+      "min": 1,
+      "entry": 97530,
+      "spell": 355451,
+      "label": "Aerithel casts Holy Barrage",
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "nearby_creature_count",
+      "equals": 0,
+      "label": "The ordinary phase excludes the shade during Holy Barrage",
+      "within_ms": 500,
+      "entry": 97530
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "combat",
+      "equals": 0,
+      "label": "The bystander stays out of combat during Holy Barrage",
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "health",
+      "equals": 150000,
+      "label": "The bystander stays unharmed during Holy Barrage",
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "spell_damage_count",
+      "equals": 0,
+      "label": "Holy Barrage misses the uninvolved visitor",
+      "within_ms": 500,
+      "spell": 355451,
+      "caster_entry": 97530,
+      "target": "w"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_go_count",
+      "min": 1,
+      "entry": 97530,
+      "spell": 355432,
+      "label": "Aerithel casts Discordant Wail",
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "nearby_creature_count",
+      "equals": 0,
+      "label": "The ordinary phase excludes the shade during Discordant Wail",
+      "within_ms": 500,
+      "entry": 97530
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "combat",
+      "equals": 0,
+      "label": "The bystander stays out of combat during Discordant Wail",
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "health",
+      "equals": 150000,
+      "label": "The bystander stays unharmed during Discordant Wail",
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "spell_damage_count",
+      "equals": 0,
+      "label": "Discordant Wail misses the uninvolved visitor",
+      "within_ms": 500,
+      "spell": 355432,
+      "caster_entry": 97530,
+      "target": "w"
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "aura",
+      "equals": 0,
+      "label": "The wail does not slow the bystander",
+      "within_ms": 500,
+      "spell": 355432
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The volley is held in reserve",
+      "metric": "spell_go_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 97530,
+      "spell": 355460
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 97530,
+      "damage_pct": 69
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_health_pct",
+      "min": 1,
+      "max": 35,
+      "entry": 97530,
+      "label": "Aerithel is wounded and still alive"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_go_count",
+      "min": 1,
+      "entry": 97530,
+      "spell": 355460,
+      "label": "Aerithel casts Shadow Bolt Volley",
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "nearby_creature_count",
+      "equals": 0,
+      "label": "The ordinary phase excludes the shade during Shadow Bolt Volley",
+      "within_ms": 500,
+      "entry": 97530
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "combat",
+      "equals": 0,
+      "label": "The bystander stays out of combat during Shadow Bolt Volley",
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "health",
+      "equals": 150000,
+      "label": "The bystander stays unharmed during Shadow Bolt Volley",
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "spell_damage_count",
+      "equals": 0,
+      "label": "Shadow Bolt Volley misses the uninvolved visitor",
+      "within_ms": 500,
+      "spell": 355460,
+      "caster_entry": 97530,
+      "target": "w"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 97530,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The kill releases Aerithel",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85026,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85026 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85026
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85028 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85028
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "quest_status",
+      "equals": 0,
+      "label": "The bystander has no hunt in progress",
+      "within_ms": 500,
+      "quest": 85026
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4654.29,
+      "y": -7052.53,
+      "z": 104.012,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Theladrin waits for the report",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916197
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 85026 in at 916196",
+      "quest": 85026,
+      "reward": 0,
+      "entry": 916196
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85026 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85026
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Theladrin has left the altar",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 916197
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "A single Theladrin begins the vigil",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 916199
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 1397886",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 1397886
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The hunt ends in the ordinary world",
+      "metric": "aura",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 1844313
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85028 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85028
+    }
+  ]
+}

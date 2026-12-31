@@ -1,0 +1,499 @@
+{
+  "schema": 1,
+  "name": "Tormentor: Tormented Souls at 3 Reaped Souls creates one more",
+  "contract": [
+    "Owner design of 2026-12-28 for Tormentor 92147: Tormented Souls 500483 cast with 3 Reaped Souls 500363 creates",
+    "one extra Tormented Soul 500481, counted before Soulfused Constitution 561100 doubles the total: 4 souls, or 8.",
+    "With 2 Reaped Souls nothing changes (2, or 4). The extra soul restores no Runic Power: 355461 stays once per",
+    "Reaped Soul. The souls are the charges of 500481, which the client shows; the damage reduction stays 10% for any",
+    "number of them."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "plain",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "tormentor",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "both",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 500483
+    },
+    {
+      "action": "learn",
+      "actor": "tormentor",
+      "spell": 500483
+    },
+    {
+      "action": "learn",
+      "actor": "tormentor",
+      "spell": 92147
+    },
+    {
+      "action": "learn",
+      "actor": "both",
+      "spell": 500483
+    },
+    {
+      "action": "learn",
+      "actor": "both",
+      "spell": 92147
+    },
+    {
+      "action": "learn",
+      "actor": "both",
+      "spell": 561100
+    },
+    {
+      "action": "assert",
+      "label": "tormentor: Tormentor is active",
+      "actor": "tormentor",
+      "metric": "aura",
+      "spell": 92147,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "both: Tormentor is active",
+      "actor": "both",
+      "metric": "aura",
+      "spell": 92147,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "plain",
+      "spell": 500483
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 500481,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 500363,
+      "stacks": 2
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain",
+      "metric": "spell_energize_count",
+      "spell": 355461,
+      "power": 6,
+      "save_as": "plain_2"
+    },
+    {
+      "action": "cast",
+      "actor": "plain",
+      "spell": 500483,
+      "ignore_gcd": true
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "tormentor",
+      "spell": 500483
+    },
+    {
+      "action": "set_aura",
+      "actor": "tormentor",
+      "spell": 500481,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "tormentor",
+      "spell": 500363,
+      "stacks": 2
+    },
+    {
+      "action": "snapshot",
+      "actor": "tormentor",
+      "metric": "spell_energize_count",
+      "spell": 355461,
+      "power": 6,
+      "save_as": "tormentor_2"
+    },
+    {
+      "action": "cast",
+      "actor": "tormentor",
+      "spell": 500483,
+      "ignore_gcd": true
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "both",
+      "spell": 500483
+    },
+    {
+      "action": "set_aura",
+      "actor": "both",
+      "spell": 500481,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "both",
+      "spell": 500363,
+      "stacks": 2
+    },
+    {
+      "action": "snapshot",
+      "actor": "both",
+      "metric": "spell_energize_count",
+      "spell": 355461,
+      "power": 6,
+      "save_as": "both_2"
+    },
+    {
+      "action": "cast",
+      "actor": "both",
+      "spell": 500483,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "plain: 2 Reaped Souls create 2 Tormented Souls",
+      "actor": "plain",
+      "metric": "aura_charges",
+      "spell": 500481,
+      "equals": 2,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "tormentor: 2 Reaped Souls create 2 Tormented Souls",
+      "actor": "tormentor",
+      "metric": "aura_charges",
+      "spell": 500481,
+      "equals": 2,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "both: 2 Reaped Souls create 4 Tormented Souls",
+      "actor": "both",
+      "metric": "aura_charges",
+      "spell": 500481,
+      "equals": 4,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "plain: the 2 souls stay",
+      "actor": "plain",
+      "metric": "aura_charges",
+      "spell": 500481,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "plain: 2 souls still reduce damage by 10%",
+      "actor": "plain",
+      "metric": "aura_amount",
+      "spell": 500481,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "plain: Runic Power once per Reaped Soul only",
+      "actor": "plain",
+      "metric": "spell_energize_count",
+      "spell": 355461,
+      "power": 6,
+      "relative_to": "plain_2",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "tormentor: the 2 souls stay",
+      "actor": "tormentor",
+      "metric": "aura_charges",
+      "spell": 500481,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "tormentor: 2 souls still reduce damage by 10%",
+      "actor": "tormentor",
+      "metric": "aura_amount",
+      "spell": 500481,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "tormentor: Runic Power once per Reaped Soul only",
+      "actor": "tormentor",
+      "metric": "spell_energize_count",
+      "spell": 355461,
+      "power": 6,
+      "relative_to": "tormentor_2",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "both: the 4 souls stay",
+      "actor": "both",
+      "metric": "aura_charges",
+      "spell": 500481,
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "both: 4 souls still reduce damage by 10%",
+      "actor": "both",
+      "metric": "aura_amount",
+      "spell": 500481,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "both: Runic Power once per Reaped Soul only",
+      "actor": "both",
+      "metric": "spell_energize_count",
+      "spell": 355461,
+      "power": 6,
+      "relative_to": "both_2",
+      "equals": 2
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "plain",
+      "spell": 500483
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 500481,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 500363,
+      "stacks": 3
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain",
+      "metric": "spell_energize_count",
+      "spell": 355461,
+      "power": 6,
+      "save_as": "plain_3"
+    },
+    {
+      "action": "cast",
+      "actor": "plain",
+      "spell": 500483,
+      "ignore_gcd": true
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "tormentor",
+      "spell": 500483
+    },
+    {
+      "action": "set_aura",
+      "actor": "tormentor",
+      "spell": 500481,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "tormentor",
+      "spell": 500363,
+      "stacks": 3
+    },
+    {
+      "action": "snapshot",
+      "actor": "tormentor",
+      "metric": "spell_energize_count",
+      "spell": 355461,
+      "power": 6,
+      "save_as": "tormentor_3"
+    },
+    {
+      "action": "cast",
+      "actor": "tormentor",
+      "spell": 500483,
+      "ignore_gcd": true
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "both",
+      "spell": 500483
+    },
+    {
+      "action": "set_aura",
+      "actor": "both",
+      "spell": 500481,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "both",
+      "spell": 500363,
+      "stacks": 3
+    },
+    {
+      "action": "snapshot",
+      "actor": "both",
+      "metric": "spell_energize_count",
+      "spell": 355461,
+      "power": 6,
+      "save_as": "both_3"
+    },
+    {
+      "action": "cast",
+      "actor": "both",
+      "spell": 500483,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "plain: 3 Reaped Souls create 3 Tormented Souls",
+      "actor": "plain",
+      "metric": "aura_charges",
+      "spell": 500481,
+      "equals": 3,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "tormentor: 3 Reaped Souls create 4 Tormented Souls",
+      "actor": "tormentor",
+      "metric": "aura_charges",
+      "spell": 500481,
+      "equals": 4,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "both: 3 Reaped Souls create 8 Tormented Souls",
+      "actor": "both",
+      "metric": "aura_charges",
+      "spell": 500481,
+      "equals": 8,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "plain: the 3 souls stay",
+      "actor": "plain",
+      "metric": "aura_charges",
+      "spell": 500481,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "plain: 3 souls still reduce damage by 10%",
+      "actor": "plain",
+      "metric": "aura_amount",
+      "spell": 500481,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "plain: Runic Power once per Reaped Soul only",
+      "actor": "plain",
+      "metric": "spell_energize_count",
+      "spell": 355461,
+      "power": 6,
+      "relative_to": "plain_3",
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "tormentor: the 4 souls stay",
+      "actor": "tormentor",
+      "metric": "aura_charges",
+      "spell": 500481,
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "tormentor: 4 souls still reduce damage by 10%",
+      "actor": "tormentor",
+      "metric": "aura_amount",
+      "spell": 500481,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "tormentor: Runic Power once per Reaped Soul only",
+      "actor": "tormentor",
+      "metric": "spell_energize_count",
+      "spell": 355461,
+      "power": 6,
+      "relative_to": "tormentor_3",
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "both: the 8 souls stay",
+      "actor": "both",
+      "metric": "aura_charges",
+      "spell": 500481,
+      "equals": 8
+    },
+    {
+      "action": "assert",
+      "label": "both: 8 souls still reduce damage by 10%",
+      "actor": "both",
+      "metric": "aura_amount",
+      "spell": 500481,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "both: Runic Power once per Reaped Soul only",
+      "actor": "both",
+      "metric": "spell_energize_count",
+      "spell": 355461,
+      "power": 6,
+      "relative_to": "both_3",
+      "equals": 3
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "name": "Azzar Faire: Trash piles give the waste that Cleanin' da Faire counts (#16792)",
+  "contract": [
+    "Issue #16792: Cleanin' da Faire (90079, \"Collect 500 pieces of trash at the Azzar Faire.\") never advances. Its",
+    "only criterion counts 500 Non-Recyclable Waste (558524) in Achievement_Criteria.dbc, and nothing gave that",
+    "item. The Trash piles (2300135) held only the Recyclable Scrap (558504) that both Recyclin' at da Fair",
+    "quests ask for (1650209 once, 1650253 daily).",
+    "Every pile gives one Non-Recyclable Waste to whoever empties it, with or without a quest. A player on the",
+    "quest finds the scrap as well. A visitor who has counted 499 pieces earns the achievement with the next pile."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "sweeper", "race": 1, "class": 1, "level": 60 },
+    { "id": "visitor", "race": 1, "class": 1, "level": 60 }
+  ],
+  "creatures": [
+    { "id": "swipz", "owner": "sweeper", "entry": 371907, "faction": 35, "level": 70, "distance": 3 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 1000 },
+    { "action": "quest_accept", "label": "The sweeper takes the trash quest", "actor": "sweeper", "quest": 1650209,
+      "entry": 371907 },
+    { "action": "assert", "label": "CONTROL: the quest is in progress", "actor": "sweeper",
+      "metric": "quest_status", "quest": 1650209, "equals": 3, "within_ms": 3000 },
+    { "action": "assert", "label": "CONTROL: the visitor has no trash quest", "actor": "visitor",
+      "metric": "quest_status", "quest": 1650209, "equals": 0 },
+    { "action": "add_item", "label": "The visitor has collected 499 pieces", "actor": "visitor", "item": 558524,
+      "count": 499 },
+    { "action": "assert", "label": "CONTROL: they are counted", "actor": "visitor",
+      "metric": "achievement_criteria_progress", "criteria": 60154, "equals": 499 },
+    { "action": "assert", "label": "CONTROL: 499 pieces are not enough", "actor": "visitor",
+      "metric": "has_achievement", "achievement": 90079, "equals": 0 },
+
+    { "action": "summon_gameobject", "label": "A pile for the sweeper", "actor": "sweeper", "entry": 2300135 },
+    { "action": "summon_gameobject", "label": "A pile for the visitor", "actor": "visitor", "entry": 2300135 },
+    { "action": "wait", "label": "Let the piles become ready", "ms": 1000 },
+
+    { "action": "loot_gameobject", "actor": "sweeper", "entry": 2300135 },
+    { "action": "assert", "label": "DISCRIMINATING: the sweeper's pile holds one piece of waste",
+      "actor": "sweeper", "metric": "loot_count", "item": 558524, "equals": 1 },
+    { "action": "loot_slot", "label": "Take the scrap", "actor": "sweeper", "item": 558504 },
+    { "action": "loot_slot", "label": "Take the waste", "actor": "sweeper", "item": 558524 },
+    { "action": "assert", "label": "CONTROL: the scrap for the quest is still there", "actor": "sweeper",
+      "metric": "item_count", "item": 558504, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: the waste counts for the achievement", "actor": "sweeper",
+      "metric": "achievement_criteria_progress", "criteria": 60154, "equals": 1, "within_ms": 2000 },
+
+    { "action": "loot_gameobject", "actor": "visitor", "entry": 2300135 },
+    { "action": "assert", "label": "DISCRIMINATING: the visitor's pile holds one piece of waste",
+      "actor": "visitor", "metric": "loot_count", "item": 558524, "equals": 1 },
+    { "action": "loot_slot", "label": "Take the waste", "actor": "visitor", "item": 558524 },
+    { "action": "assert", "label": "CONTROL: it is the 500th piece", "actor": "visitor", "metric": "item_count",
+      "item": 558524, "equals": 500, "within_ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: and earns Cleanin' da Faire", "actor": "visitor",
+      "metric": "has_achievement", "achievement": 90079, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "CONTROL: without the quest there is no scrap", "actor": "visitor",
+      "metric": "item_count", "item": 558504, "equals": 0 }
+  ]
+}

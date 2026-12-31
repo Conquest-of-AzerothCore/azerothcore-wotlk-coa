@@ -1,0 +1,460 @@
+{
+  "schema": 1,
+  "name": "Rul'han's Plan from the hut to the necklace",
+  "contract": "Stay through the betrayal. Check the cave guards, fight, quest marker and delayed turn-in at the necklace.",
+  "timeout_ms": 245000,
+  "location": {
+    "map": 0,
+    "x": -2101.21,
+    "y": -3713.95,
+    "z": 154.703,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 51
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 255046
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 255046
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 255038
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 255038
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 255047
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 255047
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 255039 from 449392",
+      "quest": 255039,
+      "entry": 449392
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255039 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255039
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Protective spell at the hut",
+      "metric": "spell_go_count",
+      "equals": 1,
+      "within_ms": 5500,
+      "spell": 355594,
+      "entry": 449392
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Hex lands on the accepting player",
+      "metric": "aura",
+      "within_ms": 1500,
+      "spell": 355594,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Rul'han reveals herself aloud",
+      "metric": "monster_chat_count",
+      "within_ms": 1500,
+      "min": 1
+    },
+    {
+      "action": "wait",
+      "ms": 5200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Rul'han walks down the ramp",
+      "metric": "nearby_creature_count",
+      "within_ms": 1500,
+      "entry": 449392,
+      "min_home_distance": 7,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Walk is still under way",
+      "metric": "nearest_creature_distance",
+      "within_ms": 1500,
+      "min": 7,
+      "max": 15,
+      "entry": 449392
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "She disappears beyond the door",
+      "metric": "nearby_creature_count",
+      "within_ms": 4800,
+      "entry": 449392,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Still a frog when she leaves",
+      "metric": "aura",
+      "within_ms": 1500,
+      "spell": 355594,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Free to follow",
+      "metric": "aura",
+      "within_ms": 3500,
+      "spell": 355594,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Hut ready again for another adventurer",
+      "metric": "nearby_creature_count",
+      "within_ms": 20000,
+      "entry": 449392,
+      "equals": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 50000,
+      "maximum": 50000
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2175.15,
+      "y": -3230.74,
+      "z": 147.437,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Necklace has not dropped yet",
+      "metric": "nearby_gameobject_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 255041
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No marker before a kill",
+      "metric": "nearby_creature_count",
+      "within_ms": 1500,
+      "entry": 1842600,
+      "equals": 0
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255320,
+      "as": "shaman"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255320,
+      "damage_pct": 10
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The High Shaman answers",
+      "metric": "monster_chat_count",
+      "within_ms": 1500,
+      "min": 2
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "She taunts the player twice more",
+      "metric": "monster_chat_count",
+      "within_ms": 18000,
+      "min": 4
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255320,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255039 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255039
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "One necklace drops",
+      "metric": "nearby_gameobject_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 255041
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "One marker above the drop",
+      "metric": "nearby_creature_count",
+      "within_ms": 1500,
+      "entry": 1842600,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker reaches the client",
+      "metric": "nearby_creature_at_client",
+      "within_ms": 1500,
+      "entry": 1842600,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Gold question mark for a completed quest",
+      "metric": "dialog_status",
+      "within_ms": 1500,
+      "entry": 1842600,
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "actor": "shaman",
+      "label": "High Shaman respawns 150 seconds from death",
+      "metric": "respawn_remaining",
+      "min": 147,
+      "max": 150
+    },
+    {
+      "action": "wait",
+      "ms": 110000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Shaman has not returned",
+      "metric": "nearby_creature_count",
+      "within_ms": 1500,
+      "entry": 255320,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Still one usable necklace past the old expiry",
+      "metric": "nearby_gameobject_count",
+      "within_ms": 1500,
+      "entry": 255041,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker still shows turn-in",
+      "metric": "dialog_status",
+      "within_ms": 1500,
+      "entry": 1842600,
+      "equals": 10
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 255039 in at 255041",
+      "quest": 255039,
+      "reward": 0,
+      "gameobject": 255041
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255039 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 255039
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355155",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Turn-in clears quest marker",
+      "metric": "dialog_status",
+      "within_ms": 1500,
+      "entry": 1842600,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Marker departs after two minutes",
+      "metric": "nearby_creature_count",
+      "within_ms": 13500,
+      "entry": 1842600,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Necklace expires with the marker",
+      "metric": "nearby_gameobject_count",
+      "within_ms": 2500,
+      "entry": 255041,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No early respawn during turn-in",
+      "metric": "nearby_creature_count",
+      "within_ms": 1500,
+      "entry": 255320,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Shaman returns after the turn-in window",
+      "metric": "nearby_creature_count",
+      "within_ms": 39000,
+      "entry": 255320,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2131,
+      "y": -3254,
+      "z": 141.824,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 350
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Guard at intended cave position 255324",
+      "metric": "nearest_creature_distance",
+      "within_ms": 1500,
+      "min": 0,
+      "max": 2,
+      "entry": 255324
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2114,
+      "y": -3206,
+      "z": 154.336,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 350
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Guard at intended cave position 255323",
+      "metric": "nearest_creature_distance",
+      "within_ms": 1500,
+      "min": 0,
+      "max": 2,
+      "entry": 255323
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -2179,
+      "y": -3178,
+      "z": 145.909,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 350
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Guard at intended cave position 255322",
+      "metric": "nearest_creature_distance",
+      "within_ms": 1500,
+      "min": 0,
+      "max": 2,
+      "entry": 255322
+    }
+  ]
+}

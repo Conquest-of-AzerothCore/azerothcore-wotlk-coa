@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "name": "The minimum level on the fishing pier",
+  "contract": "A young human cannot loot the rod. A supplied copy at level nine tests the item gate independently. The first eligible kill at level ten provides a usable starter.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -10755.0,
+    "y": 1383.0,
+    "z": 33.664,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 5
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 60000,
+      "maximum": 60000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 35913,
+      "distance": 1.5,
+      "unowned": true,
+      "as": "young"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 35913,
+      "kill": true,
+      "radius": 3
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "young"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No starter before level ten",
+      "metric": "loot_offered_item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 5055566",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "set_level",
+      "actor": "p",
+      "value": 9
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5055566,
+      "count": 1
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 393,
+      "consumed": false,
+      "fields": [
+        {
+          "item_guid": 5055566
+        },
+        {
+          "u32": 982259
+        },
+        {
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is absent",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 5055566",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 5055566
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 5055566",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "set_level",
+      "actor": "p",
+      "value": 10
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 35913,
+      "distance": 1.5,
+      "unowned": true,
+      "as": "eligible"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 35913,
+      "kill": true,
+      "radius": 3
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "eligible"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The first eligible kill offers exactly one rod",
+      "metric": "loot_offered_item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 5055566
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 5055566",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 393,
+      "consumed": false,
+      "fields": [
+        {
+          "item_guid": 5055566
+        },
+        {
+          "u32": 982259
+        },
+        {
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 5055566",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 982259
+    }
+  ]
+}

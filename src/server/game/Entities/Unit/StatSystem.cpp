@@ -440,7 +440,7 @@ void Player::UpdateMaxHealth()
     value *= GetPctModifierValue(unitMod, TOTAL_PCT);
 
     sScriptMgr->OnPlayerAfterUpdateMaxHealth(this, value);
-    SetMaxHealth((uint32)value);
+    SetMaxHealth(uint32(value) + GetBonusMaxHealth());
 }
 
 void Player::UpdateMaxPower(Powers power)

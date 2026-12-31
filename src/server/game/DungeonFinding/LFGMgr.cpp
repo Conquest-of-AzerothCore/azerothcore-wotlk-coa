@@ -41,6 +41,8 @@
 #include "SpellAuras.h"
 #include "WorldSession.h"
 
+#include <algorithm>
+
 namespace lfg
 {
     LFGMgr::LFGMgr(): m_lfgProposalId(1), m_options(sWorld->getIntConfig(CONFIG_LFG_OPTIONSMASK)), m_Testing(sWorld->getBoolConfig(CONFIG_DEBUG_LFG))
@@ -643,6 +645,18 @@ namespace lfg
             dungeons.clear();
             dungeons.insert(GetDungeon(gguid));
         }
+
+        // A group joins the raid browser as leader only, so the picked roles do not matter there
+        bool const isGroupedRaid = grp && std::any_of(dungeons.begin(), dungeons.end(),
+            [this](uint32 dungeonId) { return GetDungeonType(dungeonId) == LFG_TYPE_RAID; });
+        uint8 const allowedRoles = FilterRoles(player, roles);
+        if (!isGroupedRaid && (roles & ~PLAYER_ROLE_LEADER) && !(allowedRoles & ~PLAYER_ROLE_LEADER))
+        {
+            player->GetSession()->SendLfgJoinResult(
+                LfgJoinResultData(grp ? LFG_JOIN_PARTY_NOT_MEET_REQS : LFG_JOIN_NOT_MEET_REQS));
+            return;
+        }
+        roles = allowedRoles;
 
         LfgState state = GetState(gguid);
         switch (state)
@@ -1510,6 +1524,9 @@ namespace lfg
 
         LfgRoleCheck& roleCheck = itRoleCheck->second;
         bool sendRoleChosen = roleCheck.state != LFG_ROLECHECK_DEFAULT && guid;
+
+        if (guid)
+            roles = FilterRoles(ObjectAccessor::FindConnectedPlayer(guid), roles);
 
         if (!guid)
             roleCheck.state = LFG_ROLECHECK_ABORTED;
@@ -2579,6 +2596,13 @@ namespace lfg
 
         LOG_DEBUG("lfg", "LFGMgr::GetDungeonMapId: [{}] = {} (DungeonId = {})", guid.ToString(), mapId, dungeonId);
         return mapId;
+    }
+
+    uint8 LFGMgr::FilterRoles(Player const* player, uint8 roles) const
+    {
+        if (!player || !_roleFilter)
+            return roles;
+        return (_roleFilter(player, roles) & roles) | (roles & PLAYER_ROLE_LEADER);
     }
 
     uint8 LFGMgr::GetRoles(ObjectGuid guid)

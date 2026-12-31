@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "name": "Reaper: Reaper's Pact cannot be learned by players",
+  "contract": [
+    "Owner ruling of 2026-12-31: Reaper's Pact 804001 stays in the game but no player can learn it. A level 60 Reaper sees it",
+    "neither at the Reaper trainer (900030, creature 50289) nor in the Book of Ascension, and does not know it in any",
+    "specialization. Spirit Render 570340, offered by both, is the control."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "ready",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "trainer_r",
+      "owner": "ready",
+      "entry": 50289,
+      "distance": 2,
+      "faction": 35
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "ready",
+      "target": "trainer_r"
+    },
+    {
+      "action": "gossip_select",
+      "label": "open the class training window",
+      "actor": "ready",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the trainer window lists Spirit Render",
+      "actor": "ready",
+      "metric": "trainer_window_state",
+      "spell": 570340,
+      "min": 0
+    },
+    {
+      "action": "assert",
+      "label": "The trainer does not list Reaper's Pact",
+      "actor": "ready",
+      "metric": "trainer_window_state",
+      "spell": 804001,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Book of Ascension offers Spirit Render",
+      "actor": "ready",
+      "metric": "spellbook_offers_spell",
+      "spell": 570340,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Book of Ascension does not offer Reaper's Pact",
+      "actor": "ready",
+      "metric": "spellbook_offers_spell",
+      "spell": 804001,
+      "equals": 0
+    },
+    {
+      "action": "specialization",
+      "actor": "ready",
+      "id": 55
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "A Soul Reaper does not know it",
+      "actor": "ready",
+      "metric": "knows_spell",
+      "spell": 804001,
+      "equals": 0
+    },
+    {
+      "action": "specialization",
+      "actor": "ready",
+      "id": 56
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "A Harvest Reaper does not know it",
+      "actor": "ready",
+      "metric": "knows_spell",
+      "spell": 804001,
+      "equals": 0
+    },
+    {
+      "action": "specialization",
+      "actor": "ready",
+      "id": 57
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "A Domination Reaper does not know it",
+      "actor": "ready",
+      "metric": "knows_spell",
+      "spell": 804001,
+      "equals": 0
+    }
+  ]
+}

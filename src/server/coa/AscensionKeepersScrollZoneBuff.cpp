@@ -23,28 +23,28 @@ namespace
 {
 struct ZoneScrollEntry
 {
-    uint32 ItemEntry;
     uint32 SpellId;
     uint32 AuraId;
     char const* Name;
 };
 
 constexpr ZoneScrollEntry kZoneScrolls[] = {
-    { 696661, 993961, 993961, "Golganneth" },
-    { 696662, 993943, 993943, "Norgannon" },
-    { 696663, 993955, 993955, "Khaz'goroth" },
-    { 696664, 993959, 993959, "Aggramar" },
-    { 696665, 993957, 993957, "Eonar" },
-    { 1179240, 91770, 91769, "Steadfast" },
-    { 1179261, 91796, 91796, "Featherfall" },
-    { 1179266, 91803, 91803, "Ghost Runner" },
-    { 1179269, 91814, 91814, "Crafting Speed" },
+    { 993961, 993961, "Golganneth" },
+    { 993943, 993943, "Norgannon" },
+    { 993955, 993955, "Khaz'goroth" },
+    { 993959, 993959, "Aggramar" },
+    { 993957, 993957, "Eonar" },
+    { 91770, 91769, "Steadfast" },
+    { 91796, 91796, "Featherfall" },
+    { 91803, 91803, "Ghost Runner" },
+    { 91814, 91814, "Crafting Speed" },
 };
 
-ZoneScrollEntry const* ScrollForItem(uint32 itemEntry)
+ZoneScrollEntry const* ScrollForItem(Item const* item)
 {
+    uint32 const spellId = item->GetTemplate()->Spells[0].SpellId;
     for (ZoneScrollEntry const& entry : kZoneScrolls)
-        if (entry.ItemEntry == itemEntry)
+        if (entry.SpellId == spellId)
             return &entry;
     return nullptr;
 }
@@ -211,7 +211,7 @@ public:
     {
         Player* player = caster ? caster->ToPlayer() : nullptr;
         Item* item = spell->m_CastItem;
-        ZoneScrollEntry const* scroll = item ? ScrollForItem(item->GetEntry()) : nullptr;
+        ZoneScrollEntry const* scroll = item ? ScrollForItem(item) : nullptr;
         if (!player || !scroll || scroll->SpellId != spellInfo->Id)
             return;
 
@@ -276,7 +276,7 @@ public:
             return false;
         }
 
-        ZoneScrollEntry const* scroll = ScrollForItem(item->GetEntry());
+        ZoneScrollEntry const* scroll = ScrollForItem(item);
         if (!scroll)
             return true;
 

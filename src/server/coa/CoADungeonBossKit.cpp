@@ -113,15 +113,18 @@ namespace
             return true;
         if (kit.castFlags & KIT_CAST_INTERRUPT)
             me->InterruptNonMeleeSpells(false);
+        TriggerCastFlags flags = triggered ? TRIGGERED_FULL_MASK : TRIGGERED_NONE;
+        if (nextSwing)
+            flags = TriggerCastFlags(flags & ~TRIGGERED_CAST_DIRECTLY);
         SpellCastResult result;
         if (kit.basePoints)
         {
             CustomSpellValues values;
             values.AddSpellMod(SPELLVALUE_BASE_POINT0, kit.basePoints);
-            result = me->CastCustomSpell(spellInfo, values, target, triggered ? TRIGGERED_FULL_MASK : TRIGGERED_NONE);
+            result = me->CastCustomSpell(spellInfo, values, target, flags);
         }
         else
-            result = me->CastSpell(target, kit.spell, triggered ? TRIGGERED_FULL_MASK : TRIGGERED_NONE);
+            result = me->CastSpell(target, kit.spell, flags);
         return result != SPELL_FAILED_SPELL_IN_PROGRESS && result != SPELL_FAILED_NOT_READY;
     }
 }

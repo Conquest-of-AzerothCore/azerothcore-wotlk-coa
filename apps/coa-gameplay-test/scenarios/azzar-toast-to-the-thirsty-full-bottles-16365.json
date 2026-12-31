@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "name": "A Toast to the Thirsty! always leaves the player with 10 water bottles (#16365)",
+  "contract": [
+    "Issue #16365: Selma (372175) sometimes gives fewer than 10 of Selma's Refreshing Water Bottles (558534) for A Toast to the Thirsty! (1650236); abandoning and taking the quest again gives 10.",
+    "The quest provides 10 bottles (ProvidedItemCount) and the item is limited to 10 (maxcount). A player with bottles left over from an earlier run, for example after a group member's delivery counted for him, must be topped up to 10.",
+    "leftover starts with 4 bottles and must hold 10 after accepting. Abandoning removes them and a fresh accept gives 10. full starts with 10 and keeps exactly 10."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "leftover",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "full",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "selma",
+      "owner": "leftover",
+      "entry": 372175,
+      "faction": 35,
+      "level": 70,
+      "distance": 2
+    },
+    {
+      "id": "selma_full",
+      "owner": "full",
+      "entry": 372175,
+      "faction": 35,
+      "level": 70,
+      "distance": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the fixture settle",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "label": "Fixture: 4 bottles left from an earlier run",
+      "actor": "leftover",
+      "item": 558534,
+      "count": 4
+    },
+    {
+      "action": "quest_accept",
+      "label": "leftover takes the quest from Selma",
+      "actor": "leftover",
+      "quest": 1650236,
+      "entry": 372175
+    },
+    {
+      "action": "assert",
+      "label": "The quest is in progress",
+      "actor": "leftover",
+      "metric": "quest_status",
+      "quest": 1650236,
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the bottles are topped up to 10",
+      "actor": "leftover",
+      "metric": "item_count",
+      "item": 558534,
+      "equals": 10,
+      "within_ms": 2000
+    },
+    {
+      "action": "quest_abandon",
+      "label": "Abandon the quest",
+      "actor": "leftover",
+      "quest": 1650236
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: abandoning takes the bottles back",
+      "actor": "leftover",
+      "metric": "item_count",
+      "item": 558534,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "quest_accept",
+      "label": "leftover takes the quest from Selma again",
+      "actor": "leftover",
+      "quest": 1650236,
+      "entry": 372175
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a fresh accept gives 10",
+      "actor": "leftover",
+      "metric": "item_count",
+      "item": 558534,
+      "equals": 10,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "label": "Fixture: a full set of bottles",
+      "actor": "full",
+      "item": 558534,
+      "count": 10
+    },
+    {
+      "action": "quest_accept",
+      "label": "full takes the quest from Selma",
+      "actor": "full",
+      "quest": 1650236,
+      "entry": 372175
+    },
+    {
+      "action": "assert",
+      "label": "A full set does not block the quest",
+      "actor": "full",
+      "metric": "quest_status",
+      "quest": 1650236,
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a full set stays at 10",
+      "actor": "full",
+      "metric": "item_count",
+      "item": 558534,
+      "equals": 10,
+      "within_ms": 2000
+    }
+  ]
+}

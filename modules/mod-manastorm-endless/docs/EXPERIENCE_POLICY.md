@@ -14,7 +14,8 @@ kill XP and newly earned floor XP. It is reloadable; floor XP already earned kee
   `DepthBonusFraction(d) = (d - 1) / ((d - 1) + 100)` (`+0%` at depth 1, `+50%` at depth 101,
   asymptotic cap `+100%`) with no group, raid, level-gap, or contribution penalties.
 - **Additive external stacking:** The depth bonus stacks additively with positive external kill XP
-  multipliers (`SPELL_AURA_MOD_XP_PCT`, RAF `1.5x`, Prestige `9930831` below `MaxPlayerLevel`, respecting
+  multipliers (`SPELL_AURA_MOD_XP_PCT` plus the RAF bonus `RecruitAFriend.XPBonus`, Prestige `9930831`
+  below `MaxPlayerLevel`, respecting
   `OnPlayerHasNoBonusExperience` and Destiny Weaver Experience Bonus Control) via
   `1 + DepthBonusFraction(effectiveDepth) / externalMultiplier`.
 - **Group/raid personal depth cap (`N >= 2`):** Each member's effective depth is capped to

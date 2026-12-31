@@ -84,9 +84,10 @@ namespace AzzarFaire::ShadowEye
     constexpr uint32_t LifeMs = 60 * 60000;
 
     constexpr uint32_t CrystalCap = 50;
-    constexpr float CrystalReach = 3.5f;
+    constexpr float CrystalReach = 1.5f;
     constexpr uint32_t BigChance = 6;
     constexpr float CrystalGap = 5.0f;
+    constexpr float StartClearance = 5.0f;
     constexpr int32_t CrystalCountAt = 2;
     constexpr uint32_t CrystalStart = 10;
     constexpr uint32_t CrystalEveryMs = 400;
@@ -297,6 +298,9 @@ namespace AzzarFaire::ShadowEye
     constexpr uint32_t TextMore = 1200148;
     constexpr uint32_t TextPortal = 1200245;
     constexpr uint32_t TicketItem = 558530;
+    constexpr uint32_t WinCreditEntry = 379188;
+    constexpr uint32_t ReviveCreditEntry = 379189;
+    constexpr uint32_t CrystalCreditEntry = 379190;
     constexpr uint32_t Tickets = 500;
 
     constexpr uint32_t WorldStateChargesShown = 6000;
@@ -402,6 +406,16 @@ namespace AzzarFaire::ShadowEye
         return std::hypot(to.x - from.x, to.y - from.y);
     }
 
+    inline float DistanceToPath(Point at, Point from, Point to)
+    {
+        float const dx = to.x - from.x;
+        float const dy = to.y - from.y;
+        float const squared = dx * dx + dy * dy;
+        float const along = squared > 0.0f
+            ? std::clamp(((at.x - from.x) * dx + (at.y - from.y) * dy) / squared, 0.0f, 1.0f) : 0.0f;
+        return Planar(at, { from.x + along * dx, from.y + along * dy, at.z });
+    }
+
     inline float RadiusOf(Point point)
     {
         return Planar(point, Centre);
@@ -431,6 +445,11 @@ namespace AzzarFaire::ShadowEye
     inline Spot StartSpot(std::size_t index, std::size_t count)
     {
         return RingSpot(StartRadius, ArriveAngle + float(index) * TwoPi / float(std::max<std::size_t>(count, 1)));
+    }
+
+    inline bool ClearOfStart(Point at, Spot const& start)
+    {
+        return Planar(at, { start.x, start.y, start.z }) >= StartClearance;
     }
 
     inline Spot SnaggSpot()

@@ -888,6 +888,21 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(step=step), self.assertRaises(ValueError):
                 run.validate(invalid)
 
+    def test_store_criteria_progress_needs_a_player_a_criteria_and_a_count(self):
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({'action': 'store_criteria_progress', 'actor': 'caster', 'criteria': 12658,
+                                  'count': 1})
+        self.assertIs(run.validate(scenario), scenario)
+        for change in ({'actor': 'target'}, {'criteria': None}, {'criteria': 0}, {'count': None}, {'count': 0}):
+            invalid = copy.deepcopy(scenario)
+            for key, value in change.items():
+                if value is None:
+                    del invalid['steps'][-1][key]
+                else:
+                    invalid['steps'][-1][key] = value
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                run.validate(invalid)
+
     def test_group_loot_money_is_a_copper_amount(self):
         scenario = run.read_json(Path(__file__).parent / 'scenarios' / 'group-roll-corpse-exhausted-6058.json')
         self.assertIs(run.validate(scenario), scenario)
@@ -1052,7 +1067,8 @@ class RunnerTests(unittest.TestCase):
                       {'mythic': {'health': 5, 'physical_damage': 1100, 'magic_damage': 50.5,
                                   'boss_health': 125, 'boss_physical_damage': 150, 'boss_magic_damage': 50}},
                       {'heroic': {'trash_spell_cap': 0}, 'mythic': {'trash_spell_cap': 600,
-                                                                    'apply_to_mythic_plus': False}}):
+                                                                    'apply_to_mythic_plus': False}},
+                      {'mythic': {'boss_spell_health_scaling': False}}):
             scenario = copy.deepcopy(self.scenario)
             scenario['dungeon_difficulty'] = value
             self.assertIs(run.validate(scenario), scenario)
@@ -1061,6 +1077,9 @@ class RunnerTests(unittest.TestCase):
                              ({'heroic': {'armor': 100}}, 'dungeon_difficulty.heroic'),
                              ({'heroic': {'apply_to_mythic_plus': True}}, 'dungeon_difficulty.heroic'),
                              ({'mythic': {'apply_to_mythic_plus': 1}}, 'apply_to_mythic_plus must be boolean'),
+                             ({'heroic': {'boss_spell_health_scaling': True}}, 'dungeon_difficulty.heroic'),
+                             ({'mythic': {'boss_spell_health_scaling': 0}},
+                              'boss_spell_health_scaling must be boolean'),
                              ({'heroic': {'trash_spell_cap': -1}}, 'heroic.trash_spell_cap: value is too small'),
                              ({'mythic': {'trash_spell_cap': True}}, 'mythic.trash_spell_cap: expected a finite'),
                              ({'heroic': {'health': 4}}, 'dungeon_difficulty.heroic.health: value is too small'),

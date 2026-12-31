@@ -1145,19 +1145,18 @@ namespace CoAChallenges
             std::to_string(entry));
     }
 
-    constexpr uint32 PostmasterEntry = 34337;
-
     // Only the server mails a character to itself (the client cannot): the welcome
     // Elite Warchest, the part of its contents that did not fit in the bags, and
     // Customer Support mail sent with .send items from the console.
-    // More senders are exempt: the Postmaster (items returned to the character), the
-    // Recruit-A-Friend reward mail, the Item Recovery and Worldforged refund mail (the
-    // character's own items, which Ascension delivered straight to the bags), and
-    // Customer Support mail from a game master's character. Only a game master's mail
-    // carries GM stationery with a character as sender: MailSender(Player*) sets it from
-    // IsGameMaster and the client cannot choose it. Other sender-less GM-stationery mail
-    // (boss loot, challenge rewards) stays blocked.
-    // The warchest has no binding, so a copy mailed by another character is not exempt.
+    // More senders are exempt: creatures and gameobjects (quest and level reward mail,
+    // items the Postmaster returns to the character), the Recruit-A-Friend reward mail,
+    // the Item Recovery and Worldforged refund mail (the character's own items, which
+    // Ascension delivered straight to the bags), and Customer Support mail from a game
+    // master's character. Only a game master's mail carries GM stationery with a
+    // character as sender: MailSender(Player*) sets it from IsGameMaster and the client
+    // cannot choose it. Other sender-less GM-stationery mail (boss loot, challenge
+    // rewards) stays blocked. The warchest has no binding, so a copy mailed by another
+    // character is not exempt.
     bool IsServiceMail(Mail const& mail)
     {
         return mail.IsSentByPlayer() && mail.sender == 0 && mail.stationery == MAIL_STATIONERY_GM
@@ -1175,7 +1174,7 @@ namespace CoAChallenges
         Mail const* mail = player ? player->GetMail(mailId) : nullptr;
         if (mail && mail->IsSentByPlayer() && mail->sender == player->GetGUID().GetCounter())
             return true;
-        if (mail && mail->messageType == MAIL_CREATURE && mail->sender == PostmasterEntry)
+        if (mail && (mail->messageType == MAIL_CREATURE || mail->messageType == MAIL_GAMEOBJECT))
             return true;
         if (mail && (IsServiceMail(*mail) || IsGameMasterMail(*mail)))
             return true;

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "name": "Westfall reports are still Alliance business",
+  "contract": "A Horde character cannot collect the dispatches. Selnor remains an Alliance archivist.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -9976.39,
+    "y": 957.64,
+    "z": 31.896,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 8,
+      "class": 1,
+      "level": 20
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999931 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 999931
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999932 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 999932
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999933 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 999933
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 999934 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 999934
+    }
+  ]
+}

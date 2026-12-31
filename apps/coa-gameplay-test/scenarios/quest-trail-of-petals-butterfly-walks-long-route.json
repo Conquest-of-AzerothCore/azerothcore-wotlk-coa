@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "name": "A Trail of Petals: a butterfly walks a route longer than one path",
+  "contract": [
+    "The author's observation of Ascension (2026-12-29): followers walk to their player from any distance and never",
+    "teleport. A path holds 74 points of 4 yards. A longer one was thrown away, so the butterfly (161847) stood still",
+    "until its rescuer came closer. It now walks the first part and plans the next one from there.",
+    "Fixture: the coast of Mist's Edge in the hero's own phase, so nothing interrupts the walk. The movement map has",
+    "a complete route of 329 yards between both spots, more than the 296 yards one path covers."
+  ],
+  "timeout_ms": 150000,
+  "location": {"map": 1, "x": 7534.7, "y": -710.6, "z": 3.363, "o": 4.7},
+  "players": [
+    {"id": "hero", "race": 4, "class": 1, "level": 60}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let the area load", "ms": 3000},
+    {"action": "prepare_quest", "label": "Fixture: the preceding quest is done", "actor": "hero", "quest": 1660016},
+    {"action": "reward_quest", "label": "Fixture: hand in the preceding quest", "actor": "hero", "quest": 1660016},
+    {"action": "prepare_quest", "label": "Fixture: the quest is in progress", "actor": "hero", "quest": 1660017,
+      "complete": false},
+    {"action": "summon_gameobject", "label": "Fixture: a newborn", "actor": "hero", "entry": 2300526, "distance": 2},
+    {"action": "use_gameobject", "label": "Rescue the newborn", "actor": "hero", "entry": 2300526},
+    {"action": "assert", "label": "The butterfly appears", "actor": "hero", "metric": "owned_creature_count",
+      "entry": 161847, "equals": 1, "within_ms": 8000},
+    {"action": "teleport", "label": "Go 329 walking yards away", "actor": "hero", "map": 1, "x": 7780, "y": -920,
+      "z": 35.7},
+    {"action": "wait", "label": "Several range checks pass", "ms": 5000},
+    {"action": "assert", "label": "Control: it did not teleport", "actor": "hero",
+      "metric": "nearest_creature_distance", "entry": 161847, "equals": -1},
+    {"action": "assert", "label": "DISCRIMINATING: the butterfly walks up to the hero", "actor": "hero",
+      "metric": "nearest_creature_distance", "entry": 161847, "min": 0, "max": 12, "within_ms": 90000}
+  ]
+}

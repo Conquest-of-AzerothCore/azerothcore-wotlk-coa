@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "name": "A second sprint after abandonment",
+  "contract": "Abandon during a live sprint. Immediately accept another run from the same roadside actor. The first runner must not fail the new quest.",
+  "timeout_ms": 150000,
+  "location": {
+    "map": 1,
+    "x": 4133.294,
+    "y": -968.471,
+    "z": 277.781,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 52
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "entry": 764717,
+      "quest": 775155,
+      "label": "Accept the sprint at the roadside"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Personal race is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 1500,
+      "quest": 775155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The race is visible in the native log and starts with no credit",
+      "metric": "quest_log_client_count",
+      "equals": 0,
+      "within_ms": 1800,
+      "quest": 775155,
+      "index": 0
+    },
+    {
+      "action": "wait",
+      "ms": 5850
+    },
+    {
+      "action": "quest_abandon",
+      "actor": "p",
+      "quest": 775155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Remove the unfinished sprint",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 1500,
+      "quest": 775155
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The giver is visible after abandoning",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 1800,
+      "entry": 764717
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 775155 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 775155
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "entry": 764717,
+      "quest": 775155,
+      "label": "Accept the sprint at the roadside"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Personal race is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 1500,
+      "quest": 775155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The race is visible in the native log and starts with no credit",
+      "metric": "quest_log_client_count",
+      "equals": 0,
+      "within_ms": 1800,
+      "quest": 775155,
+      "index": 0
+    },
+    {
+      "action": "wait",
+      "ms": 9200
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4243.642,
+      "y": -876.972,
+      "z": 283.924,
+      "o": 0.715585
+    },
+    {
+      "action": "wait",
+      "ms": 950
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Only the new banner remains",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2200,
+      "entry": 765131
+    },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Only the new Fleetwind is on the road or bridge",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2200,
+      "entry": 764717
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The old deadline cannot fail the new race",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 1500,
+      "quest": 775155
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4248.019,
+      "y": -874.386,
+      "z": 284.566,
+      "o": 0.715585
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The second crossing wins",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 775155
+    },
+    {
+      "action": "wait",
+      "ms": 7200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "A won sprint survives the old deadline",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 1500,
+      "quest": 775155
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4133.294,
+      "y": -968.471,
+      "z": 277.781,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "A winner who leaves the bridge still has a roadside hand-in",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 1800,
+      "entry": 764717
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 775155 in at 764717",
+      "quest": 775155,
+      "reward": 0,
+      "entry": 764717
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 775155 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 775155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 775155 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 775155
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 1397885",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 1397885
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 200 of item 375250",
+      "metric": "item_count",
+      "equals": 200,
+      "within_ms": 2500,
+      "item": 375250
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 200090",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 200090
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The Jaedenar chain is untouched",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 5157
+    }
+  ]
+}

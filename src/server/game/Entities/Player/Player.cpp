@@ -2593,10 +2593,9 @@ void Player::GiveXP(uint32 xp, Unit* victim, float group_rate, bool isLFGReward,
 
     uint32 curXP = GetUInt32Value(PLAYER_XP);
     uint32 nextLvlXP = GetUInt32Value(PLAYER_NEXT_LEVEL_XP);
-    uint32 bonusLimit = xp;
+    uint32 restedLimit = xp;
     bool recruitAFriend = GetsRecruitAFriendXPBonus(xpSource);
-    if (recruitAFriend)
-        bonusLimit = RecruitAFriendBonusXP(xp);
+    uint32 recruitAFriendXP = GetRecruitAFriendBonusXP(xp, xpSource, victim);
 
     if (levelCap < maxLevel)
     {
@@ -2607,12 +2606,12 @@ void Player::GiveXP(uint32 xp, Unit* victim, float group_rate, bool isLFGReward,
             capacity += sObjectMgr->GetXPForLevel(static_cast<uint8>(targetLevel));
         uint64 const room = capacity > uint64(curXP) + 1 ? capacity - curXP - 1 : 0;
         xp = static_cast<uint32>(std::min<uint64>(xp, room));
-        bonusLimit = static_cast<uint32>(std::min<uint64>(bonusLimit, room - xp));
+        recruitAFriendXP = static_cast<uint32>(std::min<uint64>(recruitAFriendXP, room - xp));
+        restedLimit = static_cast<uint32>(std::min<uint64>(restedLimit, room - xp - recruitAFriendXP));
     }
 
-    // RaF does NOT stack with rested experience. Only spend the rested bonus that fits.
-    uint32 bonus_xp = noBonusExperience ? 0
-        : (recruitAFriend ? bonusLimit : (victim ? GetXPRestBonus(bonusLimit) : 0));
+    // Rested experience adds to the RaF bonus. Only spend the rested bonus that fits.
+    uint32 bonus_xp = recruitAFriendXP + (victim && !noBonusExperience ? GetXPRestBonus(restedLimit) : 0);
 
     // hooks and multipliers can modify the xp with a zero or negative value
     // check again before sending invalid xp to the client
@@ -3888,6 +3887,9 @@ void Player::removeSpell(uint32 spell_id, uint8 removeSpecMask, bool onlyTempora
         if (!HasActiveSpell(SPELL_DUAL_WIELD))
             SetCanDualWield(false);
     }
+
+    if (getClass() == CLASS_HERO && spell_id == SPELL_TITANS_GRIP && !HasActiveSpell(SPELL_TITANS_GRIP))
+        SetCanTitanGrip(false);
 
     if (spell_id == SPELL_BURNING_COMMANDER || spell_id == SPELL_VALKYR_GRIP ||
         (getClass() == CLASS_HERO && spell_id == SPELL_TITANS_GRIP))
@@ -6525,7 +6527,7 @@ void Player::CheckAreaExploreAndOutdoor()
                 }
 
                 sScriptMgr->OnPlayerGiveXP(this, XP, nullptr, PlayerXPSource::XPSOURCE_EXPLORE);
-                GiveXP(XP, nullptr);
+                GiveXP(XP, nullptr, 1.0f, false, PlayerXPSource::XPSOURCE_EXPLORE);
                 SendExplorationExperience(areaId, XP);
             }
             LOG_DEBUG("entities.player", "Player {} discovered a new area: {}", GetGUID().ToString(), areaId);
@@ -6935,7 +6937,7 @@ bool Player::RewardHonor(Unit* uVictim, uint32 groupsize, int32 honor, bool awar
             {
                 uint32 xp = static_cast<uint32>(honor * (3 + GetLevel() * 0.30f) * sWorld->getRate(RATE_XP_BATTLEGROUND_BONUS));
                 sScriptMgr->OnPlayerGiveXP(this, xp, nullptr, PlayerXPSource::XPSOURCE_BATTLEGROUND);
-                GiveXP(xp, nullptr);
+                GiveXP(xp, nullptr, 1.0f, false, PlayerXPSource::XPSOURCE_BATTLEGROUND);
             }
         }
 
@@ -8073,7 +8075,9 @@ void Player::CastItemCombatSpell(Unit* target, WeaponAttackType attType, uint32 
             // weapons (Worldforged, Bloodforged copies) store 100 there, stock uses 101
             else if (chance >= 100.0f)
             {
-                chance = GetWeaponProcChance();
+                // every auto shot restarts the melee swing timers, which GetWeaponProcChance needs ready
+                chance = attType == RANGED_ATTACK ? GetAttackTime(RANGED_ATTACK) * 1.8f / 1000.0f :
+                    GetWeaponProcChance();
             }
 
             if (roll_chance_f(chance) && sScriptMgr->OnCastItemCombatSpell(this, target, spellInfo, item))
@@ -10736,6 +10740,10 @@ bool Player::IsAffectedBySpellmod(SpellInfo const* spellInfo, SpellModifier* mod
 
     // +duration to infinite duration spells making them limited
     if (mod->op == SPELLMOD_DURATION && spellInfo->GetDuration() == -1)
+        return false;
+
+    // Ascension: Magical Surge hastens the wearer's own next spell; a pet's cast must not spend its charge
+    if (mod->spellId == 954172 && spell && spell->GetCaster() != this)
         return false;
 
     return spellInfo->IsAffectedBySpellMod(mod);
@@ -14047,8 +14055,51 @@ bool Player::GetsRecruitAFriendBonus(bool forXP)
 
 bool Player::GetsRecruitAFriendXPBonus(PlayerXPSource xpSource)
 {
-    return xpSource != XPSOURCE_PROFESSION && xpSource != XPSOURCE_PROFESSION_SKILL &&
+    return sWorld->getIntConfig(CONFIG_RECRUIT_A_FRIEND_XP_BONUS) &&
+        xpSource != XPSOURCE_PROFESSION && xpSource != XPSOURCE_PROFESSION_SKILL &&
         !sScriptMgr->OnPlayerHasNoBonusExperience(this) && GetsRecruitAFriendBonus(true);
+}
+
+float Player::GetXPBonusAuraMultiplier(PlayerXPSource xpSource, Unit const* victim)
+{
+    if (sScriptMgr->OnPlayerHasNoBonusExperience(this))
+        return 1.0f;
+
+    switch (xpSource)
+    {
+        case XPSOURCE_KILL:
+        {
+            int32 const sourceMask = victim && victim->IsPlayer()
+                ? XP_SOURCE_MASK_KILL | XP_SOURCE_MASK_BATTLEGROUND : XP_SOURCE_MASK_KILL;
+            return GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_PCT, [sourceMask](AuraEffect const* effect)
+            {
+                return effect->GetAmount() > 0 && (effect->GetMiscValue() & sourceMask);
+            });
+        }
+        case XPSOURCE_QUEST:
+        case XPSOURCE_QUEST_DF:
+            return GetTotalAuraMultiplier(SPELL_AURA_MOD_XP_QUEST_PCT, [](AuraEffect const* effect)
+            {
+                return effect->GetAmount() > 0;
+            });
+        default:
+            return 1.0f;
+    }
+}
+
+// The award already contains the bonus auras, so the recruit-a-friend bonus is taken from the XP without them.
+float Player::GetRecruitAFriendXPMultiplier(PlayerXPSource xpSource, Unit const* victim)
+{
+    if (!GetsRecruitAFriendXPBonus(xpSource))
+        return 1.0f;
+
+    float const bonus = sWorld->getIntConfig(CONFIG_RECRUIT_A_FRIEND_XP_BONUS) / 100.0f;
+    return 1.0f + bonus / GetXPBonusAuraMultiplier(xpSource, victim);
+}
+
+uint32 Player::GetRecruitAFriendBonusXP(uint32 xp, PlayerXPSource xpSource, Unit const* victim)
+{
+    return static_cast<uint32>(std::lround(double(xp) * (GetRecruitAFriendXPMultiplier(xpSource, victim) - 1.0f)));
 }
 
 void Player::RewardPlayerAndGroupAtKill(Unit* victim, bool isBattleGround)

@@ -69,6 +69,8 @@ constexpr uint32 OneSecondTick = 1000;
 constexpr uint32 InfernalFangProcs[] = { 201106, 312368, 316368, 320368 };
 constexpr uint32 InfernalFangStrike = 201107;
 
+constexpr uint32 CharredBarrelFireDamage = 201122;
+
 constexpr uint32 MoltenFangCounters[] = { 313810, 317810, 321810, 985810 };
 constexpr int32 MoltenFangDbcDuration = 12000;
 constexpr uint32 PermanentDuration = 21;
@@ -207,6 +209,17 @@ void RecheckNibyCollarDemon(SpellInfo* spellInfo)
     effect.ApplyAuraName = SPELL_AURA_PERIODIC_DUMMY;
     effect.Amplitude = NibyCollarRecheck;
 }
+
+void CopyAutoShotDamageToCharredBarrel(SpellInfo* spellInfo)
+{
+    if (spellInfo->Id != CharredBarrelFireDamage || spellInfo->SpellFamilyName != SPELLFAMILY_PRIEST ||
+        spellInfo->Effects[EFFECT_0].Effect != SPELL_EFFECT_SCHOOL_DAMAGE)
+        return;
+    spellInfo->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
+    spellInfo->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
+    spellInfo->AscensionInheritsResolvedAmount = true;
+    spellInfo->AscensionInheritsPowerScaling = true;
+}
 }
 
 void ApplyWorldforgedItemSpellContracts(SpellInfo* spellInfo)
@@ -226,4 +239,5 @@ void ApplyWorldforgedItemSpellContracts(SpellInfo* spellInfo)
     ProcInfernalFangStrike(spellInfo);
     KeepMoltenFangCounting(spellInfo);
     RecheckNibyCollarDemon(spellInfo);
+    CopyAutoShotDamageToCharredBarrel(spellInfo);
 }

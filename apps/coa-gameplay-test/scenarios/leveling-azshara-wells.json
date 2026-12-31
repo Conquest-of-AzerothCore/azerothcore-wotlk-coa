@@ -1,0 +1,480 @@
+{
+  "schema": 1,
+  "name": "Words for the Goddess with no target",
+  "contract": "Check prayer at a distance, the wrong emote, an unrelated explicit target, all three untargeted prayers and a repeat.",
+  "timeout_ms": 165000,
+  "location": {
+    "map": 1,
+    "x": 4657,
+    "y": -7057,
+    "z": 104.069,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 150000,
+      "value": 150000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 85003
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 85003,
+      "choice": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The prayer is not yet available",
+      "metric": "gossip_options",
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p",
+      "entry": 916188,
+      "radius": 60
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85017 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 85017
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85011 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85011
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85012 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 85012
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85011 from 916188",
+      "quest": 85011,
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85011 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85011
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 85012 from 916188",
+      "quest": 85012,
+      "entry": 916188
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 85012 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 85012
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 916010",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 916010
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4657,
+      "y": -7057,
+      "z": 104.069,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 74
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u64": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85011 objective 0 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4500,
+      "quest": 85011,
+      "index": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4656.997,
+      "y": -7024.314,
+      "z": 104.606,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 17
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u64": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85011 objective 0 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4500,
+      "quest": 85011,
+      "index": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 74
+        },
+        {
+          "u32": 0
+        },
+        {
+          "actor_guid": "p"
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85011 objective 0 reaches 0",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 4500,
+      "quest": 85011,
+      "index": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 74
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u64": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85011 objective 0 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 85011,
+      "index": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 74
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u64": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85011 objective 0 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 85011,
+      "index": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4620.002,
+      "y": -6791.766,
+      "z": 214.902,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 74
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u64": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85011 objective 1 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 85011,
+      "index": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 4354.494,
+      "y": -7079.927,
+      "z": 132.62,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 260,
+      "early": true,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 74
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u64": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "85011 objective 2 reaches 1",
+      "metric": "quest_objective_count",
+      "equals": 1,
+      "within_ms": 4500,
+      "quest": 85011,
+      "index": 2
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    }
+  ]
+}

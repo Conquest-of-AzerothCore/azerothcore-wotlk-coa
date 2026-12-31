@@ -7,6 +7,7 @@ class Player;
 namespace AscensionTransformMounts
 {
 bool IsWorn(Player const* player);
+void UpdateRider(Player* player);
 }
 
 #endif

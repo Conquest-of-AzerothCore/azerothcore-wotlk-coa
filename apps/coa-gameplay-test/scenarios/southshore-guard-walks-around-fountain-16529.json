@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "name": "The Southshore patrol walks around the town fountain (#16529)",
+  "contract": "#16529: Southshore Guard spawn 16402 walked path 164020 straight through the fountain at (-837.3, -524.7), whose base reaches about 8 yards out. Expected: the guard passes the open ground south of the fountain, within 3 yards of (-839.21, -535.53). The old straight line stayed about 9 yards away from that point.",
+  "timeout_ms": 240000,
+  "location": {"map": 0, "x": -797.36, "y": -525.4, "z": 17.3, "o": 0},
+  "players": [
+    {"id": "watcher", "race": 1, "class": 1, "level": 60}
+  ],
+  "steps": [
+    {"action": "set_phase", "actor": "watcher", "value": 1},
+    {"action": "teleport_to_spawn", "actor": "watcher", "guid": 16402},
+    {"action": "bind_nearby", "actor": "watcher", "as": "guard", "entry": 2386, "radius": 4},
+    {"action": "teleport", "actor": "watcher", "map": 0, "x": -839.21, "y": -535.533, "z": 14.2, "o": 0},
+    {"label": "DISCRIMINATING: the patrol passes south of the fountain", "action": "assert", "actor": "watcher",
+     "metric": "distance", "target": "guard", "max": 3, "within_ms": 200000}
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "name": "Mythic bosses: health share spells of Electrocutioner 6000",
+  "contract": [
+    "Electrocutioner 6000 is hidden outside his room, so he is tested in Mythic Gnomeregan.",
+    "Megavolt, Mega Volt and Chain Bolt take a share of maximum health."
+  ],
+  "timeout_ms": 240000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    },
+    {
+      "id": "dps",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "dps"
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 90,
+      "x": -552.0,
+      "y": 506.9,
+      "z": -216.7,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "dps",
+      "map": 90,
+      "x": -552.0,
+      "y": 506.9,
+      "z": -216.7,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank is on Mythic map 90",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: dps is on Mythic map 90",
+      "actor": "dps",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 6235,
+      "as": "electrocutioner",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "electrocutioner"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: electrocutioner is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no debuff yet",
+      "actor": "dps",
+      "metric": "aura_stacks",
+      "spell": 2102791,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "electrocutioner",
+      "spell": 380505,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "Chain Bolt without his debuffs takes exactly 25% of their own maximum health: one hit",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 380505,
+      "caster_entry": 6235,
+      "metric": "spell_damage_count",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Chain Bolt without his debuffs takes exactly 25% of their own maximum health",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 380505,
+      "caster": "electrocutioner",
+      "metric": "spell_damage_with_resist_total",
+      "min": 199999,
+      "max": 200001
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "electrocutioner",
+      "spell": 2102791,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "Mega Volt: one hit",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 2102791,
+      "caster_entry": 6235,
+      "metric": "spell_damage_count",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Mega Volt takes 25%, x1.05 from its own debuff",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 2102791,
+      "caster": "electrocutioner",
+      "metric": "spell_damage_with_resist_total",
+      "min": 209998,
+      "max": 210002
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "electrocutioner",
+      "spell": 380505,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "Chain Bolt under Mega Volt: one more hit",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 380505,
+      "caster_entry": 6235,
+      "metric": "spell_damage_count",
+      "equals": 2,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Chain Bolt under Mega Volt adds 25% x1.05 to the first 25%",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 380505,
+      "caster": "electrocutioner",
+      "metric": "spell_damage_with_resist_total",
+      "min": 409998,
+      "max": 410002
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 800000,
+      "maximum": 800000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "electrocutioner",
+      "spell": 380502,
+      "target": "dps",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "Megavolt: one hit",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 380502,
+      "caster_entry": 6235,
+      "metric": "spell_damage_count",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Megavolt takes 25%, x1.05 from Mega Volt and x1.1 from its own debuff",
+      "actor": "dps",
+      "target": "dps",
+      "spell": 380502,
+      "caster": "electrocutioner",
+      "metric": "spell_damage_with_resist_total",
+      "min": 230998,
+      "max": 231002
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 6235,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: electrocutioner is gone",
+      "actor": "electrocutioner",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 5000
+    }
+  ]
+}

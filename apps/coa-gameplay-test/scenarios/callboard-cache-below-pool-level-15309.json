@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "name": "Callboard Cache: a level 56 character gets an item although the pool needs level 60 (#15309)",
+  "contract": [
+    "#15309: a level 56 Spiritmage opened a Callboard Cache (1615000) and was told 'The cache holds nothing this character",
+    "can use'. The cache requires level 55, but all 1160 items of its lowest pool (1615001) require level 60, so nobody",
+    "from level 55 to 59 could open it. As with Dungeon Spoils (#8541), a cache the character is allowed to open pays an",
+    "item of its pool even when the character must still gain levels to wear it. Expected: the level 56 character's cache",
+    "is used up and exactly one pool item is in the bags, of a kind the class can wear. A level 54 character, below the",
+    "cache's own required level, keeps the cache."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 32,
+      "level": 56
+    },
+    {
+      "id": "low",
+      "race": 1,
+      "class": 32,
+      "level": 54
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks and level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 1615000
+    },
+    {
+      "action": "add_item",
+      "actor": "low",
+      "item": 1615000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the level 56 character holds the cache",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 1615000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the level 54 character holds the cache",
+      "actor": "low",
+      "metric": "item_count",
+      "item": 1615000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no pool item is carried yet",
+      "actor": "p",
+      "metric": "carried_pool_item_count",
+      "cache": 1615001,
+      "table": "callboard",
+      "equals": 0
+    },
+    {
+      "action": "open_item",
+      "actor": "p",
+      "item": 1615000
+    },
+    {
+      "action": "assert",
+      "label": "The cache is used up",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 1615000,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "and paid one level 60 item of its pool",
+      "actor": "p",
+      "metric": "carried_pool_item_count",
+      "cache": 1615001,
+      "table": "callboard",
+      "min_required_level": 60,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The class can wear that kind of item",
+      "actor": "p",
+      "metric": "carried_pool_item_count",
+      "cache": 1615001,
+      "table": "callboard",
+      "unwearable": true,
+      "equals": 0
+    },
+    {
+      "action": "open_item",
+      "actor": "low",
+      "item": 1615000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "A character below the cache's own level keeps it",
+      "actor": "low",
+      "metric": "item_count",
+      "item": 1615000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "and gets nothing",
+      "actor": "low",
+      "metric": "carried_pool_item_count",
+      "cache": 1615001,
+      "table": "callboard",
+      "equals": 0
+    }
+  ]
+}

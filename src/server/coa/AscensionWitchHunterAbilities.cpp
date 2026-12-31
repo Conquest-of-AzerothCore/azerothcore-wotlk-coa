@@ -232,6 +232,7 @@ void WitchblightMiss(Spell* spell, Unit* caster, SpellInfo const* info)
 {
     Unit* attacker = spell->GetOriginalCaster() ? spell->GetOriginalCaster() : caster;
     if (!attacker || !CarriesWitchblight(attacker) || !WitchblightDamaging(info) ||
+        info->HasAttribute(SPELL_ATTR7_NO_ATTACK_MISS) ||
         PulseOfEffectNotLaunchedUnderWitchblight(spell, info, attacker))
         return;
     bool attempted = PersistentAreaDamage(info);

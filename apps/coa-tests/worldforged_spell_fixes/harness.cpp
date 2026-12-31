@@ -54,6 +54,8 @@ enum SpellAttr0 : uint32
 {
     SPELL_ATTR0_USES_RANGED_SLOT = 0x2,
 };
+constexpr uint32 SPELL_ATTR2_CANT_CRIT = 0x20000000;
+constexpr uint32 SPELL_ATTR3_IGNORE_CASTER_MODIFIERS = 0x20000000;
 struct SpellDurationEntry
 {
     uint32 ID;
@@ -92,6 +94,10 @@ public:
     uint32 DmgClass = SPELL_DAMAGE_CLASS_MAGIC;
     bool RangedWeapon = false;
     uint32 Attributes = 0;
+    uint32 AttributesEx2 = 0;
+    uint32 AttributesEx3 = 0;
+    bool AscensionInheritsResolvedAmount = false;
+    bool AscensionInheritsPowerScaling = false;
     int32 EquippedItemClass = -1;
     int32 EquippedItemSubClassMask = 0;
     bool UseRangedAttackPowerForDamage = false;
@@ -365,16 +371,37 @@ void CheckDeadProcContracts()
     assert(otherCollar.Effects[0].IsAura(SPELL_AURA_DUMMY) && otherCollar.Effects[0].Amplitude == 0);
 }
 
+bool CopiesResolvedDamage(SpellInfo const& spell)
+{
+    return (spell.AttributesEx2 & SPELL_ATTR2_CANT_CRIT) &&
+        (spell.AttributesEx3 & SPELL_ATTR3_IGNORE_CASTER_MODIFIERS) && spell.AscensionInheritsResolvedAmount &&
+        spell.AscensionInheritsPowerScaling;
+}
+
+void CheckAutoShotCopy()
+{
+    SpellInfo fire = Spell(201122, SPELLFAMILY_PRIEST, SPELL_DAMAGE_CLASS_MAGIC, false);
+    fire.Effects[0].Effect = SPELL_EFFECT_SCHOOL_DAMAGE;
+    Fix(fire);
+    assert(CopiesResolvedDamage(fire));
+
+    SpellInfo other = Spell(201123, SPELLFAMILY_PRIEST, SPELL_DAMAGE_CLASS_MAGIC, false);
+    other.Effects[0].Effect = SPELL_EFFECT_SCHOOL_DAMAGE;
+    Fix(other);
+    assert(!CopiesResolvedDamage(other) && !other.AttributesEx2 && !other.AttributesEx3);
+}
+
 int main()
 {
     CheckAttackPower();
     CheckSpellValues();
     CheckDeadProcContracts();
+    CheckAutoShotCopy();
     std::cout << "PASS: Worldforged arrows, Scalding Shells, Arcane Bolt and Sorrow Bolt are switched to ranged AP; "
                  "Blessed Shell keeps its native ranged AP; Thistlefur cloak thorns and Fiery Charge use melee AP; "
                  "Branch of Mourning ticks 70/78/85, Moltenflow tiers heal 73-98/84-113/97-130, Eldara tiers last "
                  "12 sec, baby murlocs last 10/15/20/25 sec, Corrupted Mana grants 200/252/288/328 mana, Arcane Bolt "
-                 "deals 30/76/98/112, Infernal Fang procs its strike, Molten Fang keeps counting and Niby's Training "
-                 "Collar rechecks the demon every 5 sec\n";
+                 "deals 30/76/98/112, Infernal Fang procs its strike, Molten Fang keeps counting, Niby's Training "
+                 "Collar rechecks the demon every 5 sec and Charred Barrel copies the auto shot's damage\n";
     return 0;
 }

@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "name": "Vaults of Inquisition: the Tortured Ghost and the Wondrous Wisdomball both take Judging the Confessor",
+  "contract": [
+    "Judging the Confessor (1660081) tells the player to return to the Tortured Ghost (162932), who stands in the Vaults",
+    "of Inquisition (map 936), but no creature took the quest. The ghost now takes it, and the Wondrous Wisdomball (79025),",
+    "which lists a finished dungeon quest while its own ender stands inside, still does. One player hands it in at each."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 936,
+    "x": -6683.47,
+    "y": -5693.09,
+    "z": 164.704,
+    "o": 4.7,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "ghost_side",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "ball_side",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the Vaults settle",
+      "ms": 8000
+    },
+    {
+      "action": "set_phase",
+      "label": "Enter the normal world phase, where the Tortured Ghost stands",
+      "actor": "ghost_side",
+      "value": 1
+    },
+    {
+      "action": "prepare_quest",
+      "label": "SETUP: Judging the Confessor is in the log with Konrad slain",
+      "actor": "ghost_side",
+      "quest": 1660081
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: it is complete and not handed in",
+      "actor": "ghost_side",
+      "metric": "quest_status",
+      "quest": 1660081,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "prepare_quest",
+      "label": "SETUP: Judging the Confessor is in the log with Konrad slain",
+      "actor": "ball_side",
+      "quest": 1660081
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: it is complete and not handed in",
+      "actor": "ball_side",
+      "metric": "quest_status",
+      "quest": 1660081,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "quest_turn_in",
+      "label": "Hand it in at the Tortured Ghost",
+      "actor": "ghost_side",
+      "quest": 1660081,
+      "entry": 162932,
+      "reward": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Tortured Ghost takes Judging the Confessor",
+      "actor": "ghost_side",
+      "metric": "quest_status",
+      "quest": 1660081,
+      "equals": 6,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "label": "Obtain the companion, as a purchase would",
+      "actor": "ball_side",
+      "item": 101169,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Using the item teaches its summon",
+      "actor": "ball_side",
+      "item": 101169,
+      "spell": 55884
+    },
+    {
+      "action": "assert",
+      "label": "The summon is learned",
+      "actor": "ball_side",
+      "metric": "knows_spell",
+      "spell": 83050,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "label": "Summon the ball in the Vaults",
+      "actor": "ball_side",
+      "spell": 83050
+    },
+    {
+      "action": "assert",
+      "label": "The ball is out",
+      "actor": "ball_side",
+      "metric": "owned_creature_count",
+      "entry": 79025,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the summon land",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The ball still lists the quest as ready to hand in, with the ghost taking it too",
+      "actor": "ball_side",
+      "metric": "ball_turn_in_quest",
+      "quest": 1660081,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "quest_turn_in",
+      "label": "Hand it in at the ball",
+      "actor": "ball_side",
+      "quest": 1660081,
+      "entry": 79025,
+      "reward": 0
+    },
+    {
+      "action": "assert",
+      "label": "The ball takes Judging the Confessor",
+      "actor": "ball_side",
+      "metric": "quest_status",
+      "quest": 1660081,
+      "equals": 6,
+      "within_ms": 3000
+    }
+  ]
+}

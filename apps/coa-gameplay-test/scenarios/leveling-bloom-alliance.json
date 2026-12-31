@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "name": "Thalasse welcomes the Alliance",
+  "contract": "A human accepts at level 49, checks the eastern flowers, abandons the quest and can take it again.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": -8156.45,
+    "y": -974.86,
+    "z": -178.877,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 49
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 765100 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 765100
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 765100 from 764812",
+      "quest": 765100,
+      "entry": 764812
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 765100 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 765100
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -7196.53,
+      "y": -2337.08,
+      "z": -231.616,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "The eastern petals are active",
+      "entry": 815986,
+      "within_ms": 2500
+    },
+    {
+      "action": "quest_abandon",
+      "actor": "p",
+      "quest": 765100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 765100 is absent",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 765100
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Abandoning makes the flowers inactive",
+      "metric": "nearby_gameobject_quest_active",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 815986
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -8156.45,
+      "y": -974.86,
+      "z": -178.877,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 765100 from 764812",
+      "quest": 765100,
+      "entry": 764812
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 765100 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 765100
+    }
+  ]
+}

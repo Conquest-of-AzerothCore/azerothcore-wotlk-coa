@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "name": "Dark Soul: only healing beyond full health builds Armor of Living Souls",
+  "contract": [
+    "Owner rule of 2026-12-28: Armor of Living Souls (Dark Soul 706784) grows only from healing for which no missing",
+    "health is left. The fixture 500574 heals 10% of maximum health. At 50% health all of it lands and nothing is",
+    "added; at 95% health 5% lands and 30% of the other 5% is added; a wounded Reaper who already holds bonus health",
+    "gains no more. Azzinoth's Rage 804611 gives the 10% armor penetration cap."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500574
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 706784
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 804611,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "max_health",
+      "save_as": "base"
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 1087
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "The heal landed on the wounded Reaper",
+      "actor": "reaper",
+      "metric": "spell_heal_count",
+      "spell": 500574,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "At half health the whole heal is used",
+      "actor": "reaper",
+      "metric": "health",
+      "min": 1302,
+      "max": 1306
+    },
+    {
+      "action": "assert",
+      "label": "A heal without excess adds no maximum health",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "A heal without excess shows no buff",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707099,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 2065
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "At 95% health only the 5% above full health counts: 1.5%",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "ratio_to": "base",
+      "min": 0.014,
+      "max": 0.0153
+    },
+    {
+      "action": "assert",
+      "label": "The excess shows the buff",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707099,
+      "equals": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 1087
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "max_health",
+      "save_as": "held"
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "Healing a wound while the buff is up adds nothing",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "held",
+      "equals": 0
+    }
+  ]
+}

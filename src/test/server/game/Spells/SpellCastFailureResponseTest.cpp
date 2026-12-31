@@ -297,7 +297,6 @@ TEST_F(SpellCastFailureResponseTest, CanPrepareRejectionNotifiesClientOnlyForPla
     auto* playerSpell = new Spell(_player, spellInfo, TRIGGERED_NONE);
     playerSpell->m_cast_count = 16;
     EXPECT_EQ(playerSpell->prepare(&targets), SPELL_FAILED_UNKNOWN);
-    delete playerSpell;
 
     ASSERT_EQ(_failures.size(), 1u);
     EXPECT_EQ(_failures[0], (ObservedCastFailure{ 16, SPELL_CAN_PREPARE, SPELL_FAILED_DONT_REPORT }));
@@ -305,9 +304,32 @@ TEST_F(SpellCastFailureResponseTest, CanPrepareRejectionNotifiesClientOnlyForPla
     _failures.clear();
     auto* triggeredSpell = new Spell(_player, spellInfo, TRIGGERED_FULL_MASK);
     EXPECT_EQ(triggeredSpell->prepare(&targets), SPELL_FAILED_UNKNOWN);
-    delete triggeredSpell;
 
     EXPECT_TRUE(_failures.empty());
+}
+
+TEST_F(SpellCastFailureResponseTest, CanPrepareRejectionFreesTheSpellOnTheNextUpdate)
+{
+    SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(SPELL_CAN_PREPARE);
+    ASSERT_NE(spellInfo, nullptr);
+
+    TestRejectCanPrepareScript::RejectedSpellId = SPELL_CAN_PREPARE;
+    SpellCastTargets targets;
+    targets.SetUnitTarget(_player);
+
+    for (TriggerCastFlags flags : { TRIGGERED_NONE, TRIGGERED_FULL_MASK })
+    {
+        auto* spell = new Spell(_player, spellInfo, flags);
+        ASSERT_EQ(spell->prepare(&targets), SPELL_FAILED_UNKNOWN);
+        EXPECT_EQ(spell->getState(), uint32(SPELL_STATE_FINISHED));
+
+        // the spell's destructor is what clears this pointer
+        _player->SetSpellModTakingSpell(spell, true);
+        ASSERT_EQ(_player->m_spellModTakingSpell, spell);
+        _player->m_Events.Update(1);
+        EXPECT_EQ(_player->m_spellModTakingSpell, nullptr);
+        _player->m_spellModTakingSpell = nullptr;
+    }
 }
 
 TEST_F(SpellCastFailureResponseTest, CharmedCreatureMoverCastSpellRepliesWithCastFailed)

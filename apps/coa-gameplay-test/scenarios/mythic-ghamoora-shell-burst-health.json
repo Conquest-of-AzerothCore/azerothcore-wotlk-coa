@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "name": "Blackfathom Deeps (Mythic): Ghamoo-ra's shell burst follows player health",
+  "contract": [
+    "An unbroken shell bursts for up to 4000 over three seconds.",
+    "Players other than his current target take it scaled by maximum health / 6000."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    },
+    {
+      "id": "dps",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "dps"
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "tank",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 389,
+      "x": -244.743,
+      "y": 150.085,
+      "z": -18.7494,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "dps",
+      "map": 389,
+      "x": -244.743,
+      "y": 150.085,
+      "z": -18.7494,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: tank is on a Mythic map",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: dps is on a Mythic map",
+      "actor": "dps",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 4887,
+      "as": "ghamoora",
+      "distance": 4
+    },
+    {
+      "action": "select",
+      "actor": "tank",
+      "target": "ghamoora"
+    },
+    {
+      "action": "command",
+      "label": "SETUP: ghamoora is hostile",
+      "actor": "tank",
+      "command": ".npc set faction temp 14"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "creature_attack",
+      "actor": "ghamoora",
+      "target": "tank"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 4887,
+      "damage_pct": 75
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: ghamoora fights the tank",
+      "actor": "ghamoora",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "The shell burst reaches the tank in three parts",
+      "actor": "tank",
+      "caster_entry": 4887,
+      "target": "tank",
+      "spell": 9985028,
+      "metric": "spell_damage_count",
+      "equals": 3,
+      "within_ms": 40000
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "The tank takes the plain 4000",
+      "actor": "tank",
+      "caster": "ghamoora",
+      "target": "tank",
+      "spell": 9985028,
+      "metric": "spell_damage_with_resist_total",
+      "equals": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Another player takes it for 20000 / 6000, the most health that counts",
+      "actor": "dps",
+      "caster": "ghamoora",
+      "target": "dps",
+      "spell": 9985028,
+      "metric": "spell_damage_with_resist_total",
+      "min": 13331,
+      "max": 13334
+    }
+  ]
+}

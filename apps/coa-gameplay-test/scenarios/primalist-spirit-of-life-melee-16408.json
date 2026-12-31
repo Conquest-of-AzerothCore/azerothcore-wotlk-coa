@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "name": "Primalist: a Spirit of Life strikes its owner's target once in melee (#16408)",
+  "contract": [
+    "Primordial Earth (806536) summons a Spirit of Life (840002) on a melee critical hit. Live combat logs of 11,",
+    "16 and 23 August 2026 hold 1,065 melee swings: 1,013 Spirits swung once, 26 twice, 65 not at all. Raid hits do not",
+    "follow the owner's power (Lesser Spirit Charge 750 to 1,350 with the same 57 to 81 melee damage), so the Spirit",
+    "swings with the creature base damage of its owner's level: at 80, (47.24 + 642 / 14) x 2.0 = 186 minimum before",
+    "armor. A forced critical Bloodthirst (82888: 100% crit) summons exactly one Spirit; swings are counted with misses",
+    "included, so no hit roll decides the result. Without the fix the Spirit is passive and never swings."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "primalist", "race": 1, "class": 31, "level": 80,
+      "spell_hit_rating": 10000, "melee_hit_rating": 10000, "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    { "id": "target", "owner": "primalist", "entry": 28168, "level": 80, "health": 1000000, "distance": 3 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI settle", "ms": 2000 },
+    { "action": "specialization", "actor": "primalist", "id": 60 },
+    { "action": "learn", "actor": "primalist", "spell": 196 },
+    { "action": "learn", "actor": "primalist", "spell": 674 },
+    { "action": "add_item", "actor": "primalist", "item": 37 },
+    { "action": "equip", "actor": "primalist", "item": 37, "slot": 15 },
+    { "action": "learn", "actor": "primalist", "spell": 23881 },
+    { "action": "set_aura", "label": "Force critical hits", "actor": "primalist", "spell": 82888, "stacks": 1 },
+    { "action": "select", "actor": "primalist", "target": "target" },
+    { "action": "set_power", "actor": "primalist", "power": 1, "value": 1000 },
+    { "action": "cast", "label": "Critical strike without the talent", "actor": "primalist", "spell": 23881, "target": "target" },
+    { "action": "wait", "ms": 1700 },
+    {
+      "action": "assert", "label": "CONTROL: no Spirit without the talent", "actor": "primalist",
+      "metric": "owned_creature_count", "entry": 840002, "equals": 0
+    },
+    { "action": "learn", "actor": "primalist", "spell": 806536 },
+    { "action": "set_health", "actor": "primalist", "value": 1000 },
+    { "action": "reset_cooldown", "actor": "primalist", "spell": 23881 },
+    { "action": "set_power", "actor": "primalist", "power": 1, "value": 1000 },
+    {
+      "action": "snapshot", "label": "Spirit swings before", "actor": "primalist",
+      "metric": "pet_melee_swings", "entry": 840002, "save_as": "swings_before"
+    },
+    {
+      "action": "snapshot", "label": "Lesser Spirit Charge heals before", "actor": "primalist",
+      "metric": "spell_heal_count", "spell": 572830, "target": "primalist", "save_as": "heals_before"
+    },
+    { "action": "cast", "label": "Critical strike with Primordial Earth", "actor": "primalist", "spell": 23881, "target": "target" },
+    {
+      "action": "assert", "label": "SETUP: one Spirit of Life is out", "actor": "primalist",
+      "metric": "owned_creature_count", "entry": 840002, "equals": 1, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the Spirit has the base damage of its owner's level", "actor": "primalist",
+      "metric": "owned_creature_weapon_damage_min", "entry": 840002, "min": 184, "max": 188
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the Spirit swings at its owner's target", "actor": "primalist",
+      "metric": "pet_melee_swings", "entry": 840002, "relative_to": "swings_before", "equals": 1, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "The Spirit still casts Lesser Spirit Charge", "actor": "primalist",
+      "metric": "spell_heal_count", "spell": 572830, "target": "primalist", "relative_to": "heals_before", "equals": 1, "within_ms": 1000
+    },
+    { "action": "wait", "label": "Let the Spirit expire", "ms": 5500 },
+    {
+      "action": "assert", "label": "The Spirit is gone", "actor": "primalist",
+      "metric": "owned_creature_count", "entry": 840002, "equals": 0
+    },
+    {
+      "action": "assert", "label": "A Spirit swings only once", "actor": "primalist",
+      "metric": "pet_melee_swings", "entry": 840002, "relative_to": "swings_before", "equals": 1
+    }
+  ]
+}

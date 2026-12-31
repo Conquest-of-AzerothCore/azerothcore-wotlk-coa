@@ -5,10 +5,11 @@ maps 960 and 968. The Faire's world data is in the world database updates.
 
 ## Layout
 
-`src/` holds the Faire-wide code: the portal switch, the candy, the `.azzar` command root, the shared mini-game
-framework (`AzzarFaireGame`), the instance scripts of maps 960 and 968 that host one game session each, and the shared
-exit portal (creatures 9997810 and 99652) and return spell (255753). Each mini-game has its own folder, `src/<Game>/`
-and `tests/<Game>/`.
+`src/` holds the Faire-wide code: the portal switch, the candy, the coffee that sobers up its drinker, the Raffle Stand
+purchase credit, the login credit for the achievements of two quests, the achievement for resting in your own beach
+chair (object 2300290), the Wonka flags, the `.azzar` command root, the shared mini-game framework (`AzzarFaireGame`),
+the instance scripts of maps 960 and 968 that host one game session each, and the shared exit portal (creatures 9997810
+and 99652) and return spell (255753). Each mini-game has its own folder, `src/<Game>/` and `tests/<Game>/`.
 
 ## Configuration
 
@@ -45,7 +46,28 @@ rewards that do not fit in the bags arrive by mail.
 | A.B.Y.S.S. | Mizzle (371920) | 968 | Survive the serpent's phases on a breaking floor; a player out of lives after a full 150 s serpent cycle gets the out-of-lives tickets at match end, earlier drop-outs get nothing. |
 
 Vertical Ascent, Wonka Wonka!, Rainbow Race, Bullet Romper and Shadow Eye give their Faire quest givers back their two
-quest starters. A.B.Y.S.S. keeps the original quest credit calls; its quests are not in the database.
+quest starters. A.B.Y.S.S. keeps the original quest credit calls; its quests are not in the database. Its match
+achievements count every match that pays tickets, its win achievements every match the player survives. The jump and
+sprint achievements count Escapist's Jump (255592) and Wonka Sprint (257449) while the match runs; 50 jumps in one match
+earn Leap of Faith. Manastorm refuses kill credit for achievements only on the maps of its own stages, so map 968 must
+not become one. The temple model has an invisible wall at x 719.7, between the spectators and the abyss, so the platform
+field starts beyond it.
+
+Checkpoint Reached (992661) counts the checkpoints of one Vertical Ascent climb. It ends at the goal, in the lobby and
+on every other map, also at login.
+
+## Wonka flags
+
+The seven Wonka flags (spells 364412 to 364417 and 364746, objects 2300357 to 2300362 and 2300597) stand for 15 min.
+A colored flag goes away earlier once it has given its buff 100 times, the limit in its client record. The Rainbow Flag
+has no such limit.
+
+A click by the owner or a member of their party gives a 15 min buff: every mount looks like the wonka of the flag's
+color and keeps its own speed. A new color replaces the old one. When the buff ends during a ride, the mount looks as it
+did before. The mounts that hide their rider, such as The Hivemind, show the rider while they look like a wonka. Divine
+Charge, Huntress Saber and Moonchaser Kodo keep their steeds: they use a mount model without a mount aura, and end their
+ride only while that model is shown. The Rainbow Flag gives a random one of the six colors per click. That is this
+fork's own rule, as the client record of that flag names no spell.
 
 ## Commands
 

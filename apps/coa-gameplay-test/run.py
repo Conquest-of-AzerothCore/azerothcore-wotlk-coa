@@ -330,7 +330,7 @@ METRIC_FIELDS = {'actor', 'metric', 'notice', 'spell', 'power', 'field', 'mask',
                  'economy_item_of',
                   'guid', 'spawn_type', 'tolerance', 'map', 'z', 'glancing', 'blocked', 'resisted', 'victim_state',
                   'school_mask', 'rolls', 'stacks', 'target_entry', 'owned_entry', 'triggered', 'cumulative',
-                  'block_kind', 'bank_kind', 'owner_id'} \
+                  'quest_loot', 'block_kind', 'bank_kind', 'owner_id'} \
     | TIMELINE_FIELDS | EVENT_TIME_FIELDS
 ACTIONS = {
     'stop_attack': ({'actor'}, {'actor'}),
@@ -356,6 +356,7 @@ ACTIONS = {
     'arena_season': ({'active'}, {'active'}),
     'game_event': ({'event', 'active'}, {'event', 'active'}),
     'ping_enabled': ({'enabled'}, {'enabled'}),
+    'boss_spell_health_scaling': ({'enabled'}, {'enabled'}),
     'placement_audit': ({'map'}, {'map', 'zone', 'tolerance', 'gameobject_types'}),
     'command': ({'actor', 'command'}, {'actor', 'command', 'rejected'}),
     'whisper': ({'actor', 'to', 'text'}, {'actor', 'to', 'text', 'language', 'repeat'}),
@@ -488,6 +489,7 @@ ACTIONS = {
     'set_xp_enabled': ({'actor', 'enabled'}, {'actor', 'enabled'}),
     'set_level': ({'actor', 'value'}, {'actor', 'value'}),
     'complete_achievement': ({'actor', 'achievement'}, {'actor', 'achievement', 'stored'}),
+    'store_criteria_progress': ({'actor', 'criteria', 'count'}, {'actor', 'criteria', 'count'}),
     'set_reputation': ({'actor', 'id', 'value'}, {'actor', 'id', 'value'}),
     'set_health': ({'actor', 'value'}, {'actor', 'value', 'pet', 'maximum'}),
     'set_health_pct': ({'actor', 'pct'}, {'actor', 'pct', 'entry', 'target'}),
@@ -775,15 +777,15 @@ def validate(scenario, clock=REAL_CLOCK):
             tier_where = f'dungeon_difficulty.{tier_name}'
             allowed = DUNGEON_DIFFICULTY_FIELDS | {'maps', 'trash_spell_cap'}
             if tier_name == 'mythic':
-                allowed = allowed | {'apply_to_mythic_plus'}
+                allowed = allowed | {'apply_to_mythic_plus', 'boss_spell_health_scaling'}
             keys(tier, set(), allowed, tier_where)
             for name, value in tier.items():
                 if name in DUNGEON_DIFFICULTY_FIELDS:
                     number(value, f'{tier_where}.{name}', *DUNGEON_DIFFICULTY_PERCENT)
                 elif name == 'trash_spell_cap':
                     number(value, f'{tier_where}.trash_spell_cap', 0, 2**31 - 1, True)
-                elif name == 'apply_to_mythic_plus':
-                    require(type(value) is bool, f'{tier_where}.apply_to_mythic_plus must be boolean')
+                elif name in {'apply_to_mythic_plus', 'boss_spell_health_scaling'}:
+                    require(type(value) is bool, f'{tier_where}.{name} must be boolean')
             maps = tier.get('maps', {})
             require(isinstance(maps, dict), f'{tier_where}.maps: expected an object')
             for map_id, overrides in maps.items():
@@ -921,6 +923,11 @@ def validate(scenario, clock=REAL_CLOCK):
         if action == 'ping_enabled':
             require(type(step['enabled']) is bool, f'{where}: enabled must be boolean')
             require('ping_enabled' in scenario, f'{where}: ping_enabled needs a scenario-level ping_enabled')
+        if action == 'boss_spell_health_scaling':
+            require(type(step['enabled']) is bool, f'{where}: enabled must be boolean')
+            require('boss_spell_health_scaling' in scenario.get('dungeon_difficulty', {}).get('mythic', {}),
+                    f'{where}: boss_spell_health_scaling needs a scenario-level '
+                    'dungeon_difficulty.mythic.boss_spell_health_scaling')
         if action == 'placement_audit':
             validate_placement_audit(step, where)
             placement_audited = True
@@ -1776,7 +1783,7 @@ def validate(scenario, clock=REAL_CLOCK):
                                                            'script_spell_damage_dealt',
                                                            'script_periodic_damage_dealt',
                                                            'battleground_output_ratio', 'can_detect',
-                                                           'can_attack'}),
+                                                           'can_attack', 'aura_seen_icons', 'aura_seen_count'}),
                             f'{where}: {key} only filters supported spell combat events')
                     require(type(step[key]) is bool, f'{where}: {key} must be boolean')
             if metric in SPELL_DAMAGE_METRICS | {'spell_go_count'} and 'entry' in step:
@@ -2126,6 +2133,9 @@ def validate(scenario, clock=REAL_CLOCK):
                 require(metric in {'creature_loot_item_rate', 'creature_loot_quality_rate', 'fishing_loot_item_rate'},
                         f'{where}: rolls applies only to loot rates')
                 number(step['rolls'], f'{where}.rolls', 1, 1000000, True)
+            if 'quest_loot' in step:
+                require(metric == 'creature_loot_item_rate' and isinstance(step['quest_loot'], bool),
+                        f'{where}.quest_loot must be a boolean on creature_loot_item_rate')
             if 'quality' in step:
                 require(metric in {'loot_count', 'loot_entry', 'loot_required_level', 'loot_item_level', 'loot_bloodforged',
                                    'carried_pool_item_count'},

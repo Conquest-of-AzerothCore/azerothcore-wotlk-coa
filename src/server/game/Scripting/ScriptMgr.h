@@ -558,6 +558,7 @@ public: /* PlayerScript */
     void OnPlayerCoAPrestigeSaved(Player* player);
     void OnPlayerMasterLootItem(Player* player, Item* item, uint32 count, ObjectGuid lootguid);
     std::optional<uint32> OnPlayerGetGameModeMask(Player const* player);
+    void OnPlayerCreatureCredit(Player* player, uint32 entry, Creature* creature);
 
     // Anti cheat
     void AnticheatSetCanFlybyServer(Player* player, bool apply);
@@ -642,7 +643,10 @@ public: /* UnitScript */
     void ModifyPeriodicDamageAurasTick(Unit* target, Unit* attacker, uint32& damage, SpellInfo const* spellInfo);
     void ModifyMeleeDamage(Unit* target, Unit* attacker, uint32& damage);
     void ModifyMeleeDamageRange(Unit* target, Unit* attacker, float& minDamage, float& maxDamage);
+    void ModifySpellBlockChance(Unit const* attacker, Unit const* victim,
+        SpellInfo const* spellInfo, float& blockChance);
     void OnUnitUpdateRunSpeed(Unit* unit, int32& mainSpeedMod, float& stackBonus, float& nonStackBonus);
+    void ModifyResolvedSpellDamage(class DamageInfo& damage);
     void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const* spellInfo);
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* spellInfo,
         uint8 effectIndex, float& value);
@@ -650,6 +654,7 @@ public: /* UnitScript */
     void ModifyHealReceived(Unit* first, Unit* second, uint32& addHealth, SpellInfo const* spellInfo,
         Unit* recipient = nullptr);
     void OnBeforeHealAbsorb(HealInfo& healInfo);
+    void OnHealResolved(HealInfo const& healInfo, uint32 restoredHealth);
     void OnAfterAuraEffectCalculateAmount(AuraEffect const* effect, Unit* caster, int32& amount);
     uint32 DealDamage(Unit* AttackerUnit, Unit* pVictim, uint32 damage, DamageEffectType damagetype,
                       std::optional<uint32>* scriptHealthLeechDamage = nullptr);

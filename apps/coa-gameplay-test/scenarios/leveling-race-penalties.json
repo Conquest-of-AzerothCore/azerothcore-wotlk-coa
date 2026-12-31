@@ -1,0 +1,549 @@
+{
+  "schema": 1,
+  "name": "Salt Flat Speedster, missed obstacles",
+  "contract": "No shield. The car catches fire and gets stunned. The rider can extinguish it. The timer ejects an unsuccessful driver without credit. Rizz unlocks, and untended timed quests fail.",
+  "timeout_ms": 295000,
+  "location": {
+    "map": 1,
+    "x": -6176.3,
+    "y": -3814.8,
+    "z": -58.7501,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 4,
+      "class": 29,
+      "level": 35,
+      "ascension_client": true
+    },
+    {
+      "id": "w",
+      "race": 1,
+      "level": 35,
+      "class": 12,
+      "ascension_client": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "save_as": "origfaction",
+      "metric": "faction"
+    },
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "group",
+      "actor": "p",
+      "target": "w"
+    },
+    {
+      "actor": "w",
+      "action": "set_phase",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 661105 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 661105
+    },
+    {
+      "actor": "p",
+      "action": "assert",
+      "metric": "nearby_creature_aura_count",
+      "entry": 611005,
+      "spell": 992674,
+      "equals": 0,
+      "within_ms": 110000,
+      "label": "Wait for any previous reservation before accepting the timed quest"
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 611005
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ready is visible beside the offer",
+      "metric": "gossip_option_text",
+      "equals": 1,
+      "within_ms": 2500,
+      "index": 0,
+      "text": "Ready to burn rubber!"
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 661105 from 611005",
+      "quest": 661105,
+      "entry": 611005
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 661105 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 661105
+    },
+    {
+      "actor": "w",
+      "action": "quest_accept",
+      "entry": 611005,
+      "quest": 661105
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "quest_status",
+      "equals": 3,
+      "label": "The bystander also has an active timed quest",
+      "within_ms": 3000,
+      "quest": 661105
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 611005
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver sees Ready",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Rizz is free before the selection",
+      "metric": "nearby_creature_aura_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 611005,
+      "spell": 992674
+    },
+    {
+      "action": "gossip_select",
+      "actor": "p",
+      "option": 1
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Rizz reserves the track after Ready",
+      "metric": "nearby_creature_aura_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 611005,
+      "spell": 992674
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "nearby_creature_aura_count",
+      "equals": 1,
+      "label": "The other player encounters a busy Rizz",
+      "within_ms": 3000,
+      "entry": 611005,
+      "spell": 992674
+    },
+    {
+      "actor": "w",
+      "action": "gossip_hello",
+      "entry": 611005
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "gossip_options",
+      "equals": 0,
+      "label": "Rizz holds the line for the first driver",
+      "within_ms": 3000
+    },
+    {
+      "actor": "w",
+      "action": "teleport",
+      "map": 1,
+      "x": -6199.975,
+      "y": -3902.295,
+      "z": -60.282,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -6199.975,
+      "y": -3902.295,
+      "z": -60.282,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Exactly one car appears under the starting flag",
+      "metric": "nearby_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 610000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The caller owns the visible kart",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 610000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Owner sees a clickable vehicle",
+      "metric": "nearby_creature_sent_spellclick",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 610000
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "nearby_creature_sent_spellclick",
+      "equals": 0,
+      "label": "No click icon for an unrelated passenger",
+      "within_ms": 3000,
+      "entry": 610000
+    },
+    {
+      "actor": "w",
+      "action": "spell_click_nearby",
+      "entry": 610000
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "vehicle_base_entry",
+      "equals": 0,
+      "label": "The group member cannot steal the car",
+      "within_ms": 3000
+    },
+    {
+      "action": "spell_click_nearby",
+      "actor": "p",
+      "entry": 610000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver boards the Vroominator",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver has the vehicle controls",
+      "metric": "charm_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Engine comes on",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 2500,
+      "spell": 992471
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "owned_creature_remaining_ms",
+      "min": 90000,
+      "max": 105000,
+      "entry": 610000,
+      "label": "Kart runs on a separate, finite clock"
+    },
+    {
+      "actor": "w",
+      "action": "teleport",
+      "map": 1,
+      "x": -6100.77,
+      "y": -3896.215,
+      "z": -60.014,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Fire at the first unguarded lane",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 12000,
+      "spell": 992026
+    },
+    {
+      "action": "cast_charm",
+      "actor": "p",
+      "spell": 992668
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Coolant applied to a burning car cast accepted",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 300,
+      "spell": 992668
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Coolant applied to a burning car",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 992668
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Coolant puts out the flames",
+      "metric": "charm_aura_stacks",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 992026
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "An unshielded shell stuns the kart",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 38000,
+      "spell": 992670
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "A recovery period prevents repeated stuns",
+      "metric": "charm_aura_stacks",
+      "equals": 1,
+      "within_ms": 2500,
+      "spell": 992671
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The stun releases",
+      "metric": "charm_aura_stacks",
+      "equals": 0,
+      "within_ms": 5000,
+      "spell": 992670
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Driver stays aboard through a stun",
+      "metric": "vehicle_base_entry",
+      "equals": 610000,
+      "within_ms": 2500
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "aura_apply_count",
+      "equals": 0,
+      "label": "Nearby riders never get the shell stun",
+      "within_ms": 3000,
+      "spell": 992670
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "aura_apply_count",
+      "equals": 0,
+      "label": "Nearby riders never catch fire",
+      "within_ms": 3000,
+      "spell": 992026
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The race clock retires the kart",
+      "metric": "vehicle_base_entry",
+      "equals": 0,
+      "within_ms": 108000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 661105 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 661105
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No finish credit on ejection",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 661105,
+      "index": 0
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "quest_objective_count",
+      "equals": 0,
+      "label": "No credit for the party member",
+      "within_ms": 3000,
+      "quest": 661105,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The rider keeps their faction throughout",
+      "metric": "faction",
+      "equals": 0,
+      "within_ms": 2500,
+      "relative_to": "origfaction"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -6176.3,
+      "y": -3814.8,
+      "z": -58.7501,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The line is free again",
+      "metric": "nearby_creature_aura_count",
+      "equals": 0,
+      "within_ms": 4500,
+      "entry": 611005,
+      "spell": 992674
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "p",
+      "entry": 611005
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Ready returns",
+      "metric": "gossip_options",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "The independent quest clock expires",
+      "metric": "quest_status",
+      "equals": 5,
+      "within_ms": 70000,
+      "quest": 661105
+    },
+    {
+      "actor": "w",
+      "action": "assert",
+      "metric": "quest_status",
+      "equals": 5,
+      "label": "Bystander times out too",
+      "within_ms": 6000,
+      "quest": 661105
+    },
+    {
+      "action": "quest_abandon",
+      "actor": "p",
+      "quest": 661105
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 661105 is absent",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 661105
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 661105 from 611005",
+      "quest": 661105,
+      "entry": 611005
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 661105 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 661105
+    }
+  ]
+}

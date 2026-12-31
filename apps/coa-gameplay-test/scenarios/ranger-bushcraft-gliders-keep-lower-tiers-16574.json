@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "name": "Bushcraft Glider recipes stay learned independently (#16574)",
+  "contract": "SpellRank.dbc chains the four Bushcraft Glider recipes (802811, 803673, 803674, 803675) as ranks of 802811 although each is its own recipe with its own reagents, output count and trainer level (20/30/40/50). Learning a higher recipe must not remove a lower one from the server or client spellbook, the lowest recipe must still craft Bushcraft Glider (835211) from 3 Crude Leather and 3 Forestwood Logs, and a Ranger who knows only a higher recipe must still be offered the lower one in the Book of Ascension.",
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "ranger", "race": 1, "class": 21, "level": 50 },
+    { "id": "reverse", "race": 1, "class": 21, "level": 50 }
+  ],
+  "creatures": [
+    { "id": "book", "owner": "reverse", "entry": 75115, "distance": 2, "faction": 35 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "settle login", "ms": 3000 },
+    { "action": "add_item", "actor": "ranger", "item": 2000155, "count": 3 },
+    { "action": "add_item", "actor": "ranger", "item": 8210210, "count": 3 },
+    { "action": "learn", "actor": "ranger", "spell": 802811 },
+    { "action": "assert", "actor": "ranger", "metric": "knows_spell", "spell": 802811, "equals": 1 },
+    { "action": "learn", "actor": "ranger", "spell": 803673 },
+    { "action": "learn", "actor": "ranger", "spell": 803674 },
+    { "action": "learn", "actor": "ranger", "spell": 803675 },
+    { "action": "assert", "label": "DISCRIMINATING: the 1-glider recipe stays known server-side", "actor": "ranger", "metric": "knows_spell", "spell": 802811, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: the 1-glider recipe stays known client-side", "actor": "ranger", "metric": "client_knows_spell", "spell": 802811, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: the 2-glider recipe stays known client-side", "actor": "ranger", "metric": "client_knows_spell", "spell": 803673, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: the 3-glider recipe stays known client-side", "actor": "ranger", "metric": "client_knows_spell", "spell": 803674, "equals": 1 },
+    { "action": "assert", "actor": "ranger", "metric": "client_knows_spell", "spell": 803675, "equals": 1 },
+    { "action": "cast", "label": "Craft one glider with the lowest recipe", "actor": "ranger", "spell": 802811 },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 802811, "equals": 0 },
+    { "action": "assert", "actor": "ranger", "metric": "item_count", "item": 835211, "equals": 1, "within_ms": 10000 },
+    { "action": "learn", "actor": "reverse", "spell": 803673 },
+    { "action": "gossip_hello", "actor": "reverse", "target": "book" },
+    { "action": "assert", "actor": "reverse", "metric": "trainer_list_packets", "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: the lower recipe is still offered after a higher one", "actor": "reverse", "metric": "trainer_window_state", "spell": 802811, "equals": 0 }
+  ]
+}

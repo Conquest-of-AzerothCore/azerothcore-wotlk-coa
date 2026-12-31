@@ -1,0 +1,421 @@
+{
+  "schema": 1,
+  "name": "Techbot uses his abilities on time and on the right players (#16635)",
+  "contract": [
+    "Issue #16635 and a live Heroic log (2026-07-31): Fierce Blow 8 s into the fight, BAN Hammer 10 s and every 40 s, Lag",
+    "27 s and every 40 s, Dupe Bug Detected as Lag lands, Hot Fix 41 s and every 20 s, Battle DOT Net 45 s and every 40 s.",
+    "Times below include cast times (1.5 s, 2 s, 3 s) and up to 2 s for a queued Fierce Blow, which lands on his next swing",
+    "and must not be lost to BAN Hammer. Those two hit the tank, Battle DOT Net never does."
+  ],
+  "timeout_ms": 240000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false,
+      "security": 3
+    },
+    {
+      "id": "other",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "other",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "tank",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "other",
+      "value": 1
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "other"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "label": "The tank enters Gnomeregan",
+      "actor": "tank",
+      "map": 90,
+      "x": -417.62,
+      "y": 178.705,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "label": "The other player enters the same dungeon",
+      "actor": "other",
+      "map": 90,
+      "x": -414.62,
+      "y": 178.705,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Gnomeregan on Normal",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "encounter_start",
+      "actor": "tank",
+      "boss_entry": 6231,
+      "radius": 150
+    },
+    {
+      "action": "teleport",
+      "label": "The player walks up to Techbot",
+      "actor": "tank",
+      "map": 90,
+      "x": -366.731,
+      "y": 135.223,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "teleport",
+      "label": "The other player follows",
+      "actor": "other",
+      "map": 90,
+      "x": -362.731,
+      "y": 135.223,
+      "z": -154.243,
+      "o": 0,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The fight begins",
+      "actor": "tank",
+      "entry": 6231,
+      "radius": 100,
+      "damage_pct": 10
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Techbot fights",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "enter_combat",
+      "source_entry": 6231,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The other player joins",
+      "actor": "other",
+      "entry": 6231,
+      "radius": 100,
+      "damage_pct": 1
+    },
+    {
+      "action": "wait",
+      "ms": 95000
+    },
+    {
+      "action": "assert",
+      "label": "Fierce Blow after 8 s, on his next swing",
+      "actor": "tank",
+      "metric": "timeline_first_ms",
+      "event": "cast",
+      "spell": 975011,
+      "source_entry": 6231,
+      "min": 7500,
+      "max": 10500
+    },
+    {
+      "action": "assert",
+      "label": "Fierce Blow hits the tank",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 975011,
+      "source_entry": 6231,
+      "target_actors": [
+        "tank"
+      ],
+      "min": 3
+    },
+    {
+      "action": "assert",
+      "label": "Fierce Blow hits nobody else",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 975011,
+      "source_entry": 6231,
+      "exclude_target_actors": [
+        "tank"
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Fierce Blow waits at least 5 s",
+      "actor": "tank",
+      "metric": "timeline_interval_min_ms",
+      "event": "cast",
+      "spell": 975011,
+      "source_entry": 6231,
+      "min": 4500
+    },
+    {
+      "action": "assert",
+      "label": "Fierce Blow waits at most 23 s, plus a running cast and a swing",
+      "actor": "tank",
+      "metric": "timeline_interval_max_ms",
+      "event": "cast",
+      "spell": 975011,
+      "source_entry": 6231,
+      "max": 33000
+    },
+    {
+      "action": "assert",
+      "label": "BAN Hammer after 10 s",
+      "actor": "tank",
+      "metric": "timeline_first_ms",
+      "event": "cast",
+      "spell": 2102812,
+      "source_entry": 6231,
+      "min": 11000,
+      "max": 14000
+    },
+    {
+      "action": "assert",
+      "label": "BAN Hammer hits the tank",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 2102812,
+      "source_entry": 6231,
+      "target_actors": [
+        "tank"
+      ],
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "BAN Hammer every 40 s: no sooner",
+      "actor": "tank",
+      "metric": "timeline_interval_min_ms",
+      "event": "cast",
+      "spell": 2102812,
+      "source_entry": 6231,
+      "min": 39500
+    },
+    {
+      "action": "assert",
+      "label": "BAN Hammer every 40 s: no later",
+      "actor": "tank",
+      "metric": "timeline_interval_max_ms",
+      "event": "cast",
+      "spell": 2102812,
+      "source_entry": 6231,
+      "max": 42500
+    },
+    {
+      "action": "assert",
+      "label": "Lag after 27 s",
+      "actor": "tank",
+      "metric": "timeline_first_ms",
+      "event": "cast",
+      "spell": 2102809,
+      "source_entry": 6231,
+      "min": 28500,
+      "max": 31500
+    },
+    {
+      "action": "assert",
+      "label": "Lag every 40 s: no sooner",
+      "actor": "tank",
+      "metric": "timeline_interval_min_ms",
+      "event": "cast",
+      "spell": 2102809,
+      "source_entry": 6231,
+      "min": 39500
+    },
+    {
+      "action": "assert",
+      "label": "Lag every 40 s: no later",
+      "actor": "tank",
+      "metric": "timeline_interval_max_ms",
+      "event": "cast",
+      "spell": 2102809,
+      "source_entry": 6231,
+      "max": 42500
+    },
+    {
+      "action": "assert",
+      "label": "Lag lands on the tank",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 2102809,
+      "target_actors": [
+        "tank"
+      ],
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "Lag lands on the other player",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 2102809,
+      "target_actors": [
+        "other"
+      ],
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "Dupe Bug Detected as Lag lands",
+      "actor": "tank",
+      "metric": "timeline_first_ms",
+      "event": "cast",
+      "spell": 2102813,
+      "source_entry": 6231,
+      "min": 28500,
+      "max": 33500
+    },
+    {
+      "action": "assert",
+      "label": "Hot Fix after 41 s",
+      "actor": "tank",
+      "metric": "timeline_first_ms",
+      "event": "cast",
+      "spell": 2102816,
+      "source_entry": 6231,
+      "min": 43500,
+      "max": 46500
+    },
+    {
+      "action": "assert",
+      "label": "Hot Fix every 20 s: no sooner",
+      "actor": "tank",
+      "metric": "timeline_interval_min_ms",
+      "event": "cast",
+      "spell": 2102816,
+      "source_entry": 6231,
+      "min": 19500
+    },
+    {
+      "action": "assert",
+      "label": "Hot Fix every 20 s: no later",
+      "actor": "tank",
+      "metric": "timeline_interval_max_ms",
+      "event": "cast",
+      "spell": 2102816,
+      "source_entry": 6231,
+      "max": 22500
+    },
+    {
+      "action": "assert",
+      "label": "Battle DOT Net after 45 s",
+      "actor": "tank",
+      "metric": "timeline_first_ms",
+      "event": "cast",
+      "spell": 2102818,
+      "source_entry": 6231,
+      "min": 44500,
+      "max": 49000
+    },
+    {
+      "action": "assert",
+      "label": "Battle DOT Net every 40 s: no sooner",
+      "actor": "tank",
+      "metric": "timeline_interval_min_ms",
+      "event": "cast",
+      "spell": 2102818,
+      "source_entry": 6231,
+      "min": 39500
+    },
+    {
+      "action": "assert",
+      "label": "Battle DOT Net every 40 s: no later",
+      "actor": "tank",
+      "metric": "timeline_interval_max_ms",
+      "event": "cast",
+      "spell": 2102818,
+      "source_entry": 6231,
+      "max": 42500
+    },
+    {
+      "action": "assert",
+      "label": "Battle DOT Net hits the other player",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 2102818,
+      "source_entry": 6231,
+      "target_actors": [
+        "other"
+      ],
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "Battle DOT Net spares the tank",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 2102818,
+      "source_entry": 6231,
+      "target_actors": [
+        "tank"
+      ],
+      "equals": 0
+    }
+  ]
+}

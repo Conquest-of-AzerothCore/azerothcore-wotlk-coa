@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionReaperTalents.h"
 #include "AllCreatureScript.h"
+#include "AscensionReaperDarkSoul.h"
 #include "CellImpl.h"
 #include "GridNotifiersImpl.h"
 #include "Item.h"
@@ -70,7 +71,6 @@ enum ReaperTalentSpells : uint32
     SPELL_SPECTRAL_SMASH = 500492,
     SPELL_DOMINION = 803999,
     SPELL_DOMINION_ARMOR = 804000,
-    SPELL_DARK_SOUL_STAMINA = 707091,
     SPELL_CLONE_ME = 45204,
     SPELL_DIRGE = 801328,
     SPELL_MURDER = 500376,
@@ -91,7 +91,8 @@ constexpr std::array<uint32, 8> DeathchaserRanks = {
 };
 constexpr float SpectralGuardianDamageScale = 1.3f;
 constexpr float SoulrotAttackPowerCoefficient = 0.20f;
-constexpr float SpectralSmashAttackPowerCoefficient = 0.15f;
+constexpr float SpectralSmashAttackPowerCoefficient = 0.22f;
+constexpr float SoulSplinterStaminaCoefficient = 0.08f;
 constexpr uint32 SpectralReaperCastInterval = 1250;
 constexpr float SpectralReaperSearchRange = 30.0f;
 
@@ -196,56 +197,6 @@ void CastTalentTrigger(Player* player, uint32 talentId, uint32 triggerId)
         player->CastSpell(player, triggerId, true);
 }
 
-class aura_ascension_reaper_dark_soul : public AuraScript
-{
-    PrepareAuraScript(aura_ascension_reaper_dark_soul);
-
-    bool Validate(SpellInfo const*) override { return ValidateSpellInfo({SPELL_DARK_SOUL_STAMINA}); }
-
-    bool Load() override
-    {
-        Player* player = GetUnitOwner() ? GetUnitOwner()->ToPlayer() : nullptr;
-        return player && player->getClass() == CLASS_REAPER && GetCasterGUID() == player->GetGUID();
-    }
-
-    void UpdateStamina()
-    {
-        Player* player = GetTarget()->ToPlayer();
-        uint32 const rating = player->GetUInt32Value(uint32(PLAYER_FIELD_COMBAT_RATING_1) + CR_ARMOR_PENETRATION);
-        if (!rating)
-            player->RemoveAurasDueToSpell(SPELL_DARK_SOUL_STAMINA, player->GetGUID());
-        else if (player->IsAlive() && player->IsInWorld())
-            player->CastCustomSpell(SPELL_DARK_SOUL_STAMINA, SPELLVALUE_BASE_POINT0,
-                int32(std::min<uint32>(rating, std::numeric_limits<int32>::max())), player, TRIGGERED_FULL_MASK);
-    }
-
-    void Apply(AuraEffect const*, AuraEffectHandleModes)
-    {
-        UpdateStamina();
-    }
-
-    void Tick(AuraEffect const*)
-    {
-        PreventDefaultAction();
-        UpdateStamina();
-    }
-
-    void Remove(AuraEffect const*, AuraEffectHandleModes)
-    {
-        GetTarget()->RemoveAurasDueToSpell(SPELL_DARK_SOUL_STAMINA, GetCasterGUID());
-    }
-
-    void Register() override
-    {
-        AfterEffectApply += AuraEffectApplyFn(aura_ascension_reaper_dark_soul::Apply,
-            EFFECT_1, SPELL_AURA_PERIODIC_TRIGGER_SPELL, AURA_EFFECT_HANDLE_REAL);
-        OnEffectPeriodic += AuraEffectPeriodicFn(aura_ascension_reaper_dark_soul::Tick,
-            EFFECT_1, SPELL_AURA_PERIODIC_TRIGGER_SPELL);
-        AfterEffectRemove += AuraEffectRemoveFn(aura_ascension_reaper_dark_soul::Remove,
-            EFFECT_1, SPELL_AURA_PERIODIC_TRIGGER_SPELL, AURA_EFFECT_HANDLE_REAL);
-    }
-};
-
 class spell_ascension_reaper_essence_invigoration_heal : public SpellScript
 {
     PrepareSpellScript(spell_ascension_reaper_essence_invigoration_heal);
@@ -256,7 +207,8 @@ class spell_ascension_reaper_essence_invigoration_heal : public SpellScript
         if (!target)
             return;
 
-        uint64 missing = target->GetMaxHealth() - std::min(target->GetHealth(), target->GetMaxHealth());
+        uint32 const maxHealth = target->GetMaxHealthWithoutBonus();
+        uint64 missing = maxHealth - std::min(target->GetHealth(), maxHealth);
         uint64 amount = missing * std::clamp(GetEffectValue(), 0, 100) / 100;
         SetEffectValue(int32(std::min<uint64>(amount, std::numeric_limits<int32>::max())));
     }
@@ -512,7 +464,11 @@ struct npc_ascension_reaper_spectral_warden : public ScriptedAI
         if (healPct <= 0.0f)
             return;
 
-        Unit::DealHeal(owner, owner, uint32(float(damage) * healPct));
+        uint32 const heal = uint32(float(damage) * healPct);
+        uint32 const previousHealth = owner->GetHealth();
+        Unit::DealHeal(owner, owner, heal);
+        uint32 const restoredHealth = owner->GetHealth() - std::min(owner->GetHealth(), previousHealth);
+        AddAscensionReaperLivingSoulArmor(owner, heal - std::min(heal, restoredHealth));
     }
 };
 
@@ -555,8 +511,9 @@ struct npc_ascension_reaper_spectral_reaper : public ScriptedAI
 
         if (_castTimer <= diff)
         {
-            me->CastSpell(victim, _murderNext ? HighestRank(owner, SPELL_MURDER, SPELL_SPECTRAL_MURDER) :
-                HighestRank(owner, SPELL_DIRGE, SPELL_SPECTRAL_DIRGE), true);
+            me->CastSpell(victim, _murderNext ?
+                HighestAscensionReaperRank(owner, SPELL_MURDER, SPELL_SPECTRAL_MURDER) :
+                HighestAscensionReaperRank(owner, SPELL_DIRGE, SPELL_SPECTRAL_DIRGE), true);
             _murderNext = !_murderNext;
             _castTimer = SpectralReaperCastInterval;
         }
@@ -583,15 +540,6 @@ private:
                 target = nearest;
         }
         return target && me->IsValidAttackTarget(target) ? target : nullptr;
-    }
-
-    static uint32 HighestRank(Player* owner, uint32 firstRank, uint32 fallback)
-    {
-        uint32 known = fallback;
-        for (SpellInfo const* rank = sSpellMgr->GetSpellInfo(firstRank); rank; rank = rank->GetNextRankSpell())
-            if (owner->HasSpell(rank->Id))
-                known = rank->Id;
-        return known;
     }
 
     void SyncOffhandDamage()
@@ -808,7 +756,7 @@ public:
 
         if (caster && caster->IsPlayer() && caster->getClass() == CLASS_REAPER && info->Id == SPELL_SOUL_SPLINTER &&
             info->SpellFamilyName == 36 && index == EFFECT_0 && info->Effects[index].IsAura(SPELL_AURA_PERIODIC_DAMAGE))
-            value += std::max(0.0f, caster->GetStat(STAT_STAMINA)) * 0.035f;
+            value += std::max(0.0f, caster->GetStat(STAT_STAMINA)) * SoulSplinterStaminaCoefficient;
 
         if (caster && caster->IsPlayer() && caster->getClass() == CLASS_REAPER && info->Id == SPELL_SOULROT_DEBUFF &&
             info->SpellFamilyName == 36 && index == EFFECT_1 && info->Effects[index].IsAura(SPELL_AURA_PERIODIC_DAMAGE))
@@ -866,6 +814,15 @@ void ApplyAscensionReaperSoulInfusionSpent(Player* player)
             player->ModifySpellCooldown(SPELL_TORMENTED_SOULS, reduction->Effects[EFFECT_0].CalcValue(player));
 }
 
+uint32 HighestAscensionReaperRank(Player const* player, uint32 firstRank, uint32 fallback)
+{
+    uint32 known = fallback;
+    for (SpellInfo const* rank = sSpellMgr->GetSpellInfo(firstRank); rank; rank = rank->GetNextRankSpell())
+        if (player->HasSpell(rank->Id))
+            known = rank->Id;
+    return known;
+}
+
 bool HasAscensionReaperSpectralReaperDagger(Unit const* unit)
 {
     Creature const* creature = unit ? unit->ToCreature() : nullptr;
@@ -880,7 +837,6 @@ void AddSC_AscensionReaperTalents()
 {
     new reaper_essence_invigoration_metadata();
     RegisterSpellScript(spell_ascension_reaper_essence_invigoration_heal);
-    RegisterSpellScript(aura_ascension_reaper_dark_soul);
     RegisterSpellScript(spell_ascension_soul_capture);
     RegisterSpellScript(aura_ascension_harvester);
     RegisterSpellScript(aura_ascension_jailers_call);

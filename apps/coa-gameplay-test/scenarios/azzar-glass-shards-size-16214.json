@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "The Glass Shards of a thrown bottle are small (#16214)",
+  "contract": [
+    "Issue #16214, quest Good Use for Glass (1650211): 'The glass shards that spawn for this quest are easily 5x",
+    "larger than they need to be.' The Glass Shards object 2300150 had size 1.",
+    "The client cache record captured on 2026-09-04 has size 0.2, a fifth of that.",
+    "Throwing the Wiltedsong Bottle (558507, spell 255764) must spawn shards with that size. This is the size the",
+    "server sends, not the picture in the client."
+  ],
+  "timeout_ms": 30000,
+  "players": [
+    { "id": "thrower", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "add_item", "label": "Carry a bottle", "actor": "thrower", "item": 558507 },
+    { "action": "assert", "label": "CONTROL: no shards yet", "actor": "thrower",
+      "metric": "nearby_gameobject_scale", "entry": 2300150, "equals": 0 },
+    { "action": "use_item", "label": "Throw the bottle", "actor": "thrower", "item": 558507, "spell": 255764 },
+    { "action": "assert", "label": "DISCRIMINATING: the shards have a fifth of their old size", "actor": "thrower",
+      "metric": "nearby_gameobject_scale", "entry": 2300150, "min": 0.19, "max": 0.21, "within_ms": 5000 }
+  ]
+}

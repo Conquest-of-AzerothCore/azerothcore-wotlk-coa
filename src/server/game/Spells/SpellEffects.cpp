@@ -2648,7 +2648,8 @@ void Spell::EffectHealPct(SpellEffIndex effIndex)
     if (!m_originalCaster)
         return;
 
-    uint32 heal = m_originalCaster->SpellHealingBonusDone(unitTarget, m_spellInfo, unitTarget->CountPctFromMaxHealth(damage), HEAL, effIndex);
+    uint32 heal = m_originalCaster->SpellHealingBonusDone(unitTarget, m_spellInfo,
+        CalculatePct(unitTarget->GetMaxHealthWithoutBonus(), damage), HEAL, effIndex);
     m_damageBeforeTakenMods -= heal;
     heal = unitTarget->SpellHealingBonusTaken(m_originalCaster, m_spellInfo, heal, HEAL);
 
@@ -4892,7 +4893,17 @@ void Spell::EffectInterruptCast(SpellEffIndex effIndex)
         }
     }
     if (interrupted)
+    {
+        for (TargetInfo& target : m_UniqueTargetInfo)
+        {
+            if (target.targetGUID != unitTarget->GetGUID())
+                continue;
+
+            target.interruptedNativeCast = true;
+            break;
+        }
         sScriptMgr->OnSpellSuccessfulInterrupt(this, unitTarget);
+    }
 }
 
 void Spell::EffectSummonObjectWild(SpellEffIndex effIndex)

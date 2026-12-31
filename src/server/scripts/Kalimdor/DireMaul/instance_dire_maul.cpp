@@ -19,6 +19,9 @@
 #include "InstanceMapScript.h"
 #include "InstanceScript.h"
 #include "dire_maul.h"
+#include <algorithm>
+
+constexpr uint32 MAX_TRIBUTE_GUARDS = 5;
 
 class instance_dire_maul : public InstanceMapScript
 {
@@ -94,7 +97,7 @@ public:
                 case GO_GORDOK_TRIBUTE:
                     {
                         uint32 fullLootMode = 0x3F;
-                        for (uint32 i = 0; i < _northWingBosses; ++i)
+                        for (uint32 i = 0; i < std::min<uint32>(_northWingBosses, MAX_TRIBUTE_GUARDS); ++i)
                             fullLootMode >>= 1;
 
                         gameobject->SetLootMode(fullLootMode);
@@ -125,7 +128,7 @@ public:
                     _northWingProgress = data;
                     break;
                 case TYPE_NORTH_WING_BOSSES:
-                    _northWingBosses |= (1 << _northWingBosses);
+                    ++_northWingBosses;
                     break;
                 case TYPE_PYLONS_STATE:
                     if (_pylonsState & data)

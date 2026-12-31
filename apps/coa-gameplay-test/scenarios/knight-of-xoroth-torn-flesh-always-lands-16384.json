@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "name": "Knight of Xoroth: Torn Flesh does not roll its own miss, dodge or parry (#16384)",
+  "contract": [
+    "Bulwark of Xoroth 300388 (Spell.dbc): 'Damage dealt by Shieldgore and Meatsaw will now apply Torn Flesh'. The",
+    "server casts Torn Flesh 800341 after a damaging hit. 800341 is a melee-class spell without an attribute that",
+    "skips avoidance, so it rolled a second miss, dodge or parry against a target that had just been hit. In live",
+    "combat logs 315 Torn Flesh applications have no SPELL_MISSED event for 800341, while the same knights'",
+    "Shieldgore and Meatsaw were dodged and missed. The Dig Rat gets QA Test 100% Dodge 10020 (aura 49, +100), so the",
+    "result does not depend on chance. CONTROL: Shieldgore 804353 is still avoided, deals no damage and leaves no",
+    "Torn Flesh. DISCRIMINATING: Torn Flesh 800341 itself lands on the same target; without the fix it is always",
+    "avoided. The talent's own trigger is covered by conformance 300388 torn_flesh."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "knight",
+      "race": 1,
+      "class": 17,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "knight",
+      "entry": 3444,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "knight",
+      "item": 629951
+    },
+    {
+      "action": "equip",
+      "label": "One-hander so a shield fits",
+      "actor": "knight",
+      "item": 629951,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "knight",
+      "item": 2362
+    },
+    {
+      "action": "equip",
+      "label": "Shieldgore requires a shield",
+      "actor": "knight",
+      "item": 2362,
+      "slot": 16
+    },
+    {
+      "action": "learn",
+      "actor": "knight",
+      "spell": 804353
+    },
+    {
+      "action": "learn",
+      "actor": "knight",
+      "spell": 800341
+    },
+    {
+      "action": "set_aura",
+      "label": "The target dodges every attack that can be dodged",
+      "actor": "knight",
+      "target": "dummy",
+      "spell": 10020,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the dodge aura is active",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 10020,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "knight",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Shieldgore into full avoidance",
+      "actor": "knight",
+      "spell": 804353,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Shieldgore was cast",
+      "actor": "knight",
+      "metric": "spell_cast_count",
+      "spell": 804353,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Shieldgore itself is still avoided",
+      "actor": "knight",
+      "metric": "spell_damage_count",
+      "spell": 804353,
+      "target": "dummy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: an avoided Shieldgore leaves no Torn Flesh",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 800341,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Torn Flesh into full avoidance",
+      "actor": "knight",
+      "spell": 800341,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Torn Flesh is accepted",
+      "actor": "knight",
+      "metric": "cast_failure",
+      "spell": 800341,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Torn Flesh lands without its own avoidance roll",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 800341,
+      "caster": "knight",
+      "equals": 1,
+      "within_ms": 1500
+    }
+  ]
+}

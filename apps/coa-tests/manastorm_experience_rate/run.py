@@ -163,6 +163,12 @@ def main():
     manager = (MODULE / 'src/ManastormMgr.cpp').read_text(encoding='utf-8')
     datastore = (MODULE / 'src/ManastormDataStore.cpp').read_text(encoding='utf-8')
     experience = (MODULE / 'src/ManastormExperience.cpp').read_text(encoding='utf-8')
+    player = (ROOT / 'src/server/game/Entities/Player/Player.cpp').read_text(encoding='utf-8')
+    header = (ROOT / 'src/server/game/Entities/Player/Player.h').read_text(encoding='utf-8')
+    xp_sources = '\n'.join(method(header, f'enum {name}') + ';' for name in ('PlayerXPSource', 'XPSourceMask'))
+    player_methods = '\n'.join(method(player, signature) for signature in (
+        'bool Player::GetsRecruitAFriendXPBonus(', 'float Player::GetXPBonusAuraMultiplier(',
+        'float Player::GetRecruitAFriendXPMultiplier('))
     helpers = '\n'.join([method(manager, 'double GetEndlessExperienceMultiplier('),
                          method(manager, 'double ResolveExternalKillXPMultiplier('),
                          method(manager, 'uint32 ScaleUnsignedValue('),
@@ -187,6 +193,8 @@ def main():
             shutil.copyfile(MODULE / 'src' / name, out / name)
         harness = out / 'harness.cpp'
         harness.write_text((HERE / 'harness.cpp').read_text(encoding='utf-8')
+                           .replace('// ACTUAL_XP_SOURCES', xp_sources)
+                           .replace('// ACTUAL_PLAYER_METHODS', player_methods)
                            .replace('// ACTUAL_HELPERS', helpers).replace('// ACTUAL_METHODS', methods),
                            encoding='utf-8')
         sources = [str(harness), str(out / 'ManastormRun.cpp'), str(out / 'ManastormModuleConfig.cpp')]

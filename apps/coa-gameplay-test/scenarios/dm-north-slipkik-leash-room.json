@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "name": "Guard Slip'kik is leashed to his room on Heroic",
+  "contract": [
+    "Guard Slip'kik (14323) had a 100-yard circle as leash. On Heroic and Mythic it now follows the outline of his room:",
+    "he keeps fighting in the far corner, about 112 yards from his spawn, and resets in the corridor to the west, about 70 yards from it."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 429,
+      "x": 550.38,
+      "y": 533.725,
+      "z": -25.3,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Dire Maul on Heroic",
+      "actor": "p",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 20000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 14323,
+      "as": "slipkik",
+      "distance": 2,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "actor": "slipkik",
+      "target": "p"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Slip'kik fights",
+      "actor": "slipkik",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "p stands in the far corner of the room, about 112 yards from the spawn",
+      "actor": "p",
+      "map": 429,
+      "x": 468.0,
+      "y": 610.0,
+      "z": -25.4,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Slip'kik follows more than 102 yards from the spawn point",
+      "actor": "slipkik",
+      "metric": "point_distance_2d",
+      "x": 550.38,
+      "y": 533.725,
+      "min": 102,
+      "within_ms": 40000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Slip'kik still fights there",
+      "actor": "slipkik",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Slip'kik has not been sent back",
+      "actor": "slipkik",
+      "metric": "point_distance_2d",
+      "x": 550.38,
+      "y": 533.725,
+      "min": 102
+    },
+    {
+      "action": "teleport",
+      "label": "p leaves the room into the west corridor",
+      "actor": "p",
+      "map": 429,
+      "x": 480.0,
+      "y": 543.0,
+      "z": -25.3,
+      "ignore_access": true,
+      "keep_combat": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Slip'kik resets to the spawn point outside the leash",
+      "actor": "slipkik",
+      "metric": "point_distance_2d",
+      "x": 550.38,
+      "y": 533.725,
+      "max": 6,
+      "within_ms": 40000
+    },
+    {
+      "action": "assert",
+      "label": "Slip'kik is out of combat",
+      "actor": "slipkik",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 2000
+    }
+  ]
+}

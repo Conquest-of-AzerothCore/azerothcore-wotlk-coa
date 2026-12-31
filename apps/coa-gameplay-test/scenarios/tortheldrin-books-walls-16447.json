@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "name": "Prince Tortheldrin's books open on the player's side of a wall (#16447)",
+  "contract": "#16447: Mythic Prince Tortheldrin (11486) opens his three books 5 yards behind players. Next to a wall they fell back to 2.5 yards without a second check, so a book could open inside the wall, where nobody could interrupt it. The player stands with the back to a wall of the Athenaeum; all three books must open in sight of the middle of the room. Needs CoA.Mythic.ExtraAbilities.Enable = 1 (environment AC_CO_A_MYTHIC_EXTRA_ABILITIES_ENABLE=1).",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "hero",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 429,
+      "x": -38.08,
+      "y": 800.0,
+      "z": -29.45,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the dungeon is Mythic",
+      "actor": "hero",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "set_phase",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "hero",
+      "entry": 11496,
+      "as": "immolthar",
+      "radius": 40
+    },
+    {
+      "action": "select",
+      "actor": "hero",
+      "target": "immolthar"
+    },
+    {
+      "action": "command",
+      "actor": "hero",
+      "command": ".die"
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 429,
+      "x": 141.1,
+      "y": 619.5,
+      "z": -48.5,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "hero",
+      "entry": 11486,
+      "as": "prince",
+      "radius": 40
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Prince Tortheldrin turns hostile after Immol'thar's death",
+      "actor": "prince",
+      "metric": "faction",
+      "equals": 14,
+      "within_ms": 15000
+    },
+    {
+      "action": "creature_attack",
+      "actor": "prince",
+      "target": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Prince Tortheldrin is in combat",
+      "actor": "prince",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 429,
+      "x": 147.61,
+      "y": 635.21,
+      "z": -48.5,
+      "o": 4.3197,
+      "keep_combat": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a wall stands less than 5 yards behind the player",
+      "actor": "hero",
+      "metric": "point_line_of_sight",
+      "x": 149.52,
+      "y": 639.83,
+      "z": -46.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Book of Silence opens",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 9980042,
+      "min": 1,
+      "within_ms": 25000
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "hero",
+      "entry": 9980042,
+      "as": "silence",
+      "radius": 10
+    },
+    {
+      "action": "assert",
+      "label": "The Book of Silence is in sight of the middle of the room",
+      "actor": "silence",
+      "metric": "point_line_of_sight",
+      "x": 141.1,
+      "y": 619.5,
+      "z": -46.5,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Book of Flames opens",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 9980041,
+      "min": 1,
+      "within_ms": 25000
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "hero",
+      "entry": 9980041,
+      "as": "flames",
+      "radius": 10
+    },
+    {
+      "action": "assert",
+      "label": "The Book of Flames is in sight of the middle of the room",
+      "actor": "flames",
+      "metric": "point_line_of_sight",
+      "x": 141.1,
+      "y": 619.5,
+      "z": -46.5,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Book of Decay opens",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 9980043,
+      "min": 1,
+      "within_ms": 25000
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "hero",
+      "entry": 9980043,
+      "as": "decay",
+      "radius": 10
+    },
+    {
+      "action": "assert",
+      "label": "The Book of Decay is in sight of the middle of the room",
+      "actor": "decay",
+      "metric": "point_line_of_sight",
+      "x": 141.1,
+      "y": 619.5,
+      "z": -46.5,
+      "equals": 1
+    }
+  ]
+}

@@ -3,6 +3,7 @@
  */
 
 #include "CoAOtherSideDamage.h"
+#include "CoAShareDamage.h"
 #include "CellImpl.h"
 #include "Containers.h"
 #include "GridNotifiers.h"
@@ -2046,52 +2047,6 @@ private:
     bool _molten = false;
 };
 
-std::unordered_map<uint32, uint32> const QuestBangs =
-{
-    { 49526, 28737 },
-    { 49529, 28738 },
-    { 49530, 28740 },
-    { 49531, 28741 },
-};
-
-struct npc_coa_brc_quest_bang : public ScriptedAI
-{
-    explicit npc_coa_brc_quest_bang(Creature* creature) : ScriptedAI(creature) { }
-
-    void AttackStart(Unit* ) override { }
-
-    void Reset() override
-    {
-        scheduler.CancelAll();
-        scheduler.Schedule(1s, [this](TaskContext context)
-        {
-            OfferQuest();
-            context.Repeat();
-        });
-    }
-
-    void UpdateAI(uint32 diff) override
-    {
-        scheduler.Update(diff);
-    }
-
-private:
-    void OfferQuest()
-    {
-        auto itr = QuestBangs.find(me->GetEntry());
-        Quest const* quest = itr != QuestBangs.end() ? sObjectMgr->GetQuestTemplate(itr->second) : nullptr;
-        if (!quest)
-            return;
-        for (Player* player : PlayersNear(me, 25.0f))
-        {
-            if (!player->CanTakeQuest(quest, false) || !player->CanAddQuest(quest, false))
-                continue;
-            player->AddQuestAndCheckCompletion(quest, nullptr);
-            player->PlayerTalkClass->SendQuestGiverQuestDetails(quest, player->GetGUID(), true);
-        }
-    }
-};
-
 enum class Aim : uint8
 {
     Victim,
@@ -2295,8 +2250,17 @@ private:
         for (Player* player : PlayersNear(me, 200.0f))
             if (player->GetExactDist2d(pos.GetPositionX(), pos.GetPositionY()) <= FireZoneRadius &&
                 std::fabs(player->GetPositionZ() - pos.GetPositionZ()) < 6.0f)
-                DealDamage(
-                    me, player, SPELL_LOBBED_FIREBALL, player->GetMaxHealth() * pct / 100, SPELL_SCHOOL_MASK_FIRE);
+            {
+                bool const mythic = me->GetMap()->GetDifficulty() == DUNGEON_DIFFICULTY_EPIC;
+                if (mythic && DungeonSpellDamage::BossSpellHealthScaling())
+                    CoADamage::Share(me, player, SPELL_LOBBED_FIREBALL, float(pct), SPELL_SCHOOL_MASK_FIRE);
+                else if (mythic)
+                    CoADamage::Fixed(me, player, SPELL_LOBBED_FIREBALL, player->GetMaxHealth() * pct / 100,
+                        SPELL_SCHOOL_MASK_FIRE, CoADamage::FixedDamage::NoTakenBonus);
+                else
+                    DealDamage(
+                        me, player, SPELL_LOBBED_FIREBALL, player->GetMaxHealth() * pct / 100, SPELL_SCHOOL_MASK_FIRE);
+            }
     }
 
     static void ShowZone(Creature* marker, uint32 spellId)
@@ -2374,6 +2338,13 @@ class spell_coa_brc_damage : public SpellScript
         {
             Aura const* armor = caster->GetAura(SPELL_SUPERHEATED_ARMOR);
             float const value = HeatWavePerStack * ((armor ? armor->GetStackAmount() : 1) + HeatWaveBaseStacks);
+            if (caster->GetMap()->GetDifficulty() == DUNGEON_DIFFICULTY_EPIC
+                && DungeonSpellDamage::BossSpellHealthScaling())
+            {
+                SetHitDamage(0);
+                CoADamage::Share(caster, target, id, std::max(5.0f, CoADamage::BaselineShare(value) - 5.0f));
+                return;
+            }
             float const heat = caster->GetMap()->GetDifficulty() == REGULAR_DIFFICULTY
                 ? CoAOtherSide::Unscaled(caster, target, value, GetSpellInfo()) : value;
             SetHitDamage(std::max(1, int32(heat * frand(0.95f, 1.05f))));
@@ -2515,7 +2486,6 @@ void AddSC_CoABlackrockCaverns()
     RegisterCreatureAI(boss_coa_brc_obsidius);
     RegisterCreatureAI(npc_coa_brc_shadow_of_obsidius);
     RegisterCreatureAI(npc_coa_brc_trash);
-    RegisterCreatureAI(npc_coa_brc_quest_bang);
     RegisterSpellAndAuraScriptPair(spell_coa_brc_damage, spell_coa_brc_damage_aura);
     RegisterSpellScript(spell_coa_brc_superheated);
     RegisterCreatureAI(npc_coa_brc_quicksilver);

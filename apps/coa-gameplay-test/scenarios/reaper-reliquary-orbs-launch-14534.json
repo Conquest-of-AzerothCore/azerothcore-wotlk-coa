@@ -1,21 +1,14 @@
 {
   "schema": 1,
-  "name": "Reaper Reliquary of the Lost: left, right, then head orb launch with their projectiles",
+  "name": "Reaper Reliquary of the Lost: without melee hits the orbs launch by themselves within 6 sec",
   "contract": [
-    "#14534 and #11637: Reliquary of the Lost 500631 'transforms' stored Reaped Souls into Soul Bolts that",
-    "'launch forward over 5 seconds'; the reports saw orbs that stay still and do nothing. The PR author's review",
-    "of original Ascension footage on 2026-12-08: the first bolt leaves after 1-2 sec, from the orb above the left",
-    "shoulder, then the right shoulder, then above the head, each with a visible projectile. In game on this",
-    "branch the PR author saw orb 500621 above the left shoulder, 500622 above the right (their client offsets",
-    "are -1 and +1 yd) and 500623 above the head. Each orb pairs with the Visual Only bolt of its number (500635,",
-    "500636, 500637), which carries the projectile and names Soul Bolt 500627 as its missile trigger; that trigger",
-    "is cleared so they stay visual. Damage stays on Attack Reaper Skull Bolt 500618-500620 (cone, missile",
-    "500627). Launch times 1.5, 3.25 and 5 sec are the PR author's call inside the footage's 1-2 sec start and the",
-    "tooltip's 5 sec. Expected with 3 souls: no bolt in the first second; left orb 500621 and 500635 at 1.5 sec,",
-    "right orb 500622 and 500636 at 3.25, head orb 500623 and 500637 at 5; exactly three Soul Bolt hits.",
-    "Each launch is checked against the game time of the cast, not against its own assertion: an orb is polled",
-    "every 10 ms and a step can add one 25 ms world update, so each window is the launch time -100/+150 ms; a",
-    "1 sec spacing (2.5 sec for the second orb) or an immediate first launch falls outside them."
+    "#14534 and #11637: Reliquary of the Lost 500631 'transforms' stored Reaped Souls into Soul Bolts that 'launch",
+    "forward over 5 seconds'; the reports saw orbs that stay still and do nothing. Owner design of 2026-12-28: melee",
+    "abilities launch the bolts, and a bolt none of them launched leaves by itself, 0.5 sec apart, the last one at 6",
+    "sec. This Reaper never attacks. Order from the PR author's footage review of 2026-12-08: left orb 500621, right",
+    "500622, head 500623, each with the Visual Only bolt of its number (500635, 500636, 500637), whose missile",
+    "trigger is cleared so it stays visual. Expected with 3 souls: launches at 5.0, 5.5 and 6.0 sec and exactly three",
+    "Soul Bolt hits. Each launch is checked against the game time of the cast, not against its own assertion."
   ],
   "players": [
     {
@@ -100,12 +93,12 @@
     },
     {
       "action": "wait",
-      "label": "Stay under the first launch at 1.5 sec",
-      "ms": 900
+      "label": "Stay under the first launch at 5 sec",
+      "ms": 4400
     },
     {
       "action": "assert",
-      "label": "REGRESSION no bolt leaves in the first second: the right orb is still up",
+      "label": "REGRESSION no bolt leaves without a hit before 5 sec: the right orb is still up",
       "actor": "reaper",
       "metric": "aura",
       "spell": 500622,
@@ -113,7 +106,7 @@
     },
     {
       "action": "assert",
-      "label": "REGRESSION no bolt leaves in the first second: the left orb is still up",
+      "label": "REGRESSION no bolt leaves without a hit before 5 sec: the left orb is still up",
       "actor": "reaper",
       "metric": "aura",
       "spell": 500621,
@@ -129,7 +122,7 @@
     },
     {
       "action": "assert",
-      "label": "REGRESSION the left orb leaves first, at 1.5 sec",
+      "label": "REGRESSION the left orb leaves first, at 5 sec",
       "actor": "reaper",
       "metric": "aura",
       "spell": 500621,
@@ -137,13 +130,19 @@
       "within_ms": 1500
     },
     {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "game_time_ms",
+      "save_as": "left_ms"
+    },
+    {
       "action": "assert",
-      "label": "REGRESSION the left orb left 1.5 sec after the cast (1400 to 1650 ms)",
+      "label": "REGRESSION the left orb left 5 sec after the cast (4900 to 5150 ms)",
       "actor": "reaper",
       "metric": "game_time_ms",
       "relative_to": "cast_ms",
-      "min": 1400,
-      "max": 1650
+      "min": 4900,
+      "max": 5150
     },
     {
       "action": "assert",
@@ -171,7 +170,7 @@
     },
     {
       "action": "assert",
-      "label": "REGRESSION the right orb leaves second, at 3.25 sec",
+      "label": "REGRESSION the right orb leaves second, at 5.5 sec",
       "actor": "reaper",
       "metric": "aura",
       "spell": 500622,
@@ -180,12 +179,27 @@
     },
     {
       "action": "assert",
-      "label": "REGRESSION the right orb left 3.25 sec after the cast (3150 to 3400 ms)",
+      "label": "About 0.5 sec after the previous bolt",
+      "actor": "reaper",
+      "metric": "game_time_ms",
+      "relative_to": "left_ms",
+      "min": 490,
+      "max": 650
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "game_time_ms",
+      "save_as": "right_ms"
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION the right orb left 5.5 sec after the cast (5400 to 5650 ms)",
       "actor": "reaper",
       "metric": "game_time_ms",
       "relative_to": "cast_ms",
-      "min": 3150,
-      "max": 3400
+      "min": 5400,
+      "max": 5650
     },
     {
       "action": "assert",
@@ -213,7 +227,7 @@
     },
     {
       "action": "assert",
-      "label": "REGRESSION the head orb leaves last, at 5 sec",
+      "label": "REGRESSION the head orb leaves last, at 6 sec",
       "actor": "reaper",
       "metric": "aura",
       "spell": 500623,
@@ -222,12 +236,27 @@
     },
     {
       "action": "assert",
-      "label": "REGRESSION the head orb left 5 sec after the cast (4900 to 5150 ms)",
+      "label": "About 0.5 sec after the previous bolt",
+      "actor": "reaper",
+      "metric": "game_time_ms",
+      "relative_to": "right_ms",
+      "min": 490,
+      "max": 650
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "game_time_ms",
+      "save_as": "head_ms"
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION the head orb left 6 sec after the cast (5900 to 6150 ms)",
       "actor": "reaper",
       "metric": "game_time_ms",
       "relative_to": "cast_ms",
-      "min": 4900,
-      "max": 5150
+      "min": 5900,
+      "max": 6150
     },
     {
       "action": "assert",

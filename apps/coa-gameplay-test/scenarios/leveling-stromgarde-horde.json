@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "name": "The Horde garrison view",
+  "contract": "No Alliance campaign quests for a Horde visitor. Galen and the crypt guards remain attackable.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -2284.42,
+    "y": -2503.06,
+    "z": 78.507,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 54
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 105000,
+      "value": 105000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Healthy before entering the garrison",
+      "metric": "health",
+      "equals": 105000,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255108 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255108
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255084 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255084
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255085 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255085
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255086 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255086
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255087 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255087
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255088 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255088
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255089 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255089
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255090 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255090
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255091 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255091
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255092 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255092
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255093 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255093
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255094 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255094
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255095 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255095
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255096 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 255096
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Horde crossing excludes 1843400",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 1843400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Horde crossing excludes 255388",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 255388
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Horde crossing excludes 255411",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 255411
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Horde crossing excludes 255412",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 255412
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1528.2,
+      "y": -1887.99,
+      "z": 70.304,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Horde visitor survives the throne room",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Horde throne view for 2607",
+      "metric": "nearby_creature_at_client",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 2607
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Horde throne view for 255393",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 255393
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Horde throne view for 255415",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 255415
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Horde throne view for 255414",
+      "metric": "nearby_creature_at_client",
+      "equals": 0,
+      "within_ms": 2500,
+      "entry": 255414
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Galen remains an enemy",
+      "metric": "nearby_creature_can_attack",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 2607
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1565.38,
+      "y": -1909.63,
+      "z": 47.338,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Caretaker 2780 is still attackable",
+      "metric": "nearby_creature_can_attack",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 2780
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Caretaker 2781 is still attackable",
+      "metric": "nearby_creature_can_attack",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 2781
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Caretaker 2782 is still attackable",
+      "metric": "nearby_creature_can_attack",
+      "equals": 1,
+      "within_ms": 2500,
+      "entry": 2782
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Horde visitor survives the crypt",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 2500
+    }
+  ]
+}

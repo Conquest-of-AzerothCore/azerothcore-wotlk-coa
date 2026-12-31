@@ -3007,6 +3007,7 @@ void AddCoaCustomWorldBossScripts()
     new go_setis_exit_coa("go_setis_leave_coa");
     for (auto const& [mapId, checkpoint] : WorldBossCheckpoints)
         CoAAddWorldBossCheckpoint(mapId, checkpoint);
+    CoAAddWorldBossShrine(SETIS_MAP, 1, SetisShrine);
     new custom_script<boss_snowgrave_coa>("boss_snowgrave_coa");
     void AddCoaSnowgraveInstanceScripts();
     AddCoaSnowgraveInstanceScripts();

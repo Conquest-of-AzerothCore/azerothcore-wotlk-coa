@@ -1,0 +1,362 @@
+{
+  "schema": 1,
+  "name": "Tormented Souls: eight souls absorb eight hits",
+  "contract": [
+    "Owner rule of 2026-12-28: Tormentor 92147 and Soulfused Constitution 561100 make 3 Reaped Souls create 8",
+    "Tormented Souls 500481, and each soul covers one hit with the same 10% less damage. The souls are the charges of",
+    "500481, because an aura's amount grows with its stacks (8 stacks took 80%). Fourteen strikes of 41394 within the",
+    "20 sec leave room for misses: exactly 8 must heal through 500482, and then the buff ends."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "striker",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500483
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 92147
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 561100
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500363,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 803393,
+      "stacks": 1,
+      "target": "striker"
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500483,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "Eight Tormented Souls are up",
+      "actor": "reaper",
+      "metric": "aura_charges",
+      "spell": 500481,
+      "equals": 8
+    },
+    {
+      "action": "assert",
+      "label": "Eight souls reduce a hit by 10%, not 80%",
+      "actor": "reaper",
+      "metric": "aura_amount",
+      "spell": 500481,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "assert",
+      "label": "The reduction stays 10% as souls are used",
+      "actor": "reaper",
+      "metric": "aura_amount",
+      "spell": 500481,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 50000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "reaper",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Every one of the eight souls healed a hit",
+      "actor": "reaper",
+      "metric": "spell_heal_count",
+      "spell": 500482,
+      "equals": 8
+    },
+    {
+      "action": "assert",
+      "label": "The buff ends with the eighth soul",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500481,
+      "equals": 0
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "name": "Reaper Backswing: auto attacks generate Runic Power",
+  "contract": [
+    "Owner design of 2026-12-30 for Backswing 706790: every auto attack that hits generates 1 Runic Power with a one-handed",
+    "weapon, main hand or off hand, and 3 with a two-handed weapon (Runic Power is stored times 10). Heavy Spear 15811 is a",
+    "two-handed polearm, Worn Dagger 2092 is one-handed. The 5 extra Runic Power of Reap (7 to 13 before it) stay."
+  ],
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 500000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 674
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 1180
+    },
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "attack_until_swings",
+      "actor": "reaper",
+      "target": "dummy",
+      "swings": 2,
+      "timeout_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Runic Power from auto attacks without Backswing",
+      "actor": "reaper",
+      "metric": "power",
+      "power": 6,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 706790
+    },
+    {
+      "action": "assert",
+      "label": "Backswing is active",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 706790,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "attack_until_swings",
+      "actor": "reaper",
+      "target": "dummy",
+      "swings": 3,
+      "timeout_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "Three two-handed hits give 9 Runic Power",
+      "actor": "reaper",
+      "metric": "power",
+      "power": 6,
+      "equals": 90,
+      "within_ms": 500
+    },
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 2092,
+      "count": 2
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 2092,
+      "slot": 15
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "attack_until_swings",
+      "actor": "reaper",
+      "target": "dummy",
+      "swings": 3,
+      "timeout_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "Three one-handed hits give 3 Runic Power",
+      "actor": "reaper",
+      "metric": "power",
+      "power": 6,
+      "equals": 30,
+      "within_ms": 500
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 2092,
+      "slot": 16
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "melee_damage_count",
+      "save_as": "main",
+      "hand": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "melee_damage_count",
+      "save_as": "off",
+      "hand": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "attack_until_swings",
+      "actor": "reaper",
+      "target": "dummy",
+      "hand": 1,
+      "swings": 3,
+      "timeout_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the off hand hit three times",
+      "actor": "reaper",
+      "metric": "melee_damage_count",
+      "hand": 1,
+      "relative_to": "off",
+      "equals": 3
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "melee_damage_count",
+      "save_as": "mainhits",
+      "hand": 0,
+      "relative_to": "main"
+    },
+    {
+      "action": "assert",
+      "label": "Off-hand hits give Runic Power too",
+      "actor": "reaper",
+      "metric": "power",
+      "power": 6,
+      "min": 50,
+      "max": 70,
+      "within_ms": 500
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 573303
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573303,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Reap keeps its own Runic Power with the talent",
+      "actor": "reaper",
+      "metric": "power",
+      "power": 6,
+      "min": 120,
+      "max": 180,
+      "within_ms": 1000
+    }
+  ]
+}

@@ -22,6 +22,8 @@
 #include <optional>
 #include <vector>
 
+class DamageInfo;
+
 enum UnitHook
 {
     UNITHOOK_ON_HEAL,
@@ -61,6 +63,9 @@ enum UnitHook
     UNITHOOK_DEAL_DAMAGE,
     UNITHOOK_ON_AURA_STACK_AMOUNT_CHANGE,
     UNITHOOK_CAN_UNFLAGGED_AREA_SPELL_HIT_PLAYER,
+    UNITHOOK_MODIFY_SPELL_BLOCK_CHANCE,
+    UNITHOOK_ON_HEAL_RESOLVED,
+    UNITHOOK_MODIFY_RESOLVED_SPELL_DAMAGE,
     UNITHOOK_END
 };
 
@@ -84,6 +89,10 @@ public:
 
     // Runs once for direct and periodic healing, before absorbs and overhealing.
     virtual void OnBeforeHealAbsorb(HealInfo& /*healInfo*/) { }
+
+    // Runs once for direct and periodic healing, after absorbs and with the effective heal known.
+    // The effective heal is what OnHeal reports; restoredHealth is the health the target actually regained.
+    virtual void OnHealResolved(HealInfo const& /*healInfo*/, uint32 /*restoredHealth*/) { }
 
     // Runs after spell-specific calculations and before applying aura stacks.
     virtual void OnAfterAuraEffectCalculateAmount(AuraEffect const* /*effect*/, Unit* /*caster*/,
@@ -109,9 +118,15 @@ public:
     // Called with a melee swing's damage range before the roll
     virtual void ModifyMeleeDamageRange(Unit* /*target*/, Unit* /*attacker*/, float& /*minDamage*/, float& /*maxDamage*/) { }
 
+    // Called with the victim's chance in percent to block a physical spell before the roll
+    virtual void ModifySpellBlockChance(Unit const* /*attacker*/, Unit const* /*victim*/,
+        SpellInfo const* /*spellInfo*/, float& /*blockChance*/) { }
+
     // Called with the run speed modifiers before slows are applied
     virtual void OnUnitUpdateRunSpeed(Unit* /*unit*/, int32& /*mainSpeedMod*/, float& /*stackBonus*/,
         float& /*nonStackBonus*/) { }
+
+    virtual void ModifyResolvedSpellDamage(DamageInfo& /*damage*/) { }
 
     // Called when Spell Damage is being Dealt
     virtual void ModifySpellDamageTaken(Unit* /*target*/, Unit* /*attacker*/, int32& /*damage*/, SpellInfo const* /*spellInfo*/) { }

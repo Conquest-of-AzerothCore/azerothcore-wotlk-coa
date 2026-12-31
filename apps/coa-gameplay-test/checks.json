@@ -865,6 +865,13 @@
         "tinker-defibrillate-explicit-target-cap"
       ],
       "args": []
+    },
+    {
+      "script": "check_azzar_wonka_rainbow_flag.py",
+      "scenarios": [
+        "azzar-wonka-rainbow-flag-random-color-16843"
+      ],
+      "args": []
     }
   ]
 }

@@ -222,7 +222,14 @@
   ],
   "disabled_foreign_effects": [],
   "foreign_aura_grants": [],
-  "effect_overrides": [],
+  "effect_overrides": [
+    {
+      "spell": 570338,
+      "effect": 0,
+      "base_points": 44,
+      "citation": "z_rev_20261230_02_reaper_soul_render.sql replaces the Spell.dbc record (Spirit Render, spell penetration) with Soul Render: Effect[0] aura 163 MOD_CRIT_DAMAGE_BONUS, BasePoints 24 (+25%) without points per level, owner design of 2026-12-30; the tool adds the -0.5 points per level of the Spell.dbc record for 40 levels, so 44 reads as 24"
+    }
+  ],
   "item_armor_subclass_effects": [],
   "unmodelled_effects": [
     {
@@ -895,7 +902,7 @@
     },
     {
       "spell": 801335,
-      "name": "Hungering Scythe (Deathwind lasts 14 sec)",
+      "name": "Hungering Scythe (Deathwind lasts 16 sec)",
       "kind": "metric_delta",
       "variant": "deathwind_duration",
       "label_suffix": "deathwind_duration",
@@ -909,12 +916,12 @@
       },
       "before_expected": 0,
       "expected": 1,
-      "wait_ms": 13600,
+      "wait_ms": 15600,
       "expire_ms": 500,
       "game_time": {
         "after": [
-          13300,
-          14000
+          15300,
+          16000
         ]
       },
       "cast_power": 300,
@@ -926,11 +933,11 @@
           "caster"
         ]
       ],
-      "observe_source": "801335 Effect[0] aura 107 SPELLMOD_DURATION, EffectBasePoints[0] 3999 + 1 = +4000 ms ($/1000;s1 = 4), EffectSpellClassMask[1] 0x20000000, which Deathwind 502994 (rank 59, the highest at or below level 60; SpellFamilyFlags[1] 536870912; DurationIndex 1 = 10000 ms; 300 Runic Power) carries. Deathwind's persistent area aura is read on the dummy inside the cloud: gone 13600 ms after the cast without the talent (10000 ms), present with it (14000 ms, G-19 band 700 ms) and gone at the expiry read about 14300 ms. 823764 on the caster removes the dummy's resistance. This entry is the learned contrast at the held read; its _ends twin (talent known in both phases, uncast before phase) brackets the end."
+      "observe_source": "801335 Effect[0] aura 107 SPELLMOD_DURATION, EffectBasePoints[0] 3999 + 1 = +4000 ms ($/1000;s1 = 4), EffectSpellClassMask[1] 0x20000000, which Deathwind 502994 (rank 59, the highest at or below level 60; SpellFamilyFlags[1] 536870912; AscensionReaperDeathwind.cpp sets DurationIndex 29 = 12000 ms; 300 Runic Power) carries. Deathwind's persistent area aura is read on the dummy inside the cloud: gone 15600 ms after the cast without the talent (12000 ms), present with it (16000 ms, G-19 band 700 ms) and gone at the expiry read about 16300 ms. 823764 on the caster removes the dummy's resistance. This entry is the learned contrast at the held read; its _ends twin (talent known in both phases, uncast before phase) brackets the end."
     },
     {
       "spell": 801335,
-      "name": "Hungering Scythe (Deathwind lasts 14 sec), end bracket",
+      "name": "Hungering Scythe (Deathwind lasts 16 sec), end bracket",
       "kind": "metric_delta",
       "variant": "deathwind_duration_ends",
       "label_suffix": "deathwind_duration_ends",
@@ -945,17 +952,17 @@
       "before_expected": 0,
       "expected": 1,
       "after_expiry_expected": 0,
-      "wait_ms": 13600,
+      "wait_ms": 15600,
       "expiry_wait_ms": 700,
       "expire_ms": 500,
       "game_time": {
         "after": [
-          13300,
-          14000
+          15300,
+          16000
         ],
         "expired": [
-          14000,
-          14700
+          16000,
+          16700
         ]
       },
       "cast_power": 300,
@@ -967,7 +974,7 @@
           "caster"
         ]
       ],
-      "observe_source": "End bracket with the talent known from the start: the uncast before phase reads 0, the after phase reads the aura present at the held read and gone at the expiry read, in the game-time windows. 801335 Effect[0] aura 107 SPELLMOD_DURATION, EffectBasePoints[0] 3999 + 1 = +4000 ms ($/1000;s1 = 4), EffectSpellClassMask[1] 0x20000000, which Deathwind 502994 (rank 59, the highest at or below level 60; SpellFamilyFlags[1] 536870912; DurationIndex 1 = 10000 ms; 300 Runic Power) carries. Deathwind's persistent area aura is read on the dummy inside the cloud: gone 13600 ms after the cast without the talent (10000 ms), present with it (14000 ms, G-19 band 700 ms) and gone at the expiry read about 14300 ms. 823764 on the caster removes the dummy's resistance.",
+      "observe_source": "End bracket with the talent known from the start: the uncast before phase reads 0, the after phase reads the aura present at the held read and gone at the expiry read, in the game-time windows. 801335 Effect[0] aura 107 SPELLMOD_DURATION, EffectBasePoints[0] 3999 + 1 = +4000 ms ($/1000;s1 = 4), EffectSpellClassMask[1] 0x20000000, which Deathwind 502994 (rank 59, the highest at or below level 60; SpellFamilyFlags[1] 536870912; AscensionReaperDeathwind.cpp sets DurationIndex 29 = 12000 ms; 300 Runic Power) carries. Deathwind's persistent area aura is read on the dummy inside the cloud: gone 15600 ms after the cast without the talent (12000 ms), present with it (16000 ms, G-19 band 700 ms) and gone at the expiry read about 16300 ms. 823764 on the caster removes the dummy's resistance.",
       "gate_timing": "start",
       "trigger_only_after": true
     },
@@ -2812,7 +2819,7 @@
       "expected": 15,
       "tolerance": 0,
       "wait_ms": 1500,
-      "expire_ms": 11000,
+      "expire_ms": 13000,
       "observe_source": "801335 Effect[1] aura 107 SPELLMOD_EFFECT3 (MiscValue 23), BasePoints 14 + 1 = +15 on mask word 1 0x20000000 = Deathwind 502994, whose Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER (BasePoints -1, no die: 0) masks Crow's Harvest (EffectSpellClassMask[6] 0x00200000). One Deathwind at the dummy: the Effect[2] amount on the dummy reads 0 without the talent and 15 with it. The hit-ratio design was dropped: casting Deathwind before every trial overlapped several clouds, and Crow's Harvest read +50.7% / +50.4% (prove-06), about 1.15^3: each overlapping cloud's aura stacks (observation in progress.md)."
     },
     {
@@ -2825,7 +2832,7 @@
       "expected": 1.15,
       "observe_spell": 504537,
       "cast_power": 1000,
-      "cast_wait_ms": 13000,
+      "cast_wait_ms": 15000,
       "weapon_set": "Harvest",
       "fixture": {
         "attack_power": 20000
@@ -2889,9 +2896,9 @@
       },
       "critical": false,
       "void_on_cast_failure": true,
-      "expected_source": "801335 Effect[1] aura 107 SPELLMOD_EFFECT3 (MiscValue 23), BasePoints 14 + 1 = +15 ($s2) on Deathwind 502994 (mask word 1 0x20000000), whose Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER (BasePoints -1 + 1 = 0) masks Crow's Harvest (EffectSpellClassMask[6] 0x00200000 = 504537 SpellFamilyFlags[0]); the deathwind_amount entry reads 0 and 15 on the dummy. Both arms cast one real Deathwind at the dummy (1000 Runic Power before it) before each Crow's Harvest 504537, then wait 13000 ms after the Crow's Harvest, so each Deathwind (10000 ms, 14000 ms with the talent's +4000) has ended before the next trial's cast: one cloud per hit. The prove-06 design cast Deathwind before every trial without that wait and read +50.7%: overlapping clouds each add their aura (about 1.15^3). Control without 801335 (amount 0), treatment with it: ratio 1.15. Fragment 805077, Reaped Soul 500363 and Spectral Affinity 504034 reset before every trial; attack power fixture +20000; non-critical hits only.",
-      "trials": 16,
-      "parts": 2
+      "expected_source": "801335 Effect[1] aura 107 SPELLMOD_EFFECT3 (MiscValue 23), BasePoints 14 + 1 = +15 ($s2) on Deathwind 502994 (mask word 1 0x20000000), whose Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER (BasePoints -1 + 1 = 0) masks Crow's Harvest (EffectSpellClassMask[6] 0x00200000 = 504537 SpellFamilyFlags[0]); the deathwind_amount entry reads 0 and 15 on the dummy. Both arms cast one real Deathwind at the dummy (1000 Runic Power before it) before each Crow's Harvest 504537, then wait 15000 ms after the Crow's Harvest, so each Deathwind (12000 ms, 16000 ms with the talent's +4000) has ended before the next trial's cast: one cloud per hit. The prove-06 design cast Deathwind before every trial without that wait and read +50.7%: overlapping clouds each add their aura (about 1.15^3). Control without 801335 (amount 0), treatment with it: ratio 1.15. Fragment 805077, Reaped Soul 500363 and Spectral Affinity 504034 reset before every trial; attack power fixture +20000; non-critical hits only.",
+      "trials": 14,
+      "parts": 3
     },
     {
       "spell": 524735,
@@ -6299,7 +6306,7 @@
       "before_expected": 0,
       "expected": 3,
       "tolerance": 0,
-      "wait_ms": 7000,
+      "wait_ms": 7500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "phase_auras": [
@@ -6310,7 +6317,7 @@
           "caster"
         ]
       ],
-      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620, the first 1500 ms after the cast and then 1750 ms apart (FIRST_BOLT_MS, BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+      "observe_source": "spell_reaper_reliquary_of_the_lost::StoreBolts (AscensionReaperReliquary.cpp): each Reaped Soul stores one orb 500621-500623; unused orbs expire 6000 ms minus 500 ms per later orb after the cast (5000, 5500 and 6000 ms with three) and reaper_reliquary_expiry then launches Soul Bolt 500627 at enemies in the 60-degree, 15 yd cone. No melee ability is used here."
     },
     {
       "spell": 500631,
@@ -6330,7 +6337,7 @@
       "before_expected": 0,
       "expected": 1,
       "tolerance": 0,
-      "wait_ms": 7000,
+      "wait_ms": 7500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "phase_auras": [
@@ -6341,7 +6348,7 @@
           "caster"
         ]
       ],
-      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620, the first 1500 ms after the cast and then 1750 ms apart (FIRST_BOLT_MS, BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+      "observe_source": "spell_reaper_reliquary_of_the_lost::StoreBolts (AscensionReaperReliquary.cpp): each Reaped Soul stores one orb 500621-500623; unused orbs expire 6000 ms minus 500 ms per later orb after the cast (5000, 5500 and 6000 ms with three) and reaper_reliquary_expiry then launches Soul Bolt 500627 at enemies in the 60-degree, 15 yd cone. No melee ability is used here."
     },
     {
       "spell": 500631,
@@ -6361,7 +6368,7 @@
       "before_expected": 0,
       "expected": 2,
       "tolerance": 0,
-      "wait_ms": 7000,
+      "wait_ms": 7500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "phase_auras": [
@@ -6372,7 +6379,7 @@
           "caster"
         ]
       ],
-      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620, the first 1500 ms after the cast and then 1750 ms apart (FIRST_BOLT_MS, BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+      "observe_source": "spell_reaper_reliquary_of_the_lost::StoreBolts (AscensionReaperReliquary.cpp): each Reaped Soul stores one orb 500621-500623; unused orbs expire 6000 ms minus 500 ms per later orb after the cast (5000, 5500 and 6000 ms with three) and reaper_reliquary_expiry then launches Soul Bolt 500627 at enemies in the 60-degree, 15 yd cone. No melee ability is used here."
     },
     {
       "spell": 803998,
@@ -7623,7 +7630,7 @@
       "expected": 1.15,
       "observe_spell": 502994,
       "cast_power": 1000,
-      "cast_wait_ms": 10500,
+      "cast_wait_ms": 12500,
       "dummy_distance": 10,
       "control": {
         "auras": [
@@ -7645,12 +7652,13 @@
         ]
       },
       "critical": false,
-      "trials": 20,
+      "trials": 18,
       "void_on_cast_failure": true,
-      "expected_source": "Spectre's Call 705386 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 22 SPELLMOD_DOT, EffectBasePoints[0] 14 + 1 = +15% ($s1 is Effect[0]), EffectSpellClassMask word 1 536872960 holds Deathwind (SpellFamilyFlags[1] 536870912). Deathwind Rank 7 502994 (SpellLevel 59, the level-60 rank) is a persistent area (Effect[0] 27, aura 53 PERIODIC_LEECH every 2000 ms, DurationIndex 1 = 10000 ms, 300 Runic Power). Each trial casts it at the dummy (10 yd) and waits 10500 ms, so its five ticks land and no cloud of one trial ticks in the next. Non-critical ticks without the talent (control) and with it: expected mean ratio 1.15 (band 5% of the value). beeg spellpen 823764 on the caster in both arms. Reference search 2026-11-30: coa-history 705386: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. Attack power is held at 20000 by the harness fixture in both arms (prove-02: at the reference 394 AP the die and roll spread left Murder and Deathwind at insufficient_trials), so the AP term dominates the roll; the percent modifier scales the whole hit, so the ratio is unchanged.",
+      "expected_source": "Spectre's Call 705386 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 22 SPELLMOD_DOT, EffectBasePoints[0] 14 + 1 = +15% ($s1 is Effect[0]), EffectSpellClassMask word 1 536872960 holds Deathwind (SpellFamilyFlags[1] 536870912). Deathwind Rank 7 502994 (SpellLevel 59, the level-60 rank) is a persistent area (Effect[0] 27, aura 53 PERIODIC_LEECH every 2000 ms, AscensionReaperDeathwind.cpp sets DurationIndex 29 = 12000 ms, 300 Runic Power). Each trial casts it at the dummy (10 yd) and waits 12500 ms, so its six ticks land and no cloud of one trial ticks in the next. Non-critical ticks without the talent (control) and with it: expected mean ratio 1.15 (band 5% of the value). beeg spellpen 823764 on the caster in both arms. Reference search 2026-11-30: coa-history 705386: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. Attack power is held at 20000 by the harness fixture in both arms (prove-02: at the reference 394 AP the die and roll spread left Murder and Deathwind at insufficient_trials), so the AP term dominates the roll; the percent modifier scales the whole hit, so the ratio is unchanged.",
       "fixture": {
         "attack_power": 20000
-      }
+      },
+      "parts": 2
     },
     {
       "spell": 707802,
@@ -7662,7 +7670,7 @@
       "expected": 1.3,
       "observe_spell": 502994,
       "cast_power": 1000,
-      "cast_wait_ms": 10500,
+      "cast_wait_ms": 12500,
       "dummy_distance": 10,
       "control": {
         "auras": [
@@ -7684,12 +7692,13 @@
         ]
       },
       "critical": false,
-      "trials": 20,
+      "trials": 18,
       "void_on_cast_failure": true,
-      "expected_source": "Spectre's Call 707802 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 22 SPELLMOD_DOT, EffectBasePoints[0] 29 + 1 = +30% ($s1 is Effect[0]), EffectSpellClassMask word 1 536872960 holds Deathwind (SpellFamilyFlags[1] 536870912). Deathwind Rank 7 502994 (SpellLevel 59, the level-60 rank) is a persistent area (Effect[0] 27, aura 53 PERIODIC_LEECH every 2000 ms, DurationIndex 1 = 10000 ms, 300 Runic Power). Each trial casts it at the dummy (10 yd) and waits 10500 ms, so its five ticks land and no cloud of one trial ticks in the next. Non-critical ticks without the talent (control) and with it: expected mean ratio 1.3 (band 5% of the value). beeg spellpen 823764 on the caster in both arms. Reference search 2026-11-30: coa-history 707802: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. Attack power is held at 20000 by the harness fixture in both arms (prove-02: at the reference 394 AP the die and roll spread left Murder and Deathwind at insufficient_trials), so the AP term dominates the roll; the percent modifier scales the whole hit, so the ratio is unchanged.",
+      "expected_source": "Spectre's Call 707802 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 22 SPELLMOD_DOT, EffectBasePoints[0] 29 + 1 = +30% ($s1 is Effect[0]), EffectSpellClassMask word 1 536872960 holds Deathwind (SpellFamilyFlags[1] 536870912). Deathwind Rank 7 502994 (SpellLevel 59, the level-60 rank) is a persistent area (Effect[0] 27, aura 53 PERIODIC_LEECH every 2000 ms, AscensionReaperDeathwind.cpp sets DurationIndex 29 = 12000 ms, 300 Runic Power). Each trial casts it at the dummy (10 yd) and waits 12500 ms, so its six ticks land and no cloud of one trial ticks in the next. Non-critical ticks without the talent (control) and with it: expected mean ratio 1.3 (band 5% of the value). beeg spellpen 823764 on the caster in both arms. Reference search 2026-11-30: coa-history 707802: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. Attack power is held at 20000 by the harness fixture in both arms (prove-02: at the reference 394 AP the die and roll spread left Murder and Deathwind at insufficient_trials), so the AP term dominates the roll; the percent modifier scales the whole hit, so the ratio is unchanged.",
       "fixture": {
         "attack_power": 20000
-      }
+      },
+      "parts": 2
     },
     {
       "spell": 803998,
@@ -9041,59 +9050,6 @@
       "force_crit": "melee",
       "void_on_cast_failure": true,
       "expected_source": "Spirit Chaser 560434 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE (MiscValue 7) BasePoints 9 + 1 = +10, Effect[1] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS (MiscValue 15) BasePoints 14 + 1 = +15 (the tooltip says $s1 = 10 for both: owner question Q-r2-1, M-r2-10), class masks word 1 = 1 = Reap 573303 SpellFamilyFlags[1]. Reap 573303 DmgClass 2 (melee), physical. M-r1-16 a: probe Reap, not the periodic Deathchaser. Reference search 2026-11-30: coa-history 560434: see progress; nothing found beyond the tooltip and the DBC. Forced melee crits of Reap without and with the talent. A melee-class spell crit is D x (1 + (1 + c/100) x (1 + m/100)): bonus +100%, then the caster's crit damage auras c, then SPELLMOD_CRIT_DAMAGE_BONUS m on the bonus part only (Unit.cpp:1815-1839). With c = 0: m = 15 (DBC) gives 2.15 / 2.00 = 1.075; m = 10 (tooltip) gives 1.050, outside the 2-point band around +7.5 (5.5 to 9.5). Attack power fixture 20000 so the weapon die is small against the hit. This entry records which value the server applies (feeds Q-r2-1). Owner ruling Q-r2-1 dbc_wins (2026-11-30): the crit damage part is the DBC 15%; prove-09 read 1.0739 / 1.0751 ok (m = 15); the tooltip's 10% for this part is a text-align case."
-    },
-    {
-      "spell": 570338,
-      "name": "Spirit Render (spell penetration 40, level 60)",
-      "kind": "metric_delta",
-      "variant": "spell_pen",
-      "label_suffix": "spell_pen",
-      "quote": "Increases your spell penetration by ${-($m1+$ppl1)}, scaling with your level.",
-      "trigger_spell": 561083,
-      "gate_spell": 570338,
-      "target": "caster",
-      "measure_actor": "dummy",
-      "metric": "resistance",
-      "fields": {
-        "school": 5
-      },
-      "before_expected": 150,
-      "expected": 150,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "phase_auras": [
-        [
-          976,
-          1,
-          "dummy",
-          "dummy"
-        ]
-      ],
-      "phase_aura_amounts": [
-        [
-          976,
-          0,
-          150
-        ]
-      ],
-      "evidence_metric": "spell_resist_chance",
-      "shifted_control": {
-        "aura": [
-          976,
-          0
-        ],
-        "amount": 150,
-        "shift": 40,
-        "shift_spell": [
-          570338,
-          0
-        ],
-        "school": 5,
-        "tolerance_share": 0.05,
-        "discrimination_share": 0.5,
-        "source": "the shift is -(570338 Effect[0]) at the caster level, 40 at level 60 (M-r2-9); equality within 5% of the control span separates a penetration 10% off (36 or 44), and at least half the span below the control excludes no penetration and 20 (a base-only reading)"
-      },
-      "observe_source": "Spirit Render 570338 Effect[0] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE, MiscValue 126 (all magic schools), EffectBasePoints -21, EffectRealPointsPerLevel -0.5, BaseLevel 20 (server DBC): -21 + (60 - 20) x -0.5 + 1 = -40 at level 60, penetration 40 (mentor M-r2-9: the tooltip's own $m1 'scaling with your level', not O-37). Unit::GetEffectiveResistChance adds the caster's MOD_TARGET_RESISTANCE total to the victim's resistance before the floor at 0 (Unit.cpp:2672-2683). Fixture: Shadow Protection 976 set on the dummy at 150 Shadow resistance (above 40, so the floor is not reached). Shape of Felsworn Unphased 803645 spell_pen (ADR 1281, shifted control on spell_resist_chance); the trigger is a Ghost Form 561083 self cast in each phase (no effect on the read). Reference search 2026-11-30: coa-history Spirit Render: see progress; nothing found beyond the tooltip and the DBC."
     },
     {
       "spell": 520371,
@@ -12885,34 +12841,35 @@
     },
     {
       "spell": 680337,
-      "name": "Bolstered Form (armor +30%)",
+      "name": "Bolstered Form (damage taken -25%)",
       "kind": "metric_delta",
-      "variant": "armor",
-      "label_suffix": "armor",
-      "quote": "increasing your Armor and your parry chance by $s3%.",
+      "variant": "damage_taken",
+      "label_suffix": "damage_taken",
+      "quote": "reducing all damage taken by 25%",
       "trigger_spell": 60235,
       "setup_casts": [
         680337
       ],
       "setup_only_after": true,
       "target": "caster",
-      "metric": "armor",
-      "fields": {},
-      "before_expected": 274,
-      "expected": 356,
-      "expected_gain": 82,
+      "metric": "melee_damage_taken",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 1000,
+      "expected": 750,
       "tolerance": 1,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "680337 Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT, MiscValue 1 (armor), BasePoints 29 + 1 = 30 (the tooltip prints $s3, Effect[2]'s 30, for both). HandleModResistancePercent sets the armor TOTAL_PCT multiplier (SpellAuraEffects.cpp:4367-4386) and Player::UpdateArmor multiplies the total by it (StatSystem.cpp:405-407): the reference character's armor, 274 in the control arm of prove-01 (character state, both runs), becomes int32(274 x 1.3f) = 356. Own-cast contrast: Bolstered Form known in both phases, cast only in the after phase (setup_only_after), Greatness 60235 the timed self-cast."
+      "observe_source": "AscensionReaperSpellContracts.cpp sets 680337 Effect[0] to aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, all schools, -25 (BolsteredFormDamageTakenPercent): a 1000-point melee hit reads 750. Owner design of 2026-12-28."
     },
     {
       "spell": 680337,
-      "name": "Bolstered Form (parry chance +30%)",
+      "name": "Bolstered Form (parry chance +25%)",
       "kind": "metric_delta",
       "variant": "parry",
       "label_suffix": "parry",
-      "quote": "increasing your Armor and your parry chance by $s3%.",
+      "quote": "and increasing your parry chance by 25%.",
       "trigger_spell": 60235,
       "setup_casts": [
         680337
@@ -12922,12 +12879,12 @@
       "metric": "parry_chance",
       "fields": {},
       "before_expected": 5,
-      "expected": 35,
-      "expected_gain": 30,
+      "expected": 30,
+      "expected_gain": 25,
       "tolerance": 0.05,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "680337 Effect[2] aura 47 SPELL_AURA_MOD_PARRY_PERCENT, BasePoints 29 + 1 = 30 ($s3). Player::UpdateParryPercentage adds the aura total to the nondiminishing part (StatSystem.cpp:944). Own-cast contrast: Bolstered Form known in both phases, cast only in the after phase (setup_only_after), Greatness 60235 the timed self-cast."
+      "observe_source": "AscensionReaperSpellContracts.cpp sets 680337 Effect[2] aura 47 SPELL_AURA_MOD_PARRY_PERCENT to 25 (BolsteredFormParryPercent). Own-cast contrast: Bolstered Form known in both phases, cast only in the after phase: 5 to 30. Owner design of 2026-12-28."
     },
     {
       "spell": 706793,
@@ -13105,7 +13062,7 @@
       ],
       "after_wait_ms": 2000,
       "margin_ms": 25,
-      "observe_source": "704356 Effect[0] aura 42 PROC_TRIGGER_SPELL 582751 (ProcChance 100); the Reaper talent-proc table fires it on a Dreadwake hit (AscensionReaperTalentProcs.h:34 lists 503286-503289, 503324, 503531, 803992). 582751 Effect[0] 165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, MiscValue 500483, BasePoints -1001 + 1 = -1000 ms ($/1000;582751s1 = 1 sec). Tormented Souls 500483 (RecoveryTime 20000) is primed, Dreadwake 503531 (level-60 rank) hits the one dummy 2000 ms later, and Tormented Souls is attempted at the reduced cooldown: refused without the talent, accepted with it, refused 25 ms before the cut ends."
+      "observe_source": "704356 Effect[0] aura 42 PROC_TRIGGER_SPELL 582751 (ProcChance 100); the Reaper talent-proc table fires it on a Dreadwake hit (AscensionReaperTalentProcs.h lists 503286-503289, 503324, 503531, 803992; its Reap ranks stack buff 707135 instead). 582751 Effect[0] 165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, MiscValue 500483, BasePoints -1001 + 1 = -1000 ms ($/1000;582751s1 = 1 sec). Tormented Souls 500483 (RecoveryTime 20000) is primed, Dreadwake 503531 (level-60 rank) hits the one dummy 2000 ms later, and Tormented Souls is attempted at the reduced cooldown: refused without the talent, accepted with it, refused 25 ms before the cut ends."
     },
     {
       "spell": 706792,
@@ -14552,11 +14509,11 @@
     },
     {
       "spell": 500631,
-      "name": "Reliquary of the Lost (2 Soul Bolt hits 5000 ms after the cast)",
+      "name": "Reliquary of the Lost (no Soul Bolt 4500 ms after the cast without a melee ability)",
       "kind": "metric_delta",
-      "variant": "bolts_by_5s",
-      "label_suffix": "bolts_by_5s",
-      "quote": "Soul Bolts launch forward over 5 seconds,",
+      "variant": "bolts_held",
+      "label_suffix": "bolts_held",
+      "quote": "Unused Soul Bolts launch on their own before the time ends.",
       "trigger_spell": 500631,
       "cast_in_before": false,
       "target": "dummy",
@@ -14566,9 +14523,9 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 2,
+      "expected": 0,
       "tolerance": 0,
-      "wait_ms": 5000,
+      "wait_ms": 4500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "phase_auras": [
@@ -14579,15 +14536,15 @@
           "caster"
         ]
       ],
-      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 one after another, the first 1500 ms after the cast and then 1750 ms apart (FIRST_BOLT_MS, BOLT_INTERVAL_MS), each a TRIGGER_MISSILE of Soul Bolt 500627 on the enemies of a cone; the visual bolts follow the remembered Reaped Soul stacks. Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after. Bolts launch 1500, 3250 and 5000 ms after the cast (FIRST_BOLT_MS, #15250), plus missile travel: 2 hits by 5000 ms, 3 by 7000 ms, so the launches span about 5 seconds."
+      "observe_source": "spell_reaper_reliquary_of_the_lost::StoreBolts (AscensionReaperReliquary.cpp): each Reaped Soul stores one orb 500621-500623; unused orbs expire 6000 ms minus 500 ms per later orb after the cast (5000, 5500 and 6000 ms with three) and reaper_reliquary_expiry then launches Soul Bolt 500627 at enemies in the 60-degree, 15 yd cone. No melee ability is used here."
     },
     {
       "spell": 500631,
-      "name": "Reliquary of the Lost (3 Soul Bolt hits 7000 ms after the cast)",
+      "name": "Reliquary of the Lost (3 unused Soul Bolts hit by 7500 ms)",
       "kind": "metric_delta",
-      "variant": "bolts_by_7s",
-      "label_suffix": "bolts_by_7s",
-      "quote": "Soul Bolts launch forward over 5 seconds,",
+      "variant": "bolts_unused",
+      "label_suffix": "bolts_unused",
+      "quote": "Unused Soul Bolts launch on their own before the time ends.",
       "trigger_spell": 500631,
       "cast_in_before": false,
       "target": "dummy",
@@ -14599,7 +14556,7 @@
       "before_expected": 0,
       "expected": 3,
       "tolerance": 0,
-      "wait_ms": 7000,
+      "wait_ms": 7500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "phase_auras": [
@@ -14610,7 +14567,7 @@
           "caster"
         ]
       ],
-      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 one after another, the first 1500 ms after the cast and then 1750 ms apart (FIRST_BOLT_MS, BOLT_INTERVAL_MS), each a TRIGGER_MISSILE of Soul Bolt 500627 on the enemies of a cone; the visual bolts follow the remembered Reaped Soul stacks. Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+      "observe_source": "spell_reaper_reliquary_of_the_lost::StoreBolts (AscensionReaperReliquary.cpp): each Reaped Soul stores one orb 500621-500623; unused orbs expire 6000 ms minus 500 ms per later orb after the cast (5000, 5500 and 6000 ms with three) and reaper_reliquary_expiry then launches Soul Bolt 500627 at enemies in the 60-degree, 15 yd cone. No melee ability is used here."
     },
     {
       "spell": 801337,
@@ -14683,7 +14640,7 @@
       "kind": "metric_delta",
       "variant": "stamina",
       "label_suffix": "stamina",
-      "quote": "Increases your Stamina equal to your Armor penetration rating.",
+      "quote": "Increases your Stamina equal to your Armor penetration rating, excluding the bonus from Spectre Strength.",
       "trigger_spell": 60235,
       "gate_spell": 706784,
       "learn": [
@@ -15229,10 +15186,10 @@
       "expected": 1000,
       "expected_ratio": 2.0,
       "tolerance": 0.1,
-      "wait_ms": 10500,
+      "wait_ms": 12500,
       "expire_ms": 1500,
       "void_on_cast_failure": true,
-      "observe_source": "805181 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 27 (SPELLMOD_VALUE_MULTIPLIER) +100 (BasePoints 99 + 1), class mask word 1 bit 29 = Deathwind's SpellFamilyFlags[1] 536870912. Deathwind 502994 (rank 7, level 59) Effect[0] persistent area aura 53 PERIODIC_LEECH every 2000 ms for 10000 ms, EffectValueMultiplier 0.25 ('healing you for ${$e1*100}% of the damage dealt' = 25%); the leech heal is the tick's damage times CalcValueMultiplier, which the modifier doubles (50%). Deathwind cast at the dummy in both phases, healing read from the start of each phase (phase_since), 823764 removes the dummy's resistance: Eater of Souls learned between the phases doubles the healing, ratio 2.0 within 0.1. Spell power 20000 (fixture) makes the 75-90 base roll a small part of each tick (prove-14 without it: 180 -> 355 and 185 -> 335, the roll alone spread the ratio from 1.81 to 1.97); 1.0 and 3.0 lie far outside.",
+      "observe_source": "805181 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 27 (SPELLMOD_VALUE_MULTIPLIER) +100 (BasePoints 99 + 1), class mask word 1 bit 29 = Deathwind's SpellFamilyFlags[1] 536870912. Deathwind 502994 (rank 7, level 59) Effect[0] persistent area aura 53 PERIODIC_LEECH every 2000 ms for 12000 ms, EffectValueMultiplier 0.25 ('healing you for ${$e1*100}% of the damage dealt' = 25%); the leech heal is the tick's damage times CalcValueMultiplier, which the modifier doubles (50%). Deathwind cast at the dummy in both phases, healing read from the start of each phase (phase_since), 823764 removes the dummy's resistance: Eater of Souls learned between the phases doubles the healing, ratio 2.0 within 0.1. Spell power 20000 (fixture) makes the 75-90 base roll a small part of each tick (prove-14 without it: 180 -> 355 and 185 -> 335, the roll alone spread the ratio from 1.81 to 1.97); 1.0 and 3.0 lie far outside.",
       "player_spell_power": 20000
     },
     {
@@ -15564,7 +15521,7 @@
       "expected_gain": 10,
       "tolerance": 0.05,
       "wait_ms": 1600,
-      "expire_ms": 10500,
+      "expire_ms": 12500,
       "observe_source": "Deathwind 502994 Effect[1] persistent area aura 23 PERIODIC_TRIGGER_SPELL 582526 every 1000 ms on allies in the area (TARGET_UNIT_DEST_AREA_ALLY); 582526 TargetAuraSpell 705404 (only a unit with Spirit Realm takes it), Effect[1] aura 47 MOD_PARRY_PERCENT BasePoints 9 + 1 = 10 ($582526s1). Deathwind cast at the caster's own position in both phases: parry reads 5 (reference) without the talent and 15 with it, 1600 ms after the cast."
     },
     {
@@ -15586,7 +15543,7 @@
       "expected": 1100,
       "tolerance": 0.5,
       "wait_ms": 1600,
-      "expire_ms": 10500,
+      "expire_ms": 12500,
       "observe_source": "582526 Effect[0] aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints 9 + 1 = 10 (Unit.cpp:11069). Deathwind at the caster's position: SpellHealingBonusTaken of a 1000 Greater Heal 2050 reads 1000 without the talent and 1100 with it."
     },
     {
@@ -15687,11 +15644,11 @@
     },
     {
       "spell": 524939,
-      "name": "Jailer's Will (Soul Strike bonus amount = 30% of Strength)",
+      "name": "Jailer's Will (Soul Strike bonus amount = 40% of Strength)",
       "kind": "metric_delta",
       "variant": "str_amount",
       "label_suffix": "str_amount",
-      "quote": "Soul Strike now deals ${$STR*0.3} increased damage, scaling with Strength.",
+      "quote": "Soul Strike now deals increased damage equal to 40% of your Strength.",
       "trigger_spell": 60235,
       "gate_spell": 524939,
       "target": "caster",
@@ -15701,19 +15658,19 @@
         "effect": 0
       },
       "before_expected": 0,
-      "expected": 25,
+      "expected": 33,
       "tolerance": 0,
       "wait_ms": 2500,
       "expire_ms": 500,
-      "observe_source": "524939 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 578264 every 2000 ms; 578264 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2) on Soul Strike 500646 (mask word 1 0x800), amount set by aura_ascension_reaper_jailers_will_helper::Calculate (AscensionReaperTalentProcs.cpp:105-109) to int(Strength x 0.3). Reference Strength 84 (reaper.json 'stat 0'): ${$STR*0.3} = 25.2 -> 25. Without the talent 578264 is absent (0), with it learned between the phases 25, read 2500 ms after the timed self-cast."
+      "observe_source": "524939 Effect[0] aura 23 triggers 578264 every 2000 ms; 578264 Effect[0] SPELLMOD_EFFECT2 on Soul Strike with int(Strength x 0.4) (aura_ascension_reaper_jailers_will_helper::Calculate), owner design of 2026-12-31. Reference Strength 84: 33.6 -> 33. Without the talent 578264 is absent (0)."
     },
     {
       "spell": 524939,
-      "name": "Jailer's Will (Soul Strike Shadow part 157 -> 182)",
+      "name": "Jailer's Will (Soul Strike Shadow part 157 -> 190)",
       "kind": "metric_delta",
       "variant": "soul_strike_value",
       "label_suffix": "soul_strike_value",
-      "quote": "Soul Strike now deals ${$STR*0.3} increased damage, scaling with Strength.",
+      "quote": "Soul Strike now deals increased damage equal to 40% of your Strength.",
       "trigger_spell": 60235,
       "gate_spell": 524939,
       "target": "caster",
@@ -15723,20 +15680,20 @@
         "effect": 1
       },
       "before_expected": 157,
-      "expected": 182,
+      "expected": 190,
       "tolerance": 0,
       "wait_ms": 2500,
       "expire_ms": 500,
-      "observe_source": "Soul Strike 500646 Effect[1] 121 NORMALIZED_WEAPON_DMG BasePoints 156 + 1 = 157 ($s2, 'plus $s2 as Shadow damage'); 578264's SPELLMOD_EFFECT2 adds int(84 x 0.3) = 25: the caster's effect value of Soul Strike effect 1 reads 157 without the talent and 182 with it."
+      "observe_source": "Soul Strike 500646 Effect[1] 157 ($s2); 578264 adds int(84 x 0.4) = 33 (owner design of 2026-12-31): 157 without the talent and 190 with it."
     },
     {
       "spell": 524939,
       "kind": "hit_ratio",
-      "name": "Jailer's Will (Soul Strike damage +0.3 x Strength)",
+      "name": "Jailer's Will (Soul Strike damage +0.4 x Strength)",
       "variant": "soul_strike_damage",
       "label_suffix": "soul_strike_damage",
-      "quote": "Soul Strike now deals ${$STR*0.3} increased damage, scaling with Strength.",
-      "expected": 1.08453,
+      "quote": "Soul Strike now deals increased damage equal to 40% of your Strength.",
+      "expected": 1.10502,
       "observe_spell": 500646,
       "cast_power": 1000,
       "control": {
@@ -15764,10 +15721,10 @@
         [
           578264,
           0,
-          25
+          33
         ]
       ],
-      "expected_source": "Design 2 for claim 96 (mentor M-r13-3; design 1 = the str_amount and soul_strike_value readbacks). 524939 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 578264 every 2000 ms; 578264 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_EFFECT2 on Soul Strike 500646 with the amount int(Strength x 0.3) (aura_ascension_reaper_jailers_will_helper::Calculate, AscensionReaperTalentProcs.cpp:105-109): ${$STR*0.3} at the reference Strength 84 = 25.2 -> 25, computed before the run. Soul Strike 500646: Effect[0] 31 WEAPON_PERCENT_DAMAGE 75% then Effect[1] 121 NORMALIZED_WEAPON_DMG 157 Shadow; Spell::EffectWeaponDmg applies the percent to the weapon roll first and adds the fixed bonus after it (SpellEffects.cpp, effects in index order; Shadow school, so no weapon_total_pct), so the talent adds 25 per hit before the melee damage multipliers, none at the reference character. Control mean (corrected, mentor M-r14-2): both arms carry beeg spellpen 823764, so the hit is unresisted; the class hit model of 500646 at the reference stats and Harvest set with the resistance mitigation removed (hits.rank_hit with 500646 in unresisted_rank_hits, computed by the tool, P/flow/rowE/unresisted_b.py) gives 295.75 per non-critical hit (sigma 6.92; the resisted model 260.62 is the hit_mean label's dummy without 823764). Expected per-hit ratio (295.75 + 25) / 295.75 = 1.08453 (+8.453%); the G-19 band is the 2-point floor, +6.453% to +10.453%: a talent adding nothing (+0%), 0.2 x Strength (16, +5.41%) or 0.4 x Strength (33, +11.16%) alerts. Non-critical hits of 500646 at the dummy without the talent (control) and with 524939 learned (treatment); two warmup Soul Strikes per arm (3200 ms) let the first 578264 tick land before the start reading, and treatment_amounts reads 578264 effect 0 = 25 before every treatment cast. beeg spellpen 823764 on the caster in both arms removes partial resists. Reference search 2026-11-30: coa-history Jailer's Will 0 events in 186 logs; Soul Strike 500646 14 SPELL_DAMAGE in 5 logs (285 to 2868, gear and talents unknown, no Strength figure): evidence of live hits, not of the +0.3 x Strength term; nothing found beyond the tooltip, the DBC and the code. Sizing kept from design 2: 13 parts of 154 trials (trial limit 164), 2002 per arm; the unresisted sigma 6.92 per hit (2.34% of 295.75) gives a 99% half-width of about 2.6 x 2.34 x sqrt(2 / 2002) = 0.19 points, well inside the 1-point power limit.",
+      "expected_source": "Jailer's Will adds int(84 x 0.4) = 33 per hit after the weapon percentage (owner design of 2026-12-31). Control mean per non-critical unresisted hit: weapon roll mean 185.0 x 0.85 + 157 = 314.22 (class hit model, unresisted) (it was 185.0 x 0.75 + 157 = 295.75 before the change to 85%). Expected ratio (314.22 + 33) / 314.22 = 1.10502. Two warmup Soul Strikes per arm let the first 578264 tick land; treatment_amounts reads 33.",
       "warmup": [
         500646,
         500646
@@ -15823,30 +15780,30 @@
     },
     {
       "spell": 704193,
-      "name": "Decimation (6th Reap: Reap becomes Decimate)",
+      "name": "Decimation (6th Soul Strike: Soul Strike becomes Decimate)",
       "kind": "metric_delta",
-      "variant": "sixth_reap",
-      "label_suffix": "sixth_reap",
-      "quote": "Every 6th cast of Reap transforms your next Reap into Decimate for 15 sec.",
-      "trigger_spell": 573303,
+      "variant": "sixth_soul_strike",
+      "label_suffix": "sixth_soul_strike",
+      "quote": "Every 6th cast of Soul Strike transforms your next Soul Strike into Decimate for 15 sec.",
+      "trigger_spell": 500646,
       "gate_spell": 704193,
       "target": "dummy",
       "metric": "temporary_spell_replacement",
       "fields": {
-        "spell": 573303
+        "spell": 500646
       },
-      "before_expected": 573303,
+      "before_expected": 500646,
       "expected": 500523,
       "tolerance": 0,
       "wait_ms": 1000,
       "expire_ms": 16000,
       "void_on_cast_failure": true,
       "setup_casts": [
-        573303,
-        573303,
-        573303,
-        573303,
-        573303
+        500646,
+        500646,
+        500646,
+        500646,
+        500646
       ],
       "setup_wait_ms": 1600,
       "phase_auras": [
@@ -15857,33 +15814,34 @@
           "caster"
         ]
       ],
-      "observe_source": "704193 Effect[0] aura 42 PROC_TRIGGER_SPELL 573289 on a Reap cast (AscensionReaperTalentProcs.h:33 limits it to the Reap ranks, 573303 among them); 573289 StackAmount 6, DurationIndex 8 = 15000 ms. aura_ascension_reaper_decimation_counter::Apply (AscensionReaperRedshade.cpp) at 6 stacks teaches Decimate 500523 and sets it as the temporary replacement of every known Reap rank; Remove clears it. Five setup Reaps 1600 ms apart and the timed sixth: Reap 573303's replacement reads 573303 (no replacement: Player::GetTemporarySpellReplacement returns the spell itself, prove-20) without the talent and 500523 with it."
+      "observe_source": "704193 Effect[0] aura 42 PROC_TRIGGER_SPELL 573289 on a Soul Strike cast (AscensionReaperTalentProcs.h limits it to the Soul Strike ranks, 500646 among them); 573289 StackAmount 6, DurationIndex 8 = 15000 ms. aura_ascension_reaper_decimation_counter::Apply (AscensionReaperRedshade.cpp) replaces the known Soul Strike ranks with Decimate 500523 at 6 stacks. Owner design of 2026-12-27.",
+      "cast_power": 1000
     },
     {
       "spell": 704193,
-      "name": "Decimation (5th Reap: no Decimate yet)",
+      "name": "Decimation (5th Soul Strike: no Decimate yet)",
       "kind": "metric_delta",
-      "variant": "fifth_reap_control",
-      "label_suffix": "fifth_reap_control",
-      "quote": "Every 6th cast of Reap transforms your next Reap into Decimate for 15 sec.",
-      "trigger_spell": 573303,
+      "variant": "fifth_soul_strike_control",
+      "label_suffix": "fifth_soul_strike_control",
+      "quote": "Every 6th cast of Soul Strike transforms your next Soul Strike into Decimate for 15 sec.",
+      "trigger_spell": 500646,
       "gate_spell": 704193,
       "target": "dummy",
       "metric": "temporary_spell_replacement",
       "fields": {
-        "spell": 573303
+        "spell": 500646
       },
-      "before_expected": 573303,
-      "expected": 573303,
+      "before_expected": 500646,
+      "expected": 500646,
       "tolerance": 0,
       "wait_ms": 1000,
       "expire_ms": 16000,
       "void_on_cast_failure": true,
       "setup_casts": [
-        573303,
-        573303,
-        573303,
-        573303
+        500646,
+        500646,
+        500646,
+        500646
       ],
       "setup_wait_ms": 1600,
       "phase_auras": [
@@ -15894,16 +15852,17 @@
           "caster"
         ]
       ],
-      "observe_source": "704193 Effect[0] aura 42 PROC_TRIGGER_SPELL 573289 on a Reap cast (AscensionReaperTalentProcs.h:33 limits it to the Reap ranks, 573303 among them); 573289 StackAmount 6, DurationIndex 8 = 15000 ms. aura_ascension_reaper_decimation_counter::Apply (AscensionReaperRedshade.cpp) at 6 stacks teaches Decimate 500523 and sets it as the temporary replacement of every known Reap rank; Remove clears it. Control: four setup Reaps and the timed fifth leave the replacement at 573303 (none) with the talent."
+      "observe_source": "704193 Effect[0] aura 42 PROC_TRIGGER_SPELL 573289 on a Soul Strike cast (AscensionReaperTalentProcs.h limits it to the Soul Strike ranks, 500646 among them); 573289 StackAmount 6, DurationIndex 8 = 15000 ms. aura_ascension_reaper_decimation_counter::Apply (AscensionReaperRedshade.cpp) replaces the known Soul Strike ranks with Decimate 500523 at 6 stacks. Owner design of 2026-12-27.",
+      "cast_power": 1000
     },
     {
       "spell": 704193,
-      "name": "Decimation (counter 6 stacks after 6 Reaps)",
+      "name": "Decimation (counter 6 stacks after 6 Soul Strikes)",
       "kind": "metric_delta",
       "variant": "counter_stacks",
       "label_suffix": "counter_stacks",
-      "quote": "Every 6th cast of Reap transforms your next Reap into Decimate for 15 sec.",
-      "trigger_spell": 573303,
+      "quote": "Every 6th cast of Soul Strike transforms your next Soul Strike into Decimate for 15 sec.",
+      "trigger_spell": 500646,
       "gate_spell": 704193,
       "target": "dummy",
       "metric": "aura_stacks",
@@ -15917,11 +15876,11 @@
       "expire_ms": 16000,
       "void_on_cast_failure": true,
       "setup_casts": [
-        573303,
-        573303,
-        573303,
-        573303,
-        573303
+        500646,
+        500646,
+        500646,
+        500646,
+        500646
       ],
       "setup_wait_ms": 1600,
       "phase_auras": [
@@ -15932,7 +15891,8 @@
           "caster"
         ]
       ],
-      "observe_source": "704193 Effect[0] aura 42 PROC_TRIGGER_SPELL 573289 on a Reap cast (AscensionReaperTalentProcs.h:33 limits it to the Reap ranks, 573303 among them); 573289 StackAmount 6, DurationIndex 8 = 15000 ms. aura_ascension_reaper_decimation_counter::Apply (AscensionReaperRedshade.cpp) at 6 stacks teaches Decimate 500523 and sets it as the temporary replacement of every known Reap rank; Remove clears it. The counter 573289 reads 0 without the talent and 6 after six Reaps with it."
+      "observe_source": "704193 Effect[0] aura 42 PROC_TRIGGER_SPELL 573289 on a Soul Strike cast (AscensionReaperTalentProcs.h limits it to the Soul Strike ranks, 500646 among them); 573289 StackAmount 6, DurationIndex 8 = 15000 ms. aura_ascension_reaper_decimation_counter::Apply (AscensionReaperRedshade.cpp) replaces the known Soul Strike ranks with Decimate 500523 at 6 stacks. Owner design of 2026-12-27.",
+      "cast_power": 1000
     },
     {
       "spell": 704193,
@@ -15940,26 +15900,26 @@
       "kind": "metric_delta",
       "variant": "window_held",
       "label_suffix": "window_held",
-      "quote": "Every 6th cast of Reap transforms your next Reap into Decimate for 15 sec.",
-      "trigger_spell": 573303,
+      "quote": "Every 6th cast of Soul Strike transforms your next Soul Strike into Decimate for 15 sec.",
+      "trigger_spell": 500646,
       "gate_spell": 704193,
       "target": "dummy",
       "metric": "temporary_spell_replacement",
       "fields": {
-        "spell": 573303
+        "spell": 500646
       },
-      "before_expected": 573303,
+      "before_expected": 500646,
       "expected": 500523,
       "tolerance": 0,
       "wait_ms": 14580,
       "expire_ms": 16000,
       "void_on_cast_failure": true,
       "setup_casts": [
-        573303,
-        573303,
-        573303,
-        573303,
-        573303
+        500646,
+        500646,
+        500646,
+        500646,
+        500646
       ],
       "setup_wait_ms": 1600,
       "phase_auras": [
@@ -15970,7 +15930,8 @@
           "caster"
         ]
       ],
-      "observe_source": "704193 Effect[0] aura 42 PROC_TRIGGER_SPELL 573289 on a Reap cast (AscensionReaperTalentProcs.h:33 limits it to the Reap ranks, 573303 among them); 573289 StackAmount 6, DurationIndex 8 = 15000 ms. aura_ascension_reaper_decimation_counter::Apply (AscensionReaperRedshade.cpp) at 6 stacks teaches Decimate 500523 and sets it as the temporary replacement of every known Reap rank; Remove clears it. 14580 ms after the sixth Reap the replacement is still 500523 ('for 15 sec')."
+      "observe_source": "704193 Effect[0] aura 42 PROC_TRIGGER_SPELL 573289 on a Soul Strike cast (AscensionReaperTalentProcs.h limits it to the Soul Strike ranks, 500646 among them); 573289 StackAmount 6, DurationIndex 8 = 15000 ms. aura_ascension_reaper_decimation_counter::Apply (AscensionReaperRedshade.cpp) replaces the known Soul Strike ranks with Decimate 500523 at 6 stacks. Owner design of 2026-12-27.",
+      "cast_power": 1000
     },
     {
       "spell": 704193,
@@ -15978,26 +15939,26 @@
       "kind": "metric_delta",
       "variant": "window_gone",
       "label_suffix": "window_gone",
-      "quote": "Every 6th cast of Reap transforms your next Reap into Decimate for 15 sec.",
-      "trigger_spell": 573303,
+      "quote": "Every 6th cast of Soul Strike transforms your next Soul Strike into Decimate for 15 sec.",
+      "trigger_spell": 500646,
       "gate_spell": 704193,
       "target": "dummy",
       "metric": "temporary_spell_replacement",
       "fields": {
-        "spell": 573303
+        "spell": 500646
       },
-      "before_expected": 573303,
-      "expected": 573303,
+      "before_expected": 500646,
+      "expected": 500646,
       "tolerance": 0,
       "wait_ms": 15400,
       "expire_ms": 16000,
       "void_on_cast_failure": true,
       "setup_casts": [
-        573303,
-        573303,
-        573303,
-        573303,
-        573303
+        500646,
+        500646,
+        500646,
+        500646,
+        500646
       ],
       "setup_wait_ms": 1600,
       "phase_auras": [
@@ -16008,7 +15969,8 @@
           "caster"
         ]
       ],
-      "observe_source": "704193 Effect[0] aura 42 PROC_TRIGGER_SPELL 573289 on a Reap cast (AscensionReaperTalentProcs.h:33 limits it to the Reap ranks, 573303 among them); 573289 StackAmount 6, DurationIndex 8 = 15000 ms. aura_ascension_reaper_decimation_counter::Apply (AscensionReaperRedshade.cpp) at 6 stacks teaches Decimate 500523 and sets it as the temporary replacement of every known Reap rank; Remove clears it. 15400 ms after the sixth Reap the counter has expired and the replacement is 573303 (none) again: the window lasts (14580, 15400] ms against 15000."
+      "observe_source": "704193 Effect[0] aura 42 PROC_TRIGGER_SPELL 573289 on a Soul Strike cast (AscensionReaperTalentProcs.h limits it to the Soul Strike ranks, 500646 among them); 573289 StackAmount 6, DurationIndex 8 = 15000 ms. aura_ascension_reaper_decimation_counter::Apply (AscensionReaperRedshade.cpp) replaces the known Soul Strike ranks with Decimate 500523 at 6 stacks. Owner design of 2026-12-27.",
+      "cast_power": 1000
     },
     {
       "spell": 500523,
@@ -17166,7 +17128,7 @@
       "kind": "hit_ratio",
       "variant": "soul_bolt_ap",
       "label_suffix": "soul_bolt_ap",
-      "quote": "each dealing ${$500627m1*$<scalingbp>+$AP*.4} Shadowfrost Damage to enemies in a line.",
+      "quote": "dealing ${$500627m1*$<scalingbp>+$AP*.4} Shadowfrost Damage.",
       "expected": 1.5,
       "observe_spell": 500627,
       "cast_spell": 500631,
@@ -17209,12 +17171,12 @@
     },
     {
       "spell": 805719,
-      "name": "Soul Splinters (Soul Splinter tick, +1000 attack power: the $AP*0.05 term over the Stamina base)",
+      "name": "Soul Splinters (Soul Splinter tick, +1000 attack power: the $AP*0.13 term over the Stamina base)",
       "kind": "hit_ratio",
       "variant": "splinter_ap",
       "label_suffix": "splinter_ap",
-      "quote": "Erupt with ghastly force whenever you harvest a Reaped Soul, dealing ${($805720d*1000/$805720T1+1)*($805720m1+$805720ppl1+$STA*0.035+$AP*0.05)} Spellshadow Damage to nearby enemies over $805720d.",
-      "expected": 2.35135,
+      "quote": "Erupt with ghastly force whenever you harvest a Reaped Soul, dealing ${($805720d*1000/$805720T1+1)*($805720m1+$805720ppl1+$STA*0.08+$AP*0.13)} Spellshadow Damage to nearby enemies over $805720d.",
+      "expected": 2.80556,
       "observe_spell": 805720,
       "cast_spell": 500646,
       "cast_wait_ms": 7500,
@@ -17254,7 +17216,7 @@
       },
       "critical": false,
       "trials": 10,
-      "expected_source": "A real Soul Strike 500646 at the dummy harvests one Reaped Soul (AscensionCustomResourceData.h:346, FirstSuccessfulHostileTarget; souls cleared to 0 before each trial so the gain is never capped), and HandleAscensionReaperResource casts Soul Splinter 805720 when 805719 is known (AscensionReaperTalents.cpp:646-664). 805720 Effect[0] aura 3 PERIODIC_DAMAGE every 2000 ms ($805720T1) for 6000 ms (DurationIndex 32, $805720d), BasePoints 3 + 1 = 4 plus RealPointsPerLevel 0.35 x (60 - BaseLevel 27) = 11.55 ($805720m1+$805720ppl1); the base-value hook adds Stamina x 0.035 (AscensionReaperTalents.cpp:639-641): 80 x 0.035 = 2.8, so int32(18.35) = 18 per tick. spell_bonus_data (805720, ap_dot_bonus 0.05) of rev_20260914_05_reaper_talents.sql adds int32(0.05 x AP) per tick (Unit.cpp:10031-10040): 19 at the reference 394, 69 at 1394 (QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only): 37 against 87, ratio 2.35135 (+135.1%, band 6.8 points). Without the Stamina part 2.47 (outside the band); without the AP term 1.0. 805720 SPELL_ATTR2_CANT_CRIT and SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS; beeg spellpen 823764 in both arms (no partial resists). The per-tick mean is judged; the tooltip's tick count (6000 / 2000 = 3) is not."
+      "expected_source": "One Soul Strike harvests one Reaped Soul and casts Soul Splinter 805720 (owner design of 2026-12-31). Tick: base 4 + 0.35 x (60 - 27) = 15.55 plus Stamina 80 x 0.08 = 6.4, int32(21.95) = 21, plus int32(0.13 x attack power) (spell_bonus_data ap_dot_bonus 0.13): 51 at the reference 394 and 181 at 1394 (QA Test 10031 in the treatment arm only). 72 against 202, ratio 2.80556. Without the attack power term 1.0. 805720 cannot strike critically; 823764 in both arms (no partial resists)."
     },
     {
       "spell": 300969,
@@ -17416,8 +17378,8 @@
       "kind": "hit_ratio",
       "variant": "ap",
       "label_suffix": "ap",
-      "quote": "Smash the ground infront of you, dealing $s2% Weapon Damage plus ${$m1+0} Physical damage in an $a1 yd frontal cone to $i enemies.",
-      "expected": 2.1325,
+      "quote": "Unleash your scythe in a full circle, striking up to $i enemies within $a1 yds for the full damage of Soul Strike as Shadow damage.",
+      "expected": 2.1502,
       "observe_spell": 500523,
       "learn": [
         500523
@@ -17445,7 +17407,7 @@
       },
       "critical": false,
       "trials": 166,
-      "expected_source": "Decimate 500523 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 21 + 1 = 22 ($m1), Effect[1] 31 WEAPON_PERCENT_DAMAGE 116 + 1 = 117% ($s2), DBC order 121 then 31, so Spell::EffectWeaponDmg multiplies the whole sum (roll + 22) by 1.17 (weapon_percent_before_flat not listed for 500523). Domination polearm 15811 (77.24-108.2, normalized speed 3.3) plus attack power / 14 x 3.3: reference 394 -> 170-201 (mean 185.5), with QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (1394) -> 405-436 (mean 420.5): (185.5 + 22) x 1.17 = 242.8 against (420.5 + 22) x 1.17 = 517.7, ratio 2.1325 (+113.3%, band 5.7 points). The tooltip order (roll x 1.17 + 22) gives 2.153, inside the same band: the ratio proves the weapon roll with attack power, not the order. Without attack power in the roll 1.0. Armor and the percent modifiers cancel. The Reap counter 573289 is set at 6 before every trial in both arms (Decimate's enabling state, b14 precedent). Non-critical landed hits on the dummy.",
+      "expected_source": "The Reaper contract swaps the two weapon effects of Decimate 500523 into Soul Strike's order: Effect[0] 31 WEAPON_PERCENT_DAMAGE 117%, Effect[1] 121 NORMALIZED_WEAPON_DMG 22. The character knows no Soul Strike rank here, so Decimate keeps its own values and Spell::EffectWeaponDmg gives roll x 1.17 + 22. Domination polearm 15811 (77.24-108.2, normalized speed 3.3) plus attack power / 14 x 3.3: reference 394 -> mean roll 185.5, with QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (1394) -> mean roll 420.5: 239.0 against 514.0, ratio 2.1502. Percent modifiers cancel. The counter 573289 is set at 6 before every trial in both arms (Decimate's enabling state). Non-critical landed hits on the dummy.",
       "min_trials": 166
     },
     {
@@ -17985,11 +17947,11 @@
     },
     {
       "spell": 500523,
-      "name": "Decimate (the 8 yd cone strikes dummies 6.5 and 10 yd ahead, spares one at 13 yd)",
+      "name": "Decimate (the 8 yd circle strikes dummies 6.5 and 10 yd away, spares one at 13 yd)",
       "kind": "metric_delta",
-      "variant": "cone_reach",
-      "label_suffix": "cone_reach",
-      "quote": "Smash the ground infront of you, dealing $s2% Weapon Damage plus ${$m1+0} Physical damage in an $a1 yd frontal cone to $i enemies.",
+      "variant": "circle_reach",
+      "label_suffix": "circle_reach",
+      "quote": "Unleash your scythe in a full circle, striking up to $i enemies within $a1 yds for the full damage of Soul Strike as Shadow damage.",
       "trigger_spell": 500523,
       "cast_in_before": false,
       "target": "dummy",
@@ -18034,15 +17996,15 @@
       "wait_ms": 1000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Decimate 500523 Effect[0] 121 NORMALIZED_WEAPON_DMG EffectRadiusIndex 14 = 8 yd ($a1), Effect[1] 31 WEAPON_PERCENT_DAMAGE EffectRadiusIndex 0, both TargetA 54 TARGET_UNIT_CONE_ENEMY_54 (54 degrees, Spell.cpp:1292-1293, no spell_cone row, 27-degree half angle), MaxAffectedTargets 10 ($i); RangeIndex 2 (melee). Spell::EffectWeaponDmg deals the damage at the last weapon effect (Effect[1]); owner ruling Q-r9-1 radius_8 and Reaper ADR 0021: reaper_spell_contracts gives Effect[1] the radius of Effect[0], so the damage cone reaches 8 + player leeway 2.66 (Spell.cpp:1303-1305, Object.cpp:1787-1808, LEEWAY_BONUS_RANGE) + the dummy's combat reach 1.275 = 11.935 yd from the caster. Placed dummies on the caster's +x facing line: 6.5 yd and 10 yd (inside 11.935 yd, both beyond the former 3.935 yd radius-0 reach of prove-43) expected struck once, 13 yd (beyond 11.935) not struck; the primary at the default melee distance struck once. Catalog regression scenarios/reaper-decimate-cone-reach-8-yards.json."
+      "observe_source": "AscensionReaperSpellContracts.cpp moves both weapon effects of 500523 to TARGET_UNIT_SRC_AREA_ENEMY with EffectRadiusIndex 14 = 8 yd ($a1); MaxAffectedTargets 10 ($i). Owner design of 2026-12-27. The counter 573289 is set at 6 stacks before the cast (Decimate enabling state)."
     },
     {
       "spell": 500523,
-      "name": "Decimate (54-degree frontal cone at 6 yd: 21 degrees struck, 33 degrees and behind spared)",
+      "name": "Decimate (full circle at 6 yd: front, 33 degrees and behind struck)",
       "kind": "metric_delta",
-      "variant": "cone_angle",
-      "label_suffix": "cone_angle",
-      "quote": "Smash the ground infront of you, dealing $s2% Weapon Damage plus ${$m1+0} Physical damage in an $a1 yd frontal cone to $i enemies.",
+      "variant": "circle_angle",
+      "label_suffix": "circle_angle",
+      "quote": "Unleash your scythe in a full circle, striking up to $i enemies within $a1 yds for the full damage of Soul Strike as Shadow damage.",
       "trigger_spell": 500523,
       "cast_in_before": false,
       "target": "dummy",
@@ -18072,19 +18034,19 @@
             "dx": 5.032,
             "dy": 3.268,
             "before_expected": 0,
-            "expected": 0
+            "expected": 1
           },
           {
             "dx": 5.032,
             "dy": -3.268,
             "before_expected": 0,
-            "expected": 0
+            "expected": 1
           },
           {
             "dx": -6.0,
             "dy": 0,
             "before_expected": 0,
-            "expected": 0
+            "expected": 1
           }
         ]
       },
@@ -18099,15 +18061,15 @@
       "wait_ms": 1000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Decimate 500523 Effect[0] 121 NORMALIZED_WEAPON_DMG EffectRadiusIndex 14 = 8 yd ($a1), Effect[1] 31 WEAPON_PERCENT_DAMAGE EffectRadiusIndex 0, both TargetA 54 TARGET_UNIT_CONE_ENEMY_54 (54 degrees, Spell.cpp:1292-1293, no spell_cone row, 27-degree half angle), MaxAffectedTargets 10 ($i); RangeIndex 2 (melee). Spell::EffectWeaponDmg deals the damage at the last weapon effect (Effect[1]); owner ruling Q-r9-1 radius_8 and Reaper ADR 0021: reaper_spell_contracts gives Effect[1] the radius of Effect[0], so the damage cone reaches 8 + player leeway 2.66 (Spell.cpp:1303-1305, Object.cpp:1787-1808, LEEWAY_BONUS_RANGE) + the dummy's combat reach 1.275 = 11.935 yd from the caster. Placed form: the primary at the default melee distance on the facing line, four dummies 6 yd from the caster at bearings +-21 degrees (inside the 27-degree half angle) and +-33 degrees (outside), one 6 yd behind; 6 yd lies inside the 11.935 yd reach and beyond the boundary bypass (Unit::IsWithinBoundaryRadius, max(boundary, 2 yd)). WorldObjectSpellConeTargetCheck (Spell.cpp:9535-9552) uses isInFront. Expected: primary and the two inside dummies struck once, the outside and behind dummies not (catalog scenarios/reaper-decimate-cone-reach-8-yards.json)."
+      "observe_source": "AscensionReaperSpellContracts.cpp moves both weapon effects of 500523 to TARGET_UNIT_SRC_AREA_ENEMY with EffectRadiusIndex 14 = 8 yd ($a1); MaxAffectedTargets 10 ($i). Owner design of 2026-12-27. The counter 573289 is set at 6 stacks before the cast (Decimate enabling state)."
     },
     {
       "spell": 500523,
-      "name": "Decimate (strikes at most 10 of 12 enemies across the 8 yd cone)",
+      "name": "Decimate (strikes at most 10 of 12 enemies in the 8 yd circle)",
       "kind": "metric_delta",
-      "variant": "cone_cap",
-      "label_suffix": "cone_cap",
-      "quote": "Smash the ground infront of you, dealing $s2% Weapon Damage plus ${$m1+0} Physical damage in an $a1 yd frontal cone to $i enemies.",
+      "variant": "circle_cap",
+      "label_suffix": "circle_cap",
+      "quote": "Unleash your scythe in a full circle, striking up to $i enemies within $a1 yds for the full damage of Soul Strike as Shadow damage.",
       "trigger_spell": 500523,
       "cast_in_before": false,
       "target": "dummy",
@@ -18144,7 +18106,7 @@
       "wait_ms": 1000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Decimate 500523 Effect[0] 121 NORMALIZED_WEAPON_DMG EffectRadiusIndex 14 = 8 yd ($a1), Effect[1] 31 WEAPON_PERCENT_DAMAGE EffectRadiusIndex 0, both TargetA 54 TARGET_UNIT_CONE_ENEMY_54 (54 degrees, Spell.cpp:1292-1293, no spell_cone row, 27-degree half angle), MaxAffectedTargets 10 ($i); RangeIndex 2 (melee). Spell::EffectWeaponDmg deals the damage at the last weapon effect (Effect[1]); owner ruling Q-r9-1 radius_8 and Reaper ADR 0021: reaper_spell_contracts gives Effect[1] the radius of Effect[0], so the damage cone reaches 8 + player leeway 2.66 (Spell.cpp:1303-1305, Object.cpp:1787-1808, LEEWAY_BONUS_RANGE) + the dummy's combat reach 1.275 = 11.935 yd from the caster. The primary at the default melee distance and 11 area dummies on the facing line from 4 to 9 yd, all inside the cone and the 11.935 yd reach. Both effects now share targets and radius, so Spell::SelectEffectImplicitTargets selects one list and Spell::SelectImplicitConeTargets resizes it to MaxAffectedTargets 10 (Spell.cpp:1316-1320): one Decimate strikes 10 in total (area_sum over the dummy and the 11 area dummies). Catalog scenarios/reaper-decimate-ten-target-cap.json."
+      "observe_source": "AscensionReaperSpellContracts.cpp moves both weapon effects of 500523 to TARGET_UNIT_SRC_AREA_ENEMY with EffectRadiusIndex 14 = 8 yd ($a1); MaxAffectedTargets 10 ($i). Owner design of 2026-12-27. The counter 573289 is set at 6 stacks before the cast (Decimate enabling state)."
     },
     {
       "spell": 707116,
@@ -18903,7 +18865,7 @@
       "kind": "metric_delta",
       "variant": "strength",
       "label_suffix": "strength",
-      "quote": "Increases your Strength and Armor penetration by $s1%.",
+      "quote": "Increases your total Strength by $s1%",
       "trigger_spell": 807397,
       "gate_spell": 804671,
       "target": "caster",
@@ -18924,7 +18886,7 @@
       "kind": "metric_delta",
       "variant": "strength",
       "label_suffix": "strength",
-      "quote": "Increases your Strength and Armor penetration by $s1%.",
+      "quote": "Increases your total Strength by $s1%",
       "trigger_spell": 807397,
       "gate_spell": 807886,
       "target": "caster",
@@ -19201,7 +19163,7 @@
       "kind": "metric_delta",
       "variant": "resistance_shadow",
       "label_suffix": "resistance_shadow",
-      "quote": "and increases your magic resistances by ${$m2+$ppl2}.",
+      "quote": "and increases your magic resistances by ${1+$ppl2}.",
       "trigger_spell": 807397,
       "gate_spell": 300553,
       "target": "caster",
@@ -19223,7 +19185,7 @@
       "kind": "metric_delta",
       "variant": "resistance_fire",
       "label_suffix": "resistance_fire",
-      "quote": "and increases your magic resistances by ${$m2+$ppl2}.",
+      "quote": "and increases your magic resistances by ${1+$ppl2}.",
       "trigger_spell": 807397,
       "gate_spell": 300553,
       "target": "caster",
@@ -19652,7 +19614,7 @@
       "target": "caster",
       "cast_in_before": false,
       "cast_power": 1000,
-      "metric": "aura_stacks",
+      "metric": "aura_charges",
       "fields": {
         "spell": 500481
       },
@@ -19669,7 +19631,7 @@
       "tolerance": 0,
       "wait_ms": 1000,
       "expire_ms": 500,
-      "observe_source": "Tormented Souls 500483 (CasterAuraSpell 500363) triggers the buff 500481; spell_ascension_reaper_tormented_souls (AscensionReaperTormentedSouls.cpp:31-52) counts the Reaped Souls before the cast and sets the buff to one stack per soul without Soulfused Constitution 561100. With 3 Reaped Souls set as a phase fixture: 500481 stacks 0 in the uncast before phase, 3 1000 ms after the cast."
+      "observe_source": "spell_ascension_reaper_tormented_souls (AscensionReaperTormentedSouls.cpp) stores the souls as charges of 500481, so the 10% damage reduction does not grow with them. Tormented Souls 500483 (CasterAuraSpell 500363) triggers the buff 500481; spell_ascension_reaper_tormented_souls (AscensionReaperTormentedSouls.cpp:31-52) counts the Reaped Souls before the cast and sets the buff to one charge per soul without Soulfused Constitution 561100. With 3 Reaped Souls set as a phase fixture: 500481 charges 0 in the uncast before phase, 3 1000 ms after the cast."
     },
     {
       "spell": 500483,
@@ -19859,7 +19821,7 @@
       "gate_spell": 561100,
       "target": "caster",
       "cast_power": 1000,
-      "metric": "aura_stacks",
+      "metric": "aura_charges",
       "fields": {
         "spell": 500481
       },
@@ -19876,7 +19838,7 @@
       "tolerance": 0,
       "wait_ms": 1000,
       "expire_ms": 500,
-      "observe_source": "spell_ascension_reaper_tormented_souls (AscensionReaperTormentedSouls.cpp:43-52) sets 500481 to souls x 2 with Soulfused Constitution 561100. 3 Reaped Souls set before each phase: 3 stacks without the talent, 6 with it (one more per Reaped Soul)."
+      "observe_source": "spell_ascension_reaper_tormented_souls (AscensionReaperTormentedSouls.cpp) stores the souls as charges of 500481, so the 10% damage reduction does not grow with them. spell_ascension_reaper_tormented_souls (AscensionReaperTormentedSouls.cpp:43-52) sets 500481 to souls x 2 with Soulfused Constitution 561100. 3 Reaped Souls set before each phase: 3 charges without the talent, 6 with it (one more per Reaped Soul)."
     },
     {
       "spell": 504622,
@@ -20860,7 +20822,7 @@
         ]
       ],
       "poll_ms": 1,
-      "observe_source": "Deathwind 502994 Effect[0] aura 53 SPELL_AURA_PERIODIC_LEECH, EffectAmplitude[0] 2000 ms ($T1 = 2 sec), DurationIndex 1 = 10000 ms, area at the dummy's position (radius index 14, 8 yd). Polls 502994 hits on the dummy over [500, 9500] ms; 823764 keeps the Frost ticks from being resisted."
+      "observe_source": "Deathwind 502994 Effect[0] aura 53 SPELL_AURA_PERIODIC_LEECH, EffectAmplitude[0] 2000 ms ($T1 = 2 sec), AscensionReaperDeathwind.cpp sets DurationIndex 29 = 12000 ms, area at the dummy's position (radius index 14, 8 yd). Polls 502994 hits on the dummy over [500, 9500] ms; 823764 keeps the Frost ticks from being resisted."
     },
     {
       "spell": 800845,
@@ -21141,7 +21103,7 @@
       "expected": 11.59322,
       "observe_spell": 502994,
       "cast_power": 1000,
-      "cast_wait_ms": 10500,
+      "cast_wait_ms": 12500,
       "void_on_cast_failure": true,
       "control": {
         "auras": [
@@ -21164,8 +21126,9 @@
         ]
       },
       "critical": false,
-      "trials": 20,
-      "expected_source": "Deathwind 502994 Effect[0] aura 53 PERIODIC_LEECH, BasePoints 74, DieSides 16 (ticks 75..90, mean 82.5), plus $sps*.04 (spell power 0) and $AP*.15. Attack power 394: 82.5 + 59.1 = 141.6 per tick; with 10 stacks of QA Test 10031 (+10000) in the treatment arm only: 82.5 + 1559.1 = 1641.6; ratio 11.593220. Non-critical ticks on the dummy over the 10000 ms area (amplitude 2000), 823764 against resists in both arms."
+      "trials": 18,
+      "expected_source": "Deathwind 502994 Effect[0] aura 53 PERIODIC_LEECH, BasePoints 74, DieSides 16 (ticks 75..90, mean 82.5), plus $sps*.04 (spell power 0) and $AP*.15. Attack power 394: 82.5 + 59.1 = 141.6 per tick; with 10 stacks of QA Test 10031 (+10000) in the treatment arm only: 82.5 + 1559.1 = 1641.6; ratio 11.593220. Non-critical ticks on the dummy over the 12000 ms area (amplitude 2000), 823764 against resists in both arms.",
+      "parts": 2
     },
     {
       "spell": 502994,
@@ -21177,7 +21140,7 @@
       "expected": 3.826855,
       "observe_spell": 502994,
       "cast_power": 1000,
-      "cast_wait_ms": 10500,
+      "cast_wait_ms": 12500,
       "void_on_cast_failure": true,
       "control": {
         "auras": [
@@ -21200,9 +21163,9 @@
         ]
       },
       "critical": false,
-      "trials": 20,
-      "parts": 3,
-      "expected_source": "SP audit M-r11-7, expected written before the run: the $sps*.04 term of ${$m1+0+$sps*.04+$AP*.15} per tick. Deathwind 502994 Effect[0] aura 53 PERIODIC_LEECH every 2000 ms, BasePoints 74, DieSides 16 (75..90, mean 82.5), SchoolMask 16 Frost; AP 394 adds int32(0.15 x 394) = 59 per tick (control 141.5; the ap entry measured 140.7). AscensionReaperDeathwind.cpp:47-49 sets IgnoreSpellLevelPenalty for the level-59 rank, so the spell power term has no level penalty (Unit.cpp:3707). 10 stacks of QA Test +1000 SP 10030 (aura 345, EffectMiscValue 127 covers Frost; StackAmount 50) in the treatment arm only: + int32(0.04 x 10000) = 400 per tick, 541.5 against 141.5, ratio 3.826855. Readings that must alert: no SP term 1.0, a 0.03 term 3.12, a 0.05 term 4.53. Non-critical ticks on the dummy over the 10000 ms area, 823764 against resists in both arms (the ap entry shape). Sizing: the lot-ready prove-01 pilot sized 35 trials per arm and run 1 needed 30 (insufficient_trials, half-width 8.17 above 7.07), while one scenario holds 22, so 3 pooled parts (ADR 0195)."
+      "trials": 18,
+      "parts": 4,
+      "expected_source": "SP audit M-r11-7, expected written before the run: the $sps*.04 term of ${$m1+0+$sps*.04+$AP*.15} per tick. Deathwind 502994 Effect[0] aura 53 PERIODIC_LEECH every 2000 ms, BasePoints 74, DieSides 16 (75..90, mean 82.5), SchoolMask 16 Frost; AP 394 adds int32(0.15 x 394) = 59 per tick (control 141.5; the ap entry measured 140.7). AscensionReaperDeathwind.cpp sets IgnoreSpellLevelPenalty for the level-59 rank, so the spell power term has no level penalty (Unit.cpp:3707). 10 stacks of QA Test +1000 SP 10030 (aura 345, EffectMiscValue 127 covers Frost; StackAmount 50) in the treatment arm only: + int32(0.04 x 10000) = 400 per tick, 541.5 against 141.5, ratio 3.826855. Readings that must alert: no SP term 1.0, a 0.03 term 3.12, a 0.05 term 4.53. Non-critical ticks on the dummy over the 12000 ms area, 823764 against resists in both arms (the ap entry shape). Sizing: the lot-ready prove-01 pilot sized 35 trials per arm and run 1 needed 30 (insufficient_trials, half-width 8.17 above 7.07), while one scenario holds 22, so 3 pooled parts (ADR 0195)."
     },
     {
       "spell": 803030,
@@ -21301,7 +21264,7 @@
         "gap_ms": 1000,
         "lead_ms": 500
       },
-      "metric": "aura_stacks",
+      "metric": "aura_charges",
       "fields": {
         "spell": 500481
       },
@@ -21311,7 +21274,7 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Tormented Souls 500481 spell_proc (rev_20260928_24) ProcFlags 139944, AttributesMask 0: without PROC_ATTR_TRIGGERED_CAN_PROC a triggered strike cannot proc it (SpellAuras.cpp:2250-2257 returns 0 for spell->IsTriggered()); the harness creature cast defaults to TRIGGERED_FULL_MASK (CoAGameplayTest.cpp:8567), which is why the prove-07/08 strikes never consumed a stack. dummy_casts_at_caster casts Light of the Naaru 41394 (1100 Holy, DmgClass 1 magic, PROC_FLAG_TAKEN_SPELL_MAGIC_DMG_CLASS_NEG) untriggered from the dummy at the caster 500 ms after a real Tormented Souls 500483 cast on 3 Reaped Souls (3 stacks); 803393 on the dummy (aura 333 +100% hit chance) removes the spell miss roll (precondition fixture, Thick Pelt 704626 shape). aura_ascension_reaper_tormented_souls::Consume (AscensionReaperTormentedSouls.cpp:86-95) removes one stack per proc: 3 -> 2. The uncast before phase reads 0."
+      "observe_source": "spell_ascension_reaper_tormented_souls (AscensionReaperTormentedSouls.cpp) stores the souls as charges of 500481, so the 10% damage reduction does not grow with them. Tormented Souls 500481 spell_proc (rev_20260928_24) ProcFlags 139944, AttributesMask 0: without PROC_ATTR_TRIGGERED_CAN_PROC a triggered strike cannot proc it (SpellAuras.cpp:2250-2257 returns 0 for spell->IsTriggered()); the harness creature cast defaults to TRIGGERED_FULL_MASK (CoAGameplayTest.cpp:8567), which is why the prove-07/08 strikes never consumed a stack. dummy_casts_at_caster casts Light of the Naaru 41394 (1100 Holy, DmgClass 1 magic, PROC_FLAG_TAKEN_SPELL_MAGIC_DMG_CLASS_NEG) untriggered from the dummy at the caster 500 ms after a real Tormented Souls 500483 cast on 3 Reaped Souls (3 charges); 803393 on the dummy (aura 333 +100% hit chance) removes the spell miss roll (precondition fixture, Thick Pelt 704626 shape). aura_ascension_reaper_tormented_souls::Consume (AscensionReaperTormentedSouls.cpp:86-95) removes one stack per proc: 3 -> 2. The uncast before phase reads 0."
     },
     {
       "spell": 504622,
@@ -22159,8 +22122,8 @@
       "quote": "healing you for ${$e1*100}% of the damage dealt.",
       "heal_spell": 502994,
       "expected": 0.25,
-      "wait_ms": 10500,
-      "observe_source": "Deathwind 502994 Effect[0] aura 53 SPELL_AURA_PERIODIC_LEECH, EffectValueMultiplier[0] 0.25 (${$e1*100}% = 25%), amplitude 2000 ms, DurationIndex 1 = 10000 ms, area at the dummy (radius index 14). The leech tick heals the caster through 502994 itself for damage dealt x 0.25 (AuraEffect::HandlePeriodicHealthLeechAuraTick). One real cast (300 Runic Power paid by the kind), then ADR 1436 wait_ms 10500 over the five ticks before the damage and heal totals are read; M-r4-5: the first run counts only when its damage read shows nonzero tick damage. Deathbringer not learned (M-r3-12)."
+      "wait_ms": 12500,
+      "observe_source": "Deathwind 502994 Effect[0] aura 53 SPELL_AURA_PERIODIC_LEECH, EffectValueMultiplier[0] 0.25 (${$e1*100}% = 25%), amplitude 2000 ms, AscensionReaperDeathwind.cpp sets DurationIndex 29 = 12000 ms, area at the dummy (radius index 14). The leech tick heals the caster through 502994 itself for damage dealt x 0.25 (AuraEffect::HandlePeriodicHealthLeechAuraTick). One real cast (300 Runic Power paid by the kind), then ADR 1436 wait_ms 12500 over the six ticks before the damage and heal totals are read; M-r4-5: the first run counts only when its damage read shows nonzero tick damage. Deathbringer not learned (M-r3-12)."
     },
     {
       "spell": 804312,
@@ -22232,12 +22195,12 @@
     },
     {
       "spell": 502994,
-      "name": "Deathwind (cloud lasts 10 sec)",
+      "name": "Deathwind (cloud lasts 12 sec)",
       "kind": "cast_applies_aura",
       "variant": "cloud",
       "label_suffix": "cloud",
       "quote": "Create a cloud of mist at the target location for $d.",
-      "expected_ms": 10000,
+      "expected_ms": 12000,
       "applied_aura": 502994,
       "target": "dummy",
       "cast_spell": 502994,
@@ -22245,7 +22208,7 @@
       "caster_auras": [
         823764
       ],
-      "observe_source": "Deathwind 502994 Effect[0..2] 27 SPELL_EFFECT_PERSISTENT_AREA_AURA (TARGET_UNIT_DEST_AREA_ENEMY / DEST_AREA_ALLY, EffectRadiusIndex 14: 8 yd), DurationIndex 1 = 10000 ms ($d; c0 aura_duration_ms read 9988 both runs). Cast at the dummy, the cloud's aura 502994 is read on the dummy standing in it: present before the stated end, absent after (Tranquil Circle 801205 shape). 823764 on the caster removes the level-60 dummy's resists against the Frost leech."
+      "observe_source": "Deathwind 502994 Effect[0..2] 27 SPELL_EFFECT_PERSISTENT_AREA_AURA (TARGET_UNIT_DEST_AREA_ENEMY / DEST_AREA_ALLY, EffectRadiusIndex 14: 8 yd), AscensionReaperDeathwind.cpp sets DurationIndex 29 = 12000 ms ($d). Owner design of 2026-12-29. Cast at the dummy, the cloud's aura 502994 is read on the dummy standing in it: present before the stated end, absent after (Tranquil Circle 801205 shape). 823764 on the caster removes the level-60 dummy's resists against the Frost leech."
     },
     {
       "spell": 805184,
@@ -23770,14 +23733,6 @@
         "504014 behaviour_metric_delta damage_ap"
       ],
       "arithmetic": "${$AP*0.342}: 504014 Effect[1] SCHOOL_DAMAGE base 2 (EffectBasePoints 1 + DieSides 1, server DBC set 4e4ed9ba) plus int(0.342 x AP): 136 at the reference AP 394 (damage_base, 134..138) and 3556 at AP 10394 (damage_ap, 3552..3560), so the AP slope is (3556 - 136) / 10000 = 0.342 (lot A prove-18)"
-    },
-    {
-      "label": "524939 effect_value #0",
-      "checked_by": [
-        "524939 behaviour_metric_delta str_amount",
-        "524939 behaviour_metric_delta soul_strike_value"
-      ],
-      "arithmetic": "${$STR*0.3} at the reference Strength 84 = 25.2 -> int 25 (aura_ascension_reaper_jailers_will_helper::Calculate, AscensionReaperTalentProcs.cpp:105-109): str_amount reads the 578264 SPELLMOD_EFFECT2 amount 25 exactly (0.25 gives 21, 0.35 gives 29) and soul_strike_value Soul Strike effect 1 at 157 without and 182 with the talent (lot C prove-16)"
     },
     {
       "label": "561376 aura_duration_ms #0",

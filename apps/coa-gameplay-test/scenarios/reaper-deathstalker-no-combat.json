@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "name": "Deathstalker: the mark and Anxiety do not start combat",
+  "contract": "Deathstalker 804054 marks an enemy and applies Anxiety 807776 without starting combat, as Hunter's Mark 1130 does (owner ruling 2026-12-29). Spell.dbc gives 1130 SPELL_ATTR1_NO_THREAT and SPELL_ATTR3_SUPPRESS_TARGET_PROCS and gives neither to 804054 or 807776, so Unit::AtTargetAttacked engaged the target; reaper_secondary_metadata sets both on both spells. The caster enters Underwalk 800797 first (Stances form 30); beeg spellpen 823764 removes the binary resist, so mark and Anxiety must both land. Reaper and target stay out of combat at 500 ms and 3.5 s with Anxiety active, and Underwalk holds. Control: Murder 504622 then puts both in combat, which proves the combat metric observes an engaged target.",
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 6,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 804054
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 800797
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 800797,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "Before Deathstalker: the Reaper is out of combat",
+      "actor": "caster",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Before Deathstalker: the target is out of combat",
+      "actor": "dummy",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 804054,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "Deathstalker accepted",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 804054,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "The mark lands on the target",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 804054,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Anxiety lands on the target",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 807776,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Reaper gains the speed",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 807775,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "500 ms after Deathstalker: the Reaper is out of combat",
+      "actor": "caster",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "500 ms after Deathstalker: the target is out of combat",
+      "actor": "dummy",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Reaper stays in Underwalk",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 800797,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "3.5 s after Deathstalker: the Reaper is out of combat",
+      "actor": "caster",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "3.5 s after Deathstalker: the target is out of combat",
+      "actor": "dummy",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Anxiety is still on the target",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 807776,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504622,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "Murder accepted",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 504622,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Control: Murder puts the Reaper in combat",
+      "actor": "caster",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Control: Murder puts the target in combat",
+      "actor": "dummy",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 2000
+    }
+  ]
+}

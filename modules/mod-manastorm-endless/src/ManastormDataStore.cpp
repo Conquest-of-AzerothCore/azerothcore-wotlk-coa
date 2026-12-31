@@ -2722,6 +2722,20 @@ ManastormDataStore::GetSegmentById(
     return nullptr;
 }
 
+bool
+ManastormDataStore::IsStageMap(
+    uint32 mapId) const
+{
+    for (ManastormSegment const& segment :
+        _segments)
+    {
+        if (segment.MapId == mapId)
+            return true;
+    }
+
+    return false;
+}
+
 ManastormCreaturePoolDefinition const*
 ManastormDataStore::GetCreaturePoolById(
     uint32 poolId) const

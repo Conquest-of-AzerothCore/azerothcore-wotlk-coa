@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "name": "The Goblin Wonkaphile Costumes turn the wearer into a goblin (#16719)",
+  "contract": [
+    "Issues #16719 and #16980: the Female and the Male Goblin Wonkaphile Costume (364758 and 364757, 'Disguise",
+    "yourself as a Female Goblin Wonkaphile.') turn the wearer into a pig.",
+    "Their transform auras name the creatures 379422 and 379421, which had no creature_template row. The server",
+    "shows the pig display 16358 for an unknown creature.",
+    "The client cache records captured on 2026-09-04 name both creatures like the costumes and give them the",
+    "displays 142094 (model wonkagof) and 142093 (model wonkagom), which the installed client data has.",
+    "Each costume must set its own display, and taking it off must bring the player's own display back. The",
+    "displays are the server's values, not the picture in the client."
+  ],
+  "timeout_ms": 45000,
+  "players": [
+    { "id": "wearer", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "learn", "actor": "wearer", "spell": 364757 },
+    { "action": "learn", "actor": "wearer", "spell": 364758 },
+    { "action": "snapshot", "actor": "wearer", "metric": "display_id", "save_as": "own_display" },
+    { "action": "cast", "label": "Put on the female costume", "actor": "wearer", "spell": 364758 },
+    { "action": "assert", "label": "DISCRIMINATING: the female goblin, not the pig", "actor": "wearer",
+      "metric": "display_id", "equals": 142094, "within_ms": 2000 },
+    { "action": "cancel_aura", "label": "Take it off", "actor": "wearer", "spell": 364758 },
+    { "action": "assert", "label": "CONTROL: the player's own look is back", "actor": "wearer",
+      "metric": "display_id", "relative_to": "own_display", "equals": 0, "within_ms": 1000 },
+    { "action": "cast", "label": "Put on the male costume", "actor": "wearer", "spell": 364757 },
+    { "action": "assert", "label": "DISCRIMINATING: the male goblin, not the pig", "actor": "wearer",
+      "metric": "display_id", "equals": 142093, "within_ms": 2000 },
+    { "action": "cancel_aura", "label": "Take it off", "actor": "wearer", "spell": 364757 },
+    { "action": "assert", "label": "CONTROL: the player's own look is back", "actor": "wearer",
+      "metric": "display_id", "relative_to": "own_display", "equals": 0, "within_ms": 1000 }
+  ]
+}

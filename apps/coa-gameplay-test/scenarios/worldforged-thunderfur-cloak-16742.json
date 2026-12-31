@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "name": "Worldforged Gregan Tanning Rack (Thunderfur Cloak) and Everdark Shard stand only once (#16742)",
+  "contract": [
+    "#16742: the Worldforged Gregan Tanning Rack pickup (515866, guid 6942320) stood on a hillside in Feralas and",
+    "again in Mulgore, and Everdark Shard (254402) also stood in Mulgore and in Teldrassil. Spawns 6942321,",
+    "6941703 and 6941705 are gone. The rack is back at its recorded position in Gregan Brewspewer's camp, 24 yd",
+    "from the hillside, at 0.455 size. It opens and holds Thunderfur Cloak (515193). The Everdark Shard in",
+    "Dustwallow Marsh stays."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": -3553.14,
+    "y": 2298.33,
+    "z": 62.79,
+    "o": 3.14
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16742: Gregan Tanning Rack is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 515866,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16742: Gregan Tanning Rack stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6942320,
+      "spawn_type": "gameobject",
+      "x": -3554.143,
+      "y": 2298.331,
+      "z": 62.661,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "#16742: Gregan Tanning Rack rests on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6942320,
+      "spawn_type": "gameobject",
+      "min": -0.2,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#16742: Gregan Tanning Rack is 0.455 of its former size",
+      "actor": "p",
+      "metric": "nearby_gameobject_scale",
+      "entry": 515866,
+      "min": 0.45,
+      "max": 0.46
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 515866
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16742: Gregan Tanning Rack opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16742: Gregan Tanning Rack offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 515193,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -2410.41,
+      "y": 338.919,
+      "z": 65.943,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "#16742: the actor is at the removed Gregan Tanning Rack in Mulgore",
+      "actor": "p",
+      "metric": "position_x",
+      "min": -2412.41,
+      "max": -2408.41
+    },
+    {
+      "action": "assert",
+      "label": "#16742: no Gregan Tanning Rack in Mulgore",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 515866,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -2380.69,
+      "y": 391.789,
+      "z": 68.3426,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "#16742: the actor is at the removed Everdark Shard in Mulgore",
+      "actor": "p",
+      "metric": "position_x",
+      "min": -2382.69,
+      "max": -2378.69
+    },
+    {
+      "action": "assert",
+      "label": "#16742: no Everdark Shard in Mulgore",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 254402,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": 10161.2,
+      "y": 1069.1,
+      "z": 1472.18,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "#16742: the actor is at the removed Everdark Shard in Teldrassil",
+      "actor": "p",
+      "metric": "position_x",
+      "min": 10159.2,
+      "max": 10163.2
+    },
+    {
+      "action": "assert",
+      "label": "#16742: no Everdark Shard in Teldrassil",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 254402,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -2991.88,
+      "y": -4371.75,
+      "z": 8.4,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "#16742: the Everdark Shard in Dustwallow Marsh stays",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 254402,
+      "equals": 1
+    }
+  ]
+}

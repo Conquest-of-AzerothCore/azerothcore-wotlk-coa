@@ -10,6 +10,7 @@
 #include "Field.h"
 #include "Log.h"
 #include "Map.h"
+#include "ObjectMgr.h"
 #include "QueryResult.h"
 #include "SpellInfo.h"
 #include "SpellMgr.h"
@@ -73,6 +74,18 @@ namespace
         return value + float(int32(level * effect.RealPointsPerLevel));
     }
 
+    float CreatureLevelScale(Creature const* caster, SpellInfo const* spellInfo, SpellEffectInfo const& effect)
+    {
+        if (!spellInfo->SpellLevel || spellInfo->SpellLevel == caster->GetLevel() || effect.RealPointsPerLevel != 0.0f
+            || !spellInfo->HasAttribute(SPELL_ATTR0_SCALES_WITH_CREATURE_LEVEL))
+            return 1.0f;
+        uint8 const expansion = caster->GetCreatureTemplate()->expansion;
+        uint8 const unitClass = caster->getClass();
+        float const own = sObjectMgr->GetCreatureBaseStats(caster->GetLevel(), unitClass)->BaseDamage[expansion];
+        float const base = sObjectMgr->GetCreatureBaseStats(spellInfo->SpellLevel, unitClass)->BaseDamage[expansion];
+        return own > 0.0f && base > 0.0f ? own / base : 1.0f;
+    }
+
     float NormalRankValue(SpellInfo const* spellInfo, SpellEffectInfo const& effect, int32 level)
     {
         return float(effect.BasePoints) + DieAverage(effect)
@@ -114,9 +127,13 @@ namespace
         SpellInfo const* castInfo = sSpellMgr->GetSpellInfo(variant->second);
         if (row.normalSpell == variant->second || !castInfo)
             return 1.0f;
+        auto const scaled = [caster](SpellInfo const* info, SpellEffectInfo const& effect, int32 level)
+        {
+            return CastValue(info, effect, level) * CreatureLevelScale(caster, info, effect);
+        };
         int32 const level = int32(caster->GetLevel());
-        float const cast = Damage(castInfo, periodic, level, CastValue);
-        float const current = Damage(spellInfo, periodic, level, CastValue);
+        float const cast = Damage(castInfo, periodic, level, scaled);
+        float const current = Damage(spellInfo, periodic, level, scaled);
         return cast > 0.0f && current > 0.0f ? row.high * cast / current : row.high;
     }
 
@@ -214,8 +231,11 @@ public:
             if (!difficulty || difficulty->SpellID[REGULAR_DIFFICULTY] <= 0)
                 continue;
             uint32 const normalVariant = uint32(difficulty->SpellID[REGULAR_DIFFICULTY]);
-            if (normalVariant != castSpell && !Spells.count(normalVariant))
-                CastSpellOfVariant.try_emplace(normalVariant, castSpell);
+            if (normalVariant == castSpell || Spells.count(normalVariant))
+                continue;
+            auto const [variant, added] = CastSpellOfVariant.try_emplace(normalVariant, castSpell);
+            if (!added)
+                variant->second = std::min(variant->second, castSpell);
         }
         KitCasters.clear();
         if (QueryResult result = WorldDatabase.Query("SELECT DISTINCT entryorguid FROM smart_scripts WHERE source_type = 0 "

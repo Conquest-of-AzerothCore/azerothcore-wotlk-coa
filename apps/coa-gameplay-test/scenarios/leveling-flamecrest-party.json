@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "name": "Two visitors feed a Lost Whelp",
+  "contract": "Two Alliance characters take both quests in a party. The first throw is personal. The second player must wait for the same creature to finish eating before earning credit.",
+  "timeout_ms": 155000,
+  "location": {
+    "map": 0,
+    "x": -3449.2,
+    "y": -2988.8,
+    "z": 24.299,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 42
+    },
+    {
+      "id": "w",
+      "race": 3,
+      "class": 1,
+      "level": 42
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_phase",
+      "actor": "w",
+      "value": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "w",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "w",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "group",
+      "actor": "p",
+      "target": "w"
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 120000,
+      "value": 120000
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "quest": 51042,
+      "entry": 1001042
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_status",
+      "label": "p takes the first quest",
+      "equals": 3,
+      "within_ms": 3500,
+      "quest": 51042
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 3667,
+      "count": 5
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_status",
+      "label": "p has the five portions",
+      "equals": 1,
+      "within_ms": 3500,
+      "quest": 51042
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "quest": 51042,
+      "entry": 1001042,
+      "reward": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_rewarded",
+      "label": "p earns the trust of Flamecrest",
+      "equals": 1,
+      "within_ms": 3500,
+      "quest": 51042
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "quest": 51043,
+      "entry": 1001042
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "p receives the seared meat",
+      "equals": 1,
+      "within_ms": 3500,
+      "item": 943004
+    },
+    {
+      "action": "set_health",
+      "actor": "w",
+      "maximum": 120000,
+      "value": 120000
+    },
+    {
+      "action": "quest_accept",
+      "actor": "w",
+      "quest": 51042,
+      "entry": 1001042
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "quest_status",
+      "label": "w takes the first quest",
+      "equals": 3,
+      "within_ms": 3500,
+      "quest": 51042
+    },
+    {
+      "action": "add_item",
+      "actor": "w",
+      "item": 3667,
+      "count": 5
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "quest_status",
+      "label": "w has the five portions",
+      "equals": 1,
+      "within_ms": 3500,
+      "quest": 51042
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "w",
+      "quest": 51042,
+      "entry": 1001042,
+      "reward": 0
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "quest_rewarded",
+      "label": "w earns the trust of Flamecrest",
+      "equals": 1,
+      "within_ms": 3500,
+      "quest": 51042
+    },
+    {
+      "action": "quest_accept",
+      "actor": "w",
+      "quest": 51043,
+      "entry": 1001042
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "item_count",
+      "label": "w receives the seared meat",
+      "equals": 1,
+      "within_ms": 3500,
+      "item": 943004
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "p",
+      "guid": 9865
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 1043,
+      "radius": 14,
+      "as": "shared"
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "w",
+      "guid": 9865
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 943004,
+      "spell": 957388,
+      "target": "shared"
+    },
+    {
+      "action": "wait",
+      "ms": 1400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "label": "Only the first player earns the first feeding",
+      "equals": 1,
+      "within_ms": 3500,
+      "quest": 51043,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "quest_objective_count",
+      "label": "No automatic party credit",
+      "equals": 0,
+      "within_ms": 3500,
+      "quest": 51043,
+      "index": 0
+    },
+    {
+      "action": "use_item",
+      "actor": "w",
+      "item": 943004,
+      "spell": 957388,
+      "target": "shared"
+    },
+    {
+      "action": "wait",
+      "ms": 1400
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "quest_objective_count",
+      "label": "Another carrier cannot immediately feed the same whelp",
+      "equals": 0,
+      "within_ms": 3500,
+      "quest": 51043,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "shared",
+      "metric": "aura_apply_count",
+      "label": "Only one feeding has landed",
+      "equals": 1,
+      "within_ms": 3500,
+      "spell": 957388
+    },
+    {
+      "action": "assert",
+      "actor": "shared",
+      "metric": "aura",
+      "label": "The native one-minute pacify expires",
+      "equals": 0,
+      "within_ms": 66500,
+      "spell": 957388
+    },
+    {
+      "action": "creature_attack",
+      "actor": "shared",
+      "target": "p"
+    },
+    {
+      "action": "snapshot",
+      "actor": "shared",
+      "metric": "spell_cast_count",
+      "spell": 11839,
+      "save_as": "old_fireballs"
+    },
+    {
+      "action": "assert",
+      "actor": "shared",
+      "metric": "spell_cast_count",
+      "spell": 11839,
+      "min": 1,
+      "relative_to": "old_fireballs",
+      "within_ms": 11500,
+      "label": "The same whelp can cast Fireball after it finishes eating"
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "w",
+      "guid": 9865
+    },
+    {
+      "action": "wait",
+      "ms": 650
+    },
+    {
+      "action": "use_item",
+      "actor": "w",
+      "item": 943004,
+      "spell": 957388,
+      "target": "shared"
+    },
+    {
+      "action": "wait",
+      "ms": 1400
+    },
+    {
+      "action": "assert",
+      "actor": "w",
+      "metric": "quest_objective_count",
+      "label": "A later visitor can feed the same creature",
+      "equals": 1,
+      "within_ms": 3500,
+      "quest": 51043,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "label": "The original feeder receives no additional party credit",
+      "equals": 1,
+      "within_ms": 3500,
+      "quest": 51043,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "shared",
+      "metric": "aura_apply_count",
+      "label": "The next meal starts a new fed interval",
+      "equals": 2,
+      "within_ms": 3500,
+      "spell": 957388
+    }
+  ]
+}

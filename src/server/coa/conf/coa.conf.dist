@@ -664,15 +664,17 @@ RatedSoloArena.Title.Duelist = 2300
 RatedSoloArena.Title.Gladiator = 2600
 
 #    Ascension.PvPVendors.ReleaseStage
-#        Description: The newest PvP Season 1 vendor phase the realm has released, 0-2. Each phase's
-#                     vendors stand in Champion's Hall and the Hall of Legends only once it is released,
-#                     and earlier phases stay. Changes apply on .reload config.
-#                     0 - No Season 1 PvP vendors
-#                     1 - Phase 1: Lieutenant Thorne 48051/48052, Quartermaster Hadwin, Captain Korgash
-#                         49050/49051 and Warbringer Krogash (Corporal's, Grunt's, Challenger's,
-#                         Sergeant's and Captain's)
-#                     2 - Phase 2 as well: Lieutenant Thorne 48053, Captain Korgash 49053 and both
-#                         Vik "Angry" Smalls (CoA PvP Gear, Legionnaire's, Centurion's and the Legacy lists)
+#        Description: The newest PvP Season 1 vendor phase the realm has released, 0-5. Lieutenant Thorne
+#                     (Champion's Hall) and Captain Korgash (Hall of Legends) are always there, and their
+#                     vendor categories open as the phases are released. Earlier phases stay open.
+#                     Changes apply on .reload config.
+#                     0 - PvP Rewards and the Pre-Tier gear (Corporal's, Grunt's) only
+#                     1 - Phase 1 as well: Tier 1 accessories for honor, and both Vik "Angry" Smalls, who
+#                         sell Tier 1 gear (Sergeant's, Captain's) and rewards for arena points
+#                     2 - Phase 2 as well: Tier 2 (CoA PvP Gear) and Legacy gear for honor, and the Tier 2
+#                         gear (Captain's, Centurion's) for arena points
+#                     3-5 - Phases 3 to 5 as well: vendors and categories tied to the game events 199,
+#                           200 and 221. None use them yet
 #        Default:     1
 
 Ascension.PvPVendors.ReleaseStage = 1
@@ -1392,6 +1394,22 @@ CoA.DungeonDifficulty.Mythic.BossMagicDamage = 100
 #        Default:     600
 
 CoA.DungeonDifficulty.Mythic.TrashSpellCap = 600
+
+#
+#    CoA.DungeonDifficulty.Mythic.BossSpellHealthScaling
+#        Description: Ties the spells of Mythic and Mythic+ 5-man bosses and their summons to the
+#                     maximum health of the player they hit. Applies on startup and
+#                     `.reload config`.
+#        Default:     1 - (Enabled: boss spells and DoTs scale with maximum health / 6000, counting
+#                         at most 20000 health, except on the boss's current target; named hits
+#                         deal a share of maximum health; keystones add 2% per level up to 60% of
+#                         maximum health, never less than the hit without a keystone; and seven
+#                         large bursts land over 3 seconds)
+#                     0 - (Disabled: fixed damage for every player, the full keystone damage
+#                         factor except on Ghamoo-ra's Shell Burst, which ignores keystones,
+#                         and the bursts land in one hit)
+
+CoA.DungeonDifficulty.Mythic.BossSpellHealthScaling = 1
 
 #
 #    CoA.DungeonDifficulty.Mythic.MapHealth

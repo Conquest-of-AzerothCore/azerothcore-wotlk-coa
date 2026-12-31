@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "name": "A Trail of Petals: a grouped rescuer is credited for a butterfly that is far behind",
+  "contract": [
+    "#6179 decided that a butterfly (161847) counts once its rescuer reaches Eldya (161848), wherever it is. For a",
+    "grouped player the credit also needs the butterfly within 74 yards (MaxGroupXPDistance). Butterflies now follow",
+    "from any distance, so a grouped rescuer could arrive first and lose the butterfly without credit.",
+    "The grouped hero frees a newborn in the Great Nest and goes straight to Eldya, about 150 yards away."
+  ],
+  "timeout_ms": 90000,
+  "location": {"map": 1, "x": 10821.991, "y": 448.14206, "z": 1387.287, "o": 0},
+  "players": [
+    {"id": "hero", "race": 4, "class": 1, "level": 60},
+    {"id": "friend", "race": 4, "class": 1, "level": 60}
+  ],
+  "steps": [
+    {"action": "set_phase", "label": "The hero joins the normal world phase", "actor": "hero", "value": 1},
+    {"action": "set_phase", "label": "The friend joins it too", "actor": "friend", "value": 1},
+    {"action": "wait", "label": "Let the area load", "ms": 3000},
+    {"action": "group", "label": "Form a group", "actor": "hero", "target": "friend"},
+    {"action": "prepare_quest", "label": "Fixture: the preceding quest is done", "actor": "hero", "quest": 1660016},
+    {"action": "reward_quest", "label": "Fixture: hand in the preceding quest", "actor": "hero", "quest": 1660016},
+    {"action": "prepare_quest", "label": "Fixture: the quest is in progress", "actor": "hero", "quest": 1660017,
+      "complete": false},
+    {"action": "summon_gameobject", "label": "Fixture: a newborn", "actor": "hero", "entry": 2300526, "distance": 2},
+    {"action": "use_gameobject", "label": "Rescue the newborn", "actor": "hero", "entry": 2300526},
+    {"action": "assert", "label": "The butterfly appears", "actor": "hero", "metric": "owned_creature_count",
+      "entry": 161847, "equals": 1, "within_ms": 8000},
+    {"action": "teleport", "label": "Go straight to Eldya", "actor": "hero", "map": 1, "x": 10692.6, "y": 528.19,
+      "z": 1437.811},
+    {"action": "assert", "label": "DISCRIMINATING: the grouped rescuer is credited", "actor": "hero",
+      "metric": "quest_objective_count", "quest": 1660017, "index": 1, "equals": 1, "within_ms": 5000},
+    {"action": "wait", "label": "Time for a second credit", "ms": 8000},
+    {"action": "assert", "label": "It counts only once", "actor": "hero", "metric": "quest_objective_count",
+      "quest": 1660017, "index": 1, "equals": 1}
+  ]
+}

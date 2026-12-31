@@ -524,6 +524,63 @@ public:
     }
 };
 
+class aura_worldforged_ishthel_falesh_rotation : public AuraScript
+{
+    PrepareAuraScript(aura_worldforged_ishthel_falesh_rotation);
+
+    static constexpr uint32 SchoolCount = 6;
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        uint32 const fire = spellInfo->Effects[EFFECT_0].TriggerSpell;
+        return fire && ValidateSpellInfo({ fire, fire + 1, fire + 2, fire + 3, fire + 4, fire + 5 });
+    }
+
+    uint32 SchoolBuff(uint32 school) const
+    {
+        return GetSpellInfo()->Effects[EFFECT_0].TriggerSpell + school;
+    }
+
+    void GrantNextSchool(AuraEffect const*)
+    {
+        PreventDefaultAction();
+        GetTarget()->CastSpell(GetTarget(), SchoolBuff(_nextSchool), true);
+        _nextSchool = (_nextSchool + 1) % SchoolCount;
+    }
+
+    void EndRotation(AuraEffect const*, AuraEffectHandleModes)
+    {
+        for (uint32 school = 0; school < SchoolCount; ++school)
+            GetTarget()->RemoveAurasDueToSpell(SchoolBuff(school));
+    }
+
+    void Register() override
+    {
+        OnEffectPeriodic += AuraEffectPeriodicFn(aura_worldforged_ishthel_falesh_rotation::GrantNextSchool,
+            EFFECT_0, SPELL_AURA_PERIODIC_TRIGGER_SPELL);
+        AfterEffectRemove += AuraEffectRemoveFn(aura_worldforged_ishthel_falesh_rotation::EndRotation,
+            EFFECT_0, SPELL_AURA_PERIODIC_TRIGGER_SPELL, AURA_EFFECT_HANDLE_REAL);
+    }
+
+    uint32 _nextSchool = 0;
+};
+
+class aura_worldforged_ishthel_falesh_school : public AuraScript
+{
+    PrepareAuraScript(aura_worldforged_ishthel_falesh_school);
+
+    void LeaveNextSchoolToRotation(AuraEffect const*)
+    {
+        PreventDefaultAction();
+    }
+
+    void Register() override
+    {
+        OnEffectPeriodic += AuraEffectPeriodicFn(aura_worldforged_ishthel_falesh_school::LeaveNextSchoolToRotation,
+            EFFECT_1, SPELL_AURA_PERIODIC_TRIGGER_SPELL);
+    }
+};
+
 class worldforged_item_spell_contracts : public GlobalScript
 {
 public:
@@ -556,5 +613,7 @@ void AddSC_AscensionWorldforgedItemProcs()
     RegisterSpellScript(spell_worldforged_grant_next_spell);
     RegisterSpellScript(aura_worldforged_niby_training_collar);
     RegisterSpellScript(aura_worldforged_blaze_running);
+    RegisterSpellScript(aura_worldforged_ishthel_falesh_rotation);
+    RegisterSpellScript(aura_worldforged_ishthel_falesh_school);
     new worldforged_blaze_runners_fall();
 }

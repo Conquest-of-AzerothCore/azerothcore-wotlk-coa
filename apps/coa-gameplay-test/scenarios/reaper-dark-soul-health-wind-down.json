@@ -1,0 +1,416 @@
+{
+  "schema": 1,
+  "name": "Dark Soul: health winds down without extra loss",
+  "contract": [
+    "Owner rule of 2026-12-28: when Armor of Living Souls ends, the Reaper keeps the current health up to the normal",
+    "maximum, like a Battlemaster trinket. The Stamina 707091 of Dark Soul 706784 follows the armor penetration rating on",
+    "its 10 sec tick; a changed rating reapplies it, which must not cut current health by the health of all that Stamina",
+    "(100 rating: 1000 health). 39922 adds 10 rating, 823767 gives 100 rating and 115411 gives 50% armor penetration."
+  ],
+  "timeout_ms": 150000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500574
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 823767,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 115411,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 706784
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 26000
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "max_health",
+      "save_as": "base"
+    },
+    {
+      "action": "assert",
+      "label": "Setup: full health at the normal maximum",
+      "actor": "reaper",
+      "metric": "health_pct",
+      "min": 99.99
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "health",
+      "save_as": "base_health"
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 39922,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 10500
+    },
+    {
+      "action": "assert",
+      "label": "Ten more armor penetration rating raise the maximum by 100",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION a rating gain costs no health",
+      "actor": "reaper",
+      "metric": "health",
+      "relative_to": "base_health",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 39922,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 10500
+    },
+    {
+      "action": "assert",
+      "label": "Losing the rating restores the maximum",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION a rating loss only removes the health above the maximum",
+      "actor": "reaper",
+      "metric": "health",
+      "relative_to": "base_health",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "The bonus is up",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "ratio_to": "base",
+      "min": 0.43,
+      "max": 0.5
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 3300
+    },
+    {
+      "action": "wait",
+      "ms": 26000
+    },
+    {
+      "action": "assert",
+      "label": "The bonus is gone",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Health above the normal maximum winds down to it",
+      "actor": "reaper",
+      "metric": "health",
+      "relative_to": "base_health",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500574,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 26000
+    },
+    {
+      "action": "assert",
+      "label": "The bonus is gone again",
+      "actor": "reaper",
+      "metric": "max_health",
+      "relative_to": "base",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Health below the normal maximum is untouched",
+      "actor": "reaper",
+      "metric": "health",
+      "equals": 3000
+    }
+  ]
+}

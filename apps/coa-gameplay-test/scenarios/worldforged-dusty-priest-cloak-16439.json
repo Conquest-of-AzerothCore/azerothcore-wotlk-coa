@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "name": "Worldforged Darkshire Grave (Dusty Priest Cloak) stands only once in Duskwood (#16439)",
+  "contract": [
+    "#16439: the Worldforged Darkshire Grave pickup (90272) stood twice in Tranquil Gardens Cemetery in Duskwood.",
+    "Spawn 6940393 at (-10985, -1339.7, 51.598) is gone. Spawn 6940312 stays, moved by 0.4 yd. It opens and holds",
+    "Dusty Priest Cloak (450588)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -10987.97,
+    "y": -1280.47,
+    "z": 52.92,
+    "o": 3.14
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16439: Darkshire Grave is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90272,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16439: Darkshire Grave stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6940312,
+      "spawn_type": "gameobject",
+      "x": -10988.9723,
+      "y": -1280.4664,
+      "z": 52.73,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "#16439: Darkshire Grave rests on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940312,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 90272
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16439: Darkshire Grave opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16439: Darkshire Grave offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 450588,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -10985,
+      "y": -1339.7,
+      "z": 51.698,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "#16439: the actor is at the removed spot",
+      "actor": "p",
+      "metric": "position_x",
+      "min": -10987,
+      "max": -10983
+    },
+    {
+      "action": "assert",
+      "label": "#16439: the second Darkshire Grave 6940393 is gone",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90272,
+      "equals": 0
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Disturbed Sand (Dustwhisper Legguards) stands at its corrected spot (#16239)",
+  "contract": [
+    "#16239: the Worldforged Disturbed Sand pickup (515747, guid 6941668) stood on top of the ground in Tanaris",
+    "at z 30.791 and looked like it floated. It now sits 0.4 yd in the ground. It opens and holds Dustwhisper",
+    "Legguards (515747)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -8634,
+    "y": -2564,
+    "z": 30.76,
+    "o": 3.14
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16239: Disturbed Sand is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 515747,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16239: Disturbed Sand stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6941668,
+      "spawn_type": "gameobject",
+      "x": -8635,
+      "y": -2564,
+      "z": 30.382,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "#16239: Disturbed Sand sits 0.4 yd in the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941668,
+      "spawn_type": "gameobject",
+      "min": -0.5,
+      "max": -0.3
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 515747
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16239: Disturbed Sand opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16239: Disturbed Sand offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 515747,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "name": "The Denholms' Rest",
+  "contract": "Each spirit retains Father Dayton's ghost effect before, during and after Release Spirit. Alkuin faces the room. Each surrender credits its own objective and allows a return to Dayton.",
+  "timeout_ms": 110000,
+  "location": {
+    "map": 0,
+    "x": 554.661,
+    "y": 1643.14,
+    "z": 137.42,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 5,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 60000,
+      "maximum": 60000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "entry": 360117,
+      "quest": 255148
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "item_count",
+      "label": "Dayton supplies the talisman",
+      "within_ms": 5700,
+      "item": 355230,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 1057.25,
+      "y": 1598.6,
+      "z": 29.063,
+      "o": 1.35
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_aura_count",
+      "label": "Alkuin is spectral at rest",
+      "within_ms": 5700,
+      "entry": 255540,
+      "spell": 22650,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_orientation",
+      "label": "Alkuin looks across the farmhouse floor",
+      "within_ms": 5700,
+      "entry": 255540,
+      "min": 4.49,
+      "max": 4.493
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 355230,
+      "spell": 355837
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_can_attack",
+      "label": "Alkuin turns hostile",
+      "within_ms": 5700,
+      "entry": 255540,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_aura_count",
+      "label": "Alkuin is spectral in combat",
+      "within_ms": 5700,
+      "entry": 255540,
+      "spell": 22650,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1900
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255540,
+      "radius": 15,
+      "as": "alkuin"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255540,
+      "damage_pct": 30
+    },
+    {
+      "action": "set_health",
+      "actor": "alkuin",
+      "value": 90,
+      "label": "Simulate damage through the half-health trigger"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "label": "Alkuin gives credit",
+      "within_ms": 5700,
+      "quest": 255148,
+      "index": 0,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "label": "Marlis still needs release",
+      "within_ms": 5700,
+      "quest": 255148,
+      "index": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_can_attack",
+      "label": "Alkuin calms down",
+      "within_ms": 5700,
+      "entry": 255540,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_aura_count",
+      "label": "Alkuin is spectral after the reset",
+      "within_ms": 5700,
+      "entry": 255540,
+      "spell": 22650,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 1008,
+      "y": 1560,
+      "z": 28.946,
+      "o": 1.55
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_aura_count",
+      "label": "Marlis is spectral at rest",
+      "within_ms": 5700,
+      "entry": 255541,
+      "spell": 22650,
+      "equals": 1
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 355230,
+      "spell": 355837
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_can_attack",
+      "label": "Marlis turns hostile",
+      "within_ms": 5700,
+      "entry": 255541,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_aura_count",
+      "label": "Marlis is spectral in combat",
+      "within_ms": 5700,
+      "entry": 255541,
+      "spell": 22650,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1900
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 255541,
+      "radius": 15,
+      "as": "marlis"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 255541,
+      "damage_pct": 30
+    },
+    {
+      "action": "set_health",
+      "actor": "marlis",
+      "value": 90,
+      "label": "Simulate damage through the half-health trigger"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "label": "Marlis gives credit",
+      "within_ms": 5700,
+      "quest": 255148,
+      "index": 1,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_can_attack",
+      "label": "Marlis calms down",
+      "within_ms": 5700,
+      "entry": 255541,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_creature_aura_count",
+      "label": "Marlis is spectral after the reset",
+      "within_ms": 5700,
+      "entry": 255541,
+      "spell": 22650,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_status",
+      "label": "Both spirits released",
+      "within_ms": 5700,
+      "quest": 255148,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 554.661,
+      "y": 1643.14,
+      "z": 137.42,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "quest": 255148,
+      "entry": 360117,
+      "reward": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_rewarded",
+      "label": "Dayton accepts the quest",
+      "within_ms": 5700,
+      "quest": 255148,
+      "equals": 1
+    }
+  ]
+}

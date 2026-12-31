@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "name": "Ghost Claw's button is ready after a kill and after its own 15 sec (#16604)",
+  "contract": [
+    "Issue #16604: Ghost Claw 803985 does not reset on a kill. Its tooltip reads 'Whenever you kill an enemy, the",
+    "cooldown of this ability is reset', and its own cooldown is 15 sec in category 1124. The linked cast of its",
+    "visual 803987 has a 30 sec cooldown in the same category, which the client starts on SMSG_SPELL_GO. The kill",
+    "reset cleared 803985 only, so the button stayed locked for 30 sec. The server now clears 803987 on the client",
+    "after its SMSG_SPELL_GO. Killing an enemy that Ghost Claw never touched makes the button ready, and without a",
+    "kill the button is locked during the 15 sec and ready after them."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {"id": "reaper", "race": 10, "class": 30, "level": 80, "melee_hit_rating": 10000, "spell_hit_rating": 10000,
+     "expertise_rating": 10000}
+  ],
+  "location": {"map": 530, "x": 10349.6, "y": -6357.29, "z": 33.4026, "o": 5.31605},
+  "creatures": [
+    {"id": "clawed", "owner": "reaper", "entry": 299, "level": 80, "health": 1000000, "distance": 2},
+    {"id": "victim", "owner": "reaper", "entry": 299, "level": 1, "health": 100, "distance": 2}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let spawn AI and scaling settle", "ms": 5000},
+    {"action": "learn", "actor": "reaper", "spell": 803985},
+    {"action": "cast", "actor": "reaper", "spell": 803985, "target": "clawed"},
+    {"action": "assert", "label": "SETUP: Ghost Claw was cast", "actor": "reaper", "metric": "cast_failure",
+     "spell": 803985, "equals": 0},
+    {"action": "assert", "label": "SETUP: the client saw the claw visual", "actor": "reaper",
+     "metric": "spell_go_count", "spell": 803987, "equals": 1, "within_ms": 1000},
+    {"action": "assert", "label": "CONTROL: the button is locked before the kill", "actor": "reaper",
+     "metric": "client_cooldown_ready", "spell": 803985, "equals": 0},
+    {"action": "set_health", "label": "Prepare a separate enemy that dies to one auto attack", "actor": "victim",
+     "value": 1},
+    {"action": "attack", "actor": "reaper", "target": "victim"},
+    {"action": "assert", "label": "SETUP: the separate enemy dies", "actor": "victim", "metric": "health",
+     "equals": 0, "within_ms": 9000},
+    {"action": "assert", "label": "DISCRIMINATING: the kill makes the client's button ready", "actor": "reaper",
+     "metric": "client_cooldown_ready", "spell": 803985, "equals": 1, "within_ms": 1000},
+    {"action": "stop_attack", "actor": "reaper"},
+    {"action": "wait", "ms": 1600},
+    {"action": "cast", "actor": "reaper", "spell": 803985, "target": "clawed"},
+    {"action": "assert", "label": "SETUP: the second Ghost Claw was cast", "actor": "reaper",
+     "metric": "spell_go_count", "spell": 803987, "equals": 2, "within_ms": 1000},
+    {"action": "wait", "ms": 10000},
+    {"action": "assert", "label": "CONTROL: without a kill the button is still locked after 10 sec",
+     "actor": "reaper", "metric": "client_cooldown_ready", "spell": 803985, "equals": 0},
+    {"action": "wait", "ms": 5500},
+    {"action": "assert", "label": "DISCRIMINATING: the button is ready after Ghost Claw's own 15 sec",
+     "actor": "reaper", "metric": "client_cooldown_ready", "spell": 803985, "equals": 1}
+  ]
+}

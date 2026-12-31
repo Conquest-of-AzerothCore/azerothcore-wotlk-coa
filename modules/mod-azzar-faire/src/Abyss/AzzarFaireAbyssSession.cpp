@@ -1014,6 +1014,23 @@ namespace AzzarFaire::Abyss
         return true;
     }
 
+    void Session::OnAbility(Player* player, uint32 spell)
+    {
+        Member* member = FindMember(player->GetGUID());
+        if (_state != State::Playing || !member || !IsActive(*member))
+            return;
+
+        if (spell == SpellSprint)
+        {
+            player->KilledMonsterCredit(SprintCreditEntry);
+            return;
+        }
+
+        player->KilledMonsterCredit(JumpCreditEntry);
+        if (++member->jumps == LeapOfFaithJumps)
+            Award(player, AchievementLeapOfFaith);
+    }
+
     void Session::FinishArriving()
     {
         std::vector<ObjectGuid> absent;
@@ -1070,6 +1087,7 @@ namespace AzzarFaire::Abyss
                 member.out = false;
                 member.playedMs = 0;
                 member.falls = 0;
+                member.jumps = 0;
                 player->AddAura(SpellVortex, player);
                 player->AddAura(SpellPreGame, player);
                 player->GetSession()->SendAreaTriggerMessage(EntityName);
@@ -1207,13 +1225,15 @@ namespace AzzarFaire::Abyss
             if (reward.tickets)
                 GiveItem(player, ItemTicket, reward.tickets);
             if (reward.win)
+            {
                 Award(player, AchievementWin);
+                player->KilledMonsterCredit(WinCreditEntry);
+            }
             if (reward.untouched)
                 Award(player, AchievementUntouched);
-            if (!reward.questCredit)
+            if (!reward.completed)
                 continue;
-            if (player->GetQuestStatus(QuestOne) == QUEST_STATUS_INCOMPLETE)
-                player->KilledMonsterCredit(CreditOneEntry);
+            player->KilledMonsterCredit(MatchCreditEntry);
             if (player->GetQuestStatus(QuestTwo) == QUEST_STATUS_INCOMPLETE)
                 player->KilledMonsterCredit(CreditTwoEntry);
         }

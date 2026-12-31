@@ -294,6 +294,8 @@ constexpr std::array<uint16, 10> MODULE_EXTENSION_OPCODES = {
 constexpr std::array<uint16, 6> CORE_EXTENSION_OPCODES = {CMSG_RESET_DUNGEONS, CMSG_PORT_GRAVEYARD,
     CMSG_TAXI_REQUEST_EARLY_LANDING, CMSG_STABLE_DELETE_PET, CMSG_QUERY_INSTANCE_BINDS, CMSG_RESET_INSTANCE};
 
+constexpr uint16 CMSG_OBSERVER_ATTESTATION_ANSWER = 0x06E7;
+
 struct ExtensionOpcodeIdentity {
   uint16 Opcode;
   char const *Name;
@@ -2182,27 +2184,34 @@ public:
     std::lock_guard<std::mutex> lock(_stateLock);
     _advancementPending.insert(player->GetGUID().GetCounter());
     _advancementSent.erase(player->GetGUID().GetCounter());
+    if (player->IsInWorld())
+      _clientActiveSpecs.erase(player->GetGUID().GetCounter());
   }
 
   void OnPlayerActiveMover(Player* player)
   {
+    bool activeSpecNeeded = false;
     {
       std::lock_guard<std::mutex> lock(_stateLock);
       if (!_advancementPending.erase(player->GetGUID().GetCounter()))
         return;
       _advancementSent.insert(player->GetGUID().GetCounter());
+      activeSpecNeeded = _clientActiveSpecs.insert(player->GetGUID().GetCounter()).second;
     }
-    SendCharacterAdvancementState(player);
+    SendCharacterAdvancementState(player, activeSpecNeeded);
   }
 
-  void SendCharacterAdvancementState(Player* player)
+  void SendCharacterAdvancementState(Player* player, bool activeSpecNeeded = true)
   {
-    WorldPacket packet(SMSG_CHARACTER_ADVANCEMENT_ACTIVE_SPEC, sizeof(uint32) * 2);
     bool const wildcard = AscensionWildcard::IsWildcardHero(player);
-    packet << (wildcard ? AscensionWildcard::ActiveSpec(player) : ActiveSlot(player))
-           << uint32(wildcard || IsAscensionCustomClass(player) || AscensionFreepick::HasFreepickBuild(player) ?
-        AscensionWildcard::SPECIALIZATION_COUNT : 1);
-    player->GetSession()->SendPacket(&packet);
+    if (activeSpecNeeded)
+    {
+      WorldPacket packet(SMSG_CHARACTER_ADVANCEMENT_ACTIVE_SPEC, sizeof(uint32) * 2);
+      packet << (wildcard ? AscensionWildcard::ActiveSpec(player) : ActiveSlot(player))
+             << uint32(wildcard || IsAscensionCustomClass(player) || AscensionFreepick::HasFreepickBuild(player) ?
+          AscensionWildcard::SPECIALIZATION_COUNT : 1);
+      player->GetSession()->SendPacket(&packet);
+    }
 
     uint32 const sent = SendKnownTalentEntries(player);
     if (wildcard)
@@ -3741,7 +3750,10 @@ public:
         {
             std::lock_guard<std::mutex> lock(_stateLock);
             if (!_advancementSent.count(player->GetGUID().GetCounter()))
+            {
+                _clientActiveSpecs.erase(player->GetGUID().GetCounter());
                 return;
+            }
         }
         WorldPacket packet(SMSG_CHARACTER_ADVANCEMENT_ACTIVE_SPEC, sizeof(uint32) * 2);
         packet << ActiveSlot(player) << uint32(AscensionWildcard::SPECIALIZATION_COUNT);
@@ -3841,6 +3853,7 @@ public:
     _proficiencySynchronizations.erase(player->GetGUID().GetCounter());
     _advancementPending.erase(player->GetGUID().GetCounter());
     _advancementSent.erase(player->GetGUID().GetCounter());
+    _clientActiveSpecs.erase(player->GetGUID().GetCounter());
     _unclaimedRankGains.erase(player->GetGUID().GetCounter());
     if (ReceivesClientRequests(player))
       _pendingTalentRequests.erase(player->GetSession()->GetAccountId());
@@ -4160,6 +4173,7 @@ private:
   std::unordered_set<uint32> _proficiencySynchronizations;
   std::unordered_set<uint32> _advancementPending;
   std::unordered_set<uint32> _advancementSent;
+  std::unordered_set<uint32> _clientActiveSpecs;
   std::unordered_map<uint32, std::unordered_set<uint32>> _unclaimedRankGains;
   struct TalentRequest
   {
@@ -6999,13 +7013,15 @@ private:
       row.Values[SPELL_WIRE_SLOT(SPELL_CATEGORY_FIELD)] = 0;
       row.Values[SPELL_WIRE_SLOT(SPELL_CATEGORY_RECOVERY_TIME_FIELD)] = 0;
     }
-    if (info->Id == 520292 || info->Id == 520857 ||
+    if (info->Id == 520292 || info->Id == 520857 || info->Id == 680337 ||
         (info->SpellFamilyName == 27 && info->Id >= 806437 && info->Id <= 806443))
     {
       row.Values[SPELL_WIRE_SLOT(SPELL_CATEGORY_FIELD)] = info->GetCategory();
       row.Values[SPELL_WIRE_SLOT(SPELL_RECOVERY_TIME_FIELD)] = info->RecoveryTime;
       row.Values[SPELL_WIRE_SLOT(SPELL_CATEGORY_RECOVERY_TIME_FIELD)] = info->CategoryRecoveryTime;
     }
+    if (IsAscensionReaperDeathwind(info) && info->DurationEntry)
+      row.Values[SPELL_WIRE_SLOT(SPELL_DURATION_INDEX_FIELD)] = info->DurationEntry->ID;
     if (info->Id == AscensionPyromancer::ConjureCampfire && info->DurationEntry)
     {
       row.Values[SPELL_WIRE_SLOT(SPELL_DURATION_INDEX_FIELD)] = info->DurationEntry->ID;
@@ -7021,6 +7037,11 @@ private:
     if (info->SpellFamilyName == 27 &&
         (info->Id == 500074 || (info->Id >= 572727 && info->Id <= 572732)) && info->RangeEntry)
       row.Values[SPELL_WIRE_SLOT(SPELL_RANGE_INDEX_FIELD)] = info->RangeEntry->ID;
+    if (AscensionCultist::Named(info, AscensionCultist::EntropicSlam) && info->RangeEntry)
+    {
+      row.Values[SPELL_ATTRIBUTES_FIELD + 1] = info->AttributesEx;
+      row.Values[SPELL_WIRE_SLOT(SPELL_RANGE_INDEX_FIELD)] = info->RangeEntry->ID;
+    }
     if (info->Id == VAULT_CLIENT_SPELL)
       row.Values[SPELL_WIRE_SLOT(SPELL_VISUAL_FIELD)] = CHARGE_SPELL_VISUAL;
     if (info->Id == GUARDIAN_STANDARD_OF_RECOVERY_AURA)
@@ -9549,6 +9570,8 @@ private:
 
         if (IsEquipmentAppearance(appearance->second))
             sScriptMgr->OnPlayerCoAProgress(player, CoAProgressEvent::AppearanceCollected, appearanceId);
+        else if (_petCategories.contains(appearance->second.PrimaryCategory))
+            sScriptMgr->OnPlayerCoAProgress(player, CoAProgressEvent::PetAppearanceCollected, appearanceId);
 
         if (!state.CollectedAppearances.insert(appearanceId).second)
             return;
@@ -10967,7 +10990,7 @@ public:
     if (opcode < firstOpcode || opcode > lastOpcode)
       return true;
 
-    if (opcode == CMSG_ANTICHEAT_ALERT)
+    if (opcode == CMSG_ANTICHEAT_ALERT || opcode == CMSG_OBSERVER_ATTESTATION_ANSWER)
       return true;
 
     if (std::find(CORE_EXTENSION_OPCODES.begin(), CORE_EXTENSION_OPCODES.end(), opcode) !=

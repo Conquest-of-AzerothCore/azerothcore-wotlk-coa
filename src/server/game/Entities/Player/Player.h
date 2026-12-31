@@ -1018,6 +1018,13 @@ enum PlayerXPSource
     XPSOURCE_PROFESSION_SKILL = 6
 };
 
+// CoA's SPELL_AURA_MOD_XP_PCT MiscValue is a mask of XP sources.
+enum XPSourceMask : int32
+{
+    XP_SOURCE_MASK_KILL         = 1,
+    XP_SOURCE_MASK_BATTLEGROUND = 8
+};
+
 enum InstantFlightGossipAction
 {
     GOSSIP_ACTION_TOGGLE_INSTANT_FLIGHT = 500
@@ -2336,7 +2343,9 @@ public:
 
     bool GetsRecruitAFriendBonus(bool forXP);
     bool GetsRecruitAFriendXPBonus(PlayerXPSource xpSource);
-    [[nodiscard]] static uint32 RecruitAFriendBonusXP(uint32 xp) { return xp / 2; }
+    float GetXPBonusAuraMultiplier(PlayerXPSource xpSource, Unit const* victim = nullptr);
+    float GetRecruitAFriendXPMultiplier(PlayerXPSource xpSource, Unit const* victim = nullptr);
+    uint32 GetRecruitAFriendBonusXP(uint32 xp, PlayerXPSource xpSource, Unit const* victim = nullptr);
     uint8 GetGrantableLevels() const { return m_grantableLevels; }
     void SetGrantableLevels(uint8 val);
 

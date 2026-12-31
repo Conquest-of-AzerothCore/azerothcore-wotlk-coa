@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "name": "Two Argent Dawn jobs at level 50",
+  "contract": "Check the level gate and independence of both offers.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": 2224.43,
+    "y": -4651.1,
+    "z": 73.848,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 8,
+      "class": 1,
+      "level": 49
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 550001 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 550001
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 550000 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 550000
+    },
+    {
+      "action": "set_level",
+      "actor": "p",
+      "value": 50
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 550001 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 550001
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 550000 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 550000
+    }
+  ]
+}

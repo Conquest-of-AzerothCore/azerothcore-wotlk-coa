@@ -1,6 +1,7 @@
 #ifndef MOD_COA_RAID_DIFFICULTY_WORLD_BOSS_INSTANCE_H
 #define MOD_COA_RAID_DIFFICULTY_WORLD_BOSS_INSTANCE_H
 
+#include "AscensionDungeonRelease.h"
 #include "AscensionRaidReleasePolicy.h"
 #include "AscensionWorldBossLoot.h"
 #include "Chat.h"
@@ -245,6 +246,7 @@ namespace coa_world_boss_instance
         Config const& config)
     {
         AscensionWorldBossLoot::DropNoRelics(config.bossEntry);
+        CoAAddWorldBossShrine(config.bossMap, config.worldMap, config.shrine);
         new go_altar(altar, config);
         new go_exit(leave, config);
         new boss_death(death, config);

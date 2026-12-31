@@ -6,6 +6,8 @@
 #include "PlayerScript.h"
 #include "ScriptedGossip.h"
 #include "ScriptMgr.h"
+#include "SpellScript.h"
+#include "SpellScriptLoader.h"
 #include "WorldSession.h"
 
 using namespace AzzarFaire::Abyss;
@@ -84,6 +86,24 @@ public:
     }
 };
 
+class spell_azzar_abyss_ability : public SpellScript
+{
+    PrepareSpellScript(spell_azzar_abyss_ability);
+
+    void CountUse()
+    {
+        Unit* caster = GetCaster();
+        Player* player = caster ? caster->ToPlayer() : nullptr;
+        if (Session* session = player ? FindSession(player->GetMap()) : nullptr)
+            session->OnAbility(player, GetSpellInfo()->Id);
+    }
+
+    void Register() override
+    {
+        AfterCast += SpellCastFn(spell_azzar_abyss_ability::CountUse);
+    }
+};
+
 void AddSC_azzar_faire_abyss()
 {
     AzzarFaire::RegisterGame(AzzarFaire::Game::Abyss, [](InstanceMap* map, AzzarFaire::PendingStart start)
@@ -93,4 +113,5 @@ void AddSC_azzar_faire_abyss()
     });
     new npc_azzar_mizzle();
     new AzzarFaireAbyssPlayer();
+    RegisterSpellScript(spell_azzar_abyss_ability);
 }

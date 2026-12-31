@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionBattlegroundCombat.h"
+#include "AscensionClientSpellPatches.h"
 #include "AscensionCultist.h"
 #include "AscensionCultistData.h"
 #include "DBCStores.h"
@@ -17,6 +18,8 @@
 #include <vector>
 namespace AscensionCultist
 {
+constexpr uint32 SelfRange = 1;
+
 void ApplyContracts(SpellInfo* info)
 {
     if (!info || info->SpellFamilyName != 31)
@@ -113,6 +116,13 @@ void ApplyContracts(SpellInfo* info)
         info->AscensionIgnoreAbsorb = Named(info, 805116);
     if (Any(info, {806222, 804152}))
         info->AscensionFlatAfterWeaponPercent = true;
+    if (Named(info, EntropicSlam))
+        if (SpellRangeEntry const* range = sSpellRangeStore.LookupEntry(SelfRange))
+        {
+            info->RangeEntry = range;
+            info->AttributesEx &= ~SPELL_ATTR1_INITIATE_COMBAT;
+            Ascension::ClientSpellPatches::Instance().Register(id);
+        }
     if (Named(info, 567524))
         aura(0, SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, 0, SPELL_SCHOOL_MASK_ALL, TARGET_UNIT_CASTER);
     if (id == 500727)

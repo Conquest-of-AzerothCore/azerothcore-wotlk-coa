@@ -4443,5 +4443,9 @@ bool Creature::IsUpdateNeeded()
     if (m_formation && m_formation->GetLeader() != this)
         return true;
 
+    // The open roll on this corpse is closed by its own update
+    if (m_groupLootTimer && getDeathState() == DeathState::Corpse)
+        return true;
+
     return false;
 }

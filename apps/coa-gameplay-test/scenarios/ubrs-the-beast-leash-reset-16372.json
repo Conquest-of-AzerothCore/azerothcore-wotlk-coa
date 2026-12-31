@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "name": "The Beast resets when she is pulled out of her area on Heroic",
+  "contract": [
+    "Issue 16372: on Heroic and Mythic The Beast (10430) walked home without the reset the other leashed bosses have, because",
+    "her script ended the chase at y -505 before her leash was reached. Crossing that line now resets her: the players see",
+    "'The Beast has lost interest in fighting with you.', she vanishes, and she is back in her lair about 10 s later at full",
+    "health. The whole patrol in front of the lair stays inside her leash. Somebody reaching her lair while she is gone does",
+    "not start her patrol; reaching it after she is back does."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "gm",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "security": 2,
+      "melee_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "gm",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "gm",
+      "map": 229,
+      "x": 75.26,
+      "y": -547.68,
+      "z": 111.0,
+      "o": 0,
+      "keep_combat": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: gm is in a Heroic Upper Blackrock Spire",
+      "actor": "gm",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_phase",
+      "actor": "gm",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "gm",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "area_trigger",
+      "actor": "gm",
+      "id": 2066
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "gm",
+      "entry": 10430,
+      "as": "beast",
+      "radius": 100
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the area trigger sends The Beast out on her patrol",
+      "actor": "beast",
+      "metric": "position_x",
+      "max": 112,
+      "within_ms": 20000
+    },
+    {
+      "action": "attack",
+      "actor": "gm",
+      "target": "beast"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: The Beast is in combat",
+      "actor": "beast",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: The Beast reaches gm in front of her lair",
+      "actor": "beast",
+      "metric": "position_x",
+      "max": 92,
+      "within_ms": 20000
+    },
+    {
+      "action": "teleport",
+      "actor": "gm",
+      "map": 229,
+      "x": 27.9,
+      "y": -513.9,
+      "z": 111.0,
+      "o": 0,
+      "keep_combat": true
+    },
+    {
+      "action": "assert",
+      "label": "She follows gm to the west end of her patrol",
+      "actor": "beast",
+      "metric": "position_x",
+      "max": 45,
+      "within_ms": 25000
+    },
+    {
+      "action": "assert",
+      "label": "She keeps fighting inside the line",
+      "actor": "beast",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "gm",
+      "target": "beast",
+      "pct": 50
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: The Beast is hurt",
+      "actor": "beast",
+      "metric": "health_pct",
+      "max": 99
+    },
+    {
+      "action": "snapshot",
+      "actor": "gm",
+      "metric": "monster_chat_count",
+      "save_as": "chats"
+    },
+    {
+      "action": "teleport",
+      "actor": "gm",
+      "map": 229,
+      "x": 91.38,
+      "y": -453.98,
+      "z": 116.6,
+      "o": 0,
+      "keep_combat": true
+    },
+    {
+      "action": "assert",
+      "label": "The Beast is back at her spawn point once she follows gm out of the arena, x",
+      "actor": "beast",
+      "metric": "position_x",
+      "min": 122,
+      "max": 126,
+      "within_ms": 40000
+    },
+    {
+      "action": "assert",
+      "label": "Her reset is announced",
+      "actor": "gm",
+      "metric": "monster_chat_count",
+      "relative_to": "chats",
+      "min": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "She is back at her spawn point, y",
+      "actor": "beast",
+      "metric": "position_y",
+      "min": -566,
+      "max": -561
+    },
+    {
+      "action": "teleport",
+      "actor": "gm",
+      "map": 229,
+      "x": 75.26,
+      "y": -547.68,
+      "z": 111.0,
+      "o": 0,
+      "keep_combat": true
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "She is still gone 6 s later",
+      "actor": "gm",
+      "metric": "nearby_creature_at_client",
+      "entry": 10430,
+      "equals": 0
+    },
+    {
+      "action": "area_trigger",
+      "actor": "gm",
+      "id": 2066
+    },
+    {
+      "action": "assert",
+      "label": "She returns about 10 s after the reset",
+      "actor": "gm",
+      "metric": "nearby_creature_at_client",
+      "entry": 10430,
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "She returns at full health",
+      "actor": "beast",
+      "metric": "health_pct",
+      "equals": 100
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "She waits in her lair until somebody reaches it again",
+      "actor": "beast",
+      "metric": "position_x",
+      "min": 122,
+      "max": 126
+    },
+    {
+      "action": "area_trigger",
+      "actor": "gm",
+      "id": 2066
+    },
+    {
+      "action": "assert",
+      "label": "Reaching her lair once she is back starts her patrol again",
+      "actor": "beast",
+      "metric": "position_x",
+      "max": 112,
+      "within_ms": 20000
+    }
+  ]
+}

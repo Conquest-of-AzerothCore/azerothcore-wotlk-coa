@@ -1,0 +1,644 @@
+{
+  "schema": 1,
+  "name": "Dungeon casts behind the not-interruptible shield ignore silences",
+  "contract": [
+    "Ten dungeon casts have no interrupt flag but carried the silence prevention type, so the client drew a kickable bar.",
+    "Without that prevention type the bar shows the shield and a silence on the caster no longer cuts the cast. Petrify (380440) is kickable and still is."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 1,
+    "x": 2090.68,
+    "y": -4663.18,
+    "z": 47.4153,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 2,
+      "class": 8,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "p2",
+      "race": 2,
+      "class": 8,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "p3",
+      "race": 2,
+      "class": 8,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "p4",
+      "race": 2,
+      "class": 8,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "p5",
+      "race": 2,
+      "class": 8,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "c6422",
+      "owner": "p1",
+      "entry": 4090,
+      "distance": 5
+    },
+    {
+      "id": "c15037",
+      "owner": "p2",
+      "entry": 4090,
+      "distance": 5
+    },
+    {
+      "id": "c17616",
+      "owner": "p3",
+      "entry": 4090,
+      "distance": 5
+    },
+    {
+      "id": "c29473",
+      "owner": "p4",
+      "entry": 4090,
+      "distance": 5
+    },
+    {
+      "id": "c256811",
+      "owner": "p5",
+      "entry": 4090,
+      "distance": 5
+    },
+    {
+      "id": "c256825",
+      "owner": "p1",
+      "entry": 4090,
+      "distance": 5
+    },
+    {
+      "id": "c257029",
+      "owner": "p2",
+      "entry": 4090,
+      "distance": 5
+    },
+    {
+      "id": "c257100",
+      "owner": "p3",
+      "entry": 4090,
+      "distance": 5
+    },
+    {
+      "id": "c257112",
+      "owner": "p4",
+      "entry": 4090,
+      "distance": 5
+    },
+    {
+      "id": "c377384",
+      "owner": "p5",
+      "entry": 4090,
+      "distance": 5
+    },
+    {
+      "id": "c380440",
+      "owner": "p1",
+      "entry": 4090,
+      "distance": 5
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "cast",
+      "actor": "c6422",
+      "spell": 6422,
+      "triggered": false,
+      "target": "p1"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 6422 is in progress",
+      "actor": "c6422",
+      "metric": "cast_remaining_ms",
+      "spell": 6422,
+      "min": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "set_aura",
+      "actor": "p1",
+      "target": "c6422",
+      "caster": "p1",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Silence lands on the caster",
+      "actor": "c6422",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the silence does not cut 6422",
+      "actor": "c6422",
+      "metric": "cast_remaining_ms",
+      "spell": 6422,
+      "min": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "cast",
+      "actor": "c15037",
+      "spell": 15037,
+      "triggered": false,
+      "target": "p2"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 15037 is in progress",
+      "actor": "c15037",
+      "metric": "cast_remaining_ms",
+      "spell": 15037,
+      "min": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "set_aura",
+      "actor": "p2",
+      "target": "c15037",
+      "caster": "p2",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Silence lands on the caster",
+      "actor": "c15037",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the silence does not cut 15037",
+      "actor": "c15037",
+      "metric": "cast_remaining_ms",
+      "spell": 15037,
+      "min": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "p3",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "cast",
+      "actor": "c17616",
+      "spell": 17616,
+      "triggered": false,
+      "target": "p3"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 17616 is in progress",
+      "actor": "c17616",
+      "metric": "cast_remaining_ms",
+      "spell": 17616,
+      "min": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "set_aura",
+      "actor": "p3",
+      "target": "c17616",
+      "caster": "p3",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Silence lands on the caster",
+      "actor": "c17616",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the silence does not cut 17616",
+      "actor": "c17616",
+      "metric": "cast_remaining_ms",
+      "spell": 17616,
+      "min": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "p4",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "cast",
+      "actor": "c29473",
+      "spell": 29473,
+      "triggered": false,
+      "target": "p4"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 29473 is in progress",
+      "actor": "c29473",
+      "metric": "cast_remaining_ms",
+      "spell": 29473,
+      "min": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "set_aura",
+      "actor": "p4",
+      "target": "c29473",
+      "caster": "p4",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Silence lands on the caster",
+      "actor": "c29473",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the silence does not cut 29473",
+      "actor": "c29473",
+      "metric": "cast_remaining_ms",
+      "spell": 29473,
+      "min": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "p5",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "cast",
+      "actor": "c256811",
+      "spell": 256811,
+      "triggered": false,
+      "target": "p5"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 256811 is in progress",
+      "actor": "c256811",
+      "metric": "cast_remaining_ms",
+      "spell": 256811,
+      "min": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "set_aura",
+      "actor": "p5",
+      "target": "c256811",
+      "caster": "p5",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Silence lands on the caster",
+      "actor": "c256811",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the silence does not cut 256811",
+      "actor": "c256811",
+      "metric": "cast_remaining_ms",
+      "spell": 256811,
+      "min": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "cast",
+      "actor": "c256825",
+      "spell": 256825,
+      "triggered": false,
+      "target": "p1"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 256825 is in progress",
+      "actor": "c256825",
+      "metric": "cast_remaining_ms",
+      "spell": 256825,
+      "min": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "set_aura",
+      "actor": "p1",
+      "target": "c256825",
+      "caster": "p1",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Silence lands on the caster",
+      "actor": "c256825",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the silence does not cut 256825",
+      "actor": "c256825",
+      "metric": "cast_remaining_ms",
+      "spell": 256825,
+      "min": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "cast",
+      "actor": "c257029",
+      "spell": 257029,
+      "triggered": false,
+      "target": "p2"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 257029 is in progress",
+      "actor": "c257029",
+      "metric": "cast_remaining_ms",
+      "spell": 257029,
+      "min": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "set_aura",
+      "actor": "p2",
+      "target": "c257029",
+      "caster": "p2",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Silence lands on the caster",
+      "actor": "c257029",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the silence does not cut 257029",
+      "actor": "c257029",
+      "metric": "cast_remaining_ms",
+      "spell": 257029,
+      "min": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "p3",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "cast",
+      "actor": "c257100",
+      "spell": 257100,
+      "triggered": false,
+      "target": "p3"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 257100 is in progress",
+      "actor": "c257100",
+      "metric": "cast_remaining_ms",
+      "spell": 257100,
+      "min": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "set_aura",
+      "actor": "p3",
+      "target": "c257100",
+      "caster": "p3",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Silence lands on the caster",
+      "actor": "c257100",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the silence does not cut 257100",
+      "actor": "c257100",
+      "metric": "cast_remaining_ms",
+      "spell": 257100,
+      "min": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "p4",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "cast",
+      "actor": "c257112",
+      "spell": 257112,
+      "triggered": false,
+      "target": "p4"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 257112 is in progress",
+      "actor": "c257112",
+      "metric": "cast_remaining_ms",
+      "spell": 257112,
+      "min": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "set_aura",
+      "actor": "p4",
+      "target": "c257112",
+      "caster": "p4",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Silence lands on the caster",
+      "actor": "c257112",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the silence does not cut 257112",
+      "actor": "c257112",
+      "metric": "cast_remaining_ms",
+      "spell": 257112,
+      "min": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "p5",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "cast",
+      "actor": "c377384",
+      "spell": 377384,
+      "triggered": false,
+      "target": "p5"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 377384 is in progress",
+      "actor": "c377384",
+      "metric": "cast_remaining_ms",
+      "spell": 377384,
+      "min": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "set_aura",
+      "actor": "p5",
+      "target": "c377384",
+      "caster": "p5",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Silence lands on the caster",
+      "actor": "c377384",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the silence does not cut 377384",
+      "actor": "c377384",
+      "metric": "cast_remaining_ms",
+      "spell": 377384,
+      "min": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "cast",
+      "actor": "c380440",
+      "spell": 380440,
+      "triggered": false,
+      "target": "p1"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 380440 is in progress",
+      "actor": "c380440",
+      "metric": "cast_remaining_ms",
+      "spell": 380440,
+      "min": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "set_aura",
+      "actor": "p1",
+      "target": "c380440",
+      "caster": "p1",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Silence lands on the caster",
+      "actor": "c380440",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1,
+      "within_ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the kickable Petrify is cut by the silence",
+      "actor": "c380440",
+      "metric": "cast_remaining_ms",
+      "spell": 380440,
+      "equals": 0
+    }
+  ]
+}

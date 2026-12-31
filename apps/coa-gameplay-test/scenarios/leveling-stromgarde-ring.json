@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "name": "Ring of the Mad Queen",
+  "contract": "Collect the scaled quest ring from the upstairs room without completing the other relics.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -1565.38,
+    "y": -1909.63,
+    "z": 47.338,
+    "o": 1.57
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 54
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 105000,
+      "value": 105000
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "quest": 255084,
+      "entry": 2782
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1697.237,
+      "y": -1923.588,
+      "z": 86.492,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "wait",
+      "ms": 2100
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 24477,
+      "kill": true,
+      "all": true,
+      "radius": 10
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 2590,
+      "kill": true,
+      "all": true,
+      "radius": 10
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "nearby_gameobject_quest_active",
+      "min": 1,
+      "label": "Can gather 255047",
+      "entry": 255047,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "entry": 255047,
+      "metric": "nearby_gameobject_scale",
+      "min": 0.3999,
+      "max": 0.4001,
+      "within_ms": 2500,
+      "label": "The ring is 40 percent of its previous size"
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 6478,
+      "target_gameobject": 255047
+    },
+    {
+      "action": "wait",
+      "ms": 2200
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Open 255047 with 6478",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 6478
+    },
+    {
+      "action": "loot_slot",
+      "actor": "p",
+      "item": 355126
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 355126",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 355126
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 255084 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 255084
+    }
+  ]
+}

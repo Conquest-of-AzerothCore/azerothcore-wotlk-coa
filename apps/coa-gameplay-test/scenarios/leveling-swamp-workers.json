@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "name": "Gan'arg Workers at the obelisk",
+  "contract": "Check the original guard and the summoned variant at runtime, then check a different user of their model.",
+  "location": {
+    "map": 0,
+    "x": -9725.24,
+    "y": -3517.47,
+    "z": 123.96,
+    "o": 0.4
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "timeout_ms": 60000,
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 300000,
+      "value": 300000
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "as": "guard",
+      "entry": 255351,
+      "radius": 12
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 255356,
+      "as": "helper",
+      "distance": 3
+    },
+    {
+      "action": "wait",
+      "ms": 350
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "creature_model_display",
+      "label": "Original worker display",
+      "equals": 18288,
+      "entry": 255351
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "creature_model_scale",
+      "label": "Only the Swamp templates are smaller",
+      "equals": 0.5,
+      "entry": 255351
+    },
+    {
+      "action": "assert",
+      "actor": "guard",
+      "metric": "unit_scale",
+      "label": "Live actor scale",
+      "equals": 0.5
+    },
+    {
+      "action": "assert",
+      "actor": "guard",
+      "metric": "combat_reach",
+      "label": "Worker reach follows scale",
+      "equals": 0.75
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "creature_model_display",
+      "label": "Original worker display",
+      "equals": 18288,
+      "entry": 255356
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "creature_model_scale",
+      "label": "Only the Swamp templates are smaller",
+      "equals": 0.5,
+      "entry": 255356
+    },
+    {
+      "action": "assert",
+      "actor": "helper",
+      "metric": "unit_scale",
+      "label": "Live actor scale",
+      "equals": 0.5
+    },
+    {
+      "action": "assert",
+      "actor": "helper",
+      "metric": "combat_reach",
+      "label": "Worker reach follows scale",
+      "equals": 0.75
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "creature_model_scale",
+      "label": "Same model retains original size in Outland",
+      "equals": 1,
+      "entry": 16947
+    }
+  ]
+}

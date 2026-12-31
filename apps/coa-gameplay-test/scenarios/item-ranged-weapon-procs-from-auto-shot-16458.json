@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "name": "Ranged weapons without a PPM rate proc from auto shots (#16458)",
+  "contract": [
+    "Charblaze Rifle 410199 (201121) and Trigdy's Pistol 410046 (202095) have a chance on hit effect without a PPM rate.",
+    "Such effects use 1.8% per second of weapon speed (#10794), but the core only gives that chance while the melee swing",
+    "is ready, and every auto shot restarts the melee swing timers. Ranged weapons therefore never procced from auto",
+    "shots. The ranged weapon's own speed now decides: 2.7 s gives 4.86% and 2.6 s gives 4.68%. In 540 s each gun fires",
+    "at least 200 shots, so zero procs has odds below 0.01%. The upper bound separates this from a proc on every shot.",
+    "Charred Barrel 201121: 'your ranged autoattacks ... deal 8% additional damage as Fire' (201122). The aura had no proc",
+    "flags and no handler. One 6 s application covers the first two auto shots, so the Fire damage before resistance is 8%",
+    "of their damage. The shooter has 1000 spell power, Avenging Wrath (+20% damage) and Inquisition's tuning (887033:",
+    "11 + 1 - 0.5 per level above 10 = -13% at level 60). Counting any of them again moves the share out of 7.9-8.01%; the",
+    "lower bound leaves room for rounding each hit down."
+  ],
+  "timeout_ms": 600000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "rifle",
+      "race": 1,
+      "class": 15,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "ranged_attack_power": 10000,
+      "spell_power": 1000
+    },
+    {
+      "id": "pistol",
+      "race": 1,
+      "class": 15,
+      "level": 60,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "target1",
+      "owner": "rifle",
+      "entry": 36,
+      "level": 50,
+      "health": 10000000,
+      "distance": 15
+    },
+    {
+      "id": "target2",
+      "owner": "pistol",
+      "entry": 36,
+      "level": 50,
+      "health": 10000000,
+      "distance": 15
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "rifle",
+      "spell": 75
+    },
+    {
+      "action": "learn",
+      "label": "Guns proficiency",
+      "actor": "rifle",
+      "spell": 266
+    },
+    {
+      "action": "set_skill",
+      "actor": "rifle",
+      "skill": 46,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "add_item",
+      "actor": "rifle",
+      "item": 410199
+    },
+    {
+      "action": "equip",
+      "actor": "rifle",
+      "item": 410199,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "actor": "pistol",
+      "spell": 75
+    },
+    {
+      "action": "learn",
+      "label": "Guns proficiency",
+      "actor": "pistol",
+      "spell": 266
+    },
+    {
+      "action": "set_skill",
+      "actor": "pistol",
+      "skill": 46,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "add_item",
+      "actor": "pistol",
+      "item": 410046
+    },
+    {
+      "action": "equip",
+      "actor": "pistol",
+      "item": 410046,
+      "slot": 17
+    },
+    {
+      "action": "wait",
+      "label": "Let the equipment settle",
+      "ms": 1500
+    },
+    {
+      "action": "specialization",
+      "label": "Inquisition",
+      "actor": "rifle",
+      "id": 12
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Inquisition's tuning lowers damage",
+      "actor": "rifle",
+      "metric": "aura_amount",
+      "spell": 887033,
+      "effect": 0,
+      "equals": -13
+    },
+    {
+      "action": "set_aura",
+      "label": "More damage of every school",
+      "actor": "rifle",
+      "spell": 31884,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Overheat the barrel",
+      "actor": "rifle",
+      "spell": 201121,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Start Auto Shot",
+      "actor": "rifle",
+      "spell": 75,
+      "target": "target1"
+    },
+    {
+      "action": "cast",
+      "label": "Start Auto Shot",
+      "actor": "pistol",
+      "spell": 75,
+      "target": "target2"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the rifle hits",
+      "actor": "rifle",
+      "metric": "spell_damage_count",
+      "spell": 75,
+      "target": "target1",
+      "min": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pistol hits",
+      "actor": "pistol",
+      "metric": "spell_damage_count",
+      "spell": 75,
+      "target": "target2",
+      "min": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: an overheated barrel's auto shots add Fire damage",
+      "actor": "rifle",
+      "metric": "spell_damage_count",
+      "spell": 201122,
+      "target": "target1",
+      "min": 2
+    },
+    {
+      "action": "snapshot",
+      "actor": "rifle",
+      "metric": "spell_damage_total",
+      "spell": 75,
+      "target": "target1",
+      "save_as": "shot_damage"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Fire damage is 8% of the auto shot damage",
+      "actor": "rifle",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 201122,
+      "target": "target1",
+      "ratio_to": "shot_damage",
+      "min": 0.079,
+      "max": 0.0801
+    },
+    {
+      "action": "snapshot",
+      "actor": "rifle",
+      "metric": "spell_cast_count",
+      "spell": 201121,
+      "save_as": "rifle_procs"
+    },
+    {
+      "action": "snapshot",
+      "actor": "pistol",
+      "metric": "spell_cast_count",
+      "spell": 202095,
+      "save_as": "pistol_procs"
+    },
+    {
+      "action": "wait",
+      "label": "At least 200 auto shots each",
+      "ms": 540000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Charblaze Rifle procs on some auto shots, not every one",
+      "actor": "rifle",
+      "metric": "spell_cast_count",
+      "spell": 201121,
+      "relative_to": "rifle_procs",
+      "min": 1,
+      "max": 60
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Trigdy's Pistol procs on some auto shots, not every one",
+      "actor": "pistol",
+      "metric": "spell_cast_count",
+      "spell": 202095,
+      "relative_to": "pistol_procs",
+      "min": 1,
+      "max": 60
+    }
+  ]
+}

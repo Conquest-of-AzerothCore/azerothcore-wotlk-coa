@@ -14,6 +14,7 @@ using int32 = std::int32_t;
 using uint8 = std::uint8_t;
 using uint16 = std::uint16_t;
 using uint32 = std::uint32_t;
+using uint64 = std::uint64_t;
 
 #define LOG_DEBUG(...) ((void)0)
 
@@ -156,6 +157,7 @@ enum LocaleConstant
     LOCALE_enUS = 0
 };
 
+enum Mechanics { MECHANIC_CHARM = 1, MECHANIC_FEAR = 5, MECHANIC_SLEEP = 10 };
 struct SpellInfo
 {
     uint32 Id = 0;
@@ -190,6 +192,7 @@ struct SpellInfo
     bool IsAffectingArea() const { return false; }
     bool IsPositive() const { return false; }
     SpellInfo const* GetFirstRankSpell() const { return this; }
+    uint64 GetAllEffectsMechanicMask() const { return 0; }
 };
 struct AuraEffect
 {

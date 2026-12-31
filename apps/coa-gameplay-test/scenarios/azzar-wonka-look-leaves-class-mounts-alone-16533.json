@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "name": "A wonka look leaves the steeds of class abilities alone (#16533)",
+  "contract": [
+    "Issue #16533: the buff of a Wonka flag (364418, 'Your mount will have the appearance of a colorful wonka.')",
+    "is for mounts. Divine Charge (527023, Templar, 15 sec) and Huntress Saber (524643, Starcaller, 30 sec) put",
+    "the player on the models 14584 and 9991 without a mount aura, and dismount the player at their end only when",
+    "that model is still shown. A buff that lands during them must not change the model, and the player must stand",
+    "on foot when they end. The core gives its own festive look (62061) to mount auras only as well.",
+    "The Starcaller's Brown Horse (458) must still look like the Insignia Red Wonka (137654) under the same buff.",
+    "The values are the server's mount displays, not the picture in the client."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    { "id": "templar", "race": 1, "class": 19, "level": 60 },
+    { "id": "starcaller", "race": 1, "class": 26, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 5000 },
+    { "action": "learn", "actor": "templar", "spell": 527023 },
+    { "action": "cast", "label": "Divine Charge", "actor": "templar", "spell": 527023 },
+    { "action": "assert", "label": "CONTROL: the Templar rides the divine steed", "actor": "templar",
+      "metric": "mount_display_id", "equals": 14584, "within_ms": 5000 },
+    { "action": "cast", "label": "The wonka buff lands during Divine Charge", "actor": "templar",
+      "spell": 364418, "triggered": true },
+    { "action": "assert", "label": "SETUP: the Templar has the wonka buff", "actor": "templar",
+      "metric": "aura", "spell": 364418, "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: the divine steed keeps its model", "actor": "templar",
+      "metric": "mount_display_id", "equals": 14584 },
+    { "action": "assert", "label": "DISCRIMINATING: the Templar is on foot when Divine Charge ends",
+      "actor": "templar", "metric": "mount_display_id", "equals": 0, "within_ms": 20000 },
+    { "action": "learn", "actor": "starcaller", "spell": 524643 },
+    { "action": "cast", "label": "Huntress Saber", "actor": "starcaller", "spell": 524643 },
+    { "action": "assert", "label": "CONTROL: the Starcaller rides the saber", "actor": "starcaller",
+      "metric": "mount_display_id", "equals": 9991, "within_ms": 5000 },
+    { "action": "cast", "label": "The wonka buff lands during Huntress Saber", "actor": "starcaller",
+      "spell": 364418, "triggered": true },
+    { "action": "assert", "label": "SETUP: the Starcaller has the wonka buff", "actor": "starcaller",
+      "metric": "aura", "spell": 364418, "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: the saber keeps its model", "actor": "starcaller",
+      "metric": "mount_display_id", "equals": 9991 },
+    { "action": "cancel_aura", "label": "End Huntress Saber", "actor": "starcaller", "spell": 704772 },
+    { "action": "assert", "label": "DISCRIMINATING: the Starcaller is on foot after Huntress Saber",
+      "actor": "starcaller", "metric": "mount_display_id", "equals": 0, "within_ms": 2000 },
+    { "action": "learn", "actor": "starcaller", "spell": 458 },
+    { "action": "set_skill", "actor": "starcaller", "skill": 762, "value": 75, "maximum": 75 },
+    { "action": "cast", "label": "Mount the Brown Horse", "actor": "starcaller", "spell": 458 },
+    { "action": "assert", "label": "CONTROL: a real mount gets the look of the same buff",
+      "actor": "starcaller", "metric": "mount_display_id", "equals": 137654, "within_ms": 5000 }
+  ]
+}

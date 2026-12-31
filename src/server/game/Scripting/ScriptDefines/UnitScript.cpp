@@ -24,6 +24,11 @@ void ScriptMgr::OnBeforeHealAbsorb(HealInfo& healInfo)
     CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_BEFORE_HEAL_ABSORB, script->OnBeforeHealAbsorb(healInfo));
 }
 
+void ScriptMgr::OnHealResolved(HealInfo const& healInfo, uint32 restoredHealth)
+{
+    CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_HEAL_RESOLVED, script->OnHealResolved(healInfo, restoredHealth));
+}
+
 void ScriptMgr::OnAfterAuraEffectCalculateAmount(AuraEffect const* effect, Unit* caster, int32& amount)
 {
     CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_AFTER_AURA_EFFECT_CALCULATE_AMOUNT,
@@ -65,10 +70,22 @@ void ScriptMgr::ModifyMeleeDamageRange(Unit* target, Unit* attacker, float& minD
     CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_MODIFY_MELEE_DAMAGE_RANGE, script->ModifyMeleeDamageRange(target, attacker, minDamage, maxDamage));
 }
 
+void ScriptMgr::ModifySpellBlockChance(Unit const* attacker, Unit const* victim,
+    SpellInfo const* spellInfo, float& blockChance)
+{
+    CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_MODIFY_SPELL_BLOCK_CHANCE,
+        script->ModifySpellBlockChance(attacker, victim, spellInfo, blockChance));
+}
+
 void ScriptMgr::OnUnitUpdateRunSpeed(Unit* unit, int32& mainSpeedMod, float& stackBonus, float& nonStackBonus)
 {
     CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_UPDATE_RUN_SPEED,
         script->OnUnitUpdateRunSpeed(unit, mainSpeedMod, stackBonus, nonStackBonus));
+}
+
+void ScriptMgr::ModifyResolvedSpellDamage(DamageInfo& damage)
+{
+    CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_MODIFY_RESOLVED_SPELL_DAMAGE, script->ModifyResolvedSpellDamage(damage));
 }
 
 void ScriptMgr::ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const* spellInfo)

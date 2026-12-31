@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "name": "The rod is unavailable to Horde players",
+  "contract": "An orc can loot the fisherman without receiving an unusable starter. A supplied copy checks the independent quest accept restriction.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -10755.0,
+    "y": 1383.0,
+    "z": 33.664,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 14
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 60000,
+      "maximum": 60000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 35913,
+      "distance": 1.5,
+      "unowned": true,
+      "as": "horde"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 35913,
+      "kill": true,
+      "radius": 3
+    },
+    {
+      "action": "loot_creature",
+      "actor": "p",
+      "target": "horde"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "No quest rod offered to an orc",
+      "metric": "loot_offered_item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 5055566",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 5055566
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 5055566,
+      "count": 1
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 393,
+      "consumed": false,
+      "fields": [
+        {
+          "item_guid": 5055566
+        },
+        {
+          "u32": 982259
+        },
+        {
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 982259 is absent",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 982259
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 5055566",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 5055566
+    }
+  ]
+}

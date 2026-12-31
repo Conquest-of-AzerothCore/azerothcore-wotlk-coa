@@ -1,7 +1,11 @@
 {
   "schema": 1,
   "name": "Worldforged Goblin Plant Slicer rests on the Un'Goro ground (#10947)",
-  "contract": "Improvised Lever (entry 96189, guid 6941782) holds Goblin Plant Slicer and floated 1.4 yd above the ground at its x/y. The ground there is at z -272.22.",
+  "contract": [
+    "Improvised Lever (96189, guid 6941782) holds Goblin Plant Slicer and floated 1.4 yd above the ground at its",
+    "x/y. #10947 lowered it to z -272.22, which was still 0.6 yd too high: the ground there is at z -272.83,",
+    "where #16689 put it."
+  ],
   "timeout_ms": 60000,
   "location": {
     "map": 1,
@@ -35,8 +39,8 @@
       "metric": "spawn_ground_gap",
       "guid": 6941782,
       "spawn_type": "gameobject",
-      "min": -0.5,
-      "max": 0.5
+      "min": -0.3,
+      "max": 0.3
     },
     {
       "action": "assert",

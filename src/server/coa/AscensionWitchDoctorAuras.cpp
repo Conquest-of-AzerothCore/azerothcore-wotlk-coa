@@ -26,12 +26,45 @@ static bool HasSpellOnActionBar(Player* player, uint32 spellId)
     return false;
 }
 
+static uint32 SortRanks(Player* player, std::vector<uint32>& ranks)
+{
+    std::stable_sort(ranks.begin(), ranks.end(), [](uint32 a, uint32 b)
+    {
+        return sSpellMgr->GetSpellRank(a) < sSpellMgr->GetSpellRank(b);
+    });
+    uint32 top = 0;
+    for (uint32 rank : ranks)
+        if (player->HasActiveSpell(rank))
+            top = rank;
+    return top;
+}
+
+static void ReplaceRanks(Player* player, std::vector<uint32> const& ranks, uint32 top, uint32 child, bool redirect)
+{
+    std::vector<Player::TemporarySpellReplacementChange> batch;
+    batch.reserve(ranks.size());
+    for (uint32 rank : ranks)
+    {
+        if (!child || !player->HasActiveSpell(rank))
+        {
+            batch.push_back({ rank, 0, true, true, 0 });
+            continue;
+        }
+        bool const alreadyClientSwapped = player->GetTemporarySpellReplacement(rank) == child &&
+                                          !player->IsTemporarySpellReplacementServerOnly(rank);
+        bool const clientSwap = rank == top || alreadyClientSwapped || HasSpellOnActionBar(player, rank);
+        batch.push_back({ rank, child, redirect, clientSwap, redirect || rank == top ? 0u : top });
+    }
+    player->SetTemporarySpellReplacements(batch);
+}
+
 void SyncReplacements(Player* player)
 {
     if (!player->HasAura(MassAllcureTalent) && player->HasSpell(MassAllcure))
         player->removeSpell(MassAllcure, SPEC_MASK_ALL, false);
     std::vector<uint32> known;
     std::vector<uint32> reclamationRanks;
+    std::vector<uint32> bottleRanks;
     for (auto const& [id, state] : player->GetSpellMap())
         if (state->State != PLAYERSPELL_REMOVED)
             known.push_back(id);
@@ -43,6 +76,11 @@ void SyncReplacements(Player* player)
         if (Family(info, 1, 4) && id != Volley)
         {
             reclamationRanks.push_back(id);
+            continue;
+        }
+        if (IsBottle(info))
+        {
+            bottleRanks.push_back(id);
             continue;
         }
         if (IsHex(info))
@@ -68,12 +106,6 @@ void SyncReplacements(Player* player)
                 }
             }
         }
-        else if (IsBottle(info))
-        {
-            selected = true;
-            if (player->HasAura(TikiTalent) && (player->HasAura(Crystal) || player->HasAura(Beast)))
-                child = Tiki;
-        }
         else if (id == CallSseratusChannel)
         {
             selected = true;
@@ -92,35 +124,23 @@ void SyncReplacements(Player* player)
             player->learnSpell(child, true);
         player->SetTemporarySpellReplacement(id, child, child != Umbral);
     }
+    if (!bottleRanks.empty())
+    {
+        uint32 const top = SortRanks(player, bottleRanks);
+        bool const tikiActive = top && player->HasAura(TikiTalent) &&
+            (player->HasAura(Crystal) || player->HasAura(Beast));
+        if (tikiActive && !player->HasSpell(Tiki))
+            player->learnSpell(Tiki, true);
+        ReplaceRanks(player, bottleRanks, top, tikiActive ? Tiki : 0, true);
+    }
     if (!reclamationRanks.empty())
     {
-        std::stable_sort(reclamationRanks.begin(), reclamationRanks.end(), [](uint32 a, uint32 b)
-        {
-            return sSpellMgr->GetSpellRank(a) < sSpellMgr->GetSpellRank(b);
-        });
-        uint32 top = 0;
-        for (uint32 rank : reclamationRanks)
-            if (player->HasActiveSpell(rank))
-                top = rank;
+        uint32 const top = SortRanks(player, reclamationRanks);
         bool const volleyActive = top &&
             (player->HasAura(VolleyReady) || (player->HasAura(Gift) && HasSummon(player, NpcMimic)));
         if (volleyActive && !player->HasSpell(Volley))
             player->learnSpell(Volley, true);
-        std::vector<Player::TemporarySpellReplacementChange> batch;
-        batch.reserve(reclamationRanks.size());
-        for (uint32 rank : reclamationRanks)
-        {
-            if (!volleyActive || !player->HasActiveSpell(rank))
-            {
-                batch.push_back({ rank, 0, true, true, 0 });
-                continue;
-            }
-            bool const alreadyClientSwapped = player->GetTemporarySpellReplacement(rank) == Volley &&
-                                              !player->IsTemporarySpellReplacementServerOnly(rank);
-            bool const clientSwap = rank == top || alreadyClientSwapped || HasSpellOnActionBar(player, rank);
-            batch.push_back({ rank, Volley, false, clientSwap, rank == top ? 0u : top });
-        }
-        player->SetTemporarySpellReplacements(batch);
+        ReplaceRanks(player, reclamationRanks, top, volleyActive ? Volley : 0, false);
     }
 }
 }

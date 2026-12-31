@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "name": "Witch Doctor: Spirit in a Bottle returns at its highest rank after Tiki Splash (#15959)",
+  "contract": [
+    "Tiki Splash 500053: 'While a Base is active, Spirit in a Bottle will now transform into Tiki Splash.' A level-60",
+    "Witch Doctor knows every rank of Spirit in a Bottle (801696 to 501212 here), and each rank swapped the client's",
+    "button on its own: when the Base ended, 500478 was superseded by whichever rank came last, so the button kept that",
+    "rank (the report: Rank 1) until a relog. Only the highest known rank may swap, as Reclamation does for Spirit",
+    "Volley: one SMSG_SUPERCEDED_SPELL into 500478 when Base: Crystal Water 500962 starts and one back to 501212 when it",
+    "ends, with the lower ranks left in the spellbook. A request for a lower rank still resolves to Tiki Splash."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "doctor",
+      "race": 1,
+      "class": 13,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks and class synchronisation settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "doctor",
+      "spell": 801696
+    },
+    {
+      "action": "learn",
+      "actor": "doctor",
+      "spell": 501207
+    },
+    {
+      "action": "learn",
+      "actor": "doctor",
+      "spell": 501208
+    },
+    {
+      "action": "learn",
+      "actor": "doctor",
+      "spell": 501209
+    },
+    {
+      "action": "learn",
+      "actor": "doctor",
+      "spell": 501210
+    },
+    {
+      "action": "learn",
+      "actor": "doctor",
+      "spell": 501211
+    },
+    {
+      "action": "learn",
+      "actor": "doctor",
+      "spell": 501212
+    },
+    {
+      "action": "learn",
+      "label": "Tiki Splash",
+      "actor": "doctor",
+      "spell": 500478
+    },
+    {
+      "action": "learn",
+      "label": "The Tiki Splash talent",
+      "actor": "doctor",
+      "spell": 500053
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the talent aura is on",
+      "actor": "doctor",
+      "metric": "aura",
+      "spell": 500053,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Rank 1 is still known",
+      "actor": "doctor",
+      "metric": "knows_spell",
+      "spell": 801696,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Rank 7 is known",
+      "actor": "doctor",
+      "metric": "knows_spell",
+      "spell": 501212,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "snapshot",
+      "actor": "doctor",
+      "metric": "spellbook_superseded_packets",
+      "save_as": "before_base"
+    },
+    {
+      "action": "set_aura",
+      "label": "Base: Crystal Water",
+      "actor": "doctor",
+      "spell": 500962,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "Rank 7 transforms into Tiki Splash",
+      "actor": "doctor",
+      "metric": "temporary_spell_replacement",
+      "spell": 501212,
+      "equals": 500478,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "A request for Rank 1 also becomes Tiki Splash",
+      "actor": "doctor",
+      "metric": "temporary_spell_replacement",
+      "spell": 801696,
+      "equals": 500478,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let the throttled sync run again",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: only the highest rank swaps",
+      "actor": "doctor",
+      "metric": "spellbook_superseded_packets",
+      "relative_to": "before_base",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The client keeps Rank 1 in the spellbook",
+      "actor": "doctor",
+      "metric": "client_knows_spell",
+      "spell": 801696,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The client shows Tiki Splash",
+      "actor": "doctor",
+      "metric": "client_knows_spell",
+      "spell": 500478,
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "doctor",
+      "metric": "spellbook_superseded_packets",
+      "save_as": "before_end"
+    },
+    {
+      "action": "snapshot",
+      "actor": "doctor",
+      "metric": "spellbook_superseded_for",
+      "spell": 501212,
+      "save_as": "top_before"
+    },
+    {
+      "action": "set_aura",
+      "label": "The Base ends",
+      "actor": "doctor",
+      "spell": 500962,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Rank 7 is back",
+      "actor": "doctor",
+      "metric": "temporary_spell_replacement",
+      "spell": 501212,
+      "equals": 501212,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let the throttled sync run again",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the button returns to Rank 7",
+      "actor": "doctor",
+      "metric": "spellbook_superseded_for",
+      "spell": 501212,
+      "relative_to": "top_before",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no lower rank takes the button",
+      "actor": "doctor",
+      "metric": "spellbook_superseded_packets",
+      "relative_to": "before_end",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The client has Rank 7 again",
+      "actor": "doctor",
+      "metric": "client_knows_spell",
+      "spell": 501212,
+      "equals": 1
+    }
+  ]
+}

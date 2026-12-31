@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "name": "Without Titan's Grip a new one-hand mace stays out of the offhand next to a two-hander (#12413)",
+  "contract": [
+    "Report #12413: after Titan's Grip (46917) was rolled away, a looted mace was equipped in the offhand by itself while",
+    "a two-hander was worn. The server equips a new item when it finds a free slot for it. Expected: with Titan's Grip",
+    "the Club (2130) goes to the free offhand next to the Wooden Mallet (2493); after the spell is unlearned the same",
+    "mace stays in the bags, because a two-hander blocks the offhand."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 10,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "console",
+      "command": "coa gamemode WildCard on Harnessa"
+    },
+    {
+      "action": "learn",
+      "actor": "hero",
+      "spell": 198
+    },
+    {
+      "action": "learn",
+      "actor": "hero",
+      "spell": 199
+    },
+    {
+      "action": "learn",
+      "actor": "hero",
+      "spell": 674
+    },
+    {
+      "action": "learn",
+      "actor": "hero",
+      "spell": 46917
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 2493
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "equip",
+      "actor": "hero",
+      "item": 2493,
+      "slot": 15
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the two-hander is worn",
+      "actor": "hero",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 2493
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the offhand is empty",
+      "actor": "hero",
+      "metric": "equipped_item",
+      "slot": 16,
+      "equals": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 2130
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: with Titan's Grip the new mace goes to the offhand",
+      "actor": "hero",
+      "metric": "equipped_item",
+      "slot": 16,
+      "equals": 2130,
+      "within_ms": 3000
+    },
+    {
+      "action": "destroy_item",
+      "actor": "hero",
+      "item": 2130
+    },
+    {
+      "action": "unlearn",
+      "actor": "hero",
+      "spell": 46917,
+      "all_specs": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the two-hander is still worn",
+      "actor": "hero",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 2493
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the offhand is empty again",
+      "actor": "hero",
+      "metric": "equipped_item",
+      "slot": 16,
+      "equals": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 2130
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Without Titan's Grip the new mace is not equipped in the offhand",
+      "actor": "hero",
+      "metric": "equipped_item",
+      "slot": 16,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The two-hander stays in the main hand",
+      "actor": "hero",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 2493
+    },
+    {
+      "action": "assert",
+      "label": "The mace is in the bags",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 2130,
+      "equals": 1
+    }
+  ]
+}

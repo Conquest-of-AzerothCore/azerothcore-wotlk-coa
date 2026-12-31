@@ -5,6 +5,7 @@
 #include "Chat.h"
 #include "ChatCommand.h"
 #include "CoAMythicExtras.h"
+#include "CoAShareDamage.h"
 #include "CommandScript.h"
 #include "Config.h"
 #include "Containers.h"
@@ -28,6 +29,7 @@
 #include "SpellAuras.h"
 #include "SpellInfo.h"
 #include "SpellMgr.h"
+#include "SpellScript.h"
 #include "TemporarySummon.h"
 #include "UnitScript.h"
 #include "WorldPacket.h"
@@ -124,7 +126,6 @@ namespace
         NpcPummeler = 6229,
         NpcThermaplugg = 7800,
         NpcWalkingBomb = 7915,
-        NpcKitBomb = 9780710,
         NpcAtalalarion = 8580,
         NpcJammalan = 5710,
         NpcOgom = 5711,
@@ -220,6 +221,7 @@ namespace
         NpcJergosh = 11518,
         NpcBazzalan = 11519,
         NpcTaragaman = 11520,
+        NpcTsuzee = 11467,
         NpcPusillin = 14354,
         NpcZevrim = 11490,
         NpcHydrospawn = 13280,
@@ -280,7 +282,7 @@ namespace
         SpellNightmareSpores = 9985400,
         SpellHiddenStun = 31248,
         SpellCobraSpit = 9985401,
-        SpellTidalSurge = 38358,
+        SpellTidalSurge = 9985461,
         SpellJawbreaker = 364769,
         SpellNecroticAbsorb = 71951,
         SpellArcingLightning = 9985402,
@@ -901,6 +903,25 @@ namespace
         return damage.damage;
     }
 
+    void ShareOrHit(Unit* source, Unit* target, uint32 spellId, uint32 amount, float percent,
+        SpellSchoolMask school = SPELL_SCHOOL_MASK_NONE)
+    {
+        if (DungeonSpellDamage::BossSpellHealthScaling())
+            CoADamage::Share(source, target, spellId, percent, school);
+        else
+            CoADamage::Fixed(source, target, spellId, amount, school);
+    }
+
+    void SpreadOrHit(Unit* source, Unit* target, uint32 spellId, uint32 amount, SpellSchoolMask school,
+        bool raw = false)
+    {
+        if (DungeonSpellDamage::BossSpellHealthScaling())
+            CoADamage::Spread(source, target, spellId, amount, school, raw);
+        else
+            CoADamage::Fixed(source, target, spellId, amount, school,
+                raw ? CoADamage::FixedDamage::Raw : CoADamage::FixedDamage::TakenBonus);
+    }
+
     Aura* Apply(Unit* source, Unit* target, uint32 spellId, int32 duration)
     {
         Aura* aura = source->AddAura(spellId, target);
@@ -1042,6 +1063,7 @@ namespace
         uint32 splashAmount = 0;
         SpellSchoolMask school = SPELL_SCHOOL_MASK_NONE;
         bool leech = false;
+        float share = 0.0f;
     };
 
     struct Lunge
@@ -1425,7 +1447,11 @@ namespace
                 dot.left = 0;
                 continue;
             }
-            uint32 const dealt = Hit(boss, target, dot.spell, dot.amount, dot.school);
+            uint32 dealt = 0;
+            if (dot.share > 0.0f)
+                ShareOrHit(boss, target, dot.spell, dot.amount, dot.share, dot.school);
+            else
+                dealt = Hit(boss, target, dot.spell, dot.amount, dot.school);
             if (dot.leech && dealt)
                 boss->ModifyHealth(int32(dealt));
             if (dot.splashRadius > 0.0f)
@@ -1520,7 +1546,7 @@ namespace
             {
                 if (zone.debuff)
                     CastAura(boss, player, zone.debuff, zone.debuffDuration);
-                if (zone.amount)
+                if (zone.amount && !player->IsImmunedToDamage(boss, sSpellMgr->GetSpellInfo(zone.spell)))
                     Hit(boss, player, zone.spell, zone.amount);
                 if (zone.slow)
                     Slow(boss, player, zone.slow, 1500);
@@ -2212,7 +2238,7 @@ namespace
                 SendCastGo(boss, SpellTidalSurge, nullptr, AsUnits(players));
                 for (Player* player : players)
                 {
-                    Hit(boss, player, SpellTidalSurge, 2058);
+                    ShareOrHit(boss, player, SpellTidalSurge, 2058, 35.0f);
                     Slow(boss, player, 30, 6000);
                     if (player->IsAlive())
                         Knock(player, boss->GetPositionX(), boss->GetPositionY(), 20.0f, 8.0f);
@@ -2235,7 +2261,8 @@ namespace
             state.stunEnd = Now() + 1000;
             Apply(boss, boss, SpellHiddenStun, 1000);
             uint32 const maxHealth = unit->GetMaxHealth();
-            Hit(boss, unit, SpellJawbreaker, maxHealth / 4, SPELL_SCHOOL_MASK_NORMAL, true);
+            Hit(boss, unit, SpellJawbreaker, uint32(DungeonSpellDamage::GrowWithKeystone(boss, unit, maxHealth / 4.0f)),
+                SPELL_SCHOOL_MASK_NORMAL, true);
             if (unit->IsAlive())
                 if (Aura* absorb = Apply(boss, unit, SpellNecroticAbsorb, 20000))
                     if (AuraEffect* effect = absorb->GetEffect(EFFECT_1))
@@ -2554,7 +2581,7 @@ namespace
                 bool const last = ++state.step >= 3;
                 for (Player* player : players)
                 {
-                    Hit(boss, player, SpellWailPulse, 834, SPELL_SCHOOL_MASK_SHADOW);
+                    ShareOrHit(boss, player, SpellWailPulse, 834, 10.0f, SPELL_SCHOOL_MASK_SHADOW);
                     if (Aura* veil = Apply(boss, player, SpellWailVeil, 6000))
                         if (AuraEffect* effect = veil->GetEffect(EFFECT_0))
                             effect->ChangeAmount(-25);
@@ -2562,6 +2589,7 @@ namespace
                     {
                         Mark(boss, player, SpellWailDot, 8000);
                         AddDot(state, player, SpellWailDot, 313, 8);
+                        state.dots.back().share = 5.0f;
                         state.dots.back().school = SPELL_SCHOOL_MASK_SHADOW;
                     }
                 }
@@ -2918,7 +2946,7 @@ namespace
             std::vector<Player*> players = PlayersNear(boss);
             SendCastGo(boss, SpellScreechingSwarm, nullptr, AsUnits(players));
             for (Player* player : players)
-                Hit(boss, player, SpellScreechingSwarm, 1613, SPELL_SCHOOL_MASK_NATURE);
+                ShareOrHit(boss, player, SpellScreechingSwarm, 1613, 25.0f, SPELL_SCHOOL_MASK_NATURE);
             std::vector<Player*> targets = Shuffled(players);
             for (uint32 i = 0; i < 5 && !targets.empty(); ++i)
             {
@@ -3114,7 +3142,7 @@ namespace
                 boss->TextEmote("Ghamoo-ra's empowered shell bursts!", nullptr, true);
                 SendCastGo(boss, SpellShellBurst, nullptr, AsUnits(players));
                 for (Player* player : players)
-                    Hit(boss, player, SpellShellBurst, damage, SPELL_SCHOOL_MASK_NORMAL, true);
+                    SpreadOrHit(boss, player, SpellShellBurst, damage, SPELL_SCHOOL_MASK_NORMAL, true);
             }
         }
         if (!state.second)
@@ -3393,7 +3421,7 @@ namespace
             std::vector<Player*> players = PlayersNear(boss);
             SendCastGo(boss, SpellVoidCollapseNova, nullptr, AsUnits(players));
             for (Player* player : players)
-                Hit(boss, player, SpellVoidCollapseNova, 1031, SPELL_SCHOOL_MASK_SHADOW);
+                ShareOrHit(boss, player, SpellVoidCollapseNova, 1031, 15.0f, SPELL_SCHOOL_MASK_SHADOW);
         }
         if (state.once || !Ready(boss, state) || boss->GetHealthPct() > 30.0f)
             return;
@@ -3553,6 +3581,23 @@ namespace
         SendCastGo(source, spellId, nullptr, AsUnits(players));
         for (Player* player : players)
             Hit(source, player, spellId, amount, school);
+    }
+
+    void ShareAll(Unit* source, Creature* boss, uint32 spellId, uint32 amount, float percent, SpellSchoolMask school)
+    {
+        std::vector<Player*> players = PlayersNear(boss);
+        SendCastGo(source, spellId, nullptr, AsUnits(players));
+        for (Player* player : players)
+            ShareOrHit(source, player, spellId, amount, percent, school);
+    }
+
+    void SpreadAll(Creature* boss, uint32 spellId, uint32 amount, SpellSchoolMask school)
+    {
+        std::vector<Player*> players = PlayersNear(boss);
+        if (!DungeonSpellDamage::BossSpellHealthScaling())
+            SendCastGo(boss, spellId, nullptr, AsUnits(players));
+        for (Player* player : players)
+            SpreadOrHit(boss, player, spellId, amount, school);
     }
 
     Position OnGround(Creature* boss, Position pos)
@@ -3877,7 +3922,7 @@ namespace
         std::vector<Player*> hit = PlayersAround(boss, pos, 16.0f);
         SendCastGo(keg, SpellKegExplosion, nullptr, AsUnits(hit), &pos);
         for (Player* player : hit)
-            Hit(boss, player, SpellKegExplosion, 3928, SPELL_SCHOOL_MASK_FIRE);
+            SpreadOrHit(boss, player, SpellKegExplosion, 3928, SPELL_SCHOOL_MASK_FIRE);
         keg->DespawnOrUnsummon();
         minion.done = true;
     }
@@ -3964,7 +4009,7 @@ namespace
         if (!Due(state.first) || Busy(state))
             return;
         state.first = Now() + 12000;
-        HitAll(boss, boss, SpellCaveIn, 2058, SPELL_SCHOOL_MASK_NORMAL);
+        ShareAll(boss, boss, SpellCaveIn, 2058, 35.0f, SPELL_SCHOOL_MASK_NORMAL);
     }
 
     void BloodBond(Creature* dead)
@@ -4075,7 +4120,7 @@ namespace
                 {
                     if (!target || !target->IsAlive())
                         return false;
-                    HitAll(boss, boss, SpellOverchargePulse, 1273, SPELL_SCHOOL_MASK_NATURE);
+                    ShareAll(boss, boss, SpellOverchargePulse, 1273, 15.0f, SPELL_SCHOOL_MASK_NATURE);
                     return true;
                 });
             }
@@ -4132,7 +4177,7 @@ namespace
         BossState* state = StateOf(boss);
         if (!state || !state->once || ++state->counter % 3)
             return;
-        HitAll(boss, boss, SpellGroundShake, 1838, SPELL_SCHOOL_MASK_NORMAL);
+        ShareAll(boss, boss, SpellGroundShake, 1838, 30.0f, SPELL_SCHOOL_MASK_NORMAL);
     }
 
     void UpdateThermaplugg(Creature* boss, BossState& state)
@@ -4183,7 +4228,7 @@ namespace
         if (state.once && Due(state.second))
         {
             state.second += 3000;
-            HitAll(boss, boss, SpellMeltdown, 2058, SPELL_SCHOOL_MASK_FIRE);
+            ShareAll(boss, boss, SpellMeltdown, 2058, 35.0f, SPELL_SCHOOL_MASK_FIRE);
         }
         if (!state.first)
             state.first = state.start + 8000;
@@ -4195,18 +4240,13 @@ namespace
             return;
         CastAura(boss, target, SpellShrinkRay, 8000);
         CastAura(boss, target, SpellStompTarget, 7000);
-        Hit(boss, target, SpellShrinkRay, target->CountPctFromMaxHealth(30), SPELL_SCHOOL_MASK_ARCANE, true);
+        Hit(boss, target, SpellShrinkRay,
+            uint32(DungeonSpellDamage::GrowWithKeystone(boss, target, target->GetMaxHealth() * 0.3f)),
+            SPELL_SCHOOL_MASK_ARCANE, true);
         boss->TextEmote("Mekgineer Thermaplugg shrinks " + target->GetName() + " and gets ready to stomp them!", target,
             true);
         state.jumpTarget = target->GetGUID();
         state.jumpAt = Now() + 5000;
-    }
-
-    void WeakenBomb(Creature* bomb)
-    {
-        uint32 const health = std::max<uint32>(bomb->GetMaxHealth() * 6 / 10, 1);
-        bomb->SetMaxHealth(health);
-        bomb->SetHealth(health);
     }
 
     void HandleBomb(Creature* bomb)
@@ -4214,7 +4254,6 @@ namespace
         auto& seen = SeenBombs();
         if (!seen.insert(KeyOf(bomb)).second)
             return;
-        WeakenBomb(bomb);
         for (auto const& [key, state] : Bosses)
         {
             if (!state.once || key.first != bomb->GetInstanceId())
@@ -4224,10 +4263,9 @@ namespace
                 continue;
             if (Creature* extra = boss->SummonCreature(bomb->GetEntry(), bomb->GetPositionX() + frand(-2.0f, 2.0f),
                 bomb->GetPositionY() + frand(-2.0f, 2.0f), bomb->GetPositionZ(), bomb->GetOrientation(),
-                TEMPSUMMON_CORPSE_TIMED_DESPAWN, 5000))
+                TEMPSUMMON_CORPSE_TIMED_DESPAWN, 16000))
             {
                 seen.insert(KeyOf(extra));
-                WeakenBomb(extra);
                 extra->SetInCombatWithZone();
             }
             return;
@@ -4530,7 +4568,8 @@ namespace
         std::vector<Player*> players = PlayersNear(boss);
         SendCastGo(essence, SpellCorruptedEssence, nullptr, AsUnits(players));
         for (Player* player : players)
-            Hit(boss, player, SpellCorruptedEssence, 258, SPELL_SCHOOL_MASK_SHADOW);
+            if (!player->IsImmunedToDamage(SPELL_SCHOOL_MASK_SHADOW))
+                Hit(boss, player, SpellCorruptedEssence, 258, SPELL_SCHOOL_MASK_SHADOW);
     }
 
     void RainOfBlood(Creature* boss, BossState& state, uint32 count)
@@ -4541,7 +4580,7 @@ namespace
         Channel(boss, state, SpellRainOfBlood, SpellRainOfBlood, nullptr, 5000, 1000, false,
             [](Creature* boss, BossState&, Unit*)
         {
-            HitAll(boss, boss, SpellRainOfBlood, 389, SPELL_SCHOOL_MASK_SHADOW);
+            ShareAll(boss, boss, SpellRainOfBlood, 389, 5.0f, SPELL_SCHOOL_MASK_SHADOW);
             return true;
         });
         for (uint32 i = 0; i < count; ++i)
@@ -4961,7 +5000,8 @@ namespace
         std::vector<Player*> players = PlayersNear(orb);
         SendCastGo(orb, SpellSanguineDetonation, nullptr, AsUnits(players));
         for (Player* player : players)
-            Hit(boss ? static_cast<Unit*>(boss) : orb, player, SpellSanguineDetonation, 3928, SPELL_SCHOOL_MASK_SHADOW);
+            SpreadOrHit(boss ? static_cast<Unit*>(boss) : orb, player, SpellSanguineDetonation, 3928,
+                SPELL_SCHOOL_MASK_SHADOW);
         if (BossState* state = boss ? StateOf(boss) : nullptr)
             AddZone(boss, *state, SpellSanguinePool, OnGround(boss, orb->GetPosition()), 5.0f, 3600000, 883);
         orb->DespawnOrUnsummon();
@@ -5300,7 +5340,7 @@ namespace
                 if (Player* player = ObjectAccessor::GetPlayer(*boss, guid); player && player->IsAlive())
                 {
                     SendCastGo(boss, SpellMassPenance, player, { player });
-                    Hit(boss, player, SpellMassPenance, 1083, SPELL_SCHOOL_MASK_HOLY);
+                    ShareOrHit(boss, player, SpellMassPenance, 1083, 15.0f, SPELL_SCHOOL_MASK_HOLY);
                 }
             return true;
         });
@@ -5605,7 +5645,7 @@ namespace
         std::vector<Player*> players = PlayersNear(theka);
         SendCastGo(theka, SpellPlagueBurst, nullptr, AsUnits(players), &pos);
         for (Player* player : players)
-            Hit(theka, player, SpellPlagueBurst, 1031, SPELL_SCHOOL_MASK_NATURE);
+            ShareOrHit(theka, player, SpellPlagueBurst, 1031, 15.0f, SPELL_SCHOOL_MASK_NATURE);
         AddZone(theka, *state, SpellPlaguePool, pos, 5.0f, 30000, 762);
         theka->TextEmote("The fevered plague on " + victim->GetName() + " bursts!", victim, true);
     }
@@ -5682,7 +5722,7 @@ namespace
         SendChannelStop(zombie);
         SendCastGo(zombie, SpellPutridBurst, nullptr, AsUnits(players), &pos);
         for (Player* player : players)
-            Hit(zombie, player, SpellPutridBurst, 1031, SPELL_SCHOOL_MASK_SHADOW);
+            ShareOrHit(zombie, player, SpellPutridBurst, 1031, 15.0f, SPELL_SCHOOL_MASK_SHADOW);
         zombie->DespawnOrUnsummon(Milliseconds(500));
     }
 
@@ -5872,7 +5912,7 @@ namespace
             std::vector<Player*> players = PlayersNear(boss);
             SendCastGo(elemental, SpellTidalFrostboltVolley, nullptr, AsUnits(players));
             for (Player* player : players)
-                Hit(elemental, player, SpellTidalFrostboltVolley, 1066, SPELL_SCHOOL_MASK_FROST);
+                ShareOrHit(elemental, player, SpellTidalFrostboltVolley, 1066, 15.0f, SPELL_SCHOOL_MASK_FROST);
             return;
         }
         if (!Due(minion.castAt))
@@ -5967,14 +6007,14 @@ namespace
     void CurseEnds(Creature* boss, BossState& state, Player* player)
     {
         Position const pos = OnGround(boss, player->GetPosition());
-        AddZone(boss, state, SpellBloodPool, pos, 5.0f, 3600000, 1031);
+        AddZone(boss, state, SpellBloodPool, pos, 5.0f, 3600000, 825);
         std::vector<Player*> others;
         for (Player* other : PlayersNear(boss))
             if (other != player)
                 others.push_back(other);
         SendCastGo(player, SpellBloodBurst, nullptr, AsUnits(others));
         for (Player* other : others)
-            Hit(boss, other, SpellBloodBurst, 1184, SPELL_SCHOOL_MASK_SHADOW);
+            Hit(boss, other, SpellBloodBurst, 947, SPELL_SCHOOL_MASK_SHADOW);
     }
 
     void UpdateVoshgajin(Creature* boss, BossState& state)
@@ -6005,7 +6045,7 @@ namespace
                     std::vector<Player*> around = PlayersAround(boss, player->GetPosition(), 5.0f);
                     SendCastGo(player, SpellBloodPulse, nullptr, AsUnits(around));
                     for (Player* victim : around)
-                        Hit(boss, victim, SpellBloodPulse, 824, SPELL_SCHOOL_MASK_SHADOW);
+                        Hit(boss, victim, SpellBloodPulse, 659, SPELL_SCHOOL_MASK_SHADOW);
                 }
         }
         if (!state.first)
@@ -6523,7 +6563,7 @@ namespace
         std::vector<Player*> players = PlayersNear(boss);
         SendCastGo(crystal, SpellCrystalEruption, nullptr, AsUnits(players));
         for (Player* player : players)
-            Hit(boss, player, SpellCrystalEruption, 3928, SPELL_SCHOOL_MASK_FIRE);
+            SpreadOrHit(boss, player, SpellCrystalEruption, 3928, SPELL_SCHOOL_MASK_FIRE);
         crystal->DespawnOrUnsummon();
         minion.done = true;
     }
@@ -6844,7 +6884,8 @@ namespace
             for (Player* player : players)
             {
                 bool const casting = player->IsNonMeleeSpellCast(false);
-                Hit(boss, player, SpellIceCold, casting ? 2400 : 1200, SPELL_SCHOOL_MASK_FROST);
+                ShareOrHit(boss, player, SpellIceCold, casting ? 2400 : 1200, casting ? 45.0f : 20.0f,
+                    SPELL_SCHOOL_MASK_FROST);
                 if (casting)
                 {
                     player->InterruptNonMeleeSpells(false);
@@ -6988,11 +7029,8 @@ namespace
         for (std::size_t i = 0; i < players.size(); ++i)
         {
             float const offset = (float(i) - (count - 1.0f) / 2.0f) * 2.5f;
-            Position pos(boss->GetPositionX() + std::cos(facing) * 5.0f
-                + std::cos(facing + float(M_PI) / 2.0f) * offset,
-                boss->GetPositionY() + std::sin(facing) * 5.0f + std::sin(facing + float(M_PI) / 2.0f) * offset,
-                    boss->GetPositionZ());
-            pos = OnGround(boss, pos);
+            Position const pos = OnGround(boss,
+                boss->GetFirstCollisionPosition(std::hypot(5.0f, offset), std::atan2(offset, 5.0f)));
             players[i]->NearTeleportTo(pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ() + 0.5f,
                 facing + float(M_PI));
             CastAura(boss, players[i], SpellLineStun, 3000);
@@ -7008,7 +7046,7 @@ namespace
             SendCastGo(boss, SpellHoldTheLine, nullptr, AsUnits(players));
             for (Player* player : players)
             {
-                Hit(boss, player, SpellHoldTheLine, 2058, SPELL_SCHOOL_MASK_NORMAL);
+                ShareOrHit(boss, player, SpellHoldTheLine, 2058, 35.0f, SPELL_SCHOOL_MASK_NORMAL);
                 CastAura(boss, player, SpellLineSlow, 8000);
             }
             TacticalMortar(boss, state);
@@ -7482,7 +7520,7 @@ namespace
         if (!Due(state.first) || !Ready(boss, state))
             return;
         state.first = Now() + 12000;
-        Begin(boss, state, SpellJandiceVolley, nullptr, 2000, true, true, [](Creature* boss, BossState&, Unit*)
+        Begin(boss, state, SpellJandiceVolley, nullptr, 2000, true, false, [](Creature* boss, BossState&, Unit*)
         {
             if (!boss->IsVisible())
                 return;
@@ -7545,17 +7583,30 @@ namespace
 
     void UpdateMalicia(Creature* boss, BossState& state)
     {
+        RunDots(boss, state);
         if (state.counter == 1 && !Busy(state))
         {
             state.counter = 0;
-            Begin(boss, state, SpellMaliciaVolley, nullptr, 3000, true, false, [](Creature* boss, BossState&, Unit*)
+            Begin(boss, state, SpellMaliciaVolley, nullptr, 3000, true, false,
+                [](Creature* boss, BossState& state, Unit*)
             {
                 std::vector<Player*> players = PlayersNear(boss);
                 SendCastGo(boss, SpellMaliciaVolley, nullptr, AsUnits(players));
                 for (Player* player : players)
                 {
-                    Hit(boss, player, SpellMaliciaVolley, 2062, SPELL_SCHOOL_MASK_SHADOW);
-                    CastAura(boss, player, SpellMaliciaVolleyDot, 4000);
+                    ShareOrHit(boss, player, SpellMaliciaVolley, 2062, 35.0f, SPELL_SCHOOL_MASK_SHADOW);
+                    if (!DungeonSpellDamage::BossSpellHealthScaling())
+                    {
+                        CastAura(boss, player, SpellMaliciaVolleyDot, 4000);
+                        continue;
+                    }
+                    Mark(boss, player, SpellMaliciaVolleyDot, 4500);
+                    SpellInfo const* dot = sSpellMgr->GetSpellInfo(SpellMaliciaVolleyDot);
+                    AddDot(state, player, SpellMaliciaVolleyDot,
+                        dot ? uint32(std::max(dot->Effects[EFFECT_0].CalcValue(boss), 0)) : 0, 4);
+                    state.dots.back().share = 5.0f;
+                    state.dots.back().needAura = SpellMaliciaVolleyDot;
+                    state.dots.back().school = SPELL_SCHOOL_MASK_SHADOW;
                 }
             });
             return;
@@ -7708,7 +7759,7 @@ namespace
                     return true;
                 SendCastGo(target, SpellSoloResonance, nullptr, AsUnits(group));
                 for (Player* player : group)
-                    Hit(boss, player, SpellSoloResonance, 2911 / uint32(group.size()), SPELL_SCHOOL_MASK_NATURE);
+                    Hit(boss, player, SpellSoloResonance, 2183 / uint32(group.size()), SPELL_SCHOOL_MASK_NATURE);
                 return true;
             });
         });
@@ -7721,7 +7772,7 @@ namespace
             Player* target = ObjectAccessor::GetPlayer(*boss, strike.target);
             if (!target || !target->IsAlive())
                 return;
-            Hit(boss, target, SpellRavenousPounce, 3191, SPELL_SCHOOL_MASK_NORMAL);
+            ShareOrHit(boss, target, SpellRavenousPounce, 3191, 45.0f, SPELL_SCHOOL_MASK_NORMAL);
             CastAura(boss, target, SpellPounceKnockdown, 1000);
             if (CastAura(boss, target, SpellMauled))
                 state.afflicted.push_back(target->GetGUID());
@@ -7968,7 +8019,7 @@ namespace
         for (Player* player : players)
         {
             player->InterruptNonMeleeSpells(false);
-            Hit(boss, player, SpellCausticVapor, 1564, SPELL_SCHOOL_MASK_NATURE);
+            ShareOrHit(boss, player, SpellCausticVapor, 1564, 25.0f, SPELL_SCHOOL_MASK_NATURE);
         }
         boss->TextEmote("Noxxion releases a burst of caustic vapor!", nullptr, true);
     }
@@ -8137,7 +8188,7 @@ namespace
     {
         if (minion.spell == SpellTroggFireNova)
         {
-            HitAll(trogg, boss, SpellTroggFireNova, 2207, SPELL_SCHOOL_MASK_FIRE);
+            ShareAll(trogg, boss, SpellTroggFireNova, 2207, 40.0f, SPELL_SCHOOL_MASK_FIRE);
             return;
         }
         Player* target = minion.target ? ObjectAccessor::GetPlayer(*trogg, minion.target) : nullptr;
@@ -8257,7 +8308,7 @@ namespace
             return;
         if (it->second.flag)
         {
-            HitAll(boss, boss, SpellOggleflintFury, 3236, SPELL_SCHOOL_MASK_NORMAL);
+            SpreadAll(boss, SpellOggleflintFury, 3236, SPELL_SCHOOL_MASK_NORMAL);
             boss->TextEmote("Oggleflint is enraged by the death of his Chosen!", nullptr, true);
             return;
         }
@@ -8286,7 +8337,7 @@ namespace
                 SendCastGo(boss, SpellHungerDrain, nullptr, AsUnits(players));
                 for (Player* player : players)
                 {
-                    Hit(boss, player, SpellHungerDrain, 762, SPELL_SCHOOL_MASK_SHADOW);
+                    ShareOrHit(boss, player, SpellHungerDrain, 762, 10.0f, SPELL_SCHOOL_MASK_SHADOW);
                     Drag(player, boss->GetPosition(), 4.0f);
                 }
                 return true;
@@ -8581,7 +8632,7 @@ namespace
         if (state.pendingAt && Due(state.pendingAt))
         {
             state.pendingAt = 0;
-            HitAll(boss, boss, SpellImpishNova, 2062, SPELL_SCHOOL_MASK_FIRE);
+            ShareAll(boss, boss, SpellImpishNova, 2062, 35.0f, SPELL_SCHOOL_MASK_FIRE);
         }
         if (!state.first)
             state.first = state.start + 8000;
@@ -8723,7 +8774,7 @@ namespace
         std::vector<Player*> players = PlayersNear(boss);
         SendCastGo(hydroling, SpellHydrolingCollapse, nullptr, AsUnits(players));
         for (Player* player : players)
-            Hit(boss, player, SpellHydrolingCollapse, 812, SPELL_SCHOOL_MASK_FROST);
+            ShareOrHit(boss, player, SpellHydrolingCollapse, 812, 10.0f, SPELL_SCHOOL_MASK_FROST);
     }
 
     std::map<Key, std::pair<ObjectGuid, uint32>>& HydrolingFocus()
@@ -9509,7 +9560,7 @@ namespace
             state.pendingAt = 0;
             boss->RemoveAurasDueToSpell(SpellArcaneOverload);
             boss->TextEmote("Immol'thar's arcane shield explodes!", nullptr, true);
-            HitAll(boss, boss, SpellOverloadBlast, 5332, SPELL_SCHOOL_MASK_SHADOW);
+            SpreadAll(boss, SpellOverloadBlast, 5332, SPELL_SCHOOL_MASK_SHADOW);
         }
         if (!state.once && boss->GetHealthPct() <= 50.0f && Ready(boss, state))
         {
@@ -9529,7 +9580,7 @@ namespace
                 SendCastGo(boss, SpellStompQuake, nullptr, AsUnits(players));
                 for (Player* player : players)
                 {
-                    Hit(boss, player, SpellStompQuake, 913, SPELL_SCHOOL_MASK_NORMAL);
+                    ShareOrHit(boss, player, SpellStompQuake, 913, 15.0f, SPELL_SCHOOL_MASK_NORMAL);
                     CastAura(boss, player, SpellShaken, 15000);
                 }
                 return true;
@@ -9647,17 +9698,7 @@ namespace
         for (std::size_t i = 0; i < books.size(); ++i)
         {
             Player* anchor = picks[i % picks.size()];
-            float const angle = anchor->GetOrientation() + float(M_PI);
-            float distance = 5.0f;
-            Position pos(anchor->GetPositionX() + std::cos(angle) * distance,
-                anchor->GetPositionY() + std::sin(angle) * distance, anchor->GetPositionZ());
-            if (!anchor->IsWithinLOS(pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ() + 2.0f))
-            {
-                distance = 2.5f;
-                pos = Position(anchor->GetPositionX() + std::cos(angle) * distance,
-                    anchor->GetPositionY() + std::sin(angle) * distance, anchor->GetPositionZ());
-            }
-            pos = OnGround(boss, pos);
+            Position pos = OnGround(boss, anchor->GetFirstCollisionPosition(5.0f, float(M_PI)));
             pos.m_positionZ += 2.5f;
             TempSummon* book = SummonObject(boss, state, books[i], pos, 30000);
             if (!book)
@@ -9692,7 +9733,7 @@ namespace
         std::vector<Player*> players = PlayersNear(boss);
         SendCastGo(book, SpellFlamePulse, nullptr, AsUnits(players));
         for (Player* player : players)
-            Hit(book, player, SpellFlamePulse, 737, SPELL_SCHOOL_MASK_FIRE);
+            ShareOrHit(book, player, SpellFlamePulse, 737, 10.0f, SPELL_SCHOOL_MASK_FIRE);
     }
 
     constexpr float ChallengeThresholds[2] = { 66.0f, 33.0f };
@@ -10470,7 +10511,7 @@ public:
                 FocusHydroling(creature);
             return;
         }
-        if (entry == NpcWalkingBomb || entry == NpcKitBomb)
+        if (entry == NpcWalkingBomb)
         {
             if (!creature->IsAlive())
                 SeenBombs().erase(KeyOf(creature));
@@ -11027,7 +11068,7 @@ public:
             || !IsMythicClassic(attacker))
             return;
         if (BossState* state = StateOf(attacker))
-            damage = damage * int32(100 + 5 * state->stacks) / 100;
+            damage = damage * int32(100 + 5 * std::min<uint32>(state->stacks, 4)) / 100;
     }
 };
 
@@ -11393,6 +11434,21 @@ void CoAMythicExtrasSetHealthFactorSource(float (*source)(Map*))
     HealthFactorSource = source;
 }
 
+class aura_coa_burden_of_stone : public AuraScript
+{
+    PrepareAuraScript(aura_coa_burden_of_stone);
+
+    void RemoveAllStacks(DispelInfo* dispelInfo)
+    {
+        dispelInfo->SetRemovedCharges(GetStackAmount());
+    }
+
+    void Register() override
+    {
+        OnDispel += AuraDispelFn(aura_coa_burden_of_stone::RemoveAllStacks);
+    }
+};
+
 class CoAMythicExtrasConfig final : public WorldScript
 {
 public:
@@ -11404,12 +11460,122 @@ public:
     }
 };
 
+class spell_coa_dm_call_of_the_grave : public AuraScript
+{
+    PrepareAuraScript(spell_coa_dm_call_of_the_grave);
+
+    void HandleTick(AuraEffect const*)
+    {
+        Unit* target = GetTarget();
+        if (!target || !DungeonSpellDamage::BossSpellHealthScaling()
+            || target->GetMap()->GetSpawnMode() != DungeonMode::SpawnModeMythic)
+            return;
+        PreventDefaultAction();
+        Unit* caster = GetCaster();
+        CoADamage::Share(caster ? caster : target, target, GetId(), 15.0f);
+    }
+
+    void Register() override
+    {
+        OnEffectPeriodic += AuraEffectPeriodicFn(
+            spell_coa_dm_call_of_the_grave::HandleTick, EFFECT_0, SPELL_AURA_PERIODIC_DAMAGE);
+    }
+};
+
+namespace
+{
+    constexpr uint32 NpcRivendare = 10440;
+    constexpr uint32 NpcRazorclaw = 3886;
+    constexpr uint32 NpcBalnazzar = 10813;
+    constexpr uint32 NpcLandslide = 12203;
+    constexpr uint32 NpcBarthilas = 10435;
+
+    struct HealthShare
+    {
+        uint32 entry;
+        uint32 spell;
+        float percent;
+        float jumpFactor;
+        bool sparesVictim;
+        bool grows = true;
+    };
+
+    constexpr HealthShare HealthShares[] =
+    {
+        { NpcAntusul, 2100080, 50.0f, 0.7f, false, false },
+        { NpcZumrah, 2090114, 40.0f, 1.0f, false },
+        { NpcVelratha, 2102544, 35.0f, 1.0f, false },
+        { NpcFallout, 2102617, 35.0f, 1.0f, false },
+        { NpcForresten, 49048, 40.0f, 1.0f, true },
+        { NpcRivendare, 17393, 45.0f, 1.0f, true },
+        { NpcTortheldrin, 2100050, 45.0f, 1.0f, true },
+        { NpcZevrim, 2100059, 40.0f, 0.7f, true },
+        { NpcRazorclaw, 2102653, 40.0f, 1.0f, false },
+        { NpcFairbanks, 2100702, 35.0f, 1.0f, false },
+        { NpcVoone, 385035, 35.0f, 1.0f, false },
+        { NpcSerpentis, 2102617, 35.0f, 1.0f, false },
+        { NpcIllyanna, 22940, 35.0f, 1.0f, false },
+        { NpcIllyanna, 2100050, 35.0f, 1.0f, false },
+        { NpcBalnazzar, 17399, 35.0f, 1.0f, false },
+        { NpcLandslide, 2100734, 35.0f, 1.0f, false },
+        { NpcGrimlok, 377712, 35.0f, 0.7f, false },
+        { NpcVelratha, 2090114, 30.0f, 1.0f, false },
+        { NpcElectrocutioner, 380502, 25.0f, 1.0f, false },
+        { NpcElectrocutioner, 2102791, 25.0f, 1.0f, false },
+        { NpcElectrocutioner, 380505, 25.0f, 1.0f, false },
+        { NpcRoccor, 383148, 35.0f, 1.0f, false },
+        { NpcAgathelos, 377705, 40.0f, 1.0f, true },
+        { NpcRattlegore, 16727, 40.0f, 1.0f, true },
+        { NpcGhamoora, 2102619, 40.0f, 1.0f, true },
+        { NpcBarthilas, 380307, 40.0f, 1.0f, true },
+        { NpcPummeler, 380307, 40.0f, 1.0f, true },
+        { NpcTsuzee, 2100169, 15.0f, 1.0f, false }
+    };
+}
+
+class spell_coa_mythic_boss_health_share : public SpellScript
+{
+    PrepareSpellScript(spell_coa_mythic_boss_health_share);
+
+    void HandleHit()
+    {
+        Unit* caster = GetCaster();
+        Unit* target = GetHitUnit();
+        if (!caster || !target || GetHitDamage() <= 0 || !DungeonSpellDamage::BossSpellHealthScaling()
+            || caster->GetMap()->GetSpawnMode() != DungeonMode::SpawnModeMythic)
+            return;
+        SpellInfo const* info = GetSpellInfo();
+        for (HealthShare const& share : HealthShares)
+        {
+            if (share.entry != caster->GetEntry() || share.spell != info->Id)
+                continue;
+            float const percent = share.percent * _falloff;
+            _falloff *= share.jumpFactor;
+            if (share.sparesVictim && target == caster->GetVictim())
+                return;
+            SetHitDamage(0);
+            CoADamage::Share(caster, target, info->Id, percent, SPELL_SCHOOL_MASK_NONE, share.grows);
+            return;
+        }
+    }
+
+    float _falloff = 1.0f;
+
+    void Register() override
+    {
+        OnHit += SpellHitFn(spell_coa_mythic_boss_health_share::HandleHit);
+    }
+};
+
 void AddCoAMythicClassicDungeonsScripts()
 {
+    RegisterSpellScript(spell_coa_mythic_boss_health_share);
+    RegisterSpellScript(spell_coa_dm_call_of_the_grave);
     new CoAMythicExtrasConfig();
     new CoAMythicDebugSpeed();
     new CoAMythicDebugCommand();
     new CoAMythicClassicDungeonsCreatures();
     new CoAMythicClassicDungeonsUnits();
     new CoAMythicClassicDungeonsSpells();
+    RegisterSpellScript(aura_coa_burden_of_stone);
 }

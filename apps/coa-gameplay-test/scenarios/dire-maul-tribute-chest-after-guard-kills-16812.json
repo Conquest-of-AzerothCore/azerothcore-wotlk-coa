@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "name": "The Gordok Tribute is not empty after all five guards were killed (#16812, #16781)",
+  "contract": [
+    "The instance kept the dead North guards as a bit pattern and shifted the chest's loot mode by that number. After three",
+    "kills the mode was 0 and the chest was empty. It now counts the kills, at most five, so the base loot always stays."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {"id": "p", "race": 1, "class": 1, "level": 60, "melee_hit_rating": 10000}
+  ],
+  "steps": [
+    {"action": "teleport", "actor": "p", "map": 429, "x": 833.0, "y": 489.5, "z": 37.4, "ignore_access": true},
+    {"action": "assert", "label": "CONTROL: Dire Maul", "actor": "p", "metric": "map_difficulty", "equals": 0, "within_ms": 15000},
+    {"action": "wait", "ms": 1500},
+    {"action": "set_health", "actor": "p", "value": 1000000, "maximum": 1000000},
+    {"action": "summon", "actor": "p", "entry": 14321, "as": "g0", "distance": 3, "unowned": true},
+    {"action": "attack_nearby", "actor": "p", "entry": 14321, "kill": true},
+    {"action": "assert", "label": "CONTROL: guard 14321 is dead", "actor": "g0", "metric": "alive", "equals": 0, "within_ms": 5000},
+    {"action": "wait", "ms": 400},
+    {"action": "summon", "actor": "p", "entry": 14323, "as": "g1", "distance": 3, "unowned": true},
+    {"action": "attack_nearby", "actor": "p", "entry": 14323, "kill": true},
+    {"action": "assert", "label": "CONTROL: guard 14323 is dead", "actor": "g1", "metric": "alive", "equals": 0, "within_ms": 5000},
+    {"action": "wait", "ms": 400},
+    {"action": "summon", "actor": "p", "entry": 14324, "as": "g2", "distance": 3, "unowned": true},
+    {"action": "attack_nearby", "actor": "p", "entry": 14324, "kill": true},
+    {"action": "assert", "label": "CONTROL: guard 14324 is dead", "actor": "g2", "metric": "alive", "equals": 0, "within_ms": 5000},
+    {"action": "wait", "ms": 400},
+    {"action": "summon", "actor": "p", "entry": 14325, "as": "g3", "distance": 3, "unowned": true},
+    {"action": "attack_nearby", "actor": "p", "entry": 14325, "kill": true},
+    {"action": "assert", "label": "CONTROL: guard 14325 is dead", "actor": "g3", "metric": "alive", "equals": 0, "within_ms": 5000},
+    {"action": "wait", "ms": 400},
+    {"action": "summon", "actor": "p", "entry": 14326, "as": "g4", "distance": 3, "unowned": true},
+    {"action": "attack_nearby", "actor": "p", "entry": 14326, "kill": true},
+    {"action": "assert", "label": "CONTROL: guard 14326 is dead", "actor": "g4", "metric": "alive", "equals": 0, "within_ms": 5000},
+    {"action": "wait", "ms": 400},
+    {"action": "summon_gameobject", "actor": "p", "entry": 179564, "distance": 3},
+    {"action": "wait", "ms": 1000},
+    {"action": "loot_gameobject", "label": "Open the tribute", "actor": "p", "entry": 179564},
+    {"action": "assert", "label": "The tribute holds its food and one of the regular rewards", "actor": "p", "metric": "loot_count", "min": 3, "within_ms": 3000},
+    {"action": "close_loot", "actor": "p"}
+  ]
+}

@@ -49,6 +49,7 @@ private:
     uint8 _flags;                                  // Aura info flag
     uint8 _effectsToApply;                         // Used only at spell hit to determine which effect should be applied
     bool _needClientUpdate: 1;
+    bool _iconHidden: 1;
     bool _combatLogShown: 1;
     uint8 _combatLogStacks;
 
@@ -77,6 +78,8 @@ public:
 
     void SetNeedClientUpdate() { _needClientUpdate = true;}
     bool IsNeedClientUpdate() const { return _needClientUpdate;}
+    bool IsIconHidden() const { return _iconHidden; }
+    void SetIconHidden(bool hidden) { _iconHidden = hidden; SetNeedClientUpdate(); }
     void BuildUpdatePacket(ByteBuffer& data, bool remove) const;
     void ClientUpdate(bool remove = false);
 

@@ -1,0 +1,859 @@
+{
+  "schema": 1,
+  "name": "Flamecrest and five Lost Whelps",
+  "contract": "A Horde player checks both links and the normal crocolisk drop, returns the meat, abandons and retakes the feeding quest, then feeds five separate natural spawns. Check the wrong species, a repeat after the item cooldown and a cast outside the quest.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -3449.2,
+    "y": -2988.8,
+    "z": 24.299,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 40
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 4500,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 4500,
+      "slot": 19
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "maximum": 120000,
+      "value": 120000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Flamecrest wears the red whelp display",
+      "metric": "nearby_creature_display",
+      "equals": 9583,
+      "within_ms": 2500,
+      "entry": 1001042
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 51042 is available",
+      "metric": "quest_takeable",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 51042
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 51043 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 51043
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "creature_loot_item_rate",
+      "entry": 1417,
+      "item": 3667,
+      "rolls": 512,
+      "min": 1,
+      "label": "Young Wetlands Crocolisks carry ordinary Tender Crocolisk Meat before the quest"
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 51042 from 1001042",
+      "quest": 51042,
+      "entry": 1001042
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 51042 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 51042
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "creature_loot_item_rate",
+      "entry": 1417,
+      "item": 3667,
+      "rolls": 512,
+      "min": 1,
+      "label": "Young Wetlands Crocolisks carry ordinary Tender Crocolisk Meat during the quest"
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 3667,
+      "count": 4
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 51042 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 51042
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 3667,
+      "count": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 51042 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 51042
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 51042 in at 1001042",
+      "quest": 51042,
+      "reward": 0,
+      "entry": 1001042
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 51042 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 51042
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 3667",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 3667
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 1397886",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 1397886
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 51043 from 1001042",
+      "quest": 51043,
+      "entry": 1001042
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 51043 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 51043
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 943004",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 943004
+    },
+    {
+      "action": "quest_abandon",
+      "actor": "p",
+      "quest": 51043
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 51043 is absent",
+      "metric": "quest_status",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 51043
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 943004",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 943004
+    },
+    {
+      "action": "quest_accept",
+      "actor": "p",
+      "label": "Accept 51043 from 1001042",
+      "quest": 51043,
+      "entry": 1001042
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 51043 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 51043
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 943004",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 943004
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "p",
+      "guid": 9947
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 1042,
+      "radius": 14,
+      "as": "red"
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 943004,
+      "spell": 957388,
+      "target": "red"
+    },
+    {
+      "action": "wait",
+      "ms": 1400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "label": "Red Whelps are not the Lost Whelp objective",
+      "equals": 0,
+      "within_ms": 3500,
+      "quest": 51043,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "red",
+      "metric": "aura",
+      "label": "A wild Red Whelp is unaffected",
+      "equals": 0,
+      "within_ms": 3500,
+      "spell": 957388
+    },
+    {
+      "action": "wait",
+      "ms": 1950
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "p",
+      "guid": 9837
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 1043,
+      "radius": 14,
+      "as": "lost1"
+    },
+    {
+      "action": "creature_attack",
+      "actor": "lost1",
+      "target": "p"
+    },
+    {
+      "action": "assert",
+      "actor": "lost1",
+      "metric": "spell_cast_count",
+      "spell": 11839,
+      "min": 1,
+      "within_ms": 10000,
+      "label": "A hungry Lost Whelp still casts its normal Fireball"
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 943004,
+      "spell": 957388,
+      "target": "lost1"
+    },
+    {
+      "action": "wait",
+      "ms": 1400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Throw the meat to whelp 1",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 957388
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "label": "Whelp 1 advances personal credit by one",
+      "equals": 1,
+      "within_ms": 3500,
+      "quest": 51043,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "lost1",
+      "metric": "aura",
+      "label": "Whelp 1 is pacified by the actual item spell",
+      "equals": 1,
+      "within_ms": 3500,
+      "spell": 957388
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 943004",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 943004
+    },
+    {
+      "action": "snapshot",
+      "actor": "lost1",
+      "metric": "spell_cast_count",
+      "spell": 11839,
+      "save_as": "fireballs"
+    },
+    {
+      "action": "wait",
+      "ms": 2550
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 943004,
+      "spell": 957388,
+      "target": "lost1"
+    },
+    {
+      "action": "wait",
+      "ms": 1400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "label": "A second throw at the same fed whelp earns no credit",
+      "equals": 1,
+      "within_ms": 3500,
+      "quest": 51043,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "lost1",
+      "metric": "aura_apply_count",
+      "label": "Retry cannot renew the pacify",
+      "equals": 1,
+      "within_ms": 3500,
+      "spell": 957388
+    },
+    {
+      "action": "wait",
+      "ms": 2400
+    },
+    {
+      "action": "assert",
+      "actor": "lost1",
+      "metric": "spell_cast_count",
+      "label": "The fed whelp has stopped casting",
+      "equals": 0,
+      "within_ms": 3500,
+      "spell": 11839,
+      "relative_to": "fireballs"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 51043 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 51043
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "p",
+      "guid": 9642
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 1043,
+      "radius": 14,
+      "as": "lost2"
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 943004,
+      "spell": 957388,
+      "target": "lost2"
+    },
+    {
+      "action": "wait",
+      "ms": 1400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Throw the meat to whelp 2",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 957388
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "label": "Whelp 2 advances personal credit by one",
+      "equals": 2,
+      "within_ms": 3500,
+      "quest": 51043,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "lost2",
+      "metric": "aura",
+      "label": "Whelp 2 is pacified by the actual item spell",
+      "equals": 1,
+      "within_ms": 3500,
+      "spell": 957388
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 943004",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 943004
+    },
+    {
+      "action": "wait",
+      "ms": 1920
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 51043 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 51043
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "p",
+      "guid": 9633
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 1043,
+      "radius": 14,
+      "as": "lost3"
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 943004,
+      "spell": 957388,
+      "target": "lost3"
+    },
+    {
+      "action": "wait",
+      "ms": 1400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Throw the meat to whelp 3",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 957388
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "label": "Whelp 3 advances personal credit by one",
+      "equals": 3,
+      "within_ms": 3500,
+      "quest": 51043,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "lost3",
+      "metric": "aura",
+      "label": "Whelp 3 is pacified by the actual item spell",
+      "equals": 1,
+      "within_ms": 3500,
+      "spell": 957388
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 943004",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 943004
+    },
+    {
+      "action": "wait",
+      "ms": 1920
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 51043 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 51043
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "p",
+      "guid": 9783
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 1043,
+      "radius": 14,
+      "as": "lost4"
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 943004,
+      "spell": 957388,
+      "target": "lost4"
+    },
+    {
+      "action": "wait",
+      "ms": 1400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Throw the meat to whelp 4",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 957388
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "label": "Whelp 4 advances personal credit by one",
+      "equals": 4,
+      "within_ms": 3500,
+      "quest": 51043,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "lost4",
+      "metric": "aura",
+      "label": "Whelp 4 is pacified by the actual item spell",
+      "equals": 1,
+      "within_ms": 3500,
+      "spell": 957388
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 943004",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 943004
+    },
+    {
+      "action": "wait",
+      "ms": 1920
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 51043 is in progress",
+      "metric": "quest_status",
+      "equals": 3,
+      "within_ms": 2500,
+      "quest": 51043
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "p",
+      "guid": 9641
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 1043,
+      "radius": 14,
+      "as": "lost5"
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 943004,
+      "spell": 957388,
+      "target": "lost5"
+    },
+    {
+      "action": "wait",
+      "ms": 1400
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Throw the meat to whelp 5",
+      "metric": "cast_failure",
+      "equals": 0,
+      "within_ms": 2500,
+      "spell": 957388
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "label": "Whelp 5 advances personal credit by one",
+      "equals": 5,
+      "within_ms": 3500,
+      "quest": 51043,
+      "index": 0
+    },
+    {
+      "action": "assert",
+      "actor": "lost5",
+      "metric": "aura",
+      "label": "Whelp 5 is pacified by the actual item spell",
+      "equals": 1,
+      "within_ms": 3500,
+      "spell": 957388
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 1 of item 943004",
+      "metric": "item_count",
+      "equals": 1,
+      "within_ms": 2500,
+      "item": 943004
+    },
+    {
+      "action": "wait",
+      "ms": 1920
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 51043 is complete",
+      "metric": "quest_status",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 51043
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -3449.2,
+      "y": -2988.8,
+      "z": 24.299,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 750
+    },
+    {
+      "action": "quest_turn_in",
+      "actor": "p",
+      "label": "Hand 51043 in at 1001042",
+      "quest": 51043,
+      "reward": 0,
+      "entry": 1001042
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 51043 rewarded",
+      "metric": "quest_rewarded",
+      "equals": 1,
+      "within_ms": 2500,
+      "quest": 51043
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 943004",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 943004
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 2 of item 1397886",
+      "metric": "item_count",
+      "equals": 2,
+      "within_ms": 2500,
+      "item": 1397886
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Expect 0 of item 200053",
+      "metric": "item_count",
+      "equals": 0,
+      "within_ms": 2500,
+      "item": 200053
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Quest 51043 is locked",
+      "metric": "quest_takeable",
+      "equals": 0,
+      "within_ms": 2500,
+      "quest": 51043
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 943004,
+      "count": 1
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "p",
+      "guid": 10050
+    },
+    {
+      "action": "wait",
+      "ms": 550
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p",
+      "entry": 1043,
+      "radius": 14,
+      "as": "outside"
+    },
+    {
+      "action": "use_item",
+      "actor": "p",
+      "item": 943004,
+      "spell": 957388,
+      "target": "outside"
+    },
+    {
+      "action": "wait",
+      "ms": 1400
+    },
+    {
+      "action": "assert",
+      "actor": "outside",
+      "metric": "aura",
+      "label": "The item cannot pacify a whelp without the quest",
+      "equals": 0,
+      "within_ms": 3500,
+      "spell": 957388
+    }
+  ]
+}

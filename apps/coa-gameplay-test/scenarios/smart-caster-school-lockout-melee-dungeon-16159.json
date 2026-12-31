@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "name": "SmartAI: a dungeon caster whose school is locked by an interrupt goes to melee (#16159)",
+  "contract": [
+    "Casters inside dungeons stood still at range after an interrupt. A Skeletal Frostweaver (7341, Razorfen Downs) whose",
+    "Frostbolt is interrupted by Shield of Denial must walk into melee and swing while its Frost school is locked."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {"id": "guardian", "race": 1, "class": 18, "level": 40}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 1500},
+    {"action": "learn", "actor": "guardian", "spell": 704159},
+    {"action": "learn", "actor": "guardian", "spell": 800317},
+    {"action": "cast", "label": "Enter Tower Formation", "actor": "guardian", "spell": 800317},
+    {"action": "teleport", "actor": "guardian", "map": 129, "x": 2433.0, "y": 1038.5, "z": 25.0, "ignore_access": true},
+    {"action": "assert", "label": "CONTROL: Razorfen Downs", "actor": "guardian", "metric": "map_difficulty", "equals": 0, "within_ms": 20000},
+    {"action": "wait", "ms": 1500},
+    {"action": "set_health", "actor": "guardian", "value": 1000000, "maximum": 1000000},
+    {"action": "set_phase", "label": "Join the world spawns' phase", "actor": "guardian", "value": 1},
+    {"action": "wait", "ms": 500},
+    {"action": "bind_nearby", "label": "Bind the Skeletal Frostweaver world spawn", "actor": "guardian", "as": "kob", "entry": 7341, "radius": 25},
+    {"action": "creature_attack", "label": "The frostweaver engages the Guardian", "actor": "kob", "target": "guardian"},
+    {"action": "assert", "label": "SETUP: the frostweaver starts its Frostbolt from range", "actor": "kob", "metric": "casting", "equals": 1, "within_ms": 6000},
+    {"action": "assert", "label": "SETUP: the frostweaver stands at range when its cast starts", "actor": "kob", "metric": "distance", "target": "guardian", "min": 8},
+    {"action": "cast", "label": "Interrupt the Frostbolt with Shield of Denial", "actor": "guardian", "spell": 704159, "target": "kob"},
+    {"action": "assert", "label": "SETUP: Shield of Denial was not refused", "actor": "guardian", "metric": "cast_failure", "spell": 704159, "equals": 0},
+    {"action": "assert", "label": "SETUP: the Frostbolt was interrupted", "actor": "kob", "metric": "casting", "equals": 0, "within_ms": 500},
+    {"action": "assert", "label": "SETUP: the interrupt locked the frostweaver's Frost school", "actor": "kob", "metric": "school_prohibited", "school_mask": 16, "equals": 1},
+    {"action": "assert", "label": "DISCRIMINATING: the locked-out frostweaver walks into melee before its next timed cast", "actor": "kob", "metric": "distance", "target": "guardian", "max": 5, "within_ms": 2500},
+    {"action": "assert", "label": "DISCRIMINATING: the locked-out frostweaver swings at the Guardian", "actor": "guardian", "metric": "melee_attacks_taken", "target": "kob", "min": 1, "within_ms": 2800},
+    {"action": "assert", "label": "DISCRIMINATING: the swing happened while the Frost school was still locked", "actor": "kob", "metric": "school_prohibited", "school_mask": 16, "equals": 1}
+  ]
+}

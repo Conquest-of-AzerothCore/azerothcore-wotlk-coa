@@ -1910,7 +1910,7 @@ void ObserveSpellCasts(Actor& actor, WorldPacket const& packet)
     response >> event.spell;
     event.atMs = GameNowMs();
     actor.spellCasts.push_back(event);
-    if (event.caster != actor.guid || !actor.clientSpells.count(event.spell))
+    if (event.caster != actor.guid)
         return;
     SpellInfo const* info = sSpellMgr->GetSpellInfo(event.spell);
     if (!info)
@@ -2179,7 +2179,8 @@ void ObserveExtensionPacket(Actor& actor, WorldPacket const& packet)
         packet.GetOpcode() != SMSG_AUCTION_LIST_RESULT && packet.GetOpcode() != SMSG_SPELLLOGEXECUTE &&
         packet.GetOpcode() != SMSG_LOOT_START_ROLL && packet.GetOpcode() != SMSG_LOOT_ROLL &&
         packet.GetOpcode() != SMSG_GUILD_BANK_LIST && packet.GetOpcode() != SMSG_TAXINODE_STATUS &&
-        packet.GetOpcode() != SMSG_LFG_PLAYER_REWARD)
+        packet.GetOpcode() != SMSG_LFG_PLAYER_REWARD && packet.GetOpcode() != SMSG_SEND_UNLEARN_SPELLS &&
+        packet.GetOpcode() != SMSG_STANDSTATE_UPDATE && packet.GetOpcode() != SMSG_CROSSED_INEBRIATION_THRESHOLD)
         return;
 
     ++actor.extensionPackets[packet.GetOpcode()];
@@ -3079,13 +3080,14 @@ public:
                     }
             };
             DungeonTuning::DifficultyOverrides overrides;
-            DungeonSpellDamage::TrashCaps caps;
-            parseTier(*difficulty, "heroic", overrides.heroic, caps.heroic);
-            parseTier(*difficulty, "mythic", overrides.mythic, caps.mythic);
+            DungeonSpellDamage::SettingOverrides spellDamage;
+            parseTier(*difficulty, "heroic", overrides.heroic, spellDamage.heroicTrashCap);
+            parseTier(*difficulty, "mythic", overrides.mythic, spellDamage.mythicTrashCap);
             overrides.applyToMythicPlus = difficulty->get<bool>("mythic.apply_to_mythic_plus", true);
             _dungeonDifficulty.emplace(overrides);
-            if (caps.heroic || caps.mythic)
-                _dungeonTrashCaps.emplace(caps);
+            if (auto scaling = difficulty->get_optional<bool>("mythic.boss_spell_health_scaling"))
+                spellDamage.bossSpellHealthScaling = *scaling;
+            _dungeonSpellDamage.emplace(spellDamage);
         }
         if (_scenario.get<bool>("ptr_character_copy", false))
         {
@@ -5447,6 +5449,11 @@ private:
         if (metric == "aura_seen_icons" || metric == "aura_seen_count" || metric == "aura_seen_group_icons")
         {
             Actor const& viewer = _actors.at(step.get<std::string>("target"));
+            if (step.get<bool>("pet", false))
+            {
+                unit = unit->IsPlayer() ? unit->ToPlayer()->GetPet() : nullptr;
+                Require(unit != nullptr, "Seen icons of a pet need a player with a current pet");
+            }
             uint64 const carrier = unit->GetGUID().GetRawValue();
             uint32 icons = 0;
             uint32 count = 0;
@@ -6048,15 +6055,17 @@ private:
             uint32 const wanted = step.get<uint32>("item");
             uint32 const rolls = step.get<uint32>("rolls", 10000);
             Require(LootTemplates_Creature.HaveLootFor(lootId), "Unknown creature loot template");
+            bool const questLoot = step.get<bool>("quest_loot", false);
             Require(rolls != 0, "creature_loot_item_rate needs rolls");
             uint32 hits = 0;
             for (uint32 roll = 0; roll < rolls; ++roll)
             {
                 Loot loot;
                 loot.FillLoot(lootId, LootTemplates_Creature, player, true, true);
-                hits += std::any_of(loot.items.begin(), loot.items.end(), [wanted](LootItem const& item)
+                std::vector<LootItem> const& dropped = questLoot ? loot.quest_items : loot.items;
+                hits += std::any_of(dropped.begin(), dropped.end(), [wanted, questLoot, player](LootItem const& item)
                 {
-                    return item.itemid == wanted;
+                    return item.itemid == wanted && (!questLoot || item.AllowedForPlayer(player, ObjectGuid::Empty));
                 });
             }
             return 100.0 * hits / rolls;
@@ -9760,6 +9769,22 @@ private:
             player->GetGUID().GetCounter(), achievement->ID) != nullptr, "The stored achievement was not written");
     }
 
+    void StoreCriteriaProgress(Player* player, Tree const& step)
+    {
+        AchievementCriteriaEntry const* criteria = sAchievementCriteriaStore.LookupEntry(step.get<uint32>("criteria"));
+        Require(criteria != nullptr, "store_criteria_progress needs a criteria from Achievement_Criteria.dbc");
+        Require(!player->GetAchievementMgr()->GetCriteriaProgress(criteria),
+            "Stored fixture criteria already has progress");
+        uint32 const count = step.get<uint32>("count");
+        CharacterDatabase.DirectExecute(
+            "INSERT INTO character_achievement_progress (guid, criteria, counter, date) VALUES ({}, {}, {}, {})",
+            player->GetGUID().GetCounter(), criteria->ID, count, GameTime::GetGameTime().count());
+        Require(CharacterDatabase.Query(
+            "SELECT 1 FROM character_achievement_progress WHERE guid = {} AND criteria = {} AND counter = {}",
+            player->GetGUID().GetCounter(), criteria->ID, count) != nullptr,
+            "The stored criteria progress was not written");
+    }
+
     void Act(Tree const& step, Tree& record)
     {
         std::string action = step.get<std::string>("action");
@@ -9790,6 +9815,13 @@ private:
         {
             Require(_pingConfig.has_value(), "ping_enabled needs a scenario-level ping_enabled");
             _pingConfig->SetEnabled(step.get<bool>("enabled"));
+            return;
+        }
+        if (action == "boss_spell_health_scaling")
+        {
+            Require(_dungeonSpellDamage.has_value(),
+                "boss_spell_health_scaling needs a scenario-level dungeon_difficulty");
+            _dungeonSpellDamage->SetBossSpellHealthScaling(step.get<bool>("enabled"));
             return;
         }
         if (action == "placement_audit")
@@ -9909,6 +9941,11 @@ private:
         if (action == "complete_achievement")
         {
             CompleteAchievement(player, step);
+            return;
+        }
+        if (action == "store_criteria_progress")
+        {
+            StoreCriteriaProgress(player, step);
             return;
         }
         if (auto const found = _actors.find(id); found != _actors.end())
@@ -11681,7 +11718,7 @@ private:
     QueryCallbackProcessor _queries;
     std::optional<CreatureScaling::TestOverride> _creatureScaling;
     std::optional<DungeonTuning::TestOverride> _dungeonDifficulty;
-    std::optional<DungeonSpellDamage::TestOverride> _dungeonTrashCaps;
+    std::optional<DungeonSpellDamage::TestOverride> _dungeonSpellDamage;
     std::optional<PtrCharacterCopy::TestOverride> _ptrCharacterCopy;
     std::optional<AscensionVanityOwnership::TestOverride> _vanityOwnership;
     std::optional<TwoSideConfig> _twoSide;

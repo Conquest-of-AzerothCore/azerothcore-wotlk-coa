@@ -1,0 +1,1825 @@
+{
+  "schema": 1,
+  "name": "Soultaker: enemy attacks miss 6% more often at six stacks",
+  "contract": [
+    "Owner design of 2026-12-29, tuned 2026-12-31: buff 707135 raises the enemy's miss chance by 1% per stack. Sixteen",
+    "level 60 attackers swing at a level 60 Reaper with 300 defense for 222 seconds without the buff (5% base miss) and",
+    "with six stacks (11%). With at least 1200 swings per phase the 7.5% limit lies more than 3.8 standard deviations",
+    "from both; about 1310 swings are expected. The 14.5% limit rejects a doubled effect (17%)."
+  ],
+  "timeout_ms": 600000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "attacker1",
+      "owner": "reaper",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2.0,
+      "reaction": 1
+    },
+    {
+      "id": "attacker2",
+      "owner": "reaper",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2.1,
+      "reaction": 1
+    },
+    {
+      "id": "attacker3",
+      "owner": "reaper",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2.2,
+      "reaction": 1
+    },
+    {
+      "id": "attacker4",
+      "owner": "reaper",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2.3,
+      "reaction": 1
+    },
+    {
+      "id": "attacker5",
+      "owner": "reaper",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2.4,
+      "reaction": 1
+    },
+    {
+      "id": "attacker6",
+      "owner": "reaper",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2.5,
+      "reaction": 1
+    },
+    {
+      "id": "attacker7",
+      "owner": "reaper",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2.6,
+      "reaction": 1
+    },
+    {
+      "id": "attacker8",
+      "owner": "reaper",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2.7,
+      "reaction": 1
+    },
+    {
+      "id": "attacker9",
+      "owner": "reaper",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2.8,
+      "reaction": 1
+    },
+    {
+      "id": "attacker10",
+      "owner": "reaper",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2.9,
+      "reaction": 1
+    },
+    {
+      "id": "attacker11",
+      "owner": "reaper",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3.0,
+      "reaction": 1
+    },
+    {
+      "id": "attacker12",
+      "owner": "reaper",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3.1,
+      "reaction": 1
+    },
+    {
+      "id": "attacker13",
+      "owner": "reaper",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3.2,
+      "reaction": 1
+    },
+    {
+      "id": "attacker14",
+      "owner": "reaper",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3.3,
+      "reaction": 1
+    },
+    {
+      "id": "attacker15",
+      "owner": "reaper",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3.4,
+      "reaction": 1
+    },
+    {
+      "id": "attacker16",
+      "owner": "reaper",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3.5,
+      "reaction": 1
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 95,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 504622
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 504622,
+      "target": "attacker1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 504622,
+      "target": "attacker2",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 504622,
+      "target": "attacker3",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 504622,
+      "target": "attacker4",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 504622,
+      "target": "attacker5",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 504622,
+      "target": "attacker6",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 504622,
+      "target": "attacker7",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 504622,
+      "target": "attacker8",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 504622,
+      "target": "attacker9",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 504622,
+      "target": "attacker10",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 504622,
+      "target": "attacker11",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 504622,
+      "target": "attacker12",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 504622,
+      "target": "attacker13",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 504622,
+      "target": "attacker14",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 504622,
+      "target": "attacker15",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_power",
+      "actor": "reaper",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 504622
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 504622,
+      "target": "attacker16",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "stop_attack",
+      "actor": "reaper"
+    },
+    {
+      "action": "assert",
+      "label": "Attacker 1 swings at the Reaper",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "target": "attacker1",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Attacker 2 swings at the Reaper",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "target": "attacker2",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Attacker 3 swings at the Reaper",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "target": "attacker3",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Attacker 4 swings at the Reaper",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "target": "attacker4",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Attacker 5 swings at the Reaper",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "target": "attacker5",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Attacker 6 swings at the Reaper",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "target": "attacker6",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Attacker 7 swings at the Reaper",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "target": "attacker7",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Attacker 8 swings at the Reaper",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "target": "attacker8",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Attacker 9 swings at the Reaper",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "target": "attacker9",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Attacker 10 swings at the Reaper",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "target": "attacker10",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Attacker 11 swings at the Reaper",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "target": "attacker11",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Attacker 12 swings at the Reaper",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "target": "attacker12",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Attacker 13 swings at the Reaper",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "target": "attacker13",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Attacker 14 swings at the Reaper",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "target": "attacker14",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Attacker 15 swings at the Reaper",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "target": "attacker15",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Attacker 16 swings at the Reaper",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "target": "attacker16",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "The attackers swing at the Reaper",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "min": 16,
+      "within_ms": 10000
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "melee_missed_taken",
+      "save_as": "plain_m0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "save_as": "plain_s0"
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "At least 1200 swings were taken",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "relative_to": "plain_s0",
+      "min": 1200
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "save_as": "plain_swings",
+      "relative_to": "plain_s0"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: about 5% of the swings miss without the buff",
+      "actor": "reaper",
+      "metric": "melee_missed_taken",
+      "relative_to": "plain_m0",
+      "ratio_to": "plain_swings",
+      "max": 0.075
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "melee_missed_taken",
+      "save_as": "buffed_m0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "save_as": "buffed_s0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 707135,
+      "stacks": 6
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The buff held for the whole interval",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 707135,
+      "equals": 6
+    },
+    {
+      "action": "assert",
+      "label": "At least 1200 swings were taken",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "relative_to": "buffed_s0",
+      "min": 1200
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "melee_attacks_taken",
+      "save_as": "buffed_swings",
+      "relative_to": "buffed_s0"
+    },
+    {
+      "action": "assert",
+      "label": "About 11% of the swings miss at six stacks",
+      "actor": "reaper",
+      "metric": "melee_missed_taken",
+      "relative_to": "buffed_m0",
+      "ratio_to": "buffed_swings",
+      "min": 0.075,
+      "max": 0.145
+    }
+  ]
+}
