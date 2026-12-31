@@ -201,6 +201,14 @@ namespace AzzarFaire::Abyss
             return configured >= 1 && configured <= count ? configured : urand(1, count);
         }
 
+        void RemoveMount(Player* player)
+        {
+            if (player->HasAuraType(SPELL_AURA_MOUNTED))
+                player->RemoveAurasByType(SPELL_AURA_MOUNTED);
+            if (player->IsMounted())
+                player->Dismount();
+        }
+
         void ClearAuras(Player* player)
         {
             player->RemoveAurasDueToSpell(SpellVortex);
@@ -345,13 +353,21 @@ namespace AzzarFaire::Abyss
         return ref.path ? _pursuit->tiles[ref.index] : _tiles[ref.index];
     }
 
+    void Session::ShowPlatform(Creature* creature)
+    {
+        for (Member const& member : _members)
+            if (Player* player = GetPlayer(member))
+                player->UpdateVisibilityOf(creature);
+    }
+
     void Session::Descend(Tile& tile)
     {
         if (tile.state != TileState::Down || tile.settleAt)
             return;
 
         Point origin = tile.at;
-        origin.z += SerpentHeight;
+        float const seconds = float(TileDescentMs(tile.path ? Rows : tile.row)) / 1000.0f;
+        origin.z += 0.5f * float(Movement::gravity) * seconds * seconds;
         Creature* creature = Summon(_style.tile, origin, LifeMs);
         if (!creature)
         {
@@ -363,35 +379,46 @@ namespace AzzarFaire::Abyss
         tile.respawnAt = 0;
         creature->setActive(true);
         creature->SetDisableGravity(true);
-        Movement::MoveSplineInit descent(creature);
-        descent.MoveTo(tile.at.x, tile.at.y, tile.at.z, false);
-        descent.SetOrientationFixed(true);
-        descent.SetFly();
-        descent.SetVelocity(SerpentHeight * 1000.0f / float(TileDescentMs(tile.row)));
-        int32 const duration = descent.Launch();
-        tile.settleAt = _now + uint32(std::max(duration, 0)) + TickMs;
+        ShowPlatform(creature);
+        tile.settleAt = _now + 2 * TickMs;
     }
 
     void Session::SettleTiles(std::vector<Tile>& tiles)
     {
         for (Tile& tile : tiles)
-            if (tile.settleAt && _now >= tile.settleAt)
-                SpawnTile(tile);
+        {
+            if (!tile.settleAt || _now < tile.settleAt)
+                continue;
+
+            if (!tile.falling)
+            {
+                if (Creature* visual = GetCreature(tile.creature))
+                {
+                    Movement::MoveSplineInit descent(visual);
+                    descent.MoveTo(tile.at.x, tile.at.y, tile.at.z, false);
+                    descent.SetOrientationFixed(true);
+                    descent.SetFall();
+                    int32 const duration = descent.Launch();
+                    if (duration > 0)
+                    {
+                        tile.falling = true;
+                        tile.settleAt = _now + uint32(duration);
+                        continue;
+                    }
+                }
+            }
+            SpawnTile(tile);
+        }
     }
 
     bool Session::SpawnTile(Tile& tile)
     {
-        Creature* creature = GetCreature(tile.creature);
+        if (Creature* visual = GetCreature(tile.creature))
+            visual->DespawnOrUnsummon();
         tile.settleAt = 0;
+        tile.falling = false;
         tile.creature.Clear();
-        if (creature && (!creature->movespline->Finalized() ||
-            creature->GetExactDistSq(tile.at.x, tile.at.y, tile.at.z) > 0.01f))
-        {
-            creature->DespawnOrUnsummon();
-            creature = nullptr;
-        }
-        if (!creature)
-            creature = Summon(_style.tile, tile.at, LifeMs);
+        Creature* creature = Summon(_style.tile, tile.at, LifeMs);
         if (!creature)
         {
             tile.respawnAt = _now + TileBackMs;
@@ -406,7 +433,8 @@ namespace AzzarFaire::Abyss
             tile.respawnAt = _now + TileBackMs;
             return false;
         }
-        creature->setActive(false);
+        creature->SetDisableGravity(true);
+        ShowPlatform(creature);
         collision->SetVisibilityDistanceOverride(VisibilityDistanceType::Large);
         tile.creature = creature->GetGUID();
         tile.state = TileState::Up;
@@ -496,6 +524,7 @@ namespace AzzarFaire::Abyss
     {
         Unmark(tile);
         tile.settleAt = 0;
+        tile.falling = false;
         tile.respawnAt = 0;
         if (GameObject* collision = tile.collision ? _map->GetGameObject(tile.collision) : nullptr)
             collision->Delete();
@@ -1233,6 +1262,7 @@ namespace AzzarFaire::Abyss
         if (!member)
             return;
 
+        RemoveMount(player);
         member->present = true;
         _hudKey.clear();
     }
@@ -1564,6 +1594,10 @@ namespace AzzarFaire::Abyss
         if (_finished)
             return;
 
+        for (Member const& member : _members)
+            if (Player* player = GetPlayer(member))
+                RemoveMount(player);
+
         SettleTiles(_tiles);
         if (_pursuit)
             SettleTiles(_pursuit->tiles);
@@ -1689,8 +1723,16 @@ namespace AzzarFaire::Abyss
         text += ", " + std::to_string(descending) + " descending, " +
             std::to_string(Rows * Columns - _tiles.size()) + " layout gaps";
         if (_pursuit)
+        {
             text += ", path " + std::to_string(_pursuit->tiles.size()) + " (" + std::to_string(_pursuit->dropped) +
                 " dropped)";
+            uint32 ready = 0;
+            for (Tile const& tile : _pursuit->tiles)
+                if (tile.state != TileState::Down && GetCreature(tile.creature) && tile.collision &&
+                    _map->GetGameObject(tile.collision))
+                    ++ready;
+            text += ", path platforms ready " + std::to_string(ready);
+        }
         text += ".";
         for (Member const& member : _members)
             text += " " + member.name + " lives " + std::to_string(member.lives) + ", falls " +

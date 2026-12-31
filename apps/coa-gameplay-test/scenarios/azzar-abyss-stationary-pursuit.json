@@ -2,6 +2,8 @@
   "schema": 1,
   "name": "A.B.Y.S.S. resolves a stationary player losing the first row and recovers on the chase path",
   "contract": [
+    "Mount 458 works at the Faire. Entry strips the mount and a fresh lobby cast returns NO_MOUNTS_ALLOWED.",
+    "After the first path drop animation, every initial path tile needs a live model and collision.",
     "Row one, column six exists in every A.B.Y.S.S. pattern. Place the diver there at normal landing height.",
     "Force pursuit without sending more movement or teleporting below the fall threshold. The first row drops",
     "after four seconds. The diver must lose exactly one of three lives and recover beyond the last row.",
@@ -26,6 +28,11 @@
     }
   ],
   "steps": [
+    { "action": "learn", "actor": "diver", "spell": 458 },
+    { "action": "set_skill", "actor": "diver", "skill": 762, "value": 75, "maximum": 75 },
+    { "action": "cast", "label": "Mount at the Faire", "actor": "diver", "spell": 458 },
+    { "action": "assert", "label": "Mounted before entry", "actor": "diver",
+      "metric": "mount_display_id", "min": 1, "within_ms": 5000 },
     {
       "action": "command",
       "label": "Start A.B.Y.S.S. alone",
@@ -49,6 +56,13 @@
       "equals": 1,
       "within_ms": 10000
     },
+    { "action": "assert", "label": "Entry dismounts the rider", "actor": "diver",
+      "metric": "mount_display_id", "equals": 0 },
+    { "action": "assert", "label": "Entry clears the mount aura", "actor": "diver",
+      "metric": "aura", "spell": 458, "equals": 0 },
+    { "action": "cast", "label": "Attempt a lobby remount", "actor": "diver", "spell": 458 },
+    { "action": "assert", "label": "Mount refused before the spell completes", "actor": "diver",
+      "metric": "cast_failure", "spell": 458, "equals": 83, "within_ms": 1000 },
     {
       "action": "command",
       "label": "Skip the lobby wait",
@@ -98,6 +112,10 @@
       "actor": "diver",
       "command": ".azzar abyss spawn pursuit"
     },
+    { "action": "wait", "label": "Let the first six platforms land", "ms": 3250 },
+    { "action": "command", "actor": "diver", "command": ".azzar abyss session info" },
+    { "action": "assert", "label": "All six landing models and collisions exist before row one drops",
+      "actor": "diver", "metric": "system_message_contains", "text": "path platforms ready 6", "equals": 1 },
     {
       "action": "assert",
       "label": "The missing tile costs a life without any movement input",

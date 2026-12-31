@@ -71,6 +71,7 @@ namespace AzzarFaire::Abyss
             TileState state = TileState::Down;
             uint32 respawnAt = 0;
             uint32 settleAt = 0;
+            bool falling = false;
             ObjectGuid creature;
             ObjectGuid collision;
             ObjectGuid mark;
@@ -137,6 +138,7 @@ namespace AzzarFaire::Abyss
         Tile& TileAt(TileRef ref);
         bool SpawnTile(Tile& tile);
         void Descend(Tile& tile);
+        void ShowPlatform(Creature* creature);
         void SettleTiles(std::vector<Tile>& tiles);
         void DropTile(Tile& tile, bool comesBack);
         void CrackTile(Tile& tile);
