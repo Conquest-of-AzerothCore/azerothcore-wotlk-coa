@@ -23,6 +23,7 @@
 #define __WORLD_H
 
 #include "DatabaseEnvFwd.h"
+#include "Transaction.h"
 #include "IWorld.h"
 #include "LockedQueue.h"
 #include "ObjectGuid.h"
@@ -263,6 +264,8 @@ protected:
     void ResetGuildCap();
 
     SQLQueryHolderCallback& AddQueryHolderCallback(SQLQueryHolderCallback&& callback) override;
+    void AddTransactionCallback(TransactionCallback&& callback) override;
+    void FinishTransactionCallbacks() override;
 
 private:
     WorldConfig _worldConfig;
@@ -315,6 +318,8 @@ private:
     void ProcessQueryCallbacks();
     QueryCallbackProcessor _queryProcessor;
     AsyncCallbackProcessor<SQLQueryHolderCallback> _queryHolderProcessor;
+    std::recursive_mutex _transactionCallbacksLock;
+    AsyncCallbackProcessor<TransactionCallback> _transactionCallbacks;
 
     /**
      * @brief Executed when a World Session is being finalized. Be it from a normal login or via queue popping.

@@ -78,7 +78,7 @@ namespace coa_world_boss_instance
     }
 
     inline void RewardKill(Player* player, InstanceSave* save, std::string const& sender,
-        CharacterDatabaseTransaction trans = {})
+        WorldBossKill* kill = nullptr)
     {
         if (player->HasPendingBind())
             return;
@@ -90,9 +90,12 @@ namespace coa_world_boss_instance
                 return;
         }
 
+        CharacterDatabaseTransaction trans = kill ? kill->transaction : nullptr;
         bool const ownTransaction = !trans;
         if (ownTransaction)
             trans = CharacterDatabase.BeginTransaction();
+        else
+            kill->players.push_back(player->GetGUID());
         GiveOrMail(player, sender, ITEM_RUNE_OF_ASCENSION, RUNES, trans);
         GiveOrMail(player, sender, ITEM_BAZAAR_TOKEN, urand(TOKENS_MIN, TOKENS_MAX), trans);
         GiveOrMail(player, sender, ITEM_TREASURES_OF_AZEROTH, 1, trans);
@@ -215,7 +218,7 @@ namespace coa_world_boss_instance
             WorldBossKill* kill = WorldBossKill::Find(map, boss->GetSpawnId());
             map->DoForAllPlayers([&sender, save, kill](Player* player)
             {
-                RewardKill(player, save, sender, kill ? kill->transaction : nullptr);
+                RewardKill(player, save, sender, kill);
             });
         }
 

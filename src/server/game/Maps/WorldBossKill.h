@@ -5,6 +5,8 @@
 
 #include "DatabaseEnv.h"
 #include "Map.h"
+#include "ObjectGuid.h"
+#include <vector>
 
 // Opt-in for a single persistent boss per instance. Only Unit::Kill opens the
 // transaction, so forced despawns and ordinary respawn updates stay independent.
@@ -13,6 +15,9 @@ struct WorldBossKill : DataMap::Base
     static constexpr char const* Key = "CoA.WorldBossKill";
     uint32 spawnId = 0;
     CharacterDatabaseTransaction transaction;
+    std::vector<ObjectGuid> players;
+
+    void Commit(Map* map, uint32 bossEntry);
 
     static WorldBossKill* Find(Map* map, uint32 spawn)
     {

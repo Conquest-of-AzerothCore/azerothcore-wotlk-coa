@@ -16423,10 +16423,7 @@ void Unit::Kill(Unit* killer, Unit* victim, bool durabilityLoss, WeaponAttackTyp
 
     sScriptMgr->OnUnitDeath(victim, killer);
     if (bossKill)
-    {
-        CharacterDatabase.CommitTransaction(bossKill->transaction);
-        bossKill->transaction.reset();
-    }
+        bossKill->Commit(creature->GetMap(), creature->GetEntry());
 }
 
 void Unit::SetControlled(bool apply, UnitState state, Unit* source /*= nullptr*/, bool isFear /*= false*/)

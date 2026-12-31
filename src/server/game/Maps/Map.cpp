@@ -26,12 +26,14 @@
 #include "GameTime.h"
 #include "Geometry.h"
 #include "GridNotifiers.h"
+#include "InstanceSaveMgr.h"
 #include "Group.h"
 #include "InstanceScript.h"
 #include "IVMapMgr.h"
 #include "LFGMgr.h"
 #include "MapGrid.h"
 #include "MapInstanced.h"
+#include "MapMgr.h"
 #include "Metric.h"
 #include "MiscPackets.h"
 #include "Object.h"
@@ -45,6 +47,7 @@
 #include "VMapFactory.h"
 #include "Vehicle.h"
 #include "VMapMgr2.h"
+#include "World.h"
 #include "Weather.h"
 #include "WeatherMgr.h"
 
@@ -2558,6 +2561,100 @@ void Map::UpdateIteratorBack(Player* player)
 {
     if (m_mapRefIter == player->GetMapRef())
         m_mapRefIter = m_mapRefIter->nocheck_prev();
+}
+
+namespace
+{
+    struct WorldBossKillRecord
+    {
+        uint32 mapId;
+        uint32 instanceId;
+        uint32 bossEntry;
+        uint32 spawnId;
+        time_t respawnTime;
+        std::vector<ObjectGuid> players;
+
+        std::string Describe() const
+        {
+            std::string guids;
+            for (ObjectGuid const& guid : players)
+                guids += (guids.empty() ? "" : ", ") + guid.ToString();
+            return Acore::StringFormat("map {}, instance {}, boss entry {}, spawn {}, players [{}]",
+                mapId, instanceId, bossEntry, spawnId, guids);
+        }
+    };
+
+    void CommitWithResult(CharacterDatabaseTransaction trans, std::function<void(bool)> after)
+    {
+        TransactionCallback callback = CharacterDatabase.AsyncCommitTransaction(trans);
+        callback.AfterComplete(std::move(after));
+        sWorld->AddTransactionCallback(std::move(callback));
+    }
+
+    void SaveWorldBossKillState(WorldBossKillRecord const& record)
+    {
+        InstanceSave* save = sInstanceSaveMgr->GetInstanceSave(record.instanceId);
+        if (!save)
+            return;
+
+        CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
+        for (ObjectGuid const& guid : record.players)
+        {
+            InstancePlayerBind* bind = sInstanceSaveMgr->PlayerGetBoundInstance(guid, record.mapId,
+                save->GetDifficulty());
+            if (!bind || !bind->perm || bind->save != save)
+                continue;
+
+            CharacterDatabasePreparedStatement* stmt =
+                CharacterDatabase.GetPreparedStatement(CHAR_DEL_CHAR_INSTANCE_BY_INSTANCE_GUID);
+            stmt->SetData(0, guid.GetCounter());
+            stmt->SetData(1, record.instanceId);
+            trans->Append(stmt);
+            stmt = CharacterDatabase.GetPreparedStatement(CHAR_INS_CHAR_INSTANCE);
+            stmt->SetData(0, guid.GetCounter());
+            stmt->SetData(1, record.instanceId);
+            stmt->SetData(2, true);
+            trans->Append(stmt);
+        }
+
+        Map* map = sMapMgr->FindMap(record.mapId, record.instanceId);
+        time_t const respawnTime = map ? map->GetCreatureRespawnTime(record.spawnId) : record.respawnTime;
+        if (respawnTime > GameTime::GetGameTime().count())
+        {
+            CharacterDatabasePreparedStatement* stmt =
+                CharacterDatabase.GetPreparedStatement(CHAR_REP_CREATURE_RESPAWN);
+            stmt->SetData(0, record.spawnId);
+            stmt->SetData(1, uint32(respawnTime));
+            stmt->SetData(2, record.mapId);
+            stmt->SetData(3, record.instanceId);
+            trans->Append(stmt);
+        }
+
+        if (!trans->GetSize())
+            return;
+
+        CommitWithResult(trans, [record](bool success)
+        {
+            if (!success)
+                LOG_ERROR("maps", "World boss kill binds and respawn differ from the database: {}", record.Describe());
+        });
+    }
+}
+
+void WorldBossKill::Commit(Map* map, uint32 bossEntry)
+{
+    WorldBossKillRecord record{ map->GetId(), map->GetInstanceId(), bossEntry, spawnId,
+        map->GetCreatureRespawnTime(spawnId), std::move(players) };
+    players.clear();
+    CommitWithResult(std::move(transaction), [record](bool success)
+    {
+        if (success)
+            return;
+
+        LOG_ERROR("maps", "World boss kill was not saved, rewards need a GM restore: {}", record.Describe());
+        SaveWorldBossKillState(record);
+    });
+    transaction.reset();
 }
 
 void Map::SaveCreatureRespawnTime(ObjectGuid::LowType spawnId, time_t& respawnTime)

@@ -117,6 +117,8 @@ public:
     [[nodiscard]] virtual std::string const& GetRealmName() const = 0;
     virtual void SetRealmName(std::string name) = 0;
     virtual SQLQueryHolderCallback& AddQueryHolderCallback(SQLQueryHolderCallback&& callback) = 0;
+    virtual void AddTransactionCallback(TransactionCallback&& callback) = 0;
+    virtual void FinishTransactionCallbacks() = 0;
     virtual void ReloadRBAC() = 0;
 };
 
