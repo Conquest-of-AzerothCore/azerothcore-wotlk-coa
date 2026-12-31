@@ -57,6 +57,7 @@ namespace AzzarFaire::Abyss
             SupportLoss support;
             bool awaitingLanding = false;
             bool present = false;
+            bool timerStarted = false;
             bool out = false;
             uint32 playedMs = 0;
             uint32 jumps = 0;
@@ -211,13 +212,12 @@ namespace AzzarFaire::Abyss
         ObjectGuid _portal;
         State _state = State::Arriving;
         bool _finished = false;
-        bool _saidTen = false;
+        bool _skipLobby = false;
         uint32 _now = 0;
         uint32 _tickAccumulator = 0;
         uint32 _arrivedAt = 0;
         uint32 _startAt = 0;
         uint32 _countAt = 0;
-        int32 _lastCount = CountdownSeconds + 1;
         uint32 _endAt = 0;
         uint32 _playStartedAt = 0;
         uint32 _doneAt = 0;

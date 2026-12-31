@@ -1,4 +1,5 @@
 #include "AzzarFaireAbyssSession.h"
+#include "AscensionClientLua.h"
 #include "Chat.h"
 #include "Creature.h"
 #include "DBCStores.h"
@@ -35,6 +36,31 @@ namespace AzzarFaire::Abyss
     namespace
     {
         constexpr uint32 ActionExit = 20;
+
+        bool SendCountdown(Player* player, uint32 seconds)
+        {
+            WorldSession* session = player->GetSession();
+            if (!session)
+                return false;
+
+            uint32 const account = session->GetAccountId();
+            AscensionClientLuaChunk chunk;
+            chunk.Token = "AZZAR_ABYSS_COUNTDOWN";
+            if (GetAscensionClientLuaRoute(account) != AscensionClientLuaRoute::HotPatch ||
+                IsAscensionClientLuaTokenRefused(account, chunk.Token))
+                return false;
+
+            chunk.Lua = "local t=CountdownTimer if not t or not t.StartTimer then return end ";
+            if (seconds)
+            {
+                char const* faction = player->GetTeamId() == TEAM_HORDE ? "Horde" : "Alliance";
+                chunk.Lua += "t:StartTimer(" + std::to_string(seconds) + ",'" + faction + "') t.abyssEnd=t.endTime";
+            }
+            else
+                chunk.Lua += "if t.abyssEnd and t.abyssEnd==t.endTime then t:StopTimer() end t.abyssEnd=nil";
+            RunAscensionClientLua(player, chunk);
+            return true;
+        }
 
         struct Traveller
         {
@@ -1337,8 +1363,11 @@ namespace AzzarFaire::Abyss
         BuildField();
         _state = State::Lobby;
         _startAt = _now + LobbyWaitSeconds * 1000;
-        TellCenter(Tag + "Waiting for more players to join...", "Waiting for more players to join...");
-        Tell(Tag + "Game will start in " + std::to_string(LobbyWaitSeconds) + " seconds with the current players.");
+        ForEachActive([](Member& member, Player* player)
+        {
+            member.timerStarted = SendCountdown(player, PreGameSeconds);
+        });
+        Tell(Tag + "Game will start in " + std::to_string(PreGameSeconds) + " seconds with the current players.");
         LOG_INFO("module", "A.B.Y.S.S. instance {}: lobby open with {} player(s).", _map->GetInstanceId(),
             _members.size());
     }
@@ -1346,8 +1375,7 @@ namespace AzzarFaire::Abyss
     void Session::StartCountdown()
     {
         _state = State::Countdown;
-        _countAt = _now;
-        _lastCount = CountdownSeconds + 1;
+        _countAt = _skipLobby ? _now : _startAt;
         _strikes.clear();
         _orbs.clear();
         _cycle = 1;
@@ -1371,7 +1399,11 @@ namespace AzzarFaire::Abyss
                 player->AddAura(SpellVortex, player);
                 player->AddAura(SpellPreGame, player);
                 player->SetObjectScale(DiverScale);
-                player->GetSession()->SendAreaTriggerMessage(EntityName);
+                if (_skipLobby || !member.timerStarted)
+                    member.timerStarted = SendCountdown(player, CountdownSeconds);
+                if (!member.timerStarted)
+                    ChatHandler(player->GetSession()).SendSysMessage(Tag + "Game starts in " +
+                        std::to_string(CountdownSeconds) + " seconds.");
             }
         LaunchPlayers();
         Tell(Tag + "Your opponent: " + EntityName + ". You have " + std::to_string(Lives) +
@@ -1396,8 +1428,8 @@ namespace AzzarFaire::Abyss
             available.pop_back();
             Point const at = _tiles[*member.landing].at;
             float const speed = LaunchSpeed(at, player->GetPositionX(), player->GetPositionY(), player->GetPositionZ());
-            float const lift = float(Movement::gravity * LaunchMs / 2000.0);
-            player->GetMotionMaster()->MoveJump(at.x, at.y, at.z + LandingLift, speed, lift, 0, nullptr, Lobby.o);
+            player->GetMotionMaster()->MoveJump(at.x, at.y, at.z + LandingLift, speed, LaunchLiftSpeed, 0, nullptr,
+                Lobby.o);
             sScriptMgr->AnticheatSetUnderACKmount(player);
             member.landAt = _now + LaunchMs;
         });
@@ -1405,6 +1437,8 @@ namespace AzzarFaire::Abyss
 
     void Session::RestoreDiver(Member& member, Player* player)
     {
+        if (std::exchange(member.timerStarted, false))
+            SendCountdown(player, 0);
         ClearAuras(player);
         if (member.originalScale)
         {
@@ -1425,6 +1459,7 @@ namespace AzzarFaire::Abyss
         for (Member& member : _members)
             if (Player* player = GetPlayer(member))
             {
+                member.timerStarted = false;
                 player->RemoveAurasDueToSpell(SpellPreGame);
                 member.landing.reset();
             }
@@ -1457,12 +1492,7 @@ namespace AzzarFaire::Abyss
             }
         });
 
-        if (number == _lastCount)
-            return;
-        _lastCount = number;
-        if (number > 0)
-            TellCenter(Tag + std::to_string(number) + "...", std::to_string(number));
-        else
+        if (number <= 0)
             StartPlaying();
     }
 
@@ -1619,12 +1649,7 @@ namespace AzzarFaire::Abyss
                 break;
             }
             case State::Lobby:
-                if (!_saidTen && _startAt <= _now + LobbyReminderMs && LobbyWaitSeconds * 1000 > LobbyReminderMs)
-                {
-                    _saidTen = true;
-                    Tell(Tag + "Game will start in 10 seconds with the current players.");
-                }
-                if (!_members.empty() && _now >= _startAt)
+                if (!_members.empty() && (_skipLobby || _now >= _startAt))
                     StartCountdown();
                 break;
             case State::Countdown:
@@ -1651,7 +1676,7 @@ namespace AzzarFaire::Abyss
         if (_state != State::Lobby)
             return false;
 
-        _startAt = _now;
+        _skipLobby = true;
         return true;
     }
 

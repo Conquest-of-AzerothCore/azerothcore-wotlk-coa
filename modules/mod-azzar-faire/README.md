@@ -31,7 +31,7 @@ counts toward the target. Every game end gives players on Lead Stuffed Ducks (16
 ## Mini-games
 
 A Faire NPC starts each game for the player and the group members nearby; the group gets its own instance. Every game
-follows the same rules: ready is chosen in the game NPC's gossip, countdowns are text, a player who leaves the map is
+follows the same rules: ready is chosen in the game NPC's gossip, countdowns use text except for the native A.B.Y.S.S. timer, a player who leaves the map is
 removed at once with their points and summoned objects and gets no reward, rewards go only to players still present, and
 rewards that do not fit in the bags arrive by mail.
 

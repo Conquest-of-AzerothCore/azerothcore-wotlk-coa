@@ -121,10 +121,11 @@ namespace AzzarFaire::Abyss
     constexpr uint32_t PendingTimeoutMs = 30000;
     constexpr uint32_t ArrivalSettleMs = 3000;
     constexpr uint32_t ArrivalTimeoutMs = 30000;
-    constexpr uint32_t LobbyWaitSeconds = 20;
-    constexpr uint32_t LobbyReminderMs = 10000;
+    constexpr uint32_t PreGameSeconds = 20;
     constexpr uint32_t CountdownSeconds = 10;
-    constexpr uint32_t LaunchMs = 3500;
+    constexpr uint32_t LobbyWaitSeconds = PreGameSeconds - CountdownSeconds;
+    constexpr uint32_t LaunchMs = 6000;
+    constexpr float LaunchLiftSpeed = 33.76f;
     constexpr float DiverScale = 0.8f;
     constexpr uint32_t GameSeconds = 360;
     constexpr uint32_t Lives = 3;

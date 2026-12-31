@@ -62,7 +62,10 @@ TEST(AzzarFaireAbyss, SkippingTheLobbyStillLetsTheFieldSettleBeforeTheFirstLandi
     EXPECT_LT(TileDescentMs(Rows), LaunchMs);
     EXPECT_LT(TileDescentMs(1), TileDescentMs(Rows));
     EXPECT_LT(TileDescentMs(Rows), SweepFirstMs);
-    EXPECT_LT(LaunchMs, CountdownSeconds * 1000);
+    EXPECT_EQ(PreGameSeconds, 20u);
+    EXPECT_EQ(PreGameSeconds - LobbyWaitSeconds, 10u);
+    EXPECT_EQ(LaunchMs, 6000u);
+    EXPECT_EQ(CountdownNumber(LaunchMs), 4);
     EXPECT_GT(LaunchSpeed(TilePosition(8, 11), Lobby.x, Lobby.y, Lobby.z),
         LaunchSpeed(TilePosition(1, 6), Lobby.x, Lobby.y, Lobby.z));
 }
