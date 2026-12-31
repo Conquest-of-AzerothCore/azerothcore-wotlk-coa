@@ -2599,6 +2599,7 @@ namespace
             return;
 
         Difficulty const difficulty = save->GetDifficulty();
+        CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
         for (ObjectGuid const& guid : record.players)
         {
             InstancePlayerBind* bind = sInstanceSaveMgr->PlayerGetBoundInstance(guid, record.mapId, difficulty);
@@ -2607,9 +2608,24 @@ namespace
 
             if (record.couldReset)
                 save->SetCanReset(true);
-            sInstanceSaveMgr->PlayerUnbindInstance(guid, record.mapId, difficulty, true,
+            CharacterDatabasePreparedStatement* stmt =
+                CharacterDatabase.GetPreparedStatement(CHAR_DEL_CHAR_INSTANCE_BY_INSTANCE_GUID);
+            stmt->SetData(0, guid.GetCounter());
+            stmt->SetData(1, record.instanceId);
+            trans->Append(stmt);
+            sInstanceSaveMgr->PlayerUnbindInstance(guid, record.mapId, difficulty, false,
                 ObjectAccessor::FindConnectedPlayer(guid));
         }
+
+        if (!trans->GetSize())
+            return;
+
+        CommitWithResult(trans, [record](bool success)
+        {
+            if (!success)
+                LOG_ERROR("maps", "World boss kill bind rows were not deleted, check them by hand: {}",
+                    record.Describe());
+        });
     }
 
     void SaveWorldBossKillState(WorldBossKillRecord const& record)
