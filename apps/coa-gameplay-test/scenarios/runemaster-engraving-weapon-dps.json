@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "Runemaster Engravement engraving damage follows weapon DPS",
-  "contract": "Runemaster ADR 0017 (proposed 2026-12-30): in Engravement (ChrSpecs 61) the damage of Weapon Engraving: Fire 653210, Ice 653217, Arcane 653263 and Earth 653272 is multiplied by 0.5 + 0.5 x average equipped melee weapon DPS / character level; other specializations keep the unscaled damage. At level 60 Zweihander 2529 (73.62-103.34 every 2800 ms, Runemaster ADR 0002: 31.60 DPS) gives 0.7633 and two Worn Daggers 2092 (1.1607-3.4821 every 1600 ms, ADR 1299: 1.45 DPS) give 0.5121, a ratio of 0.671. Ice covers the direct hook and Fire the periodic one. Neither weapon has stats, so spell power and attack power are the same on both arms. Penetration 823764 removes partial resists; 984954 removes spell crits.",
-  "timeout_ms": 120000,
+  "contract": "Runemaster ADR 0017 (proposed 2026-12-30): in Engravement (ChrSpecs 61) the damage of Weapon Engraving: Fire 653210, Ice 653217, Arcane 653263 and Earth 653272 is multiplied by 0.5 + 0.5 x average equipped melee weapon DPS / character level; other specializations keep the unscaled damage. At level 60 Zweihander 2529 (73.62-103.34 every 2800 ms, Runemaster ADR 0002: 31.60 DPS) gives 0.7633 and two Worn Daggers 2092 (1.1607-3.4821 every 1600 ms, ADR 1299: 1.45 DPS) give 0.5121, a ratio of 0.671. Ice covers the direct hook and Fire the periodic one. Unscaled damage at spell power 20000 and attack power 239: Ice (271 + 0.36 x 20000 + int(0.24 x 239)) x 1.11 = 8356 per hit (ADR 0004 F-14b, runemaster-ice-arcane-engraving-scaling), Firebrand (72 + 0.2 x 20000 + int(0.075 x 239)) x 1.11 = 4539 (Spell.dbc, spell_bonus_data 653210), where 1.11 is the class tuning aura 887020; Engravement tuning 887089 adds 0% and Glyphic 887088 adds 43.2% (ADR 0013). Final amounts allow 1%, so a doubled hook fails. An empty main hand is not a weapon: with only an off-hand Scimitar 2027 (17.25-28.75 every 2300 ms, ADR 0002: 10 DPS) the factor is 0.5833. The worn weapons have no stats, so spell power and attack power are the same on both arms. Penetration 823764 removes partial resists; 984954 removes spell crits.",
+  "timeout_ms": 150000,
   "players": [
     {
       "id": "engravement",
@@ -108,6 +108,32 @@
       "stacks": 1
     },
     {
+      "action": "assert",
+      "label": "SETUP: attack power 239",
+      "actor": "engravement",
+      "metric": "attack_power",
+      "min": 238,
+      "max": 240
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Frost spell power 20000 plus at most 100 from passives",
+      "actor": "engravement",
+      "metric": "spell_power",
+      "school": 4,
+      "min": 20000,
+      "max": 20100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fire spell power 20000 plus at most 100 from passives",
+      "actor": "engravement",
+      "metric": "spell_power",
+      "school": 2,
+      "min": 20000,
+      "max": 20100
+    },
+    {
       "action": "cast",
       "label": "Ice payload 1 with the Zweihander",
       "actor": "engravement",
@@ -186,11 +212,29 @@
       "within_ms": 2000
     },
     {
+      "action": "assert",
+      "label": "CONTRACT: Engravement three Ice hits with the Zweihander deal 25068 x 0.7633 = 19135",
+      "actor": "engravement",
+      "metric": "spell_damage_total",
+      "spell": 653217,
+      "min": 18944,
+      "max": 19327
+    },
+    {
       "action": "snapshot",
       "actor": "engravement",
       "metric": "spell_damage_total",
       "spell": 653217,
       "save_as": "engravement_ice"
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Engravement one Firebrand tick with the Zweihander deals 4539 x 0.7633 = 3465",
+      "actor": "engravement",
+      "metric": "spell_damage_total",
+      "spell": 653210,
+      "min": 3430,
+      "max": 3499
     },
     {
       "action": "snapshot",
@@ -313,6 +357,16 @@
     },
     {
       "action": "assert",
+      "label": "CONTRACT: Engravement three Ice hits with two Worn Daggers deal 25068 x 0.5121 = 12837",
+      "actor": "engravement",
+      "metric": "spell_damage_total",
+      "spell": 653217,
+      "relative_to": "engravement_ice",
+      "min": 12709,
+      "max": 12966
+    },
+    {
+      "action": "assert",
       "label": "CONTRACT: Engravement Firebrand deals 0.5121 / 0.7633 = 0.671 of the damage with the weak weapons",
       "actor": "engravement",
       "metric": "spell_damage_total",
@@ -321,6 +375,121 @@
       "ratio_to": "engravement_fire",
       "min": 0.665,
       "max": 0.677
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Engravement one Firebrand tick with two Worn Daggers deals 4539 x 0.5121 = 2324",
+      "actor": "engravement",
+      "metric": "spell_damage_total",
+      "spell": 653210,
+      "relative_to": "engravement_fire",
+      "min": 2301,
+      "max": 2348
+    },
+    {
+      "action": "add_item",
+      "actor": "engravement",
+      "item": 2027
+    },
+    {
+      "action": "set_skill",
+      "actor": "engravement",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "equip",
+      "label": "Scimitar in the off hand: (17.25 + 28.75) / 2 / 2.3 = 10 DPS",
+      "actor": "engravement",
+      "item": 2027,
+      "slot": 16
+    },
+    {
+      "action": "destroy_item",
+      "label": "Destroy the carried Worn Dagger",
+      "actor": "engravement",
+      "item": 2092
+    },
+    {
+      "action": "destroy_item",
+      "label": "Destroy the Worn Dagger in the main hand",
+      "actor": "engravement",
+      "item": 2092
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: empty main hand",
+      "actor": "engravement",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Scimitar in the off hand",
+      "actor": "engravement",
+      "metric": "equipped_item",
+      "slot": 16,
+      "equals": 2027
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "snapshot",
+      "actor": "engravement",
+      "metric": "spell_damage_total",
+      "spell": 653210,
+      "save_as": "engravement_fire_offhand"
+    },
+    {
+      "action": "cast",
+      "label": "Firebrand with only the off-hand Scimitar",
+      "actor": "engravement",
+      "spell": 653210,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Firebrand lands",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 653210,
+      "caster": "engravement",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Firebrand expires",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 653210,
+      "caster": "engravement",
+      "equals": 0,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Firebrand detonated",
+      "actor": "engravement",
+      "metric": "spell_damage_count",
+      "spell": 653210,
+      "equals": 3,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: an empty main hand does not lower the average: Firebrand deals 4539 x 0.5833 = 2648 (2473 with the unarmed 0.75 DPS averaged in)",
+      "actor": "engravement",
+      "metric": "spell_damage_total",
+      "spell": 653210,
+      "relative_to": "engravement_fire_offhand",
+      "min": 2621,
+      "max": 2674
     },
     {
       "action": "add_item",
@@ -385,6 +554,32 @@
       "actor": "glyphic",
       "spell": 984954,
       "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: attack power 239",
+      "actor": "glyphic",
+      "metric": "attack_power",
+      "min": 238,
+      "max": 240
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Frost spell power 20000 plus at most 100 from passives",
+      "actor": "glyphic",
+      "metric": "spell_power",
+      "school": 4,
+      "min": 20000,
+      "max": 20100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fire spell power 20000 plus at most 100 from passives",
+      "actor": "glyphic",
+      "metric": "spell_power",
+      "school": 2,
+      "min": 20000,
+      "max": 20100
     },
     {
       "action": "cast",
@@ -465,11 +660,29 @@
       "within_ms": 2000
     },
     {
+      "action": "assert",
+      "label": "CONTRACT: Glyphic three Ice hits with the Zweihander deal 25068 x 1.432 = 35898",
+      "actor": "glyphic",
+      "metric": "spell_damage_total",
+      "spell": 653217,
+      "min": 35539,
+      "max": 36257
+    },
+    {
       "action": "snapshot",
       "actor": "glyphic",
       "metric": "spell_damage_total",
       "spell": 653217,
       "save_as": "glyphic_ice"
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Glyphic one Firebrand tick with the Zweihander deals 4539 x 1.432 = 6500",
+      "actor": "glyphic",
+      "metric": "spell_damage_total",
+      "spell": 653210,
+      "min": 6435,
+      "max": 6565
     },
     {
       "action": "snapshot",
@@ -592,6 +805,16 @@
     },
     {
       "action": "assert",
+      "label": "CONTRACT: Glyphic three Ice hits with two Worn Daggers deal 25068 x 1.432 = 35898",
+      "actor": "glyphic",
+      "metric": "spell_damage_total",
+      "spell": 653217,
+      "relative_to": "glyphic_ice",
+      "min": 35539,
+      "max": 36257
+    },
+    {
+      "action": "assert",
       "label": "CONTRACT: Glyphic Firebrand damage does not follow weapon DPS",
       "actor": "glyphic",
       "metric": "spell_damage_total",
@@ -600,6 +823,16 @@
       "ratio_to": "glyphic_fire",
       "min": 0.99,
       "max": 1.01
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Glyphic one Firebrand tick with two Worn Daggers deals 4539 x 1.432 = 6500",
+      "actor": "glyphic",
+      "metric": "spell_damage_total",
+      "spell": 653210,
+      "relative_to": "glyphic_fire",
+      "min": 6435,
+      "max": 6565
     }
   ]
 }

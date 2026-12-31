@@ -434,10 +434,15 @@ float EquippedWeaponDps(Player const* player, WeaponAttackType attackType)
 
 float AverageMeleeWeaponDps(Player const* player)
 {
-    float const mainHand = EquippedWeaponDps(player, BASE_ATTACK);
-    if (!player->HasOffhandWeaponForAttack())
-        return mainHand;
-    return (mainHand + EquippedWeaponDps(player, OFF_ATTACK)) / 2.0f;
+    float totalDps = 0.0f;
+    uint8 weapons = 0;
+    for (WeaponAttackType attackType : {BASE_ATTACK, OFF_ATTACK})
+        if (player->HasWeaponForAttack(attackType))
+        {
+            totalDps += EquippedWeaponDps(player, attackType);
+            ++weapons;
+        }
+    return weapons ? totalDps / float(weapons) : 0.0f;
 }
 
 class runemaster_engraving_weapon_scaling : public UnitScript
