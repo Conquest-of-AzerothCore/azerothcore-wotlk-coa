@@ -2572,6 +2572,7 @@ namespace
         uint32 bossEntry;
         uint32 spawnId;
         time_t respawnTime;
+        bool couldReset;
         std::vector<ObjectGuid> players;
 
         std::string Describe() const
@@ -2589,6 +2590,26 @@ namespace
         TransactionCallback callback = CharacterDatabase.AsyncCommitTransaction(trans);
         callback.AfterComplete(std::move(after));
         sWorld->AddTransactionCallback(std::move(callback));
+    }
+
+    void UnbindWorldBossKill(WorldBossKillRecord const& record)
+    {
+        InstanceSave* save = sInstanceSaveMgr->GetInstanceSave(record.instanceId);
+        if (!save)
+            return;
+
+        Difficulty const difficulty = save->GetDifficulty();
+        for (ObjectGuid const& guid : record.players)
+        {
+            InstancePlayerBind* bind = sInstanceSaveMgr->PlayerGetBoundInstance(guid, record.mapId, difficulty);
+            if (!bind || !bind->perm || bind->extended || bind->save != save)
+                continue;
+
+            if (record.couldReset)
+                save->SetCanReset(true);
+            sInstanceSaveMgr->PlayerUnbindInstance(guid, record.mapId, difficulty, true,
+                ObjectAccessor::FindConnectedPlayer(guid));
+        }
     }
 
     void SaveWorldBossKillState(WorldBossKillRecord const& record)
@@ -2635,8 +2656,12 @@ namespace
 
         CommitWithResult(trans, [record](bool success)
         {
-            if (!success)
-                LOG_ERROR("maps", "World boss kill binds and respawn differ from the database: {}", record.Describe());
+            if (success)
+                return;
+
+            LOG_ERROR("maps", "World boss kill binds and respawn were not saved, players are unbound: {}",
+                record.Describe());
+            UnbindWorldBossKill(record);
         });
     }
 }
@@ -2644,7 +2669,7 @@ namespace
 void WorldBossKill::Commit(Map* map, uint32 bossEntry)
 {
     WorldBossKillRecord record{ map->GetId(), map->GetInstanceId(), bossEntry, spawnId,
-        map->GetCreatureRespawnTime(spawnId), std::move(players) };
+        map->GetCreatureRespawnTime(spawnId), couldReset, std::move(players) };
     players.clear();
     CommitWithResult(std::move(transaction), [record](bool success)
     {

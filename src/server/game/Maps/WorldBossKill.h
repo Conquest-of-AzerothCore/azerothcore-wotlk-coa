@@ -14,6 +14,7 @@ struct WorldBossKill : DataMap::Base
 {
     static constexpr char const* Key = "CoA.WorldBossKill";
     uint32 spawnId = 0;
+    bool couldReset = false;
     CharacterDatabaseTransaction transaction;
     std::vector<ObjectGuid> players;
 

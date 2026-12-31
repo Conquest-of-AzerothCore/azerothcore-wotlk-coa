@@ -216,6 +216,8 @@ namespace coa_world_boss_instance
             InstanceMap* instance = map->ToInstanceMap();
             InstanceSave* save = instance ? sInstanceSaveMgr->GetInstanceSave(instance->GetInstanceId()) : nullptr;
             WorldBossKill* kill = WorldBossKill::Find(map, boss->GetSpawnId());
+            if (kill && save)
+                kill->couldReset = save->CanReset();
             map->DoForAllPlayers([&sender, save, kill](Player* player)
             {
                 RewardKill(player, save, sender, kill);
