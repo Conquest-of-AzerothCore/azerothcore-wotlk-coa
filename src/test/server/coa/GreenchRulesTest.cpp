@@ -217,6 +217,28 @@ TEST(GreenchRules, GiftPeriodsCanBeSetInHours)
     EXPECT_EQ(CoAGreench::GiftPeriod(86400, sixHours), 4);
 }
 
+TEST(GreenchRules, GiftItemsAreReadAsItemAndCount)
+{
+    auto const items = CoAGreench::ParseGiftItems("9426001:1  975001:500");
+    ASSERT_TRUE(items.has_value());
+    ASSERT_EQ(items->size(), 2u);
+    EXPECT_EQ((*items)[0].item, 9426001u);
+    EXPECT_EQ((*items)[0].count, 1u);
+    EXPECT_EQ((*items)[1].item, 975001u);
+    EXPECT_EQ((*items)[1].count, 500u);
+
+    auto const none = CoAGreench::ParseGiftItems("");
+    ASSERT_TRUE(none.has_value());
+    EXPECT_TRUE(none->empty());
+}
+
+TEST(GreenchRules, MalformedGiftItemsAreRefused)
+{
+    for (char const* text : { "975001", "975001:", ":500", "975001:0", "0:5", "975001:-5", "975001:5x", "975001:5:5",
+             "975001:5,1414502:5", "99999999999:1" })
+        EXPECT_FALSE(CoAGreench::ParseGiftItems(text).has_value()) << text;
+}
+
 TEST(GreenchRules, ZeroDaysAndHoursTurnTheGiftLockoutOff)
 {
     EXPECT_FALSE(CoAGreench::GiftPeriod(0, CoAGreench::GiftPeriodSeconds(0, 0)).has_value());

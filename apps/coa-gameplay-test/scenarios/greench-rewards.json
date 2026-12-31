@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: personal gift on surrender, once per 2-day gift period",
-  "contract": "Design rewards: when the Greench surrenders, every participant who is level 60, has damaged him in this fight and is in Winterspring (zone 618), dead or alive and however far from him, gets Greench's Returned Present (9426001) and 500 Bazaar Tokens (975001, stored directly, not through the hourly cap), and no Marks of Triumph (1414502, removed by Pitho 12-31), once per 2-day gift period (CoA.WinterVeilGreench.GiftPeriodDays, tracked in the characters table coa_greench_gift). Full bags send the gift and the tokens by mail (Review Focus 3). A second fight in the same reset gives nothing (Review Focus 4). Melee is tuned to 0% (.greench tune melee) because the fixtures' raised health does not survive the fight; spell damage is unchanged.",
+  "contract": "Design rewards: when the Greench surrenders, every participant who is level 60, has damaged him in this fight and is in Winterspring (zone 618), dead or alive and however far from him, gets Greench's Returned Present (9426001) and 500 Bazaar Tokens (975001, stored directly, not through the hourly cap), and no Marks of Triumph (1414502, removed by Pitho 12-31), as set by the default CoA.WinterVeilGreench.GiftItems, once per 2-day gift period (CoA.WinterVeilGreench.GiftPeriodDays, tracked in the characters table coa_greench_gift). Full bags send the gift and the tokens by mail (Review Focus 3). A second fight in the same reset gives nothing (Review Focus 4). Melee is tuned to 0% (.greench tune melee) because the fixtures' raised health does not survive the fight; spell damage is unchanged.",
   "timeout_ms": 240000,
   "hour": 10,
   "location": {

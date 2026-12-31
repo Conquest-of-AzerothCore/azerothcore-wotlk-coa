@@ -1625,6 +1625,10 @@ CoA.WinterVeilGreench.GiftPeriodDays = 2
 CoA.WinterVeilGreench.GiftPeriodHours = 0
 # GiftPeriodStart: the first day of the first gift period, as "year month day" (server time, from midnight).
 CoA.WinterVeilGreench.GiftPeriodStart = "2026 12 15"
+# GiftItems: what each eligible player gets when the Greench surrenders, as "item:count item:count ...". Default:
+# 1 Greench's Returned Present (9426001) and 500 Bazaar Tokens (975001). Add 1414502:100 for 100 Marks of Triumph.
+# Items that do not fit in the bags are mailed. Empty gives nothing.
+CoA.WinterVeilGreench.GiftItems = "9426001:1 975001:500"
 # TreeDistance: yards from the arena centre to the four Winter Veil trees. The sleigh circles 8 yards outside them and
 # patrols 25 yards outside them before the pull.
 CoA.WinterVeilGreench.TreeDistance = 50

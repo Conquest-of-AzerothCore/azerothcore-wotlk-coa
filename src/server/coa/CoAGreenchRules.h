@@ -6,6 +6,8 @@
 #include <cstdint>
 #include <ctime>
 #include <optional>
+#include <sstream>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -124,6 +126,36 @@ inline std::int64_t GiftSecondsLeft(std::int64_t secondsSinceAnchor, std::int64_
 {
     std::optional<std::int64_t> const period = GiftPeriod(secondsSinceAnchor, periodSeconds);
     return period ? (*period + 1) * periodSeconds - secondsSinceAnchor : 0;
+}
+
+struct GiftItem
+{
+    std::uint32_t item = 0;
+    std::uint32_t count = 0;
+};
+
+inline std::optional<std::vector<GiftItem>> ParseGiftItems(std::string const& text)
+{
+    auto const number = [](std::string const& digits) -> std::uint32_t
+    {
+        if (digits.empty() || digits.size() > 9 || digits.find_first_not_of("0123456789") != std::string::npos)
+            return 0;
+        return std::uint32_t(std::stoul(digits));
+    };
+
+    std::vector<GiftItem> items;
+    std::istringstream stream(text);
+    for (std::string entry; stream >> entry;)
+    {
+        std::size_t const colon = entry.find(':');
+        if (colon == std::string::npos)
+            return std::nullopt;
+        GiftItem const gift{ number(entry.substr(0, colon)), number(entry.substr(colon + 1)) };
+        if (!gift.item || !gift.count)
+            return std::nullopt;
+        items.push_back(gift);
+    }
+    return items;
 }
 
 constexpr std::size_t RaidLockSize = 22;

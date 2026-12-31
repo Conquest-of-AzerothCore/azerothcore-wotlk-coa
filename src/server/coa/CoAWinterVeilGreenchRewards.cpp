@@ -5,6 +5,7 @@
 #include "AscensionVanityOwnership.h"
 #include "CoAEconomyLog.h"
 #include "CoAGreenchRules.h"
+#include "Config.h"
 #include "Creature.h"
 #include "DatabaseEnv.h"
 #include "GameTime.h"
@@ -23,13 +24,15 @@
 #include <algorithm>
 #include <ctime>
 #include <optional>
+#include <string>
+#include <vector>
 
 using namespace Greench;
 
 namespace
 {
 constexpr uint32 ITEM_BAZAAR_TOKEN = 975001;
-constexpr uint32 GIFT_TOKENS = 500;
+constexpr char const* DEFAULT_GIFT_ITEMS = "9426001:1 975001:500";
 
 std::int64_t LocalDayNumber(int year, int month, int day)
 {
@@ -72,13 +75,43 @@ void GiveOrMail(Player* player, uint32 itemId, uint32 count, CharacterDatabaseTr
         return;
     }
 
-    if (Item* item = Item::CreateItem(itemId, count, player))
+    uint32 const stack = std::max<uint32>(1, sObjectMgr->GetItemTemplate(itemId)->GetMaxStackSize());
+    while (count)
     {
-        item->SaveToDB(trans);
-        MailDraft("Greench's Returned Present", "Your bags were full, so Greatfather Winter sent your gift by mail.")
-            .AddItem(item)
-            .SendMailTo(trans, MailReceiver(player), MailSender(MAIL_CREATURE, NPC_GREATFATHER_WINTER));
+        MailDraft draft("Greench's Returned Present", "Your bags were full, so Greatfather Winter sent your gift by mail.");
+        for (uint8 slot = 0; slot < MAX_MAIL_ITEMS && count; ++slot)
+        {
+            uint32 const amount = std::min(count, stack);
+            count -= amount;
+            if (Item* item = Item::CreateItem(itemId, amount, player))
+            {
+                item->SaveToDB(trans);
+                draft.AddItem(item);
+            }
+        }
+        draft.SendMailTo(trans, MailReceiver(player), MailSender(MAIL_CREATURE, NPC_GREATFATHER_WINTER));
     }
+}
+
+std::vector<CoAGreench::GiftItem> LoadGiftItems()
+{
+    std::string const text = sConfigMgr->GetOption<std::string>("CoA.WinterVeilGreench.GiftItems", DEFAULT_GIFT_ITEMS);
+    std::optional<std::vector<CoAGreench::GiftItem>> items = CoAGreench::ParseGiftItems(text);
+    if (!items)
+    {
+        LOG_ERROR("scripts", "CoA.WinterVeilGreench.GiftItems \"{}\" is not a list of item:count, using \"{}\".", text,
+            DEFAULT_GIFT_ITEMS);
+        items = CoAGreench::ParseGiftItems(DEFAULT_GIFT_ITEMS);
+    }
+
+    std::erase_if(*items, [](CoAGreench::GiftItem const& gift)
+    {
+        if (sObjectMgr->GetItemTemplate(gift.item))
+            return false;
+        LOG_ERROR("scripts", "CoA.WinterVeilGreench.GiftItems: item {} does not exist.", gift.item);
+        return true;
+    });
+    return *items;
 }
 }
 
@@ -87,6 +120,7 @@ void Greench::GrantRewards(Creature* boss, Participants const& participants)
     Settings const settings = LoadSettings();
     std::optional<std::int64_t> const period =
         CoAGreench::GiftPeriod(SecondsSinceGiftAnchor(settings), settings.giftPeriodSeconds);
+    std::vector<CoAGreench::GiftItem> const gifts = LoadGiftItems();
     uint32 given = 0;
     for (ObjectGuid const& guid : participants.All())
     {
@@ -107,11 +141,17 @@ void Greench::GrantRewards(Creature* boss, Participants const& participants)
             claim->SetData(1, *period);
             trans->Append(claim);
         }
-        GiveOrMail(player, ITEM_RETURNED_PRESENT, 1, trans);
-        GiveOrMail(player, ITEM_BAZAAR_TOKEN, GIFT_TOKENS, trans);
+        uint32 tokens = 0;
+        for (CoAGreench::GiftItem const& gift : gifts)
+        {
+            GiveOrMail(player, gift.item, gift.count, trans);
+            if (gift.item == ITEM_BAZAAR_TOKEN)
+                tokens += gift.count;
+        }
         player->SaveInventoryAndGoldToDB(trans);
         CharacterDatabase.CommitTransaction(trans);
-        CoAEconomyLog::AddTokensEarned(player, int32(GIFT_TOKENS), CoATokenSource::Other);
+        if (tokens)
+            CoAEconomyLog::AddTokensEarned(player, int32(tokens), CoATokenSource::Other);
         ++given;
     }
 
