@@ -7,7 +7,8 @@
     "Row one, column six exists in every A.B.Y.S.S. pattern. Place the diver there at normal landing height.",
     "Force pursuit without sending more movement or teleporting below the fall threshold. The first row drops",
     "after four seconds. The collapse model must disappear before the two-second recovery timeout.",
-    "The diver must lose exactly one of three lives and recover beyond the last row.",
+    "The diver must lose exactly one of three lives and recover on the fourth path tile,",
+    "1.2 yards above its centre at (882.37, 821.19, 102).",
     "A short finish must count the survivor but withhold Untouched 90282. The initial teleport only positions",
     "the diver. This test covers the server fallback. A live client still needs to verify the fall animation."
   ],
@@ -135,12 +136,17 @@
     },
     {
       "action": "assert",
-      "label": "The player has recovered on the path",
+      "label": "Recovery reaches the fourth path tile beyond the field",
       "actor": "diver",
       "metric": "position_x",
-      "min": 837,
+      "min": 882,
+      "max": 883,
       "within_ms": 2000
     },
+    { "action": "assert", "label": "The diver is at landing height above the fourth tile",
+      "actor": "diver", "metric": "position_z", "min": 103, "max": 103.4 },
+    { "action": "assert", "label": "A live arcane platform is directly under the diver",
+      "actor": "diver", "metric": "nearest_creature_distance", "entry": 99496, "min": 0, "max": 1 },
     {
       "action": "wait",
       "label": "Allow the recovery protection to expire",
