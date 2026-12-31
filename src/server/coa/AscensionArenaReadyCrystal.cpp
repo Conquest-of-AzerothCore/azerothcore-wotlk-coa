@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AllBattlegroundScript.h"
 #include "ArenaScript.h"
+#include "AscensionBattlegroundCountdown.h"
 #include "Battleground.h"
 #include "Chat.h"
 #include "GameObject.h"
@@ -144,6 +145,7 @@ public:
         if (BothTeamsReady(bg, readiness) && bg->GetStartDelayTime() > BG_START_DELAY_15S)
         {
             bg->SetStartDelayTime(BG_START_DELAY_15S);
+            SendAscensionBattlegroundCountdown(bg);
             bg->AddStartingEventFlag(BG_STARTING_EVENT_1 | BG_STARTING_EVENT_2);
             RemoveCrystals(bg, readiness);
         }

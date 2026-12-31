@@ -5,8 +5,11 @@
     "Each arena start room holds an Arena Ready Crystal (gameobject 9900053) during preparation. One player",
     "clicking it does not change the 60 second preparation. Once every player of both full teams clicked it, the",
     "countdown drops to 15 seconds, so the gates open well before the default minute, and the crystals are",
-    "removed. The arena uses the same start code as a battleground but sends no battleground start countdown",
-    "(opcode 1416)."
+    "removed. The client's animated countdown follows through SMSG_BATTLEGROUND_COUNTDOWN_UPDATE (0x588, opcode",
+    "1416: one uint32 with the milliseconds until the gates open). Each player receives the time left on arrival,",
+    "15000 once everyone is ready and 0 once when the gates open. An invited player who is still outside receives",
+    "nothing, and neither a second arrival nor one ready player restarts the countdown. The animation, its sounds",
+    "and the emblem are client work and are not observed here."
   ],
   "timeout_ms": 480000,
   "players": [
@@ -102,6 +105,39 @@
       ]
     },
     {
+      "action": "assert",
+      "label": "SETUP: the first player is in the arena",
+      "actor": "first",
+      "metric": "in_arena",
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the countdown starts with the whole minute",
+      "actor": "first",
+      "metric": "server_packet_u32",
+      "opcode": 1416,
+      "equals": 60000,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: nothing reports a start before the preparation is set up",
+      "actor": "first",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the invited second player outside receives nothing",
+      "actor": "second",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 0
+    },
+    {
       "action": "client_packet",
       "label": "The second player enters the arena",
       "actor": "second",
@@ -130,19 +166,29 @@
     },
     {
       "action": "assert",
-      "label": "SETUP: the first player is in the arena",
-      "actor": "first",
+      "label": "SETUP: the second player is in the arena",
+      "actor": "second",
       "metric": "in_arena",
       "equals": 1,
       "within_ms": 30000
     },
     {
       "action": "assert",
-      "label": "SETUP: the second player is in the arena",
+      "label": "The second player's countdown starts on arrival",
       "actor": "second",
-      "metric": "in_arena",
-      "equals": 1,
-      "within_ms": 30000
+      "metric": "server_packet_u32",
+      "opcode": 1416,
+      "min": 50000,
+      "max": 60000,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "The second player receives one countdown",
+      "actor": "second",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 1
     },
     {
       "action": "assert",
@@ -181,10 +227,44 @@
       "equals": 2
     },
     {
+      "action": "assert",
+      "label": "CONTROL: neither the second arrival nor one ready player restarts the first player's countdown",
+      "actor": "first",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: one ready player does not restart the second player's countdown",
+      "actor": "second",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 1
+    },
+    {
       "action": "use_nearby_gameobject",
       "label": "The second player clicks the crystal",
       "actor": "second",
       "entry": 9900053
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with every player ready the first player's countdown drops to 15 seconds",
+      "actor": "first",
+      "metric": "server_packet_u32",
+      "opcode": 1416,
+      "equals": 15000,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with every player ready the second player's countdown drops to 15 seconds",
+      "actor": "second",
+      "metric": "server_packet_u32",
+      "opcode": 1416,
+      "equals": 15000,
+      "within_ms": 500
     },
     {
       "action": "wait",
@@ -216,19 +296,37 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: the arena sends the first player no battleground start countdown",
+      "label": "DISCRIMINATING: the first player's countdown ends with the start",
       "actor": "first",
-      "metric": "server_packets",
+      "metric": "server_packet_u32",
       "opcode": 1416,
-      "equals": 0
+      "equals": 0,
+      "within_ms": 2000
     },
     {
       "action": "assert",
-      "label": "CONTROL: the arena sends the second player no battleground start countdown",
+      "label": "DISCRIMINATING: the second player's countdown ends with the start",
+      "actor": "second",
+      "metric": "server_packet_u32",
+      "opcode": 1416,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The first player receives the full time, the shortened time and the start once each",
+      "actor": "first",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "The second player receives the time left, the shortened time and the start once each",
       "actor": "second",
       "metric": "server_packets",
       "opcode": 1416,
-      "equals": 0
+      "equals": 3
     }
   ]
 }

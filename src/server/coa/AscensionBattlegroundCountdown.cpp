@@ -1,6 +1,8 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionBattlegroundCountdown.h"
 #include "AllBattlegroundScript.h"
+#include "ArenaScript.h"
 #include "Battleground.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -20,7 +22,13 @@ WorldPacket CountdownUpdate(uint32 millisecondsLeft)
 
 bool CountsDown(Battleground const* bg)
 {
-    return !bg->isArena() && bg->GetStatus() == STATUS_WAIT_JOIN && bg->GetStartDelayTime() > 0;
+    return bg->GetStatus() == STATUS_WAIT_JOIN && bg->GetStartDelayTime() > 0;
+}
+
+void SendStarted(Battleground* bg)
+{
+    WorldPacket const packet = CountdownUpdate(BATTLEGROUND_STARTED);
+    bg->SendPacketToAll(&packet);
 }
 
 class AscensionBattlegroundCountdown : public AllBattlegroundScript
@@ -32,11 +40,7 @@ public:
 
     void OnBattlegroundSetup(Battleground* bg) override
     {
-        if (!CountsDown(bg))
-            return;
-
-        WorldPacket const packet = CountdownUpdate(bg->GetStartDelayTime());
-        bg->SendPacketToAll(&packet);
+        SendAscensionBattlegroundCountdown(bg);
     }
 
     void OnBattlegroundAddPlayer(Battleground* bg, Player* player) override
@@ -50,13 +54,33 @@ public:
 
     void OnBattlegroundStart(Battleground* bg) override
     {
-        WorldPacket const packet = CountdownUpdate(BATTLEGROUND_STARTED);
-        bg->SendPacketToAll(&packet);
+        SendStarted(bg);
     }
 };
+
+class AscensionArenaCountdown : public ArenaScript
+{
+public:
+    AscensionArenaCountdown() : ArenaScript("AscensionArenaCountdown", { ARENAHOOK_ON_ARENA_START }) { }
+
+    void OnArenaStart(Battleground* bg) override
+    {
+        SendStarted(bg);
+    }
+};
+}
+
+void SendAscensionBattlegroundCountdown(Battleground* bg)
+{
+    if (!CountsDown(bg))
+        return;
+
+    WorldPacket const packet = CountdownUpdate(bg->GetStartDelayTime());
+    bg->SendPacketToAll(&packet);
 }
 
 void AddSC_AscensionBattlegroundCountdown()
 {
     new AscensionBattlegroundCountdown();
+    new AscensionArenaCountdown();
 }

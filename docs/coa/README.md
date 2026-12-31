@@ -497,9 +497,10 @@ supports. Client binaries are maintained outside this repository.
   list shows them, and `CMSG_RESET_INSTANCE` (0x058C: u32 map, u8 difficulty) resets one of them
   like the stock reset: only outside a group or by its leader, and not while players are inside.
 - `SMSG_BATTLEGROUND_COUNTDOWN_UPDATE` (0x0588: u32 milliseconds) drives the client's animated start
-  countdown. The server sends the time left when a battleground's preparation starts and to each player
-  who joins during it, then 0 when the gates open, which the client shows as the start. Arenas and
-  round two of Strand of the Ancients send none.
+  countdown in battlegrounds and arenas. The server sends the time left when the preparation starts and to
+  each player who joins during it, then 0 when the gates open, which the client shows as the start. An
+  arena also sends the shortened time when the ready crystals cut the wait to 15 seconds. Round two of
+  Strand of the Ancients sends none.
 
 The `gtOCTRegenHP`, `gtRegenHPPerSpt` and `gtRegenMPPerSpt` client files each contain
 3,200 single-float rows indexed by class and level. Their SQL overlay tables are empty,
