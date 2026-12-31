@@ -394,6 +394,7 @@ SHIPPED_EXCLUSIVE = {'personal-bank-gold-refund-mail', 'personal-bank-gold-refun
                      'vanilla-dungeons-health', 'mythic-plus-keystone-run', 'mythic-plus-client-data-at-login',
                      'test-zone-bonus-command', 'test-zone-bonus-westfall', 'void-portal-capture',
                      'path-to-ascension-arena-solo-queue-tutorial', 'pvp-armor-arena-10463',
+                     'arena-ready-crystal-starts-countdown-early', 'arena-ends-in-preparation-stops-countdown',
                      'molten-core-lucifron-encounter', 'setis-world-boss-altar-loot',
                      'azuregos-world-boss-instance', 'azuregos-world-boss-lock-ignored',
                      'azuregos-world-boss-lock-accepted', 'treasures-of-azeroth-follows-release-stage',
