@@ -68,7 +68,10 @@ namespace AzzarFaire::Abyss
     constexpr uint32_t SerpentEntry = 99764;
     constexpr uint32_t MarkEntry = 99775;
     constexpr uint32_t OrbEntry = 99778;
-    constexpr uint32_t CreditOneEntry = 379164;
+    constexpr uint32_t MatchCreditEntry = 379164;
+    constexpr uint32_t WinCreditEntry = 379165;
+    constexpr uint32_t JumpCreditEntry = 379166;
+    constexpr uint32_t SprintCreditEntry = 379167;
     constexpr uint32_t CreditTwoEntry = 372022;
     constexpr std::array<Style, 4> Styles = { { { 99496, 2300104 }, { 99500, 2300105 }, { 99501, 2300106 },
         { 99502, 2300107 } } };
@@ -77,6 +80,7 @@ namespace AzzarFaire::Abyss
 
     constexpr uint32_t SpellVortex = 255586;
     constexpr uint32_t SpellPreGame = 255876;
+    constexpr uint32_t SpellSprint = 257449;
     constexpr uint32_t SpellCrack = 255878;
     constexpr uint32_t SpellFall = 255877;
     constexpr uint32_t SpellHeart = 255879;
@@ -94,7 +98,7 @@ namespace AzzarFaire::Abyss
 
     constexpr uint32_t AchievementWin = 90248;
     constexpr uint32_t AchievementUntouched = 90282;
-    constexpr uint32_t QuestOne = 1650226;
+    constexpr uint32_t AchievementLeapOfFaith = 90356;
     constexpr uint32_t QuestTwo = 1650265;
     constexpr uint32_t TextGreet = 9997143;
     constexpr uint32_t TextRules = 1200144;
@@ -103,7 +107,7 @@ namespace AzzarFaire::Abyss
     constexpr uint32_t TicketsWin = 500;
     constexpr uint32_t TicketsOut = 50;
 
-    constexpr Point Center = { 766.4f, 800.0f, 101.0f };
+    constexpr Point Center = { 780.6f, 800.0f, 101.0f };
     constexpr Spot Lobby = { 681.4f, 800.0f, 111.6f, 0.0f };
     constexpr float LobbySpread = 7.0f;
     constexpr Point PortalAt = { 676.4f, 830.0f, 111.3f };
@@ -123,6 +127,7 @@ namespace AzzarFaire::Abyss
     constexpr uint32_t SetDownSafeMs = 4000;
     constexpr uint32_t GameSeconds = 360;
     constexpr uint32_t Lives = 3;
+    constexpr uint32_t LeapOfFaithJumps = 50;
     constexpr int32_t Columns = 11;
     constexpr int32_t Rows = 8;
     constexpr float Pitch = 14.2f;
@@ -368,7 +373,7 @@ namespace AzzarFaire::Abyss
         uint32_t tickets = 0;
         bool win = false;
         bool untouched = false;
-        bool questCredit = false;
+        bool completed = false;
     };
 
     constexpr Reward RewardAtFinish(Standing standing)

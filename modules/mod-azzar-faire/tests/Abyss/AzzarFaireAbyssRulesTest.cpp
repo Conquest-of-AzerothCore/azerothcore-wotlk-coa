@@ -6,15 +6,24 @@ using namespace AzzarFaire::Abyss;
 TEST(AzzarFaireAbyss, TilesSitOnTheTempleGrid)
 {
     Point const corner = TilePosition(1, 1);
-    EXPECT_FLOAT_EQ(corner.x, 766.4f - 3.5f * 14.2f);
+    EXPECT_FLOAT_EQ(corner.x, 780.6f - 3.5f * 14.2f);
     EXPECT_FLOAT_EQ(corner.y, 800.0f - 5.0f * 14.2f);
     EXPECT_FLOAT_EQ(corner.z, 101.0f);
     Point const middle = TilePosition(4, 6);
-    EXPECT_FLOAT_EQ(middle.x, 766.4f - 0.5f * 14.2f);
+    EXPECT_FLOAT_EQ(middle.x, 780.6f - 0.5f * 14.2f);
     EXPECT_FLOAT_EQ(middle.y, 800.0f);
     Point const start = PathStart();
-    EXPECT_FLOAT_EQ(start.x, 766.4f + 3.5f * 14.2f);
+    EXPECT_FLOAT_EQ(start.x, 780.6f + 3.5f * 14.2f);
     EXPECT_FLOAT_EQ(start.y, 800.0f);
+}
+
+TEST(AzzarFaireAbyss, FirstRowLeavesRoomToFallBeforeTheInvisibleWall)
+{
+    float const invisibleWallX = 719.7f;
+    float const vortexWidth = 2.031f;
+    for (int32_t column = 1; column <= Columns; ++column)
+        EXPECT_GT(TilePosition(1, column).x - TileHalf, invisibleWallX + vortexWidth);
+    EXPECT_LT(Lobby.x, invisibleWallX);
 }
 
 TEST(AzzarFaireAbyss, PatternsLeaveTheLuaHoles)
@@ -153,7 +162,7 @@ TEST(AzzarFaireAbyss, SurvivorsWinTicketsAndAchievements)
     EXPECT_EQ(clean.tickets, 500u);
     EXPECT_TRUE(clean.win);
     EXPECT_TRUE(clean.untouched);
-    EXPECT_TRUE(clean.questCredit);
+    EXPECT_TRUE(clean.completed);
     Reward const fallen = RewardAtFinish({ true, false, 2 });
     EXPECT_EQ(fallen.tickets, 500u);
     EXPECT_TRUE(fallen.win);
@@ -166,7 +175,7 @@ TEST(AzzarFaireAbyss, OutOfLivesAfterAFullCyclePaysFiftyAtTheEnd)
     EXPECT_EQ(out.tickets, 50u);
     EXPECT_FALSE(out.win);
     EXPECT_FALSE(out.untouched);
-    EXPECT_TRUE(out.questCredit);
+    EXPECT_TRUE(out.completed);
 }
 
 TEST(AzzarFaireAbyss, OutOfLivesWithinTheFirstCyclePaysNothing)
@@ -174,7 +183,7 @@ TEST(AzzarFaireAbyss, OutOfLivesWithinTheFirstCyclePaysNothing)
     Reward const early = RewardAtFinish({ true, true, 3, 149999 });
     EXPECT_EQ(early.tickets, 0u);
     EXPECT_FALSE(early.win);
-    EXPECT_FALSE(early.questCredit);
+    EXPECT_FALSE(early.completed);
 }
 
 TEST(AzzarFaireAbyss, LeaversGetNothingAndDoNotCount)
@@ -182,7 +191,7 @@ TEST(AzzarFaireAbyss, LeaversGetNothingAndDoNotCount)
     Reward const gone = RewardAtFinish({ false, false, 0 });
     EXPECT_EQ(gone.tickets, 0u);
     EXPECT_FALSE(gone.win);
-    EXPECT_FALSE(gone.questCredit);
+    EXPECT_FALSE(gone.completed);
     EXPECT_FALSE(StillPlaying({ false, false, 0 }));
     EXPECT_FALSE(StillPlaying({ true, true, 3 }));
     EXPECT_TRUE(StillPlaying({ true, false, 1 }));

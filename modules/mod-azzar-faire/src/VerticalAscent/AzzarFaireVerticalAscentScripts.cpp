@@ -3,6 +3,7 @@
 #include "Creature.h"
 #include "CreatureScript.h"
 #include "Player.h"
+#include "PlayerScript.h"
 #include "ScriptedGossip.h"
 #include "ScriptMgr.h"
 #include "SpellScript.h"
@@ -95,6 +96,19 @@ public:
     }
 };
 
+class AzzarFaireVerticalAscentPlayer final : public PlayerScript
+{
+public:
+    AzzarFaireVerticalAscentPlayer() : PlayerScript("AzzarFaireVerticalAscentPlayer",
+        { PLAYERHOOK_ON_MAP_CHANGED }) { }
+
+    void OnPlayerMapChanged(Player* player) override
+    {
+        if (player->GetMapId() != MapId)
+            player->RemoveAurasDueToSpell(SpellCheckpointReached);
+    }
+};
+
 void AddSC_azzar_faire_vertical_ascent()
 {
     AzzarFaire::RegisterGame(AzzarFaire::Game::VerticalAscent, [](InstanceMap* map, AzzarFaire::PendingStart start)
@@ -104,4 +118,5 @@ void AddSC_azzar_faire_vertical_ascent()
     });
     new npc_azzar_belle_faire();
     new npc_azzar_belle_lobby();
+    new AzzarFaireVerticalAscentPlayer();
 }

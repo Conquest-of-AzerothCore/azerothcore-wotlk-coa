@@ -1,7 +1,15 @@
 {
   "schema": 1,
   "name": "Azzar A.B.Y.S.S. pays nothing to a player who runs out of lives within the first serpent cycle",
-  "contract": "The administrator starts A.B.Y.S.S. alone (.azzar abyss session start), skips the lobby wait and waits for the match to start. With one life left (.azzar abyss round lives 1) an immediate fall below the tiles (z 60, under the abyss line at z 79) costs the last life within the first 150 s serpent cycle: the player is announced as out of the game and the match ends with 'Nobody survived the A.B.Y.S.S.'. Dropping out that early pays nothing: no Azzar Faire Ticket 558530, no achievement 90248, and the player is sent back to the Faire.",
+  "contract": [
+    "The administrator starts A.B.Y.S.S. alone (.azzar abyss session start), skips the lobby wait and waits for",
+    "the match to start. With one life left (.azzar abyss round lives 1) an immediate fall below the tiles (z 60,",
+    "under the abyss line at z 79) costs the last life within the first 150 s serpent cycle: the player is",
+    "announced as out of the game and the match ends with 'Nobody survived the A.B.Y.S.S.'. Dropping out that",
+    "early pays nothing: no Azzar Faire Ticket 558530, no achievement 90248, and the player is sent back to the",
+    "Faire. It is no completed match either (#17061): no achievement 90244 and no step on the 25 match counter",
+    "(criteria 60236)."
+  ],
   "timeout_ms": 120000,
   "location": {
     "map": 909,
@@ -116,6 +124,22 @@
       "actor": "diver",
       "metric": "has_achievement",
       "achievement": 90248,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: dropping out in the first cycle does not earn The First Descent",
+      "actor": "diver",
+      "metric": "has_achievement",
+      "achievement": 90244,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: dropping out in the first cycle does not count as a completed match",
+      "actor": "diver",
+      "metric": "achievement_criteria_progress",
+      "criteria": 60236,
       "equals": 0
     },
     {

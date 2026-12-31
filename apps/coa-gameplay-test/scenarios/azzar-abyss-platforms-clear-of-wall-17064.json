@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "name": "Azzar A.B.Y.S.S.: no platform stands in the invisible wall of the temple (#17064)",
+  "contract": [
+    "Issue #17064: invisible walls cut through the platforms closest to the spectators, block jumps and cost lives.",
+    "The temple model of map 968 (Abyss_Trolltemple.wmo) has one invisible wall, a flat plane at x 719.7 that is",
+    "400 yards wide and stands between the spectators and the abyss. The first of the eight platform rows was",
+    "built at x 716.7, so with its half width of 7.3 the wall ran through it.",
+    "The field now starts one row further out, at x 730.9. The administrator starts a match on a field without",
+    "holes. At the spot of the old first row the server's collision data must show the wall (SETUP) and the",
+    "nearest platform must be a full row (14.2 yards) away, not under the player. From the near corner of the",
+    "field to the opposite one nothing may be in the way."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 909, "x": -1718.23, "y": -12136.0, "z": 62.91, "o": 0.0 },
+  "players": [
+    { "id": "diver", "race": 1, "class": 1, "level": 60, "security": 3 }
+  ],
+  "steps": [
+    { "action": "command", "label": "Arcane platforms without holes", "actor": "diver",
+      "command": ".azzar abyss round field 1 1" },
+    { "action": "command", "label": "Start A.B.Y.S.S. alone", "actor": "diver",
+      "command": ".azzar abyss session start" },
+    { "action": "assert", "label": "SETUP: arrived on map 968", "actor": "diver", "metric": "map_id",
+      "equals": 968, "within_ms": 15000 },
+    { "action": "assert", "label": "SETUP: the lobby opens", "actor": "diver", "metric": "system_message_contains",
+      "text": "Game will start in 20 seconds with the current players.", "equals": 1, "within_ms": 10000 },
+    { "action": "command", "label": "Skip the lobby wait", "actor": "diver", "command": ".azzar abyss round skip" },
+    { "action": "assert", "label": "SETUP: silenced during the countdown", "actor": "diver", "metric": "aura",
+      "spell": 255876, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "SETUP: the match starts", "actor": "diver", "metric": "aura",
+      "spell": 255876, "equals": 0, "within_ms": 15000 },
+    { "action": "teleport", "label": "To the middle of the old first row", "actor": "diver", "map": 968,
+      "x": 716.7, "y": 800.0, "z": 102.2, "o": 0.0 },
+    { "action": "assert", "label": "SETUP: arrived there", "actor": "diver", "metric": "position_x",
+      "min": 716.6, "max": 716.8, "within_ms": 3000 },
+    { "action": "assert", "label": "SETUP: the invisible wall is right in front", "actor": "diver",
+      "metric": "point_line_of_sight", "x": 722.7, "y": 800.0, "z": 102.2, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: no platform stands in the wall", "actor": "diver",
+      "metric": "nearest_creature_distance", "entry": 99496, "min": 14.0, "max": 14.4 },
+    { "action": "teleport", "label": "To the near corner of the field", "actor": "diver", "map": 968,
+      "x": 723.9, "y": 722.0, "z": 102.2, "o": 0.0 },
+    { "action": "assert", "label": "SETUP: on the corner platform", "actor": "diver",
+      "metric": "nearest_creature_distance", "entry": 99496, "min": 9.7, "max": 10.1, "within_ms": 3000 },
+    { "action": "assert", "label": "CONTROL: nothing is in the way to the opposite corner", "actor": "diver",
+      "metric": "point_line_of_sight", "x": 837.3, "y": 878.0, "z": 102.2, "equals": 1 },
+    { "action": "command", "label": "Close the match", "actor": "diver", "command": ".azzar abyss session stop" },
+    { "action": "assert", "label": "Back at the Faire", "actor": "diver", "metric": "map_id", "equals": 909,
+      "within_ms": 20000 }
+  ]
+}

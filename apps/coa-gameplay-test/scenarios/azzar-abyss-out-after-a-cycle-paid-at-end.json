@@ -1,7 +1,16 @@
 {
   "schema": 1,
   "name": "Azzar A.B.Y.S.S. pays the 50 out-of-lives tickets at the end to a player who lasted a full serpent cycle",
-  "contract": "The administrator starts A.B.Y.S.S. alone (.azzar abyss session start), skips the lobby wait and waits for the match to start. After a full 150 s serpent cycle (kept alive with .azzar abyss round lives 99), with one life left (.azzar abyss round lives 1) a fall below the tiles (z 60, under the abyss line at z 79) costs the last life: the player is announced as out of the game and put back on the temple. With nobody left in the match it ends at once with 'Nobody survived the A.B.Y.S.S.'; the out player receives the 50 Azzar Faire Tickets 558530 then, not the survivor's 500 and not achievement 90248, and is sent back to the Faire.",
+  "contract": [
+    "The administrator starts A.B.Y.S.S. alone (.azzar abyss session start), skips the lobby wait and waits for",
+    "the match to start. After a full 150 s serpent cycle (kept alive with .azzar abyss round lives 99), with one",
+    "life left (.azzar abyss round lives 1) a fall below the tiles (z 60, under the abyss line at z 79) costs the",
+    "last life: the player is announced as out of the game and put back on the temple. With nobody left in the",
+    "match it ends at once with 'Nobody survived the A.B.Y.S.S.'; the out player receives the 50 Azzar Faire",
+    "Tickets 558530 then, not the survivor's 500 and not achievement 90248, and is sent back to the Faire.",
+    "A drop-out who is paid also completed a match (#17061): The First Descent 90244 is awarded and the 25 match",
+    "counter (criteria 60236) moves by one, while the 25 win counter (criteria 60240) stays at zero."
+  ],
   "timeout_ms": 400000,
   "location": {
     "map": 909,
@@ -127,6 +136,30 @@
       "actor": "diver",
       "metric": "has_achievement",
       "achievement": 90248,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the lost match earns The First Descent",
+      "actor": "diver",
+      "metric": "has_achievement",
+      "achievement": 90244,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the lost match counts as a completed match",
+      "actor": "diver",
+      "metric": "achievement_criteria_progress",
+      "criteria": 60236,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the lost match does not count as a win",
+      "actor": "diver",
+      "metric": "achievement_criteria_progress",
+      "criteria": 60240,
       "equals": 0
     },
     {

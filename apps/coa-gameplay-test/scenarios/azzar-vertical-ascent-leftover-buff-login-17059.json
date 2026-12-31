@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "name": "Azzar Vertical Ascent: a leftover Checkpoint Reached ends at login (#17059)",
+  "contract": [
+    "Issue #17059: the buff Checkpoint Reached (992661) stays on the player after Vertical Ascent. It has no",
+    "duration and is saved with the character, so everyone who climbed before the fix still carries it.",
+    "Players only get this buff from Vertical Ascent (map 960): the other user, the Salt Flat Speedster quest,",
+    "casts it on the race car. A character who logs in on any other map with the buff must therefore lose it.",
+    "The fixture gives a player at the Faire three stacks, as left behind by a climb over three checkpoints, and",
+    "Arcane Intellect (1459) as an ordinary saved buff, then logs the character out and in again. Only the",
+    "leftover may be gone."
+  ],
+  "timeout_ms": 300000,
+  "location": { "map": 909, "x": -1795.91, "y": -11999.08, "z": 61.68, "o": 2.90 },
+  "players": [
+    { "id": "climber", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "set_aura", "label": "Left behind by an earlier climb", "actor": "climber", "spell": 992661,
+      "stacks": 3 },
+    { "action": "set_aura", "label": "An ordinary buff", "actor": "climber", "spell": 1459, "stacks": 1 },
+    { "action": "assert", "label": "SETUP: the character carries the buff", "actor": "climber",
+      "metric": "aura_stacks", "spell": 992661, "equals": 3 },
+    { "action": "relog", "label": "Log out and in again", "actor": "climber" },
+    { "action": "assert", "label": "CONTROL: the ordinary buff survives the relog", "actor": "climber",
+      "metric": "aura", "spell": 1459, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: the leftover buff is gone", "actor": "climber",
+      "metric": "aura", "spell": 992661, "equals": 0 }
+  ]
+}

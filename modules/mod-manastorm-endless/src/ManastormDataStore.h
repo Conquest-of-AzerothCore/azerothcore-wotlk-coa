@@ -33,6 +33,9 @@ public:
     ManastormSegment const* GetSegmentById(
         uint32 segmentId) const;
 
+    bool IsStageMap(
+        uint32 mapId) const;
+
     ManastormUnlockDefinition const* GetUnlockById(
         uint32 unlockId) const;
 
