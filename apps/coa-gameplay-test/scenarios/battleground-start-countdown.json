@@ -315,12 +315,48 @@
       "equals": 1
     },
     {
+      "action": "wait",
+      "label": "Most of the remaining preparation passes",
+      "ms": 80000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the gates are still closed",
+      "actor": "alliance",
+      "metric": "battleground_status",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Alliance player receives no start while the gates are closed",
+      "actor": "alliance",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Horde player receives no start while the gates are closed",
+      "actor": "horde",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the late player receives no start while the gates are closed",
+      "actor": "late",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 1
+    },
+    {
       "action": "assert",
       "label": "SETUP: the gates open",
       "actor": "alliance",
       "metric": "battleground_status",
       "equals": 3,
-      "within_ms": 120000
+      "within_ms": 10000
     },
     {
       "action": "assert",

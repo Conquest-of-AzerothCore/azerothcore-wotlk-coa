@@ -138,6 +138,11 @@
       "equals": 0
     },
     {
+      "action": "wait",
+      "label": "Part of the preparation passes",
+      "ms": 5000
+    },
+    {
       "action": "client_packet",
       "label": "The second player enters the arena",
       "actor": "second",
@@ -174,12 +179,12 @@
     },
     {
       "action": "assert",
-      "label": "The second player's countdown starts on arrival",
+      "label": "DISCRIMINATING: the second player receives only the time that is left",
       "actor": "second",
       "metric": "server_packet_u32",
       "opcode": 1416,
       "min": 50000,
-      "max": 60000,
+      "max": 56000,
       "within_ms": 5000
     },
     {
@@ -276,6 +281,22 @@
       "label": "The gates stay closed during the 15 second countdown",
       "actor": "first",
       "metric": "battleground_status",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the first player receives no start while the gates are closed",
+      "actor": "first",
+      "metric": "server_packets",
+      "opcode": 1416,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the second player receives no start while the gates are closed",
+      "actor": "second",
+      "metric": "server_packets",
+      "opcode": 1416,
       "equals": 2
     },
     {
