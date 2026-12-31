@@ -42,6 +42,31 @@ TEST(AzzarFaireAbyss, PatternsLeaveTheLuaHoles)
     EXPECT_TRUE(PatternHasTile(4, 1, 1));
 }
 
+TEST(AzzarFaireAbyss, NormalRoundsHaveGapsAndEnoughLandingSpots)
+{
+    for (uint32_t pattern = FirstGappedPattern; pattern <= PatternCount; ++pattern)
+    {
+        uint32_t count = 0;
+        for (int32_t row = 1; row <= Rows; ++row)
+            for (int32_t column = 1; column <= Columns; ++column)
+                count += PatternHasTile(pattern, row, column) ? 1u : 0u;
+        EXPECT_GE(count, MaxPlayers);
+        EXPECT_LT(count, uint32_t(Rows * Columns));
+        EXPECT_TRUE(PatternHasTile(pattern, 1, 6));
+        EXPECT_TRUE(PatternHasTile(pattern, Rows, 6));
+    }
+}
+
+TEST(AzzarFaireAbyss, SkippingTheLobbyStillLetsTheFieldSettleBeforeTheFirstLanding)
+{
+    EXPECT_LT(TileDescentMs(Rows), LaunchMs);
+    EXPECT_LT(TileDescentMs(1), TileDescentMs(Rows));
+    EXPECT_LT(TileDescentMs(Rows), SweepFirstMs);
+    EXPECT_LT(LaunchMs, CountdownSeconds * 1000);
+    EXPECT_GT(LaunchSpeed(TilePosition(8, 11), Lobby.x, Lobby.y, Lobby.z),
+        LaunchSpeed(TilePosition(1, 6), Lobby.x, Lobby.y, Lobby.z));
+}
+
 TEST(AzzarFaireAbyss, LobbySpotsSpreadByTheSlot)
 {
     Spot const first = LobbySpot(1);
@@ -163,6 +188,35 @@ TEST(AzzarFaireAbyss, OrbWavesScaleWithDistinctPositionsAndStayBounded)
     EXPECT_EQ(OrbWaveSize(5, 1), 5u);
     EXPECT_EQ(OrbWaveSize(40, 1), 8u);
     EXPECT_EQ(OrbWaveSize(40, 3), 14u);
+}
+
+TEST(AzzarFaireAbyss, OrbsTravelAcrossTheFieldEvenWithASingleTarget)
+{
+    for (int32_t row = 1; row <= Rows; ++row)
+        for (int32_t column = 1; column <= Columns; ++column)
+            for (bool alongRow : { false, true })
+            {
+                Point const target = TilePosition(row, column);
+                Point const origin = OrbOrigin(target, alongRow);
+                EXPECT_GE(origin.x, TilePosition(1, 1).x);
+                EXPECT_LE(origin.x, TilePosition(Rows, 1).x);
+                EXPECT_GE(origin.y, TilePosition(1, 1).y);
+                EXPECT_LE(origin.y, TilePosition(1, Columns).y);
+                EXPECT_GE(std::hypot(origin.x - target.x, origin.y - target.y), 3.0f * Pitch);
+                EXPECT_FLOAT_EQ(origin.z, Center.z + OrbHeight);
+            }
+}
+
+TEST(AzzarFaireAbyss, OrbContactCoversTheSegmentBetweenTicksWithoutHittingOtherLanes)
+{
+    Point const from = { 0, 0, OrbHeight };
+    Point const to = { 8, 0, OrbHeight };
+    EXPECT_TRUE(OrbContact(from, to, { 4, 0, 0 }));
+    EXPECT_TRUE(OrbContact(from, from, { 0, 0, 0 }));
+    EXPECT_FALSE(OrbContact(from, to, { 4, 4, 0 }));
+    EXPECT_FALSE(OrbContact(from, to, { 4, 0, 6 }));
+    EXPECT_FALSE(OrbContact(from, to, { 12, 0, 0 }));
+    EXPECT_FALSE(OrbContact(from, to, { -4, 0, 0 }));
 }
 
 TEST(AzzarFaireAbyss, OrbsComeFasterAsTheMatchRunsOut)

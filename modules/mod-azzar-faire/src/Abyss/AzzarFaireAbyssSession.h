@@ -51,6 +51,9 @@ namespace AzzarFaire::Abyss
             uint32 falls = 0;
             uint32 safeUntil = 0;
             uint32 pushUntil = 0;
+            std::optional<float> originalScale;
+            std::optional<std::size_t> landing;
+            uint32 landAt = 0;
             SupportLoss support;
             bool awaitingLanding = false;
             bool present = false;
@@ -67,6 +70,7 @@ namespace AzzarFaire::Abyss
             Point at = {};
             TileState state = TileState::Down;
             uint32 respawnAt = 0;
+            uint32 settleAt = 0;
             ObjectGuid creature;
             ObjectGuid collision;
             ObjectGuid mark;
@@ -90,8 +94,8 @@ namespace AzzarFaire::Abyss
             std::size_t tile = 0;
             ObjectGuid guid;
             ObjectGuid marker;
-            uint32 at = 0;
-            bool dived = false;
+            Point origin = {};
+            Point previous = {};
         };
 
         struct Portal
@@ -132,6 +136,8 @@ namespace AzzarFaire::Abyss
         Creature* Summon(uint32 entry, Point at, uint32 lifeMs);
         Tile& TileAt(TileRef ref);
         bool SpawnTile(Tile& tile);
+        void Descend(Tile& tile);
+        void SettleTiles(std::vector<Tile>& tiles);
         void DropTile(Tile& tile, bool comesBack);
         void CrackTile(Tile& tile);
         void HealTile(Tile& tile);
@@ -139,6 +145,7 @@ namespace AzzarFaire::Abyss
         void Mark(Tile& tile, uint32 lifeMs);
         void RemoveTile(Tile& tile);
         bool PushOccupants(Tile const& tile);
+        void Push(Member& member, Player* player, Point origin);
         void HitTile(std::size_t index);
         void BuildField();
         void RebuildField();
@@ -155,6 +162,7 @@ namespace AzzarFaire::Abyss
         void Starfall();
         void StartOrbs();
         void SpawnOrbWave();
+        bool CheckOrbContact(Orb const& orb, Point current);
         void TickStrikes();
         void TickOrbs();
         void AddPathTile();
@@ -179,7 +187,8 @@ namespace AzzarFaire::Abyss
         void HideHud(Player* player) const;
         void FinishArriving();
         void StartCountdown();
-        void SetDown();
+        void LaunchPlayers();
+        void RestoreDiver(Member& member, Player* player);
         void StartPlaying();
         void Finish();
         void Cleanup();
@@ -200,7 +209,6 @@ namespace AzzarFaire::Abyss
         ObjectGuid _portal;
         State _state = State::Arriving;
         bool _finished = false;
-        bool _down = false;
         bool _saidTen = false;
         uint32 _now = 0;
         uint32 _tickAccumulator = 0;

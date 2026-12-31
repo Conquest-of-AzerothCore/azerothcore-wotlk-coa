@@ -124,8 +124,8 @@ namespace AzzarFaire::Abyss
     constexpr uint32_t LobbyWaitSeconds = 20;
     constexpr uint32_t LobbyReminderMs = 10000;
     constexpr uint32_t CountdownSeconds = 10;
-    constexpr uint32_t SetDownAt = 7;
-    constexpr uint32_t SetDownSafeMs = 4000;
+    constexpr uint32_t LaunchMs = 3500;
+    constexpr float DiverScale = 0.8f;
     constexpr uint32_t GameSeconds = 360;
     constexpr uint32_t Lives = 3;
     constexpr uint32_t LeapOfFaithJumps = 50;
@@ -149,14 +149,12 @@ namespace AzzarFaire::Abyss
     constexpr uint32_t OrbFirstMs = 800;
     constexpr uint32_t OrbEveryMs = 3000;
     constexpr uint32_t OrbEveryMinMs = 1600;
-    constexpr uint32_t OrbChargeMs = 3500;
-    constexpr uint32_t OrbDiveLeadMs = 600;
     constexpr uint32_t OrbBurstDespawnMs = 400;
     constexpr uint32_t OrbExtraLifeMs = 1500;
-    constexpr float OrbHeight = 9.0f;
-    constexpr float OrbDiveHeight = 1.5f;
+    constexpr float OrbHeight = 1.5f;
     constexpr float OrbScale = 1.5f;
-    constexpr float OrbSpeedRate = 3.0f;
+    constexpr float OrbSpeed = Pitch;
+    constexpr float OrbContactRadius = OrbScale;
     constexpr uint32_t CycleSeconds = 150;
     constexpr uint32_t LossEligibilitySeconds = 150;
     constexpr std::array<PhaseKind, 6> Phases = { PhaseKind::Meteor, PhaseKind::Starfall, PhaseKind::Orbs,
@@ -196,6 +194,7 @@ namespace AzzarFaire::Abyss
     constexpr uint32_t OrbPlayerTileChance = 6;
     constexpr uint32_t ChanceOutOfTen = 10;
     constexpr uint32_t PatternCount = 4;
+    constexpr uint32_t FirstGappedPattern = 2;
     constexpr uint32_t FxLifeMs = 12000;
     constexpr float FxDistance = 8.0f;
     constexpr float FxLift = 0.3f;
@@ -212,6 +211,42 @@ namespace AzzarFaire::Abyss
     {
         return { Center.x + (float(row) - float(Rows + 1) / 2.0f) * Pitch,
             Center.y + (float(column) - float(Columns + 1) / 2.0f) * Pitch, Center.z };
+    }
+
+    constexpr uint32_t TileDescentMs(int32_t row)
+    {
+        return FallMs / 2 + FallMs / 2 * uint32_t(std::clamp(row, 1, Rows)) / uint32_t(Rows);
+    }
+
+    inline float LaunchSpeed(Point tile, float x, float y, float z)
+    {
+        return std::hypot(tile.x - x, tile.y - y, tile.z + LandingLift - z) * 1000.0f / float(LaunchMs);
+    }
+
+    constexpr Point OrbOrigin(Point target, bool alongRow)
+    {
+        if (alongRow)
+            target.y = TilePosition(1, target.y < Center.y ? Columns : 1).y;
+        else
+            target.x = TilePosition(target.x < Center.x ? Rows : 1, 1).x;
+        target.z += OrbHeight;
+        return target;
+    }
+
+    constexpr bool OrbContact(Point from, Point to, Point player)
+    {
+        float const dx = to.x - from.x;
+        float const dy = to.y - from.y;
+        float const dz = to.z - from.z;
+        float const lengthSq = dx * dx + dy * dy + dz * dz;
+        float const x = player.x - from.x;
+        float const y = player.y - from.y;
+        float const z = player.z + LandingLift - from.z;
+        float const t = lengthSq > 0 ? std::clamp((x * dx + y * dy + z * dz) / lengthSq, 0.0f, 1.0f) : 0.0f;
+        float const rx = x - t * dx;
+        float const ry = y - t * dy;
+        float const rz = z - t * dz;
+        return rx * rx + ry * ry + rz * rz <= OrbContactRadius * OrbContactRadius;
     }
 
     constexpr bool PatternHasTile(uint32_t pattern, int32_t row, int32_t column)
