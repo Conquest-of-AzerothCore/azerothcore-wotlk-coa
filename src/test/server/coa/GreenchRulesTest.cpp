@@ -111,10 +111,12 @@ TEST(GreenchRules, ArenaStaysOutsideTheTrees)
 
 TEST(GreenchRules, GiftLockoutEndsWhenTheNextGiftPeriodStarts)
 {
-    EXPECT_EQ(CoAGreench::GiftSecondsLeft(0, 2, 0), 2 * 86400);
-    EXPECT_EQ(CoAGreench::GiftSecondsLeft(1, 2, 3600), 86400 - 3600);
-    EXPECT_EQ(CoAGreench::GiftSecondsLeft(2, 2, 0), 2 * 86400);
-    EXPECT_EQ(CoAGreench::GiftSecondsLeft(-1, 2, 0), 86400);
+    std::int64_t const twoDays = CoAGreench::GiftPeriodSeconds(2, 0);
+    EXPECT_EQ(CoAGreench::GiftSecondsLeft(0, twoDays), 2 * 86400);
+    EXPECT_EQ(CoAGreench::GiftSecondsLeft(86400 + 3600, twoDays), 86400 - 3600);
+    EXPECT_EQ(CoAGreench::GiftSecondsLeft(2 * 86400, twoDays), 2 * 86400);
+    EXPECT_EQ(CoAGreench::GiftSecondsLeft(-86400, twoDays), 86400);
+    EXPECT_EQ(CoAGreench::GiftSecondsLeft(7 * 3600, CoAGreench::GiftPeriodSeconds(0, 6)), 5 * 3600);
 }
 
 TEST(GreenchRules, RaidLockIsAppendedToTheRaidInfoList)
@@ -194,14 +196,32 @@ TEST(GreenchRules, AreaDamageIsAShareOfMaxHealth)
 
 TEST(GreenchRules, GiftPeriodsAreTwoDayBlocksFromTheStart)
 {
-    EXPECT_EQ(CoAGreench::GiftPeriod(0, 2), 0);
-    EXPECT_EQ(CoAGreench::GiftPeriod(1, 2), 0);
-    EXPECT_EQ(CoAGreench::GiftPeriod(2, 2), 1);
-    EXPECT_EQ(CoAGreench::GiftPeriod(3, 2), 1);
-    EXPECT_EQ(CoAGreench::GiftPeriod(4, 2), 2);
-    EXPECT_EQ(CoAGreench::GiftPeriod(-1, 2), -1);
-    EXPECT_EQ(CoAGreench::GiftPeriod(-2, 2), -1);
-    EXPECT_EQ(CoAGreench::GiftPeriod(-3, 2), -2);
+    std::int64_t const day = 86400;
+    std::int64_t const twoDays = CoAGreench::GiftPeriodSeconds(2, 0);
+    EXPECT_EQ(CoAGreench::GiftPeriod(0, twoDays), 0);
+    EXPECT_EQ(CoAGreench::GiftPeriod(2 * day - 1, twoDays), 0);
+    EXPECT_EQ(CoAGreench::GiftPeriod(2 * day, twoDays), 1);
+    EXPECT_EQ(CoAGreench::GiftPeriod(3 * day, twoDays), 1);
+    EXPECT_EQ(CoAGreench::GiftPeriod(4 * day, twoDays), 2);
+    EXPECT_EQ(CoAGreench::GiftPeriod(-1, twoDays), -1);
+    EXPECT_EQ(CoAGreench::GiftPeriod(-2 * day, twoDays), -1);
+    EXPECT_EQ(CoAGreench::GiftPeriod(-3 * day, twoDays), -2);
+}
+
+TEST(GreenchRules, GiftPeriodsCanBeSetInHours)
+{
+    EXPECT_EQ(CoAGreench::GiftPeriodSeconds(1, 12), 36 * 3600);
+    std::int64_t const sixHours = CoAGreench::GiftPeriodSeconds(0, 6);
+    EXPECT_EQ(CoAGreench::GiftPeriod(6 * 3600 - 1, sixHours), 0);
+    EXPECT_EQ(CoAGreench::GiftPeriod(6 * 3600, sixHours), 1);
+    EXPECT_EQ(CoAGreench::GiftPeriod(86400, sixHours), 4);
+}
+
+TEST(GreenchRules, ZeroDaysAndHoursTurnTheGiftLockoutOff)
+{
+    EXPECT_FALSE(CoAGreench::GiftPeriod(0, CoAGreench::GiftPeriodSeconds(0, 0)).has_value());
+    EXPECT_FALSE(CoAGreench::GiftPeriod(5 * 86400, CoAGreench::GiftPeriodSeconds(0, 0)).has_value());
+    EXPECT_EQ(CoAGreench::GiftSecondsLeft(5 * 86400, CoAGreench::GiftPeriodSeconds(0, 0)), 0);
 }
 
 TEST(GreenchRules, OneWavePerSwoopForTheFirstThreeReindeerTwoForTheLast)

@@ -22,6 +22,7 @@
 #include "WorldSession.h"
 #include <algorithm>
 #include <ctime>
+#include <optional>
 
 using namespace Greench;
 
@@ -43,20 +44,15 @@ std::int64_t LocalDayNumber(int year, int month, int day)
     return std::int64_t(std::mktime(&tm)) / 86400;
 }
 
-std::int64_t DaysSinceGiftAnchor(Settings const& settings, std::uint32_t& secondsIntoDay)
+std::int64_t SecondsSinceGiftAnchor(Settings const& settings)
 {
     std::time_t const now = GameTime::GetGameTime().count();
     std::tm local{};
     localtime_r(&now, &local);
-    secondsIntoDay = std::uint32_t(local.tm_hour * 3600 + local.tm_min * 60 + local.tm_sec);
     std::int64_t const today = LocalDayNumber(local.tm_year + 1900, local.tm_mon + 1, local.tm_mday);
-    return today - LocalDayNumber(settings.giftAnchorYear, settings.giftAnchorMonth, settings.giftAnchorDay);
-}
-
-std::int64_t CurrentGiftPeriod(Settings const& settings)
-{
-    std::uint32_t secondsIntoDay = 0;
-    return CoAGreench::GiftPeriod(DaysSinceGiftAnchor(settings, secondsIntoDay), settings.giftPeriodDays);
+    std::int64_t const days =
+        today - LocalDayNumber(settings.giftAnchorYear, settings.giftAnchorMonth, settings.giftAnchorDay);
+    return days * DAY + local.tm_hour * HOUR + local.tm_min * MINUTE + local.tm_sec;
 }
 
 bool HasClaimed(Player* player, std::int64_t period)
@@ -90,7 +86,9 @@ void GiveOrMail(Player* player, uint32 itemId, uint32 count, CharacterDatabaseTr
 
 void Greench::GrantRewards(Creature* boss, Participants const& participants)
 {
-    std::int64_t const period = CurrentGiftPeriod(LoadSettings());
+    Settings const settings = LoadSettings();
+    std::optional<std::int64_t> const period =
+        CoAGreench::GiftPeriod(SecondsSinceGiftAnchor(settings), settings.giftPeriodSeconds);
     uint32 given = 0;
     for (ObjectGuid const& guid : participants.All())
     {
@@ -100,14 +98,17 @@ void Greench::GrantRewards(Creature* boss, Participants const& participants)
 
         if (!CoAGreench::IsEligible(player->GetLevel(), participants.HasHelped(guid), player->GetZoneId()))
             continue;
-        if (HasClaimed(player, period))
+        if (period && HasClaimed(player, *period))
             continue;
 
         CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
-        CharacterDatabasePreparedStatement* claim = CharacterDatabase.GetPreparedStatement(CHAR_REP_COA_GREENCH_GIFT);
-        claim->SetData(0, player->GetGUID().GetCounter());
-        claim->SetData(1, period);
-        trans->Append(claim);
+        if (period)
+        {
+            CharacterDatabasePreparedStatement* claim = CharacterDatabase.GetPreparedStatement(CHAR_REP_COA_GREENCH_GIFT);
+            claim->SetData(0, player->GetGUID().GetCounter());
+            claim->SetData(1, *period);
+            trans->Append(claim);
+        }
         GiveOrMail(player, ITEM_RETURNED_PRESENT, 1, trans);
         GiveOrMail(player, ITEM_BAZAAR_TOKEN, GIFT_TOKENS, trans);
         GiveOrMail(player, ITEM_MARK_OF_TRIUMPH, GIFT_MARKS, trans);
@@ -262,13 +263,13 @@ public:
         if (!player || !settings.showLockout)
             return true;
 
-        std::uint32_t secondsIntoDay = 0;
-        std::int64_t const days = DaysSinceGiftAnchor(settings, secondsIntoDay);
-        if (!HasClaimed(player, CoAGreench::GiftPeriod(days, settings.giftPeriodDays)))
+        std::int64_t const elapsed = SecondsSinceGiftAnchor(settings);
+        std::optional<std::int64_t> const period = CoAGreench::GiftPeriod(elapsed, settings.giftPeriodSeconds);
+        if (!period || !HasClaimed(player, *period))
             return true;
 
         std::vector<uint8> contents(packet.contents(), packet.contents() + packet.size());
-        std::int64_t const left = CoAGreench::GiftSecondsLeft(days, settings.giftPeriodDays, secondsIntoDay);
+        std::int64_t const left = CoAGreench::GiftSecondsLeft(elapsed, settings.giftPeriodSeconds);
         ObjectGuid const lock = ObjectGuid::Create<HighGuid::Instance>(LOCKOUT_MAP);
         if (!CoAGreench::AppendRaidLock(contents, LOCKOUT_MAP, lock.GetRawValue(), uint32(std::max<std::int64_t>(0, left))))
             return true;

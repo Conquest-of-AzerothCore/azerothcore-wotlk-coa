@@ -5,6 +5,7 @@
 #include <array>
 #include <cstdint>
 #include <ctime>
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -106,18 +107,23 @@ inline bool ReachedPct(std::uint32_t health, std::uint32_t maxHealth, float pct)
     return health <= PctOfMaxHealth(maxHealth, pct);
 }
 
-inline std::int64_t GiftPeriod(std::int64_t daysSinceAnchor, std::uint32_t periodDays)
+inline std::int64_t GiftPeriodSeconds(std::uint32_t days, std::uint32_t hours)
 {
-    std::int64_t const length = periodDays ? std::int64_t(periodDays) : 1;
-    std::int64_t const period = daysSinceAnchor / length;
-    return (daysSinceAnchor % length < 0) ? period - 1 : period;
+    return std::int64_t(days) * 86400 + std::int64_t(hours) * 3600;
 }
 
-inline std::int64_t GiftSecondsLeft(std::int64_t daysSinceAnchor, std::uint32_t periodDays, std::uint32_t secondsIntoDay)
+inline std::optional<std::int64_t> GiftPeriod(std::int64_t secondsSinceAnchor, std::int64_t periodSeconds)
 {
-    std::int64_t const length = periodDays ? std::int64_t(periodDays) : 1;
-    std::int64_t const nextStart = (GiftPeriod(daysSinceAnchor, periodDays) + 1) * length;
-    return (nextStart - daysSinceAnchor) * 86400 - std::int64_t(secondsIntoDay);
+    if (periodSeconds <= 0)
+        return std::nullopt;
+    std::int64_t const period = secondsSinceAnchor / periodSeconds;
+    return (secondsSinceAnchor % periodSeconds < 0) ? period - 1 : period;
+}
+
+inline std::int64_t GiftSecondsLeft(std::int64_t secondsSinceAnchor, std::int64_t periodSeconds)
+{
+    std::optional<std::int64_t> const period = GiftPeriod(secondsSinceAnchor, periodSeconds);
+    return period ? (*period + 1) * periodSeconds - secondsSinceAnchor : 0;
 }
 
 constexpr std::size_t RaidLockSize = 22;
