@@ -294,8 +294,7 @@ constexpr std::array<uint16, 10> MODULE_EXTENSION_OPCODES = {
 constexpr std::array<uint16, 6> CORE_EXTENSION_OPCODES = {CMSG_RESET_DUNGEONS, CMSG_PORT_GRAVEYARD,
     CMSG_TAXI_REQUEST_EARLY_LANDING, CMSG_STABLE_DELETE_PET, CMSG_QUERY_INSTANCE_BINDS, CMSG_RESET_INSTANCE};
 
-// mod-observer's challenge answer; hooks stop at the first consumer, so it must pass on to that module.
-constexpr uint16 OBSERVER_RESPONSE_OPCODE = 0x06E7;
+constexpr uint16 CMSG_OBSERVER_ATTESTATION_ANSWER = 0x06E7;
 
 struct ExtensionOpcodeIdentity {
   uint16 Opcode;
@@ -10991,7 +10990,7 @@ public:
     if (opcode < firstOpcode || opcode > lastOpcode)
       return true;
 
-    if (opcode == CMSG_ANTICHEAT_ALERT || opcode == OBSERVER_RESPONSE_OPCODE)
+    if (opcode == CMSG_ANTICHEAT_ALERT || opcode == CMSG_OBSERVER_ATTESTATION_ANSWER)
       return true;
 
     if (std::find(CORE_EXTENSION_OPCODES.begin(), CORE_EXTENSION_OPCODES.end(), opcode) !=
