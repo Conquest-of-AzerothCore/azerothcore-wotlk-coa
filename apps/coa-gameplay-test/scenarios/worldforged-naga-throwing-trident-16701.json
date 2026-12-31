@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Well Used Trident (Naga Throwing Trident) stands at its corrected spot (#16701)",
+  "contract": [
+    "#16701: the Worldforged Well Used Trident pickup (95720, guid 6940794) floated 1.2 yd above the ground at",
+    "Nek'mani Wellspring in Stranglethorn Vale at z 101.107. It is now on the ground. It opens and holds Naga",
+    "Throwing Trident (415061)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -13917.2,
+    "y": 417.7,
+    "z": 99.77,
+    "o": 3.14
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16701: Well Used Trident is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95720,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16701: Well Used Trident stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6940794,
+      "spawn_type": "gameobject",
+      "x": -13918.2002,
+      "y": 417.7,
+      "z": 99.9324,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "#16701: Well Used Trident rests on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940794,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95720
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16701: Well Used Trident opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16701: Well Used Trident offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 415061,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}

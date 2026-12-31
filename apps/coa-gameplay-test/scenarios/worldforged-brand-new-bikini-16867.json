@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Beach Bag (Brand New Bikini) is at its recorded spot (#16867)",
+  "contract": [
+    "#16867: the Worldforged Beach Bag pickup (96213, guid 6941491) floated 0.3 yd above the ground in Un'Goro",
+    "Crater at (-7215, -422.1, -272.518). That height belongs to its recorded position 5.3 yd away, where it now",
+    "stands on the ground. It opens and holds Brand New Bikini (515368)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -7211.4,
+    "y": -417.51,
+    "z": -272.37,
+    "o": 3.14
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16867: Beach Bag is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 96213,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16867: Beach Bag stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6941491,
+      "spawn_type": "gameobject",
+      "x": -7212.4,
+      "y": -417.514,
+      "z": -272.518,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "#16867: Beach Bag rests on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941491,
+      "spawn_type": "gameobject",
+      "min": -0.2,
+      "max": 0.2
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 96213
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16867: Beach Bag opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16867: Beach Bag offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 515368,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}

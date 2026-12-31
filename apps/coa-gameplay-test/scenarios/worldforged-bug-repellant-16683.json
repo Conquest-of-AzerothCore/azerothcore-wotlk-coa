@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Strongly Scented Bottle (Bug Repellant) stands at its corrected spot (#16683)",
+  "contract": [
+    "#16683: the Worldforged Strongly Scented Bottle pickup (95915, guid 6941507) floated 0.6 yd above the ground",
+    "in Un'Goro Crater at (-7590.8, -900.4, -270.947), 8 yd from the table. It is now on the table. It opens and",
+    "holds Bug Repellant (515360)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -7590.85,
+    "y": -891.24,
+    "z": -271.89,
+    "o": 5.5
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16683: Strongly Scented Bottle is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95915,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16683: Strongly Scented Bottle stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6941507,
+      "spawn_type": "gameobject",
+      "x": -7589.4358,
+      "y": -892.658,
+      "z": -270.6978,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "#16683: Strongly Scented Bottle rests on the table",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941507,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95915
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16683: Strongly Scented Bottle opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16683: Strongly Scented Bottle offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 515360,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}

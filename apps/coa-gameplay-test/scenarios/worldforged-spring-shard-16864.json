@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "name": "Worldforged Spring Blade (Spring Shard) stands at its corrected spot (#16864)",
+  "contract": [
+    "#16864: the Worldforged Spring Blade pickup (95925, guid 6942229) was clipped into the ground in Un'Goro",
+    "Crater at z -271.611. It is now raised slightly and turned. It opens and holds Spring Shard (515413)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -7187.98,
+    "y": -977.46,
+    "z": -271.56,
+    "o": 3.14
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16864: Spring Blade is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95925,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#16864: Spring Blade stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6942229,
+      "spawn_type": "gameobject",
+      "x": -7188.98,
+      "y": -977.456,
+      "z": -271.5766,
+      "max": 0.02
+    },
+    {
+      "action": "assert",
+      "label": "#16864: Spring Blade rests on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6942229,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "label": "#16864: Spring Blade faces its new direction",
+      "actor": "p",
+      "metric": "nearby_gameobject_orientation",
+      "entry": 95925,
+      "min": 5.92,
+      "max": 5.935
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95925
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#16864: Spring Blade opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16864: Spring Blade offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 515413,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}
