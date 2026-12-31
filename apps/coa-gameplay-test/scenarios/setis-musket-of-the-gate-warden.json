@@ -3,19 +3,40 @@
   "name": "Setis drops the Musket of the Gate Warden",
   "contract": [
     "Setis (64600) rolls the item level 68 Musket of the Gate Warden (17303) in his Normal epic group, next to his",
-    "other Gate Warden items. The other item level 68 copy of the musket (122883) is not on his table."
+    "other Gate Warden items. The other item level 68 copy of the musket (122883) is not on his table.",
+    "The Normal loot mode drops none of his Heroic 317xxx items, the Heroic musket 317303 included."
   ],
-  "timeout_ms": 60000,
+  "timeout_ms": 120000,
   "players": [
     {"id": "opener", "race": 1, "class": 1, "level": 60}
   ],
   "steps": [
     {"action": "wait", "ms": 2000},
     {"action": "assert", "label": "CONTROL: his Scepter of the Gate Warden still drops", "actor": "opener",
-     "metric": "creature_loot_item_rate", "entry": 64600, "item": 17243, "rolls": 20000, "min": 5},
+     "metric": "creature_loot_item_rate", "entry": 64600, "item": 17243, "rolls": 20000, "min": 8, "max": 12},
     {"action": "assert", "label": "The other musket copy 122883 never drops", "actor": "opener",
      "metric": "creature_loot_item_rate", "entry": 64600, "item": 122883, "equals": 0},
     {"action": "assert", "label": "Setis drops the Musket of the Gate Warden 17303", "actor": "opener",
-     "metric": "creature_loot_item_rate", "entry": 64600, "item": 17303, "rolls": 20000, "min": 5}
+     "metric": "creature_loot_item_rate", "entry": 64600, "item": 17303, "rolls": 20000, "min": 8, "max": 12},
+    {"action": "assert", "label": "The Normal loot mode never drops the Heroic item 317243", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 64600, "item": 317243, "rolls": 20000, "equals": 0},
+    {"action": "assert", "label": "The Normal loot mode never drops the Heroic item 317244", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 64600, "item": 317244, "rolls": 20000, "equals": 0},
+    {"action": "assert", "label": "The Normal loot mode never drops the Heroic item 317303", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 64600, "item": 317303, "rolls": 20000, "equals": 0},
+    {"action": "assert", "label": "The Normal loot mode never drops the Heroic item 317334", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 64600, "item": 317334, "rolls": 20000, "equals": 0},
+    {"action": "assert", "label": "The Normal loot mode never drops the Heroic item 317356", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 64600, "item": 317356, "rolls": 20000, "equals": 0},
+    {"action": "assert", "label": "The Normal loot mode never drops the Heroic item 317357", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 64600, "item": 317357, "rolls": 20000, "equals": 0},
+    {"action": "assert", "label": "The Normal loot mode never drops the Heroic item 317358", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 64600, "item": 317358, "rolls": 20000, "equals": 0},
+    {"action": "assert", "label": "The Normal loot mode never drops the Heroic item 317365", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 64600, "item": 317365, "rolls": 20000, "equals": 0},
+    {"action": "assert", "label": "The Normal loot mode never drops the Heroic item 317366", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 64600, "item": 317366, "rolls": 20000, "equals": 0},
+    {"action": "assert", "label": "The Normal loot mode never drops the Heroic item 317367", "actor": "opener",
+     "metric": "creature_loot_item_rate", "entry": 64600, "item": 317367, "rolls": 20000, "equals": 0}
   ]
 }
