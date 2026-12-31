@@ -493,7 +493,7 @@ namespace AzzarFaire::Abyss
         if (Creature* creature = GetCreature(tile.creature))
         {
             creature->CastSpell(creature, SpellFall, true);
-            creature->DespawnOrUnsummon(Milliseconds(FallMs));
+            creature->DespawnOrUnsummon(Milliseconds(comesBack ? FallMs : PursuitCollapseVisualMs));
         }
         tile.creature.Clear();
     }

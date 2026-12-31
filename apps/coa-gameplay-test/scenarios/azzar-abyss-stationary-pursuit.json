@@ -6,7 +6,8 @@
     "After the first path drop animation, every initial path tile needs a live model and collision.",
     "Row one, column six exists in every A.B.Y.S.S. pattern. Place the diver there at normal landing height.",
     "Force pursuit without sending more movement or teleporting below the fall threshold. The first row drops",
-    "after four seconds. The diver must lose exactly one of three lives and recover beyond the last row.",
+    "after four seconds. The collapse model must disappear before the two-second recovery timeout.",
+    "The diver must lose exactly one of three lives and recover beyond the last row.",
     "A short finish must count the survivor but withhold Untouched 90282. The initial teleport only positions",
     "the diver. This test covers the server fallback. A live client still needs to verify the fall animation."
   ],
@@ -28,6 +29,8 @@
     }
   ],
   "steps": [
+    { "action": "command", "label": "Use arcane models for the sweep distance checks", "actor": "diver",
+      "command": ".azzar abyss round field 1 1" },
     { "action": "learn", "actor": "diver", "spell": 458 },
     { "action": "set_skill", "actor": "diver", "skill": 762, "value": 75, "maximum": 75 },
     { "action": "cast", "label": "Mount at the Faire", "actor": "diver", "spell": 458 },
@@ -116,6 +119,11 @@
     { "action": "command", "actor": "diver", "command": ".azzar abyss session info" },
     { "action": "assert", "label": "All six landing models and collisions exist before row one drops",
       "actor": "diver", "metric": "system_message_contains", "text": "path platforms ready 6", "equals": 1 },
+    { "action": "assert", "label": "Row one model is directly below the diver", "actor": "diver",
+      "metric": "nearest_creature_distance", "entry": 99496, "min": 0, "max": 1 },
+    { "action": "wait", "label": "Allow the collapse animation to finish before recovery", "ms": 2000 },
+    { "action": "assert", "label": "The nearest remaining model is on row two", "actor": "diver",
+      "metric": "nearest_creature_distance", "entry": 99496, "min": 14, "max": 14.4 },
     {
       "action": "assert",
       "label": "The missing tile costs a life without any movement input",

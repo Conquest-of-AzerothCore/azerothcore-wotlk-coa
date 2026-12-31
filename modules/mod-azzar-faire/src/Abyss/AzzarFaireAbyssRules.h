@@ -136,6 +136,7 @@ namespace AzzarFaire::Abyss
     constexpr float FallDepth = 22.0f;
     constexpr uint32_t TileBackMs = 25000;
     constexpr uint32_t FallMs = 2000;
+    constexpr uint32_t PursuitCollapseVisualMs = 750;
     constexpr uint32_t CollisionSeconds = 900;
     constexpr uint32_t MarkMs = 4000;
     constexpr float MarkScale = 0.75f;
