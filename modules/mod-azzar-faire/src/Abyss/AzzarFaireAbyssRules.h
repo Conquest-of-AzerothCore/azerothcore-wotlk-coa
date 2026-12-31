@@ -135,7 +135,7 @@ namespace AzzarFaire::Abyss
     constexpr float Pitch = 14.2f;
     constexpr float TileHalf = 7.3f;
     constexpr float FallDepth = 22.0f;
-    constexpr uint32_t TileBackMs = 25000;
+    constexpr uint32_t TileBackMs = 10000;
     constexpr uint32_t FallMs = 2000;
     constexpr uint32_t PursuitCollapseVisualMs = 750;
     constexpr uint32_t CollisionSeconds = 900;
@@ -148,6 +148,9 @@ namespace AzzarFaire::Abyss
     constexpr uint32_t StarFirstMs = 3000;
     constexpr uint32_t StarGapMs = 350;
     constexpr uint32_t StrikeShotLeadMs = 700;
+    constexpr uint32_t VolleyEveryMs = 8000;
+    constexpr uint32_t MinOrbWave = 8;
+    constexpr uint32_t MaxActiveOrbs = 24;
     constexpr uint32_t OrbFirstMs = 800;
     constexpr uint32_t OrbEveryMs = 3000;
     constexpr uint32_t OrbEveryMinMs = 1600;
@@ -355,9 +358,11 @@ namespace AzzarFaire::Abyss
         return Stars + StarsPerCycle * (std::max<uint32_t>(cycle, 1) - 1);
     }
 
-    constexpr uint32_t OrbWaveSize(uint32_t occupiedTiles, uint32_t cycle)
+    constexpr uint32_t OrbWaveSize(uint32_t occupiedTiles, uint32_t cycle, uint32_t active)
     {
-        return std::clamp<uint32_t>(occupiedTiles, 1, StarCount(cycle));
+        if (active >= MaxActiveOrbs)
+            return 0;
+        return std::min(MaxActiveOrbs - active, std::clamp(occupiedTiles, MinOrbWave, StarCount(cycle)));
     }
 
     constexpr uint32_t StarDelayMs(uint32_t index)

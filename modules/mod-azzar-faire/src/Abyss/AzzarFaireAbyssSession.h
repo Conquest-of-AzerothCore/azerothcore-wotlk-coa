@@ -58,6 +58,8 @@ namespace AzzarFaire::Abyss
             bool awaitingLanding = false;
             bool present = false;
             bool timerStarted = false;
+            bool movementDisabled = false;
+            bool countdownRoot = false;
             bool out = false;
             uint32 playedMs = 0;
             uint32 jumps = 0;
@@ -162,7 +164,7 @@ namespace AzzarFaire::Abyss
         void TickSerpent();
         void StrikeLater(std::size_t tile, uint32 delayMs);
         void MeteorCross();
-        void Starfall();
+        void Starfall(bool announce);
         void StartOrbs();
         void SpawnOrbWave();
         bool CheckOrbContact(Orb const& orb, Point current);
@@ -191,6 +193,7 @@ namespace AzzarFaire::Abyss
         void FinishArriving();
         void StartCountdown();
         void LaunchPlayers();
+        void ReleaseLaunch(Member& member, Player* player);
         void RestoreDiver(Member& member, Player* player);
         void StartPlaying();
         void Finish();
@@ -226,6 +229,7 @@ namespace AzzarFaire::Abyss
         std::size_t _phase = 0;
         bool _spawningOrbs = false;
         uint32 _nextOrb = 0;
+        uint32 _nextVolley = 0;
         uint32 _nextSerpent = 0;
         float _serpentAngle = 0.0f;
         std::string _hudKey;

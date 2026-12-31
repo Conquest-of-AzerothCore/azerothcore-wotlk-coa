@@ -679,10 +679,10 @@ namespace AzzarFaire::Abyss
         for (std::size_t index = 0; index < _tiles.size(); ++index)
         {
             Tile const& tile = _tiles[index];
-            if ((tile.state == TileState::Up && !tile.mark) || (!wantSafe && tile.state == TileState::Cracked))
+            if (!tile.mark && (tile.state == TileState::Up || (!wantSafe && tile.state == TileState::Cracked)))
                 pool.push_back(index);
         }
-        if (pool.empty())
+        if (pool.empty() && wantSafe)
             for (std::size_t index = 0; index < _tiles.size(); ++index)
                 if (_tiles[index].state != TileState::Down)
                     pool.push_back(index);
@@ -697,7 +697,8 @@ namespace AzzarFaire::Abyss
         ForEachActive([this, &pool](Member&, Player* player)
         {
             if (std::optional<TileRef> const under = TileUnder(player); under && !under->path)
-                pool.push_back(under->index);
+                if (!_tiles[under->index].mark)
+                    pool.push_back(under->index);
         });
         if (pool.empty())
             return std::nullopt;
@@ -757,15 +758,17 @@ namespace AzzarFaire::Abyss
                 StrikeLater(index, MarkMs);
     }
 
-    void Session::Starfall()
+    void Session::Starfall(bool announce)
     {
-        Tell("Starfall volley incoming. Watch the new marks!", true);
+        if (announce)
+            Tell("Starfall volley incoming. Watch the new marks!", true);
         uint32 const count = StarCount(_cycle);
         for (uint32 index = 1; index <= count; ++index)
         {
             std::optional<std::size_t> const tile = PickTile(StarPlayerTileChance, StarPlayerTileOutOf);
-            if (tile && !_tiles[*tile].mark)
-                StrikeLater(*tile, StarDelayMs(index));
+            if (!tile)
+                break;
+            StrikeLater(*tile, StarDelayMs(index));
         }
     }
 
@@ -774,6 +777,7 @@ namespace AzzarFaire::Abyss
         Tell("Celestial orbs are charging. Keep moving!", true);
         _spawningOrbs = true;
         _nextOrb = _now + OrbFirstMs;
+        _nextVolley = _now + VolleyEveryMs;
     }
 
     void Session::TickStrikes()
@@ -818,7 +822,7 @@ namespace AzzarFaire::Abyss
                 others.push_back(i);
         }
 
-        uint32 const count = OrbWaveSize(uint32(occupied.size()), _cycle);
+        uint32 const count = OrbWaveSize(uint32(occupied.size()), _cycle, uint32(_orbs.size()));
         for (uint32 i = 0; i < count && (!targets.empty() || !others.empty()); ++i)
         {
             bool const aimed = others.empty() || (!targets.empty() && urand(1, ChanceOutOfTen) <= OrbPlayerTileChance);
@@ -1107,7 +1111,7 @@ namespace AzzarFaire::Abyss
                 MeteorCross();
                 break;
             case PhaseKind::Starfall:
-                Starfall();
+                Starfall(true);
                 break;
             case PhaseKind::Orbs:
                 StartOrbs();
@@ -1432,11 +1436,25 @@ namespace AzzarFaire::Abyss
                 Lobby.o);
             sScriptMgr->AnticheatSetUnderACKmount(player);
             member.landAt = _now + LaunchMs;
+            if (!player->HasUnitFlag(UNIT_FLAG_DISABLE_MOVE))
+            {
+                member.movementDisabled = true;
+                player->SetUnitFlag(UNIT_FLAG_DISABLE_MOVE);
+            }
         });
+    }
+
+    void Session::ReleaseLaunch(Member& member, Player* player)
+    {
+        if (std::exchange(member.movementDisabled, false))
+            player->RemoveUnitFlag(UNIT_FLAG_DISABLE_MOVE);
+        if (std::exchange(member.countdownRoot, false))
+            player->SetControlled(false, UNIT_STATE_ROOT);
     }
 
     void Session::RestoreDiver(Member& member, Player* player)
     {
+        ReleaseLaunch(member, player);
         if (std::exchange(member.timerStarted, false))
             SendCountdown(player, 0);
         ClearAuras(player);
@@ -1459,6 +1477,7 @@ namespace AzzarFaire::Abyss
         for (Member& member : _members)
             if (Player* player = GetPlayer(member))
             {
+                ReleaseLaunch(member, player);
                 member.timerStarted = false;
                 player->RemoveAurasDueToSpell(SpellPreGame);
                 member.landing.reset();
@@ -1474,6 +1493,12 @@ namespace AzzarFaire::Abyss
         {
             if (member.landing && (_now < member.landAt || !player->movespline->Finalized()) && number > 0)
                 return;
+
+            if (number > 0 && !player->IsBeingTeleported() && !player->HasUnitState(UNIT_STATE_ROOT))
+            {
+                player->SetControlled(true, UNIT_STATE_ROOT);
+                member.countdownRoot = true;
+            }
 
             bool const missed = member.landing && !TileUnder(player);
             if (!missed && !BelowAbyss(player->GetPositionZ()))
@@ -1519,6 +1544,11 @@ namespace AzzarFaire::Abyss
             RunPhase(kind, scheduledAt);
         }
 
+        if (_spawningOrbs && !_pursuit && _now >= _nextVolley)
+        {
+            Starfall(false);
+            _nextVolley = _now + VolleyEveryMs;
+        }
         TickStrikes();
         TickOrbs();
         TickPursuit();

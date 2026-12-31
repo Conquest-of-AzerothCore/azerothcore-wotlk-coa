@@ -186,11 +186,14 @@ TEST(AzzarFaireAbyss, StarfallGrowsEachCycle)
 
 TEST(AzzarFaireAbyss, OrbWavesScaleWithDistinctPositionsAndStayBounded)
 {
-    EXPECT_EQ(OrbWaveSize(0, 1), 1u);
-    EXPECT_EQ(OrbWaveSize(1, 1), 1u);
-    EXPECT_EQ(OrbWaveSize(5, 1), 5u);
-    EXPECT_EQ(OrbWaveSize(40, 1), 8u);
-    EXPECT_EQ(OrbWaveSize(40, 3), 14u);
+    EXPECT_EQ(OrbWaveSize(0, 1, 0), 8u);
+    EXPECT_EQ(OrbWaveSize(1, 1, 0), 8u);
+    EXPECT_EQ(OrbWaveSize(10, 2, 0), 10u);
+    EXPECT_EQ(OrbWaveSize(40, 1, 0), 8u);
+    EXPECT_EQ(OrbWaveSize(40, 3, 0), 14u);
+    EXPECT_EQ(OrbWaveSize(1, 1, 21), 3u);
+    EXPECT_EQ(OrbWaveSize(40, 3, 24), 0u);
+    EXPECT_EQ(OrbWaveSize(40, 3, 25), 0u);
 }
 
 TEST(AzzarFaireAbyss, OrbsTravelAcrossTheFieldEvenWithASingleTarget)
