@@ -50,7 +50,16 @@ namespace AzzarFaire::Abyss
             uint32 lives = Lives;
             uint32 falls = 0;
             uint32 safeUntil = 0;
+            uint32 pushUntil = 0;
+            std::optional<float> originalScale;
+            std::optional<std::size_t> landing;
+            uint32 landAt = 0;
+            SupportLoss support;
+            bool awaitingLanding = false;
             bool present = false;
+            bool timerStarted = false;
+            bool movementDisabled = false;
+            bool countdownRoot = false;
             bool out = false;
             uint32 playedMs = 0;
             uint32 jumps = 0;
@@ -64,6 +73,8 @@ namespace AzzarFaire::Abyss
             Point at = {};
             TileState state = TileState::Down;
             uint32 respawnAt = 0;
+            uint32 settleAt = 0;
+            bool falling = false;
             ObjectGuid creature;
             ObjectGuid collision;
             ObjectGuid mark;
@@ -86,8 +97,9 @@ namespace AzzarFaire::Abyss
         {
             std::size_t tile = 0;
             ObjectGuid guid;
-            uint32 at = 0;
-            bool dived = false;
+            ObjectGuid marker;
+            Point origin = {};
+            Point previous = {};
         };
 
         struct Portal
@@ -128,13 +140,17 @@ namespace AzzarFaire::Abyss
         Creature* Summon(uint32 entry, Point at, uint32 lifeMs);
         Tile& TileAt(TileRef ref);
         bool SpawnTile(Tile& tile);
+        void Descend(Tile& tile);
+        void ShowPlatform(Creature* creature);
+        void SettleTiles(std::vector<Tile>& tiles);
         void DropTile(Tile& tile, bool comesBack);
         void CrackTile(Tile& tile);
         void HealTile(Tile& tile);
         void Unmark(Tile& tile);
         void Mark(Tile& tile, uint32 lifeMs);
         void RemoveTile(Tile& tile);
-        bool Occupied(Tile const& tile) const;
+        bool PushOccupants(Tile const& tile);
+        void Push(Member& member, Player* player, Point origin);
         void HitTile(std::size_t index);
         void BuildField();
         void RebuildField();
@@ -144,12 +160,14 @@ namespace AzzarFaire::Abyss
         std::optional<std::size_t> PlayerTile();
         std::optional<std::size_t> PickTile(uint32 playerChance, uint32 outOf);
 
-        void MoveSerpent(Point to);
+        void MoveSerpent(Point to, uint32 travelMs = SerpentStepMs);
         void TickSerpent();
         void StrikeLater(std::size_t tile, uint32 delayMs);
         void MeteorCross();
-        void Starfall();
+        void Starfall(bool announce);
         void StartOrbs();
+        void SpawnOrbWave();
+        bool CheckOrbContact(Orb const& orb, Point current);
         void TickStrikes();
         void TickOrbs();
         void AddPathTile();
@@ -158,12 +176,14 @@ namespace AzzarFaire::Abyss
         void OpenPortals();
         void EndPursuit();
         void TickPursuit();
-        void RunPhase(PhaseKind kind);
+        void RunPhase(PhaseKind kind, uint32 scheduledAt);
 
         void Land(Player* player, TileRef ref, float orientation);
         std::optional<TileRef> SafeSpot() const;
         void PutOut(Player* player, Member& member);
         void Fell(Player* player, Member& member);
+        void Recover(Player* player, Member& member);
+        void CheckFall(Player* player, Member& member);
         void SendHome(Player* player, WorldLocation const& home) const;
         void RemoveMember(ObjectGuid player);
         void Leave(Player* player);
@@ -172,7 +192,9 @@ namespace AzzarFaire::Abyss
         void HideHud(Player* player) const;
         void FinishArriving();
         void StartCountdown();
-        void SetDown();
+        void LaunchPlayers();
+        void ReleaseLaunch(Member& member, Player* player);
+        void RestoreDiver(Member& member, Player* player);
         void StartPlaying();
         void Finish();
         void Cleanup();
@@ -193,22 +215,21 @@ namespace AzzarFaire::Abyss
         ObjectGuid _portal;
         State _state = State::Arriving;
         bool _finished = false;
-        bool _down = false;
-        bool _saidTen = false;
+        bool _skipLobby = false;
         uint32 _now = 0;
         uint32 _tickAccumulator = 0;
         uint32 _arrivedAt = 0;
         uint32 _startAt = 0;
         uint32 _countAt = 0;
-        int32 _lastCount = CountdownSeconds + 1;
         uint32 _endAt = 0;
         uint32 _playStartedAt = 0;
         uint32 _doneAt = 0;
         uint32 _cycle = 1;
         uint32 _cycleAt = 0;
         std::size_t _phase = 0;
-        uint32 _orbsUntil = 0;
+        bool _spawningOrbs = false;
         uint32 _nextOrb = 0;
+        uint32 _nextVolley = 0;
         uint32 _nextSerpent = 0;
         float _serpentAngle = 0.0f;
         std::string _hudKey;

@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "name": "Azzar A.B.Y.S.S. pays the 50 out-of-lives tickets at the end to a player who lasted a full serpent cycle",
+  "name": "Azzar A.B.Y.S.S. pays the 50 out-of-lives tickets at the end to a player who lasted at least 150 seconds",
   "contract": [
     "The administrator starts A.B.Y.S.S. alone (.azzar abyss session start), skips the lobby wait and waits for",
-    "the match to start. After a full 150 s serpent cycle (kept alive with .azzar abyss round lives 99), with one",
+    "the match to start. After 150 s of active play (kept alive with .azzar abyss round lives 99), with one",
     "life left (.azzar abyss round lives 1) a fall below the tiles (z 60, under the abyss line at z 79) costs the",
     "last life: the player is announced as out of the game and put back on the temple. With nobody left in the",
     "match it ends at once with 'Nobody survived the A.B.Y.S.S.'; the out player receives the 50 Azzar Faire",
@@ -78,13 +78,13 @@
     },
     {
       "action": "command",
-      "label": "Enough lives to outlast the first cycle",
+      "label": "Enough lives to reach the eligibility threshold",
       "actor": "diver",
       "command": ".azzar abyss round lives 99"
     },
     {
       "action": "wait",
-      "label": "Play one full serpent cycle",
+      "label": "Pass the 150-second eligibility threshold",
       "ms": 151000
     },
     {

@@ -79,6 +79,7 @@ namespace AzzarFaire::Abyss
         PortalEntry };
 
     constexpr uint32_t SpellVortex = 255586;
+    constexpr uint32_t SpellArcanePush = 255587;
     constexpr uint32_t SpellPreGame = 255876;
     constexpr uint32_t SpellSprint = 257449;
     constexpr uint32_t SpellCrack = 255878;
@@ -120,11 +121,12 @@ namespace AzzarFaire::Abyss
     constexpr uint32_t PendingTimeoutMs = 30000;
     constexpr uint32_t ArrivalSettleMs = 3000;
     constexpr uint32_t ArrivalTimeoutMs = 30000;
-    constexpr uint32_t LobbyWaitSeconds = 20;
-    constexpr uint32_t LobbyReminderMs = 10000;
+    constexpr uint32_t PreGameSeconds = 20;
     constexpr uint32_t CountdownSeconds = 10;
-    constexpr uint32_t SetDownAt = 7;
-    constexpr uint32_t SetDownSafeMs = 4000;
+    constexpr uint32_t LobbyWaitSeconds = PreGameSeconds - CountdownSeconds;
+    constexpr uint32_t LaunchMs = 6000;
+    constexpr float LaunchLiftSpeed = 33.76f;
+    constexpr float DiverScale = 0.8f;
     constexpr uint32_t GameSeconds = 360;
     constexpr uint32_t Lives = 3;
     constexpr uint32_t LeapOfFaithJumps = 50;
@@ -133,8 +135,9 @@ namespace AzzarFaire::Abyss
     constexpr float Pitch = 14.2f;
     constexpr float TileHalf = 7.3f;
     constexpr float FallDepth = 22.0f;
-    constexpr uint32_t TileBackMs = 25000;
+    constexpr uint32_t TileBackMs = 10000;
     constexpr uint32_t FallMs = 2000;
+    constexpr uint32_t PursuitCollapseVisualMs = 750;
     constexpr uint32_t CollisionSeconds = 900;
     constexpr uint32_t MarkMs = 4000;
     constexpr float MarkScale = 0.75f;
@@ -145,19 +148,20 @@ namespace AzzarFaire::Abyss
     constexpr uint32_t StarFirstMs = 3000;
     constexpr uint32_t StarGapMs = 350;
     constexpr uint32_t StrikeShotLeadMs = 700;
-    constexpr uint32_t OrbsMs = 28000;
+    constexpr uint32_t VolleyEveryMs = 8000;
+    constexpr uint32_t MinOrbWave = 8;
+    constexpr uint32_t MaxActiveOrbs = 24;
     constexpr uint32_t OrbFirstMs = 800;
     constexpr uint32_t OrbEveryMs = 3000;
     constexpr uint32_t OrbEveryMinMs = 1600;
-    constexpr uint32_t OrbChargeMs = 3500;
-    constexpr uint32_t OrbDiveLeadMs = 600;
     constexpr uint32_t OrbBurstDespawnMs = 400;
     constexpr uint32_t OrbExtraLifeMs = 1500;
-    constexpr float OrbHeight = 9.0f;
-    constexpr float OrbDiveHeight = 1.5f;
+    constexpr float OrbHeight = 1.5f;
     constexpr float OrbScale = 1.5f;
-    constexpr float OrbSpeedRate = 3.0f;
+    constexpr float OrbSpeed = Pitch;
+    constexpr float OrbContactRadius = OrbScale;
     constexpr uint32_t CycleSeconds = 150;
+    constexpr uint32_t LossEligibilitySeconds = 150;
     constexpr std::array<PhaseKind, 6> Phases = { PhaseKind::Meteor, PhaseKind::Starfall, PhaseKind::Orbs,
         PhaseKind::Pursuit, PhaseKind::Portals, PhaseKind::Next };
     constexpr uint32_t SweepStepMs = 1500;
@@ -195,6 +199,7 @@ namespace AzzarFaire::Abyss
     constexpr uint32_t OrbPlayerTileChance = 6;
     constexpr uint32_t ChanceOutOfTen = 10;
     constexpr uint32_t PatternCount = 4;
+    constexpr uint32_t FirstGappedPattern = 2;
     constexpr uint32_t FxLifeMs = 12000;
     constexpr float FxDistance = 8.0f;
     constexpr float FxLift = 0.3f;
@@ -211,6 +216,42 @@ namespace AzzarFaire::Abyss
     {
         return { Center.x + (float(row) - float(Rows + 1) / 2.0f) * Pitch,
             Center.y + (float(column) - float(Columns + 1) / 2.0f) * Pitch, Center.z };
+    }
+
+    constexpr uint32_t TileDescentMs(int32_t row)
+    {
+        return FallMs / 2 + FallMs / 2 * uint32_t(std::clamp(row, 1, Rows)) / uint32_t(Rows);
+    }
+
+    inline float LaunchSpeed(Point tile, float x, float y, float z)
+    {
+        return std::hypot(tile.x - x, tile.y - y, tile.z + LandingLift - z) * 1000.0f / float(LaunchMs);
+    }
+
+    constexpr Point OrbOrigin(Point target, bool alongRow)
+    {
+        if (alongRow)
+            target.y = TilePosition(1, target.y < Center.y ? Columns : 1).y;
+        else
+            target.x = TilePosition(target.x < Center.x ? Rows : 1, 1).x;
+        target.z += OrbHeight;
+        return target;
+    }
+
+    constexpr bool OrbContact(Point from, Point to, Point player)
+    {
+        float const dx = to.x - from.x;
+        float const dy = to.y - from.y;
+        float const dz = to.z - from.z;
+        float const lengthSq = dx * dx + dy * dy + dz * dz;
+        float const x = player.x - from.x;
+        float const y = player.y - from.y;
+        float const z = player.z + LandingLift - from.z;
+        float const t = lengthSq > 0 ? std::clamp((x * dx + y * dy + z * dz) / lengthSq, 0.0f, 1.0f) : 0.0f;
+        float const rx = x - t * dx;
+        float const ry = y - t * dy;
+        float const rz = z - t * dz;
+        return rx * rx + ry * ry + rz * rz <= OrbContactRadius * OrbContactRadius;
     }
 
     constexpr bool PatternHasTile(uint32_t pattern, int32_t row, int32_t column)
@@ -247,6 +288,64 @@ namespace AzzarFaire::Abyss
         return z < Center.z - FallDepth;
     }
 
+    enum class SupportAction : uint8_t
+    {
+        None,
+        StartFall,
+        LoseLife
+    };
+
+    struct SupportLoss
+    {
+        bool watching = false;
+        uint32_t resolveAt = 0;
+
+        void Watch()
+        {
+            watching = true;
+        }
+
+        SupportAction Update(uint32_t now, bool supported, bool protectedOrAirborne)
+        {
+            if (!watching)
+                return SupportAction::None;
+
+            if (supported)
+            {
+                *this = {};
+                return SupportAction::None;
+            }
+
+            if (protectedOrAirborne)
+            {
+                resolveAt = 0;
+                return SupportAction::None;
+            }
+
+            if (!resolveAt)
+            {
+                resolveAt = now + FallMs;
+                return SupportAction::StartFall;
+            }
+
+            if (now < resolveAt)
+                return SupportAction::None;
+
+            *this = {};
+            return SupportAction::LoseLife;
+        }
+    };
+
+    constexpr bool UsePathForRecovery(bool pursuing, bool portalsOpen)
+    {
+        return pursuing && !portalsOpen;
+    }
+
+    constexpr bool ImpactHits(Point tile, Point player, bool airborne, bool recovering)
+    {
+        return !airborne && !recovering && OnTile(tile, player.x, player.y, player.z);
+    }
+
     constexpr HitResult Hit(TileState state, bool occupied)
     {
         if (state == TileState::Down)
@@ -259,12 +358,19 @@ namespace AzzarFaire::Abyss
         return Stars + StarsPerCycle * (std::max<uint32_t>(cycle, 1) - 1);
     }
 
+    constexpr uint32_t OrbWaveSize(uint32_t occupiedTiles, uint32_t cycle, uint32_t active)
+    {
+        if (active >= MaxActiveOrbs)
+            return 0;
+        return std::min(MaxActiveOrbs - active, std::clamp(occupiedTiles, MinOrbWave, StarCount(cycle)));
+    }
+
     constexpr uint32_t StarDelayMs(uint32_t index)
     {
         return StarFirstMs + index * StarGapMs;
     }
 
-    constexpr uint32_t PhaseOffsetSeconds(PhaseKind kind)
+    constexpr uint32_t PhaseOffsetSeconds(PhaseKind kind, uint32_t cycle = 1)
     {
         switch (kind)
         {
@@ -275,7 +381,9 @@ namespace AzzarFaire::Abyss
             case PhaseKind::Orbs:
                 return 22;
             case PhaseKind::Pursuit:
-                return 58;
+                if (cycle == 1)
+                    return 56;
+                return cycle == 2 ? 53 : 46;
             case PhaseKind::Portals:
                 return 130;
             default:
@@ -283,9 +391,14 @@ namespace AzzarFaire::Abyss
         }
     }
 
+    constexpr uint32_t PortalWindowMs()
+    {
+        return (CycleSeconds - PhaseOffsetSeconds(PhaseKind::Portals)) * 1000;
+    }
+
     constexpr uint32_t PortalMarkLifeMs()
     {
-        return (CycleSeconds - PhaseOffsetSeconds(PhaseKind::Portals)) * 1000 + PortalExtraLifeMs;
+        return PortalWindowMs() + PortalExtraLifeMs;
     }
 
     constexpr uint32_t NextOrbDelayMs(uint32_t msLeft)
@@ -380,7 +493,7 @@ namespace AzzarFaire::Abyss
     {
         if (!standing.present)
             return {};
-        if (standing.out && standing.playedMs < CycleSeconds * 1000)
+        if (standing.out && standing.playedMs < LossEligibilitySeconds * 1000)
             return {};
         if (standing.out)
             return { TicketsOut, false, false, true };

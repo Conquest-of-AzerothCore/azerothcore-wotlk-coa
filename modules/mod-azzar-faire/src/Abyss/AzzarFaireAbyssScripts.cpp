@@ -1,4 +1,5 @@
 #include "AzzarFaireAbyssSession.h"
+#include "AllSpellScript.h"
 #include "Chat.h"
 #include "Creature.h"
 #include "CreatureScript.h"
@@ -6,6 +7,8 @@
 #include "PlayerScript.h"
 #include "ScriptedGossip.h"
 #include "ScriptMgr.h"
+#include "Spell.h"
+#include "SpellInfo.h"
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
 #include "WorldSession.h"
@@ -86,6 +89,25 @@ public:
     }
 };
 
+class AzzarFaireAbyssMounts final : public AllSpellScript
+{
+public:
+    AzzarFaireAbyssMounts() : AllSpellScript("AzzarFaireAbyssMounts", { ALLSPELLHOOK_ON_SPELL_CHECK_CAST }) { }
+
+    void OnSpellCheckCast(Spell* spell, bool /*strict*/, SpellCastResult& result) override
+    {
+        Player* player = spell->GetCaster() ? spell->GetCaster()->ToPlayer() : nullptr;
+        if (result != SPELL_CAST_OK || !player || !player->IsInWorld() ||
+            player->GetMapId() != AzzarFaire::AbyssMapId ||
+            !spell->GetSpellInfo()->HasAura(SPELL_AURA_MOUNTED))
+            return;
+
+        Session* session = FindSession(player->GetMap());
+        if (session && session->IsMember(player->GetGUID()))
+            result = SPELL_FAILED_NO_MOUNTS_ALLOWED;
+    }
+};
+
 class spell_azzar_abyss_ability : public SpellScript
 {
     PrepareSpellScript(spell_azzar_abyss_ability);
@@ -113,5 +135,6 @@ void AddSC_azzar_faire_abyss()
     });
     new npc_azzar_mizzle();
     new AzzarFaireAbyssPlayer();
+    new AzzarFaireAbyssMounts();
     RegisterSpellScript(spell_azzar_abyss_ability);
 }

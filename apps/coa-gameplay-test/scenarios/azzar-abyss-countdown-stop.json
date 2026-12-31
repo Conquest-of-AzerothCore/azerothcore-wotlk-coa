@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "name": "A.B.Y.S.S. releases a landed diver if the countdown is cancelled",
+  "contract": [
+    "Skip the private wait and stop the session after landing while the countdown still holds the player.",
+    "Returning to the Faire must remove both the countdown root and the pre-game silence."
+  ],
+  "timeout_ms": 65000,
+  "location": { "map": 909, "x": -1718.23, "y": -12136, "z": 62.91, "o": 0 },
+  "players": [
+    { "id": "diver", "race": 1, "class": 1, "level": 80, "security": 3 }
+  ],
+  "steps": [
+    { "action": "command", "label": "Enter alone", "actor": "diver", "command": ".azzar abyss session start" },
+    { "action": "assert", "label": "Arrive", "actor": "diver", "metric": "map_id", "equals": 968,
+      "within_ms": 15000 },
+    { "action": "assert", "label": "The lobby opens", "actor": "diver", "metric": "system_message_contains",
+      "text": "Game will start in 20 seconds with the current players.", "equals": 1, "within_ms": 10000 },
+    { "action": "command", "label": "Launch", "actor": "diver", "command": ".azzar abyss round skip" },
+    { "action": "assert", "label": "Airborne", "actor": "diver", "metric": "position_z",
+      "min": 120, "within_ms": 4000 },
+    { "action": "assert", "label": "Held after landing", "actor": "diver", "metric": "rooted",
+      "equals": 1, "within_ms": 8000 },
+    { "action": "assert", "label": "Countdown active", "actor": "diver", "metric": "aura",
+      "spell": 255876, "equals": 1 },
+    { "action": "command", "label": "Cancel before play", "actor": "diver", "command": ".azzar abyss session stop" },
+    { "action": "assert", "label": "Back at the Faire", "actor": "diver", "metric": "map_id",
+      "equals": 909, "within_ms": 20000 },
+    { "action": "assert", "label": "Free to move", "actor": "diver", "metric": "rooted", "equals": 0 },
+    { "action": "assert", "label": "Silence removed", "actor": "diver", "metric": "aura",
+      "spell": 255876, "equals": 0 }
+  ]
+}
