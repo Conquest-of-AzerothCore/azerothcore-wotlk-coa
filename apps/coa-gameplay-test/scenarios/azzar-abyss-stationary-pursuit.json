@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "name": "A.B.Y.S.S. resolves a stationary player losing the first row and recovers on the chase path",
+  "contract": [
+    "Row one, column six exists in every A.B.Y.S.S. pattern. Place the diver there at normal landing height.",
+    "Force pursuit without sending more movement or teleporting below the fall threshold. The first row drops",
+    "after four seconds. The diver must lose exactly one of three lives and recover beyond the last row.",
+    "A short finish must count the survivor but withhold Untouched 90282. The initial teleport only positions",
+    "the diver. This test covers the server fallback. A live client still needs to verify the fall animation."
+  ],
+  "timeout_ms": 95000,
+  "location": {
+    "map": 909,
+    "x": -1718.23,
+    "y": -12136,
+    "z": 62.91,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "diver",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "label": "Start A.B.Y.S.S. alone",
+      "actor": "diver",
+      "command": ".azzar abyss session start"
+    },
+    {
+      "action": "assert",
+      "label": "Arrived on map 968",
+      "actor": "diver",
+      "metric": "map_id",
+      "equals": 968,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "The lobby opens",
+      "actor": "diver",
+      "metric": "system_message_contains",
+      "text": "Game will start in 20 seconds with the current players.",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "command",
+      "label": "Skip the lobby wait",
+      "actor": "diver",
+      "command": ".azzar abyss round skip"
+    },
+    {
+      "action": "assert",
+      "label": "Silenced during the countdown",
+      "actor": "diver",
+      "metric": "aura",
+      "spell": 255876,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The match starts",
+      "actor": "diver",
+      "metric": "aura",
+      "spell": 255876,
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "label": "Stand over the centre of the first row",
+      "actor": "diver",
+      "map": 968,
+      "x": 730.9,
+      "y": 800,
+      "z": 102.2,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "Stand above the floor before pursuit",
+      "actor": "diver",
+      "metric": "position_z",
+      "min": 101,
+      "max": 103,
+      "within_ms": 2000
+    },
+    {
+      "action": "command",
+      "label": "Start the sweep",
+      "actor": "diver",
+      "command": ".azzar abyss spawn pursuit"
+    },
+    {
+      "action": "assert",
+      "label": "The missing tile costs a life without any movement input",
+      "actor": "diver",
+      "metric": "system_message_contains",
+      "text": "You fell into the abyss. Lives left: 2.",
+      "equals": 1,
+      "within_ms": 9000
+    },
+    {
+      "action": "assert",
+      "label": "The player has recovered on the path",
+      "actor": "diver",
+      "metric": "position_x",
+      "min": 837,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Allow the recovery protection to expire",
+      "ms": 3000
+    },
+    {
+      "action": "command",
+      "label": "Read the fall count after recovery",
+      "actor": "diver",
+      "command": ".azzar abyss session info"
+    },
+    {
+      "action": "assert",
+      "label": "No second loss on recovery",
+      "actor": "diver",
+      "metric": "system_message_contains",
+      "text": "lives 2, falls 1",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "command",
+      "label": "End normally before the path catches the diver",
+      "actor": "diver",
+      "command": ".azzar abyss round time 1"
+    },
+    {
+      "action": "assert",
+      "label": "Completing with a fall is still a win",
+      "actor": "diver",
+      "metric": "has_achievement",
+      "achievement": 90248,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The fall prevents Untouched",
+      "actor": "diver",
+      "metric": "has_achievement",
+      "achievement": 90282,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Back at the Faire",
+      "actor": "diver",
+      "metric": "map_id",
+      "equals": 909,
+      "within_ms": 20000
+    }
+  ]
+}

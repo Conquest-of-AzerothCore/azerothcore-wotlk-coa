@@ -79,6 +79,7 @@ namespace AzzarFaire::Abyss
         PortalEntry };
 
     constexpr uint32_t SpellVortex = 255586;
+    constexpr uint32_t SpellArcanePush = 255587;
     constexpr uint32_t SpellPreGame = 255876;
     constexpr uint32_t SpellSprint = 257449;
     constexpr uint32_t SpellCrack = 255878;
@@ -145,7 +146,6 @@ namespace AzzarFaire::Abyss
     constexpr uint32_t StarFirstMs = 3000;
     constexpr uint32_t StarGapMs = 350;
     constexpr uint32_t StrikeShotLeadMs = 700;
-    constexpr uint32_t OrbsMs = 28000;
     constexpr uint32_t OrbFirstMs = 800;
     constexpr uint32_t OrbEveryMs = 3000;
     constexpr uint32_t OrbEveryMinMs = 1600;
@@ -158,6 +158,7 @@ namespace AzzarFaire::Abyss
     constexpr float OrbScale = 1.5f;
     constexpr float OrbSpeedRate = 3.0f;
     constexpr uint32_t CycleSeconds = 150;
+    constexpr uint32_t LossEligibilitySeconds = 150;
     constexpr std::array<PhaseKind, 6> Phases = { PhaseKind::Meteor, PhaseKind::Starfall, PhaseKind::Orbs,
         PhaseKind::Pursuit, PhaseKind::Portals, PhaseKind::Next };
     constexpr uint32_t SweepStepMs = 1500;
@@ -247,6 +248,64 @@ namespace AzzarFaire::Abyss
         return z < Center.z - FallDepth;
     }
 
+    enum class SupportAction : uint8_t
+    {
+        None,
+        StartFall,
+        LoseLife
+    };
+
+    struct SupportLoss
+    {
+        bool watching = false;
+        uint32_t resolveAt = 0;
+
+        void Watch()
+        {
+            watching = true;
+        }
+
+        SupportAction Update(uint32_t now, bool supported, bool protectedOrAirborne)
+        {
+            if (!watching)
+                return SupportAction::None;
+
+            if (supported)
+            {
+                *this = {};
+                return SupportAction::None;
+            }
+
+            if (protectedOrAirborne)
+            {
+                resolveAt = 0;
+                return SupportAction::None;
+            }
+
+            if (!resolveAt)
+            {
+                resolveAt = now + FallMs;
+                return SupportAction::StartFall;
+            }
+
+            if (now < resolveAt)
+                return SupportAction::None;
+
+            *this = {};
+            return SupportAction::LoseLife;
+        }
+    };
+
+    constexpr bool UsePathForRecovery(bool pursuing, bool portalsOpen)
+    {
+        return pursuing && !portalsOpen;
+    }
+
+    constexpr bool ImpactHits(Point tile, Point player, bool airborne, bool recovering)
+    {
+        return !airborne && !recovering && OnTile(tile, player.x, player.y, player.z);
+    }
+
     constexpr HitResult Hit(TileState state, bool occupied)
     {
         if (state == TileState::Down)
@@ -259,12 +318,17 @@ namespace AzzarFaire::Abyss
         return Stars + StarsPerCycle * (std::max<uint32_t>(cycle, 1) - 1);
     }
 
+    constexpr uint32_t OrbWaveSize(uint32_t occupiedTiles, uint32_t cycle)
+    {
+        return std::clamp<uint32_t>(occupiedTiles, 1, StarCount(cycle));
+    }
+
     constexpr uint32_t StarDelayMs(uint32_t index)
     {
         return StarFirstMs + index * StarGapMs;
     }
 
-    constexpr uint32_t PhaseOffsetSeconds(PhaseKind kind)
+    constexpr uint32_t PhaseOffsetSeconds(PhaseKind kind, uint32_t cycle = 1)
     {
         switch (kind)
         {
@@ -275,7 +339,9 @@ namespace AzzarFaire::Abyss
             case PhaseKind::Orbs:
                 return 22;
             case PhaseKind::Pursuit:
-                return 58;
+                if (cycle == 1)
+                    return 56;
+                return cycle == 2 ? 53 : 46;
             case PhaseKind::Portals:
                 return 130;
             default:
@@ -283,9 +349,14 @@ namespace AzzarFaire::Abyss
         }
     }
 
+    constexpr uint32_t PortalWindowMs()
+    {
+        return (CycleSeconds - PhaseOffsetSeconds(PhaseKind::Portals)) * 1000;
+    }
+
     constexpr uint32_t PortalMarkLifeMs()
     {
-        return (CycleSeconds - PhaseOffsetSeconds(PhaseKind::Portals)) * 1000 + PortalExtraLifeMs;
+        return PortalWindowMs() + PortalExtraLifeMs;
     }
 
     constexpr uint32_t NextOrbDelayMs(uint32_t msLeft)
@@ -380,7 +451,7 @@ namespace AzzarFaire::Abyss
     {
         if (!standing.present)
             return {};
-        if (standing.out && standing.playedMs < CycleSeconds * 1000)
+        if (standing.out && standing.playedMs < LossEligibilitySeconds * 1000)
             return {};
         if (standing.out)
             return { TicketsOut, false, false, true };

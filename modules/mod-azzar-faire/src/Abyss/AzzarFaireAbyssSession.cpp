@@ -8,10 +8,14 @@
 #include "Log.h"
 #include "Map.h"
 #include "MotionMaster.h"
+#include "MoveSpline.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
 #include "Random.h"
 #include "ScriptedGossip.h"
+#include "ScriptMgr.h"
+#include "SpellInfo.h"
+#include "SpellMgr.h"
 #include "TemporarySummon.h"
 #include "Util.h"
 #include "WorldSession.h"
@@ -208,6 +212,12 @@ namespace AzzarFaire::Abyss
                 player->CompletedAchievement(entry);
         }
 
+        bool Airborne(Player const* player)
+        {
+            return player->Unit::IsFalling() || player->IsFlying() || player->IsInFlight() ||
+                !player->movespline->Finalized();
+        }
+
         void NearTeleport(Player* player, Point at, float lift, float orientation)
         {
             player->NearTeleportTo(at.x, at.y, at.z + lift, orientation);
@@ -332,14 +342,23 @@ namespace AzzarFaire::Abyss
     {
         Creature* creature = Summon(_style.tile, tile.at, LifeMs);
         if (!creature)
+        {
+            tile.respawnAt = _now + TileBackMs;
             return false;
+        }
 
+        GameObject* collision = creature->SummonGameObject(_style.collision, tile.at.x, tile.at.y, tile.at.z, 0.0f,
+            0.0f, 0.0f, 0.0f, 0.0f, CollisionSeconds);
+        if (!collision)
+        {
+            creature->DespawnOrUnsummon();
+            tile.respawnAt = _now + TileBackMs;
+            return false;
+        }
         tile.creature = creature->GetGUID();
         tile.state = TileState::Up;
         tile.respawnAt = 0;
-        GameObject* collision = creature->SummonGameObject(_style.collision, tile.at.x, tile.at.y, tile.at.z, 0.0f,
-            0.0f, 0.0f, 0.0f, 0.0f, CollisionSeconds);
-        tile.collision = collision ? collision->GetGUID() : ObjectGuid::Empty;
+        tile.collision = collision->GetGUID();
         return true;
     }
 
@@ -369,11 +388,20 @@ namespace AzzarFaire::Abyss
         if (tile.state == TileState::Down)
             return;
 
+        ForEachActive([&tile](Member& member, Player* player)
+        {
+            if (OnTile(tile.at, player->GetPositionX(), player->GetPositionY(), player->GetPositionZ()))
+                member.support.Watch();
+        });
+
         tile.state = TileState::Down;
         tile.respawnAt = comesBack ? _now + TileBackMs : 0;
         Unmark(tile);
         if (GameObject* collision = tile.collision ? _map->GetGameObject(tile.collision) : nullptr)
+        {
+            collision->EnableCollision(false);
             collision->Delete();
+        }
         tile.collision.Clear();
         if (Creature* creature = GetCreature(tile.creature))
         {
@@ -417,22 +445,42 @@ namespace AzzarFaire::Abyss
         tile.state = TileState::Down;
     }
 
-    bool Session::Occupied(Tile const& tile) const
+    bool Session::PushOccupants(Tile const& tile)
     {
-        return std::ranges::any_of(_members, [this, &tile](Member const& member)
+        bool occupied = false;
+        SpellInfo const* push = sSpellMgr->GetSpellInfo(SpellArcanePush);
+        ForEachActive([this, &tile, &occupied, push](Member& member, Player* player)
         {
-            Player* player = member.out ? nullptr : GetPlayer(member);
-            return player && OnTile(tile.at, player->GetPositionX(), player->GetPositionY(), player->GetPositionZ());
+            Point const at = { player->GetPositionX(), player->GetPositionY(), player->GetPositionZ() };
+            bool const recovering = member.awaitingLanding || player->IsBeingTeleported() || _now <= member.safeUntil;
+            if (!ImpactHits(tile.at, at, Airborne(player), recovering))
+                return;
+
+            occupied = true;
+            if (_now < member.pushUntil || player->IsImmuneToForcedMovement() || player->HasUnitState(UNIT_STATE_ROOT))
+                return;
+
+            float speedXY = 20.0f;
+            float speedZ = 10.0f;
+            if (push && push->Effects[0].Effect == SPELL_EFFECT_KNOCK_BACK)
+            {
+                speedXY = float(push->Effects[0].MiscValue) * 0.1f;
+                speedZ = float(push->Effects[0].CalcValue()) * 0.1f;
+            }
+            player->KnockbackFrom(tile.at.x, tile.at.y, speedXY, speedZ);
+            sScriptMgr->AnticheatSetUnderACKmount(player);
+            member.pushUntil = _now + (push && push->RecoveryTime ? push->RecoveryTime : TickMs);
         });
+        return occupied;
     }
 
     void Session::HitTile(std::size_t index)
     {
         Tile& tile = _tiles[index];
-        HitResult const result = Hit(tile.state, Occupied(tile));
-        if (result == HitResult::Ignored)
+        if (tile.state == TileState::Down)
             return;
 
+        HitResult const result = Hit(tile.state, PushOccupants(tile));
         Unmark(tile);
         if (result == HitResult::Drops)
             DropTile(tile, tile.path == 0);
@@ -540,24 +588,22 @@ namespace AzzarFaire::Abyss
         return tile ? tile : RandomTile(false);
     }
 
-    void Session::MoveSerpent(Point to)
+    void Session::MoveSerpent(Point to, uint32 travelMs)
     {
         if (Creature* serpent = GetCreature(_serpent))
-            serpent->GetMotionMaster()->MovePoint(0, to.x, to.y, to.z);
+        {
+            float const distance = serpent->GetDistance(to.x, to.y, to.z);
+            float const speed = std::max(SerpentSpeed, distance * 1000.0f / float(travelMs));
+            serpent->GetMotionMaster()->MovePoint(0, to.x, to.y, to.z, FORCED_MOVEMENT_NONE, speed, 0.0f, false);
+        }
     }
 
     void Session::TickSerpent()
     {
-        if (_now < _nextSerpent)
+        if (_pursuit || _now < _nextSerpent)
             return;
 
         _nextSerpent = _now + SerpentStepMs;
-        if (_pursuit && _pursuit->chaseAt && _now >= _pursuit->chaseAt && _pursuit->dropped < _pursuit->tiles.size())
-        {
-            Point const at = _pursuit->tiles[_pursuit->dropped].at;
-            MoveSerpent({ at.x, at.y, at.z + SerpentChaseHeight });
-            return;
-        }
 
         _serpentAngle += SerpentOrbitStep();
         MoveSerpent({ Center.x + std::cos(_serpentAngle) * SerpentRadius,
@@ -566,8 +612,11 @@ namespace AzzarFaire::Abyss
 
     void Session::StrikeLater(std::size_t tile, uint32 delayMs)
     {
+        if (_tiles[tile].mark)
+            return;
         Mark(_tiles[tile], delayMs);
-        _strikes.push_back({ tile, _now + delayMs, false });
+        if (_tiles[tile].mark)
+            _strikes.push_back({ tile, _now + delayMs, false });
     }
 
     void Session::MeteorCross()
@@ -599,7 +648,7 @@ namespace AzzarFaire::Abyss
     void Session::StartOrbs()
     {
         Tell("Celestial orbs are charging. Keep moving!", true);
-        _orbsUntil = _now + OrbsMs;
+        _spawningOrbs = true;
         _nextOrb = _now + OrbFirstMs;
     }
 
@@ -624,51 +673,92 @@ namespace AzzarFaire::Abyss
             HitTile(tile);
     }
 
+    void Session::SpawnOrbWave()
+    {
+        std::set<std::size_t> occupied;
+        ForEachActive([this, &occupied](Member&, Player* player)
+        {
+            if (std::optional<TileRef> const under = TileUnder(player); under && !under->path)
+                occupied.insert(under->index);
+        });
+
+        std::vector<std::size_t> targets;
+        std::vector<std::size_t> others;
+        for (std::size_t i = 0; i < _tiles.size(); ++i)
+        {
+            if (_tiles[i].state == TileState::Down || _tiles[i].mark)
+                continue;
+            if (occupied.contains(i))
+                targets.push_back(i);
+            else
+                others.push_back(i);
+        }
+
+        uint32 const count = OrbWaveSize(uint32(occupied.size()), _cycle);
+        for (uint32 i = 0; i < count && (!targets.empty() || !others.empty()); ++i)
+        {
+            bool const aimed = others.empty() || (!targets.empty() && urand(1, ChanceOutOfTen) <= OrbPlayerTileChance);
+            std::vector<std::size_t>& pool = aimed ? targets : others;
+            uint32 const choice = urand(0, uint32(pool.size()) - 1);
+            std::size_t const index = pool[choice];
+            pool[choice] = pool.back();
+            pool.pop_back();
+            Tile& target = _tiles[index];
+            Mark(target, OrbChargeMs);
+            if (!target.mark)
+                continue;
+
+            Point const origin = { target.at.x, target.at.y, target.at.z + OrbHeight };
+            Creature* creature = Summon(OrbEntry, origin, OrbChargeMs + OrbExtraLifeMs);
+            if (!creature)
+            {
+                Unmark(target);
+                continue;
+            }
+
+            creature->SetObjectScale(OrbScale);
+            creature->AddAura(SpellOrb, creature);
+            creature->SetSpeed(MOVE_FLIGHT, OrbSpeedRate, true);
+            creature->SetSpeed(MOVE_RUN, OrbSpeedRate, true);
+            _orbs.push_back({ index, creature->GetGUID(), target.mark, _now + OrbChargeMs, false });
+        }
+    }
+
     void Session::TickOrbs()
     {
-        if (_orbsUntil && _now < _orbsUntil && _now >= _nextOrb)
+        if (_spawningOrbs && !_pursuit && _now >= _nextOrb)
         {
             _nextOrb = _now + NextOrbDelayMs(_endAt > _now ? _endAt - _now : 0);
-            std::optional<std::size_t> const tile = PickTile(OrbPlayerTileChance, ChanceOutOfTen);
-            if (tile && !_tiles[*tile].mark)
-            {
-                Tile& target = _tiles[*tile];
-                Mark(target, OrbChargeMs);
-                Orb orb;
-                orb.tile = *tile;
-                orb.at = _now + OrbChargeMs;
-                if (Creature* creature = Summon(OrbEntry, { target.at.x, target.at.y, target.at.z + OrbHeight },
-                    OrbChargeMs + OrbExtraLifeMs))
-                {
-                    creature->SetObjectScale(OrbScale);
-                    creature->AddAura(SpellOrb, creature);
-                    creature->SetSpeed(MOVE_FLIGHT, OrbSpeedRate, true);
-                    creature->SetSpeed(MOVE_RUN, OrbSpeedRate, true);
-                    orb.guid = creature->GetGUID();
-                }
-                _orbs.push_back(orb);
-            }
+            SpawnOrbWave();
         }
 
         std::vector<std::size_t> burst;
         for (Orb& orb : _orbs)
         {
             Creature* creature = GetCreature(orb.guid);
-            Point const at = _tiles[orb.tile].at;
+            Tile& target = _tiles[orb.tile];
+            Creature* mark = GetCreature(orb.marker);
+            if (!creature || !mark || target.mark != orb.marker || target.state == TileState::Down)
+            {
+                if (creature)
+                    creature->DespawnOrUnsummon();
+                if (target.mark == orb.marker)
+                    Unmark(target);
+                orb.at = _now;
+                continue;
+            }
+
+            Point const at = target.at;
             if (!orb.dived && _now + OrbDiveLeadMs >= orb.at)
             {
                 orb.dived = true;
-                if (creature)
-                    creature->GetMotionMaster()->MovePoint(0, at.x, at.y, at.z + OrbDiveHeight);
+                creature->GetMotionMaster()->MovePoint(0, at.x, at.y, at.z + OrbDiveHeight);
             }
             if (_now < orb.at)
                 continue;
 
-            Creature* mark = GetCreature(_tiles[orb.tile].mark);
-            if (creature && mark)
-                creature->CastSpell(mark, SpellStar, true);
-            if (creature)
-                creature->DespawnOrUnsummon(Milliseconds(OrbBurstDespawnMs));
+            creature->CastSpell(mark, SpellStar, true);
+            creature->DespawnOrUnsummon(Milliseconds(OrbBurstDespawnMs));
             burst.push_back(orb.tile);
         }
         std::erase_if(_orbs, [this](Orb const& orb) { return _now >= orb.at; });
@@ -694,16 +784,21 @@ namespace AzzarFaire::Abyss
         for (Strike const& strike : _strikes)
             Unmark(_tiles[strike.tile]);
         _strikes.clear();
-        _orbsUntil = 0;
+        _spawningOrbs = false;
 
         Pursuit pursuit;
         pursuit.startedAt = _now;
         pursuit.head = PathStart();
+        Point const first = TilePosition(1, (Columns + 1) / 2);
+        MoveSerpent({ first.x, first.y, first.z + SerpentChaseHeight }, SweepFirstMs);
         pursuit.nextSweep = _now + SweepFirstMs;
         _pursuit = std::move(pursuit);
         for (Tile& tile : _tiles)
             if (tile.row == Rows)
+            {
+                Unmark(tile);
                 HealTile(tile);
+            }
         for (uint32 count = 0; count < PathAhead; ++count)
             AddPathTile();
     }
@@ -731,6 +826,8 @@ namespace AzzarFaire::Abyss
 
         Tell("Exit portals are open! Take a portal before the path collapses!", true);
         _pursuit->portalsOpen = true;
+        _serpentAngle = 0.0f;
+        MoveSerpent({ Center.x + SerpentRadius, Center.y, Center.z + SerpentHeight }, PortalWindowMs());
         std::size_t const length = _pursuit->tiles.size();
         std::size_t const last = length > 1 ? length - 1 : 1;
         for (std::size_t index = length; index >= last && index > 0; --index)
@@ -778,8 +875,13 @@ namespace AzzarFaire::Abyss
         Pursuit& pursuit = *_pursuit;
         if (pursuit.sweepRow <= Rows && _now >= pursuit.nextSweep)
         {
-            pursuit.nextSweep = _now + SweepStepMs;
+            pursuit.nextSweep += SweepStepMs;
             ++pursuit.sweepRow;
+            if (!pursuit.portalsOpen && pursuit.sweepRow <= Rows)
+            {
+                Point const at = TilePosition(pursuit.sweepRow, (Columns + 1) / 2);
+                MoveSerpent({ at.x, at.y, at.z + SerpentChaseHeight }, SweepStepMs);
+            }
             for (Tile& tile : _tiles)
             {
                 if (tile.row == pursuit.sweepRow)
@@ -800,7 +902,10 @@ namespace AzzarFaire::Abyss
             uint32 const kept = PathTilesKept(pursuit.portalsOpen);
             if (pursuit.dropped + 1 + kept <= pursuit.tiles.size())
             {
-                DropTile(pursuit.tiles[pursuit.dropped], false);
+                Tile& tile = pursuit.tiles[pursuit.dropped];
+                if (!pursuit.portalsOpen)
+                    MoveSerpent({ tile.at.x, tile.at.y, tile.at.z + SerpentChaseHeight }, pursuit.step);
+                DropTile(tile, false);
                 ++pursuit.dropped;
                 pursuit.step = NextChaseStepMs(pursuit.step);
             }
@@ -825,6 +930,9 @@ namespace AzzarFaire::Abyss
                     {
                         NearTeleport(player, _tiles[*tile].at, LandingLift, player->GetOrientation());
                         member.safeUntil = _now + ReturnSafeMs;
+                        member.support = {};
+                        member.awaitingLanding = false;
+                        break;
                     }
                 }
             });
@@ -837,8 +945,11 @@ namespace AzzarFaire::Abyss
         }
     }
 
-    void Session::RunPhase(PhaseKind kind)
+    void Session::RunPhase(PhaseKind kind, uint32 scheduledAt)
     {
+        if (_pursuit && (kind == PhaseKind::Meteor || kind == PhaseKind::Starfall || kind == PhaseKind::Orbs))
+            return;
+
         switch (kind)
         {
             case PhaseKind::Meteor:
@@ -859,8 +970,9 @@ namespace AzzarFaire::Abyss
                 break;
             case PhaseKind::Next:
                 EndPursuit();
+                _spawningOrbs = false;
                 ++_cycle;
-                _cycleAt = _now;
+                _cycleAt = scheduledAt;
                 _phase = 0;
                 Announce(EntityName);
                 break;
@@ -874,12 +986,16 @@ namespace AzzarFaire::Abyss
 
     std::optional<Session::TileRef> Session::SafeSpot() const
     {
-        if (_pursuit && !_pursuit->rebuilt)
+        if (UsePathForRecovery(_pursuit.has_value(), _pursuit && _pursuit->portalsOpen))
         {
             uint32 const length = uint32(_pursuit->tiles.size());
             for (uint32 index = SafePathStart(length, _pursuit->dropped); index <= length; ++index)
                 if (index > 0 && _pursuit->tiles[index - 1].state != TileState::Down)
                     return TileRef{ true, index - 1 };
+            for (uint32 index = length; index > _pursuit->dropped; --index)
+                if (_pursuit->tiles[index - 1].state != TileState::Down)
+                    return TileRef{ true, index - 1 };
+            return std::nullopt;
         }
         if (std::optional<std::size_t> const tile = RandomTile(true))
             return TileRef{ false, *tile };
@@ -901,6 +1017,7 @@ namespace AzzarFaire::Abyss
 
     void Session::Fell(Player* player, Member& member)
     {
+        member.support = {};
         member.lives = member.lives ? member.lives - 1 : 0;
         ++member.falls;
         player->CastSpell(player, SpellHeart, true);
@@ -910,17 +1027,50 @@ namespace AzzarFaire::Abyss
             return;
         }
 
-        if (std::optional<TileRef> const spot = SafeSpot())
-            Land(player, *spot, player->GetOrientation());
-        else
-        {
-            Spot const lobby = LobbySpot(member.slot);
-            player->NearTeleportTo(lobby.x, lobby.y, lobby.z, lobby.o);
-        }
-        member.safeUntil = _now + ReturnSafeMs;
+        member.awaitingLanding = true;
+        Recover(player, member);
         std::string const lives = std::to_string(member.lives);
         ChatHandler(player->GetSession()).SendSysMessage(Tag + "You fell into the abyss. Lives left: " + lives + ".");
         player->GetSession()->SendAreaTriggerMessage("Lives left: " + lives);
+    }
+
+    void Session::Recover(Player* player, Member& member)
+    {
+        if (std::optional<TileRef> const spot = SafeSpot())
+        {
+            member.awaitingLanding = false;
+            member.support = {};
+            member.safeUntil = _now + ReturnSafeMs;
+            Land(player, *spot, player->GetOrientation());
+        }
+    }
+
+    void Session::CheckFall(Player* player, Member& member)
+    {
+        if (member.awaitingLanding)
+        {
+            Recover(player, member);
+            return;
+        }
+
+        if (player->IsBeingTeleported() || _now <= member.safeUntil)
+            return;
+
+        if (BelowAbyss(player->GetPositionZ()))
+        {
+            Fell(player, member);
+            return;
+        }
+
+        if (!member.support.watching)
+            return;
+
+        bool const airborne = _now < member.pushUntil || Airborne(player);
+        SupportAction const action = member.support.Update(_now, TileUnder(player).has_value(), airborne);
+        if (action == SupportAction::StartFall)
+            player->GetMotionMaster()->MoveFall();
+        else if (action == SupportAction::LoseLife)
+            Fell(player, member);
     }
 
     void Session::HideHud(Player* player) const
@@ -1167,15 +1317,23 @@ namespace AzzarFaire::Abyss
     {
         ForEachActive([this](Member& member, Player* player)
         {
-            if (BelowAbyss(player->GetPositionZ()) && _now > member.safeUntil)
-                Fell(player, member);
+            CheckFall(player, member);
         });
 
-        while (_phase < Phases.size() && _now >= _cycleAt + PhaseOffsetSeconds(Phases[_phase]) * 1000)
+        if (MatchOver(_now, _endAt, Remaining()))
+        {
+            Finish();
+            return;
+        }
+
+        while (_phase < Phases.size())
         {
             PhaseKind const kind = Phases[_phase];
+            uint32 const scheduledAt = _cycleAt + PhaseOffsetSeconds(kind, _cycle) * 1000;
+            if (_now < scheduledAt)
+                break;
             ++_phase;
-            RunPhase(kind);
+            RunPhase(kind, scheduledAt);
         }
 
         TickStrikes();
@@ -1187,8 +1345,6 @@ namespace AzzarFaire::Abyss
                 if (tile.state == TileState::Down && tile.respawnAt && _now >= tile.respawnAt)
                     SpawnTile(tile);
         ShowHud();
-        if (MatchOver(_now, _endAt, Remaining()))
-            Finish();
     }
 
     void Session::Finish()
@@ -1220,6 +1376,7 @@ namespace AzzarFaire::Abyss
             if (!player)
                 continue;
 
+            HideHud(player);
             ClearAuras(player);
             Reward const reward = RewardAtFinish({ true, member.out, member.falls, member.playedMs });
             if (reward.tickets)
@@ -1354,7 +1511,9 @@ namespace AzzarFaire::Abyss
         if (_state != State::Playing)
             return false;
 
-        RunPhase(kind);
+        if (_pursuit && kind != PhaseKind::Next && kind != PhaseKind::Portals)
+            return false;
+        RunPhase(kind, _now);
         return true;
     }
 
@@ -1379,6 +1538,7 @@ namespace AzzarFaire::Abyss
         if (_state == State::Playing)
         {
             text += ", next phase " + std::string(_phase < Phases.size() ? PhaseNames[uint8(Phases[_phase])] : "none");
+            text += ", orbs " + std::to_string(_orbs.size());
             text += ", time left " + std::to_string(SecondsLeft(_endAt > _now ? _endAt - _now : 0)) + " s";
         }
         text += ", style " + std::to_string(_style.tile) + ", pattern " + std::to_string(_pattern) + ", tiles " +

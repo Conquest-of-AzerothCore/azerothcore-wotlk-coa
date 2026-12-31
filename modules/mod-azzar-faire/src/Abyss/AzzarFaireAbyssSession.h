@@ -50,6 +50,9 @@ namespace AzzarFaire::Abyss
             uint32 lives = Lives;
             uint32 falls = 0;
             uint32 safeUntil = 0;
+            uint32 pushUntil = 0;
+            SupportLoss support;
+            bool awaitingLanding = false;
             bool present = false;
             bool out = false;
             uint32 playedMs = 0;
@@ -86,6 +89,7 @@ namespace AzzarFaire::Abyss
         {
             std::size_t tile = 0;
             ObjectGuid guid;
+            ObjectGuid marker;
             uint32 at = 0;
             bool dived = false;
         };
@@ -134,7 +138,7 @@ namespace AzzarFaire::Abyss
         void Unmark(Tile& tile);
         void Mark(Tile& tile, uint32 lifeMs);
         void RemoveTile(Tile& tile);
-        bool Occupied(Tile const& tile) const;
+        bool PushOccupants(Tile const& tile);
         void HitTile(std::size_t index);
         void BuildField();
         void RebuildField();
@@ -144,12 +148,13 @@ namespace AzzarFaire::Abyss
         std::optional<std::size_t> PlayerTile();
         std::optional<std::size_t> PickTile(uint32 playerChance, uint32 outOf);
 
-        void MoveSerpent(Point to);
+        void MoveSerpent(Point to, uint32 travelMs = SerpentStepMs);
         void TickSerpent();
         void StrikeLater(std::size_t tile, uint32 delayMs);
         void MeteorCross();
         void Starfall();
         void StartOrbs();
+        void SpawnOrbWave();
         void TickStrikes();
         void TickOrbs();
         void AddPathTile();
@@ -158,12 +163,14 @@ namespace AzzarFaire::Abyss
         void OpenPortals();
         void EndPursuit();
         void TickPursuit();
-        void RunPhase(PhaseKind kind);
+        void RunPhase(PhaseKind kind, uint32 scheduledAt);
 
         void Land(Player* player, TileRef ref, float orientation);
         std::optional<TileRef> SafeSpot() const;
         void PutOut(Player* player, Member& member);
         void Fell(Player* player, Member& member);
+        void Recover(Player* player, Member& member);
+        void CheckFall(Player* player, Member& member);
         void SendHome(Player* player, WorldLocation const& home) const;
         void RemoveMember(ObjectGuid player);
         void Leave(Player* player);
@@ -207,7 +214,7 @@ namespace AzzarFaire::Abyss
         uint32 _cycle = 1;
         uint32 _cycleAt = 0;
         std::size_t _phase = 0;
-        uint32 _orbsUntil = 0;
+        bool _spawningOrbs = false;
         uint32 _nextOrb = 0;
         uint32 _nextSerpent = 0;
         float _serpentAngle = 0.0f;

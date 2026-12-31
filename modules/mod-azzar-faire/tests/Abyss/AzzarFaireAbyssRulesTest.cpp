@@ -68,6 +68,17 @@ TEST(AzzarFaireAbyss, FallingBelowTheTilesCountsAsAFall)
     EXPECT_FALSE(BelowAbyss(79.0f));
 }
 
+TEST(AzzarFaireAbyss, ImpactsCheckWhoIsStandingOnTheTileAtResolution)
+{
+    Point const target = TilePosition(4, 6);
+    Point const neighbour = TilePosition(4, 7);
+    EXPECT_TRUE(ImpactHits(target, target, false, false));
+    EXPECT_FALSE(ImpactHits(target, neighbour, false, false));
+    EXPECT_FALSE(ImpactHits(target, target, true, false));
+    EXPECT_FALSE(ImpactHits(target, target, false, true));
+    EXPECT_FALSE(ImpactHits(target, { target.x, target.y, target.z - FallDepth }, false, false));
+}
+
 TEST(AzzarFaireAbyss, HitsCrackThenDropTiles)
 {
     EXPECT_EQ(Hit(TileState::Down, true), HitResult::Ignored);
@@ -81,10 +92,59 @@ TEST(AzzarFaireAbyss, SerpentCycleTiming)
     EXPECT_EQ(PhaseOffsetSeconds(PhaseKind::Meteor), 10u);
     EXPECT_EQ(PhaseOffsetSeconds(PhaseKind::Starfall), 16u);
     EXPECT_EQ(PhaseOffsetSeconds(PhaseKind::Orbs), 22u);
-    EXPECT_EQ(PhaseOffsetSeconds(PhaseKind::Pursuit), 58u);
+    EXPECT_EQ(PhaseOffsetSeconds(PhaseKind::Pursuit, 1), 56u);
+    EXPECT_EQ(PhaseOffsetSeconds(PhaseKind::Pursuit, 2), 53u);
+    EXPECT_EQ(PhaseOffsetSeconds(PhaseKind::Pursuit, 3), 46u);
     EXPECT_EQ(PhaseOffsetSeconds(PhaseKind::Portals), 130u);
     EXPECT_EQ(PhaseOffsetSeconds(PhaseKind::Next), 150u);
     EXPECT_EQ(PortalMarkLifeMs(), 23000u);
+}
+
+TEST(AzzarFaireAbyss, AllThreePursuitsRemoveRowsBeforeTheEnd)
+{
+    std::array<uint32_t, 3> const expected = { 56, 203, 346 };
+    for (uint32_t cycle = 1; cycle <= expected.size(); ++cycle)
+    {
+        uint32_t const offset = PhaseOffsetSeconds(PhaseKind::Pursuit, cycle);
+        uint32_t const start = (cycle - 1) * CycleSeconds + offset;
+        EXPECT_EQ(start, expected[cycle - 1]);
+        EXPECT_GT(offset, PhaseOffsetSeconds(PhaseKind::Orbs));
+        EXPECT_LT(start * 1000 + SweepFirstMs + SweepStepMs + FallMs, GameSeconds * 1000);
+    }
+}
+
+TEST(AzzarFaireAbyss, OnlyLostSupportStartsTheFallback)
+{
+    SupportLoss loss;
+    EXPECT_EQ(loss.Update(5000, false, false), SupportAction::None);
+    loss.Watch();
+    EXPECT_EQ(loss.Update(6000, false, true), SupportAction::None);
+    EXPECT_EQ(loss.Update(6250, false, false), SupportAction::StartFall);
+    EXPECT_EQ(loss.Update(6500, true, false), SupportAction::None);
+    EXPECT_EQ(loss.Update(9000, false, false), SupportAction::None);
+}
+
+TEST(AzzarFaireAbyss, StationaryFallResolvesOnceAndDoesNotInterruptAJump)
+{
+    SupportLoss loss;
+    loss.Watch();
+    EXPECT_EQ(loss.Update(1000, false, false), SupportAction::StartFall);
+    EXPECT_EQ(loss.Update(1000 + FallMs - 1, false, false), SupportAction::None);
+    EXPECT_EQ(loss.Update(1000 + FallMs, false, false), SupportAction::LoseLife);
+    EXPECT_EQ(loss.Update(1000 + FallMs + TickMs, false, false), SupportAction::None);
+
+    loss.Watch();
+    EXPECT_EQ(loss.Update(8000, false, true), SupportAction::None);
+    EXPECT_EQ(loss.Update(8000 + FallMs, false, true), SupportAction::None);
+    EXPECT_EQ(loss.Update(11000, true, false), SupportAction::None);
+    EXPECT_EQ(loss.Update(15000, false, false), SupportAction::None);
+}
+
+TEST(AzzarFaireAbyss, ChaseRecoveryStaysOnPathUntilPortalsOpen)
+{
+    EXPECT_TRUE(UsePathForRecovery(true, false));
+    EXPECT_FALSE(UsePathForRecovery(true, true));
+    EXPECT_FALSE(UsePathForRecovery(false, false));
 }
 
 TEST(AzzarFaireAbyss, StarfallGrowsEachCycle)
@@ -94,6 +154,15 @@ TEST(AzzarFaireAbyss, StarfallGrowsEachCycle)
     EXPECT_EQ(StarCount(3), 14u);
     EXPECT_EQ(StarDelayMs(1), 3350u);
     EXPECT_EQ(StarDelayMs(8), 5800u);
+}
+
+TEST(AzzarFaireAbyss, OrbWavesScaleWithDistinctPositionsAndStayBounded)
+{
+    EXPECT_EQ(OrbWaveSize(0, 1), 1u);
+    EXPECT_EQ(OrbWaveSize(1, 1), 1u);
+    EXPECT_EQ(OrbWaveSize(5, 1), 5u);
+    EXPECT_EQ(OrbWaveSize(40, 1), 8u);
+    EXPECT_EQ(OrbWaveSize(40, 3), 14u);
 }
 
 TEST(AzzarFaireAbyss, OrbsComeFasterAsTheMatchRunsOut)
@@ -169,7 +238,7 @@ TEST(AzzarFaireAbyss, SurvivorsWinTicketsAndAchievements)
     EXPECT_FALSE(fallen.untouched);
 }
 
-TEST(AzzarFaireAbyss, OutOfLivesAfterAFullCyclePaysFiftyAtTheEnd)
+TEST(AzzarFaireAbyss, OutOfLivesAtTheEligibilityBoundaryPaysFiftyAtTheEnd)
 {
     Reward const out = RewardAtFinish({ true, true, 3, 150000 });
     EXPECT_EQ(out.tickets, 50u);
@@ -178,8 +247,10 @@ TEST(AzzarFaireAbyss, OutOfLivesAfterAFullCyclePaysFiftyAtTheEnd)
     EXPECT_TRUE(out.completed);
 }
 
-TEST(AzzarFaireAbyss, OutOfLivesWithinTheFirstCyclePaysNothing)
+TEST(AzzarFaireAbyss, OutOfLivesBeforeTheEligibilityBoundaryPaysNothing)
 {
+    EXPECT_EQ(RewardAtFinish({ true, true, 3, 88000 }).tickets, 0u);
+    EXPECT_EQ(RewardAtFinish({ true, true, 3, 150001 }).tickets, 50u);
     Reward const early = RewardAtFinish({ true, true, 3, 149999 });
     EXPECT_EQ(early.tickets, 0u);
     EXPECT_FALSE(early.win);
