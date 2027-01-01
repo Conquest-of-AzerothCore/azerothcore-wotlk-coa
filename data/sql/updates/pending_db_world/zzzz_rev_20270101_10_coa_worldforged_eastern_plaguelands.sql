@@ -89,3 +89,9 @@ UPDATE `gameobject` SET `position_x` = 2919.1001, `position_y` = -3703.8999, `po
     `orientation` = 6.1225, `rotation0` = 0.870825, `rotation1` = -0.069055, `rotation2` = 0.485299,
     `rotation3` = 0.037165
 WHERE `guid` = 6940569 AND `id` = 90619 AND `map` = 0;
+
+-- Scourge Banner Scrap (90617, holds Scourge Cloak) keeps its spot in Plaguewood and is tilted by 6 degrees.
+UPDATE `gameobject` SET `position_x` = 2899.8, `position_y` = -3247.2, `position_z` = 128.0733,
+    `orientation` = 1.3094, `rotation0` = -0.031869, `rotation1` = 0.041514, `rotation2` = 0.608099,
+    `rotation3` = 0.792135
+WHERE `guid` = 6941032 AND `id` = 90617 AND `map` = 0;
