@@ -7,6 +7,7 @@
 #include "ObjectGuid.h"
 #include <list>
 #include <mutex>
+#include <optional>
 #include <sstream>
 #include <string>
 #include <unordered_map>
@@ -146,7 +147,7 @@ struct Settings
     CoAGreench::ArenaRadii radii = CoAGreench::ArenaRadiiFor(50.0f, 85.0f, 100.0f);
     bool showLockout = true;
     uint32 clearRespawnSeconds = 300;
-    uint32 giftPeriodDays = 2;
+    int64 giftPeriodSeconds = CoAGreench::GiftPeriodSeconds(2, 0);
     int32 giftAnchorYear = 2026;
     int32 giftAnchorMonth = 12;
     int32 giftAnchorDay = 15;
@@ -197,6 +198,12 @@ inline uint32& RespawnSecondsOverride()
     return value;
 }
 
+inline std::optional<int64>& GiftPeriodOverride()
+{
+    static std::optional<int64> value;
+    return value;
+}
+
 inline Settings LoadSettings()
 {
     Settings s;
@@ -218,7 +225,11 @@ inline Settings LoadSettings()
     s.clearRespawnSeconds = sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.ClearRespawnMinutes", 5) * 60;
     if (ClearRespawnSecondsOverride())
         s.clearRespawnSeconds = ClearRespawnSecondsOverride();
-    s.giftPeriodDays = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.GiftPeriodDays", 2));
+    s.giftPeriodSeconds = CoAGreench::GiftPeriodSeconds(
+        sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.GiftPeriodDays", 2),
+        sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.GiftPeriodHours", 0));
+    if (GiftPeriodOverride())
+        s.giftPeriodSeconds = *GiftPeriodOverride();
     std::istringstream anchor(sConfigMgr->GetOption<std::string>("CoA.WinterVeilGreench.GiftPeriodStart", "2026 12 15"));
     Settings dated = s;
     if (anchor >> dated.giftAnchorYear >> dated.giftAnchorMonth >> dated.giftAnchorDay)

@@ -1,0 +1,304 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: a gift period of 0 days and 0 hours turns the gift lockout off",
+  "contract": "Pitho 12-31: the gift lockout can be set in days and hours or turned off, and when it is off only his respawn timer limits the gift. With a 2-day period a second defeat gives the same character nothing; with 0 days and 0 hours every defeat gives the gift, also to a character who already has one from the current period.",
+  "timeout_ms": 180000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune minplayers 1",
+      "restore": ".greench tune minplayers 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 0",
+      "restore": ".greench tune spells 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune gift 2",
+      "restore": ".greench tune gift"
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench1",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Greench board his sleigh on his first update",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench1",
+      "pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "greench1",
+      "label": "CONTROL: fight 1 is running",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "console",
+      "command": ".greench surrender"
+    },
+    {
+      "action": "assert",
+      "actor": "greench1",
+      "label": "CONTROL: the Greench surrenders in fight 1",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the first defeat gives the gift",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 16000
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench2",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Greench board his sleigh on his first update",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench2",
+      "pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "greench2",
+      "label": "CONTROL: fight 2 is running",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "console",
+      "command": ".greench surrender"
+    },
+    {
+      "action": "assert",
+      "actor": "greench2",
+      "label": "CONTROL: the Greench surrenders in fight 2",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: with a 2-day lockout the second defeat gives nothing",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 16000
+    },
+    {
+      "action": "console",
+      "command": ".greench tune gift 0 0"
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench3",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Greench board his sleigh on his first update",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench3",
+      "pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "greench3",
+      "label": "CONTROL: fight 3 is running",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "console",
+      "command": ".greench surrender"
+    },
+    {
+      "action": "assert",
+      "actor": "greench3",
+      "label": "CONTROL: the Greench surrenders in fight 3",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: with the lockout off the third defeat gives the gift again",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 2,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 16000
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench4",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Greench board his sleigh on his first update",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench4",
+      "pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "greench4",
+      "label": "CONTROL: fight 4 is running",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "console",
+      "command": ".greench surrender"
+    },
+    {
+      "action": "assert",
+      "actor": "greench4",
+      "label": "CONTROL: the Greench surrenders in fight 4",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: and so does the fourth",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 3,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: each gift brings its 500 Bazaar Tokens",
+      "metric": "item_count",
+      "item": 975001,
+      "equals": 1500,
+      "within_ms": 5000
+    }
+  ]
+}

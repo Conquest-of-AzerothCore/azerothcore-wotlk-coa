@@ -5,6 +5,7 @@
 #include "AscensionVanityOwnership.h"
 #include "CoAEconomyLog.h"
 #include "CoAGreenchRules.h"
+#include "Config.h"
 #include "Creature.h"
 #include "DatabaseEnv.h"
 #include "GameTime.h"
@@ -22,15 +23,16 @@
 #include "WorldSession.h"
 #include <algorithm>
 #include <ctime>
+#include <optional>
+#include <string>
+#include <vector>
 
 using namespace Greench;
 
 namespace
 {
 constexpr uint32 ITEM_BAZAAR_TOKEN = 975001;
-constexpr uint32 ITEM_MARK_OF_TRIUMPH = 1414502;
-constexpr uint32 GIFT_TOKENS = 500;
-constexpr uint32 GIFT_MARKS = 100;
+constexpr char const* DEFAULT_GIFT_ITEMS = "9426001:1 975001:500";
 
 std::int64_t LocalDayNumber(int year, int month, int day)
 {
@@ -43,20 +45,15 @@ std::int64_t LocalDayNumber(int year, int month, int day)
     return std::int64_t(std::mktime(&tm)) / 86400;
 }
 
-std::int64_t DaysSinceGiftAnchor(Settings const& settings, std::uint32_t& secondsIntoDay)
+std::int64_t SecondsSinceGiftAnchor(Settings const& settings)
 {
     std::time_t const now = GameTime::GetGameTime().count();
     std::tm local{};
     localtime_r(&now, &local);
-    secondsIntoDay = std::uint32_t(local.tm_hour * 3600 + local.tm_min * 60 + local.tm_sec);
     std::int64_t const today = LocalDayNumber(local.tm_year + 1900, local.tm_mon + 1, local.tm_mday);
-    return today - LocalDayNumber(settings.giftAnchorYear, settings.giftAnchorMonth, settings.giftAnchorDay);
-}
-
-std::int64_t CurrentGiftPeriod(Settings const& settings)
-{
-    std::uint32_t secondsIntoDay = 0;
-    return CoAGreench::GiftPeriod(DaysSinceGiftAnchor(settings, secondsIntoDay), settings.giftPeriodDays);
+    std::int64_t const days =
+        today - LocalDayNumber(settings.giftAnchorYear, settings.giftAnchorMonth, settings.giftAnchorDay);
+    return days * DAY + local.tm_hour * HOUR + local.tm_min * MINUTE + local.tm_sec;
 }
 
 bool HasClaimed(Player* player, std::int64_t period)
@@ -78,19 +75,52 @@ void GiveOrMail(Player* player, uint32 itemId, uint32 count, CharacterDatabaseTr
         return;
     }
 
-    if (Item* item = Item::CreateItem(itemId, count, player))
+    uint32 const stack = std::max<uint32>(1, sObjectMgr->GetItemTemplate(itemId)->GetMaxStackSize());
+    while (count)
     {
-        item->SaveToDB(trans);
-        MailDraft("Greench's Returned Present", "Your bags were full, so Greatfather Winter sent your gift by mail.")
-            .AddItem(item)
-            .SendMailTo(trans, MailReceiver(player), MailSender(MAIL_CREATURE, NPC_GREATFATHER_WINTER));
+        MailDraft draft("Greench's Returned Present", "Your bags were full, so Greatfather Winter sent your gift by mail.");
+        for (uint8 slot = 0; slot < MAX_MAIL_ITEMS && count; ++slot)
+        {
+            uint32 const amount = std::min(count, stack);
+            count -= amount;
+            if (Item* item = Item::CreateItem(itemId, amount, player))
+            {
+                item->SaveToDB(trans);
+                draft.AddItem(item);
+            }
+        }
+        draft.SendMailTo(trans, MailReceiver(player), MailSender(MAIL_CREATURE, NPC_GREATFATHER_WINTER));
     }
+}
+
+std::vector<CoAGreench::GiftItem> LoadGiftItems()
+{
+    std::string const text = sConfigMgr->GetOption<std::string>("CoA.WinterVeilGreench.GiftItems", DEFAULT_GIFT_ITEMS);
+    std::optional<std::vector<CoAGreench::GiftItem>> items = CoAGreench::ParseGiftItems(text);
+    if (!items)
+    {
+        LOG_ERROR("scripts", "CoA.WinterVeilGreench.GiftItems \"{}\" is not a list of item:count, using \"{}\".", text,
+            DEFAULT_GIFT_ITEMS);
+        items = CoAGreench::ParseGiftItems(DEFAULT_GIFT_ITEMS);
+    }
+
+    std::erase_if(*items, [](CoAGreench::GiftItem const& gift)
+    {
+        if (sObjectMgr->GetItemTemplate(gift.item))
+            return false;
+        LOG_ERROR("scripts", "CoA.WinterVeilGreench.GiftItems: item {} does not exist.", gift.item);
+        return true;
+    });
+    return *items;
 }
 }
 
 void Greench::GrantRewards(Creature* boss, Participants const& participants)
 {
-    std::int64_t const period = CurrentGiftPeriod(LoadSettings());
+    Settings const settings = LoadSettings();
+    std::optional<std::int64_t> const period =
+        CoAGreench::GiftPeriod(SecondsSinceGiftAnchor(settings), settings.giftPeriodSeconds);
+    std::vector<CoAGreench::GiftItem> const gifts = LoadGiftItems();
     uint32 given = 0;
     for (ObjectGuid const& guid : participants.All())
     {
@@ -100,20 +130,28 @@ void Greench::GrantRewards(Creature* boss, Participants const& participants)
 
         if (!CoAGreench::IsEligible(player->GetLevel(), participants.HasHelped(guid), player->GetZoneId()))
             continue;
-        if (HasClaimed(player, period))
+        if (period && HasClaimed(player, *period))
             continue;
 
         CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
-        CharacterDatabasePreparedStatement* claim = CharacterDatabase.GetPreparedStatement(CHAR_REP_COA_GREENCH_GIFT);
-        claim->SetData(0, player->GetGUID().GetCounter());
-        claim->SetData(1, period);
-        trans->Append(claim);
-        GiveOrMail(player, ITEM_RETURNED_PRESENT, 1, trans);
-        GiveOrMail(player, ITEM_BAZAAR_TOKEN, GIFT_TOKENS, trans);
-        GiveOrMail(player, ITEM_MARK_OF_TRIUMPH, GIFT_MARKS, trans);
+        if (period)
+        {
+            CharacterDatabasePreparedStatement* claim = CharacterDatabase.GetPreparedStatement(CHAR_REP_COA_GREENCH_GIFT);
+            claim->SetData(0, player->GetGUID().GetCounter());
+            claim->SetData(1, *period);
+            trans->Append(claim);
+        }
+        uint32 tokens = 0;
+        for (CoAGreench::GiftItem const& gift : gifts)
+        {
+            GiveOrMail(player, gift.item, gift.count, trans);
+            if (gift.item == ITEM_BAZAAR_TOKEN)
+                tokens += gift.count;
+        }
         player->SaveInventoryAndGoldToDB(trans);
         CharacterDatabase.CommitTransaction(trans);
-        CoAEconomyLog::AddTokensEarned(player, int32(GIFT_TOKENS), CoATokenSource::Other);
+        if (tokens)
+            CoAEconomyLog::AddTokensEarned(player, int32(tokens), CoATokenSource::Other);
         ++given;
     }
 
@@ -262,13 +300,13 @@ public:
         if (!player || !settings.showLockout)
             return true;
 
-        std::uint32_t secondsIntoDay = 0;
-        std::int64_t const days = DaysSinceGiftAnchor(settings, secondsIntoDay);
-        if (!HasClaimed(player, CoAGreench::GiftPeriod(days, settings.giftPeriodDays)))
+        std::int64_t const elapsed = SecondsSinceGiftAnchor(settings);
+        std::optional<std::int64_t> const period = CoAGreench::GiftPeriod(elapsed, settings.giftPeriodSeconds);
+        if (!period || !HasClaimed(player, *period))
             return true;
 
         std::vector<uint8> contents(packet.contents(), packet.contents() + packet.size());
-        std::int64_t const left = CoAGreench::GiftSecondsLeft(days, settings.giftPeriodDays, secondsIntoDay);
+        std::int64_t const left = CoAGreench::GiftSecondsLeft(elapsed, settings.giftPeriodSeconds);
         ObjectGuid const lock = ObjectGuid::Create<HighGuid::Instance>(LOCKOUT_MAP);
         if (!CoAGreench::AppendRaidLock(contents, LOCKOUT_MAP, lock.GetRawValue(), uint32(std::max<std::int64_t>(0, left))))
             return true;
