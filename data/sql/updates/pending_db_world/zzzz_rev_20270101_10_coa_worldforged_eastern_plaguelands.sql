@@ -119,3 +119,10 @@ UPDATE `gameobject` SET `position_x` = 2495.2, `position_y` = -5191.2998, `posit
     `orientation` = 2.5635, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.958522,
     `rotation3` = 0.285017
 WHERE `guid` = 6940133 AND `id` = 90620 AND `map` = 0;
+
+-- Adventurer's Corpse (90545, holds Spiritwoven Vestments) was 0.14 yd under the floor of the ziggurat in The Noxious
+-- Glade. It now lies on the floor.
+UPDATE `gameobject` SET `position_x` = 2602.5, `position_y` = -5362.2002, `position_z` = 175.9238,
+    `orientation` = 3.0971, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.999753,
+    `rotation3` = 0.022224
+WHERE `guid` = 6941133 AND `id` = 90545 AND `map` = 0;
