@@ -174,3 +174,10 @@ UPDATE `gameobject` SET `position_x` = 1661.6331, `position_y` = -5166.4476, `po
     `orientation` = 2.1568, `rotation0` = -0.473626, `rotation1` = -0.878219, `rotation2` = -0.064752,
     `rotation3` = 0.0147
 WHERE `guid` = 6941013 AND `id` = 90498 AND `map` = 0;
+
+-- Cauterizing Needle (90501, holds Scarlet Cauterizer) stood on the floor of the Tyr's Hand barracks. It now lies on
+-- the rack 2.3 yd away.
+UPDATE `gameobject` SET `position_x` = 1598.4834, `position_y` = -5313.6471, `position_z` = 69.7016,
+    `orientation` = 5.8992, `rotation0` = 0.002498, `rotation1` = 0.012849, `rotation2` = -0.190793,
+    `rotation3` = 0.981543
+WHERE `guid` = 6941012 AND `id` = 90501 AND `map` = 0;
