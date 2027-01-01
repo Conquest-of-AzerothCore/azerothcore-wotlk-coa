@@ -1,0 +1,594 @@
+{
+  "schema": 1,
+  "name": "Runemaster Scroll of Magic raises the Unleashed Flame Glyph periodic damage",
+  "contract": [
+    "Scroll of Magic 802204: unleashing a Glyph increases the damage of Unleashed Glyphs by 5% for 15 sec, stacking 3 times (buff 520077, SPELLMOD_DAMAGE on family mask 65536).",
+    "Unleashed Flame Glyph 520097 deals direct and periodic damage, so the periodic part gets the same percentage (Runemaster ADR 0019). Overloaded Flame Glyph 520107 is outside the mask and stays unchanged.",
+    "One Glyphic Ruin unleashes Frost, Flame and Arcane in this order, each followed by one stack: the first Flame lands with 1 stack (x1.05), later ones with 3 (x1.15). Glyph Master 520015 gives the same steps of critical strike chance, fixed when the Flame Glyph lands.",
+    "Both casters have the same spell power and only one has the talents, so the ratio of their periodic amounts at equal Flame stacks is the bonus; 0.5% covers integer rounding."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "full",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "spell_power": 1000
+    },
+    {
+      "id": "plain",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "spell_power": 1000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d_full",
+      "owner": "full",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 20,
+      "stationary": true
+    },
+    {
+      "id": "d_plain",
+      "owner": "plain",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 20,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "full",
+      "spell": 801179
+    },
+    {
+      "action": "learn",
+      "actor": "full",
+      "spell": 92152
+    },
+    {
+      "action": "learn",
+      "actor": "full",
+      "spell": 705625
+    },
+    {
+      "action": "learn",
+      "actor": "full",
+      "spell": 805727
+    },
+    {
+      "action": "learn",
+      "actor": "full",
+      "spell": 802204
+    },
+    {
+      "action": "learn",
+      "actor": "full",
+      "spell": 520015
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 801179
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 92152
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 705625
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 805727
+    },
+    {
+      "action": "set_aura",
+      "actor": "full",
+      "spell": 520090,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "full",
+      "spell": 520091,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "full",
+      "spell": 520092,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "full",
+      "spell": 801179
+    },
+    {
+      "action": "set_power",
+      "actor": "full",
+      "power": 0,
+      "value": 1400
+    },
+    {
+      "action": "cast",
+      "label": "Release 1",
+      "actor": "full",
+      "spell": 801179,
+      "target": "d_full"
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 520090,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 520091,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 520092,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "plain",
+      "spell": 801179
+    },
+    {
+      "action": "set_power",
+      "actor": "plain",
+      "power": 0,
+      "value": 1400
+    },
+    {
+      "action": "cast",
+      "label": "Release 1",
+      "actor": "plain",
+      "spell": 801179,
+      "target": "d_plain"
+    },
+    {
+      "action": "wait",
+      "ms": 2700
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: release 1 full: Flame DoT stacks",
+      "actor": "d_full",
+      "metric": "aura_stacks",
+      "spell": 520097,
+      "caster": "full",
+      "equals": 1,
+      "within_ms": 800
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: release 1 plain: Flame DoT stacks",
+      "actor": "d_plain",
+      "metric": "aura_stacks",
+      "spell": 520097,
+      "caster": "plain",
+      "equals": 1,
+      "within_ms": 800
+    },
+    {
+      "action": "snapshot",
+      "actor": "d_plain",
+      "metric": "aura_amount",
+      "spell": 520097,
+      "caster": "plain",
+      "effect": 1,
+      "save_as": "aura_amount1"
+    },
+    {
+      "action": "snapshot",
+      "actor": "d_plain",
+      "metric": "aura_crit_chance",
+      "spell": 520097,
+      "caster": "plain",
+      "effect": 1,
+      "save_as": "aura_crit_chance1"
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: release 1: the periodic damage is x1.05 of the caster without the talents",
+      "actor": "d_full",
+      "metric": "aura_amount",
+      "spell": 520097,
+      "caster": "full",
+      "effect": 1,
+      "ratio_to": "aura_amount1",
+      "min": 1.045,
+      "max": 1.055
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: release 1: the periodic critical strike chance is 5 points above the caster without the talents",
+      "actor": "d_full",
+      "metric": "aura_crit_chance",
+      "spell": 520097,
+      "caster": "full",
+      "effect": 1,
+      "relative_to": "aura_crit_chance1",
+      "min": 4.9,
+      "max": 5.1
+    },
+    {
+      "action": "set_aura",
+      "actor": "full",
+      "spell": 520090,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "full",
+      "spell": 520091,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "full",
+      "spell": 520092,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "full",
+      "spell": 801179
+    },
+    {
+      "action": "set_power",
+      "actor": "full",
+      "power": 0,
+      "value": 1400
+    },
+    {
+      "action": "cast",
+      "label": "Release 2",
+      "actor": "full",
+      "spell": 801179,
+      "target": "d_full"
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 520090,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 520091,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 520092,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "plain",
+      "spell": 801179
+    },
+    {
+      "action": "set_power",
+      "actor": "plain",
+      "power": 0,
+      "value": 1400
+    },
+    {
+      "action": "cast",
+      "label": "Release 2",
+      "actor": "plain",
+      "spell": 801179,
+      "target": "d_plain"
+    },
+    {
+      "action": "wait",
+      "ms": 2700
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: release 2 full: Flame DoT stacks",
+      "actor": "d_full",
+      "metric": "aura_stacks",
+      "spell": 520097,
+      "caster": "full",
+      "equals": 2,
+      "within_ms": 800
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: release 2 plain: Flame DoT stacks",
+      "actor": "d_plain",
+      "metric": "aura_stacks",
+      "spell": 520097,
+      "caster": "plain",
+      "equals": 2,
+      "within_ms": 800
+    },
+    {
+      "action": "snapshot",
+      "actor": "d_plain",
+      "metric": "aura_amount",
+      "spell": 520097,
+      "caster": "plain",
+      "effect": 1,
+      "save_as": "aura_amount2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "d_plain",
+      "metric": "aura_crit_chance",
+      "spell": 520097,
+      "caster": "plain",
+      "effect": 1,
+      "save_as": "aura_crit_chance2"
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: release 2: the periodic damage is x1.15 of the caster without the talents",
+      "actor": "d_full",
+      "metric": "aura_amount",
+      "spell": 520097,
+      "caster": "full",
+      "effect": 1,
+      "ratio_to": "aura_amount2",
+      "min": 1.145,
+      "max": 1.155
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: release 2: the periodic critical strike chance is 15 points above the caster without the talents",
+      "actor": "d_full",
+      "metric": "aura_crit_chance",
+      "spell": 520097,
+      "caster": "full",
+      "effect": 1,
+      "relative_to": "aura_crit_chance2",
+      "min": 14.9,
+      "max": 15.1
+    },
+    {
+      "action": "set_aura",
+      "actor": "full",
+      "spell": 520090,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "full",
+      "spell": 520091,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "full",
+      "spell": 520092,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "full",
+      "spell": 801179
+    },
+    {
+      "action": "set_power",
+      "actor": "full",
+      "power": 0,
+      "value": 1400
+    },
+    {
+      "action": "cast",
+      "label": "Release 3",
+      "actor": "full",
+      "spell": 801179,
+      "target": "d_full"
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 520090,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 520091,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 520092,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "plain",
+      "spell": 801179
+    },
+    {
+      "action": "set_power",
+      "actor": "plain",
+      "power": 0,
+      "value": 1400
+    },
+    {
+      "action": "cast",
+      "label": "Release 3",
+      "actor": "plain",
+      "spell": 801179,
+      "target": "d_plain"
+    },
+    {
+      "action": "wait",
+      "ms": 2700
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: release 3 full: Flame DoT stacks",
+      "actor": "d_full",
+      "metric": "aura_stacks",
+      "spell": 520097,
+      "caster": "full",
+      "equals": 3,
+      "within_ms": 800
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: release 3 plain: Flame DoT stacks",
+      "actor": "d_plain",
+      "metric": "aura_stacks",
+      "spell": 520097,
+      "caster": "plain",
+      "equals": 3,
+      "within_ms": 800
+    },
+    {
+      "action": "snapshot",
+      "actor": "d_plain",
+      "metric": "aura_amount",
+      "spell": 520097,
+      "caster": "plain",
+      "effect": 1,
+      "save_as": "aura_amount3"
+    },
+    {
+      "action": "snapshot",
+      "actor": "d_plain",
+      "metric": "aura_crit_chance",
+      "spell": 520097,
+      "caster": "plain",
+      "effect": 1,
+      "save_as": "aura_crit_chance3"
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: release 3: the periodic damage is x1.15 of the caster without the talents",
+      "actor": "d_full",
+      "metric": "aura_amount",
+      "spell": 520097,
+      "caster": "full",
+      "effect": 1,
+      "ratio_to": "aura_amount3",
+      "min": 1.145,
+      "max": 1.155
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: release 3: the periodic critical strike chance is 15 points above the caster without the talents",
+      "actor": "d_full",
+      "metric": "aura_crit_chance",
+      "spell": 520097,
+      "caster": "full",
+      "effect": 1,
+      "relative_to": "aura_crit_chance3",
+      "min": 14.9,
+      "max": 15.1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: 3 stacks raise the direct damage by 15%",
+      "actor": "full",
+      "metric": "spell_modifier",
+      "spell": 520097,
+      "op": 0,
+      "base": 100,
+      "min": 114.95,
+      "max": 115.05
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: 3 stacks raise the periodic damage by 15%",
+      "actor": "full",
+      "metric": "spell_modifier",
+      "spell": 520097,
+      "op": 22,
+      "base": 100,
+      "min": 114.95,
+      "max": 115.05
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Overloaded Flame Glyph has no modifier for op 0",
+      "actor": "full",
+      "metric": "spell_modifier",
+      "spell": 520107,
+      "op": 0,
+      "base": 100,
+      "min": 99.95,
+      "max": 100.05
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Overloaded Flame Glyph has no modifier for op 22",
+      "actor": "full",
+      "metric": "spell_modifier",
+      "spell": 520107,
+      "op": 22,
+      "base": 100,
+      "min": 99.95,
+      "max": 100.05
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Overloaded Flame Glyph has no modifier for op 15",
+      "actor": "full",
+      "metric": "spell_modifier",
+      "spell": 520107,
+      "op": 15,
+      "base": 100,
+      "min": 99.95,
+      "max": 100.05
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the buff expires 15 sec after the last unleash",
+      "actor": "full",
+      "metric": "aura",
+      "spell": 520077,
+      "equals": 0,
+      "within_ms": 16000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the periodic bonus ends with the buff",
+      "actor": "full",
+      "metric": "spell_modifier",
+      "spell": 520097,
+      "op": 22,
+      "base": 100,
+      "min": 99.95,
+      "max": 100.05
+    }
+  ]
+}

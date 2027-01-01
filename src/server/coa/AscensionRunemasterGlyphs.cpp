@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionRunemasterGlyphs.h"
+#include "AscensionPeriodicDamageModifier.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
@@ -298,6 +299,38 @@ class spell_ascension_runemaster_overloaded_frost : public AuraScript
             EFFECT_0, SPELL_AURA_MOD_ROOT, AURA_EFFECT_HANDLE_REAL);
     }
 };
+
+class aura_ascension_runemaster_scroll_of_magic : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_runemaster_scroll_of_magic);
+
+    bool Validate(SpellInfo const* info) override
+    {
+        return info && info->Id == SPELL_SCROLL_BUFF &&
+            info->Effects[EFFECT_0].IsAura(SPELL_AURA_ADD_PCT_MODIFIER) &&
+            info->Effects[EFFECT_0].MiscValue == SPELLMOD_DAMAGE;
+    }
+
+    void AddPeriodicBonus(AuraEffect const* effect, AuraEffectHandleModes)
+    {
+        _periodicBonus.Apply(GetTarget(), effect);
+    }
+
+    void RemovePeriodicBonus(AuraEffect const*, AuraEffectHandleModes)
+    {
+        _periodicBonus.Remove(GetTarget());
+    }
+
+    void Register() override
+    {
+        AfterEffectApply += AuraEffectApplyFn(aura_ascension_runemaster_scroll_of_magic::AddPeriodicBonus, EFFECT_0,
+            SPELL_AURA_ADD_PCT_MODIFIER, AURA_EFFECT_HANDLE_CHANGE_AMOUNT_MASK);
+        AfterEffectRemove += AuraEffectRemoveFn(aura_ascension_runemaster_scroll_of_magic::RemovePeriodicBonus,
+            EFFECT_0, SPELL_AURA_ADD_PCT_MODIFIER, AURA_EFFECT_HANDLE_CHANGE_AMOUNT_MASK);
+    }
+
+    AscensionPeriodicDamageModifier _periodicBonus;
+};
 }
 
 void ApplyAscensionRunemasterGlyphContracts(SpellInfo* info)
@@ -343,4 +376,5 @@ void AddAscensionRunemasterGlyphScripts()
     RegisterSpellScript(spell_ascension_runemaster_runic_obliteration_glyph);
     RegisterSpellScript(spell_ascension_runemaster_glyph_payload);
     RegisterSpellScript(spell_ascension_runemaster_overloaded_frost);
+    RegisterSpellScript(aura_ascension_runemaster_scroll_of_magic);
 }

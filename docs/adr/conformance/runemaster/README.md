@@ -23,6 +23,9 @@ numbers ([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder
 | [0014](0014-glyphic-ruin-consumes-glyphs-on-cast.md) | Glyphic Ruin unleashes the Glyphs when its cast completes | proposed (in-game report and live combat logs reported 2026-12-19, for owner review) |
 | [0015](0015-runemaster-live-parity-fixes.md) | Align Runemaster live parity across resolved copies, periodic crits, engravings, Wild Steam, Air, and Leyfrost | accepted (Ascension Aug 2026 Patch M live logs vs Rexxar production logs) |
 | [0016](0016-weapon-engravings-roll-independently-on-melee.md) | Two engravings of different elements roll independently on melee swings too | accepted (owner ruling of 2026-12-20, option 2; supersedes melee hand-binding of ADR 0009/0012; keeps same-element 50/50 draw) |
+| [0018](0018-ice-engraving-deals-less-than-its-tooltip.md) | Ice Engraving uses 34% spell power and 21% attack power | proposed (contributor ruling of 2027-01-01) |
+| [0019](0019-scroll-of-magic-raises-the-flame-glyph-periodic-damage.md) | Scroll of Magic raises the periodic damage of Unleashed Flame Glyph | proposed (contributor ruling of 2027-01-01) |
+| [0020](0020-runic-obliteration-scales-with-attack-power.md) | Runic Obliteration missiles scale with attack power like Primordial Blast | proposed (contributor ruling of 2027-01-01) |
 
 ## Count of record
 

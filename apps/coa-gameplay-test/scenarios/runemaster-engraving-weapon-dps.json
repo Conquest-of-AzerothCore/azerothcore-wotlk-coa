@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Runemaster Engravement engraving damage follows weapon DPS",
-  "contract": "Runemaster ADR 0017 (proposed 2026-12-30): in Engravement (ChrSpecs 61) the damage of Weapon Engraving: Fire 653210, Ice 653217, Arcane 653263 and Earth 653272 is multiplied by 0.5 + 0.5 x average equipped melee weapon DPS / character level; other specializations keep the unscaled damage. At level 60 Zweihander 2529 (73.62-103.34 every 2800 ms, Runemaster ADR 0002: 31.60 DPS) gives 0.7633 and two Worn Daggers 2092 (1.1607-3.4821 every 1600 ms, ADR 1299: 1.45 DPS) give 0.5121, a ratio of 0.671. Ice covers the direct hook and Fire the periodic one. Unscaled damage at spell power 20000 and attack power 239: Ice (271 + 0.36 x 20000 + int(0.24 x 239)) x 1.11 = 8356 per hit (ADR 0004 F-14b, runemaster-ice-arcane-engraving-scaling), Firebrand (72 + 0.2 x 20000 + int(0.075 x 239)) x 1.11 = 4539 (Spell.dbc, spell_bonus_data 653210), where 1.11 is the class tuning aura 887020; Engravement tuning 887089 adds 0% and Glyphic 887088 adds 43.2% (ADR 0013). Final amounts allow 1%, so a doubled hook fails. An empty main hand is not a weapon: with only an off-hand Scimitar 2027 (17.25-28.75 every 2300 ms, ADR 0002: 10 DPS) the factor is 0.5833. The worn weapons have no stats, so spell power and attack power are the same on both arms. Penetration 823764 removes partial resists; 984954 removes spell crits.",
+  "contract": "Runemaster ADR 0017 (proposed 2026-12-30): in Engravement (ChrSpecs 61) the damage of Weapon Engraving: Fire 653210, Ice 653217, Arcane 653263 and Earth 653272 is multiplied by 0.5 + 0.5 x average equipped melee weapon DPS / character level; other specializations keep the unscaled damage. At level 60 Zweihander 2529 (73.62-103.34 every 2800 ms, Runemaster ADR 0002: 31.60 DPS) gives 0.7633 and two Worn Daggers 2092 (1.1607-3.4821 every 1600 ms, ADR 1299: 1.45 DPS) give 0.5121, a ratio of 0.671. Ice covers the direct hook and Fire the periodic one. Unscaled damage at spell power 20000 and attack power 239: Ice (271 + 0.34 x 20000 + int(0.21 x 239)) x 1.11 = 7904 per hit (Runemaster ADR 0018, runemaster-ice-arcane-engraving-scaling), Firebrand (72 + 0.2 x 20000 + int(0.075 x 239)) x 1.11 = 4539 (Spell.dbc, spell_bonus_data 653210), where 1.11 is the class tuning aura 887020; Engravement tuning 887089 adds 0% and Glyphic 887088 adds 43.2% (ADR 0013). Final amounts allow 1%, so a doubled hook fails. An empty main hand is not a weapon: with only an off-hand Scimitar 2027 (17.25-28.75 every 2300 ms, ADR 0002: 10 DPS) the factor is 0.5833. The worn weapons have no stats, so spell power and attack power are the same on both arms. Penetration 823764 removes partial resists; 984954 removes spell crits.",
   "timeout_ms": 150000,
   "players": [
     {
@@ -213,12 +213,12 @@
     },
     {
       "action": "assert",
-      "label": "CONTRACT: Engravement three Ice hits with the Zweihander deal 25068 x 0.7633 = 19135",
+      "label": "CONTRACT: Engravement three Ice hits with the Zweihander deal 23712 x 0.7633 = 18100",
       "actor": "engravement",
       "metric": "spell_damage_total",
       "spell": 653217,
-      "min": 18944,
-      "max": 19327
+      "min": 17919,
+      "max": 18281
     },
     {
       "action": "snapshot",
@@ -357,13 +357,13 @@
     },
     {
       "action": "assert",
-      "label": "CONTRACT: Engravement three Ice hits with two Worn Daggers deal 25068 x 0.5121 = 12837",
+      "label": "CONTRACT: Engravement three Ice hits with two Worn Daggers deal 23712 x 0.5121 = 12143",
       "actor": "engravement",
       "metric": "spell_damage_total",
       "spell": 653217,
       "relative_to": "engravement_ice",
-      "min": 12709,
-      "max": 12966
+      "min": 12022,
+      "max": 12264
     },
     {
       "action": "assert",
@@ -661,12 +661,12 @@
     },
     {
       "action": "assert",
-      "label": "CONTRACT: Glyphic three Ice hits with the Zweihander deal 25068 x 1.432 = 35898",
+      "label": "CONTRACT: Glyphic three Ice hits with the Zweihander deal 23712 x 1.432 = 33956",
       "actor": "glyphic",
       "metric": "spell_damage_total",
       "spell": 653217,
-      "min": 35539,
-      "max": 36257
+      "min": 33616,
+      "max": 34295
     },
     {
       "action": "snapshot",
@@ -805,13 +805,13 @@
     },
     {
       "action": "assert",
-      "label": "CONTRACT: Glyphic three Ice hits with two Worn Daggers deal 25068 x 1.432 = 35898",
+      "label": "CONTRACT: Glyphic three Ice hits with two Worn Daggers deal 23712 x 1.432 = 33956",
       "actor": "glyphic",
       "metric": "spell_damage_total",
       "spell": 653217,
       "relative_to": "glyphic_ice",
-      "min": 35539,
-      "max": 36257
+      "min": 33616,
+      "max": 34295
     },
     {
       "action": "assert",

@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "name": "Runemaster Runic Obliteration missiles scale with attack power like Primordial Blast",
+  "contract": [
+    "Primordial Blast 502827 scales with 66% spell power and 22% attack power, one to three. Runic Obliteration 805794 replaces it and fires three missiles 807014 with 44% spell power each; Runemaster ADR 0020 gives each missile attack power in the same proportion: 0.44 / 3 = 0.1467.",
+    "Base damage 250 at level 60. One caster has spell power 20000 and attack power 239 and the other spell power 0 and attack power 5239, so each term is read on its own arm. The class tuning aura 887020 adds 11%.",
+    "Without the attack power term the missiles deal 10045 and 277. Penetration 823764 removes partial resists and 984954 removes spell critical strikes."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "sp",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "spell_power": 20000
+    },
+    {
+      "id": "ap",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "attack_power": 5000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d_sp",
+      "owner": "sp",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d_ap",
+      "owner": "ap",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "sp",
+      "item": 2529
+    },
+    {
+      "action": "equip",
+      "actor": "sp",
+      "item": 2529,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "sp",
+      "skill": 55,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "sp",
+      "spell": 800732
+    },
+    {
+      "action": "set_aura",
+      "actor": "sp",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "sp",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "ap",
+      "item": 2529
+    },
+    {
+      "action": "equip",
+      "actor": "ap",
+      "item": 2529,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "ap",
+      "skill": 55,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "ap",
+      "spell": 800732
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: attack power 239 with spell power 20000",
+      "actor": "sp",
+      "metric": "attack_power",
+      "min": 238,
+      "max": 240
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: attack power 5239 with spell power 0",
+      "actor": "ap",
+      "metric": "attack_power",
+      "min": 5238,
+      "max": 5240
+    },
+    {
+      "action": "set_aura",
+      "label": "Primordial Blast becomes Runic Obliteration",
+      "actor": "sp",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 805794
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 805794,
+      "target": "d_sp"
+    },
+    {
+      "action": "set_aura",
+      "label": "Primordial Blast becomes Runic Obliteration",
+      "actor": "ap",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ap",
+      "spell": 805794
+    },
+    {
+      "action": "cast",
+      "actor": "ap",
+      "spell": 805794,
+      "target": "d_ap"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: three missiles land",
+      "actor": "sp",
+      "metric": "spell_damage_count",
+      "spell": 807014,
+      "target": "d_sp",
+      "equals": 3,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: smallest missile (250 + 0.44 x 20000 + int(0.1467 x 239)) x 1.11 = 10084",
+      "actor": "sp",
+      "metric": "spell_damage_min",
+      "spell": 807014,
+      "target": "d_sp",
+      "min": 10079,
+      "max": 10090
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: largest missile (250 + 0.44 x 20000 + int(0.1467 x 239)) x 1.11 = 10084",
+      "actor": "sp",
+      "metric": "spell_damage_max",
+      "spell": 807014,
+      "target": "d_sp",
+      "min": 10079,
+      "max": 10090
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: three missiles land",
+      "actor": "ap",
+      "metric": "spell_damage_count",
+      "spell": 807014,
+      "target": "d_ap",
+      "equals": 3,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: smallest missile (250 + int(0.1467 x 5239)) x 1.11 = 1129",
+      "actor": "ap",
+      "metric": "spell_damage_min",
+      "spell": 807014,
+      "target": "d_ap",
+      "min": 1124,
+      "max": 1135
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: largest missile (250 + int(0.1467 x 5239)) x 1.11 = 1129",
+      "actor": "ap",
+      "metric": "spell_damage_max",
+      "spell": 807014,
+      "target": "d_ap",
+      "min": 1124,
+      "max": 1135
+    }
+  ]
+}
