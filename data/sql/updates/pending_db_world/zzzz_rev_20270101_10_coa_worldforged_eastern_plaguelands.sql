@@ -133,3 +133,10 @@ UPDATE `gameobject` SET `position_x` = 2548.2968, `position_y` = -5572.5566, `po
     `orientation` = 0.9394, `rotation0` = 0.746581, `rotation1` = 0.245407, `rotation2` = -0.603853,
     `rotation3` = 0.13324
 WHERE `guid` = 6941029 AND `id` = 90497 AND `map` = 0;
+
+-- Sack of Relics (90489, holds Idol of Breathing Life) was 0.24 yd under the ground near Light's Hope Chapel. It now
+-- lies on the ground.
+UPDATE `gameobject` SET `position_x` = 2280.2, `position_y` = -5225.6001, `position_z` = 82.3528,
+    `orientation` = 3.6551, `rotation0` = 0.19149, `rotation1` = -0.711971, `rotation2` = 0.176217,
+    `rotation3` = 0.652209
+WHERE `guid` = 6940642 AND `id` = 90489 AND `map` = 0;
