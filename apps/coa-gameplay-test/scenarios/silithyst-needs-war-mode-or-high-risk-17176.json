@@ -1,0 +1,634 @@
+{
+  "schema": 1,
+  "name": "Silithyst: only War Mode and High-Risk players can collect it (#17176)",
+  "contract": [
+    "Issue #17176: a PvE Mode player could take Silithyst 29519 in Silithus and turn it in while nobody could",
+    "attack them. The PR author's ruling (2027-01-01) is that only War Mode and High-Risk take part. At the Horde",
+    "camp a PvE Mode Orc opens a Silithyst Geyser 181598 with the client's Opening spell 6247, clicks it directly,",
+    "and tries again without any ruleset. Each time it gets one notice and no Silithyst, and the geyser stays",
+    "unused. The same geyser then gives Silithyst to a War Mode Orc, whom a High-Risk Human can attack. The War",
+    "Mode Orc's turn-in at area trigger 4168 pays honor, Cenarion Circle reputation (609), Traces of Silithyst",
+    "29534 and credit for Scouring the Desert 9422. The PvE Mode Orc gets nothing there. A Silithyst Mound 181597",
+    "follows the same rule. The High-Risk Human takes a geyser at the Alliance camp and gets credit for quest 9419",
+    "at area trigger 4162. Honor and reputation depend on server rates, so the scenario only checks that they",
+    "rise. The wording of the notice is this fork's."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": -7588.48,
+    "y": 756.806,
+    "z": -16.4248,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "pve",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "war",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "risk",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: the first Orc is in PvE Mode",
+      "actor": "pve",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: the first Orc is in PvE Mode",
+      "actor": "pve",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: the first Orc is in PvE Mode",
+      "actor": "pve",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: the second Orc is in War Mode",
+      "actor": "war",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: the second Orc is in War Mode",
+      "actor": "war",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: the second Orc is in War Mode",
+      "actor": "war",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: the Human is in High-Risk",
+      "actor": "risk",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: the Human is in High-Risk",
+      "actor": "risk",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: the Human is in High-Risk",
+      "actor": "risk",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "prepare_quest",
+      "label": "SETUP: the PvE Mode Orc is on Scouring the Desert",
+      "actor": "pve",
+      "quest": 9422,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "label": "SETUP: the War Mode Orc is on Scouring the Desert",
+      "actor": "war",
+      "quest": 9422,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "label": "SETUP: the Human is on Scouring the Desert",
+      "actor": "risk",
+      "quest": 9419,
+      "complete": false
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the PvE Mode Orc is not PvP flagged in Silithus",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "summon_gameobject",
+      "label": "SETUP: a Silithyst Geyser appears",
+      "actor": "war",
+      "entry": 181598
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the PvE Mode Orc stands at the unused geyser",
+      "actor": "pve",
+      "metric": "nearby_gameobject_state",
+      "entry": 181598,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "pve",
+      "metric": "notifications",
+      "save_as": "before_opening"
+    },
+    {
+      "action": "cast",
+      "label": "The PvE Mode Orc opens the geyser as the client does",
+      "actor": "pve",
+      "spell": 6247,
+      "target_gameobject": 181598
+    },
+    {
+      "action": "wait",
+      "label": "Long enough for a used geyser to disappear",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the PvE Mode Orc gets no Silithyst",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 29519,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the PvE Mode Orc gets exactly one notice",
+      "actor": "pve",
+      "metric": "notifications",
+      "relative_to": "before_opening",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the geyser is still there",
+      "actor": "pve",
+      "metric": "nearby_gameobject_count",
+      "entry": 181598,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the geyser is still unused",
+      "actor": "pve",
+      "metric": "nearby_gameobject_state",
+      "entry": 181598,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the notice says who can collect it",
+      "actor": "pve",
+      "metric": "notification_contains",
+      "text": "Only War Mode and High-Risk players can collect Silithyst.",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the PvE Mode Orc is not PvP flagged by the attempt",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "pve",
+      "metric": "notifications",
+      "save_as": "before_click"
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "label": "The PvE Mode Orc clicks the geyser directly",
+      "actor": "pve",
+      "entry": 181598
+    },
+    {
+      "action": "wait",
+      "label": "Long enough for a used geyser to disappear",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the PvE Mode Orc gets no Silithyst",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 29519,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the PvE Mode Orc gets exactly one notice",
+      "actor": "pve",
+      "metric": "notifications",
+      "relative_to": "before_click",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the geyser is still there",
+      "actor": "pve",
+      "metric": "nearby_gameobject_count",
+      "entry": 181598,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the geyser is still unused",
+      "actor": "pve",
+      "metric": "nearby_gameobject_state",
+      "entry": 181598,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "The Orc is left without any ruleset",
+      "actor": "pve",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "pve",
+      "metric": "notifications",
+      "save_as": "before_no_ruleset"
+    },
+    {
+      "action": "cast",
+      "label": "The Orc without a ruleset opens the geyser",
+      "actor": "pve",
+      "spell": 6247,
+      "target_gameobject": 181598
+    },
+    {
+      "action": "wait",
+      "label": "Long enough for a used geyser to disappear",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Orc without a ruleset gets no Silithyst",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 29519,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Orc without a ruleset gets exactly one notice",
+      "actor": "pve",
+      "metric": "notifications",
+      "relative_to": "before_no_ruleset",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the geyser is still there",
+      "actor": "pve",
+      "metric": "nearby_gameobject_count",
+      "entry": 181598,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the geyser is still unused",
+      "actor": "pve",
+      "metric": "nearby_gameobject_state",
+      "entry": 181598,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: the Orc is back in PvE Mode",
+      "actor": "pve",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "The War Mode Orc opens the same geyser",
+      "actor": "war",
+      "spell": 6247,
+      "target_gameobject": 181598
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the War Mode Orc carries Silithyst",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 29519,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the War Mode Orc is not told it was refused",
+      "actor": "war",
+      "metric": "notification_contains",
+      "text": "Only War Mode and High-Risk players can collect Silithyst.",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the High-Risk Human can attack the carrier",
+      "actor": "risk",
+      "metric": "can_attack",
+      "target": "war",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the geyser is used up",
+      "actor": "war",
+      "metric": "nearby_gameobject_count",
+      "entry": 181598,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "pve",
+      "metric": "honor_points",
+      "save_as": "pve_honor"
+    },
+    {
+      "action": "snapshot",
+      "actor": "pve",
+      "metric": "reputation",
+      "id": 609,
+      "save_as": "pve_reputation"
+    },
+    {
+      "action": "area_trigger",
+      "label": "The PvE Mode Orc steps on the Horde camp's turn-in",
+      "actor": "pve",
+      "id": 4168
+    },
+    {
+      "action": "wait",
+      "label": "Give a wrong reward time to arrive",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the PvE Mode Orc gets no quest credit",
+      "actor": "pve",
+      "metric": "quest_objective_count",
+      "quest": 9422,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and no honor",
+      "actor": "pve",
+      "metric": "honor_points",
+      "relative_to": "pve_honor",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and no reputation",
+      "actor": "pve",
+      "metric": "reputation",
+      "id": 609,
+      "relative_to": "pve_reputation",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "war",
+      "metric": "honor_points",
+      "save_as": "war_honor"
+    },
+    {
+      "action": "snapshot",
+      "actor": "war",
+      "metric": "reputation",
+      "id": 609,
+      "save_as": "war_reputation"
+    },
+    {
+      "action": "area_trigger",
+      "label": "The War Mode Orc steps on the Horde camp's turn-in",
+      "actor": "war",
+      "id": 4168
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the War Mode Orc hands in the Silithyst",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 29519,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and gets quest credit",
+      "actor": "war",
+      "metric": "quest_objective_count",
+      "quest": 9422,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and honor",
+      "actor": "war",
+      "metric": "honor_points",
+      "relative_to": "war_honor",
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and Cenarion Circle reputation",
+      "actor": "war",
+      "metric": "reputation",
+      "id": 609,
+      "relative_to": "war_reputation",
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and Traces of Silithyst",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 29534,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "summon_gameobject",
+      "label": "SETUP: a Silithyst Mound appears",
+      "actor": "war",
+      "entry": 181597
+    },
+    {
+      "action": "snapshot",
+      "actor": "pve",
+      "metric": "notifications",
+      "save_as": "before_mound"
+    },
+    {
+      "action": "cast",
+      "label": "The PvE Mode Orc opens the mound",
+      "actor": "pve",
+      "spell": 6247,
+      "target_gameobject": 181597
+    },
+    {
+      "action": "wait",
+      "label": "Long enough for a used mound to disappear",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the PvE Mode Orc gets no Silithyst",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 29519,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the PvE Mode Orc gets exactly one notice",
+      "actor": "pve",
+      "metric": "notifications",
+      "relative_to": "before_mound",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the mound is still there",
+      "actor": "pve",
+      "metric": "nearby_gameobject_count",
+      "entry": 181597,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the mound is still unused",
+      "actor": "pve",
+      "metric": "nearby_gameobject_state",
+      "entry": 181597,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "The War Mode Orc opens the same mound",
+      "actor": "war",
+      "spell": 6247,
+      "target_gameobject": 181597
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the War Mode Orc carries Silithyst again",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 29519,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the mound is used up",
+      "actor": "war",
+      "metric": "nearby_gameobject_count",
+      "entry": 181597,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "The High-Risk Human goes to the Alliance camp",
+      "actor": "risk",
+      "map": 1,
+      "x": -7142.04,
+      "y": 1397.92,
+      "z": 4.32689,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let the teleport finish",
+      "ms": 2000
+    },
+    {
+      "action": "summon_gameobject",
+      "label": "SETUP: a Silithyst Geyser appears at the Alliance camp",
+      "actor": "risk",
+      "entry": 181598
+    },
+    {
+      "action": "cast",
+      "label": "The High-Risk Human opens the geyser",
+      "actor": "risk",
+      "spell": 6247,
+      "target_gameobject": 181598
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the High-Risk Human carries Silithyst",
+      "actor": "risk",
+      "metric": "aura",
+      "spell": 29519,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "area_trigger",
+      "label": "The High-Risk Human steps on the Alliance camp's turn-in",
+      "actor": "risk",
+      "id": 4162
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the High-Risk Human hands in the Silithyst",
+      "actor": "risk",
+      "metric": "aura",
+      "spell": 29519,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and gets quest credit",
+      "actor": "risk",
+      "metric": "quest_objective_count",
+      "quest": 9419,
+      "equals": 1,
+      "within_ms": 2000
+    }
+  ]
+}
