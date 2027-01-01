@@ -140,3 +140,9 @@ UPDATE `gameobject` SET `position_x` = 2280.2, `position_y` = -5225.6001, `posit
     `orientation` = 3.6551, `rotation0` = 0.19149, `rotation1` = -0.711971, `rotation2` = 0.176217,
     `rotation3` = 0.652209
 WHERE `guid` = 6940642 AND `id` = 90489 AND `map` = 0;
+
+-- Encrusted Spear (90532, holds Plaguebloom Spear) is lowered 0.4 yd and tilted, so that it sticks in its tree stump.
+UPDATE `gameobject` SET `position_x` = 1867.55, `position_y` = -4768.5098, `position_z` = 114.0798,
+    `orientation` = 3.7121, `rotation0` = 0.607138, `rotation1` = 0.178029, `rotation2` = -0.743108,
+    `rotation3` = 0.2179
+WHERE `guid` = 6940891 AND `id` = 90532 AND `map` = 0;
