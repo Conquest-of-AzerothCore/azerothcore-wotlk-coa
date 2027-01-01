@@ -192,3 +192,9 @@ UPDATE `gameobject` SET `position_x` = 1741.55, `position_y` = -5428.2622, `posi
     `orientation` = 1.3352, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.619094,
     `rotation3` = 0.785317
 WHERE `guid` = 45662 AND `id` = 151966 AND `map` = 0;
+
+-- Scarlet Gavel (90502, holds Malleus Haereticorum) is turned and tilted on the altar of the Tyr's Hand cathedral.
+UPDATE `gameobject` SET `position_x` = 1569.1899, `position_y` = -5609.77, `position_z` = 115.4245,
+    `orientation` = 3.3537, `rotation0` = 0.028558, `rotation1` = -0.667159, `rotation2` = -0.735224,
+    `rotation3` = 0.116312
+WHERE `guid` = 6940739 AND `id` = 90502 AND `map` = 0;
