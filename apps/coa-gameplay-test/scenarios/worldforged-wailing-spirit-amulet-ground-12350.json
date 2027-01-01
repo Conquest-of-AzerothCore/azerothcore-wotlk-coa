@@ -1,7 +1,12 @@
 {
   "schema": 1,
-  "name": "Wailing Spirit Amulet pickup rests on the ground (#12350)",
-  "contract": "#12350 reported the Worldforged Wailing Spirit Amulet pickup (entry 90627, guid 6941317) unreachable. The map-pass point 2199.0, -2931.6, 110.254 was 5 yd under the ground. Expected: the pickup stands at its first-pass realm point 2214.19, -2926.46, 110.254, within 0.45 yd of the ground (measured -0.39), is not under water and opens with loot.",
+  "name": "Wailing Spirit Amulet pickup hangs on its wooden cross (#12350)",
+  "contract": [
+    "#12350 reported the Worldforged Wailing Spirit Amulet pickup (entry 90627, guid 6941317) unreachable. The",
+    "map-pass point 2199.0, -2931.6, 110.254 was 5 yd under the ground. Its first-pass realm point 2214.19,",
+    "-2926.46, 110.254 is at a wooden cross. Expected: the pickup hangs around the neck of that cross at",
+    "2214.1852, -2926.4117, 110.2516, is not under water and opens with loot."
+  ],
   "timeout_ms": 60000,
   "location": {
     "map": 0,
@@ -39,24 +44,33 @@
     {
       "action": "assert",
       "actor": "p",
-      "label": "DISCRIMINATING: the pickup stands at its restored spot",
+      "label": "DISCRIMINATING: the pickup hangs at its corrected spot",
       "metric": "spawn_distance",
-      "x": 2214.19,
-      "y": -2926.46,
-      "z": 110.254,
-      "max": 0.3,
+      "x": 2214.1852,
+      "y": -2926.4117,
+      "z": 110.2516,
+      "max": 0.03,
       "guid": 6941317,
       "spawn_type": "gameobject"
     },
     {
       "action": "assert",
       "actor": "p",
-      "label": "the pickup rests on the ground (-0.45 to 0.35 yd)",
+      "label": "the pickup hangs on the cross (-0.35 to 0 yd)",
       "metric": "spawn_ground_gap",
-      "min": -0.45,
-      "max": 0.35,
+      "min": -0.35,
+      "max": 0.0,
       "guid": 6941317,
       "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup faces the front of the cross",
+      "metric": "nearby_gameobject_orientation",
+      "entry": 90627,
+      "min": 2.4428,
+      "max": 2.4828
     },
     {
       "action": "assert",

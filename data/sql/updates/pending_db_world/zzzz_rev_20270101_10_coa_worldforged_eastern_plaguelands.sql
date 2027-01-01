@@ -32,3 +32,9 @@ UPDATE `gameobject` SET `position_x` = 2171.8, `position_y` = -3214.1001, `posit
     `orientation` = 0.5386, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.266047,
     `rotation3` = 0.96396
 WHERE `guid` = 6940198 AND `id` = 90519 AND `map` = 0;
+
+-- Glinting Pendant (90627, holds Wailing Spirit Amulet) is turned and now hangs around the neck of its wooden cross.
+UPDATE `gameobject` SET `position_x` = 2214.1852, `position_y` = -2926.4117, `position_z` = 110.2516,
+    `orientation` = 2.4628, `rotation0` = -0.108909, `rotation1` = 0.031554, `rotation2` = 0.937124,
+    `rotation3` = 0.330064
+WHERE `guid` = 6941317 AND `id` = 90627 AND `map` = 0;
