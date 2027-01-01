@@ -12,3 +12,9 @@ UPDATE `gameobject` SET `position_x` = 2846.8, `position_y` = -2586.1001, `posit
     `orientation` = 4.7386, `rotation0` = -0.425846, `rotation1` = 0.397506, `rotation2` = -0.573498,
     `rotation3` = 0.575972
 WHERE `guid` = 6940279 AND `id` = 1345027 AND `map` = 0;
+
+-- Plagued Pitchfork (90615) was 1 yd under the ground of Terrordale. It now leans against the cart there.
+UPDATE `gameobject` SET `position_x` = 2921, `position_y` = -2855.7299, `position_z` = 98.9147,
+    `orientation` = 4.759, `rotation0` = 0.04732, `rotation1` = -0.706027, `rotation2` = 0.031903,
+    `rotation3` = 0.705882
+WHERE `guid` = 6940894 AND `id` = 90615 AND `map` = 0;
