@@ -2147,6 +2147,11 @@ public:
                 return true;
             }
             rewards.push_back(RandomForSpecialization(player, g_mythicItems[uint32(itr - MYTHICAL_CACHES.begin()) + 1]));
+            Loot bonus;
+            bonus.containerGUID = item->GetGUID();
+            bonus.FillLoot(entry, LootTemplates_Item, player, true, true);
+            for (LootItem const& extra : bonus.items)
+                rewards.push_back(extra.itemid);
         }
 
         std::erase(rewards, 0u);
@@ -2155,10 +2160,11 @@ public:
             ChatHandler(player->GetSession()).SendSysMessage("The cache is empty.");
             return true;
         }
+        bool const enoughSlots = player->GetFreeInventorySpace() >= rewards.size();
         for (uint32 reward : rewards)
         {
             ItemPosCountVec dest;
-            if (player->CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, reward, 1) != EQUIP_ERR_OK)
+            if (!enoughSlots || player->CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, reward, 1) != EQUIP_ERR_OK)
             {
                 player->SendEquipError(EQUIP_ERR_INVENTORY_FULL, item, nullptr);
                 return true;
