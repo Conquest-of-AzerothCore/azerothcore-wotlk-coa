@@ -160,3 +160,10 @@ UPDATE `gameobject` SET `position_x` = 1724, `position_y` = -4557.7002, `positio
     `orientation` = 0.8648, `rotation0` = 0.182054, `rotation1` = -0.394461, `rotation2` = 0.377437,
     `rotation3` = 0.817801
 WHERE `guid` = 6940573 AND `id` = 90611 AND `map` = 0;
+
+-- Praetorian Helmet (90530, holds Watchman Helm) stood beside the tower wall in Tyr's Hand. It now leans against the
+-- wall, 0.6 yd away.
+UPDATE `gameobject` SET `position_x` = 1815.2153, `position_y` = -5200.6786, `position_z` = 148.9725,
+    `orientation` = 1.3369, `rotation0` = 0.141705, `rotation1` = -0.182851, `rotation2` = 0.60258,
+    `rotation3` = 0.763795
+WHERE `guid` = 6941323 AND `id` = 90530 AND `map` = 0;
