@@ -1,0 +1,506 @@
+{
+  "schema": 1,
+  "name": "Mythical Caches hold four potion recipes at 1% each",
+  "contract": "Every Mythical Cache (Mythic 1 to 12) rolls Recipe: Potion of Lightning Reflexes (6001), Potion of Spell Power (6003), Potency Potion (6005) and Potion of Lesser Haste (6007) at 1% each, independently. Each rate is measured over 10000 fills, where the standard deviation is 0.1 percentage points, so the accepted range of 0.4 to 1.6 is six deviations wide on each side.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "opener",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 1 cache: Recipe: Potion of Lightning Reflexes at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093952,
+      "item": 6001,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 1 cache: Recipe: Potion of Spell Power at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093952,
+      "item": 6003,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 1 cache: Recipe: Potency Potion at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093952,
+      "item": 6005,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 1 cache: Recipe: Potion of Lesser Haste at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093952,
+      "item": 6007,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 2 cache: Recipe: Potion of Lightning Reflexes at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093963,
+      "item": 6001,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 2 cache: Recipe: Potion of Spell Power at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093963,
+      "item": 6003,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 2 cache: Recipe: Potency Potion at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093963,
+      "item": 6005,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 2 cache: Recipe: Potion of Lesser Haste at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093963,
+      "item": 6007,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 3 cache: Recipe: Potion of Lightning Reflexes at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093964,
+      "item": 6001,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 3 cache: Recipe: Potion of Spell Power at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093964,
+      "item": 6003,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 3 cache: Recipe: Potency Potion at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093964,
+      "item": 6005,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 3 cache: Recipe: Potion of Lesser Haste at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093964,
+      "item": 6007,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 4 cache: Recipe: Potion of Lightning Reflexes at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093965,
+      "item": 6001,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 4 cache: Recipe: Potion of Spell Power at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093965,
+      "item": 6003,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 4 cache: Recipe: Potency Potion at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093965,
+      "item": 6005,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 4 cache: Recipe: Potion of Lesser Haste at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093965,
+      "item": 6007,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 5 cache: Recipe: Potion of Lightning Reflexes at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093966,
+      "item": 6001,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 5 cache: Recipe: Potion of Spell Power at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093966,
+      "item": 6003,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 5 cache: Recipe: Potency Potion at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093966,
+      "item": 6005,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 5 cache: Recipe: Potion of Lesser Haste at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093966,
+      "item": 6007,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 6 cache: Recipe: Potion of Lightning Reflexes at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093967,
+      "item": 6001,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 6 cache: Recipe: Potion of Spell Power at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093967,
+      "item": 6003,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 6 cache: Recipe: Potency Potion at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093967,
+      "item": 6005,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 6 cache: Recipe: Potion of Lesser Haste at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093967,
+      "item": 6007,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 7 cache: Recipe: Potion of Lightning Reflexes at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093968,
+      "item": 6001,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 7 cache: Recipe: Potion of Spell Power at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093968,
+      "item": 6003,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 7 cache: Recipe: Potency Potion at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093968,
+      "item": 6005,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 7 cache: Recipe: Potion of Lesser Haste at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093968,
+      "item": 6007,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 8 cache: Recipe: Potion of Lightning Reflexes at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093995,
+      "item": 6001,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 8 cache: Recipe: Potion of Spell Power at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093995,
+      "item": 6003,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 8 cache: Recipe: Potency Potion at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093995,
+      "item": 6005,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 8 cache: Recipe: Potion of Lesser Haste at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093995,
+      "item": 6007,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 9 cache: Recipe: Potion of Lightning Reflexes at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093996,
+      "item": 6001,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 9 cache: Recipe: Potion of Spell Power at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093996,
+      "item": 6003,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 9 cache: Recipe: Potency Potion at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093996,
+      "item": 6005,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 9 cache: Recipe: Potion of Lesser Haste at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093996,
+      "item": 6007,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 10 cache: Recipe: Potion of Lightning Reflexes at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093997,
+      "item": 6001,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 10 cache: Recipe: Potion of Spell Power at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093997,
+      "item": 6003,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 10 cache: Recipe: Potency Potion at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093997,
+      "item": 6005,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 10 cache: Recipe: Potion of Lesser Haste at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093997,
+      "item": 6007,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 11 cache: Recipe: Potion of Lightning Reflexes at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093998,
+      "item": 6001,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 11 cache: Recipe: Potion of Spell Power at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093998,
+      "item": 6003,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 11 cache: Recipe: Potency Potion at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093998,
+      "item": 6005,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 11 cache: Recipe: Potion of Lesser Haste at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093998,
+      "item": 6007,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 12 cache: Recipe: Potion of Lightning Reflexes at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093999,
+      "item": 6001,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 12 cache: Recipe: Potion of Spell Power at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093999,
+      "item": 6003,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 12 cache: Recipe: Potency Potion at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093999,
+      "item": 6005,
+      "min": 0.4,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "Mythic 12 cache: Recipe: Potion of Lesser Haste at 1%",
+      "actor": "opener",
+      "metric": "item_loot_item_rate",
+      "entry": 2093999,
+      "item": 6007,
+      "min": 0.4,
+      "max": 1.6
+    }
+  ]
+}
