@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "name": "Bank Tab Vouchers need the bank on a realm that unlocks the whole Vanity collection",
+  "contract": [
+    "CoA.UnlockAllVanity hands out every Vanity item except the banks, which still have to be acquired. A Realm Bank Tab Voucher (1180485) is therefore refused there as well until the account owns the Realm Bank (1180097), and sold afterwards."
+  ],
+  "timeout_ms": 90000,
+  "vanity_ownership": {"unlock_all": true, "starter_items": []},
+  "location": {"map": 0, "x": -8914, "y": -133, "z": 80.6, "o": 0},
+  "players": [
+    {"id": "anyone", "race": 1, "class": 1, "level": 60}
+  ],
+  "creatures": [
+    {"id": "tiraxis_anyone", "owner": "anyone", "entry": 900007, "distance": 2, "faction": 35}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 2000},
+    {"action": "assert", "label": "SETUP: the Realm Bank is not in the collection", "actor": "anyone", "metric": "vanity_owned", "item": 1180097, "equals": 0},
+    {"action": "gossip_hello", "actor": "anyone", "target": "tiraxis_anyone"},
+    {"action": "gossip_select", "actor": "anyone", "option": 2, "label": "Convenience Items"},
+    {"action": "assert", "label": "Tiraxis still lists the Realm Bank Tab Voucher", "actor": "anyone", "metric": "vendor_extended_cost", "item": 1180485, "equals": 10502, "within_ms": 2000},
+    {"action": "add_item", "actor": "anyone", "item": 975001, "count": 9600},
+    {"action": "client_packet", "label": "Buy a Realm Bank Tab Voucher without the bank", "actor": "anyone", "opcode": 418, "consumed": false, "fields": [{"actor_guid": "tiraxis_anyone"}, {"u32": 1180485}, {"vendor_slot": 1180485}, {"u32": 1}, {"u8": 0}]},
+    {"action": "wait", "ms": 1000},
+    {"action": "assert", "label": "DISCRIMINATING: the voucher is refused", "actor": "anyone", "metric": "item_count", "item": 1180485, "equals": 0},
+    {"action": "assert", "label": "No Bazaar Tokens are taken", "actor": "anyone", "metric": "item_count", "item": 975001, "equals": 9600},
+    {"action": "add_item", "actor": "anyone", "item": 1180097, "count": 1},
+    {"action": "assert", "label": "The Realm Bank is in the collection", "actor": "anyone", "metric": "vanity_owned", "item": 1180097, "equals": 1, "within_ms": 2000},
+    {"action": "client_packet", "label": "Buy it with the bank", "actor": "anyone", "opcode": 418, "consumed": false, "fields": [{"actor_guid": "tiraxis_anyone"}, {"u32": 1180485}, {"vendor_slot": 1180485}, {"u32": 1}, {"u8": 0}]},
+    {"action": "assert", "label": "CONTROL: the voucher is sold", "actor": "anyone", "metric": "item_count", "item": 1180485, "equals": 1, "within_ms": 2000},
+    {"action": "assert", "label": "for 9600 Bazaar Tokens", "actor": "anyone", "metric": "item_count", "item": 975001, "equals": 0},
+    {"action": "use_item", "label": "Use the voucher", "actor": "anyone", "item": 1180485, "spell": 92079},
+    {"action": "assert", "label": "CONTROL: the voucher is consumed", "actor": "anyone", "metric": "item_count", "item": 1180485, "equals": 0, "within_ms": 2000},
+    {"action": "assert", "label": "A Realm Bank tab is unlocked", "actor": "anyone", "metric": "system_message_contains", "text": "A new tab has been unlocked in your realm bank.", "equals": 1, "within_ms": 2000}
+  ]
+}
