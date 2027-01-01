@@ -32,6 +32,12 @@
                       "value":  1
                   },
                   {
+                      "action":  "set_aura",
+                      "actor":  "p",
+                      "spell":  642,
+                      "stacks":  1
+                  },
+                  {
                       "action":  "wait",
                       "ms":  3000
                   },
@@ -92,12 +98,6 @@
                       "equals":  0,
                       "guid":  6941013,
                       "spawn_type":  "gameobject"
-                  },
-                  {
-                      "action":  "set_aura",
-                      "actor":  "p",
-                      "spell":  642,
-                      "stacks":  1
                   },
                   {
                       "action":  "cast",
