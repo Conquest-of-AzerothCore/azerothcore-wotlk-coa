@@ -1,3 +1,4 @@
+#include "CoADungeonTuning.h"
 #include "AllCreatureScript.h"
 #include "AllSpellScript.h"
 #include "AscensionBossControlRolesPolicy.h"
@@ -893,7 +894,7 @@ namespace
         SpellNonMeleeDamage damage(source, target, info,
             school != SPELL_SCHOOL_MASK_NONE ? school : info->GetSchoolMask());
         if (raw)
-            damage.damage = amount;
+            damage.damage = DungeonTuning::HealCheckDamage(source, target, info, damage.schoolMask, amount);
         else
             source->CalculateSpellDamageTaken(&damage,
                 int32(target->SpellDamageBonusTaken(source, info, amount, SPELL_DIRECT_DAMAGE)), info);
@@ -3433,9 +3434,15 @@ namespace
             boss->TextEmote("The void collapses!", nullptr, true);
             std::vector<Player*> players = PlayersNear(boss);
             SendCastGo(boss, SpellVoidCollapse, nullptr, AsUnits(players));
+            bool const healCheck = DungeonTuning::UseHealChecks(boss->GetMap());
             for (Player* player : players)
-                Unit::Kill(boss, player);
-            if (boss->IsAIEnabled && boss->AI())
+            {
+                if (healCheck)
+                    Hit(boss, player, SpellVoidCollapse, player->CountPctFromMaxHealth(120), SPELL_SCHOOL_MASK_SHADOW, true);
+                else
+                    Unit::Kill(boss, player);
+            }
+            if (!healCheck && boss->IsAIEnabled && boss->AI())
                 boss->AI()->EnterEvadeMode();
         });
     }

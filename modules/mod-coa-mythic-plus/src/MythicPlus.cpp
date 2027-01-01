@@ -1313,7 +1313,7 @@ namespace
         run.state = STATE_COUNTDOWN;
         run.countdownMs = COUNTDOWN_MS;
         Ascension::BattleResurrection::StartMythicPlusRun(map);
-        DungeonTuning::OnMythicPlusStart(map);
+        DungeonTuning::OnMythicPlusStart(map, std::max(run.scaling.physical, run.scaling.magic));
         ScaleForces(map->GetId(), uint32(map->GetDifficulty()), run);
 
 

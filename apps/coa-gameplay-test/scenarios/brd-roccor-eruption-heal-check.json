@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "name": "Mythic BRD: double Crystalline Eruption leaves a healing window",
+  "contract": [
+    "With CoA.DungeonDifficulty.Mythic.BossSpellHealthScaling = 0 each crystal deals 3928 in one hit, so two deal 7856 at once.",
+    "Requires CoA.Mythic.ExtraAbilities.Enable = 1. Leave both Magma Crystals (9980028) alive.",
+    "Observe damage on a non-tank. Both eruptions (9985125) share the same first-second budget, then keep dealing damage over several seconds."
+  ],
+  "timeout_ms": 180000,
+  "dungeon_difficulty": {
+    "mythic": {
+      "boss_spell_health_scaling": false
+    }
+  },
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "g1",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "g2",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "g3",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "g4",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "g1",
+      "target": "g2"
+    },
+    {
+      "action": "group",
+      "actor": "g1",
+      "target": "g3"
+    },
+    {
+      "action": "group",
+      "actor": "g1",
+      "target": "g4"
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "g1",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "label": "g1 enters Blackrock Depths",
+      "actor": "g1",
+      "map": 230,
+      "x": 538.788,
+      "y": -198.644,
+      "z": -56.1377
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: g1 is in Blackrock Depths",
+      "actor": "g1",
+      "metric": "map_id",
+      "equals": 230,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Depths on Mythic",
+      "actor": "g1",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "teleport",
+      "label": "g2 enters Blackrock Depths",
+      "actor": "g2",
+      "map": 230,
+      "x": 538.788,
+      "y": -198.644,
+      "z": -56.1377
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: g2 is in Blackrock Depths",
+      "actor": "g2",
+      "metric": "map_id",
+      "equals": 230,
+      "within_ms": 10000
+    },
+    {
+      "action": "teleport",
+      "label": "g3 enters Blackrock Depths",
+      "actor": "g3",
+      "map": 230,
+      "x": 538.788,
+      "y": -198.644,
+      "z": -56.1377
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: g3 is in Blackrock Depths",
+      "actor": "g3",
+      "metric": "map_id",
+      "equals": 230,
+      "within_ms": 10000
+    },
+    {
+      "action": "teleport",
+      "actor": "g4",
+      "map": 230,
+      "x": 538.788,
+      "y": -198.644,
+      "z": -56.1377
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: g4 is in Blackrock Depths",
+      "actor": "g4",
+      "metric": "map_id",
+      "equals": 230,
+      "within_ms": 10000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "g1",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "g2",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "g3",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "g4",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "summon",
+      "actor": "g1",
+      "entry": 9025,
+      "as": "roccor",
+      "distance": 3
+    },
+    {
+      "action": "creature_attack",
+      "actor": "roccor",
+      "target": "g1"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "g1",
+      "target": "roccor",
+      "pct": 60
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "g1",
+      "target": "roccor",
+      "pct": 58
+    },
+    {
+      "action": "assert",
+      "label": "Both crystals spawned",
+      "actor": "g1",
+      "metric": "nearby_creature_count",
+      "entry": 9980028,
+      "equals": 2,
+      "within_ms": 22000
+    },
+    {
+      "action": "assert",
+      "actor": "g2",
+      "target": "g2",
+      "caster": "roccor",
+      "spell": 9985125,
+      "label": "The first eruption lands",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 450
+    },
+    {
+      "action": "assert",
+      "actor": "g2",
+      "target": "g2",
+      "caster": "roccor",
+      "spell": 9985125,
+      "label": "Two simultaneous eruptions share the burst limit",
+      "metric": "spell_damage_total",
+      "min": 1,
+      "max": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 2200
+    },
+    {
+      "action": "assert",
+      "actor": "g2",
+      "target": "g2",
+      "caster": "roccor",
+      "spell": 9985125,
+      "label": "Damage continues after a healer can react",
+      "metric": "spell_damage_total",
+      "min": 3001,
+      "max": 6000
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "g2",
+      "target": "g2",
+      "caster": "roccor",
+      "spell": 9985125,
+      "label": "Both crystals contribute damage beyond the initial hit",
+      "metric": "spell_damage_total",
+      "min": 6000,
+      "max": 7856
+    },
+    {
+      "action": "assert",
+      "actor": "g2",
+      "target": "g2",
+      "caster": "roccor",
+      "spell": 9985125,
+      "label": "No individual hit is lethal burst",
+      "metric": "spell_damage_max",
+      "min": 1,
+      "max": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "g2",
+      "target": "g2",
+      "caster": "roccor",
+      "spell": 9985125,
+      "label": "Damage is spread over multiple ticks",
+      "metric": "spell_damage_count",
+      "min": 5
+    }
+  ]
+}

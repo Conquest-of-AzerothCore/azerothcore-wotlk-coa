@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "name": "Mythic+: the healing window grows with the keystone",
+  "contract": [
+    "In a +10 Cathedral key (x2.07 damage) two unowned Anvilrage Guardsmen cast six Chain Lightnings at one player within 250 ms.",
+    "The player takes at most 3,000 x 2.07 = 6,210 at once; the rest arrives over the following seconds."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "label": "SETUP: Mythic+ released up to +40",
+      "command": "mythic stage 4",
+      "restore": "mythic stage"
+    },
+    {
+      "action": "console",
+      "command": "mythic week 39"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_phase",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "hero",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 189,
+      "x": 855.683,
+      "y": 1321.5,
+      "z": 18.6709
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic Scarlet Monastery",
+      "actor": "hero",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 1233407,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "actor": "hero",
+      "item": 1233407,
+      "spell": 161
+    },
+    {
+      "action": "client_packet",
+      "actor": "hero",
+      "opcode": 1319
+    },
+    {
+      "action": "wait",
+      "ms": 11000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: keystone run is active",
+      "actor": "hero",
+      "metric": "server_packets",
+      "opcode": 2312,
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 8891,
+      "as": "guard0",
+      "distance": 4,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "actor": "guard0",
+      "target": "hero"
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 8891,
+      "as": "guard1",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "actor": "guard1",
+      "target": "hero"
+    },
+    {
+      "action": "cast",
+      "actor": "guard0",
+      "target": "hero",
+      "spell": 2100080,
+      "triggered": true
+    },
+    {
+      "action": "cast",
+      "actor": "guard1",
+      "target": "hero",
+      "spell": 2100080,
+      "triggered": true
+    },
+    {
+      "action": "cast",
+      "actor": "guard0",
+      "target": "hero",
+      "spell": 2100080,
+      "triggered": true
+    },
+    {
+      "action": "cast",
+      "actor": "guard1",
+      "target": "hero",
+      "spell": 2100080,
+      "triggered": true
+    },
+    {
+      "action": "cast",
+      "actor": "guard0",
+      "target": "hero",
+      "spell": 2100080,
+      "triggered": true
+    },
+    {
+      "action": "cast",
+      "actor": "guard1",
+      "target": "hero",
+      "spell": 2100080,
+      "triggered": true
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "label": "The +10 window is shared and larger than the base Mythic window",
+      "caster_entry": 8891,
+      "target": "hero",
+      "spell": 2100080,
+      "metric": "spell_damage_total",
+      "min": 3001,
+      "max": 6210
+    },
+    {
+      "action": "wait",
+      "ms": 6800
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "label": "The overflow is paid back after the reaction window",
+      "caster_entry": 8891,
+      "target": "hero",
+      "spell": 2100080,
+      "metric": "spell_damage_total",
+      "min": 6211,
+      "max": 24840
+    },
+    {
+      "action": "console",
+      "command": "mythic week"
+    }
+  ]
+}

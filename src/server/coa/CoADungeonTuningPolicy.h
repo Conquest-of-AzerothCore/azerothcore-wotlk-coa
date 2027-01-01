@@ -10,6 +10,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
+#include <deque>
 #include <limits>
 #include <map>
 #include <sstream>
@@ -18,6 +19,63 @@
 
 namespace DungeonTuning
 {
+struct SpellBurstWindow
+{
+    struct Split
+    {
+        std::uint32_t immediate;
+        std::uint32_t deferred;
+    };
+
+    static std::uint32_t Limit(std::uint32_t health, float keystone = 1.0f)
+    {
+        float const growth = std::max(keystone, 1.0f);
+        std::uint64_t const share = std::min<std::uint64_t>(65 + std::uint64_t((growth - 1.0f) * 20.0f + 0.5f), 85);
+        std::uint32_t const flat = std::uint32_t(3000.0f * growth + 0.5f);
+        return std::clamp<std::uint32_t>(std::uint32_t(std::uint64_t(health) * share / 100), 1, flat);
+    }
+
+    std::uint32_t Available(std::uint64_t now, std::uint32_t limit)
+    {
+        while (!recent.empty() && recent.front().first + 1000 <= now)
+            recent.pop_front();
+        for (auto const& hit : recent)
+            limit -= std::min(limit, hit.second);
+        return limit;
+    }
+
+    void Record(std::uint64_t now, std::uint32_t amount)
+    {
+        if (!amount)
+            return;
+        if (!recent.empty() && recent.back().first == now)
+            recent.back().second += amount;
+        else
+            recent.emplace_back(now, amount);
+    }
+
+    Split Resolve(std::uint64_t now, std::uint32_t health, std::uint32_t damage, std::uint32_t queued,
+        float keystone = 1.0f)
+    {
+        std::uint32_t const limit = Limit(health, keystone);
+        std::uint32_t available = Available(now, limit);
+        if (queued)
+            available = std::min(available, limit - std::min(queued, limit / 2));
+        std::uint32_t const immediate = std::min(available, damage > limit ? (limit + 1) / 2 : damage);
+        Record(now, immediate);
+        std::uint32_t const room = limit * 3 - std::min(queued, limit * 3);
+        std::uint32_t const total = std::uint32_t(std::min<std::uint64_t>(damage, std::uint64_t(health) * 120 / 100));
+        return { immediate, std::min(room, total - std::min(total, immediate)) };
+    }
+
+    static std::uint32_t Portion(std::uint32_t remaining, std::uint32_t ticks, std::uint32_t budget)
+    {
+        return std::min(budget, (remaining + ticks - 1) / ticks);
+    }
+
+    std::deque<std::pair<std::uint64_t, std::uint32_t>> recent;
+};
+
 constexpr float MinimumPercent = 5.0f;
 constexpr float MaximumPercent = 1100.0f;
 

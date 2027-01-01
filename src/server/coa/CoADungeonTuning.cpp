@@ -13,6 +13,9 @@
 #include "Config.h"
 #include "Creature.h"
 #include "DBCStores.h"
+#include "DungeonModePolicy.h"
+#include "ObjectAccessor.h"
+#include "SpellMgr.h"
 #include "Log.h"
 #include "Map.h"
 #include "Player.h"
@@ -25,6 +28,7 @@
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <deque>
 #include <map>
 #include <mutex>
 #include <optional>
@@ -111,7 +115,7 @@ namespace
     std::atomic<bool> ApplyToMythicPlusActive{ true };
     std::atomic<bool> HasMythicPlusInstances{ false };
     std::atomic<bool> HasMythicPreConfigHealth{ false };
-    std::unordered_set<uint32> MythicPlusInstances;
+    std::unordered_map<uint32, float> MythicPlusInstances;
     std::unordered_map<uint32, std::unordered_map<ObjectGuid, uint32>> MythicPreConfigHealth;
 
     size_t TierIndex(DifficultyTier tier)
@@ -467,11 +471,162 @@ public:
     }
 };
 
+namespace
+{
+    constexpr char HealCheckKey[] = "coa.dungeon.healcheck";
+
+    struct DelayedHit
+    {
+        ObjectGuid source;
+        uint32 spell;
+        SpellSchoolMask school;
+        uint32 remaining;
+        uint64 next;
+        uint32 ticks = 4;
+    };
+
+    struct HealCheck final : DataMap::Base
+    {
+        uint32 instance = 0;
+        DungeonTuning::SpellBurstWindow window;
+        std::deque<DelayedHit> pending;
+        bool scheduled = false;
+    };
+
+    float KeystoneDamageFactor(Map const* map)
+    {
+        if (!HasMythicPlusInstances.load())
+            return 1.0f;
+        std::lock_guard<std::mutex> guard(Lock);
+        auto const itr = MythicPlusInstances.find(map->GetInstanceId());
+        return itr != MythicPlusInstances.end() ? itr->second : 1.0f;
+    }
+
+    void ScheduleHealCheck(Player* player, HealCheck& state)
+    {
+        if (state.scheduled || state.pending.empty())
+            return;
+        state.scheduled = true;
+        player->m_Events.AddEventAtOffset([player]
+        {
+            HealCheck* check = player->CustomData.Get<HealCheck>(HealCheckKey);
+            if (!check)
+                return;
+            check->scheduled = false;
+            if (!player->IsAlive() || !player->IsInWorld() || player->GetInstanceId() != check->instance
+                || !DungeonTuning::UseHealChecks(player->GetMap()))
+            {
+                player->CustomData.Erase(HealCheckKey);
+                return;
+            }
+
+            uint64 const now = player->m_Events.CalculateTime(0);
+            uint32 const limit = DungeonTuning::SpellBurstWindow::Limit(player->GetMaxHealth(),
+                KeystoneDamageFactor(player->GetMap()));
+            uint32 budget = std::min(check->window.Available(now, limit), (limit + 1) / 2);
+            size_t count = check->pending.size();
+            while (count-- && budget && !check->pending.empty())
+            {
+                DelayedHit hit = check->pending.front();
+                check->pending.pop_front();
+                Creature* source = ObjectAccessor::GetCreature(*player, hit.source);
+                SpellInfo const* info = sSpellMgr->GetSpellInfo(hit.spell);
+                if (!source || !source->IsAlive() || source->IsInEvadeMode() || !info
+                    || !source->IsInCombat() || source->IsControlledByPlayer())
+                    continue;
+                if (hit.next > now)
+                {
+                    check->pending.push_back(hit);
+                    continue;
+                }
+
+                uint32 const portion = DungeonTuning::SpellBurstWindow::Portion(hit.remaining, hit.ticks, budget);
+                hit.remaining -= portion;
+                if (hit.remaining)
+                {
+                    hit.ticks = std::max(1u, hit.ticks - 1);
+                    hit.next = now + 1000;
+                    check->pending.push_back(hit);
+                }
+                if (player->IsImmunedToDamageOrSchool(hit.school))
+                    continue;
+                budget -= portion;
+                check->window.Record(now, portion);
+                SpellNonMeleeDamage log(source, player, info, hit.school);
+                log.damage = portion;
+                Unit::DealDamageMods(player, log.damage, &log.absorb);
+                source->SendSpellNonMeleeDamageLog(&log);
+                Unit::DealDamage(source, player, log.damage, nullptr, DOT, hit.school, info, true);
+                check = player->CustomData.Get<HealCheck>(HealCheckKey);
+                if (!check || !player->IsAlive())
+                    return;
+            }
+            ScheduleHealCheck(player, *check);
+        }, Milliseconds(1000));
+    }
+}
+
+bool DungeonTuning::UseHealChecks(Map const* map)
+{
+    return map && map->IsNonRaidDungeon() && map->GetSpawnMode() == DungeonMode::SpawnModeMythic;
+}
+
+uint32 DungeonTuning::HealCheckDamage(Unit* attacker, Unit* victim, SpellInfo const* spell, uint32 school, uint32 damage)
+{
+    if (!damage || !spell || !attacker || !attacker->IsCreature() || !victim || !victim->IsPlayer()
+        || !victim->IsAlive() || !victim->IsInWorld() || !UseHealChecks(victim->GetMap())
+        || attacker->GetMap() != victim->GetMap() || attacker->IsControlledByPlayer()
+        || attacker->GetCharmerOrOwnerPlayerOrPlayerItself() || DungeonSpellDamage::IsHealthShare(spell))
+        return damage;
+
+    Player* player = victim->ToPlayer();
+    HealCheck& state = *player->CustomData.GetDefault<HealCheck>(HealCheckKey);
+    if (state.instance != player->GetInstanceId())
+    {
+        state.pending.clear();
+        state.window.recent.clear();
+        state.instance = player->GetInstanceId();
+    }
+    uint64 const now = player->m_Events.CalculateTime(0);
+    uint32 queued = 0;
+    for (DelayedHit const& hit : state.pending)
+        queued += hit.remaining;
+    auto const [immediate, deferred] = state.window.Resolve(now, player->GetMaxHealth(), damage, queued,
+        KeystoneDamageFactor(player->GetMap()));
+    if (deferred)
+    {
+        Unit* source = attacker;
+        if (TempSummon* summon = attacker->ToTempSummon())
+            if (Unit* owner = summon->GetSummonerUnit(); owner && owner->IsCreature())
+                source = owner;
+        state.pending.push_back({ source->GetGUID(), spell->Id, SpellSchoolMask(school), deferred, now + 1000 });
+        ScheduleHealCheck(player, state);
+    }
+    return immediate;
+}
+
 class CoADungeonTuningDamage final : public UnitScript
 {
 public:
     CoADungeonTuningDamage() : UnitScript("CoADungeonTuningDamage", true,
-        { UNITHOOK_MODIFY_MELEE_DAMAGE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN, UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK }) { }
+        { UNITHOOK_MODIFY_MELEE_DAMAGE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN, UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK,
+          UNITHOOK_MODIFY_RESOLVED_SPELL_DAMAGE, UNITHOOK_ON_UNIT_DEATH }) { }
+
+    void ModifyResolvedSpellDamage(DamageInfo& damage) override
+    {
+        damage.LimitDamage(DungeonTuning::HealCheckDamage(damage.GetAttacker(), damage.GetVictim(),
+            damage.GetSpellInfo(), damage.GetSchoolMask(), damage.GetDamage()));
+    }
+
+    void OnUnitDeath(Unit* unit, Unit*) override
+    {
+        if (unit && unit->IsPlayer())
+            if (HealCheck* state = unit->CustomData.Get<HealCheck>(HealCheckKey))
+            {
+                state->pending.clear();
+                state->window.recent.clear();
+            }
+    }
 
     void ModifyMeleeDamage(Unit*, Unit* attacker, uint32& damage) override
     {
@@ -681,7 +836,7 @@ bool DungeonTuning::IsMythicPlusRun(Map const* map)
     return map && IsMythicPlusInstance(map);
 }
 
-void DungeonTuning::OnMythicPlusStart(Map* map)
+void DungeonTuning::OnMythicPlusStart(Map* map, float damageFactor)
 {
     if (!map || !map->IsNonRaidDungeon() || map->GetDifficulty() != DUNGEON_DIFFICULTY_EPIC)
         return;
@@ -691,7 +846,7 @@ void DungeonTuning::OnMythicPlusStart(Map* map)
     {
         std::lock_guard<std::mutex> guard(Lock);
         uint32 const instanceId = map->GetInstanceId();
-        MythicPlusInstances.insert(instanceId);
+        MythicPlusInstances[instanceId] = damageFactor;
         HasMythicPlusInstances = true;
         auto preItr = MythicPreConfigHealth.find(instanceId);
         if (preItr != MythicPreConfigHealth.end())
