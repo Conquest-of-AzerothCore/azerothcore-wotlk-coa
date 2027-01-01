@@ -57,3 +57,9 @@ UPDATE `gameobject` SET `position_x` = 1601.2, `position_y` = -3258.5692, `posit
     `orientation` = 6.0933, `rotation0` = -0.006617, `rotation1` = 0.022543, `rotation2` = -0.094607,
     `rotation3` = 0.995237
 WHERE `guid` = 6940957 AND `id` = 90472 AND `map` = 0;
+
+-- Adventurer's Boots (90486, holds Resilient Stompers) is raised 0.2 yd and tilted by 24 degrees.
+UPDATE `gameobject` SET `position_x` = 2306.2, `position_y` = -4141.2998, `position_z` = 90.624,
+    `orientation` = 4.1859, `rotation0` = -0.103952, `rotation1` = -0.178449, `rotation2` = -0.838504,
+    `rotation3` = 0.504243
+WHERE `guid` = 6940951 AND `id` = 90486 AND `map` = 0;
