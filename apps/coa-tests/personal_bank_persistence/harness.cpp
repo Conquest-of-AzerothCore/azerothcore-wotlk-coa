@@ -415,7 +415,7 @@ int main()
         player.Money = MAX_MONEY_AMOUNT - 10;
         WorldPacket wdCap;
         wdCap.Banker = bank.Vault;
-        wdCap.Money = 500;
+        wdCap.Money = 300;
         HandleWithdrawMoney(&player, bank, wdCap);
         assert(CharacterDatabase.Committed.empty());
         assert(CharacterDatabase.DirectExecutes == 0);
