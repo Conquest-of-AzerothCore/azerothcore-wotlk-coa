@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Glowing Ring (Ring of Memorial) stands at its corrected spot",
+  "contract": [
+    "The Worldforged Glowing Ring pickup (90526, guid 6940965) was shown 2.5 yd across at a grave in",
+    "Darrowshire. It is now 0.2 size and lies on the edge of the sarcophagus there. It opens and holds Ring of",
+    "Memorial (410148)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 1375.48,
+    "y": -3699.0,
+    "z": 77.43,
+    "o": 4.19
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Glowing Ring is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90526,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Glowing Ring stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6940965,
+      "spawn_type": "gameobject",
+      "x": 1374.7261,
+      "y": -3700.3,
+      "z": 78.1935,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "Glowing Ring is level with the sarcophagus ledge, 0.75 yd above the terrain",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940965,
+      "spawn_type": "gameobject",
+      "min": 0.55,
+      "max": 0.9
+    },
+    {
+      "action": "assert",
+      "label": "Glowing Ring is 0.2 size",
+      "actor": "p",
+      "metric": "nearby_gameobject_scale",
+      "entry": 90526,
+      "min": 0.19,
+      "max": 0.21
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 90526
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "Glowing Ring opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Glowing Ring offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 410148,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}
