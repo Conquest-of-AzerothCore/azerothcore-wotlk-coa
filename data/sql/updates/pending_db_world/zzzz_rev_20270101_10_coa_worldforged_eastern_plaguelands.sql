@@ -154,3 +154,9 @@ UPDATE `gameobject` SET `position_x` = 1374.7261, `position_y` = -3700.3, `posit
     `rotation3` = 0.418598
 WHERE `guid` = 6940965 AND `id` = 90526 AND `map` = 0;
 UPDATE `gameobject_template` SET `size` = 0.2 WHERE `entry` = 90526;
+
+-- Fisherman Bag (90611, holds Gravewood Belt) was 0.5 yd under the ground at Lake Mereldar. It now lies on the ground.
+UPDATE `gameobject` SET `position_x` = 1724, `position_y` = -4557.7002, `position_z` = 71.8982,
+    `orientation` = 0.8648, `rotation0` = 0.182054, `rotation1` = -0.394461, `rotation2` = 0.377437,
+    `rotation3` = 0.817801
+WHERE `guid` = 6940573 AND `id` = 90611 AND `map` = 0;
