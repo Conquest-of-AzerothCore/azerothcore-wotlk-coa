@@ -16,12 +16,13 @@ def main():
     extractions = (
         ('STORE_MONEY', 'void StoreMoney('),
         ('STORE_TAB', 'void StoreTab('),
-        ('HANDLE_DEPOSIT_MONEY', 'void HandleDepositMoney('),
         ('HANDLE_WITHDRAW_MONEY', 'void HandleWithdrawMoney('),
-        ('HANDLE_BUY_TAB', 'void HandleBuyTab('),
         ('HANDLE_UPDATE_TAB', 'void HandleUpdateTab('),
         ('HANDLE_SET_TAB_TEXT', 'void HandleSetTabText('),
         ('ADD_TAB_IN_TRANSACTION', 'bool AddTabInTransaction('),
+        ('VOUCHER_BANK_KIND', 'std::optional<uint8> VoucherBankKind('),
+        ('OWNS_BANK_IN_COLLECTION', 'bool OwnsBankInCollection('),
+        ('TELL_MISSING_BANK', 'void TellMissingBank('),
         ('VOUCHER_SCRIPT', 'class item_ascension_bank_tab_voucher : public ItemScript'),
     )
     for marker, signature in extractions:

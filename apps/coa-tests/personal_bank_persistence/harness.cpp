@@ -24,7 +24,6 @@ constexpr uint8 OWNER_CHARACTER = 0;
 constexpr uint8 OWNER_REALM = 1;
 constexpr bool SEND_ALL_SLOTS = true;
 constexpr uint32 MAX_MONEY_AMOUNT = 0x7FFFFFFF - 1;
-constexpr uint8 GUILD_BANK_LOG_DEPOSIT_MONEY = 4;
 constexpr uint8 GUILD_BANK_LOG_WITHDRAW_MONEY = 5;
 constexpr uint32 EQUIP_ERR_NONE = 0;
 
@@ -217,6 +216,10 @@ struct ChatHandler
     explicit ChatHandler(WorldSession*) { }
     template <typename... Args>
     void PSendSysMessage(std::string_view, Args const&...) { }
+    void SendNotification(std::string_view text) { LastNotification = text; }
+    void SendSysMessage(std::string_view) { }
+
+    static inline std::string LastNotification;
 };
 
 struct ScriptMgrMock
@@ -240,19 +243,6 @@ struct WorldPacket
 
 namespace WorldPackets::Guild
 {
-struct GuildBankDepositMoney
-{
-    WorldPacket Pkt;
-    ObjectGuid Banker;
-    uint32 Money = 0;
-    explicit GuildBankDepositMoney(WorldPacket&& p) : Pkt(std::move(p)) { }
-    void Read()
-    {
-        Banker = Pkt.Banker;
-        Money = Pkt.Money;
-    }
-};
-
 struct GuildBankWithdrawMoney
 {
     WorldPacket Pkt;
@@ -263,19 +253,6 @@ struct GuildBankWithdrawMoney
     {
         Banker = Pkt.Banker;
         Money = Pkt.Money;
-    }
-};
-
-struct GuildBankBuyTab
-{
-    WorldPacket Pkt;
-    ObjectGuid Banker;
-    uint8 BankTab = 0;
-    explicit GuildBankBuyTab(WorldPacket&& p) : Pkt(std::move(p)) { }
-    void Read()
-    {
-        Banker = Pkt.Banker;
-        BankTab = Pkt.Tab;
     }
 };
 
@@ -322,6 +299,15 @@ bool AccessAllowed = true;
 bool CanAccess(Player*, uint8) { return AccessAllowed; }
 }
 
+namespace AscensionVanityOwnership
+{
+std::vector<uint32> Owned;
+bool OwnsItem(Player const*, uint32 itemId)
+{
+    return std::find(Owned.begin(), Owned.end(), itemId) != Owned.end();
+}
+}
+
 struct ItemScript
 {
     explicit ItemScript(char const*) { }
@@ -350,11 +336,6 @@ uint64 BankOwnerId(Player const* player, uint8 kind)
                : player->GetGUID().GetCounter();
 }
 
-uint32 TabPrice(uint8 tab)
-{
-    return tab < BANK_TABS ? uint32(tab + 1) * 10000 : 0;
-}
-
 template <typename T, typename Use>
 void WithBankPacket(WorldPacket const& packet, Use&& use)
 {
@@ -374,12 +355,13 @@ void LogBankEvent(OpenBank const&, uint8, uint8, Player*, uint32, uint16, uint8 
 
 // ACTUAL_STORE_MONEY
 // ACTUAL_STORE_TAB
-// ACTUAL_HANDLE_DEPOSIT_MONEY
 // ACTUAL_HANDLE_WITHDRAW_MONEY
-// ACTUAL_HANDLE_BUY_TAB
 // ACTUAL_HANDLE_UPDATE_TAB
 // ACTUAL_HANDLE_SET_TAB_TEXT
 // ACTUAL_ADD_TAB_IN_TRANSACTION
+// ACTUAL_VOUCHER_BANK_KIND
+// ACTUAL_OWNS_BANK_IN_COLLECTION
+// ACTUAL_TELL_MISSING_BANK
 // ACTUAL_VOUCHER_SCRIPT
 
 static bool Contains(std::vector<std::string> const& ops, std::string_view needle)
@@ -405,27 +387,12 @@ int main()
         bank.OwnerKind = ownerKind;
         bank.OwnerId = ownerId;
         bank.Vault = { 9001 };
-        bank.Tabs = 1;
+        bank.Tabs = 2;
         bank.Money = 1000;
 
         CharacterDatabase.Committed.clear();
         CharacterDatabase.DirectExecutes = 0;
 
-        WorldPacket dep;
-        dep.Banker = bank.Vault;
-        dep.Money = 1200;
-        HandleDepositMoney(&player, bank, dep);
-
-        assert(CharacterDatabase.DirectExecutes == 0);
-        assert(CharacterDatabase.Committed.size() == 1);
-        assert(player.Money == 48800);
-        assert(bank.Money == 2200);
-        assert(Contains(CharacterDatabase.Committed[0], "SAVE_GOLD 48800"));
-        assert(Contains(CharacterDatabase.Committed[0],
-                        "REPLACE INTO mod_ascension_bank_money (owner_kind, owner_id, money) VALUES (" +
-                            std::to_string(ownerKind) + ", " + std::to_string(ownerId) + ", 2200)"));
-
-        CharacterDatabase.Committed.clear();
         scriptMgrInstance.BankWithdrawHooks = 0;
 
         WorldPacket wd;
@@ -435,24 +402,24 @@ int main()
 
         assert(CharacterDatabase.DirectExecutes == 0);
         assert(CharacterDatabase.Committed.size() == 1);
-        assert(player.Money == 49500);
-        assert(bank.Money == 1500);
+        assert(player.Money == 50700);
+        assert(bank.Money == 300);
         assert(scriptMgrInstance.BankWithdrawHooks == 1);
-        assert(Contains(CharacterDatabase.Committed[0], "SAVE_GOLD 49500"));
+        assert(Contains(CharacterDatabase.Committed[0], "SAVE_GOLD 50700"));
         assert(Contains(CharacterDatabase.Committed[0],
                         "REPLACE INTO mod_ascension_bank_money (owner_kind, owner_id, money) VALUES (" +
-                            std::to_string(ownerKind) + ", " + std::to_string(ownerId) + ", 1500)"));
+                            std::to_string(ownerKind) + ", " + std::to_string(ownerId) + ", 300)"));
 
         CharacterDatabase.Committed.clear();
         scriptMgrInstance.BankWithdrawHooks = 0;
         player.Money = MAX_MONEY_AMOUNT - 10;
         WorldPacket wdCap;
         wdCap.Banker = bank.Vault;
-        wdCap.Money = 500;
+        wdCap.Money = 300;
         HandleWithdrawMoney(&player, bank, wdCap);
         assert(CharacterDatabase.Committed.empty());
         assert(CharacterDatabase.DirectExecutes == 0);
-        assert(bank.Money == 1500);
+        assert(bank.Money == 300);
         assert(player.Money == MAX_MONEY_AMOUNT - 10);
         assert(scriptMgrInstance.BankWithdrawHooks == 0);
 
@@ -466,22 +433,6 @@ int main()
         assert(bank.Money == uint64(MAX_MONEY_AMOUNT) + 500);
         assert(player.Money == 50000);
         assert(scriptMgrInstance.BankWithdrawHooks == 0);
-
-        CharacterDatabase.Committed.clear();
-        WorldPacket buy;
-        buy.Banker = bank.Vault;
-        buy.Tab = 1;
-        HandleBuyTab(&player, bank, buy);
-
-        assert(CharacterDatabase.DirectExecutes == 0);
-        assert(CharacterDatabase.Committed.size() == 1);
-        assert(player.Money == 30000);
-        assert(bank.Tabs == 2);
-        assert(Contains(CharacterDatabase.Committed[0], "SAVE_GOLD 30000"));
-        assert(Contains(CharacterDatabase.Committed[0],
-                        "REPLACE INTO mod_ascension_bank_tab "
-                        "(owner_kind, owner_id, tab_index, name, icon, text) VALUES (" +
-                            std::to_string(ownerKind) + ", " + std::to_string(ownerId) + ", 1, '', '', '')"));
 
         CharacterDatabase.Committed.clear();
         WorldPacket upd;
@@ -514,12 +465,23 @@ int main()
         openBanks.clear();
         CharacterDatabase.QueryMaxTab = 1;
         CharacterDatabase.Committed.clear();
+        bool const realm = kind == AscensionPersonalBank::REALM;
+        AscensionVanityOwnership::Owned = {realm ? 134985u : 1180097u};
+        assert(script.OnUse(&player, &voucher, targets));
+        assert(CharacterDatabase.Committed.empty());
+        assert(player.DestroyCalls == 0);
+        assert(voucher.Count == 2);
+        assert(ChatHandler::LastNotification ==
+               (realm ? "You need the Realm Bank in your Vanity collection to use a Realm Bank Tab Voucher."
+                      : "You need a Personal Bank in your Vanity collection to use a Personal Bank Tab Voucher."));
+
+        AscensionVanityOwnership::Owned = {realm ? 1180097u : 134985u};
         assert(script.OnUse(&player, &voucher, targets));
         assert(CharacterDatabase.DirectExecutes == 0);
         assert(CharacterDatabase.Committed.size() == 1);
         assert(player.DestroyCalls == 1);
         assert(voucher.Count == 1);
-        assert(Contains(CharacterDatabase.Committed[0], "SAVE_INVENTORY_AND_GOLD 1 30000"));
+        assert(Contains(CharacterDatabase.Committed[0], "SAVE_INVENTORY_AND_GOLD 1 50000"));
         assert(Contains(CharacterDatabase.Committed[0],
                         "REPLACE INTO mod_ascension_bank_tab "
                         "(owner_kind, owner_id, tab_index, name, icon, text) VALUES (" +
@@ -535,7 +497,7 @@ int main()
         assert(player.DestroyCalls == 1);
         assert(voucher.Count == 0);
         assert(openBanks[player.GetGUID().GetCounter()].Tabs == 4);
-        assert(Contains(CharacterDatabase.Committed[0], "SAVE_INVENTORY_AND_GOLD 0 30000"));
+        assert(Contains(CharacterDatabase.Committed[0], "SAVE_INVENTORY_AND_GOLD 0 50000"));
         assert(Contains(CharacterDatabase.Committed[0],
                         "REPLACE INTO mod_ascension_bank_tab "
                         "(owner_kind, owner_id, tab_index, name, icon, text) VALUES (" +
