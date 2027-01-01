@@ -31,6 +31,7 @@ void AddSC_AscensionPresencePrivacy();
 void AddSC_RealIdFriends();
 void AddSC_AscensionHonorableCombat();
 void AddSC_AscensionPveProtection();
+void AddSC_AscensionSilithyst();
 void AddSC_AscensionAuraController();
 void AddSC_AscensionEnteringTown();
 void AddSC_AscensionTerritory();
@@ -962,6 +963,7 @@ void AddCoAScripts()
     AddSC_RealIdFriends();
     AddSC_AscensionHonorableCombat();
     AddSC_AscensionPveProtection();
+    AddSC_AscensionSilithyst();
     AddSC_AscensionAuraController();
     AddSC_AscensionEnteringTown();
     AddSC_AscensionTerritory();

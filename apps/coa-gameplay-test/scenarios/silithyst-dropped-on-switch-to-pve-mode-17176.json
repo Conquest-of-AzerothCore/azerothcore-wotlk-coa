@@ -1,0 +1,307 @@
+{
+  "schema": 1,
+  "name": "Silithyst: a carrier who switches to PvE Mode drops it (#17176)",
+  "contract": [
+    "Issue #17176 and the PR author's rulings (2027-01-01): only War Mode and High-Risk take part in the",
+    "Silithyst objective, and a carrier who switches to PvE Mode drops the Silithyst 29519. Rulesets are switched",
+    "in rested areas, and the inn of Cenarion Hold (area trigger 3985) is one inside Silithus, so the turn-in",
+    "would otherwise still be possible without any risk. In that inn an Orc selects PvE Mode 84422 without any",
+    "Silithyst and sees no drop notice. It selects War Mode 84420, takes a Silithyst Geyser 181598, and keeps the",
+    "Silithyst while it switches to High-Risk 84421 and back to War Mode. Selecting PvE Mode removes the Silithyst",
+    "with one notice, and the Horde camp's area trigger 4168 then gives no credit for Scouring the Desert 9422.",
+    "The wording of the notice is this fork's."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": -6868.04,
+    "y": 729.914,
+    "z": 45.7454,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "orc",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "label": "SETUP: War Mode selection",
+      "actor": "orc",
+      "spell": 84420
+    },
+    {
+      "action": "learn",
+      "label": "SETUP: High-Risk selection",
+      "actor": "orc",
+      "spell": 84421
+    },
+    {
+      "action": "learn",
+      "label": "SETUP: PvE Mode selection",
+      "actor": "orc",
+      "spell": 84422
+    },
+    {
+      "action": "prepare_quest",
+      "label": "SETUP: the Orc is on Scouring the Desert",
+      "actor": "orc",
+      "quest": 9422,
+      "complete": false
+    },
+    {
+      "action": "area_trigger",
+      "label": "The Orc enters the Cenarion Hold inn",
+      "actor": "orc",
+      "id": 3985
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the inn makes the Orc rested",
+      "actor": "orc",
+      "metric": "resting",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "label": "The Orc selects PvE Mode without carrying anything",
+      "actor": "orc",
+      "spell": 84422
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: PvE Mode is applied",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: an Orc without Silithyst is not told that it dropped any",
+      "actor": "orc",
+      "metric": "notification_contains",
+      "text": "You dropped the Silithyst: carrying it requires War Mode or High-Risk.",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "The Orc selects War Mode",
+      "actor": "orc",
+      "spell": 84420
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: War Mode is applied",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "summon_gameobject",
+      "label": "SETUP: a Silithyst Geyser appears",
+      "actor": "orc",
+      "entry": 181598
+    },
+    {
+      "action": "cast",
+      "label": "The Orc opens the geyser",
+      "actor": "orc",
+      "spell": 6247,
+      "target_gameobject": 181598
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the War Mode Orc carries Silithyst",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 29519,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "The Orc switches War Mode to High-Risk",
+      "actor": "orc",
+      "spell": 84421
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: High-Risk is applied",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 1004019,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Give a wrong removal time to land",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Orc keeps the Silithyst when it switches War Mode to High-Risk",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 29519,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and is not told that it dropped it",
+      "actor": "orc",
+      "metric": "notification_contains",
+      "text": "You dropped the Silithyst: carrying it requires War Mode or High-Risk.",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "The Orc switches High-Risk to War Mode",
+      "actor": "orc",
+      "spell": 84420
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: War Mode is applied",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Give a wrong removal time to land",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Orc keeps the Silithyst when it switches High-Risk to War Mode",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 29519,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and is not told that it dropped it",
+      "actor": "orc",
+      "metric": "notification_contains",
+      "text": "You dropped the Silithyst: carrying it requires War Mode or High-Risk.",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "snapshot",
+      "actor": "orc",
+      "metric": "notifications",
+      "save_as": "before_drop"
+    },
+    {
+      "action": "cast",
+      "label": "The Orc switches War Mode to PvE Mode",
+      "actor": "orc",
+      "spell": 84422
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: PvE Mode is applied",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: PvE Mode removes the Silithyst",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 29519,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Orc is told why",
+      "actor": "orc",
+      "metric": "notification_contains",
+      "text": "You dropped the Silithyst: carrying it requires War Mode or High-Risk.",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: in exactly one notice",
+      "actor": "orc",
+      "metric": "notifications",
+      "relative_to": "before_drop",
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "label": "The PvE Mode Orc goes to the Horde camp",
+      "actor": "orc",
+      "map": 1,
+      "x": -7588.48,
+      "y": 756.806,
+      "z": -16.4248,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let the teleport finish",
+      "ms": 2000
+    },
+    {
+      "action": "area_trigger",
+      "label": "The PvE Mode Orc steps on the Horde camp's turn-in",
+      "actor": "orc",
+      "id": 4168
+    },
+    {
+      "action": "wait",
+      "label": "Give a wrong reward time to arrive",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the camp gives no quest credit",
+      "actor": "orc",
+      "metric": "quest_objective_count",
+      "quest": 9422,
+      "equals": 0
+    }
+  ]
+}
