@@ -2,7 +2,9 @@
   "schema": 1,
   "name": "Black Market Artisan Supplies pools load and rotate 2 vendors on each continent",
   "contract": [
-    "Pool 970000 holds the 20 Eastern Kingdoms Black Market Artisan Supplies vendors (map 0, max_limit 2) and pool 970001 holds the 23 Kalimdor vendors (map 1, max_limit 2), both linked to game_event 196.",
+    "Pool 970000 holds the 18 Eastern Kingdoms Black Market Artisan Supplies vendors (map 0, max_limit 2) and",
+    "pool 970001 holds the 23 Kalimdor vendors (map 1, max_limit 2), both linked to game_event 196.",
+    "Volkmar Velor and Lionus the Sly have nothing to sell and are not in the pool.",
     "When game_event 196 is active, both continents have 2 active spawns (including when Kalimdor loads lazily).",
     "Stopping game_event 196 despawns both pools to 0 active spawns, and starting game_event 196 again respawns 2 active vendors on each continent."
   ],
@@ -77,12 +79,36 @@
     },
     {
       "action": "assert",
-      "label": "Eastern Kingdoms pool 970000 holds all 20 spawns",
+      "label": "DISCRIMINATING: Eastern Kingdoms pool 970000 holds 18 spawns",
       "actor": "gm",
       "metric": "system_message_contains",
-      "text": "  Creatures (20 total):",
+      "text": "  Creatures (18 total):",
       "equals": 1,
       "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "The list names its members: Solidan is in the pool",
+      "actor": "gm",
+      "metric": "system_message_contains",
+      "text": "Solidan",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Volkmar Velor is not in the pool",
+      "actor": "gm",
+      "metric": "system_message_contains",
+      "text": "Volkmar Velor",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Lionus the Sly is not in the pool",
+      "actor": "gm",
+      "metric": "system_message_contains",
+      "text": "Lionus the Sly",
+      "equals": 0
     },
     {
       "action": "assert",

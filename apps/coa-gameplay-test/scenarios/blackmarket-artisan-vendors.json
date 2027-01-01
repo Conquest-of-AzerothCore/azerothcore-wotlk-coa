@@ -2,7 +2,9 @@
   "schema": 1,
   "name": "Black Market Artisan Supplies vendors stand on the ground and sell their recipes",
   "contract": [
-    "Each pooled Black Market vendor spawn (guids 9700000-9700042) stands on the ground, except Crewman Sevly 9700032, whose position no source records.",
+    "Each pooled Black Market vendor spawn (guids 9700000-9700042, without Volkmar Velor 9700009 and Lionus",
+    "the Sly 9700016, who no longer spawn) stands on the ground, except Crewman Sevly 9700032, whose position",
+    "no source records.",
     "Each of them shows a display the client carries.",
     "Krenic 970040 opens a shop with his two recipes, Fused Clear-Cut Chops 967336 and Fused Vibrant Chops 967405, at 10 gold each."
   ],
@@ -172,16 +174,6 @@
     },
     {
       "action": "assert",
-      "label": "Volkmar Velor (spawn 9700009) stands on the ground",
-      "actor": "p",
-      "metric": "spawn_ground_gap",
-      "guid": 9700009,
-      "spawn_type": "creature",
-      "min": -0.5,
-      "max": 0.5
-    },
-    {
-      "action": "assert",
       "label": "Sankle Greasebolt (spawn 9700010) stands on the ground",
       "actor": "p",
       "metric": "spawn_ground_gap",
@@ -236,16 +228,6 @@
       "actor": "p",
       "metric": "spawn_ground_gap",
       "guid": 9700015,
-      "spawn_type": "creature",
-      "min": -0.5,
-      "max": 0.5
-    },
-    {
-      "action": "assert",
-      "label": "Lionus the Sly (spawn 9700016) stands on the ground",
-      "actor": "p",
-      "metric": "spawn_ground_gap",
-      "guid": 9700016,
       "spawn_type": "creature",
       "min": -0.5,
       "max": 0.5
@@ -583,15 +565,6 @@
     },
     {
       "action": "assert",
-      "label": "Volkmar Velor (spawn 9700009) shows a display the client has",
-      "actor": "p",
-      "metric": "spawn_display_state",
-      "guid": 9700009,
-      "spawn_type": "creature",
-      "equals": 2
-    },
-    {
-      "action": "assert",
       "label": "Sankle Greasebolt (spawn 9700010) shows a display the client has",
       "actor": "p",
       "metric": "spawn_display_state",
@@ -641,15 +614,6 @@
       "actor": "p",
       "metric": "spawn_display_state",
       "guid": 9700015,
-      "spawn_type": "creature",
-      "equals": 2
-    },
-    {
-      "action": "assert",
-      "label": "Lionus the Sly (spawn 9700016) shows a display the client has",
-      "actor": "p",
-      "metric": "spawn_display_state",
-      "guid": 9700016,
       "spawn_type": "creature",
       "equals": 2
     },
