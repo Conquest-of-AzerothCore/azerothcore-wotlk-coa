@@ -75,3 +75,10 @@ UPDATE `gameobject` SET `position_x` = 2707.7305, `position_y` = -4252.1001, `po
     `orientation` = 4.0143, `rotation0` = 0, `rotation1` = 0, `rotation2` = -0.90629,
     `rotation3` = 0.422656
 WHERE `guid` = 6940889 AND `id` = 340117 AND `map` = 0;
+
+-- Impaled Corpse (90614, holds Shadowgrasp Sash) lay on the ground beside the spikes of a burnt outpost. It now hangs
+-- impaled on the spikes, 3.4 yd above the ground.
+UPDATE `gameobject` SET `position_x` = 2830.6, `position_y` = -4143.3995, `position_z` = 98.025,
+    `orientation` = 0.2267, `rotation0` = -0.000194, `rotation1` = -0.017587, `rotation2` = 0.113029,
+    `rotation3` = 0.993436
+WHERE `guid` = 6941055 AND `id` = 90614 AND `map` = 0;
