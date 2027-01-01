@@ -25,3 +25,10 @@ UPDATE `gameobject` SET `position_x` = 2671.2737, `position_y` = -2488.9395, `po
     `orientation` = 0.1955, `rotation0` = -0.069688, `rotation1` = 0.542152, `rotation2` = 0.092397,
     `rotation3` = 0.832272
 WHERE `guid` = 6940675 AND `id` = 96233 AND `map` = 0;
+
+-- Pool of Blood of Heroes (90519, holds Bubbling Blood of Heroes) was 0.4 yd under the ground. It now lies on the
+-- ground.
+UPDATE `gameobject` SET `position_x` = 2171.8, `position_y` = -3214.1001, `position_z` = 107.8755,
+    `orientation` = 0.5386, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.266047,
+    `rotation3` = 0.96396
+WHERE `guid` = 6940198 AND `id` = 90519 AND `map` = 0;
