@@ -101,3 +101,9 @@ UPDATE `gameobject` SET `position_x` = 2864.9311, `position_y` = -3047.231, `pos
     `orientation` = 5.8718, `rotation0` = 0.632504, `rotation1` = -0.131968, `rotation2` = -0.155886,
     `rotation3` = 0.747143
 WHERE `guid` = 6940327 AND `id` = 1345034 AND `map` = 0;
+
+-- Deadcapitator (1345031) keeps its spot in Northdale and is tilted by 81 degrees.
+UPDATE `gameobject` SET `position_x` = 3047.6001, `position_y` = -4905.8999, `position_z` = 104.739,
+    `orientation` = 1.5456, `rotation0` = 0.479791, `rotation1` = 0.432959, `rotation2` = 0.547688,
+    `rotation3` = 0.531399
+WHERE `guid` = 6940317 AND `id` = 1345031 AND `map` = 0;
