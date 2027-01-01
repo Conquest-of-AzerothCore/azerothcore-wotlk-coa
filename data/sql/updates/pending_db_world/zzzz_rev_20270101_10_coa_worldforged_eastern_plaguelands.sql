@@ -44,3 +44,9 @@ UPDATE `gameobject` SET `position_x` = 2333.1001, `position_y` = -3630.5, `posit
     `orientation` = 1.2181, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.572091,
     `rotation3` = 0.82019
 WHERE `guid` = 6941114 AND `id` = 90607 AND `map` = 0;
+
+-- Fungal Axe (90479, holds Fungal Cleaver) keeps its spot in The Fungal Vale and is tilted by 101 degrees.
+UPDATE `gameobject` SET `position_x` = 2522.6001, `position_y` = -3740.3999, `position_z` = 180.5076,
+    `orientation` = 0.0166, `rotation0` = 0.771312, `rotation1` = -0.015809, `rotation2` = 0.032195,
+    `rotation3` = 0.635446
+WHERE `guid` = 6940518 AND `id` = 90479 AND `map` = 0;

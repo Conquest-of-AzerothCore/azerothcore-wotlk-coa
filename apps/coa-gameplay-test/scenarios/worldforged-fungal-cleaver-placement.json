@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "name": "Worldforged Fungal Axe (Fungal Cleaver) stands at its corrected spot",
+  "contract": [
+    "The Worldforged Fungal Axe pickup (90479, guid 6940518) keeps its spot in The Fungal Vale and is tilted by",
+    "101 degrees. It opens and holds Fungal Cleaver (410130). The tests read the position, not the tilt."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 2521.1,
+    "y": -3740.4,
+    "z": 180.2,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Fungal Axe is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90479,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Fungal Axe stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6940518,
+      "spawn_type": "gameobject",
+      "x": 2522.6001,
+      "y": -3740.3999,
+      "z": 180.5076,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "Fungal Axe lies on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940518,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.2
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 90479
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "Fungal Axe opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Fungal Axe offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 410130,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}
