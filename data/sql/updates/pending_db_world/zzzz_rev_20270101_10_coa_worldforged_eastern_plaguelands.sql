@@ -107,3 +107,9 @@ UPDATE `gameobject` SET `position_x` = 3047.6001, `position_y` = -4905.8999, `po
     `orientation` = 1.5456, `rotation0` = 0.479791, `rotation1` = 0.432959, `rotation2` = 0.547688,
     `rotation3` = 0.531399
 WHERE `guid` = 6940317 AND `id` = 1345031 AND `map` = 0;
+
+-- Chainmail Gauntlets (90508, holds Ghoulbane Gauntlets) is raised 0.03 yd and tilted by 26 degrees.
+UPDATE `gameobject` SET `position_x` = 2544.78, `position_y` = -4524.8101, `position_z` = 79.5428,
+    `orientation` = 4.7811, `rotation0` = -0.0727, `rotation1` = -0.215254, `rotation2` = -0.649864,
+    `rotation3` = 0.725298
+WHERE `guid` = 6940538 AND `id` = 90508 AND `map` = 0;
