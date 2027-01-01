@@ -1,7 +1,11 @@
 {
   "schema": 1,
   "name": "Worldforged Batch 6 Eastern Kingdoms part 1 pickups rest on ground and open (#14683, #15475, #14589, #14488, #14381, #14628, #13908, #15258, #14796, #14235, #14607, #15506, #14376, #14382, #15451)",
-  "contract": "All 15 Eastern Kingdoms Worldforged pickups in Batch 6 part 1 rest flush on terrain/floor (or restored grounded sightings for #14683 and #15451, with clearance >= 0.3 yd) and open via spell 3365 with loot.",
+  "contract": [
+    "The 15 Eastern Kingdoms Worldforged pickups in Batch 6 part 1 rest flush on terrain/floor (or restored",
+    "grounded sightings for #14683 and #15451, with clearance >= 0.3 yd), except Scorched Runeblade (#14589),",
+    "which sticks in the rock 0.9 yd above its cave floor. All 15 open via spell 3365 with loot."
+  ],
   "timeout_ms": 240000,
   "location": {
     "map": 0,
@@ -48,8 +52,37 @@
     { "action": "teleport", "actor": "p", "map": 0, "x": 2549.0, "y": -5572.3, "z": 164.172, "o": 0 },
     { "action": "wait", "ms": 2500 },
     { "action": "assert", "label": "#14589: Scorched Runeblade (90497) is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 90497, "equals": 1 },
-    { "action": "assert", "label": "#14589: Scorched Runeblade stands at z 163.872", "actor": "p", "metric": "spawn_distance", "guid": 6941029, "spawn_type": "gameobject", "x": 2548.2, "y": -5572.3, "z": 163.872, "max": 0.2 },
-    { "action": "assert", "label": "#14589: Scorched Runeblade rests on terrain", "actor": "p", "metric": "spawn_ground_gap", "guid": 6941029, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
+    {
+      "action": "assert",
+      "label": "#14589: Scorched Runeblade stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6941029,
+      "spawn_type": "gameobject",
+      "x": 2548.2968,
+      "y": -5572.5566,
+      "z": 165.1026,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "#14589: Scorched Runeblade sticks in the rock 0.9 yd above the floor",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941029,
+      "spawn_type": "gameobject",
+      "min": 0.75,
+      "max": 1.1
+    },
+    {
+      "action": "assert",
+      "label": "#14589: Scorched Runeblade faces its corrected way",
+      "actor": "p",
+      "metric": "nearby_gameobject_orientation",
+      "entry": 90497,
+      "min": 0.9194,
+      "max": 0.9594
+    },
     { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
     { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 90497 },
     { "action": "wait", "ms": 5500 },

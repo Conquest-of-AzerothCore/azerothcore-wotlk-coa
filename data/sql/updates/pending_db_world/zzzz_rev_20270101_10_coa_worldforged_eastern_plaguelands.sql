@@ -126,3 +126,10 @@ UPDATE `gameobject` SET `position_x` = 2602.5, `position_y` = -5362.2002, `posit
     `orientation` = 3.0971, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.999753,
     `rotation3` = 0.022224
 WHERE `guid` = 6941133 AND `id` = 90545 AND `map` = 0;
+
+-- Runeblade (90497, holds Scorched Runeblade) lay on the floor of the cave in The Noxious Glade. It now sticks in the
+-- rock, 0.9 yd above the floor.
+UPDATE `gameobject` SET `position_x` = 2548.2968, `position_y` = -5572.5566, `position_z` = 165.1026,
+    `orientation` = 0.9394, `rotation0` = 0.746581, `rotation1` = 0.245407, `rotation2` = -0.603853,
+    `rotation3` = 0.13324
+WHERE `guid` = 6941029 AND `id` = 90497 AND `map` = 0;
