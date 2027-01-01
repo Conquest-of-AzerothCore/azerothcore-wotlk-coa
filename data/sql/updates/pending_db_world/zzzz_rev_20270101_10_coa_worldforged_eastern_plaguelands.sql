@@ -167,3 +167,10 @@ UPDATE `gameobject` SET `position_x` = 1815.2153, `position_y` = -5200.6786, `po
     `orientation` = 1.3369, `rotation0` = 0.141705, `rotation1` = -0.182851, `rotation2` = 0.60258,
     `rotation3` = 0.763795
 WHERE `guid` = 6941323 AND `id` = 90530 AND `map` = 0;
+
+-- Defense Crossbow (90498, holds Scarlet Crossbow) stood 0.5 yd above the ground. It now lies on the ground 13 yd to
+-- the south-east.
+UPDATE `gameobject` SET `position_x` = 1661.6331, `position_y` = -5166.4476, `position_z` = 76.8936,
+    `orientation` = 2.1568, `rotation0` = -0.473626, `rotation1` = -0.878219, `rotation2` = -0.064752,
+    `rotation3` = 0.0147
+WHERE `guid` = 6941013 AND `id` = 90498 AND `map` = 0;
