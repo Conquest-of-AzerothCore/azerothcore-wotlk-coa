@@ -63,3 +63,9 @@ UPDATE `gameobject` SET `position_x` = 2306.2, `position_y` = -4141.2998, `posit
     `orientation` = 4.1859, `rotation0` = -0.103952, `rotation1` = -0.178449, `rotation2` = -0.838504,
     `rotation3` = 0.504243
 WHERE `guid` = 6940951 AND `id` = 90486 AND `map` = 0;
+
+-- Holy Sword (90509, holds The Silver Blade) is raised 0.07 yd and tilted by 112 degrees at Blackwood Lake.
+UPDATE `gameobject` SET `position_x` = 2516.6876, `position_y` = -4156.6001, `position_z` = 46.1823,
+    `orientation` = 4.6572, `rotation0` = 0.495834, `rotation1` = -0.664229, `rotation2` = -0.291005,
+    `rotation3` = 0.47777
+WHERE `guid` = 6941220 AND `id` = 90509 AND `map` = 0;
