@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "name": "Worldforged Well Kept Hatchet (Ray's Farmhand) stands in Hillsbrad Fields only (#16252)",
+  "contract": [
+    "#16252: the Worldforged Well Kept Hatchet pickup (95946, holds Ray's Farmhand 521239, level 20) stood in",
+    "Plaguewood in the Eastern Plaguelands (guid 6960024) as well as in Hillsbrad Fields (guid 6940938). The",
+    "Plaguewood copy is gone and the other one stays. worldforged-rays-farmhand-floor-7843 opens it."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 2770.9,
+    "y": -3629.92,
+    "z": 104.67,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16252: the actor is at the reported hatchet in Plaguewood",
+      "actor": "p",
+      "metric": "position_x",
+      "min": 2768.9,
+      "max": 2772.9
+    },
+    {
+      "action": "assert",
+      "label": "#16252: no Well Kept Hatchet in Plaguewood",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95946,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -346.89,
+      "y": 7.04,
+      "z": 60.28,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "#16252: the actor is at the hatchet in Hillsbrad Fields",
+      "actor": "p",
+      "metric": "position_x",
+      "min": -348.89,
+      "max": -344.89
+    },
+    {
+      "action": "assert",
+      "label": "#16252: the Well Kept Hatchet in Hillsbrad Fields stays",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95946,
+      "equals": 1
+    }
+  ]
+}
