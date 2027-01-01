@@ -113,3 +113,9 @@ UPDATE `gameobject` SET `position_x` = 2544.78, `position_y` = -4524.8101, `posi
     `orientation` = 4.7811, `rotation0` = -0.0727, `rotation1` = -0.215254, `rotation2` = -0.649864,
     `rotation3` = 0.725298
 WHERE `guid` = 6940538 AND `id` = 90508 AND `map` = 0;
+
+-- Dusty Crate (90620, holds Bleakfang Handwraps) keeps its spot in the Browman Mill and is turned by 13 degrees.
+UPDATE `gameobject` SET `position_x` = 2495.2, `position_y` = -5191.2998, `position_z` = 76.114,
+    `orientation` = 2.5635, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.958522,
+    `rotation3` = 0.285017
+WHERE `guid` = 6940133 AND `id` = 90620 AND `map` = 0;
