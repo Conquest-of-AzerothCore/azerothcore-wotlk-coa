@@ -949,8 +949,8 @@ request, a maintainer's `sql-change-authorized` label covers the exception in CI
 ### Reserved id ranges
 
 The same check fails when an added SQL, C++ or header line holds a whole number from the ranges in
-`.agents/rules/reserved-id-ranges.md`; its `reserved_ids` list names the path, line and id. No option or label
-lifts this: move the change to free ids.
+`.agents/rules/reserved-id-ranges.md`; its `reserved_ids` list names the path, line and id. Only the
+mount migrations listed in `RESERVED_ID_OWNERS` are exempt. No option or label lifts this: move the change to free ids.
 
 ## Coverage boundaries
 

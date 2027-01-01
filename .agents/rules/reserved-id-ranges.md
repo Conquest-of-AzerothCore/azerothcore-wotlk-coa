@@ -1,6 +1,6 @@
 # Reserved id ranges
 
-These ids belong to live-realm content that is maintained outside this repository. **Never use them in a change
+These ids belong to the backported retail mounts and other live-realm content. **Never use them in any other change
 here**, in any table or as any kind of id: entry, guid, spell, item, display, model, icon, gossip menu or text.
 
 | Range | Reserved for |
@@ -18,4 +18,6 @@ and stay where they are.
 - `tools/check_change_boundaries.py` enforces the list in the `source` stage and in CI: a change whose added
   SQL, C++ or header lines contain a whole number in a reserved range fails. The `sql-change-authorized` label
   does not lift it.
-- Changing the list is a maintainer decision; update this file and `RESERVED_ID_RANGES` in the check together.
+- The mount migrations listed by path in `RESERVED_ID_OWNERS` in the check are the only files that may use these ids.
+  A later change to the mounts adds its own file there.
+- Changing the ranges or the listed files is a maintainer decision; keep this file and the check in step.

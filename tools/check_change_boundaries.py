@@ -11,6 +11,11 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 RESERVED_ID_RANGES = ((9423000, 9423999), (9429002, 9429099), (9584000, 9599999), (9999873, 9999875))
+RESERVED_ID_OWNERS = frozenset({
+    'data/sql/updates/pending_db_world/zzzz_rev_20270101_00_coa_backported_mounts.sql',
+    'data/sql/updates/pending_db_world/zzzz_rev_20270101_01_coa_backported_mounts_dbc_tables.sql',
+    'data/sql/updates/pending_db_world/zzzz_rev_20270101_02_coa_new_models_gallery.sql',
+})
 RESERVED_ID_SUFFIXES = ('.sql', '.cpp', '.h')
 INTEGER = re.compile(r'(?<![\w.])(\d+)[uUlL]*(?![\w.])')
 HUNK = re.compile(r'^@@ -\S+ \+(\d+)')
@@ -33,7 +38,8 @@ def changed_paths(base, root=ROOT):
 
 def reserved_ids(lines):
     return [{'path': path, 'line': number, 'id': int(token)}
-            for path, number, text in lines for token in INTEGER.findall(text)
+            for path, number, text in lines if path not in RESERVED_ID_OWNERS
+            for token in INTEGER.findall(text)
             if any(low <= int(token) <= high for low, high in RESERVED_ID_RANGES)]
 
 

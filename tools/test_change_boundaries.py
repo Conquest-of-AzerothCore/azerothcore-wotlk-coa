@@ -3,7 +3,7 @@ import subprocess
 import tempfile
 import unittest
 
-from check_change_boundaries import RESERVED_ID_RANGES, added_lines, reserved_ids, violations
+from check_change_boundaries import RESERVED_ID_OWNERS, RESERVED_ID_RANGES, added_lines, reserved_ids, violations
 
 
 def ids(text):
@@ -42,6 +42,13 @@ class ReservedIdTests(unittest.TestCase):
             with self.subTest(suffix=suffix):
                 self.assertEqual(reserved_ids([('a.cpp', 7, f'SPELL = 9590000{suffix},')]),
                                  [{'path': 'a.cpp', 'line': 7, 'id': 9590000}])
+
+    def test_only_the_listed_owner_files_may_use_reserved_ids(self):
+        for path in RESERVED_ID_OWNERS:
+            with self.subTest(path=path):
+                self.assertEqual(reserved_ids([(path, 1, '(9584000)')]), [])
+                copy = path.replace('.sql', '_copy.sql')
+                self.assertEqual(reserved_ids([(copy, 1, '(9584000)')]), [{'path': copy, 'line': 1, 'id': 9584000}])
 
 
 class AddedLinesTests(unittest.TestCase):
