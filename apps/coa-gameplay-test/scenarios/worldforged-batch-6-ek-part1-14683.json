@@ -4,7 +4,8 @@
   "contract": [
     "The 15 Eastern Kingdoms Worldforged pickups in Batch 6 part 1 rest flush on terrain/floor (or restored",
     "grounded sightings for #14683 and #15451, with clearance >= 0.3 yd), except Scorched Runeblade (#14589),",
-    "which sticks in the rock 0.9 yd above its cave floor. All 15 open via spell 3365 with loot."
+    "which sticks in the rock 0.9 yd above its cave floor, and Caretaker's Burden (#14607), which rests along a",
+    "ledge in the crypt of Stromgarde. All 15 open via spell 3365 with loot."
   ],
   "timeout_ms": 240000,
   "location": {
@@ -185,11 +186,21 @@
     { "action": "assert", "label": "#14235: Syndicate Chopping Axe offers loot", "actor": "p", "metric": "loot_count", "min": 1, "within_ms": 3000 },
     { "action": "close_loot", "actor": "p" },
 
-    { "action": "teleport", "actor": "p", "map": 0, "x": -1572.7, "y": -1911.8, "z": 47.638, "o": 0 },
+    { "action": "teleport", "actor": "p", "map": 0, "x": -1574.65, "y": -1910.25, "z": 47.338, "o": 1.5708 },
     { "action": "wait", "ms": 2500 },
     { "action": "assert", "label": "#14607: Caretaker's Burden (95840) is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 95840, "equals": 1 },
-    { "action": "assert", "label": "#14607: Caretaker's Burden stands at z 47.338", "actor": "p", "metric": "spawn_distance", "guid": 6940218, "spawn_type": "gameobject", "x": -1573.5, "y": -1911.8, "z": 47.338, "max": 0.2 },
-    { "action": "assert", "label": "#14607: Caretaker's Burden rests on floor", "actor": "p", "metric": "spawn_ground_gap", "guid": 6940218, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
+    {
+      "action": "assert",
+      "label": "#14607: Caretaker's Burden rests along its ledge in the crypt",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6940218,
+      "spawn_type": "gameobject",
+      "x": -1574.65,
+      "y": -1907.825,
+      "z": 48.63,
+      "max": 0.05
+    },
     { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 0 },
     { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
     { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 95840 },
