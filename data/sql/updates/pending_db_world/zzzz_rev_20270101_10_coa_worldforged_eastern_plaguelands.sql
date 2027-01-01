@@ -18,3 +18,10 @@ UPDATE `gameobject` SET `position_x` = 2921, `position_y` = -2855.7299, `positio
     `orientation` = 4.759, `rotation0` = 0.04732, `rotation1` = -0.706027, `rotation2` = 0.031903,
     `rotation3` = 0.705882
 WHERE `guid` = 6940894 AND `id` = 90615 AND `map` = 0;
+
+-- Spare Hammer (96233, holds Junior Mallet) clipped into the wardrobe in Tirion Fordring's house. It now leans against
+-- the wall next to it.
+UPDATE `gameobject` SET `position_x` = 2671.2737, `position_y` = -2488.9395, `position_z` = 74.6282,
+    `orientation` = 0.1955, `rotation0` = -0.069688, `rotation1` = 0.542152, `rotation2` = 0.092397,
+    `rotation3` = 0.832272
+WHERE `guid` = 6940675 AND `id` = 96233 AND `map` = 0;
