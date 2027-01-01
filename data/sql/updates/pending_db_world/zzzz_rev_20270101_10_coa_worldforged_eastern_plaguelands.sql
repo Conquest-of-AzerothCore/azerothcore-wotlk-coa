@@ -6,3 +6,9 @@ UPDATE `gameobject` SET `position_x` = 3300.5366, `position_y` = -3619.2918, `po
     `orientation` = 3.8046, `rotation0` = -0.252026, `rotation1` = 0.892176, `rotation2` = -0.28439,
     `rotation3` = 0.244189
 WHERE `guid` = 6940089 AND `id` = 96238 AND `map` = 0;
+
+-- Cryptfiend Fang (1345027) is raised 0.06 yd and tilted by 71 degrees on the floor of the Plaguewood tunnel.
+UPDATE `gameobject` SET `position_x` = 2846.8, `position_y` = -2586.1001, `position_z` = 86.8582,
+    `orientation` = 4.7386, `rotation0` = -0.425846, `rotation1` = 0.397506, `rotation2` = -0.573498,
+    `rotation3` = 0.575972
+WHERE `guid` = 6940279 AND `id` = 1345027 AND `map` = 0;
