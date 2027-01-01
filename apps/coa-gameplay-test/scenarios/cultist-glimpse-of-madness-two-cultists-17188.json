@@ -1,0 +1,618 @@
+{
+  "schema": 1,
+  "name": "Glimpse of Madness: two Cultists each keep their own Madness on one target (#17188)",
+  "contract": [
+    "#17188: Glimpse of Madness 500719/500767 makes Obliteration Beam 806897 put Madness 804369 (up to 5 stacks,",
+    "20 s) on every target it strikes. Madness reads 'Your Gaze of C'thun or Obliteration Beam causes 3% increased",
+    "damage, stacks up to 5 times' and its bonus (aura 271) only counts for its caster. Without",
+    "SPELL_ATTR3_DOT_STACKING_RULE a target holds one Madness, so with two Cultists on one target each Beam removed",
+    "the other Cultist's stacks. The PR author's ruling (2027-01-01) is that each Cultist keeps their own. Two level",
+    "60 Cultists, one per talent rank, take turns with five Beams each on one dummy. No Beam may change the other",
+    "Cultist's count, both hold five stacks at the same time, and both clients are sent two icons. The dummy then",
+    "takes 15% more Beam 805573 and Gaze of C'thun 520332 damage from each of them (both sets together would give",
+    "32%) and nothing extra from a third Cultist without stacks. A Beam refreshes only its caster's 20 s, so the",
+    "first Cultist's stacks run out alone while the second one keeps five stacks and the 15%."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "first",
+      "race": 1,
+      "class": 25,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "second",
+      "race": 1,
+      "class": 25,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "third",
+      "race": 1,
+      "class": 25,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "first",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "dx": 12,
+      "dy": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "first",
+      "spell": 806897
+    },
+    {
+      "action": "learn",
+      "actor": "first",
+      "spell": 500719
+    },
+    {
+      "action": "learn",
+      "actor": "second",
+      "spell": 806897
+    },
+    {
+      "action": "learn",
+      "actor": "second",
+      "spell": 500767
+    },
+    {
+      "action": "snapshot",
+      "actor": "dummy",
+      "metric": "spell_damage_taken",
+      "spell": 805573,
+      "target": "first",
+      "save_as": "first_beam"
+    },
+    {
+      "action": "snapshot",
+      "actor": "dummy",
+      "metric": "spell_damage_taken",
+      "spell": 520332,
+      "target": "first",
+      "save_as": "first_gaze"
+    },
+    {
+      "action": "snapshot",
+      "actor": "dummy",
+      "metric": "spell_damage_taken",
+      "spell": 805573,
+      "target": "second",
+      "save_as": "second_beam"
+    },
+    {
+      "action": "snapshot",
+      "actor": "dummy",
+      "metric": "spell_damage_taken",
+      "spell": 520332,
+      "target": "second",
+      "save_as": "second_gaze"
+    },
+    {
+      "action": "snapshot",
+      "actor": "dummy",
+      "metric": "spell_damage_taken",
+      "spell": 805573,
+      "target": "third",
+      "save_as": "third_beam"
+    },
+    {
+      "action": "cast",
+      "label": "Beam 1 of the first Cultist",
+      "actor": "first",
+      "spell": 806897,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "The first Cultist has 1 of their own",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "first",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: that Beam leaves the second Cultist's stacks alone",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "second",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Beam 1 of the second Cultist",
+      "actor": "second",
+      "spell": 806897,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "The second Cultist has 1 of their own",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "second",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: that Beam leaves the first Cultist's stacks alone",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "first",
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "first",
+      "spell": 806897
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "second",
+      "spell": 806897
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Beam 2 of the first Cultist",
+      "actor": "first",
+      "spell": 806897,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "The first Cultist has 2 of their own",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "first",
+      "equals": 2,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: that Beam leaves the second Cultist's stacks alone",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "second",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "Beam 2 of the second Cultist",
+      "actor": "second",
+      "spell": 806897,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "The second Cultist has 2 of their own",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "second",
+      "equals": 2,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: that Beam leaves the first Cultist's stacks alone",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "first",
+      "equals": 2
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "first",
+      "spell": 806897
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "second",
+      "spell": 806897
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Beam 3 of the first Cultist",
+      "actor": "first",
+      "spell": 806897,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "The first Cultist has 3 of their own",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "first",
+      "equals": 3,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: that Beam leaves the second Cultist's stacks alone",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "second",
+      "equals": 2
+    },
+    {
+      "action": "cast",
+      "label": "Beam 3 of the second Cultist",
+      "actor": "second",
+      "spell": 806897,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "The second Cultist has 3 of their own",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "second",
+      "equals": 3,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: that Beam leaves the first Cultist's stacks alone",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "first",
+      "equals": 3
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "first",
+      "spell": 806897
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "second",
+      "spell": 806897
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Beam 4 of the first Cultist",
+      "actor": "first",
+      "spell": 806897,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "The first Cultist has 4 of their own",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "first",
+      "equals": 4,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: that Beam leaves the second Cultist's stacks alone",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "second",
+      "equals": 3
+    },
+    {
+      "action": "cast",
+      "label": "Beam 4 of the second Cultist",
+      "actor": "second",
+      "spell": 806897,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "The second Cultist has 4 of their own",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "second",
+      "equals": 4,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: that Beam leaves the first Cultist's stacks alone",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "first",
+      "equals": 4
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "first",
+      "spell": 806897
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "second",
+      "spell": 806897
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Beam 5 of the first Cultist",
+      "actor": "first",
+      "spell": 806897,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "The first Cultist has 5 of their own",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "first",
+      "equals": 5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: that Beam leaves the second Cultist's stacks alone",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "second",
+      "equals": 4
+    },
+    {
+      "action": "cast",
+      "label": "Beam 5 of the second Cultist",
+      "actor": "second",
+      "spell": 806897,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "The second Cultist has 5 of their own",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "second",
+      "equals": 5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: that Beam leaves the first Cultist's stacks alone",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "first",
+      "equals": 5
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "first",
+      "spell": 806897
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "second",
+      "spell": 806897
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the first Cultist's client shows two Madness icons",
+      "actor": "dummy",
+      "target": "first",
+      "metric": "aura_seen_icons",
+      "spell": 804369,
+      "equals": 2,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the second Cultist's client shows two Madness icons",
+      "actor": "dummy",
+      "target": "second",
+      "metric": "aura_seen_icons",
+      "spell": 804369,
+      "equals": 2,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the first Cultist's Beam gets 15% from their own stacks only",
+      "actor": "dummy",
+      "metric": "spell_damage_taken",
+      "spell": 805573,
+      "target": "first",
+      "ratio_to": "first_beam",
+      "min": 1.149,
+      "max": 1.151
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the first Cultist's Gaze gets 15% from their own stacks only",
+      "actor": "dummy",
+      "metric": "spell_damage_taken",
+      "spell": 520332,
+      "target": "first",
+      "ratio_to": "first_gaze",
+      "min": 1.149,
+      "max": 1.151
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the second Cultist's Beam gets 15% from their own stacks only",
+      "actor": "dummy",
+      "metric": "spell_damage_taken",
+      "spell": 805573,
+      "target": "second",
+      "ratio_to": "second_beam",
+      "min": 1.149,
+      "max": 1.151
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the second Cultist's Gaze gets 15% from their own stacks only",
+      "actor": "dummy",
+      "metric": "spell_damage_taken",
+      "spell": 520332,
+      "target": "second",
+      "ratio_to": "second_gaze",
+      "min": 1.149,
+      "max": 1.151
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a Cultist without stacks gets nothing from the others' stacks",
+      "actor": "dummy",
+      "metric": "spell_damage_taken",
+      "spell": 805573,
+      "target": "third",
+      "ratio_to": "third_beam",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let both sets run down a little",
+      "ms": 3000
+    },
+    {
+      "action": "set_power",
+      "label": "Enough mana for one more Beam",
+      "actor": "second",
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Only the second Cultist goes on",
+      "actor": "second",
+      "spell": 806897,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "The second Cultist's Beam refreshes their own stacks",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 804369,
+      "caster": "second",
+      "min": 19000,
+      "max": 20000,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: that Beam does not refresh the first Cultist's stacks",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 804369,
+      "caster": "first",
+      "min": 10000,
+      "max": 17000
+    },
+    {
+      "action": "assert",
+      "label": "The second Cultist stays at the cap of five",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "second",
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "The first Cultist's stacks run out",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 804369,
+      "caster": "first",
+      "equals": 0,
+      "within_ms": 18000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the second Cultist's stacks stay",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 804369,
+      "caster": "second",
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "The first Cultist's bonus ends with their stacks",
+      "actor": "dummy",
+      "metric": "spell_damage_taken",
+      "spell": 805573,
+      "target": "first",
+      "ratio_to": "first_beam",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the second Cultist keeps the 15%",
+      "actor": "dummy",
+      "metric": "spell_damage_taken",
+      "spell": 805573,
+      "target": "second",
+      "ratio_to": "second_beam",
+      "min": 1.149,
+      "max": 1.151
+    }
+  ]
+}

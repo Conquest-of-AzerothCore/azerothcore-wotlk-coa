@@ -134,7 +134,7 @@ void ApplyContracts(SpellInfo* info)
     if (id == Madness)
         info->Effects[1].Effect = 0;
     if (id == 804369)
-        info->AttributesEx3 |= SPELL_ATTR3_ALWAYS_HIT;
+        info->AttributesEx3 |= SPELL_ATTR3_ALWAYS_HIT | SPELL_ATTR3_DOT_STACKING_RULE;
     if (id == 805573 || id == 520332)
         info->AttributesEx3 |= SPELL_ATTR3_NOT_A_PROC;
     if (id == 801157)
