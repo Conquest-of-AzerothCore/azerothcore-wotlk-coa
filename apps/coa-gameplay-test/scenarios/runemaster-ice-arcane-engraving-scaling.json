@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Runemaster Ice and Arcane Engraving payloads scale with spell power and attack power",
-  "contract": "Weapon Engraving: Ice 653266 tooltip '${$653217m1+$653217ppl1+$SP*.36+$AP*.24} Frost damage' and Weapon Engraving: Arcane 653263 '${$m1+$ppl1+$SP*.3+$AP*.05} Arcane damage'; the DBC gives no coefficient and no row existed, so spell_bonus_data rows give the terms, as the Earth sibling 653272 row does (mentor M-8-3): 653263 uses the stated 0.3 / 0.05, and 653217 uses 0.34 / 0.21, a balance ruling below its tooltip (Runemaster ADR 0018). Level 60 bases from SpellInfo: 653217 = 11 + 1 (die 1) + int(4.8 x (60 - 6)) = 271; 653263 = 52 + 1..3 + int(1.3 x (60 - 30)) = 92..94. CalculateLevelPenalty is 1 for both (MaxLevel 0, so SpellLevel >= MaxLevel). Each payload is cast directly at the dummy by two Runemasters with the same weapon: one at spell power 20000 and attack power 239, one at spell power 0 and attack power 5239, so each term is read on its own arm; every landed hit (count, smallest and largest) carries the class tuning aura 887020 effect 0 (+11% against creatures). Penetration 823764 removes partial resists; 984954 removes spell crits (both payloads are magic damage class).",
+  "contract": "Weapon Engraving: Ice 653266 tooltip '${$653217m1+$653217ppl1+$SP*.36+$AP*.24} Frost damage' and Weapon Engraving: Arcane 653263 '${$m1+$ppl1+$SP*.3+$AP*.05} Arcane damage'; the DBC gives no coefficient and no row existed, so spell_bonus_data rows give the terms, as the Earth sibling 653272 row does (mentor M-8-3): 653263 uses the stated 0.3 / 0.05, and 653217 uses 0.34 / 0.22, a balance ruling below its tooltip (Runemaster ADR 0018). Level 60 bases from SpellInfo: 653217 = 11 + 1 (die 1) + int(4.8 x (60 - 6)) = 271; 653263 = 52 + 1..3 + int(1.3 x (60 - 30)) = 92..94. CalculateLevelPenalty is 1 for both (MaxLevel 0, so SpellLevel >= MaxLevel). Each payload is cast directly at the dummy by two Runemasters with the same weapon: one at spell power 20000 and attack power 239, one at spell power 0 and attack power 5239, so each term is read on its own arm; every landed hit (count, smallest and largest) carries the class tuning aura 887020 effect 0 (+11% against creatures). Penetration 823764 removes partial resists; 984954 removes spell crits (both payloads are magic damage class).",
   "timeout_ms": 120000,
   "players": [
     {
@@ -254,23 +254,23 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: smallest hit Ice (271 + 0.34 x 20000 + int(0.21 x 239)) x 1.11 = 7904 (301 without the row)",
+      "label": "DISCRIMINATING: smallest hit Ice (271 + 0.34 x 20000 + int(0.22 x 239)) x 1.11 = 7906 (301 without the row)",
       "actor": "caster_sp",
       "metric": "spell_damage_min",
       "spell": 653217,
       "target": "dummy",
-      "min": 7899,
-      "max": 7910
+      "min": 7901,
+      "max": 7912
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: largest hit Ice (271 + 0.34 x 20000 + int(0.21 x 239)) x 1.11 = 7904 (301 without the row)",
+      "label": "DISCRIMINATING: largest hit Ice (271 + 0.34 x 20000 + int(0.22 x 239)) x 1.11 = 7906 (301 without the row)",
       "actor": "caster_sp",
       "metric": "spell_damage_max",
       "spell": 653217,
       "target": "dummy",
-      "min": 7899,
-      "max": 7910
+      "min": 7901,
+      "max": 7912
     },
     {
       "action": "assert",
@@ -283,23 +283,23 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: smallest hit Ice (271 + int(0.21 x 5239)) x 1.11 = 1521 (301 without the row)",
+      "label": "DISCRIMINATING: smallest hit Ice (271 + int(0.22 x 5239)) x 1.11 = 1579 (301 without the row)",
       "actor": "caster_ap",
       "metric": "spell_damage_min",
       "spell": 653217,
       "target": "dummy",
-      "min": 1519,
-      "max": 1525
+      "min": 1577,
+      "max": 1583
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: largest hit Ice (271 + int(0.21 x 5239)) x 1.11 = 1521 (301 without the row)",
+      "label": "DISCRIMINATING: largest hit Ice (271 + int(0.22 x 5239)) x 1.11 = 1579 (301 without the row)",
       "actor": "caster_ap",
       "metric": "spell_damage_max",
       "spell": 653217,
       "target": "dummy",
-      "min": 1519,
-      "max": 1525
+      "min": 1577,
+      "max": 1583
     },
     {
       "action": "assert",
