@@ -50,3 +50,10 @@ UPDATE `gameobject` SET `position_x` = 2522.6001, `position_y` = -3740.3999, `po
     `orientation` = 0.0166, `rotation0` = 0.771312, `rotation1` = -0.015809, `rotation2` = 0.032195,
     `rotation3` = 0.635446
 WHERE `guid` = 6940518 AND `id` = 90479 AND `map` = 0;
+
+-- Mossflayer Corpse (90472, holds Revival Garments) was 0.5 yd under the floor of The Undercroft. It now lies on the
+-- floor.
+UPDATE `gameobject` SET `position_x` = 1601.2, `position_y` = -3258.5692, `position_z` = 67.3602,
+    `orientation` = 6.0933, `rotation0` = -0.006617, `rotation1` = 0.022543, `rotation2` = -0.094607,
+    `rotation3` = 0.995237
+WHERE `guid` = 6940957 AND `id` = 90472 AND `map` = 0;
