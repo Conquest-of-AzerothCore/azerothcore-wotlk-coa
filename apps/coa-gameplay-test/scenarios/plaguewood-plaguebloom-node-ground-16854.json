@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "name": "Plaguebloom node 201021 in Plaguewood stands on the ground (#16854)",
+  "contract": [
+    "#16854: the Plaguebloom herb node (176587, guid 201021) floated 1.6 yd above the ground in Plaguewood. It",
+    "now stands on the ground. Its pool 20055 shows 9 of 27 nodes at a time, so the test reads the stored spawn",
+    "and does not need the node to be up."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 3081.88,
+    "y": -3555.58,
+    "z": 131.41,
+    "o": 0.79
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "#16854: the node stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 201021,
+      "spawn_type": "gameobject",
+      "x": 3082.9399,
+      "y": -3554.52,
+      "z": 131.5786,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "#16854: the node stands on the ground instead of floating",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 201021,
+      "spawn_type": "gameobject",
+      "min": 0.15,
+      "max": 0.4
+    }
+  ]
+}

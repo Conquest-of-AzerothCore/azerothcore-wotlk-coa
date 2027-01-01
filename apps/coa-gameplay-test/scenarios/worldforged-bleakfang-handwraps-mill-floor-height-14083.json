@@ -1,7 +1,14 @@
 {
   "schema": 1,
   "name": "Worldforged Bleakfang Handwraps lie on the Browman Mill floor instead of under it (#14083)",
-  "contract": "#14083 reported the Bleakfang Handwraps pickup (gameobject entry 90620, guid 6940133, drops item 410171) in the Browman Mill, Eastern Plaguelands, as unreachable. rev_20261006_65 set its z to the terrain height under the mill (73.6125), 2.5 yd below the Duskwoodabandoned_Lumbermill floor (76.11). The floor search of #10394 starts 2 yd above the object, below that floor, so it measured the terrain and missed it. rev_20261207_14083 restores the realm dump height 76.114 at the realm-map pin. Expected: the crate lies on the mill floor with the next floor far above it, and opens with loot.",
+  "contract": [
+    "#14083 reported the Bleakfang Handwraps pickup (gameobject entry 90620, guid 6940133, drops item 410171)",
+    "in the Browman Mill, Eastern Plaguelands, as unreachable. rev_20261006_65 set its z to the terrain height",
+    "under the mill (73.6125), 2.5 yd below the Duskwoodabandoned_Lumbermill floor (76.11). The floor search of",
+    "#10394 starts 2 yd above the object, below that floor, so it measured the terrain and missed it.",
+    "rev_20261207_14083 restores the realm dump height 76.114 at the realm-map pin. Expected: the crate lies on",
+    "the mill floor with the next floor far above it, faces 2.5635 and opens with loot."
+  ],
   "timeout_ms": 60000,
   "location": {
     "map": 0,
@@ -66,6 +73,15 @@
       "max": 0.3,
       "guid": 6940133,
       "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "the crate faces its corrected way",
+      "actor": "p",
+      "metric": "nearby_gameobject_orientation",
+      "entry": 90620,
+      "min": 2.5435,
+      "max": 2.5835
     },
     {
       "action": "set_aura",

@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Flaming Rod (Gravecall Staff) stands at its corrected spot",
+  "contract": [
+    "The Worldforged Flaming Rod pickup (90619, guid 6940569) was sunk 0.7 yd into a plague cauldron in",
+    "Plaguewood. It is raised 1.9 yd and leans against the cauldron. It opens and holds Gravecall Staff",
+    "(410172)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 2915.1,
+    "y": -3703.9,
+    "z": 114.7,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Flaming Rod is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90619,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Flaming Rod stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6940569,
+      "spawn_type": "gameobject",
+      "x": 2919.1001,
+      "y": -3703.8999,
+      "z": 117.9275,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "Flaming Rod faces its corrected way",
+      "actor": "p",
+      "metric": "nearby_gameobject_orientation",
+      "entry": 90619,
+      "min": 6.1025,
+      "max": 6.1425
+    },
+    {
+      "action": "assert",
+      "label": "Flaming Rod is 1.2 yd above the cauldron's surface",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940569,
+      "spawn_type": "gameobject",
+      "min": 1.0,
+      "max": 1.35
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 90619
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "Flaming Rod opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Flaming Rod offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 410172,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}

@@ -1,7 +1,12 @@
 {
     "schema":  1,
-    "name":  "Worldforged Praetorian Helmet stands at its recorded spot (#11964)",
-    "contract":  "#11964 reported the Praetorian Helmet pickup (entry 90530, guid 6941323) away from where players find it. Its x/y had been replaced by a later coarse pin; the first-pass position 1815.2, -5200.05 (row 6900974) is restored with the same height, which the server measures 0.26 yd above the ground. Expected: the pickup is at that spot, grounded, and opens.",
+    "name":  "Worldforged Praetorian Helmet leans against the wall by its recorded spot (#11964)",
+    "contract":  [
+        "#11964 reported the Praetorian Helmet pickup (entry 90530, guid 6941323) away from where players find it.",
+        "Its x/y had been replaced by a later coarse pin; the first-pass position 1815.2, -5200.05 (row 6900974)",
+        "was restored with the same height. The helmet now leans against the tower wall 0.63 yd from there, 0.28 yd",
+        "above the floor. Expected: the pickup is at that spot, grounded, and opens."
+    ],
     "timeout_ms":  60000,
     "location":  {
                      "map":  0,
@@ -39,12 +44,12 @@
                   {
                       "action":  "assert",
                       "actor":  "p",
-                      "label":  "DISCRIMINATING: the helmet stands at its first-pass spot (1815.2, -5200.05) instead of 7 yd away",
+                      "label":  "DISCRIMINATING: the helmet leans at the wall (1815.2153, -5200.6786), not 7 yd away",
                       "metric":  "spawn_distance",
-                      "x":  1815.2,
-                      "y":  -5200.05,
-                      "z":  148.953,
-                      "max":  0.3,
+                      "x":  1815.2153,
+                      "y":  -5200.6786,
+                      "z":  148.9725,
+                      "max":  0.05,
                       "guid":  6941323,
                       "spawn_type":  "gameobject"
                   },
@@ -57,6 +62,15 @@
                       "max":  0.5,
                       "guid":  6941323,
                       "spawn_type":  "gameobject"
+                  },
+                  {
+                      "action":  "assert",
+                      "actor":  "p",
+                      "label":  "the helmet faces its corrected way",
+                      "metric":  "nearby_gameobject_orientation",
+                      "entry":  90530,
+                      "min":  1.3169,
+                      "max":  1.3569
                   },
                   {
                       "action":  "assert",

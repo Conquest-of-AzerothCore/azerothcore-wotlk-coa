@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "name": "Worldforged Mossy Bag with a Shadowglen item is gone from Crown Guard Tower",
+  "contract": [
+    "The Worldforged Mossy Bag pickup (90626, guid 6940770) at Crown Guard Tower held the level 1 bag of the",
+    "same name (450672), which is a Shadowglen item. It is gone and the Mossy Belt pickup (90625, holds Plague",
+    "Fiend Chain) next to it stays. worldforged-batch-5-kalimdor-13542 opens Moss Picker's Pouch in Shadowglen,",
+    "which still holds the bag."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 1843.1,
+    "y": -3697.7,
+    "z": 158.95,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the actor is in Crown Guard Tower",
+      "actor": "p",
+      "metric": "position_x",
+      "min": 1841.1,
+      "max": 1845.1
+    },
+    {
+      "action": "assert",
+      "label": "no Mossy Bag in Crown Guard Tower",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90626,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the Mossy Belt next to it stays",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90625,
+      "equals": 1
+    }
+  ]
+}

@@ -1,7 +1,15 @@
 {
   "schema": 1,
   "name": "Worldforged Plaguebloom Spear in Eastern Plaguelands stands at its realm-dump stump (#13474)",
-  "contract": "#13474 reported Plaguebloom Spear (Encrusted Spear, gameobject entry 90532, guid 6940891, drops item 410154) missing in Eastern Plaguelands where LootCollector shows it. 2026_09_23_05_worldforged_map.sql placed guid 6940891 938.7 yd north-east at (2782.000, -4556.500, 95.589). rev_20261126_13474 restores first-pass realm-dump row 6900976 (1867.550, -4768.510, 114.497) planted in Plaguelandstump02.m2 (zbound 108.42..114.25, VMap hit 112.711 at the spear's x/y). Expected: the pickup stands at (1867.550, -4768.510, 114.497), is not under water, has open sky above, and opens with loot from 2.21 yd away on the stump.",
+  "contract": [
+    "#13474 reported Plaguebloom Spear (Encrusted Spear, gameobject entry 90532, guid 6940891, drops item",
+    "410154) missing in Eastern Plaguelands where LootCollector shows it. 2026_09_23_05_worldforged_map.sql",
+    "placed guid 6940891 938.7 yd north-east at (2782.000, -4556.500, 95.589). rev_20261126_13474 restores",
+    "first-pass realm-dump row 6900976 (1867.550, -4768.510, 114.497) planted in Plaguelandstump02.m2 (zbound",
+    "108.42..114.25, VMap hit 112.711 at the spear's x/y). It was then lowered 0.42 yd and tilted, so that it",
+    "sticks in the stump. Expected: the pickup stands at (1867.550, -4768.510, 114.080), is not under water,",
+    "has open sky above, and opens with loot from 2.07 yd away on the stump."
+  ],
   "timeout_ms": 60000,
   "location": {
     "map": 0,
@@ -38,23 +46,23 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the pickup stands at its realm-dump stump (1867.550, -4768.510, 114.497) instead of 938.7 yd away",
+      "label": "DISCRIMINATING: the pickup sticks in its stump (1867.550, -4768.510, 114.080) instead of 938.7 yd away",
       "actor": "p",
       "metric": "spawn_distance",
       "x": 1867.55,
-      "y": -4768.51,
-      "z": 114.497,
-      "max": 0.3,
+      "y": -4768.5098,
+      "z": 114.0798,
+      "max": 0.05,
       "guid": 6940891,
       "spawn_type": "gameobject"
     },
     {
       "action": "assert",
-      "label": "the pickup sits on the Plaguelandstump02.m2 rim above its VMap center (+1.786 yd)",
+      "label": "the pickup sticks in the Plaguelandstump02.m2 rim above its VMap center (+1.369 yd)",
       "actor": "p",
       "metric": "spawn_ground_gap",
-      "min": 1.4,
-      "max": 2.2,
+      "min": 1.2,
+      "max": 1.55,
       "guid": 6940891,
       "spawn_type": "gameobject"
     },

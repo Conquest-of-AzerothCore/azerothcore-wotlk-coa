@@ -1,7 +1,12 @@
 {
   "schema": 1,
   "name": "Spare Hammer pickup is reachable (#13303)",
-  "contract": "#13303 reported the Worldforged Spare Hammer pickup (entry 96233, guid 6940675). At 2677.2, -2489, 74.734 on map 0 it floated 0.96 yd above the floor in the middle of Tirion Fordring's house. Expected: the pickup stands at 2671.777, -2488.58, 73.778, rests on the ground, is not under water and opens with loot.",
+  "contract": [
+    "#13303 reported the Worldforged Spare Hammer pickup (entry 96233, guid 6940675). At 2677.2, -2489, 74.734",
+    "on map 0 it floated 0.96 yd above the floor in the middle of Tirion Fordring's house. It was moved to",
+    "2671.777, -2488.58, 73.778, where it clipped into the wardrobe. Expected: the pickup leans against the",
+    "wall at 2671.2737, -2488.9395, 74.6282, 0.85 yd above the floor, is not under water and opens with loot."
+  ],
   "timeout_ms": 60000,
   "location": {
     "map": 0,
@@ -41,22 +46,31 @@
       "actor": "p",
       "label": "DISCRIMINATING: the pickup stands at its corrected spot",
       "metric": "spawn_distance",
-      "x": 2671.777,
-      "y": -2488.58,
-      "z": 73.778,
-      "max": 0.3,
+      "x": 2671.2737,
+      "y": -2488.9395,
+      "z": 74.6282,
+      "max": 0.05,
       "guid": 6940675,
       "spawn_type": "gameobject"
     },
     {
       "action": "assert",
       "actor": "p",
-      "label": "the pickup rests on the ground (-0.35 to 0.35 yd)",
+      "label": "the pickup leans on the wall, 0.85 yd above the floor",
       "metric": "spawn_ground_gap",
-      "min": -0.35,
-      "max": 0.35,
+      "min": 0.7,
+      "max": 1.0,
       "guid": 6940675,
       "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup faces its corrected way",
+      "metric": "nearby_gameobject_orientation",
+      "entry": 96233,
+      "min": 0.1755,
+      "max": 0.2155
     },
     {
       "action": "assert",

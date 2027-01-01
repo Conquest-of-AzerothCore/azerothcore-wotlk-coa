@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "name": "Worldforged Holy Sword (The Silver Blade) stands at its corrected spot",
+  "contract": [
+    "The Worldforged Holy Sword pickup (90509, guid 6941220) is raised 0.07 yd and tilted by 112 degrees at",
+    "Blackwood Lake. It opens and holds The Silver Blade (410143)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 2515.3,
+    "y": -4157.17,
+    "z": 46.29,
+    "o": 0.39
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Holy Sword is spawned",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90509,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Holy Sword stands at its corrected position",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6941220,
+      "spawn_type": "gameobject",
+      "x": 2516.6876,
+      "y": -4156.6001,
+      "z": 46.1823,
+      "max": 0.05
+    },
+    {
+      "action": "assert",
+      "label": "Holy Sword lies on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941220,
+      "spawn_type": "gameobject",
+      "min": -0.1,
+      "max": 0.25
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 90509
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "Holy Sword opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Holy Sword offers its item",
+      "actor": "p",
+      "metric": "loot_count",
+      "item": 410143,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}
