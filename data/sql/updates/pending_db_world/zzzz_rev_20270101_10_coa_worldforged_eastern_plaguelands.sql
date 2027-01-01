@@ -95,3 +95,9 @@ UPDATE `gameobject` SET `position_x` = 2899.8, `position_y` = -3247.2, `position
     `orientation` = 1.3094, `rotation0` = -0.031869, `rotation1` = 0.041514, `rotation2` = 0.608099,
     `rotation3` = 0.792135
 WHERE `guid` = 6941032 AND `id` = 90617 AND `map` = 0;
+
+-- Deathwhisper Wand (1345034) was 0.2 yd under the ground in Plaguewood. It now lies on the ground 2.1 yd away.
+UPDATE `gameobject` SET `position_x` = 2864.9311, `position_y` = -3047.231, `position_z` = 103.47,
+    `orientation` = 5.8718, `rotation0` = 0.632504, `rotation1` = -0.131968, `rotation2` = -0.155886,
+    `rotation3` = 0.747143
+WHERE `guid` = 6940327 AND `id` = 1345034 AND `map` = 0;
