@@ -181,3 +181,14 @@ UPDATE `gameobject` SET `position_x` = 1598.4834, `position_y` = -5313.6471, `po
     `orientation` = 5.8992, `rotation0` = 0.002498, `rotation1` = 0.012849, `rotation2` = -0.190793,
     `rotation3` = 0.981543
 WHERE `guid` = 6941012 AND `id` = 90501 AND `map` = 0;
+
+-- Scarlet Libram (90493, holds Scarlet Doctrine) hung in the wall of the Tyr's Hand abbey, 1.4 yd above the floor. It
+-- now lies on the wooden bench there, which is moved 0.2 yd out of the wall.
+UPDATE `gameobject` SET `position_x` = 1743.2693, `position_y` = -5429.0197, `position_z` = 83.0474,
+    `orientation` = 1.0437, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.498502,
+    `rotation3` = 0.866889
+WHERE `guid` = 6941014 AND `id` = 90493 AND `map` = 0;
+UPDATE `gameobject` SET `position_x` = 1741.55, `position_y` = -5428.2622, `position_z` = 82.2953,
+    `orientation` = 1.3352, `rotation0` = 0, `rotation1` = 0, `rotation2` = 0.619094,
+    `rotation3` = 0.785317
+WHERE `guid` = 45662 AND `id` = 151966 AND `map` = 0;
