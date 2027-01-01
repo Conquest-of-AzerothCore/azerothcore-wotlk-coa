@@ -82,3 +82,10 @@ UPDATE `gameobject` SET `position_x` = 2830.6, `position_y` = -4143.3995, `posit
     `orientation` = 0.2267, `rotation0` = -0.000194, `rotation1` = -0.017587, `rotation2` = 0.113029,
     `rotation3` = 0.993436
 WHERE `guid` = 6941055 AND `id` = 90614 AND `map` = 0;
+
+-- Flaming Rod (90619, holds Gravecall Staff) was sunk 0.7 yd into a plague cauldron in Plaguewood. It is raised 1.9 yd
+-- and leans against the cauldron.
+UPDATE `gameobject` SET `position_x` = 2919.1001, `position_y` = -3703.8999, `position_z` = 117.9275,
+    `orientation` = 6.1225, `rotation0` = 0.870825, `rotation1` = -0.069055, `rotation2` = 0.485299,
+    `rotation3` = 0.037165
+WHERE `guid` = 6940569 AND `id` = 90619 AND `map` = 0;
