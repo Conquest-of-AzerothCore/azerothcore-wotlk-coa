@@ -69,3 +69,9 @@ UPDATE `gameobject` SET `position_x` = 2516.6876, `position_y` = -4156.6001, `po
     `orientation` = 4.6572, `rotation0` = 0.495834, `rotation1` = -0.664229, `rotation2` = -0.291005,
     `rotation3` = 0.47777
 WHERE `guid` = 6941220 AND `id` = 90509 AND `map` = 0;
+
+-- Plague Mask (340117) is moved 0.08 yd and turned by 60 degrees at Blackwood Lake.
+UPDATE `gameobject` SET `position_x` = 2707.7305, `position_y` = -4252.1001, `position_z` = 103.0619,
+    `orientation` = 4.0143, `rotation0` = 0, `rotation1` = 0, `rotation2` = -0.90629,
+    `rotation3` = 0.422656
+WHERE `guid` = 6940889 AND `id` = 340117 AND `map` = 0;
