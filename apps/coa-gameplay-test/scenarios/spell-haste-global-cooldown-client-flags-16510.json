@@ -1,0 +1,853 @@
+{
+  "schema": 1,
+  "name": "Spell haste shortens the global cooldown of every spell the client flags (#16510)",
+  "contract": [
+    "SpellCustomAttr.dbc field 6 bit 0x10 makes the client haste a spell's global cooldown whatever its category, base or",
+    "damage class, and clamp it to 1.0-1.5 s; field 5 bit 0x800000 skips that clamp. Live combat logs follow the same rule:",
+    "flagged melee and 1.25 s spells were followed by the next cast sooner under spell haste and never under 1.0 s, only",
+    "Void Shield went below it, melee-only haste changed nothing, and unflagged melee spells stayed at 1.5 s. The auras are",
+    "fixtures: Insane 803060 (aura 216, +30% spell haste), Heroism 32182 (aura 65, +30% spell haste, and aura 192, +30%",
+    "melee haste) and Hero's March 801774 (aura 138, +15% melee haste). Hammer of Twilight 806830: melee ability, 1500 ms,",
+    "flagged: 1500 without haste or with melee haste, 1500 / 1.3 = 1153 with Insane, clamped to 1000 with both hastes",
+    "(887). Void Shield 578115: 1251 ms, flagged and unclamped: 1251 / 1.69 = 740 with both. Astral Reconstitution 801155:",
+    "magic, 1250 ms, flagged: clamped to 1000 with Heroism (961). Meatsaw 578119: melee ability, 1500 ms, not flagged:",
+    "1500 with Heroism. Dark Tonic 680491 (category 100) and Undead: Assault 500982 (category 222) have a 3000 ms base and",
+    "the flag, so they are clamped to 1500 with and without Heroism. Each value is read right after the instant cast; 150",
+    "ms are allowed for elapsed world time."
+  ],
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "cultist",
+      "race": 1,
+      "class": 25,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "starcaller",
+      "race": 1,
+      "class": 26,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "xoroth",
+      "race": 1,
+      "class": 17,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "hunter",
+      "race": 1,
+      "class": 15,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "necromancer",
+      "race": 1,
+      "class": 23,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "target",
+      "owner": "xoroth",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 201
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist",
+      "item": 25
+    },
+    {
+      "action": "equip",
+      "actor": "cultist",
+      "item": 25,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "xoroth",
+      "spell": 201
+    },
+    {
+      "action": "add_item",
+      "actor": "xoroth",
+      "item": 25
+    },
+    {
+      "action": "equip",
+      "actor": "xoroth",
+      "item": 25,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 806830
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 578115
+    },
+    {
+      "action": "learn",
+      "actor": "starcaller",
+      "spell": 801155
+    },
+    {
+      "action": "learn",
+      "actor": "xoroth",
+      "spell": 578119
+    },
+    {
+      "action": "learn",
+      "actor": "hunter",
+      "spell": 680491
+    },
+    {
+      "action": "learn",
+      "actor": "necromancer",
+      "spell": 500982
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Cultist has no spell haste",
+      "actor": "cultist",
+      "metric": "cast_speed_multiplier",
+      "min": 0.998,
+      "max": 1.002
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 3200
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 40
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 680602,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no global cooldown is running",
+      "actor": "cultist",
+      "metric": "global_cooldown_ms",
+      "spell": 806830,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 806830,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast is accepted",
+      "actor": "cultist",
+      "metric": "cast_failure",
+      "spell": 806830,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without haste a flagged melee ability keeps 1500 ms",
+      "actor": "cultist",
+      "metric": "global_cooldown_ms",
+      "spell": 806830,
+      "min": 1350,
+      "max": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 3200
+    },
+    {
+      "action": "set_aura",
+      "label": "Wracked Mind does not block the next Void Shield",
+      "actor": "cultist",
+      "spell": 805801,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no global cooldown is running",
+      "actor": "cultist",
+      "metric": "global_cooldown_ms",
+      "spell": 578115,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 578115,
+      "target": "cultist"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast is accepted",
+      "actor": "cultist",
+      "metric": "cast_failure",
+      "spell": 578115,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without haste Void Shield keeps 1251 ms",
+      "actor": "cultist",
+      "metric": "global_cooldown_ms",
+      "spell": 578115,
+      "min": 1100,
+      "max": 1251
+    },
+    {
+      "action": "set_aura",
+      "label": "Hero's March: +15% melee haste only",
+      "actor": "cultist",
+      "spell": 801774,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: melee haste is no spell haste",
+      "actor": "cultist",
+      "metric": "cast_speed_multiplier",
+      "min": 0.998,
+      "max": 1.002
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 3200
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 40
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 680602,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no global cooldown is running",
+      "actor": "cultist",
+      "metric": "global_cooldown_ms",
+      "spell": 806830,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 806830,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast is accepted",
+      "actor": "cultist",
+      "metric": "cast_failure",
+      "spell": 806830,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: melee haste does not shorten the global cooldown",
+      "actor": "cultist",
+      "metric": "global_cooldown_ms",
+      "spell": 806830,
+      "min": 1350,
+      "max": 1500
+    },
+    {
+      "action": "set_aura",
+      "label": "Hero's March ends",
+      "actor": "cultist",
+      "spell": 801774,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Insane: +30% spell haste",
+      "actor": "cultist",
+      "spell": 803060,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 30% spell haste",
+      "actor": "cultist",
+      "metric": "cast_speed_multiplier",
+      "min": 0.767,
+      "max": 0.771
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 3200
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 40
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 680602,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no global cooldown is running",
+      "actor": "cultist",
+      "metric": "global_cooldown_ms",
+      "spell": 806830,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 806830,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast is accepted",
+      "actor": "cultist",
+      "metric": "cast_failure",
+      "spell": 806830,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 30% spell haste gives the flagged melee ability 1153 ms",
+      "actor": "cultist",
+      "metric": "global_cooldown_ms",
+      "spell": 806830,
+      "min": 1003,
+      "max": 1154
+    },
+    {
+      "action": "set_aura",
+      "label": "Heroism: another 30% spell haste",
+      "actor": "cultist",
+      "spell": 32182,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 69% spell haste",
+      "actor": "cultist",
+      "metric": "cast_speed_multiplier",
+      "min": 0.59,
+      "max": 0.594
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 3200
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 40
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 680602,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no global cooldown is running",
+      "actor": "cultist",
+      "metric": "global_cooldown_ms",
+      "spell": 806830,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 806830,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast is accepted",
+      "actor": "cultist",
+      "metric": "cast_failure",
+      "spell": 806830,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the flagged melee ability stops at 1000 ms",
+      "actor": "cultist",
+      "metric": "global_cooldown_ms",
+      "spell": 806830,
+      "min": 850,
+      "max": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 3200
+    },
+    {
+      "action": "set_aura",
+      "label": "Wracked Mind does not block the next Void Shield",
+      "actor": "cultist",
+      "spell": 805801,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no global cooldown is running",
+      "actor": "cultist",
+      "metric": "global_cooldown_ms",
+      "spell": 578115,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 578115,
+      "target": "cultist"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast is accepted",
+      "actor": "cultist",
+      "metric": "cast_failure",
+      "spell": 578115,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Void Shield goes below 1000 ms",
+      "actor": "cultist",
+      "metric": "global_cooldown_ms",
+      "spell": 578115,
+      "min": 590,
+      "max": 741
+    },
+    {
+      "action": "set_aura",
+      "label": "Heroism ends",
+      "actor": "cultist",
+      "spell": 32182,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Insane ends",
+      "actor": "cultist",
+      "spell": 803060,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no spell haste again",
+      "actor": "cultist",
+      "metric": "cast_speed_multiplier",
+      "min": 0.998,
+      "max": 1.002
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 3200
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 40
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 680602,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no global cooldown is running",
+      "actor": "cultist",
+      "metric": "global_cooldown_ms",
+      "spell": 806830,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 806830,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast is accepted",
+      "actor": "cultist",
+      "metric": "cast_failure",
+      "spell": 806830,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the global cooldown is 1500 ms again",
+      "actor": "cultist",
+      "metric": "global_cooldown_ms",
+      "spell": 806830,
+      "min": 1350,
+      "max": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 3200
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "starcaller",
+      "spell": 801155
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no global cooldown is running",
+      "actor": "starcaller",
+      "metric": "global_cooldown_ms",
+      "spell": 801155,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "starcaller",
+      "spell": 801155
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast is accepted",
+      "actor": "starcaller",
+      "metric": "cast_failure",
+      "spell": 801155,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without haste a 1250 ms magic spell keeps 1250 ms",
+      "actor": "starcaller",
+      "metric": "global_cooldown_ms",
+      "spell": 801155,
+      "min": 1100,
+      "max": 1250
+    },
+    {
+      "action": "set_aura",
+      "label": "Heroism: +30% spell haste",
+      "actor": "starcaller",
+      "spell": 32182,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 30% spell haste",
+      "actor": "starcaller",
+      "metric": "cast_speed_multiplier",
+      "min": 0.767,
+      "max": 0.771
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 3200
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "starcaller",
+      "spell": 801155
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no global cooldown is running",
+      "actor": "starcaller",
+      "metric": "global_cooldown_ms",
+      "spell": 801155,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "starcaller",
+      "spell": 801155
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast is accepted",
+      "actor": "starcaller",
+      "metric": "cast_failure",
+      "spell": 801155,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the flagged 1250 ms magic spell is hasted to 1000 ms",
+      "actor": "starcaller",
+      "metric": "global_cooldown_ms",
+      "spell": 801155,
+      "min": 850,
+      "max": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Heroism: +30% spell haste",
+      "actor": "xoroth",
+      "spell": 32182,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 30% spell haste",
+      "actor": "xoroth",
+      "metric": "cast_speed_multiplier",
+      "min": 0.767,
+      "max": 0.771
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 3200
+    },
+    {
+      "action": "set_power",
+      "actor": "xoroth",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no global cooldown is running",
+      "actor": "xoroth",
+      "metric": "global_cooldown_ms",
+      "spell": 578119,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "xoroth",
+      "spell": 578119,
+      "target": "target"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast is accepted",
+      "actor": "xoroth",
+      "metric": "cast_failure",
+      "spell": 578119,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: an unflagged melee ability keeps 1500 ms under spell haste",
+      "actor": "xoroth",
+      "metric": "global_cooldown_ms",
+      "spell": 578119,
+      "min": 1350,
+      "max": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Witch Hunter has no spell haste",
+      "actor": "hunter",
+      "metric": "cast_speed_multiplier",
+      "min": 0.998,
+      "max": 1.002
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 3200
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no global cooldown is running",
+      "actor": "hunter",
+      "metric": "global_cooldown_ms",
+      "spell": 680491,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "hunter",
+      "spell": 680491
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast is accepted",
+      "actor": "hunter",
+      "metric": "cast_failure",
+      "spell": 680491,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a flagged 3000 ms Tonic is clamped to 1500 ms",
+      "actor": "hunter",
+      "metric": "global_cooldown_ms",
+      "spell": 680491,
+      "min": 1350,
+      "max": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Necromancer has no spell haste",
+      "actor": "necromancer",
+      "metric": "cast_speed_multiplier",
+      "min": 0.998,
+      "max": 1.002
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 3200
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no global cooldown is running",
+      "actor": "necromancer",
+      "metric": "global_cooldown_ms",
+      "spell": 500982,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "necromancer",
+      "spell": 500982
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast is accepted",
+      "actor": "necromancer",
+      "metric": "cast_failure",
+      "spell": 500982,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "An Undead stance has the 1500 ms global cooldown",
+      "actor": "necromancer",
+      "metric": "global_cooldown_ms",
+      "spell": 500982,
+      "min": 1350,
+      "max": 1500
+    },
+    {
+      "action": "set_aura",
+      "label": "Heroism: +30% spell haste",
+      "actor": "necromancer",
+      "spell": 32182,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 30% spell haste",
+      "actor": "necromancer",
+      "metric": "cast_speed_multiplier",
+      "min": 0.767,
+      "max": 0.771
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 3200
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no global cooldown is running",
+      "actor": "necromancer",
+      "metric": "global_cooldown_ms",
+      "spell": 500982,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "necromancer",
+      "spell": 500982
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast is accepted",
+      "actor": "necromancer",
+      "metric": "cast_failure",
+      "spell": 500982,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Spell haste does not shorten the 3000 ms stance below 1500 ms",
+      "actor": "necromancer",
+      "metric": "global_cooldown_ms",
+      "spell": 500982,
+      "min": 1350,
+      "max": 1500
+    }
+  ]
+}

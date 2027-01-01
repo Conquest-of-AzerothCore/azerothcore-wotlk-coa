@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "name": "Spell haste shortens the cast of melee-class spells that are not abilities (#16510)",
+  "contract": [
+    "The client hastes every cast time by UNIT_MOD_CAST_SPEED unless the spell is an ability or tradeskill (Attributes",
+    "0x10, 0x20) or has AttributesEx3 0x20000000, whatever its damage class. The server skipped melee-class spells.",
+    "Malevolence 502241 is a melee-class 1500 ms cast without those attributes; in live combat logs its casts were shorter",
+    "under spell haste and 1.5 s without it. Expected: 1500 ms without haste and under Hero's March 801774 (+15% melee",
+    "haste only), 1500 / 1.3 = 1153 ms under Insane 803060 (+30% spell haste). CONTROL: Crush 500915, a melee-class 2000",
+    "ms cast with the ability attribute, keeps 2000 ms under Heroism 32182 (+30% spell haste). The real cast proves the",
+    "server uses the value: it is still running after 950 ms and has gone off by 1250 ms."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "cultist",
+      "race": 1,
+      "class": 25,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "barbarian",
+      "race": 1,
+      "class": 12,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 201
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist",
+      "item": 25
+    },
+    {
+      "action": "equip",
+      "actor": "cultist",
+      "item": 25,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 502241
+    },
+    {
+      "action": "learn",
+      "actor": "barbarian",
+      "spell": 500915
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Cultist has no spell haste",
+      "actor": "cultist",
+      "metric": "cast_speed_multiplier",
+      "min": 0.998,
+      "max": 1.002
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Malevolence is a 1500 ms cast",
+      "actor": "cultist",
+      "metric": "spell_cast_time_ms",
+      "spell": 502241,
+      "min": 1498,
+      "max": 1502
+    },
+    {
+      "action": "set_aura",
+      "label": "Hero's March: +15% melee haste only",
+      "actor": "cultist",
+      "spell": 801774,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: melee haste is no spell haste",
+      "actor": "cultist",
+      "metric": "cast_speed_multiplier",
+      "min": 0.998,
+      "max": 1.002
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: melee haste does not shorten the cast",
+      "actor": "cultist",
+      "metric": "spell_cast_time_ms",
+      "spell": 502241,
+      "min": 1498,
+      "max": 1502
+    },
+    {
+      "action": "set_aura",
+      "label": "Hero's March ends",
+      "actor": "cultist",
+      "spell": 801774,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Insane: +30% spell haste",
+      "actor": "cultist",
+      "spell": 803060,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 30% spell haste",
+      "actor": "cultist",
+      "metric": "cast_speed_multiplier",
+      "min": 0.767,
+      "max": 0.771
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: spell haste shortens Malevolence to 1153 ms",
+      "actor": "cultist",
+      "metric": "spell_cast_time_ms",
+      "spell": 502241,
+      "min": 1151,
+      "max": 1155
+    },
+    {
+      "action": "cast",
+      "label": "Malevolence with 30% spell haste",
+      "actor": "cultist",
+      "spell": 502241,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Most of the hasted cast",
+      "ms": 950
+    },
+    {
+      "action": "assert",
+      "label": "The cast is still running",
+      "actor": "cultist",
+      "metric": "spell_go_count",
+      "spell": 502241,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "The hasted cast ends; an unhasted one would not",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Malevolence has gone off by 1250 ms",
+      "actor": "cultist",
+      "metric": "spell_go_count",
+      "spell": 502241,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Crush is a 2000 ms cast",
+      "actor": "barbarian",
+      "metric": "spell_cast_time_ms",
+      "spell": 500915,
+      "min": 1998,
+      "max": 2002
+    },
+    {
+      "action": "set_aura",
+      "label": "Heroism: +30% spell haste",
+      "actor": "barbarian",
+      "spell": 32182,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 30% spell haste",
+      "actor": "barbarian",
+      "metric": "cast_speed_multiplier",
+      "min": 0.767,
+      "max": 0.771
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: spell haste does not shorten an ability cast",
+      "actor": "barbarian",
+      "metric": "spell_cast_time_ms",
+      "spell": 500915,
+      "min": 1998,
+      "max": 2002
+    }
+  ]
+}
