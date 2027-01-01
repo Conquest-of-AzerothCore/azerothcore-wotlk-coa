@@ -53,20 +53,20 @@
       "metric": "spawn_distance",
       "guid": 6940965,
       "spawn_type": "gameobject",
-      "x": 1374.7261,
+      "x": 1374.73,
       "y": -3700.3,
-      "z": 78.1935,
-      "max": 0.05
+      "z": 78.1514,
+      "max": 0.02
     },
     {
       "action": "assert",
-      "label": "Glowing Ring is level with the sarcophagus ledge, 0.75 yd above the terrain",
+      "label": "Glowing Ring lies on the sarcophagus ledge, 0.7 yd above the terrain",
       "actor": "p",
       "metric": "spawn_ground_gap",
       "guid": 6940965,
       "spawn_type": "gameobject",
-      "min": 0.55,
-      "max": 0.9
+      "min": 0.65,
+      "max": 0.73
     },
     {
       "action": "assert",

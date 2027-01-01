@@ -149,9 +149,9 @@ WHERE `guid` = 6940891 AND `id` = 90532 AND `map` = 0;
 
 -- Glowing Ring (90526, holds Ring of Memorial) was shown 2.5 yd across at a grave in Darrowshire. It is now 0.2 size
 -- and lies on the edge of the sarcophagus there.
-UPDATE `gameobject` SET `position_x` = 1374.7261, `position_y` = -3700.3, `position_z` = 78.1935,
-    `orientation` = 1.9476, `rotation0` = 0.552041, `rotation1` = -0.375257, `rotation2` = 0.615799,
-    `rotation3` = 0.418598
+UPDATE `gameobject` SET `position_x` = 1374.73, `position_y` = -3700.3, `position_z` = 78.1514,
+    `orientation` = 1.9476, `rotation0` = 0.55204, `rotation1` = -0.375257, `rotation2` = 0.615799,
+    `rotation3` = 0.418599
 WHERE `guid` = 6940965 AND `id` = 90526 AND `map` = 0;
 UPDATE `gameobject_template` SET `size` = 0.2 WHERE `entry` = 90526;
 
