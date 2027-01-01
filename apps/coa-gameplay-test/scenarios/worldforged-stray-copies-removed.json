@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "name": "Worldforged pickup copies in Pale Reach and the Eastern Plaguelands are gone",
+  "contract": [
+    "Three Worldforged pickups had a second copy far from the spot where their object is recorded: Assistant's",
+    "Remains (96238, guid 6940088) in Pale Reach, and Golden Circlet (90623, guid 6940601) and Eroded Pit",
+    "Fighter Knuckles (515386, guid 6940443) in the Eastern Plaguelands. They are gone. The pickups that stay",
+    "are opened by worldforged-assisting-hand-placement, worldforged-havenfire-crown-16874 and",
+    "worldforged-eroded-pit-fighter-knuckles-ground-9671."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8285.65,
+    "y": 385.58,
+    "z": 107.0,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the actor is at the former Assistant's Remains in Pale Reach",
+      "actor": "p",
+      "metric": "position_x",
+      "min": -8287.65,
+      "max": -8283.65
+    },
+    {
+      "action": "assert",
+      "label": "no Assistant's Remains in Pale Reach",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 96238,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 3212.55,
+      "y": -3319.45,
+      "z": 161.91,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "the actor is at the former second Golden Circlet",
+      "actor": "p",
+      "metric": "position_x",
+      "min": 3210.55,
+      "max": 3214.55
+    },
+    {
+      "action": "assert",
+      "label": "no second Golden Circlet",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90623,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 2578.19,
+      "y": -5600.8,
+      "z": 188.94,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "the actor is at the former Eroded Pit Fighter Knuckles in The Noxious Glade",
+      "actor": "p",
+      "metric": "position_x",
+      "min": 2576.19,
+      "max": 2580.19
+    },
+    {
+      "action": "assert",
+      "label": "no Eroded Pit Fighter Knuckles in The Noxious Glade",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 515386,
+      "equals": 0
+    }
+  ]
+}
