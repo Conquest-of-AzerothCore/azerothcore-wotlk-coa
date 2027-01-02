@@ -228,6 +228,7 @@
     "src/server/coa/AscensionPendingStatQueries.h",
     "src/server/coa/AscensionPepeVanity.cpp",
     "src/server/coa/AscensionPerforatingShots.cpp",
+    "src/server/coa/AscensionPeriodicDamageModifier.h",
     "src/server/coa/AscensionPetItemAuras.cpp",
     "src/server/coa/AscensionPowerTooltips.cpp",
     "src/server/coa/AscensionPresencePrivacyScripts.cpp",

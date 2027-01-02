@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionArmorPenetration.h"
+#include "AscensionPeriodicDamageModifier.h"
 #include "AscensionReaperSoulStrike.h"
 #include "Creature.h"
 #include "CreatureAI.h"
@@ -16,7 +17,6 @@
 #include <algorithm>
 #include <array>
 #include <list>
-#include <memory>
 #include <utility>
 
 namespace
@@ -450,27 +450,12 @@ class aura_ascension_reaper_sinister_litany : public AuraScript
 
     void AddPeriodicBonus(AuraEffect const* aurEff, AuraEffectHandleModes)
     {
-        Player* player = GetTarget()->ToPlayer();
-        if (!player || _periodicBonus)
-            return;
-
-        _periodicBonus = std::make_unique<SpellModifier>(GetAura());
-        _periodicBonus->op = SPELLMOD_DOT;
-        _periodicBonus->type = SPELLMOD_PCT;
-        _periodicBonus->value = aurEff->GetAmount();
-        _periodicBonus->mask = aurEff->GetSpellInfo()->Effects[EFFECT_2].SpellClassMask;
-        _periodicBonus->spellId = SPELL_SINISTER_LITANY;
-        player->AddSpellMod(_periodicBonus.get(), true);
+        _periodicBonus.Apply(GetTarget(), aurEff);
     }
 
     void RemovePeriodicBonus(AuraEffect const*, AuraEffectHandleModes)
     {
-        if (!_periodicBonus)
-            return;
-
-        if (Player* player = GetTarget()->ToPlayer())
-            player->AddSpellMod(_periodicBonus.get(), false);
-        _periodicBonus.reset();
+        _periodicBonus.Remove(GetTarget());
     }
 
     void Register() override
@@ -481,7 +466,7 @@ class aura_ascension_reaper_sinister_litany : public AuraScript
             SPELL_AURA_ADD_PCT_MODIFIER, AURA_EFFECT_HANDLE_REAL);
     }
 
-    std::unique_ptr<SpellModifier> _periodicBonus;
+    AscensionPeriodicDamageModifier _periodicBonus;
 };
 }
 
