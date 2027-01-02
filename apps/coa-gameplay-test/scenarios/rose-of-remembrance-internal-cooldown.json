@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "name": "Rose of Remembrance has a 45 second internal cooldown",
+  "contract": [
+    "Rose of Remembrance 1414520 wears passive 23994: 35% on a direct heal to gain 23995 for 15 sec. Its spell_proc row had",
+    "Cooldown 0, so steady healing kept the buff up almost permanently. Owner ruling of 2027-01-02: 45 sec internal",
+    "cooldown; the client data names none. Flash Heal 2061 is cast every 1900 ms until the first proc, which 30 heals miss",
+    "with probability 0.65^30 = 0.0002%. The proc is at most 1.9 sec old when the step stops. After the buff expires, twelve",
+    "more heals land at most about 41 sec after the proc and must not proc; without a cooldown twelve heals all miss with",
+    "probability 0.65^12 = 0.6%, and the loaded cooldown is asserted directly. Past 46 sec the next heals proc again.",
+    "Equipping starts the cooldown as well (Player::ApplyEquipCooldown), so the first heals wait 46 sec."
+  ],
+  "timeout_ms": 240000,
+  "players": [
+    {
+      "id": "priest",
+      "race": 1,
+      "class": 5,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "priest",
+      "spell": 2061
+    },
+    {
+      "action": "add_item",
+      "actor": "priest",
+      "item": 1414520
+    },
+    {
+      "action": "equip",
+      "actor": "priest",
+      "item": 1414520,
+      "slot": 12
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Rose of Remembrance's passive is on the wearer",
+      "actor": "priest",
+      "metric": "aura",
+      "spell": 23994,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The proc keeps its 35% chance",
+      "actor": "priest",
+      "metric": "spell_proc_chance",
+      "spell": 23994,
+      "equals": 35
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the proc loads a 45 sec internal cooldown",
+      "actor": "priest",
+      "metric": "spell_proc_cooldown_ms",
+      "spell": 23994,
+      "equals": 45000
+    },
+    {
+      "action": "wait",
+      "label": "Let the proc cooldown started by equipping run out",
+      "ms": 46000
+    },
+    {
+      "action": "set_health",
+      "actor": "priest",
+      "value": 1000
+    },
+    {
+      "action": "cast_until_aura",
+      "label": "Heal until the first proc",
+      "actor": "priest",
+      "spell": 2061,
+      "aura": 23995,
+      "every_ms": 1900,
+      "max_casts": 30,
+      "cast_power": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: a heal applied the buff",
+      "actor": "priest",
+      "metric": "aura",
+      "spell": 23995,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: exactly one proc so far",
+      "actor": "priest",
+      "metric": "spell_proc_count",
+      "spell": 23994,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the 15 sec buff run out",
+      "ms": 15500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the buff expired",
+      "actor": "priest",
+      "metric": "aura",
+      "spell": 23995,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "priest",
+      "metric": "spell_heal_count",
+      "spell": 2061,
+      "save_as": "heals_before"
+    },
+    {
+      "action": "set_health",
+      "actor": "priest",
+      "value": 1000
+    },
+    {
+      "action": "cast_until_aura",
+      "label": "Twelve heals inside the internal cooldown",
+      "actor": "priest",
+      "spell": 2061,
+      "aura": 23995,
+      "every_ms": 1900,
+      "max_casts": 12,
+      "cast_power": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: all twelve heals landed",
+      "actor": "priest",
+      "metric": "spell_heal_count",
+      "spell": 2061,
+      "relative_to": "heals_before",
+      "equals": 12
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no heal inside the internal cooldown reapplies the buff",
+      "actor": "priest",
+      "metric": "aura",
+      "spell": 23995,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no heal inside the internal cooldown procs",
+      "actor": "priest",
+      "metric": "spell_proc_count",
+      "spell": 23994,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Wait past the end of the internal cooldown",
+      "ms": 8000
+    },
+    {
+      "action": "set_health",
+      "actor": "priest",
+      "value": 1000
+    },
+    {
+      "action": "cast_until_aura",
+      "label": "Heal until the second proc",
+      "actor": "priest",
+      "spell": 2061,
+      "aura": 23995,
+      "every_ms": 1900,
+      "max_casts": 30,
+      "cast_power": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The buff returns after the internal cooldown",
+      "actor": "priest",
+      "metric": "aura",
+      "spell": 23995,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The second proc is counted",
+      "actor": "priest",
+      "metric": "spell_proc_count",
+      "spell": 23994,
+      "equals": 2
+    }
+  ]
+}
