@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "name": "Lethon consumes a wounded Spirit Shade for its remaining health",
+  "contract": [
+    "Wound the distant shade to 123 health. Its arrival must heal Lethon for 123 exactly."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "side",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "set_health",
+      "actor": "side",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "teleport",
+      "actor": "side",
+      "map": 0,
+      "x": -8917.41,
+      "y": -85.853,
+      "z": 82.3711,
+      "o": 0.0
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 14888,
+      "distance": 4,
+      "as": "lethon"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 14888
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "tank",
+      "target": "lethon",
+      "pct": 74
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: two players produce two shades",
+      "actor": "side",
+      "metric": "nearby_creature_count",
+      "entry": 15261,
+      "equals": 2,
+      "within_ms": 8000
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "side",
+      "entry": 15261,
+      "radius": 6,
+      "as": "shade"
+    },
+    {
+      "action": "set_health",
+      "actor": "shade",
+      "value": 123
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Consume heals for the wounded shade health",
+      "actor": "side",
+      "target": "lethon",
+      "metric": "spell_heal_min",
+      "spell": 2119625,
+      "equals": 123,
+      "within_ms": 26000,
+      "caster_entry": 14888
+    }
+  ]
+}

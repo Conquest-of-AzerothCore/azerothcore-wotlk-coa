@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "name": "Dream Fog follows its chosen target outside its initial patrol radius",
+  "contract": [
+    "Only the first tank is on the threat list when the fog appears. A second player takes over.",
+    "The first tank moves 25 yards and feigns death. The original fog must still reach that tank."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "backup",
+      "race": 1,
+      "level": 60,
+      "class": 1
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "set_health",
+      "actor": "backup",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 14889,
+      "distance": 4,
+      "as": "emeriss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 14889
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Emeriss summons the cloud near her only target",
+      "actor": "tank",
+      "metric": "nearby_creature_count",
+      "entry": 12999,
+      "min": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "tank",
+      "entry": 12999,
+      "radius": 6,
+      "as": "fog"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "backup",
+      "entry": 14889
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 0,
+      "x": -8917.41,
+      "y": -90.853,
+      "z": 82.3711,
+      "o": 0.0
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "CONTROL: the player moved beyond the old patrol radius",
+      "metric": "distance_2d",
+      "target": "fog",
+      "min": 19
+    },
+    {
+      "action": "set_aura",
+      "actor": "tank",
+      "spell": 5384,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "metric": "aura",
+      "spell": 5384,
+      "equals": 1,
+      "label": "CONTROL: the original target feigns death after moving"
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "DISCRIMINATING: the same fog catches up to the player",
+      "metric": "distance_2d",
+      "target": "fog",
+      "max": 5,
+      "within_ms": 20000
+    }
+  ]
+}

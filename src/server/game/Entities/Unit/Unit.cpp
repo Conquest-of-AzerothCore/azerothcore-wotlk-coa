@@ -16,6 +16,7 @@
  */
 
 #include "Unit.h"
+#include "WorldBossKill.h"
 #include "DungeonSpellReach.h"
 #include <string_view>
 #include "AbstractFollower.h"
@@ -16254,6 +16255,11 @@ void Unit::Kill(Unit* killer, Unit* victim, bool durabilityLoss, WeaponAttackTyp
         }
     }
 
+    // Keep the respawn and every reward written by the death hook in one commit.
+    WorldBossKill* bossKill = creature ? WorldBossKill::Find(creature->FindMap(), creature->GetSpawnId()) : nullptr;
+    if (bossKill)
+        bossKill->transaction = CharacterDatabase.BeginTransaction();
+
     if (!spiritOfRedemption)
     {
         LOG_DEBUG("entities.unit", "SET DeathState::JustDied");
@@ -16416,6 +16422,8 @@ void Unit::Kill(Unit* killer, Unit* victim, bool durabilityLoss, WeaponAttackTyp
     }
 
     sScriptMgr->OnUnitDeath(victim, killer);
+    if (bossKill)
+        bossKill->Commit(creature->GetMap(), creature->GetEntry());
 }
 
 void Unit::SetControlled(bool apply, UnitState state, Unit* source /*= nullptr*/, bool isFear /*= false*/)

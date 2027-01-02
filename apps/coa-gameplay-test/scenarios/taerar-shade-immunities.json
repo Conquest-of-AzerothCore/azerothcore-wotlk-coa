@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "name": "Taerar shade immunities",
+  "contract": [
+    "The third shade alternates physical, magic and physical immunity across the three splits."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 14890,
+      "distance": 4,
+      "as": "taerar"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 14890
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "tank",
+      "target": "taerar",
+      "pct": 74
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "CONTROL: three shades spawn",
+      "metric": "nearby_creature_count",
+      "entry": 15302,
+      "equals": 3,
+      "within_ms": 9000
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "DISCRIMINATING: two physical immunities at 75 percent",
+      "metric": "nearby_creature_count",
+      "entry": 15302,
+      "equals": 2,
+      "within_ms": 1000,
+      "spell": 17674
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "One magic immunity at 75 percent",
+      "metric": "nearby_creature_count",
+      "entry": 15302,
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 6356
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 15302,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "tank",
+      "target": "taerar",
+      "pct": 49
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "Three shades at 50 percent",
+      "metric": "nearby_creature_count",
+      "entry": 15302,
+      "equals": 3,
+      "within_ms": 9000
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "Physical immunity at 50 percent",
+      "metric": "nearby_creature_count",
+      "entry": 15302,
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 17674
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "Magic immunity at 50 percent",
+      "metric": "nearby_creature_count",
+      "entry": 15302,
+      "equals": 2,
+      "within_ms": 1000,
+      "spell": 6356
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 15302,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "tank",
+      "target": "taerar",
+      "pct": 24
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "Three shades at 25 percent",
+      "metric": "nearby_creature_count",
+      "entry": 15302,
+      "equals": 3,
+      "within_ms": 9000
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "Physical immunity at 25 percent",
+      "metric": "nearby_creature_count",
+      "entry": 15302,
+      "equals": 2,
+      "within_ms": 1000,
+      "spell": 17674
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "Magic immunity at 25 percent",
+      "metric": "nearby_creature_count",
+      "entry": 15302,
+      "equals": 1,
+      "within_ms": 1000,
+      "spell": 6356
+    }
+  ]
+}

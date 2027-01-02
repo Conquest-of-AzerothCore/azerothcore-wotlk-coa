@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "name": "Emeriss deals one Corruption of the Earth pulse every two seconds",
+  "contract": [
+    "Corruption of the Earth (2119725) triggers 2119726 every two seconds for 20% maximum health.",
+    "A bystander away from melee must take one pulse, not a second scripted copy."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "side",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "set_health",
+      "actor": "side",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "teleport",
+      "actor": "side",
+      "map": 0,
+      "x": -8917.41,
+      "y": -85.853,
+      "z": 82.3711,
+      "o": 0.0
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 14889,
+      "distance": 4,
+      "as": "emeriss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank",
+      "entry": 14889
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "tank",
+      "target": "emeriss",
+      "pct": 74
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the first nightmare reaches the bystander",
+      "actor": "side",
+      "metric": "aura",
+      "spell": 2119725,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: one 20 percent pulse, allowing for partial resists",
+      "actor": "side",
+      "metric": "health_pct",
+      "min": 78,
+      "max": 93
+    }
+  ]
+}

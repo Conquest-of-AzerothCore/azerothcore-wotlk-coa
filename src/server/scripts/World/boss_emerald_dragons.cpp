@@ -379,6 +379,7 @@ enum LethonSpells
     SPELL_DRAW_SPIRIT               = 24811,
     SPELL_SHADOW_BOLT_WHIRL         = 24834,
     SPELL_DARK_OFFERING             = 24804,
+    SPELL_LETHON_CONSUME_COA        = 2119625,
     SPELL_SHADOW_BOLT_WHIRL1        = 24820,
     SPELL_SHADOW_BOLT_WHIRL2        = 24821,
     SPELL_SHADOW_BOLT_WHIRL3        = 24822,
@@ -475,6 +476,18 @@ public:
         {
             if (moveType == FOLLOW_MOTION_TYPE && data == _summonerGuid.GetCounter())
             {
+                Creature* dragon = ObjectAccessor::GetCreature(*me, _summonerGuid);
+                if (dragon && dragon->GetScriptName() == "boss_lethon_coa")
+                {
+                    if (me->IsAlive() && dragon->IsAlive())
+                    {
+                        int32 health = int32(me->GetHealth());
+                        dragon->CastCustomSpell(dragon, SPELL_LETHON_CONSUME_COA, &health, nullptr, nullptr, true);
+                    }
+                    me->DespawnOrUnsummon();
+                    return;
+                }
+
                 me->CastSpell((Unit*)nullptr, SPELL_DARK_OFFERING, false);
                 me->DespawnOrUnsummon(1s);
             }

@@ -423,6 +423,8 @@ int main(int argc, char** argv)
 
     sLog->SetSynchronous();
 
+    sWorld->FinishTransactionCallbacks();
+
     sScriptMgr->OnShutdown();
 
     // set server offline

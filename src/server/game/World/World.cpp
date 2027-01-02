@@ -1921,6 +1921,25 @@ void World::ProcessQueryCallbacks()
 {
     _queryProcessor.ProcessReadyCallbacks();
     _queryHolderProcessor.ProcessReadyCallbacks();
+
+    std::lock_guard<std::recursive_mutex> guard(_transactionCallbacksLock);
+    _transactionCallbacks.ProcessReadyCallbacks();
+}
+
+void World::AddTransactionCallback(TransactionCallback&& callback)
+{
+    std::lock_guard<std::recursive_mutex> guard(_transactionCallbacksLock);
+    _transactionCallbacks.AddCallback(std::move(callback));
+}
+
+void World::FinishTransactionCallbacks()
+{
+    std::lock_guard<std::recursive_mutex> guard(_transactionCallbacksLock);
+    while (!_transactionCallbacks.Empty())
+    {
+        _transactionCallbacks.ProcessReadyCallbacks();
+        std::this_thread::sleep_for(10ms);
+    }
 }
 
 SQLQueryHolderCallback& World::AddQueryHolderCallback(SQLQueryHolderCallback&& callback)
