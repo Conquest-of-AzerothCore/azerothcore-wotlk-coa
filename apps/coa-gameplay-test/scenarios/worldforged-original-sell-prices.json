@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "name": "Worldforged items keep their original sell prices",
+  "contract": "Worldforged base items and their upgrade ranks carry the sell price of the bundled world data, not the flat 50 copper that zzzz_rev_20261209_02 wrote. The samples are two low-level base items, a high-level base item and one item each of the item level 60, 70, 77 and 88 ranks.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9458.0,
+    "y": 42.0,
+    "z": 55.5
+  },
+  "players": [
+    {
+      "id": "owner",
+      "race": 1,
+      "class": 15,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Prodigy's Staff (354059) has its original sell price",
+      "actor": "owner",
+      "metric": "item_sell_price",
+      "item": 354059,
+      "equals": 74
+    },
+    {
+      "action": "assert",
+      "label": "Rusty Blunderbuss (202555) has its original sell price",
+      "actor": "owner",
+      "metric": "item_sell_price",
+      "item": 202555,
+      "equals": 5116
+    },
+    {
+      "action": "assert",
+      "label": "Caravan Utility Hammer (515403) has its original sell price",
+      "actor": "owner",
+      "metric": "item_sell_price",
+      "item": 515403,
+      "equals": 30304
+    },
+    {
+      "action": "assert",
+      "label": "String of Ears (1388738) has its original sell price",
+      "actor": "owner",
+      "metric": "item_sell_price",
+      "item": 1388738,
+      "equals": 54486
+    },
+    {
+      "action": "assert",
+      "label": "Gurubashi Trainee Hatchet (1380689) has its original sell price",
+      "actor": "owner",
+      "metric": "item_sell_price",
+      "item": 1380689,
+      "equals": 8552
+    },
+    {
+      "action": "assert",
+      "label": "Silt Shore Hammer (1383712) has its original sell price",
+      "actor": "owner",
+      "metric": "item_sell_price",
+      "item": 1383712,
+      "equals": 64240
+    },
+    {
+      "action": "assert",
+      "label": "Nightwatch Circlet (1386878) has its original sell price",
+      "actor": "owner",
+      "metric": "item_sell_price",
+      "item": 1386878,
+      "equals": 37275
+    }
+  ]
+}
