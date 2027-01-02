@@ -7,10 +7,12 @@
     "AscensionCultistEvents) and casts Madness 804369 (+3% damage taken from the Cultist per stack, StackAmount",
     "5, DurationIndex 18 = 20 s). 804369 carried no SPELL_ATTR3_ALWAYS_HIT, so each struck target rolled a",
     "second, independent magic hit and resist for Madness and sometimes kept none. A level-80 Cultist with no",
-    "spell hit rating beams ten level-83 dummies (17% base spell miss each) five times; afterwards every dummy's",
-    "Madness stack count divided by the Beam hits it took must be exactly 1 (five casts stay within the five-",
-    "stack cap). Before the fix each of about 50 Madness rolls fails 17% of the time, so all of them landing has",
-    "a chance near 0.83^50 = 9e-5. A dummy the Beam misses five times in a row (0.17^5, about 0.14% over ten",
+    "spell hit rating beams nine level-83 dummies (17% base spell miss each) and a level-70 one among them five",
+    "times; afterwards every dummy's Madness stack count divided by the Beam hits it took must be exactly 1 (five",
+    "casts stay within the five-stack cap). The Beam 806897 first rolls to hit the dummy it is aimed at, and when",
+    "that roll misses it strikes nobody, so it is aimed at the level-70 dummy, which a level-80 caster cannot",
+    "miss. Before the fix each Madness roll on a level-83 dummy fails 17% of the time, so all of about 37 landing",
+    "has a chance near 0.83^37 = 0.1%. A dummy the Beam misses five times in a row (0.17^5, about 0.13% over nine",
     "dummies) has no hits to divide by and fails the run, which is the accepted residual flake. A hit-capped",
     "second Cultist beams one level-80 dummy to pin Madness to the struck target with its full 20 s duration (the",
     "report saw 15 s)."
@@ -36,7 +38,7 @@
       "id": "d00",
       "owner": "tester",
       "entry": 36,
-      "level": 83,
+      "level": 70,
       "health": 1000000,
       "dx": 12,
       "dy": 0,
@@ -298,6 +300,15 @@
       "action": "wait",
       "label": "Let the Beam and its Madness procs land",
       "ms": 1200
+    },
+    {
+      "action": "assert",
+      "label": "All five Beams reach the dummy they are aimed at",
+      "actor": "tester",
+      "metric": "spell_damage_count",
+      "spell": 805573,
+      "target": "d00",
+      "equals": 5
     },
     {
       "action": "assert",
