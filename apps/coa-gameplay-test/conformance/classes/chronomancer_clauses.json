@@ -804,7 +804,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_1.sql",
+      "commit": "40ec1fa7eb",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 520854,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 520855,
@@ -2546,7 +2556,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_1.sql",
+      "commit": "40ec1fa7eb",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 704487,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 704488,
@@ -2786,7 +2806,17 @@
     ],
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i9 pair (lots P1 P2 on merged head)"
+    "source_prove": "i9 pair (lots P1 P2 on merged head)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_1.sql",
+      "commit": "40ec1fa7eb",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 706071,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 706076,
@@ -3120,11 +3150,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_1.sql",
+      "commit": "40ec1fa7eb",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 706134,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 706134,
-    "clause": "and the maximum length that Fortify Timeline can extend Accelerated Recovery by is increased by $/1000;s2 seonds.",
+    "clause": "and the maximum length that Fortify Timeline can extend Accelerated Recovery by is increased by $/1000;s2 seconds.",
     "labels": [
       "706134 behaviour_metric_delta chron_1",
       "706134 behaviour_metric_delta chron_4",
@@ -3135,7 +3175,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head)",
+    "dbc_clause": "and the maximum length that Fortify Timeline can extend Accelerated Recovery by is increased by $/1000;s2 seonds.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_1.sql",
+      "commit": "40ec1fa7eb",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 706134,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 706777,
@@ -3289,7 +3340,7 @@
   },
   {
     "spell": 707553,
-    "clause": "Reduces the cooldown of Timerend by $/1000;s2 sec",
+    "clause": "Reduces the cooldown of Timerend by 2 sec",
     "labels": [
       "707553 behaviour_metric_delta dt_cooldown",
       "707553 effect_value e1 #0",
@@ -3300,7 +3351,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head)",
+    "dbc_clause": "Reduces the cooldown of Timerend by $/1000;s2 sec",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_1.sql",
+      "commit": "40ec1fa7eb",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 707553,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 707553,
@@ -3314,7 +3376,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_1.sql",
+      "commit": "40ec1fa7eb",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 707553,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 707555,
@@ -5428,7 +5500,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_1.sql",
+      "commit": "40ec1fa7eb",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 806293,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 806293,
@@ -5441,7 +5523,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_1.sql",
+      "commit": "40ec1fa7eb",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 806293,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 806293,
@@ -5453,7 +5545,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b5"
+    "source_prove": "b5",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_1.sql",
+      "commit": "40ec1fa7eb",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 806293,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 806293,
@@ -5465,7 +5567,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p3"
+    "source_prove": "p3",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_1.sql",
+      "commit": "40ec1fa7eb",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 806293,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 806296,
