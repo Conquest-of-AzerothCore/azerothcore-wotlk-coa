@@ -1,3 +1,4 @@
+#include "AscensionItemPowerPolicy.h"
 #include "AscensionItemPowerTable.h"
 #include <cstdint>
 #include <filesystem>
@@ -84,8 +85,18 @@ int main()
     Expect(reloaded.Load(good) && reloaded.Load(Write("coa-item-power-one.dbc", { { 9, 1, 2 } })) &&
         reloaded.Size() == 1 && reloaded.Pve(100077) == 0, "a second load replaces the first");
 
+    using AscensionItemPower::NeverGives;
+    Expect(NeverGives("@Worldforged@For cutting down trees!", true), "a Worldforged item gives no PvP Power");
+    Expect(!NeverGives("@Worldforged@", false), "a Worldforged item gives its PvE Power");
+    for (char const* bloodforged : { "@|cFFCC0000Bloodforged|r@", "@Bloodforged@", "@Heroic Bloodforged@" })
+    {
+        Expect(NeverGives(bloodforged, false), "a Bloodforged item gives no PvE Power");
+        Expect(!NeverGives(bloodforged, true), "a Bloodforged item gives its PvP Power");
+    }
+    Expect(!NeverGives("", false) && !NeverGives("", true), "an unmarked item can give both powers");
+
     if (failures)
         return 1;
-    std::cout << "ItemAddon power table loading, cap and lookup checks passed\n";
+    std::cout << "ItemAddon power table loading, cap, lookup and item kind checks passed\n";
     return 0;
 }

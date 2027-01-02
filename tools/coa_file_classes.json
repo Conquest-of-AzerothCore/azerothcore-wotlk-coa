@@ -186,6 +186,7 @@
     "src/server/coa/AscensionItemLadder.h",
     "src/server/coa/AscensionItemPower.cpp",
     "src/server/coa/AscensionItemPower.h",
+    "src/server/coa/AscensionItemPowerPolicy.h",
     "src/server/coa/AscensionItemPowerTable.h",
     "src/server/coa/AscensionItemScaling.cpp",
     "src/server/coa/AscensionItemScaling.h",

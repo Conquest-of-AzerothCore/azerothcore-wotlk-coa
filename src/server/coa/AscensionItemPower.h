@@ -3,6 +3,7 @@
 #ifndef COA_ASCENSION_ITEM_POWER_H
 #define COA_ASCENSION_ITEM_POWER_H
 
+#include "AscensionItemPowerPolicy.h"
 #include "AscensionItemPowerTable.h"
 #include "AscensionPvePowerPolicy.h"
 #include "AscensionPvpPowerPolicy.h"
@@ -17,6 +18,9 @@ constexpr uint32 EquippedCap = 495;
 
 [[nodiscard]] inline uint32 OfItem(ItemTemplate const* proto, bool pvp)
 {
+    if (NeverGives(proto->Description, pvp))
+        return 0;
+
     ItemPowerTable::Table const& table = ItemPowerTable::Loaded();
     if (uint32 const authored = pvp ? table.Pvp(proto->ItemId) : table.Pve(proto->ItemId))
         return authored;

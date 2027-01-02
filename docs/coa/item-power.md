@@ -15,7 +15,10 @@ log says so at startup and every item uses its spell.
 The two sources disagree on many Bloodforged and PvP items, mostly at required level 60 and under, where the spell
 holds half the client value; the file wins, so a level 60 twin gives what its tooltip says.
 
-Bloodforged gear carries no PvE Power.
+Bloodforged gear gives no PvE Power and Worldforged gear gives no PvP Power, whatever `ItemAddon.dbc` or the spell says
+(`AscensionItemPowerPolicy.h`, by the marker in the item's description). Bloodforging a Worldforged item turns it into
+its separate Bloodforged entry, which has the PvP Power. The client's character sheet adds up its own `ItemAddon.dbc`, so
+it still counts the PvP Power that file lists for Worldforged items.
 
 ## What each point does
 
@@ -48,7 +51,7 @@ A line can be tried in game before changing code: `.clientpush string <id> <KEY>
 
 * `apps/coa-tests/pve_power` checks the marker mapping, the cap, the scaling and the map constants.
 * `apps/coa-tests/item_power_table` checks loading `ItemAddon.dbc`: the two power fields, the 1000 limit, duplicate
-  rows and rejected files.
+  rows and rejected files, and which power Worldforged and Bloodforged items never give.
 * The gameplay scenarios `pvp-power-level60-client-value` (a level 60 twin gives its tooltip value, 42, where its
   spell holds 21), `pve-power-damage`, `pve-power-bloodforged-gives-none`,
   `pvp-power-creatures-high-risk-only`, `pve-pvp-power-stack-high-risk` and `pve-power-instance-shield` assert

@@ -22,7 +22,7 @@ def main():
                    [compiler, "-std=c++20", "-Wall", "-Wextra", "-Werror", "-I" + str(COA), source, "-o", str(exe)])
         subprocess.run(command, cwd=out, check=True, timeout=120)
         subprocess.run([str(exe)], cwd=out, check=True, timeout=30)
-    print("PASS: ItemAddon power table loading, cap and lookup")
+    print("PASS: ItemAddon power table loading, cap, lookup and item kinds")
 
 
 if __name__ == "__main__":
