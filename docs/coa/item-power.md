@@ -54,6 +54,7 @@ A line can be tried in game before changing code: `.clientpush string <id> <KEY>
   rows and rejected files, and which power Worldforged and Bloodforged items never give.
 * The gameplay scenarios `pvp-power-level60-client-value` (a level 60 twin gives its tooltip value, 42, where its
   spell holds 21), `pve-power-damage`, `pve-power-bloodforged-gives-none`,
+  `pve-power-worldforged-gives-no-pvp-power`,
   `pvp-power-creatures-high-risk-only`, `pve-pvp-power-stack-high-risk` and `pve-power-instance-shield` assert
   exact results on a base of 1000 (see `script_melee_damage_dealt` in the gameplay-test README). The shield
   scenario compares the same gear in the open world and in the Deadmines.
