@@ -1,4 +1,5 @@
 #include "AscensionAmmunitionData.h"
+#include <algorithm>
 #include <gtest/gtest.h>
 
 using namespace AscensionAmmunition;
@@ -45,4 +46,18 @@ TEST(WinterVeilAmmunition, SeasonalAmmunitionFollowsTheShownWeapon)
     EXPECT_EQ(WinterVeilDisplay(1777159, 9580120, false), 0u);
     EXPECT_EQ(WinterVeilDisplay(9580122, 1777170, false), 958047u);
     EXPECT_EQ(WinterVeilDisplay(1777170, 0, true), 0u);
+}
+
+TEST(AmmunitionAppearance, EntriesAreSortedByAppearance)
+{
+    EXPECT_TRUE(std::is_sorted(Entries.begin(), Entries.end(),
+        [](Entry const& left, Entry const& right) { return left.AppearanceId < right.AppearanceId; }));
+}
+
+TEST(AmmunitionAppearance, MoonPriestArrowHasItsOwnDisplay)
+{
+    auto const entry = std::find_if(Entries.begin(), Entries.end(),
+        [](Entry const& row) { return row.AppearanceId == 9580127; });
+    ASSERT_NE(entry, Entries.end());
+    EXPECT_EQ(entry->ItemDisplayId, 958051u);
 }

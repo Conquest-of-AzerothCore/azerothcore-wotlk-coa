@@ -44,7 +44,7 @@ struct Entry
     std::uint32_t ItemDisplayId;
 };
 
-inline constexpr std::array<Entry, 43> Entries =
+inline constexpr std::array<Entry, 44> Entries =
 {{
     {2196, 143439},
     {2201, 143440},
@@ -89,6 +89,7 @@ inline constexpr std::array<Entry, 43> Entries =
     {233198, 142752},
     {233199, 142753},
     {233270, 142705},
+    {9580127, 958051},
 }};
 }
 
